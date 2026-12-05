@@ -19,7 +19,6 @@ class INET_API SumoTrafficCanvasVisualizer : public VisualizerBase
   protected:
     ModuleRefByPar<SumoScenarioManager> manager;
     cGroupFigure *vehicleLayer = nullptr;
-    cGroupFigure *pedestrianLayer = nullptr;
 
     virtual void initialize(int stage) override;
     virtual void refreshDisplay() const override;
