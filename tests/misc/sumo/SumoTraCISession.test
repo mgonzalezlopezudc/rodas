@@ -48,7 +48,7 @@ auto expectError = [](auto action, const char *diagnostic) {
 for (int run = 0; run < 2; ++run) {
     verifyStep();
     TestSession other;
-    expectError([&] { other.open(options); }, "Only one SUMO session");
+    expectError([&] { other.open(options); }, "Only one SUMO TraCI session");
     auto child = session.getChild();
     session.close();
     verifyReaped(child);
@@ -99,19 +99,7 @@ catch (const std::exception&) {
 verifyReaped(child);
 verifyStep();
 child = session.getChild();
-expectError([&] { session.setRoute("lead", {"missing"}); }, "missing");
-verifyReaped(child);
-verifyStep();
-child = session.getChild();
 session.close();
-verifyReaped(child);
-
-auto crossing = options;
-crossing.configuration = std::string(root) + "/showcases/mobility/sumo/crossing/traffic.sumocfg";
-session.open(crossing);
-session.advance();
-child = session.getChild();
-expectError([&] { session.setTrafficLightPhase("crossing", 99); }, "phase index");
 verifyReaped(child);
 EV << "SUMO session and restart checks passed" << endl;
 

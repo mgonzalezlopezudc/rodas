@@ -5,6 +5,7 @@
 #ifndef __INET_SUMOTRACISESSION_H
 #define __INET_SUMOTRACISESSION_H
 
+#include <atomic>
 #include <sys/types.h>
 
 #include "inet/mobility/sumo/SumoSession.h"
@@ -17,10 +18,10 @@ class INET_API SumoTraCISession : public SumoSession
     pid_t child = -1;
     int childDescriptor = -1;
     bool connected = false;
+    static std::atomic<SumoTraCISession *> activeSession;
 
     void reapChild() noexcept;
     void releaseClient() noexcept;
-    template<typename Action> decltype(auto) call(const char *operation, Action action);
 
   public:
     SumoTraCISession() = default;
@@ -28,15 +29,7 @@ class INET_API SumoTraCISession : public SumoSession
     SumoTraCISession& operator=(const SumoTraCISession&) = delete;
     virtual ~SumoTraCISession() override;
     virtual Clock open(const Options& options) override;
-    virtual SumoObservation advance(bool observeVehicleLanes = false) override;
-    virtual SumoPedestrianObservation readPedestrianObservation() override;
-    virtual std::string getVehicleTypeId(const std::string& id) override;
-    virtual std::string getTrafficLightState(const std::string& id) override;
-    virtual SumoSignalTiming getTrafficLightTiming(const std::string& id) override;
-    virtual SumoLaneAreaCounts getLaneAreaCounts(const std::string& id) override;
-    virtual void setSpeed(const std::string& id, std::optional<double> speed) override;
-    virtual void setRoute(const std::string& id, const std::vector<std::string>& edges) override;
-    virtual void setTrafficLightPhase(const std::string& id, int phaseIndex) override;
+    virtual SumoObservation advance() override;
     virtual void close() noexcept override;
 };
 
