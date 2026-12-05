@@ -5,7 +5,6 @@
 #ifndef __INET_SUMOOBSERVATIONREADER_H
 #define __INET_SUMOOBSERVATIONREADER_H
 
-#include <cmath>
 #include <limits>
 
 #include "inet/mobility/sumo/SumoSession.h"
@@ -14,7 +13,7 @@ namespace inet {
 
 // Both SUMO client APIs expose the same vehicle and simulation domains.
 template<typename Simulation, typename Vehicle>
-SumoObservation readSumoObservation(double invalidValue, bool observeVehicleLanes)
+SumoObservation readSumoObservation(double invalidValue)
 {
     auto normalize = [invalidValue](double value) {
         return value == invalidValue ? std::numeric_limits<double>::quiet_NaN() : value;
@@ -28,48 +27,11 @@ SumoObservation readSumoObservation(double invalidValue, bool observeVehicleLane
     observation.teleporting = Simulation::getStartingTeleportIDList();
     for (const auto& id : Vehicle::getIDList()) {
         auto position = Vehicle::getPosition(id);
-        SumoVehicleState state{
+        observation.vehicles.emplace(id, SumoVehicleState{
             Coord(normalize(position.x), normalize(position.y), 0),
             normalize(Vehicle::getAngle(id)),
             normalize(Vehicle::getSpeed(id)),
-            normalize(Vehicle::getAcceleration(id))};
-        if (observeVehicleLanes) {
-            auto laneId = Vehicle::getLaneID(id);
-            if (!laneId.empty()) {
-                auto edgeId = Vehicle::getRoadID(id);
-                auto positionOnLane = normalize(Vehicle::getLanePosition(id));
-                SumoVehicleApproach approach{std::move(edgeId), std::move(laneId), std::nullopt, std::nullopt};
-                if (std::isfinite(positionOnLane) && positionOnLane >= 0)
-                    approach.lanePosition = positionOnLane;
-                auto signals = Vehicle::getNextTLS(id);
-                if (!signals.empty()) {
-                    const auto& signal = signals.front();
-                    if (!signal.id.empty() && signal.tlIndex >= 0 && std::isfinite(signal.dist) && signal.dist >= 0)
-                        approach.signal = SumoUpcomingSignal{signal.id, signal.tlIndex, signal.dist, signal.state};
-                }
-                state.approach = std::move(approach);
-            }
-        }
-        observation.vehicles.emplace(id, std::move(state));
-    }
-    return observation;
-}
-
-template<typename Simulation, typename Person>
-SumoPedestrianObservation readSumoPedestrianObservation(double invalidPosition, int walkingStage, int waitingStage)
-{
-    SumoPedestrianObservation observation;
-    observation.departed = Simulation::getDepartedPersonIDList();
-    observation.arrived = Simulation::getArrivedPersonIDList();
-    for (const auto& id : Person::getIDList()) {
-        int stage = Person::getStage(id).type;
-        if (stage != walkingStage && stage != waitingStage)
-            continue;
-        auto position = Person::getPosition(id);
-        if (position.x == invalidPosition || position.y == invalidPosition)
-            continue;
-        observation.samples.emplace(id, SumoPedestrianState{
-            Coord(position.x, position.y, 0), Person::getAngle(id), Person::getSpeed(id), Person::getRoadID(id)});
+            normalize(Vehicle::getAcceleration(id))});
     }
     return observation;
 }
