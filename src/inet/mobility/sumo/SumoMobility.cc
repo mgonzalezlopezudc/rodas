@@ -4,16 +4,12 @@
 
 #include "inet/mobility/sumo/SumoMobility.h"
 
+#include "inet/common/ModuleAccess.h"
 #include "inet/mobility/sumo/SumoScenarioManager.h"
 
 namespace inet {
 
 Define_Module(SumoMobility);
-
-SumoMobility::~SumoMobility()
-{
-    unbind();
-}
 
 void SumoMobility::initialize(int stage)
 {
@@ -24,59 +20,9 @@ void SumoMobility::initialize(int stage)
             throw cRuntimeError("SUMO mobility requires a finite nonnegative maxSpeed");
         if (!std::isfinite(par("initialHeading").doubleValue()))
             throw cRuntimeError("SUMO mobility requires a finite initialHeading");
-        vehicleId = par("vehicleId").stdstringValue();
-        manager.reference(this, "sumoManagerModule", true);
-        manager->bindMobility(vehicleId, *this);
+        auto manager = getModuleFromPar<SumoScenarioManager>(par("sumoManagerModule"), this);
+        manager->bindMobility(par("vehicleId").stdstringValue(), *this);
     }
-}
-
-void SumoMobility::initializePosition()
-{
-    const auto& vehicles = manager->getSnapshot().vehicles;
-    auto sample = vehicles.find(vehicleId);
-    if (sample == vehicles.end()) {
-        MobilityBase::initializePosition();
-        return;
-    }
-
-    updateFromSnapshot(&sample->second);
-    checkPosition();
-    emitMobilityStateChangedSignal();
-}
-
-void SumoMobility::unbind()
-{
-    if (manager)
-        manager->unbindMobility(vehicleId, *this);
-}
-
-void SumoMobility::requestSpeed(double speed)
-{
-    Enter_Method_Silent();
-    manager->requestSpeed(*this, speed);
-}
-
-void SumoMobility::releaseSpeedControl()
-{
-    Enter_Method_Silent();
-    manager->requestSpeed(*this, std::nullopt);
-}
-
-bool SumoMobility::hasLiveSample() const
-{
-    return manager && manager->findBoundVehicle(*this) != nullptr;
-}
-
-std::optional<SumoVehicleApproach> SumoMobility::getApproach() const
-{
-    const auto *vehicle = manager ? manager->findBoundVehicle(*this) : nullptr;
-    return vehicle ? vehicle->approach : std::nullopt;
-}
-
-void SumoMobility::requestRoute(const std::vector<std::string>& edges)
-{
-    Enter_Method_Silent();
-    manager->requestRoute(*this, edges);
 }
 
 bool SumoMobility::updateFromSnapshot(const SumoVehicleState *state)

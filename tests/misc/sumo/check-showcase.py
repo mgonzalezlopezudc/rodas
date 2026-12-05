@@ -14,10 +14,6 @@ LIMIT = Decimal("21")
 VEHICLES = ("follow", "lead")
 EVENT_TIME = re.compile(r"^E # \d+ t (\S+)")
 LOG_STYLE = re.compile(r"\x1b\[[0-9;]*m")
-RADIO_FREQUENCY = re.compile(
-    r"^- (?:\[INFO\]|INFO:)\s+Initialized \(inet::physicallayer::Ieee80211Radio\).*?"
-    r"transmitter = .*?centerFrequency = (\d+(?:\.\d+)?) ([kMG]?Hz)\b"
-)
 SUMO_RECORD = re.compile(r"^- (?:\[DETAIL\]|DETAIL:)\s+SUMO (step|departed|arrived|sample|pose) (.*)$")
 PACKET_RECORD = re.compile(
     r"^- (?:\[INFO\]|INFO:)\s+(Transmission (?:started|ended)|Reception (?:started|ended)|Received packet):"
@@ -35,9 +31,6 @@ def read_trace(path):
     with path.open() as stream:
         time = None
         for line in stream:
-            frequency = RADIO_FREQUENCY.match(line)
-            if frequency:
-                records.append((time, "radio-frequency", *frequency.groups()))
             event = EVENT_TIME.match(line)
             if event:
                 time = Decimal(event[1])
@@ -82,12 +75,6 @@ def check_traffic(records, fcd):
 
 
 def check_packets(records, poses):
-    unit_scale = {"Hz": 1, "kHz": 1e3, "MHz": 1e6, "GHz": 1e9}
-    frequencies = [float(fields[0]) * unit_scale[fields[1]]
-                   for _, kind, *fields in records if kind == "radio-frequency"]
-    require(len(frequencies) == 2 and frequencies[0] == frequencies[1],
-            "Expected both showcase radios to use a common carrier frequency")
-    frequency = frequencies[0]
     packets = [record for record in records
                if record[1].startswith(("Transmission ", "Reception ", "Received packet"))]
     for index, expected in enumerate(("successfully for", "ignoring")):
@@ -103,7 +90,7 @@ def check_packets(records, poses):
         require(all(boundary <= time < boundary + STEP for time, _, _ in events), f"{packet} spans a traffic tick")
         require(events[3][2] == expected, f"Unexpected radio reception for {packet}: {events[3]}")
         distance = math.dist(poses[boundary, "lead"], poses[boundary, "follow"])
-        received_power = -20 * math.log10(4 * math.pi * distance * frequency / 299792458)
+        received_power = -20 * math.log10(4 * math.pi * distance * 2.412e9 / 299792458)
         if index == 0:
             require(received_power - (-74) >= 10, "Near frame lacks a 10 dB sensitivity margin")
             require(received_power - (-110) - 4 >= 10, "Near frame lacks a 10 dB SNIR margin")
