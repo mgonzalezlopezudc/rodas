@@ -4,8 +4,13 @@
 
 #include "inet/visualizer/canvas/sumo/traffic/SumoTrafficLightCanvasVisualizer.h"
 
+#include <charconv>
+#include <cstring>
+
+#include "inet/common/XMLUtils.h"
 #include "inet/common/geometry/common/CanvasProjection.h"
 #include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "inet/visualizer/canvas/sumo/SumoRoadGeometry.h"
 
 namespace inet {
 namespace visualizer {
@@ -14,53 +19,19 @@ Define_Module(SumoTrafficLightCanvasVisualizer);
 
 static cFigure::Color getSignalColor(char state)
 {
-    switch (getSumoSignalAspect(state)) {
-        case SumoSignalAspect::STOP:
+    switch (state) {
+        case 'r':
+        case 'R':
             return cFigure::Color("red");
-        case SumoSignalAspect::CAUTION:
+        case 'y':
+        case 'Y':
             return cFigure::Color("orange");
-        case SumoSignalAspect::GO:
-            return cFigure::Color(state == 'g' ? "yellowgreen" : "green");
+        case 'g':
+            return cFigure::Color("yellowgreen");
+        case 'G':
+            return cFigure::Color("green");
         default:
             return cFigure::Color("gray");
-    }
-}
-
-void SumoTrafficLightCanvasVisualizer::addSignalHead(cGroupFigure& layer, Movement& movement,
-        const cFigure::Point& position, const char *name)
-{
-    auto panel = new cPanelFigure(name);
-    panel->setPosition(position);
-    panel->setTooltip(name);
-    panel->setTags(tags);
-    layer.addFigure(panel);
-
-    auto housing = new cRectangleFigure("housing");
-    housing->setBounds(movement.isPedestrian ? cFigure::Rectangle(-15, -6.5, 30, 13) :
-        cFigure::Rectangle(-5, -11, 10, 22));
-    housing->setCornerRadius(3);
-    housing->setFilled(true);
-    housing->setFillColor(cFigure::Color(30, 44, 49));
-    housing->setLineColor(cFigure::Color(225, 238, 233));
-    panel->addFigure(housing);
-    if (movement.isPedestrian) {
-        movement.pedestrianFace = housing;
-        auto label = new cTextFigure("indication");
-        label->setAnchor(cFigure::ANCHOR_CENTER);
-        label->setFont(cFigure::Font("", 8, cFigure::FONT_BOLD));
-        label->setColor(cFigure::WHITE);
-        panel->addFigure(label);
-        movement.pedestrianLabel = label;
-    }
-    else {
-        for (size_t i = 0; i < movement.lamps.size(); ++i) {
-            auto lamp = new cOvalFigure("lamp");
-            lamp->setBounds(cFigure::Rectangle(-2.75, -9.0 + 6.25 * i, 5.5, 5.5));
-            lamp->setOutlined(false);
-            lamp->setFilled(true);
-            panel->addFigure(lamp);
-            movement.lamps[i] = lamp;
-        }
     }
 }
 
@@ -71,33 +42,48 @@ void SumoTrafficLightCanvasVisualizer::initialize(int stage)
         return;
 
     manager.reference(this, "sumoManagerModule", true);
-    auto connections = readSumoTrafficLightMovements(par("roadNetwork").xmlValue(),
-        [this](const char *id) { return manager->isTrafficLightRequested(id); }, par("displaySignalHeads").boolValue());
+    auto network = par("roadNetwork").xmlValue();
+    auto geometry = SumoRoadGeometry::parse(network);
+    std::map<std::string, const SumoRoadGeometry::Shape *> lanes;
+    for (const auto& lane : geometry.lanes)
+        lanes.emplace(lane.id, &lane);
+
     auto canvas = visualizationTargetModule->getCanvas();
     auto projection = CanvasProjection::getCanvasProjection(canvas);
     auto layer = new cGroupFigure("sumoTrafficLights");
     layer->setZIndex(par("zIndex"));
     canvas->addFigure(layer);
-    for (auto& connection : connections) {
-        Movement movement(std::move(connection));
-        auto name = movement.incomingLane + " to " + movement.outgoingLane;
-        if (movement.displayHead) {
-            auto signalName = movement.isPedestrian ? name : "Signal for " + movement.incomingLane;
-            addSignalHead(*layer, movement, projection->computeCanvasPoint(movement.headPosition), signalName.c_str());
-        }
-        else {
-            auto arrow = new cLineFigure(name.c_str());
-            arrow->setTooltip(name.c_str());
-            arrow->setStart(projection->computeCanvasPoint(movement.start));
-            arrow->setEnd(projection->computeCanvasPoint(movement.end));
-            arrow->setLineColor(getSignalColor('\0'));
-            arrow->setLineWidth(2);
-            arrow->setEndArrowhead(cFigure::ARROW_SIMPLE);
-            arrow->setTags(tags);
-            layer->addFigure(arrow);
-            movement.arrow = arrow;
-        }
-        movements.push_back(std::move(movement));
+    for (auto connection : network->getChildrenByTagName("connection")) {
+        const char *controller = connection->getAttribute("tl");
+        if (controller == nullptr || *controller == '\0')
+            continue;
+        std::string incoming = std::string(xmlutils::getMandatoryFilledAttribute(*connection, "from")) +
+            "_" + xmlutils::getMandatoryFilledAttribute(*connection, "fromLane");
+        std::string outgoing = std::string(xmlutils::getMandatoryFilledAttribute(*connection, "to")) +
+            "_" + xmlutils::getMandatoryFilledAttribute(*connection, "toLane");
+        auto incomingLane = lanes.find(incoming);
+        auto outgoingLane = lanes.find(outgoing);
+        if (incomingLane == lanes.end() || outgoingLane == lanes.end())
+            throw cRuntimeError("SUMO traffic light '%s' has an unknown lane in movement '%s' to '%s'",
+                controller, incoming.c_str(), outgoing.c_str());
+        const char *indexText = xmlutils::getMandatoryFilledAttribute(*connection, "linkIndex");
+        const char *indexEnd = indexText + strlen(indexText);
+        int index;
+        auto [end, error] = std::from_chars(indexText, indexEnd, index);
+        if (error != std::errc{} || end != indexEnd)
+            throw cRuntimeError("SUMO traffic light '%s' has invalid linkIndex '%s' for movement '%s' to '%s'",
+                controller, indexText, incoming.c_str(), outgoing.c_str());
+        auto name = incoming + " to " + outgoing;
+        auto figure = new cLineFigure(name.c_str());
+        figure->setTooltip(name.c_str());
+        figure->setStart(projection->computeCanvasPoint(incomingLane->second->points.back()));
+        figure->setEnd(projection->computeCanvasPoint(outgoingLane->second->points.front()));
+        figure->setLineColor(getSignalColor('\0'));
+        figure->setLineWidth(2);
+        figure->setEndArrowhead(cFigure::ARROW_SIMPLE);
+        figure->setTags(tags);
+        layer->addFigure(figure);
+        movements.push_back({controller, std::move(incoming), std::move(outgoing), index, figure});
     }
 }
 
@@ -109,23 +95,16 @@ void SumoTrafficLightCanvasVisualizer::refreshDisplay() const
 
     const auto& states = manager->getSnapshot().trafficLights;
     for (const auto& movement : movements) {
-        char state = movement.getState(states);
-        if (movement.arrow != nullptr)
-            movement.arrow->setLineColor(getSignalColor(state));
-        else if (movement.isPedestrian) {
-            auto aspect = getSumoSignalAspect(state);
-            auto color = aspect == SumoSignalAspect::INACTIVE ? cFigure::Color(83, 91, 94) :
-                aspect == SumoSignalAspect::GO ? cFigure::Color(20, 107, 64) : cFigure::Color(151, 42, 43);
-            movement.pedestrianFace->setFillColor(color);
-            movement.pedestrianLabel->setText(aspect == SumoSignalAspect::INACTIVE ? "-" :
-                aspect == SumoSignalAspect::GO ? "WALK" : "WAIT");
+        auto controller = states.find(movement.controller);
+        char state = '\0';
+        if (controller != states.end()) {
+            int index = movement.signalIndex;
+            if (index < 0 || size_t(index) >= controller->second.size())
+                throw cRuntimeError("SUMO traffic light '%s' linkIndex %d is out of range for movement '%s' to '%s'",
+                    movement.controller.c_str(), index, movement.incomingLane.c_str(), movement.outgoingLane.c_str());
+            state = controller->second[index];
         }
-        else {
-            int activeLamp = static_cast<int>(getSumoSignalAspect(state));
-            auto litColor = state == 'G' ? cFigure::Color(68, 221, 115) : getSignalColor(state);
-            for (size_t i = 0; i < movement.lamps.size(); ++i)
-                movement.lamps[i]->setFillColor(int(i) == activeLamp ? litColor : cFigure::Color(66, 82, 88));
-        }
+        movement.figure->setLineColor(getSignalColor(state));
     }
 }
 
