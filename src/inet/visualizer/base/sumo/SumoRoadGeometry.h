@@ -29,10 +29,16 @@ struct INET_API SumoRoadGeometry
         bool hasRightLaneDivider;
     };
 
-    std::vector<Lane> lanes;
+    struct DetailedGeometry {
+        std::vector<Lane> lanes;
+        std::vector<Shape> junctions;
+    };
+
+    std::vector<Shape> lanes;
     std::vector<Shape> junctions;
 
-    static SumoRoadGeometry parse(const cXMLElement *network, EdgeSelection selection = EdgeSelection::NORMAL);
+    static SumoRoadGeometry parse(const cXMLElement *network);
+    static DetailedGeometry parse(const cXMLElement *network, EdgeSelection selection);
 };
 
 } // namespace visualizer
