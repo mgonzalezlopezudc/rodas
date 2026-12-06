@@ -23,7 +23,7 @@ class SignalSession : public SumoSession
     Clock open(const Options&) override { return {0, 0.1}; }
     void close() noexcept override {}
     void setSpeed(const std::string&, std::optional<double>) override { ASSERT(false); }
-    SumoObservation advance(bool) override {
+    SumoObservation advance() override {
         SumoObservation result{};
         result.time = ++step / 10.0;
         return result;

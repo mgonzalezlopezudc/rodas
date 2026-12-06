@@ -127,7 +127,8 @@ void SumoTrafficLightOsgVisualizer::refreshDisplay() const
         return;
     const auto& states = manager->getSnapshot().trafficLights;
     for (const auto& signal : signals) {
-        char state = signal.getState(states);
+        auto controller = states.find(signal.controller);
+        char state = signal.getState(controller == states.end() ? nullptr : &controller->second.state);
         auto aspect = getSumoSignalAspect(state);
         if (signal.label) {
             bool walk = aspect == SumoSignalAspect::GO;
