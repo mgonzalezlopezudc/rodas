@@ -6,7 +6,7 @@
 #define __INET_SUMOTRAFFICLIGHTVISUALIZATION_H
 
 #include <functional>
-#include <map>
+#include <string>
 #include <vector>
 
 #include "inet/common/geometry/common/Coord.h"
@@ -29,7 +29,7 @@ struct INET_API SumoTrafficLightMovement
     Coord headPosition;
     Coord direction;
 
-    char getState(const std::map<std::string, std::string>& states) const;
+    char getState(const std::string *state) const;
 };
 
 INET_API SumoSignalAspect getSumoSignalAspect(char state);

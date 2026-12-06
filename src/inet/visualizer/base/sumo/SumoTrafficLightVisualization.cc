@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <charconv>
 #include <cstring>
+#include <map>
 #include <set>
 
 #include "inet/common/XMLUtils.h"
@@ -75,7 +76,8 @@ static Coord getPedestrianSignalPosition(const std::vector<Coord>& approach, con
 std::vector<SumoTrafficLightMovement> readSumoTrafficLightMovements(const cXMLElement *network,
         const std::function<bool(const char *)>& isRequested, bool compactHeads)
 {
-    auto geometry = SumoRoadGeometry::parse(network, SumoRoadGeometry::EdgeSelection::ALL);
+    auto selection = compactHeads ? SumoRoadGeometry::EdgeSelection::ALL : SumoRoadGeometry::EdgeSelection::NORMAL;
+    auto geometry = SumoRoadGeometry::parse(network, selection);
     std::map<std::string, const SumoRoadGeometry::Lane *> lanes;
     for (const auto& lane : geometry.lanes)
         lanes.emplace(lane.id, &lane);
@@ -83,7 +85,7 @@ std::vector<SumoTrafficLightMovement> readSumoTrafficLightMovements(const cXMLEl
     std::vector<SumoTrafficLightMovement> movements;
     for (auto connection : network->getChildrenByTagName("connection")) {
         const char *controller = connection->getAttribute("tl");
-        if (controller == nullptr || !isRequested(controller))
+        if (controller == nullptr || *controller == '\0' || !isRequested(controller))
             continue;
         std::string incoming = std::string(xmlutils::getMandatoryFilledAttribute(*connection, "from")) +
             "_" + xmlutils::getMandatoryFilledAttribute(*connection, "fromLane");
@@ -132,15 +134,14 @@ std::vector<SumoTrafficLightMovement> readSumoTrafficLightMovements(const cXMLEl
     return result;
 }
 
-char SumoTrafficLightMovement::getState(const std::map<std::string, std::string>& states) const
+char SumoTrafficLightMovement::getState(const std::string *state) const
 {
-    auto state = states.find(controller);
-    if (state == states.end())
+    if (state == nullptr)
         return '\0';
-    if (signalIndex < 0 || size_t(signalIndex) >= state->second.size())
+    if (signalIndex < 0 || size_t(signalIndex) >= state->size())
         throw cRuntimeError("SUMO traffic light '%s' linkIndex %d is out of range for movement '%s' to '%s'",
             controller.c_str(), signalIndex, incomingLane.c_str(), outgoingLane.c_str());
-    return state->second[signalIndex];
+    return (*state)[signalIndex];
 }
 
 } // namespace visualizer
