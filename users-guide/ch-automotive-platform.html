@@ -1,0 +1,735 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Traffic Co-Simulation with Eclipse SUMO" href="ch-sumo.html"><link rel="prev" title="SOME/IP Service-Oriented Middleware" href="ch-someip.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-automotive-platform.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="in-vehicle-gateways-ecu-scheduling-and-connected-vehicle-integration">
+<span id="ug-cha-automotive-platform"></span><h1>In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration<a class="headerlink" href="#in-vehicle-gateways-ecu-scheduling-and-connected-vehicle-integration" title="Link to this heading">¶</a></h1>
+<p>Up to this point, we have studied each automotive communication protocol in
+isolation: LIN for body clusters, CAN/FD/XL for priority control, FlexRay for
+dual-channel x-by-wire determinism, 10BASE-T1S and TSN for Ethernet
+connectivity, and SOME/IP for service-oriented middleware.</p>
+<p>Yet an actual safety event inside a modern vehicle almost never stays on a
+single bus! Follow what happens when a lead car slams on its brakes and
+broadcasts a 5.9 GHz V2X warning:</p>
+<ol class="arabic simple">
+<li><p>The rear car’s wireless <strong>On-Board Unit (OBU)</strong> receives the radio packet.</p></li>
+<li><p>It translates that warning into a <strong>CAN</strong> brake command (<code class="docutils literal notranslate"><span class="pre">0x100</span></code>).</p></li>
+<li><p>An <strong>ECU processor</strong> running a real-time operating system (RTOS) schedules
+the brake task — potentially competing with background body-electronics work
+arriving from <strong>LIN</strong> clusters!</p></li>
+<li><p>A <strong>Central Gateway</strong> filters, queues, and forwards the payload onto a
+scheduled <strong>FlexRay</strong> slot (or a time-aware <strong>TSN Ethernet</strong> link) to reach
+the wheel brake actuator.</p></li>
+<li><p>Finally, the actuator commands the vehicle’s motion model (in <strong>SUMO</strong>) to
+decelerate.</p></li>
+</ol>
+<p>This chapter introduces the four system-level building blocks that glue a
+complete vehicle together in INET: <strong>cross-bus gateways</strong>, <strong>real-time ECU
+CPU scheduling</strong>, <strong>industry signal/schedule databases (DBC, LDF, FIBEX)</strong>,
+and <strong>Qtenv automotive visualizers</strong> — culminating in a concrete end-to-end
+comparison of <strong>Distributed</strong>, <strong>Domain</strong>, and <strong>Zonal</strong> vehicle platforms.
+For C++ internals, see <a class="reference internal" href="../developers-guide/ch-automotive-extensions.html"><span class="doc">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</span></a>.</p>
+<section id="cross-bus-automotive-gateways">
+<span id="ug-sec-platform-gateway"></span><h2>Cross-Bus Automotive Gateways<a class="headerlink" href="#cross-bus-automotive-gateways" title="Link to this heading">¶</a></h2>
+<section id="why-gateways-are-not-transparent-wires">
+<h3>Why Gateways Are Not Transparent Wires<a class="headerlink" href="#why-gateways-are-not-transparent-wires" title="Link to this heading">¶</a></h3>
+<p>A central or zonal gateway connects fundamentally different worlds — for
+instance, an event-driven 500 kbit/s <strong>CAN</strong> bus, a cyclic 10 Mbit/s
+<strong>FlexRay</strong> cluster, and a switched 100 Mbit/s <strong>Ethernet / TSN</strong> backbone.
+Translating frames across those domains introduces three real-world effects
+that every automotive systems engineer must model:</p>
+<ol class="arabic simple">
+<li><p><strong>Semantic mismatch (Queueing vs. Latest-Value State)</strong>: On Ethernet, each
+incoming CAN frame produces a distinct outgoing packet that queues behind
+earlier packets (and may wait for a time-aware IEEE 802.1Qbv gate window).
+On FlexRay, however, the gateway writes into a fixed static transmit buffer
+that holds <strong>only the latest value</strong>: if two CAN updates arrive before the
+FlexRay slot opens, the second overwrites the first; conversely, if a CAN
+outage stops new updates, the FlexRay buffer keeps repeating its last value
+every cycle unless explicitly invalidated!</p></li>
+<li><p><strong>Ingress queueing, service time, and buffer overflow</strong>: Real gateway CPUs
+have finite routing throughput and bounded RAM. When bursts arrive faster
+than the gateway’s per-frame processing time, frames incur queueing delay
+or get dropped when the buffer hits capacity.</p></li>
+<li><p><strong>Padding and framing differences</strong>: An 8-byte Classical CAN payload
+forwarded into a static 16-byte FlexRay slot is padded to 16 bytes; the same
+8 bytes forwarded inside an Ethernet II frame are padded to Ethernet’s
+minimum 46-byte payload (64-byte minimum wire frame).</p></li>
+</ol>
+</section>
+<section id="inet-s-cangateway-module">
+<h3>INET’s <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> Module<a class="headerlink" href="#inet-s-cangateway-module" title="Link to this heading">¶</a></h3>
+<p>Enabled by the <code class="docutils literal notranslate"><span class="pre">AutomotiveGateway</span></code> feature, <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> (extending
+<code class="docutils literal notranslate"><span class="pre">FlexRayDemoApp</span></code>) routes 8-byte base-format Classical CAN frames to
+FlexRay static buffers, Ethernet (EtherType <code class="docutils literal notranslate"><span class="pre">0x88B5</span></code>), or both
+simultaneously, with configurable XML routing tables, serial FIFO processing
+time, bounded capacity, and outage fault injection:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;routes&gt;</span>
+<span class="w">  </span><span class="nt">&lt;route</span><span class="w"> </span><span class="na">canId=</span><span class="s">"0x100"</span><span class="w"> </span><span class="na">slot=</span><span class="s">"3"</span><span class="w"> </span><span class="na">channels=</span><span class="s">"AB"</span><span class="w"> </span><span class="na">ethernet=</span><span class="s">"true"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;route</span><span class="w"> </span><span class="na">canId=</span><span class="s">"0x200"</span><span class="w"> </span><span class="na">ethernet=</span><span class="s">"true"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/routes&gt;</span>
+</pre></div>
+</div>
+<p>Key parameters on <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">routes</span></code>: XML routing table mapping each CAN ID to a FlexRay <code class="docutils literal notranslate"><span class="pre">slot</span></code>,
+<code class="docutils literal notranslate"><span class="pre">channels</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;A&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;AB&quot;</span></code>), and/or <code class="docutils literal notranslate"><span class="pre">ethernet=&quot;true&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">processingTime</span></code> and <code class="docutils literal notranslate"><span class="pre">capacity</span></code>: Models serial gateway CPU service
+time per admitted frame and finite queue + service capacity (<code class="docutils literal notranslate"><span class="pre">-1</span></code> for
+unlimited).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">outageStart</span></code> and <code class="docutils literal notranslate"><span class="pre">outageEnd</span></code>: Drops new CAN arrivals during the
+half-open interval <code class="docutils literal notranslate"><span class="pre">[outageStart,</span> <span class="pre">outageEnd)</span></code> to study transient gateway
+interruptions without shutting down the attached buses.</p></li>
+</ul>
+<p>Pair <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> with <code class="docutils literal notranslate"><span class="pre">GatewayPayloadVerifier</span></code> (which checks the
+useful 8 data bytes inside padded Ethernet frames) and
+<code class="docutils literal notranslate"><span class="pre">SignalFlexRayReceiver</span></code> on peer FlexRay nodes. Signals
+<code class="docutils literal notranslate"><span class="pre">gatewayForwarded</span></code>, <code class="docutils literal notranslate"><span class="pre">gatewayRejected</span></code>, <code class="docutils literal notranslate"><span class="pre">gatewayOutageDropped</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gatewayOverflowDropped</span></code>, <code class="docutils literal notranslate"><span class="pre">gatewayIngressDelay</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">gatewayResidenceTime</span></code> provide complete latency and loss accounting.</p>
+</section>
+</section>
+<section id="real-time-ecu-scheduling-theory-and-modeling">
+<span id="ug-sec-platform-ecu"></span><h2>Real-Time ECU Scheduling Theory and Modeling<a class="headerlink" href="#real-time-ecu-scheduling-theory-and-modeling" title="Link to this heading">¶</a></h2>
+<section id="why-network-latency-is-only-half-the-story">
+<h3>Why Network Latency Is Only Half the Story<a class="headerlink" href="#why-network-latency-is-only-half-the-story" title="Link to this heading">¶</a></h3>
+<p>Communication engineers often focus exclusively on wire bitrates and bus
+arbitration, forgetting that every frame must be <em>processed</em> by an embedded
+microcontroller running a fixed-priority real-time operating system (such as
+OSEK/VDX or AUTOSAR OS). In real-time scheduling theory (Liu &amp; Layland), each
+ECU task <span class="math notranslate nohighlight">\(i\)</span> is characterized by four parameters: its <strong>Worst-Case
+Execution Time (WCET, :math:`C_i`)</strong>, its <strong>Period or Minimum Inter-Arrival
+Time (:math:`T_i`)</strong>, its <strong>Relative Deadline (:math:`D_i`)</strong>, and its
+<strong>Fixed Priority</strong>.</p>
+<p>A classic pitfall for newcomers is judging CPU safety by <strong>average CPU
+utilization</strong> (<span class="math notranslate nohighlight">\(U = \sum_i C_i / T_i\)</span>) alone! Even at moderate CPU
+utilization, the <strong>scheduling policy</strong> dramatically decides whether deadlines
+are met when a <strong>high-priority urgent brake event</strong> collides with
+<strong>lower-priority periodic or LIN body-electronics tasks</strong>:</p>
+<ul class="simple">
+<li><p><strong>Fixed-priority Preemptive scheduling</strong>: As soon as a higher-priority job
+arrives, the CPU immediately suspends the lower-priority job, saves its
+remaining execution demand, runs the urgent job to completion, and then
+resumes the suspended job.</p></li>
+<li><p><strong>Fixed-priority Non-Preemptive scheduling</strong>: Once a lower-priority task
+holds the CPU, even a life-critical brake command must sit in the ready queue
+until the running task finishes — incurring <strong>non-preemptive priority
+blocking</strong> up to the longest lower-priority task’s WCET.</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/automotive_gateway_ecu_platform.png"><img alt="../_images/automotive_gateway_ecu_platform.png" src="../_images/automotive_gateway_ecu_platform.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): End-to-end emergency brake warning chain across V2X radio, CAN,
+ECU CPU, Central Gateway, FlexRay/Ethernet, and SUMO motion. Bottom (B):
+Fixed-priority <code class="docutils literal notranslate"><span class="pre">AutomotiveEcu</span></code> Gantt comparison showing how the exact
+same 8 ms CPU load meets the 4 ms brake deadline under preemption but misses
+it under non-preemptive execution.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Look closely at Panel B above: a 6 ms periodic background job starts at
+<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">ms</span></code> (due at 7 ms), and a 2 ms urgent foreground brake job arrives at
+<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">ms</span></code> (due at 4 ms, followed by 0.5 ms FIFO output service):</p>
+<ul class="simple">
+<li><p>With <strong>preemption enabled</strong>, the brake job interrupts the background task at
+<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">ms</span></code>, finishes CPU execution right on time at <strong>4.0 ms</strong>, and leaves
+the ECU at <strong>4.5 ms</strong>. (Only the lower-priority periodic task misses its 7 ms
+deadline, finishing at 8.0 ms.)</p></li>
+<li><p>With <strong>preemption disabled</strong>, the brake job waits helplessly until
+<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">6</span> <span class="pre">ms</span></code>, <strong>misses its 4 ms safety deadline</strong>, and departs only at
+<strong>8.5 ms</strong> — nearly doubling end-to-end processing latency under the <em>exact
+same</em> CPU utilization!</p></li>
+</ul>
+</section>
+<section id="modeling-an-ecu-with-automotiveecu">
+<h3>Modeling an ECU with <code class="docutils literal notranslate"><span class="pre">AutomotiveEcu</span></code><a class="headerlink" href="#modeling-an-ecu-with-automotiveecu" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">AutomotiveEcu</span></code> (under <code class="docutils literal notranslate"><span class="pre">rodas.applications.automotive.gateway</span></code>) models a
+single-core fixed-priority ECU processor with full node lifecycle support
+(<code class="docutils literal notranslate"><span class="pre">Shutdown</span></code> and <code class="docutils literal notranslate"><span class="pre">Crash</span></code> cleanly abort in-flight jobs).
+Foreground packets enter on <code class="docutils literal notranslate"><span class="pre">in</span></code> and exit on <code class="docutils literal notranslate"><span class="pre">out</span></code> with all INET
+tags intact, while background jobs — triggered periodically (<code class="docutils literal notranslate"><span class="pre">period</span></code>), by
+packets on <code class="docutils literal notranslate"><span class="pre">backgroundIn</span></code>, or automatically by <code class="docutils literal notranslate"><span class="pre">linFrame</span></code> signals from
+a LIN cluster (<code class="docutils literal notranslate"><span class="pre">backgroundSignalSourceModule</span></code>) — consume CPU cycles
+without emitting foreground packets:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.gateway.ecu.executionTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">2ms</span>
+<span class="na">*.gateway.ecu.deadline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">4ms</span>
+<span class="na">*.gateway.ecu.priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span><span class="w">        </span><span class="c1"># smaller number = higher priority</span>
+<span class="na">*.gateway.ecu.preemptive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.gateway.ecu.outputTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0.5ms</span>
+<span class="na">*.gateway.ecu.capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">16</span>
+<span class="na">*.gateway.ecu.outputCapacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">16</span>
+
+<span class="c1"># Background periodic or LIN-driven body workload</span>
+<span class="na">*.gateway.ecu.backgroundExecutionTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">6ms</span>
+<span class="na">*.gateway.ecu.backgroundDeadline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">7ms</span>
+<span class="na">*.gateway.ecu.backgroundPriority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.gateway.ecu.period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10ms</span>
+</pre></div>
+</div>
+<p>Key observability signals include <code class="docutils literal notranslate"><span class="pre">ecuBusy</span></code> (CPU utilization),
+<code class="docutils literal notranslate"><span class="pre">ecuReleased</span></code>, <code class="docutils literal notranslate"><span class="pre">ecuPreempted</span></code>, <code class="docutils literal notranslate"><span class="pre">ecuCompleted</span></code>, <code class="docutils literal notranslate"><span class="pre">ecuSent</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ecuDeadlineMissed</span></code> (recorded at the due time while work continues),
+<code class="docutils literal notranslate"><span class="pre">ecuDropped</span></code> (input or output buffer overflow), <code class="docutils literal notranslate"><span class="pre">ecuAborted</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ecuResponseTime</span></code> (release to CPU completion), and <code class="docutils literal notranslate"><span class="pre">ecuLatency</span></code> (release to
+output departure).</p>
+</section>
+</section>
+<section id="signal-databases-and-industry-tooling-dbc-ldf-fibex">
+<span id="ug-sec-platform-databases"></span><h2>Signal Databases and Industry Tooling (DBC, LDF, FIBEX)<a class="headerlink" href="#signal-databases-and-industry-tooling-dbc-ldf-fibex" title="Link to this heading">¶</a></h2>
+<p>In production vehicles, engineers rarely hand-code raw hex payloads. Instead,
+entire vehicle networks are described in standardized machine-readable
+databases that map human-meaningful <strong>physical signals</strong> (like <code class="docutils literal notranslate"><span class="pre">VehicleSpeed</span></code>
+in km/h or <code class="docutils literal notranslate"><span class="pre">CoolantTemp</span></code> in °C) into packed raw bitfields inside wire frames:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{physical\_value} = \text{raw\_integer} \times \text{factor} + \text{offset}\]</div>
+</div>
+<p>Notice two crucial low-level details when packing signals onto wires:</p>
+<ul class="simple">
+<li><p><strong>Endianness (Bit Ordering)</strong>: Automotive databases mix <strong>Intel
+(little-endian)</strong> and <strong>Motorola (big-endian)</strong> bit numbering across
+multi-byte signals. For example, a 12-bit <code class="docutils literal notranslate"><span class="pre">VehicleSpeed</span> <span class="pre">=</span> <span class="pre">54.0</span> <span class="pre">km/h</span></code> with
+<code class="docutils literal notranslate"><span class="pre">factor</span> <span class="pre">=</span> <span class="pre">0.05</span></code> encodes to raw integer <code class="docutils literal notranslate"><span class="pre">1080</span> <span class="pre">=</span> <span class="pre">0x0438</span></code> — which lands in
+Bytes 0–1 as <code class="docutils literal notranslate"><span class="pre">[0x38,</span> <span class="pre">0x04]</span></code> in Intel order, but <code class="docutils literal notranslate"><span class="pre">[0x04,</span> <span class="pre">0x38]</span></code> in
+Motorola order! Swapping endianness is one of the most notorious real-world
+automotive integration bugs, turning a gentle speed into a nonsensical spike.</p></li>
+<li><p><strong>Unused bit padding</strong>: CAN frames conventionally pad unused bits with <code class="docutils literal notranslate"><span class="pre">0</span></code>,
+whereas LIN 2.2A fills unused bits in a frame with <code class="docutils literal notranslate"><span class="pre">1</span></code> (the recessive wire
+state).</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/automotive_signal_packing_and_gateway.png"><img alt="../_images/automotive_signal_packing_and_gateway.png" src="../_images/automotive_signal_packing_and_gateway.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): Physical-to-raw signal packing comparing Intel little-endian vs.
+Motorola big-endian byte layouts and CAN vs. LIN unused-bit fill rules.
+Bottom (B): Cross-bus <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> semantic mismatch between Ethernet
+FIFO packet queueing and FlexRay latest-value static buffer overwriting.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>INET includes three lightweight Python codecs under <code class="docutils literal notranslate"><span class="pre">python/inet/automotive/</span></code>
+that bridge industry database files directly into INET simulations:</p>
+<div class="table-wrapper colwidths-given docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Industry database helpers in <code class="docutils literal notranslate"><span class="pre">python/inet/automotive/</span></code></span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 16.0%" />
+<col style="width: 26.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p>Bus Target</p></th>
+<th class="head"><p>Helper Module</p></th>
+<th class="head"><p>What It Translates for INET</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>DBC</strong></p></td>
+<td><p>CAN / CAN FD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rodas.automotive.dbc</span></code></p></td>
+<td><p>Parses <code class="docutils literal notranslate"><span class="pre">BO_</span></code> / <code class="docutils literal notranslate"><span class="pre">SG_</span></code> messages (signed/unsigned, Intel/Motorola, linear scale/offset), encodes/decodes SocketCAN payloads, and generates <code class="docutils literal notranslate"><span class="pre">CanSignalApp</span></code> layouts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>LDF</strong></p></td>
+<td><p>LIN 2.2A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rodas.automotive.ldf</span></code></p></td>
+<td><p>Parses LIN Description File signals and frames, packing physical samples with LIN’s <code class="docutils literal notranslate"><span class="pre">1</span></code>-bit unused-bit fill convention for <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> / <code class="docutils literal notranslate"><span class="pre">LinBus</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FIBEX</strong></p></td>
+<td><p>FlexRay</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rodas.automotive.fibex</span></code></p></td>
+<td><p>Translates FIBEX output ports, frame triggerings, base cycles, cycle repetitions, and 11-bit header CRCs into <code class="docutils literal notranslate"><span class="pre">FlexRayClusterConfiguration</span></code> XML schedules.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">CanSignalApp</span></code>, you can feed time-varying physical dictionaries
+directly into <code class="docutils literal notranslate"><span class="pre">omnetpp.ini</span></code> (<code class="docutils literal notranslate"><span class="pre">signalLayout</span></code> + <code class="docutils literal notranslate"><span class="pre">signalUpdates</span></code>) and record
+decoded physical quantities automatically on receivers via
+<code class="docutils literal notranslate"><span class="pre">signalReceived&lt;FieldName&gt;</span></code> vectors!</p>
+</section>
+<section id="comparing-distributed-domain-and-zonal-vehicle-platforms-end-to-end">
+<span id="ug-sec-platform-comparison"></span><h2>Comparing Distributed, Domain, and Zonal Vehicle Platforms End-to-End<a class="headerlink" href="#comparing-distributed-domain-and-zonal-vehicle-platforms-end-to-end" title="Link to this heading">¶</a></h2>
+<p>Armed with every in-vehicle bus, gateway, ECU scheduler, ITS-G5 V2X stack, and
+SUMO traffic coupling, INET allows you to run <strong>controlled apples-to-apples
+experiments</strong> comparing all three major vehicle E/E architectures against the
+<em>exact same</em> driving incident:</p>
+<ul class="simple">
+<li><p><strong>Distributed layout</strong>: The rear car’s radio hands the warning over CAN
+directly to a local brake ECU (<code class="docutils literal notranslate"><span class="pre">BrakeCanApp</span></code> → <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> →
+<code class="docutils literal notranslate"><span class="pre">AutomotiveEcu</span></code> → <code class="docutils literal notranslate"><span class="pre">BrakeCommandSink</span></code> → SUMO).</p></li>
+<li><p><strong>Domain layout</strong>: The CAN command passes through a domain ECU and
+<code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> onto a cyclic 5 ms <strong>FlexRay</strong> slot 3 (plus a parallel
+Ethernet diagnostic mirror) before reaching <code class="docutils literal notranslate"><span class="pre">BrakeActuator</span></code>.</p></li>
+<li><p><strong>Zonal layout</strong>: A front-left zonal gateway forwards the CAN command over a
+100 Mbit/s Ethernet uplink to a <strong>Central Vehicle Computer</strong> (which also
+receives competing rear-zone <strong>LIN</strong> body telemetry via <code class="docutils literal notranslate"><span class="pre">LinTelemetry</span></code>
+and <code class="docutils literal notranslate"><span class="pre">VehicleCommandAdapter</span></code>), and dispatches the brake command through a
+time-aware <strong>IEEE 802.1Qbv</strong> Ethernet gate (optionally replicated on a
+redundant second link) to the front-right brake zone.</p></li>
+</ul>
+<p>To survive dropped packets, overlapping hazards, and FlexRay latest-value
+overwrites without losing state transitions, INET’s multi-event brake protocol
+encodes <strong>numbered 8-byte state snapshots</strong> (<code class="docutils literal notranslate"><span class="pre">serial</span></code>, <code class="docutils literal notranslate"><span class="pre">generationTimeMs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">remainingValidityMs</span></code>, and <code class="docutils literal notranslate"><span class="pre">deceleration</span></code>/withdrawal flag) so that any
+receiving actuator knows the exact current braking demand even if an earlier
+slot was missed or overwritten.</p>
+<div class="admonition-key-systems-insight-milliseconds-vs-traffic-step-boundaries admonition">
+<p class="admonition-title">Key Systems Insight: Milliseconds vs. Traffic Step Boundaries</p>
+<p>In a matched three-car highway braking scenario (100 ms SUMO traffic step),
+an emergency warning sent at <strong>810 ms</strong> reached the brake actuator in:</p>
+<ul class="simple">
+<li><p><strong>1.484 ms</strong> (Distributed)</p></li>
+<li><p><strong>1.507 ms</strong> (Zonal with 0.5 ms time-aware Ethernet gate)</p></li>
+<li><p><strong>2.146 ms</strong> (Domain over a 5 ms FlexRay cycle)</p></li>
+</ul>
+<p>All three layouts arrived well before the <strong>900 ms</strong> SUMO step, so all three
+showed their first deceleration at <strong>1.000 s</strong>. Yet shifting the exact same
+incident just 88 ms later to <strong>898 ms</strong> revealed a dramatic threshold: the
+Distributed (899.5 ms) and Zonal (899.5 ms) layouts still caught the 900 ms
+step (braking at <strong>1.000 s</strong>), whereas the Domain layout’s cyclic 5 ms
+FlexRay Slot 3 happened to fall <strong>4.146 ms</strong> after the incident at
+<strong>902.1 ms</strong> (2 ms more slot-phase waiting than at 810 ms!) — missing the
+900 ms boundary and delaying observed braking by a full <strong>100 ms</strong> to
+<strong>1.100 s</strong>! (See <a class="reference internal" href="ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a> for the full step-boundary quantization
+diagram.)</p>
+</div>
+</section>
+<section id="automotive-visualization-in-qtenv">
+<span id="ug-sec-platform-visualizers"></span><h2>Automotive Visualization in Qtenv<a class="headerlink" href="#automotive-visualization-in-qtenv" title="Link to this heading">¶</a></h2>
+<p>Debugging multi-bus and V2X interactions solely from text logs can be tedious.
+INET provides four specialized canvas visualizers designed specifically for
+automotive simulations (all configurable inside
+<code class="docutils literal notranslate"><span class="pre">IntegratedCanvasVisualizer</span></code> or <code class="docutils literal notranslate"><span class="pre">IntegratedMultiCanvasVisualizer</span></code>):</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code>: Draws a live compact status panel for
+<code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;CAN&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;LIN&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;FlexRay&quot;</span></code> — highlighting the most
+recent event category in orange and drawing an outline around the latest
+transmitting ECU or LIN header source directly on the 2D network canvas.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AutomotiveEventChainCanvasVisualizer</span></code>: Traces a single emergency brake
+command across packet boundaries — linking the originating ITS-G5 DENM
+packet tree to the numbered 8-byte CAN command, ECU job release/completion,
+gateway disposition, FlexRay actuator acceptance, parallel Ethernet monitor
+verification, and SUMO vehicle speed!</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ItsPacketExchangeCanvasVisualizer</span></code>: Preset compound visualizer drawing
+color-coded curved delivery arcs and live counters for <strong>CAM</strong> (teal),
+<strong>DENM</strong> (orange), and optionally <strong>MAPEM</strong> (blue) and <strong>SPATEM</strong> (purple),
+maintaining separate histories so frequent 10 Hz CAMs never hide a rare
+safety-critical DENM.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PacketExchangeCanvasVisualizer</span></code>: Generic application-level exchange
+visualizer usable for SOME/IP UDP discovery/RPC exchanges or any custom
+<code class="docutils literal notranslate"><span class="pre">startSignal</span></code> / <code class="docutils literal notranslate"><span class="pre">endSignal</span></code> pair carrying an INET <code class="docutils literal notranslate"><span class="pre">Packet</span></code>.</p></li>
+</ol>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable live CAN bus status panel on IntegratedCanvasVisualizer</span>
+<span class="na">*.visualizer.automotiveBusVisualizer.typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AutomotiveBusCanvasVisualizer"</span>
+<span class="na">*.visualizer.automotiveBusVisualizer.displayBus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.visualizer.automotiveBusVisualizer.busType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CAN"</span>
+
+<span class="c1"># Enable ITS-G5 Facilities arcs (CAM, DENM, plus intersection MAPEM/SPATEM)</span>
+<span class="na">*.visualizer.packetExchangeVisualizer.typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ItsPacketExchangeCanvasVisualizer"</span>
+<span class="na">*.visualizer.packetExchangeVisualizer.displayExchanges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.visualizer.packetExchangeVisualizer.displayIntersectionMessages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.visualizer.packetExchangeVisualizer.displayDelays</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+</pre></div>
+</div>
+</section>
+<section id="where-to-go-next">
+<span id="ug-sec-platform-next"></span><h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<div class="admonition-chapter-check-make-sure-you-can-explain admonition">
+<p class="admonition-title">Chapter Check — Make Sure You Can Explain</p>
+<ol class="arabic simple">
+<li><p>Why does bridging an event-driven CAN burst to a cyclic FlexRay static
+slot lose intermediate updates (while repeating the last value during a
+CAN outage), whereas bridging the same burst to Ethernet preserves every
+packet?</p></li>
+<li><p>Why can two ECU schedules with the <strong>exact same 8 ms CPU utilization</strong>
+produce opposite safety outcomes (meeting vs. missing a 4 ms brake
+deadline) depending solely on <strong>preemption</strong>?</p></li>
+<li><p>Why do Intel vs. Motorola bit ordering and CAN <code class="docutils literal notranslate"><span class="pre">0</span></code>-fill vs. LIN
+<code class="docutils literal notranslate"><span class="pre">1</span></code>-fill matter when packing physical signals via DBC/LDF databases?</p></li>
+</ol>
+</div>
+<p>We have now mastered the entire network <em>inside</em> the vehicle — from a 19.2 kbps
+door wire to a central zonal computer. Next, we step <em>outside</em> the vehicle’s
+metal shell to explore <strong>Vehicular (V2X) Wireless Communications</strong>: how cars
+talk to each other and to traffic lights at highway speeds over 5.9 GHz radio
+in <a class="reference internal" href="ch-its-g5.html"><span class="doc">ETSI ITS-G5 Vehicular Networking</span></a>, and how those packets couple bidirectionally with live
+microscopic road traffic in <a class="reference internal" href="ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-sumo.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Traffic Co-Simulation with Eclipse SUMO</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-someip.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">SOME/IP Service-Oriented Middleware</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a><ul>
+<li><a class="reference internal" href="#cross-bus-automotive-gateways">Cross-Bus Automotive Gateways</a><ul>
+<li><a class="reference internal" href="#why-gateways-are-not-transparent-wires">Why Gateways Are Not Transparent Wires</a></li>
+<li><a class="reference internal" href="#inet-s-cangateway-module">INET’s <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> Module</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#real-time-ecu-scheduling-theory-and-modeling">Real-Time ECU Scheduling Theory and Modeling</a><ul>
+<li><a class="reference internal" href="#why-network-latency-is-only-half-the-story">Why Network Latency Is Only Half the Story</a></li>
+<li><a class="reference internal" href="#modeling-an-ecu-with-automotiveecu">Modeling an ECU with <code class="docutils literal notranslate"><span class="pre">AutomotiveEcu</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#signal-databases-and-industry-tooling-dbc-ldf-fibex">Signal Databases and Industry Tooling (DBC, LDF, FIBEX)</a></li>
+<li><a class="reference internal" href="#comparing-distributed-domain-and-zonal-vehicle-platforms-end-to-end">Comparing Distributed, Domain, and Zonal Vehicle Platforms End-to-End</a></li>
+<li><a class="reference internal" href="#automotive-visualization-in-qtenv">Automotive Visualization in Qtenv</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

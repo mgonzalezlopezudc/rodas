@@ -1,0 +1,912 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Local Interconnect Network (LIN)" href="ch-lin.html"><link rel="prev" title="Automotive and Vehicular Communications" href="ch-automotive-overview.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Controller Area Network (CAN) and ISO-TP - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-can.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="controller-area-network-can-and-iso-tp">
+<span id="ug-cha-can"></span><h1>Controller Area Network (CAN) and ISO-TP<a class="headerlink" href="#controller-area-network-can-and-iso-tp" title="Link to this heading">¶</a></h1>
+<p>If LIN is the nervous system’s fingertips (cheap, slow, polled), then the
+<strong>Controller Area Network (CAN)</strong> is the workhorse backbone that transformed
+automotive engineering in the late 1980s. Before CAN, adding a new feature to
+a car meant stringing dedicated point-to-point copper wires between every pair
+of ECUs. Robert Bosch GmbH solved that wiring explosion with a deceptively
+brilliant idea: connect every ECU to a single <strong>differential twisted pair</strong>
+where messages are addressed by <strong>what they mean</strong> (not who sent them), and
+let the physical voltages themselves resolve simultaneous transmissions
+<em>without destroying a single bit of the winning frame</em>.</p>
+<p>Today, ISO 11898-1:2024 spans three backward-aware generations — <strong>Classical
+CAN</strong>, <strong>CAN FD</strong>, and <strong>CAN XL</strong> — paired with <strong>ISO-TP (ISO 15765-2)</strong> for
+multi-kilobyte diagnostics. This chapter explains the communication theory
+behind CAN’s physical bus, bitwise arbitration, bit-stuffing jitter, fault
+confinement, and diagnostic transport, and shows how to build and analyze CAN
+networks in INET. For C++ internals, state machines, and extension hooks, see
+<a class="reference internal" href="../developers-guide/ch-can.html"><span class="doc">CAN and ISO-TP Architecture</span></a>.</p>
+<section id="theoretical-foundations-of-can">
+<span id="ug-sec-can-theory"></span><h2>Theoretical Foundations of CAN<a class="headerlink" href="#theoretical-foundations-of-can" title="Link to this heading">¶</a></h2>
+<section id="content-based-broadcast-addressing">
+<h3>Content-Based Broadcast Addressing<a class="headerlink" href="#content-based-broadcast-addressing" title="Link to this heading">¶</a></h3>
+<p>In Ethernet or IP networks, every packet carries a <em>source address</em> and a
+<em>destination address</em>. CAN takes the opposite approach: <strong>message-oriented
+broadcast addressing</strong>. Every frame carries a <strong>CAN Identifier (ID)</strong> that
+describes the <em>content</em> of the data — for instance, <code class="docutils literal notranslate"><span class="pre">0x080</span></code> might mean
+<em>“wheel brake pressure”</em> and <code class="docutils literal notranslate"><span class="pre">0x100</span></code> might mean <em>“engine RPM”</em>.</p>
+<p>When the Brake ECU transmits <code class="docutils literal notranslate"><span class="pre">0x080</span></code>, every other ECU on the bus receives
+the electrical signal simultaneously. Each receiving controller runs a fast
+hardware <strong>acceptance filter</strong> against the ID and keeps only the messages its
+application cares about. Adding a new telemetry logger or stability controller
+requires <strong>zero changes</strong> to existing senders — the new node simply plugs into
+the twisted pair and subscribes to the relevant IDs.</p>
+</section>
+<section id="wired-and-physics-and-non-destructive-csma-cr-arbitration">
+<h3>Wired-AND Physics and Non-Destructive CSMA/CR Arbitration<a class="headerlink" href="#wired-and-physics-and-non-destructive-csma-cr-arbitration" title="Link to this heading">¶</a></h3>
+<p>Standard half-duplex Ethernet (CSMA/CD) suffers a painful flaw under load: if
+two nodes transmit at the same instant, their voltages collide into garbage,
+both frames are destroyed, and both nodes back off randomly. CAN eliminates
+collision loss altogether through <strong>Carrier Sense Multiple Access with
+Collision Resolution (CSMA/CR)</strong>.</p>
+<p>Physically, a CAN bus is a twisted pair (<code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code>) terminated at
+both ends with <strong>120 Ω</strong> resistors to suppress reflections. Differential
+signaling cancels external electromagnetic noise because interference induces
+nearly identical voltages on both wires while the receiver reads only their
+difference <span class="math notranslate nohighlight">\(V_{\text{diff}} = V_{\text{CAN\_H}} - V_{\text{CAN\_L}}\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Recessive bit (logic ``1``)</strong>: Transceivers release the bus; resistors hold
+<code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> together (<span class="math notranslate nohighlight">\(V_{\text{diff}} \approx 0\text{ V}\)</span>).</p></li>
+<li><p><strong>Dominant bit (logic ``0``)</strong>: Any transceiver actively drives <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code>
+high (~3.5 V) and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> low (~1.5 V), creating
+<span class="math notranslate nohighlight">\(V_{\text{diff}} \approx 2\text{ V}\)</span>.</p></li>
+</ul>
+<p>Because any single dominant driver overrides any number of recessive nodes, the
+bus behaves electrically as a <strong>wired-AND</strong> gate: <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">AND</span> <span class="pre">1</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+<p>Now watch what happens when three ECUs start transmitting simultaneously on an
+idle bus (starting with a dominant Start-of-Frame bit <code class="docutils literal notranslate"><span class="pre">SOF</span> <span class="pre">=</span> <span class="pre">0</span></code>), sending
+their 11-bit CAN IDs <strong>most-significant bit (MSB) first</strong> while continuously
+monitoring the actual voltage on the wire:</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/can_arbitration_and_generations.png"><img alt="../_images/can_arbitration_and_generations.png" src="../_images/can_arbitration_and_generations.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): Step-by-step CSMA/CR bitwise arbitration duel among Brake
+(<code class="docutils literal notranslate"><span class="pre">0x080</span></code>), Powertrain (<code class="docutils literal notranslate"><span class="pre">0x100</span></code>), and Body (<code class="docutils literal notranslate"><span class="pre">0x200</span></code>) ECUs. Bottom (B):
+Evolution of frame structure and bitrates from Classical CAN to CAN FD and
+CAN XL.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>At bit <strong>ID9</strong>, the Body ECU (<code class="docutils literal notranslate"><span class="pre">0x200</span></code> = <code class="docutils literal notranslate"><span class="pre">010</span> <span class="pre">0000</span> <span class="pre">0000</span></code>) tries to send a
+recessive <code class="docutils literal notranslate"><span class="pre">1</span></code>, while Brake and Powertrain drive a dominant <code class="docutils literal notranslate"><span class="pre">0</span></code>. Body
+reads back <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">≠</span> <span class="pre">1</span></code>, realizes a higher-priority message is on the wire, and
+<strong>immediately withdraws into receive mode</strong>.</p></li>
+<li><p>At bit <strong>ID8</strong>, the Powertrain ECU (<code class="docutils literal notranslate"><span class="pre">0x100</span></code> = <code class="docutils literal notranslate"><span class="pre">001</span> <span class="pre">0000</span> <span class="pre">0000</span></code>) sends
+<code class="docutils literal notranslate"><span class="pre">1</span></code> while Brake sends <code class="docutils literal notranslate"><span class="pre">0</span></code>. Powertrain reads back <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">≠</span> <span class="pre">1</span></code> and withdraws.</p></li>
+<li><p>The Brake ECU (<code class="docutils literal notranslate"><span class="pre">0x080</span></code> = <code class="docutils literal notranslate"><span class="pre">000</span> <span class="pre">1000</span> <span class="pre">0000</span></code>) never even notices the
+contention! Its bits were never corrupted, zero airtime was wasted, and the
+losing nodes automatically re-arbitrate once the current frame finishes.</p></li>
+</ul>
+<p><strong>Two crucial consequences follow immediately:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Numerically smaller CAN ID = higher priority</strong> (because leading <code class="docutils literal notranslate"><span class="pre">0</span></code>
+bits are dominant). Safety-critical messages are always assigned the lowest
+IDs.</p></li>
+<li><p><strong>Arbitration requires propagation round-trip within one bit time</strong>: Every
+node must see every other node’s bit before the <strong>Sample Point</strong> of that
+same bit. Internally, every CAN controller divides one bit time into
+integer <strong>Time Quanta (TQ)</strong> partitioned into four segments —
+<strong>Sync_Seg</strong> (1 TQ for edge synchronization), <strong>Prop_Seg</strong> (compensating for
+two-way wire propagation delay <span class="math notranslate nohighlight">\(2\tau_{\text{prop}}\)</span> plus transceiver
+delays), <strong>Phase_Seg1</strong>, and <strong>Phase_Seg2</strong> (which can stretch or shrink by
+the Synchronization Jump Width <code class="docutils literal notranslate"><span class="pre">SJW</span></code> to track clock drift, placing the
+Sample Point around 75–87.5% of the bit). Because copper propagates signals
+at roughly <strong>5 ns/m</strong>, at <strong>1 Mbit/s</strong> (1 µs bit time) the maximum bus
+length is capped at <strong>~40 meters</strong> (~100 m at 500 kbit/s) — you simply
+cannot beat the speed of light on copper!</p></li>
+</ol>
+</section>
+<section id="bit-stuffing-clock-recovery-and-payload-dependent-jitter">
+<h3>Bit-Stuffing, Clock Recovery, and Payload-Dependent Jitter<a class="headerlink" href="#bit-stuffing-clock-recovery-and-payload-dependent-jitter" title="Link to this heading">¶</a></h3>
+<p>CAN has no separate clock wire; receivers synchronize their internal bit-timing
+state machines to the signal edges on the bus. What if a payload contains
+64 consecutive zeros? Without edges, receivers’ clocks would drift apart and
+miscount the bits.</p>
+<p>Classical CAN and CAN FD solve this using <strong>dynamic bit-stuffing</strong>: whenever a
+transmitter emits <strong>5 identical consecutive bits</strong> (<code class="docutils literal notranslate"><span class="pre">00000</span></code> or <code class="docutils literal notranslate"><span class="pre">11111</span></code>) in
+the arbitration, control, or data fields, it automatically inserts one
+complementary <strong>stuff bit</strong> (which receivers strip back out).</p>
+<p>Notice the subtle real-time side effect: <strong>the exact wire duration of a frame
+now depends on its payload bytes!</strong> At 500 kbit/s, an 8-byte Classical CAN
+frame carrying <code class="docutils literal notranslate"><span class="pre">0x00</span> <span class="pre">0x00</span> <span class="pre">...</span></code> can expand to <strong>135 bits (270 µs)</strong> due to
+worst-case stuffing, whereas the <em>exact same</em> 8-byte frame carrying alternating
+bits <code class="docutils literal notranslate"><span class="pre">0xAA</span> <span class="pre">0xAA</span> <span class="pre">...</span></code> takes only <strong>111 bits (222 µs)</strong> — a <strong>48 µs (~22%)
+swing</strong> caused purely by the data values! That content-dependent duration
+change is a classic source of <strong>jitter</strong> in CAN real-time response-time
+analysis — and it is one of the exact reasons <strong>CAN XL</strong> replaced dynamic
+stuffing with <strong>fixed stuff bits</strong> (inserted at regular 10-bit intervals
+regardless of payload content), achieving <strong>zero payload-dependent jitter</strong>.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/can_bit_timing_and_stuffing.png"><img alt="../_images/can_bit_timing_and_stuffing.png" src="../_images/can_bit_timing_and_stuffing.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Physical-layer foundations of CAN: (A) differential <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code>/<code class="docutils literal notranslate"><span class="pre">CAN_L</span></code>
+canceling common-mode EMI spikes, (B) the four bit-timing segments linking
+cable propagation delay to the 1 Mbit/s length limit, and (C) dynamic
+bit-stuffing jitter (<code class="docutils literal notranslate"><span class="pre">0x00</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0xAA</span></code>) eliminated by CAN XL fixed
+stuffing.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="evolution-of-can-generations-classical-can-can-fd-and-can-xl">
+<span id="ug-sec-can-generations"></span><h2>Evolution of CAN Generations: Classical CAN, CAN FD, and CAN XL<a class="headerlink" href="#evolution-of-can-generations-classical-can-can-fd-and-can-xl" title="Link to this heading">¶</a></h2>
+<p>As vehicles grew more data-hungry, ISO 11898-1 evolved in three steps while
+preserving the core wired-AND arbitration concept:</p>
+<ol class="arabic simple">
+<li><p><strong>Classical CAN (1986 / ISO 11898-1)</strong>: Single nominal bitrate (typically
+125–500 kbit/s, up to 1 Mbit/s), <strong>0–8 byte</strong> payloads, 11-bit Base
+(<code class="docutils literal notranslate"><span class="pre">cbff</span></code>) or 29-bit Extended (<code class="docutils literal notranslate"><span class="pre">ceff</span></code>) identifiers, and Remote
+Transmission Request (<strong>RTR</strong>) frames for on-demand polling. Practical
+goodput tops out around ~280 kbit/s at 500 kbit/s nominal rate.</p></li>
+<li><p><strong>CAN FD — Flexible Data-Rate (2012)</strong>: Realizes that the speed-of-light
+propagation constraint <em>only applies during arbitration</em> (when multiple ECUs
+talk simultaneously). Once a single winner controls the bus, CAN FD sets the
+<strong>Bit Rate Switch (BRS)</strong> bit and shifts gears to a faster <strong>data-phase
+bitrate</strong> (typically <strong>2–5 Mbit/s</strong>, up to 8 Mbit/s) while expanding
+payloads up to <strong>64 bytes</strong> (via a non-linear Data Length Code: 0–8, 12, 16,
+20, 24, 32, 48, 64 B). It also adds the <strong>Error State Indicator (ESI)</strong> flag
+and fixed stuff bits inside its stronger 17-/21-bit CRC.</p></li>
+<li><p><strong>CAN XL — Extended Data-Field Length (ISO 11898-1:2024)</strong>: Bridges the gap
+toward Automotive Ethernet with <strong>1–2048 byte</strong> payloads (big enough to
+tunnel an entire 1500-byte Ethernet/IP packet!) at <strong>10–20 Mbit/s</strong> in the
+data phase. Crucially, CAN XL cleanly <strong>separates priority from
+addressing</strong>: the 11-bit ID controls <em>priority only</em>, while an 8-bit Service
+Data Unit Type (<strong>SDT</strong>), an 8-bit Virtual CAN Network ID (<strong>VCID</strong> for up
+to 256 logical virtual buses on one wire), and a 32-bit Acceptance Field
+(<strong>AF</strong>) handle addressing and higher-layer multiplexing. Protected by a
+13-bit Preamble CRC and 32-bit Frame CRC with <strong>fixed stuff bits only</strong>.</p></li>
+</ol>
+<div class="table-wrapper colwidths-given docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Comparison of supported CAN frame formats in INET</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 14.0%" />
+<col style="width: 14.0%" />
+<col style="width: 22.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">frameFormat</span></code></p></th>
+<th class="head"><p>Payload</p></th>
+<th class="head"><p>Bitrate</p></th>
+<th class="head"><p>Key capabilities</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Classical CAN</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;cbff&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ceff&quot;</span></code></p></td>
+<td><p>0–8 B</p></td>
+<td><p>Single (<code class="docutils literal notranslate"><span class="pre">nominalBitrate</span></code>)</p></td>
+<td><p>11-bit or 29-bit ID, Remote Frames (<code class="docutils literal notranslate"><span class="pre">RTR</span></code>), dynamic 5-bit stuffing</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN FD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;fbff&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;feff&quot;</span></code></p></td>
+<td><p>0–64 B</p></td>
+<td><p>Dual with <code class="docutils literal notranslate"><span class="pre">brs</span></code> (<code class="docutils literal notranslate"><span class="pre">fdDataBitrate</span></code>)</p></td>
+<td><p>Non-linear DLC, Error State Indicator (<code class="docutils literal notranslate"><span class="pre">ESI</span></code>), dynamic data + fixed CRC stuffing</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN XL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;xl&quot;</span></code></p></td>
+<td><p>1–2048 B</p></td>
+<td><p>Dual (<code class="docutils literal notranslate"><span class="pre">xlDataBitrate</span></code>)</p></td>
+<td><p>11-bit Priority ID, 8-bit <code class="docutils literal notranslate"><span class="pre">VCID</span></code>, <code class="docutils literal notranslate"><span class="pre">SDT</span></code>, 32-bit <code class="docutils literal notranslate"><span class="pre">AF</span></code>, fixed stuffing only (zero payload jitter)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/can_frame_and_j1939.png"><img alt="../_images/can_frame_and_j1939.png" src="../_images/can_frame_and_j1939.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): Wire-level CAN FD dual-bitrate frame anatomy (showing where <code class="docutils literal notranslate"><span class="pre">BRS</span></code>
+shifts up to the fast data phase and how a 6-dominant-bit Active Error Flag
+aborts a corrupted frame mid-flight). Bottom (B): How heavy vehicles pack
+Priority, 18-bit PGN, and Source Address into a 29-bit SAE J1939 Extended
+CAN ID.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="inet-s-can-and-iso-tp-architecture">
+<span id="ug-sec-can-overview"></span><h2>INET’s CAN and ISO-TP Architecture<a class="headerlink" href="#inet-s-can-and-iso-tp-architecture" title="Link to this heading">¶</a></h2>
+<p>INET’s CAN model implements ISO 11898-1:2024 link-layer and physical-layer
+semantics at <strong>event-driven frame granularity</strong> — avoiding the huge CPU cost of
+simulating individual bit transitions while still computing exact MSB-first
+CSMA/CR arbitration priority, exact bitstream stuffing and CRC durations,
+dual-bitrate timing, and full ISO 11898-1 error confinement. The companion
+ISO-TP module implements ISO 15765-2:2024 segmentation, reassembly, and flow
+control over Classical CAN, CAN FD, and CAN XL.</p>
+<p>Both the <code class="docutils literal notranslate"><span class="pre">Can</span></code> and <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> project features are enabled by default. Key
+modules include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CanNode</span></code>: an ECU compound node combining applications (<code class="docutils literal notranslate"><span class="pre">CanApp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CanSignalApp</span></code>, <code class="docutils literal notranslate"><span class="pre">CanDataApp</span></code>, <code class="docutils literal notranslate"><span class="pre">J1939App</span></code>,
+<code class="docutils literal notranslate"><span class="pre">UdsReadDataApp</span></code>), an optional <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> transport layer, one or more
+<code class="docutils literal notranslate"><span class="pre">CanInterface</span></code> modules, and optional SocketCAN <code class="docutils literal notranslate"><span class="pre">PcapRecorder</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanInterface</span></code>: a CAN network interface containing a priority-ordered TX
+queue (<code class="docutils literal notranslate"><span class="pre">PacketQueue</span></code> with <code class="docutils literal notranslate"><span class="pre">CanIdPacketComparator</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">CanLatestValueQueue</span></code>), <code class="docutils literal notranslate"><span class="pre">CanMac</span></code>, and <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanMac</span></code>: implements CSMA/CR bidding and retransmission, hardware
+acceptance filtering, one-shot mode, and ISO 11898-1 error confinement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>: computes exact or analytical frame durations (including
+bit-stuffing), models dual-bitrate data phases, optional bit-timing checks,
+and configurable fault/overload injection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanBus</span></code>: models the shared wired-AND medium, resolving arbitration
+contention, collisions, error/overload frames, and interframe space (IFS).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IsoTp</span></code>: segments and reassembles payloads up to 65,535 bytes using
+Single, First, Consecutive, and Flow Control frames.</p></li>
+</ul>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/can_architecture.png"><img alt="../_images/can_architecture.png" src="../_images/can_architecture.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Structure of an INET <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> connected alongside peer ECUs, a
+diagnostic tester, and a bus sniffer on a shared wired-AND <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="building-a-can-bus-network">
+<span id="ug-sec-can-topology"></span><h2>Building a CAN Bus Network<a class="headerlink" href="#building-a-can-bus-network" title="Link to this heading">¶</a></h2>
+<p>Connect any number of <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> instances to a single <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> module
+through their <code class="docutils literal notranslate"><span class="pre">cang</span></code> and <code class="docutils literal notranslate"><span class="pre">port</span></code> gates:</p>
+<div class="highlight-ned notranslate"><div class="highlight"><pre><span></span>network SimpleCanBus
+{
+    submodules:
+        bus: CanBus;
+        brakeEcu: CanNode {
+            @display("p=120,80;i=automotive/realistic/ecu");
+        }
+        powertrainEcu: CanNode {
+            @display("p=320,80;i=automotive/realistic/ecu");
+        }
+    connections:
+        brakeEcu.cang[0] &lt;--&gt; bus.port++;
+        powertrainEcu.cang[0] &lt;--&gt; bus.port++;
+}
+</pre></div>
+</div>
+<p>Configure bus and transceiver bitrates, frame format, and application traffic
+in <code class="docutils literal notranslate"><span class="pre">omnetpp.ini</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.bus.nominalBitrate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">500kbps</span>
+<span class="na">*.ecu*.can[0].bitrate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">500kbps</span>
+<span class="na">*.ecu*.can[0].phy.fdDataBitrate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">2Mbps</span>
+
+<span class="na">*.ecu1.numApps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.ecu1.app[0].frameFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fbff"</span>
+<span class="na">*.ecu1.app[0].canId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x110</span>
+<span class="na">*.ecu1.app[0].brs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.ecu1.app[0].payloadLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">64B</span>
+<span class="na">*.ecu1.app[0].sendInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10ms</span>
+</pre></div>
+</div>
+</section>
+<section id="priority-arbitration-non-preemptive-blocking-and-bit-stuffing">
+<span id="ug-sec-can-arbitration"></span><h2>Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing<a class="headerlink" href="#priority-arbitration-non-preemptive-blocking-and-bit-stuffing" title="Link to this heading">¶</a></h2>
+<p>Both the transmit queue (<code class="docutils literal notranslate"><span class="pre">PacketQueue</span></code> using <code class="docutils literal notranslate"><span class="pre">CanIdPacketComparator</span></code>)
+and <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> compare exact MSB-first on-wire arbitration bit sequences,
+where dominant <code class="docutils literal notranslate"><span class="pre">0</span></code> beats recessive <code class="docutils literal notranslate"><span class="pre">1</span></code>. For the exact same 11-bit base
+identifier, wire-level control bits produce the deterministic precedence order:
+<strong>Classical Data &gt; CAN FD &gt; CAN XL &gt; Classical Remote (``RTR``) &gt; Extended ID
+(``IDE = 1``)</strong>.</p>
+<p><strong>Non-preemptive blocking and real-time Response-Time Analysis (RTA)</strong>: Once
+any ECU wins arbitration and enters its data phase, transmission is
+<strong>non-preemptive</strong> — even if an urgent Brake frame arrives 1 µs later, it must
+wait for the currently transmitting lower-priority frame (plus the 3-bit
+intermission) to finish before contending in the next arbitration round. In
+classic CAN schedulability theory (Tindell / Davis), the worst-case response
+time <span class="math notranslate nohighlight">\(R_i\)</span> of message <span class="math notranslate nohighlight">\(i\)</span> is the sum of three intuitive terms:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[R_i = B_i + \sum_{j \in \text{hp}(i)} \left\lceil \frac{w_i + \tau_{\text{bit}}}{T_j} \right\rceil C_j + C_i\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(B_i = \max_{k \in \text{lp}(i)} C_k\)</span> is the <strong>blocking time</strong> of
+the single longest lower-priority frame on the bus, the sum captures
+<strong>interference</strong> from all higher-priority periodic frames <span class="math notranslate nohighlight">\(\text{hp}(i)\)</span>,
+and <span class="math notranslate nohighlight">\(C_i\)</span> is the frame’s own worst-case wire duration.</p>
+<div class="admonition-worked-blocking-insight-mixing-classical-can-and-2048-byte-can-xl admonition">
+<p class="admonition-title">Worked Blocking Insight: Mixing Classical CAN and 2048-Byte CAN XL</p>
+<p>On a 500 kbit/s Classical CAN bus, the longest 8-byte lower-priority frame
+adds at most <span class="math notranslate nohighlight">\(B_i \approx 270\text{ }\mu\text{s}\)</span> of blocking to the
+highest-priority Brake frame. Now place a single <strong>2,048-byte CAN XL</strong> frame
+onto that same shared wire: even at a 10 Mbit/s data bitrate, its ~18,000
+stuffed data bits still hold the wire for <strong>~1.8 ms</strong>! That is why CAN XL
+data bitrates of 10–20 Mbit/s (or dedicated backbone buses) are essential
+whenever large payloads coexist with tight 1–5 ms control loops.</p>
+</div>
+<p><strong>Latest-value mailboxes vs. FIFO/priority queues</strong>: Real automotive ECUs
+often use fixed hardware transmit mailboxes where a newer sensor reading simply
+<em>overwrites</em> an older unsent reading of the same CAN ID instead of piling up
+stale backlog. Replace the interface queue with <code class="docutils literal notranslate"><span class="pre">CanLatestValueQueue</span></code> to
+model mailbox semantics:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.ecu*.can[0].queue.typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CanLatestValueQueue"</span>
+</pre></div>
+</div>
+<p><strong>Controlling bit-stuffing and timing checks</strong>: <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">stuffingMode</span></code> lets you switch cleanly between:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;exact&quot;</span></code>: builds the true bitstream, computes the exact CRC, and counts
+every dynamic and fixed stuff bit (captures real payload-dependent jitter).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;average&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;worst-case&quot;</span></code>: fast analytical estimates useful for
+bounding studies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>: omits dynamic stuff bits while retaining mandatory fixed stuff
+bits.</p></li>
+</ul>
+<p>Optional analytical timing validation (time quanta, sample point, oscillator
+tolerance, and propagation delay) can be enabled via
+<code class="docutils literal notranslate"><span class="pre">enableBitTimingCheck</span></code> on <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> and
+<code class="docutils literal notranslate"><span class="pre">enablePropagationDelay</span></code> on <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.</p>
+</section>
+<section id="hardware-acceptance-filtering-rtr-and-one-shot-mode">
+<span id="ug-sec-can-filtering"></span><h2>Hardware Acceptance Filtering, RTR, and One-Shot Mode<a class="headerlink" href="#hardware-acceptance-filtering-rtr-and-one-shot-mode" title="Link to this heading">¶</a></h2>
+<p>Each <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> implements hardware acceptance filtering via
+<code class="docutils literal notranslate"><span class="pre">acceptanceFilter</span></code> (comma- or semicolon-separated rules; empty means
+promiscuous):</p>
+<ul class="simple">
+<li><p>Classical and CAN FD rules use <code class="docutils literal notranslate"><span class="pre">id/mask</span></code> (omitting <code class="docutils literal notranslate"><span class="pre">/mask</span></code> implies an
+exact match; <code class="docutils literal notranslate"><span class="pre">1</span></code> bits in the mask must match).</p></li>
+<li><p>CAN XL rules extend this with Virtual Channel ID and Acceptance Field masks:
+<code class="docutils literal notranslate"><span class="pre">id/mask&#64;vcid/vcidMask:af/afMask</span></code>.</p></li>
+</ul>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.ecu2.can[0].mac.acceptanceFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0x110/0x7FF, 0x200/0x7F0"</span>
+<span class="na">*.ecu3.can[0].mac.acceptanceFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0x100/0x7FF@0x02/0xFF:0x00001000/0xFFFFFFFF"</span>
+</pre></div>
+</div>
+<p>For Classical CAN on-demand polling, set <code class="docutils literal notranslate"><span class="pre">rtr</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> on the
+requesting <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> and <code class="docutils literal notranslate"><span class="pre">autoReplyRtr</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> on the responding
+<code class="docutils literal notranslate"><span class="pre">CanApp</span></code>. Normally, a CAN controller retries indefinitely after
+transmission or ACK errors; in time-sensitive or diagnostic scenarios where
+stale retries are unwanted, set <code class="docutils literal notranslate"><span class="pre">oneShotMode</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> on <code class="docutils literal notranslate"><span class="pre">CanMac</span></code>
+(note: one-shot suppresses error retries while still re-arbitrating after a
+normal arbitration loss).</p>
+</section>
+<section id="error-detection-fault-confinement-and-fault-injection">
+<span id="ug-sec-can-errors"></span><h2>Error Detection, Fault Confinement, and Fault Injection<a class="headerlink" href="#error-detection-fault-confinement-and-fault-injection" title="Link to this heading">¶</a></h2>
+<p>Because every ECU listens to the bus simultaneously, CAN achieves remarkably
+strong error detection through five complementary mechanisms: <strong>bit
+monitoring</strong> (sender checks every bit it drives), <strong>bit-stuffing rule check</strong>
+(6 identical bits in a row is a violation), <strong>CRC verification</strong>, <strong>frame form
+check</strong> (fixed delimiters must be recessive), and <strong>ACK slot check</strong> (at least
+one healthy receiver must pull the ACK slot dominant — which is also why a lone
+CAN node wired to nothing on a lab bench sees continuous ACK errors and climbs
+to Error Passive, though ISO 11898-1 explicitly exempts ACK errors while Error
+Passive from incrementing <code class="docutils literal notranslate"><span class="pre">TEC</span></code> into Bus-Off!).</p>
+<p>When an ECU detects an error, it immediately aborts the corrupted frame by
+driving an <strong>Error Flag</strong> onto the bus so no node accepts bad data. Yet this
+creates an obvious hazard: what if a single broken transceiver constantly
+misreads the wire and blasts Error Flags forever?</p>
+<p>ISO 11898-1 solves this through <strong>Fault Confinement</strong> (Clause 8.1.4). Every
+<code class="docutils literal notranslate"><span class="pre">CanMac</span></code> maintains a <strong>Transmit Error Counter (``TEC``)</strong> and <strong>Receive
+Error Counter (``REC``)</strong> with asymmetric weights (<strong>+8</strong> on TX error vs <strong>−1</strong>
+on TX success; <strong>+1</strong> on RX error vs <strong>−1</strong> on RX success). A node with a
+persistent local fault rapidly climbs from <strong>Error Active</strong> to <strong>Error
+Passive</strong> (where its passive recessive flags can no longer disrupt healthy
+peers!) and finally to <strong>Bus-Off</strong> (<code class="docutils literal notranslate"><span class="pre">TEC</span> <span class="pre">&gt;</span> <span class="pre">255</span></code>), completely disconnecting
+itself from the wire after just 32 consecutive failures:</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/can_error_states.png"><img alt="../_images/can_error_states.png" src="../_images/can_error_states.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">ISO 11898-1 fault confinement state machine tracked by <code class="docutils literal notranslate"><span class="pre">CanMac</span></code>,
+showing how asymmetric error counters quarantine a faulty ECU before it can
+cripple healthy peers.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>In INET, you can inject bit, stuff, CRC, form, and ACK faults directly through
+<code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> using <code class="docutils literal notranslate"><span class="pre">frameErrorRate</span></code>, <code class="docutils literal notranslate"><span class="pre">faultModel</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;ber&quot;</span></code> or
+Gilbert-Elliott <code class="docutils literal notranslate"><span class="pre">&quot;burst&quot;</span></code>), or deterministic schedules
+(<code class="docutils literal notranslate"><span class="pre">errorFrameSchedule</span></code>, <code class="docutils literal notranslate"><span class="pre">rxErrorFrameSchedule</span></code>,
+<code class="docutils literal notranslate"><span class="pre">overloadFrameSchedule</span></code>).</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/can_error_confinement_chart.png"><img alt="../_images/can_error_confinement_chart.png" src="../_images/can_error_confinement_chart.png" style="width: 88%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Measured <code class="docutils literal notranslate"><span class="pre">TEC</span></code> and <code class="docutils literal notranslate"><span class="pre">REC</span></code> trajectories in INET through Error Passive
+(<code class="docutils literal notranslate"><span class="pre">TEC</span> <span class="pre">=</span> <span class="pre">128</span></code>), Bus-Off isolation (<code class="docutils literal notranslate"><span class="pre">TEC</span> <span class="pre">&gt;</span> <span class="pre">255</span></code>), and automatic recovery
+after observing <code class="docutils literal notranslate"><span class="pre">128</span> <span class="pre">×</span> <span class="pre">11</span></code> consecutive recessive bits.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="diagnostic-transport-with-iso-tp-iso-15765-2-and-higher-layer-profiles">
+<span id="ug-sec-can-isotp"></span><h2>Diagnostic Transport with ISO-TP (ISO 15765-2) and Higher-Layer Profiles<a class="headerlink" href="#diagnostic-transport-with-iso-tp-iso-15765-2-and-higher-layer-profiles" title="Link to this heading">¶</a></h2>
+<p>Classical CAN carries only 8 bytes per frame (and CAN FD 64 bytes), yet a
+mechanic’s OBD-II diagnostic tester routinely needs to read a 17-byte Vehicle
+Identification Number (VIN), dump hundreds of bytes of fault codes, or flash a
+multi-kilobyte ECU firmware image using <strong>Unified Diagnostic Services (UDS,
+ISO 14229)</strong>.</p>
+<p><strong>ISO-TP (ISO 15765-2)</strong> bridges that gap by providing segmentation,
+reassembly, and receiver-driven flow control for messages up to <strong>65,535 bytes</strong>
+over Classical CAN, CAN FD, or CAN XL:</p>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../_images/can_isotp_sequence.png"><img alt="../_images/can_isotp_sequence.png" src="../_images/can_isotp_sequence.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">ISO-TP (ISO 15765-2) diagnostic exchange between an OBD-II tester
+(<code class="docutils literal notranslate"><span class="pre">0x7E0</span></code>) and an Engine ECU (<code class="docutils literal notranslate"><span class="pre">0x7E8</span></code>): Single Frame (A) vs. segmented
+Multi-Frame transfer with Flow Control pacing (B).</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>Single Frame (SF)</strong>: Used when the entire message fits in one CAN frame
+(≤ 7 B in Classical CAN, ≤ 62 B in 64-byte CAN FD) — for example, reading a
+2-byte Engine RPM Data Identifier (<code class="docutils literal notranslate"><span class="pre">0x22</span> <span class="pre">F4</span> <span class="pre">0C</span></code> → 5-byte response
+<code class="docutils literal notranslate"><span class="pre">0x62</span> <span class="pre">F4</span> <span class="pre">0C</span> <span class="pre">1A</span> <span class="pre">F8</span></code>, Panel A above).</p></li>
+<li><p><strong>Multi-Frame (FF → FC → CF)</strong>: Automatically invoked for any larger payload
+— from a 17-byte VIN (20 bytes with its 3-byte UDS header, requiring FF + FC
++ 2 CFs on Classical CAN) up to a 512-byte fault-code dump or multi-kilobyte
+firmware image (Panel B above). The sender transmits a <strong>First Frame (FF)</strong>
+declaring the total byte length and starts its <code class="docutils literal notranslate"><span class="pre">N_Bs</span></code> timer. The receiver
+replies with a <strong>Flow Control (FC)</strong> frame specifying Flow Status
+(<code class="docutils literal notranslate"><span class="pre">CTS</span></code> = Clear-to-Send, <code class="docutils literal notranslate"><span class="pre">WAIT</span></code>, or <code class="docutils literal notranslate"><span class="pre">OVFLW</span></code>), <strong>Block Size (``BS``)</strong>
+(how many frames may arrive before the next FC), and <strong>Minimum Separation
+Time (``STmin``)</strong> so a fast tester cannot overrun a small ECU’s RAM buffer.
+The sender then paces <strong>Consecutive Frames (CF)</strong> with wrapping 4-bit
+sequence numbers <code class="docutils literal notranslate"><span class="pre">0..15</span></code> while the receiver guards against lost frames with
+its <code class="docutils literal notranslate"><span class="pre">N_Cr</span></code> timeout.</p></li>
+</ul>
+<p>To use ISO-TP in INET, instantiate <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> inside <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> and set
+<code class="docutils literal notranslate"><span class="pre">useIsoTp</span> <span class="pre">=</span> <span class="pre">true</span></code> on <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> (ordinary non-ISO-TP CAN frames still
+pass through untouched):</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.tester.isotp.typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"IsoTp"</span>
+<span class="na">*.tester.isotp.frameFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fbff"</span>
+<span class="na">*.tester.isotp.brs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.tester.isotp.txDl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">64B</span>
+<span class="na">*.tester.isotp.txCanId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x7E0</span>
+<span class="na">*.tester.isotp.rxCanId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x7E8</span>
+<span class="na">*.tester.app[0].useIsoTp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.tester.app[0].payloadLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">512B</span>
+
+<span class="na">*.ecu.isotp.typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"IsoTp"</span>
+<span class="na">*.ecu.isotp.frameFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fbff"</span>
+<span class="na">*.ecu.isotp.txDl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">64B</span>
+<span class="na">*.ecu.isotp.txCanId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x7E8</span>
+<span class="na">*.ecu.isotp.rxCanId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x7E0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> supports Normal and Extended addressing (<code class="docutils literal notranslate"><span class="pre">extendedAddressing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">targetAddress</span></code>), Flow Control parameters (<code class="docutils literal notranslate"><span class="pre">blockSize</span></code>, <code class="docutils literal notranslate"><span class="pre">stMin</span></code>,
+<code class="docutils literal notranslate"><span class="pre">nWftMax</span></code>), padding (<code class="docutils literal notranslate"><span class="pre">paddingEnabled</span></code>, <code class="docutils literal notranslate"><span class="pre">paddingByte</span></code>), and
+protocol timers (<code class="docutils literal notranslate"><span class="pre">nBsTimeout</span></code>, <code class="docutils literal notranslate"><span class="pre">nCrTimeout</span></code>).</p>
+<p>Beyond raw <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> traffic, INET includes three specialized higher-layer
+CAN applications:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">UdsReadDataApp</span></code>: Implements a UDS <code class="docutils literal notranslate"><span class="pre">ReadDataByIdentifier</span></code> (service
+<code class="docutils literal notranslate"><span class="pre">0x22</span></code> / positive response <code class="docutils literal notranslate"><span class="pre">0x62</span></code>) client or fixed-value server over
+<code class="docutils literal notranslate"><span class="pre">IsoTp</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">J1939App</span></code>: Encodes <strong>SAE J1939</strong> 29-bit extended identifiers — packing
+a 3-bit Priority, an 18-bit Parameter Group Number (<code class="docutils literal notranslate"><span class="pre">pgn</span></code>, split into
+PDU Format / PDU Specific for peer-to-peer PDU1 or broadcast PDU2 messages),
+and an 8-bit Source Address — widely used in commercial trucks, buses, and
+agricultural/off-highway machinery.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanSignalApp</span></code> (and <code class="docutils literal notranslate"><span class="pre">CanDataApp</span></code>): Packs and decodes physical
+vehicle signals (e.g., speed in km/h, coolant temperature in °C) using
+<code class="docutils literal notranslate"><span class="pre">raw</span> <span class="pre">*</span> <span class="pre">factor</span> <span class="pre">+</span> <span class="pre">offset</span></code> bit layouts imported directly from industry
+<strong>.dbc</strong> databases via <code class="docutils literal notranslate"><span class="pre">python/inet/automotive/dbc.py</span></code> (detailed in
+<a class="reference internal" href="ch-automotive-platform.html"><span class="doc">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</span></a>).</p></li>
+</ul>
+</section>
+<section id="inspection-pcap-recording-and-statistics">
+<span id="ug-sec-can-results"></span><h2>Inspection, PCAP Recording, and Statistics<a class="headerlink" href="#inspection-pcap-recording-and-statistics" title="Link to this heading">¶</a></h2>
+<p>In Qtenv, <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> displays its live error state and counters
+(<code class="docutils literal notranslate"><span class="pre">ACTIVE|PASSIVE|BUS_OFF</span> <span class="pre">T:&lt;tec&gt;</span> <span class="pre">R:&lt;rec&gt;</span></code>) and <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> displays its
+current bus phase (<code class="docutils literal notranslate"><span class="pre">IDLE|ARB|DATA|ERR|OVL|IFS</span></code>). You can also attach
+<code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> (<code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;CAN&quot;</span></code>) to overlay live
+arbitration bids, wins, losses, and latest transmitted/received IDs directly on
+the 2D network canvas.</p>
+<p>To record Wireshark-compatible SocketCAN captures (<code class="docutils literal notranslate"><span class="pre">DLT</span> <span class="pre">227</span></code>), set
+<code class="docutils literal notranslate"><span class="pre">*.ecu*.recordPcap</span> <span class="pre">=</span> <span class="pre">true</span></code> on <code class="docutils literal notranslate"><span class="pre">CanNode</span></code>; this automatically configures
+<code class="docutils literal notranslate"><span class="pre">PcapRecorder</span></code> with <code class="docutils literal notranslate"><span class="pre">CanSocketCanPcapRecorderHelper</span></code>. Key statistics
+include arbitration wins/losses, TX queueing delay, retransmissions, <code class="docutils literal notranslate"><span class="pre">TEC</span></code> /
+<code class="docutils literal notranslate"><span class="pre">REC</span></code> trajectories, dynamic/fixed stuff-bit counts, per-phase bus utilization
+on <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>, and ISO-TP drop/error counters.</p>
+</section>
+<section id="where-to-go-next">
+<span id="ug-sec-can-next"></span><h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<div class="admonition-chapter-check-make-sure-you-can-explain admonition">
+<p class="admonition-title">Chapter Check — Make Sure You Can Explain</p>
+<ol class="arabic simple">
+<li><p>Why does a numerically <em>smaller</em> CAN ID always win arbitration — and why
+does the speed of light on copper cap Classical CAN arbitration at ~40 m
+for 1 Mbit/s?</p></li>
+<li><p>Why can two 8-byte Classical CAN frames carrying different payloads
+(<code class="docutils literal notranslate"><span class="pre">0x00</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0xAA</span></code>) differ in wire duration by ~22%, and how does
+<strong>CAN XL</strong> eliminate that jitter?</p></li>
+<li><p>How do CAN’s asymmetric <code class="docutils literal notranslate"><span class="pre">TEC</span></code>/<code class="docutils literal notranslate"><span class="pre">REC</span></code> rules (+8 vs. −1) quarantine a
+“babbling idiot” ECU after 32 failures while letting transient EMI
+glitches heal gracefully?</p></li>
+<li><p>Why does a 17-byte VIN diagnostic read require ISO-TP <strong>Multi-Frame</strong>
+flow control (<code class="docutils literal notranslate"><span class="pre">FF</span> <span class="pre">→</span> <span class="pre">FC</span> <span class="pre">→</span> <span class="pre">CF</span></code>) on Classical CAN, whereas a 2-byte Engine
+RPM read fits in a <strong>Single Frame</strong>?</p></li>
+</ol>
+</div>
+<p>CAN’s event-driven arbitration is remarkably elegant, yet it still has three
+fundamental limits for safety-critical <strong>x-by-wire</strong> systems (such as
+steer-by-wire or redundant brake-by-wire): non-preemptive blocking and
+arbitration contention introduce jitter; a single twisted pair offers no
+built-in channel redundancy; and ECUs share no global synchronized clock.
+Chapter <a class="reference internal" href="ch-flexray.html"><span class="doc">FlexRay</span></a> introduces <strong>FlexRay</strong>, which was engineered from the
+ground up to overcome all three limits.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-lin.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Local Interconnect Network (LIN)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-automotive-overview.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Automotive and Vehicular Communications</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Controller Area Network (CAN) and ISO-TP</a><ul>
+<li><a class="reference internal" href="#theoretical-foundations-of-can">Theoretical Foundations of CAN</a><ul>
+<li><a class="reference internal" href="#content-based-broadcast-addressing">Content-Based Broadcast Addressing</a></li>
+<li><a class="reference internal" href="#wired-and-physics-and-non-destructive-csma-cr-arbitration">Wired-AND Physics and Non-Destructive CSMA/CR Arbitration</a></li>
+<li><a class="reference internal" href="#bit-stuffing-clock-recovery-and-payload-dependent-jitter">Bit-Stuffing, Clock Recovery, and Payload-Dependent Jitter</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#evolution-of-can-generations-classical-can-can-fd-and-can-xl">Evolution of CAN Generations: Classical CAN, CAN FD, and CAN XL</a></li>
+<li><a class="reference internal" href="#inet-s-can-and-iso-tp-architecture">INET’s CAN and ISO-TP Architecture</a></li>
+<li><a class="reference internal" href="#building-a-can-bus-network">Building a CAN Bus Network</a></li>
+<li><a class="reference internal" href="#priority-arbitration-non-preemptive-blocking-and-bit-stuffing">Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing</a></li>
+<li><a class="reference internal" href="#hardware-acceptance-filtering-rtr-and-one-shot-mode">Hardware Acceptance Filtering, RTR, and One-Shot Mode</a></li>
+<li><a class="reference internal" href="#error-detection-fault-confinement-and-fault-injection">Error Detection, Fault Confinement, and Fault Injection</a></li>
+<li><a class="reference internal" href="#diagnostic-transport-with-iso-tp-iso-15765-2-and-higher-layer-profiles">Diagnostic Transport with ISO-TP (ISO 15765-2) and Higher-Layer Profiles</a></li>
+<li><a class="reference internal" href="#inspection-pcap-recording-and-statistics">Inspection, PCAP Recording, and Statistics</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

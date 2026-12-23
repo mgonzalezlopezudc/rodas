@@ -1,0 +1,555 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="FlexRay Architecture" href="ch-flexray.html"><link rel="prev" title="LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" href="ch-automotive-extensions.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>CAN and ISO-TP Architecture - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../users-guide/ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/developers-guide/ch-can.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="can-and-iso-tp-architecture">
+<span id="dg-cha-can"></span><h1>CAN and ISO-TP Architecture<a class="headerlink" href="#can-and-iso-tp-architecture" title="Link to this heading">¶</a></h1>
+<p>This chapter explains the C++ architecture of INET’s Controller Area Network
+(Classical CAN, CAN FD, CAN XL) and ISO-TP (ISO 15765-2) models, their packet
+and signal pipelines, state machines, and extension points. For theoretical
+foundations (wired-AND arbitration, bit-stuffing jitter, fault confinement, and
+ISO-TP flow control) as well as user-facing configuration, see
+<a class="reference internal" href="../users-guide/ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a>.</p>
+<section id="design-rationale-why-frame-granularity-discrete-events">
+<span id="dg-sec-can-design-rationale"></span><h2>Design Rationale: Why Frame-Granularity Discrete Events?<a class="headerlink" href="#design-rationale-why-frame-granularity-discrete-events" title="Link to this heading">¶</a></h2>
+<p>A naive bit-level CAN simulator schedules one OMNeT++ event per bit transition
+— 500,000 events per simulated second on a single 500 kbit/s bus, and 10+
+million events per second on CAN XL! Yet notice that in CAN, bits only interact
+between nodes during <strong>arbitration</strong>, <strong>ACK</strong>, and <strong>error/overload flags</strong>;
+everything else is deterministic wire timing determined solely by the winning
+frame’s bitstream and CRC.</p>
+<p>INET therefore models CAN at <strong>frame-phase granularity</strong> (<code class="docutils literal notranslate"><span class="pre">IDLE</span></code> →
+<code class="docutils literal notranslate"><span class="pre">ARBITRATION</span></code> → <code class="docutils literal notranslate"><span class="pre">DATA</span></code> → <code class="docutils literal notranslate"><span class="pre">ERROR_OVERLOAD</span></code> → <code class="docutils literal notranslate"><span class="pre">IFS</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> invokes <code class="docutils literal notranslate"><span class="pre">CanBitTiming::buildFrameBitstream()</span></code> once per
+frame to compute the exact stuffed bit length, CRC, and dual-bitrate duration
+(<code class="docutils literal notranslate"><span class="pre">nominalBitrate</span></code> vs <code class="docutils literal notranslate"><span class="pre">fdDataBitrate</span></code> / <code class="docutils literal notranslate"><span class="pre">xlDataBitrate</span></code>), preserving
+exact payload-dependent jitter at a tiny fraction of bit-level CPU cost.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanBus</span></code> resolves exact MSB-first wired-AND priority across all
+simultaneous <code class="docutils literal notranslate"><span class="pre">CAN_SIG_ARB_BID</span></code> signals arriving within the arbitration
+window, immediately notifying losers with <code class="docutils literal notranslate"><span class="pre">ARB_LOST</span></code> and advancing the
+winner into the <code class="docutils literal notranslate"><span class="pre">DATA</span></code> phase.</p></li>
+</ul>
+</section>
+<section id="architecture-and-ownership-boundaries">
+<span id="dg-sec-can-overview"></span><h2>Architecture and Ownership Boundaries<a class="headerlink" href="#architecture-and-ownership-boundaries" title="Link to this heading">¶</a></h2>
+<p>The CAN and ISO-TP stack is organized under <code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/can/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/inet/physicallayer/wired/can/</span></code>, <code class="docutils literal notranslate"><span class="pre">src/inet/node/can/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/inet/applications/canapp/</span></code>, and <code class="docutils literal notranslate"><span class="pre">src/inet/transportlayer/isotp/</span></code>. It
+integrates into INET with <strong>zero edits to core framework files</strong> by registering
+all artifacts through INET’s standard registries:</p>
+<ul class="simple">
+<li><p>Protocols: <code class="docutils literal notranslate"><span class="pre">can::protocol</span></code> (<code class="docutils literal notranslate"><span class="pre">Protocol::LinkLayer</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">isotp::protocol</span></code> (<code class="docutils literal notranslate"><span class="pre">Protocol::TransportLayer</span></code>) self-register.</p></li>
+<li><p>Queue comparator: <code class="docutils literal notranslate"><span class="pre">CanIdPacketComparator</span></code> via
+<code class="docutils literal notranslate"><span class="pre">Register_Packet_Comparator_Function</span></code>.</p></li>
+<li><p>Serializers, dissectors, and printers: <code class="docutils literal notranslate"><span class="pre">CanFrameHeaderSerializer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">IsoTpHeaderSerializer</span></code>, <code class="docutils literal notranslate"><span class="pre">CanProtocolDissector</span></code>,
+<code class="docutils literal notranslate"><span class="pre">IsoTpProtocolDissector</span></code>, <code class="docutils literal notranslate"><span class="pre">CanProtocolPrinter</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">IsoTpProtocolPrinter</span></code>.</p></li>
+<li><p>PCAP export: <code class="docutils literal notranslate"><span class="pre">CanSocketCanPcapRecorderHelper</span></code> implementing
+<code class="docutils literal notranslate"><span class="pre">PcapRecorder::IHelper</span></code>.</p></li>
+</ul>
+<p>No shared mutable MIB is passed across layers. State is strictly partitioned
+into immutable catalog helpers (<code class="docutils literal notranslate"><span class="pre">CanBitTiming</span></code>), init-time configuration,
+per-layer control (<code class="docutils literal notranslate"><span class="pre">CanMac</span></code> bidding/retry, <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> fault/overload
+injection), and runtime status (<code class="docutils literal notranslate"><span class="pre">MacTxState</span></code>, <code class="docutils literal notranslate"><span class="pre">TEC</span></code>/<code class="docutils literal notranslate"><span class="pre">REC</span></code>,
+<code class="docutils literal notranslate"><span class="pre">BusPhase</span></code>, <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> TX/RX state).</p>
+</section>
+<section id="packet-and-signal-transformation-pipeline">
+<span id="dg-sec-can-pipeline"></span><h2>Packet and Signal Transformation Pipeline<a class="headerlink" href="#packet-and-signal-transformation-pipeline" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/dev_can_pipeline.png"><img alt="../_images/dev_can_pipeline.png" src="../_images/dev_can_pipeline.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">End-to-end C++ packet, tag, and <code class="docutils literal notranslate"><span class="pre">CanSignal</span></code> transformation pipeline
+across CAN and ISO-TP layers.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p><strong>Application</strong>: <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> (deriving from
+<code class="docutils literal notranslate"><span class="pre">ClockUserModuleMixin&lt;ApplicationBase&gt;</span></code>) builds a <code class="docutils literal notranslate"><span class="pre">Packet</span></code> with a
+<code class="docutils literal notranslate"><span class="pre">BytesChunk</span></code> payload and attaches <code class="docutils literal notranslate"><span class="pre">CanReq</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DispatchProtocolReq</span></code> (<code class="docutils literal notranslate"><span class="pre">&amp;can::protocol</span></code>), and <code class="docutils literal notranslate"><span class="pre">InterfaceReq</span></code> —
+or <code class="docutils literal notranslate"><span class="pre">IsoTpReq</span></code> and <code class="docutils literal notranslate"><span class="pre">&amp;isotp::protocol</span></code> when <code class="docutils literal notranslate"><span class="pre">useIsoTp</span></code> is enabled.</p></li>
+<li><p><strong>ISO-TP (optional)</strong>: <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> (deriving from
+<code class="docutils literal notranslate"><span class="pre">LayeredProtocolBase</span></code>) segments SDUs into Single, First, and
+Consecutive frames, prepends <code class="docutils literal notranslate"><span class="pre">IsoTpHeader</span></code>, applies padding, and sends
+each segment downward with <code class="docutils literal notranslate"><span class="pre">CanReq</span></code>. Non-ISO-TP frames pass through
+unchanged.</p></li>
+<li><p><strong>Queue</strong>: <code class="docutils literal notranslate"><span class="pre">PacketQueue</span></code> orders pending frames via
+<code class="docutils literal notranslate"><span class="pre">compareCanPackets</span></code> (inspecting <code class="docutils literal notranslate"><span class="pre">CanReq</span></code> or <code class="docutils literal notranslate"><span class="pre">CanFrameHeader</span></code>),
+while <code class="docutils literal notranslate"><span class="pre">CanLatestValueQueue</span></code> overwrites any queued packet with the same
+<code class="docutils literal notranslate"><span class="pre">(frameFormat,</span> <span class="pre">canId,</span> <span class="pre">rtr)</span></code> arbitration key.</p></li>
+<li><p><strong>MAC TX</strong>: <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> (implementing <code class="docutils literal notranslate"><span class="pre">IActivePacketSink</span></code>) pulls or
+peeks the highest-priority packet, strips <code class="docutils literal notranslate"><span class="pre">CanReq</span></code>, prepends
+<code class="docutils literal notranslate"><span class="pre">CanFrameHeader</span></code>, sets <code class="docutils literal notranslate"><span class="pre">PacketProtocolTag</span></code> (<code class="docutils literal notranslate"><span class="pre">&amp;can::protocol</span></code>),
+and wraps it in a <code class="docutils literal notranslate"><span class="pre">CanSignal</span></code> of type <code class="docutils literal notranslate"><span class="pre">CAN_SIG_ARB_BID</span></code>.</p></li>
+<li><p><strong>PHY &amp; Bus</strong>: <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> computes frame timing via
+<code class="docutils literal notranslate"><span class="pre">CanBitTiming::buildFrameBitstream()</span></code> (including dynamic/fixed
+stuffing and CRCs) and stamps fault metadata. <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> resolves
+MSB-first arbitration, handles collisions and error/overload phases, and
+delivers <code class="docutils literal notranslate"><span class="pre">DATA_FRAME</span></code> signals to all active ports.</p></li>
+<li><p><strong>MAC RX</strong>: Receiving <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> emits <code class="docutils literal notranslate"><span class="pre">packetReceivedFromLower</span></code>
+<em>before</em> running <code class="docutils literal notranslate"><span class="pre">CanAcceptanceFilter</span></code>, then pops
+<code class="docutils literal notranslate"><span class="pre">CanFrameHeader</span></code>, attaches <code class="docutils literal notranslate"><span class="pre">CanInd</span></code> (including <code class="docutils literal notranslate"><span class="pre">acked</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rxBitrate</span></code>) and <code class="docutils literal notranslate"><span class="pre">InterfaceInd</span></code>, and calls <code class="docutils literal notranslate"><span class="pre">sendUp()</span></code>.</p></li>
+</ol>
+</section>
+<section id="mac-bus-and-iso-tp-state-machines">
+<span id="dg-sec-can-state-machines"></span><h2>MAC, Bus, and ISO-TP State Machines<a class="headerlink" href="#mac-bus-and-iso-tp-state-machines" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CanMac::MacTxState</span></code> and <code class="docutils literal notranslate"><span class="pre">CanBus::BusPhase</span></code> coordinate through
+typed <code class="docutils literal notranslate"><span class="pre">CanSignal</span></code> exchanges across <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>:</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/dev_can_state_machines.png"><img alt="../_images/dev_can_state_machines.png" src="../_images/dev_can_state_machines.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Coupled <code class="docutils literal notranslate"><span class="pre">CanMac::MacTxState</span></code> (top) and <code class="docutils literal notranslate"><span class="pre">CanBus::BusPhase</span></code>
+(bottom) state machines coordinating CSMA/CR arbitration, error recovery,
+and Bus-Off isolation.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition-concrete-c-walkthrough-tracing-one-can-fd-frame-across-the-stack admonition">
+<p class="admonition-title">Concrete C++ Walkthrough: Tracing One CAN FD Frame Across the Stack</p>
+<p>Suppose <code class="docutils literal notranslate"><span class="pre">brakeEcu</span></code> sends an 8-byte CAN FD frame (<code class="docutils literal notranslate"><span class="pre">canId</span> <span class="pre">=</span> <span class="pre">0x080</span></code>,
+<code class="docutils literal notranslate"><span class="pre">brs</span> <span class="pre">=</span> <span class="pre">true</span></code>) at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">10.000</span> <span class="pre">ms</span></code> while <code class="docutils literal notranslate"><span class="pre">powertrainEcu</span></code> simultaneously
+submits <code class="docutils literal notranslate"><span class="pre">canId</span> <span class="pre">=</span> <span class="pre">0x100</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Both <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> instances create a <code class="docutils literal notranslate"><span class="pre">Packet</span></code> carrying a
+<code class="docutils literal notranslate"><span class="pre">BytesChunk</span></code>, attach <code class="docutils literal notranslate"><span class="pre">CanReq</span></code> + <code class="docutils literal notranslate"><span class="pre">DispatchProtocolReq</span></code>, and
+push into their interface’s <code class="docutils literal notranslate"><span class="pre">PacketQueue</span></code> (ordered by
+<code class="docutils literal notranslate"><span class="pre">compareCanPackets</span></code>).</p></li>
+<li><p>Each <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> transitions <code class="docutils literal notranslate"><span class="pre">IDLE</span> <span class="pre">→</span> <span class="pre">ARBITRATING</span></code>, pops <code class="docutils literal notranslate"><span class="pre">CanReq</span></code>,
+prepends <code class="docutils literal notranslate"><span class="pre">CanFrameHeader</span></code>, and sends a <code class="docutils literal notranslate"><span class="pre">CAN_SIG_ARB_BID</span></code>
+<code class="docutils literal notranslate"><span class="pre">CanSignal</span></code> through <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> to <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> calls <code class="docutils literal notranslate"><span class="pre">CanBitTiming::buildFrameBitstream()</span></code> once,
+recording the exact nominal arbitration bits, stuffed fast-rate data
+bits, CRC-17, and total wire duration onto the signal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CanBus</span></code> enters <code class="docutils literal notranslate"><span class="pre">ARBITRATION</span></code>, compares the exact MSB-first
+arbitration vectors of both bids, awards <code class="docutils literal notranslate"><span class="pre">ARB_WON</span></code> to <code class="docutils literal notranslate"><span class="pre">0x080</span></code>
+(<code class="docutils literal notranslate"><span class="pre">brakeEcu</span></code>), sends <code class="docutils literal notranslate"><span class="pre">ARB_LOST</span></code> to <code class="docutils literal notranslate"><span class="pre">0x100</span></code> (<code class="docutils literal notranslate"><span class="pre">powertrainEcu</span></code>
+returns to <code class="docutils literal notranslate"><span class="pre">IDLE</span></code> and keeps its frame queued for the next round), and
+broadcasts <code class="docutils literal notranslate"><span class="pre">DATA_FRAME</span></code> at the end of the winning frame’s duration.</p></li>
+<li><p>Every receiving <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> emits <code class="docutils literal notranslate"><span class="pre">packetReceivedFromLower</span></code> <em>before</em>
+running <code class="docutils literal notranslate"><span class="pre">CanAcceptanceFilter</span></code> (so SocketCAN <code class="docutils literal notranslate"><span class="pre">PcapRecorder</span></code>
+captures promiscuous bus traffic cleanly), pops <code class="docutils literal notranslate"><span class="pre">CanFrameHeader</span></code>,
+attaches <code class="docutils literal notranslate"><span class="pre">CanInd</span></code>, and calls <code class="docutils literal notranslate"><span class="pre">sendUp()</span></code>.</p></li>
+</ol>
+</div>
+<ul class="simple">
+<li><p><strong>Error confinement</strong>: <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> tracks <code class="docutils literal notranslate"><span class="pre">TEC</span></code>, <code class="docutils literal notranslate"><span class="pre">REC</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">CanErrorState</span></code> (<code class="docutils literal notranslate"><span class="pre">CAN_ERROR_ACTIVE</span></code>, <code class="docutils literal notranslate"><span class="pre">CAN_ERROR_PASSIVE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CAN_BUS_OFF</span></code>). On entering Bus-Off, it withdraws from the bus via
+<code class="docutils literal notranslate"><span class="pre">CAN_SIG_WITHDRAW</span></code> and waits for 128 × 11 recessive bits signaled via
+<code class="docutils literal notranslate"><span class="pre">CAN_SIG_RECESSIVE_SEQ</span></code> before rejoining with <code class="docutils literal notranslate"><span class="pre">CAN_SIG_REJOIN</span></code>.</p></li>
+<li><p><strong>ISO-TP</strong>: <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> runs independent TX (<code class="docutils literal notranslate"><span class="pre">IDLE</span></code> ↔ <code class="docutils literal notranslate"><span class="pre">WAIT_FC</span></code> ↔
+<code class="docutils literal notranslate"><span class="pre">SEND_CF</span></code>) and RX (<code class="docutils literal notranslate"><span class="pre">IDLE</span></code> ↔ <code class="docutils literal notranslate"><span class="pre">WAIT_CF</span></code>) state machines driven by
+<code class="docutils literal notranslate"><span class="pre">N_Bs</span></code> / <code class="docutils literal notranslate"><span class="pre">N_Cr</span></code> timers and Flow Control frames (<code class="docutils literal notranslate"><span class="pre">CTS</span></code>, <code class="docutils literal notranslate"><span class="pre">WAIT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">OVFLW</span></code>).</p></li>
+</ul>
+</section>
+<section id="writing-custom-applications-and-extending-layers">
+<span id="dg-sec-can-extending"></span><h2>Writing Custom Applications and Extending Layers<a class="headerlink" href="#writing-custom-applications-and-extending-layers" title="Link to this heading">¶</a></h2>
+<p>To write a custom CAN or ISO-TP application, subclass <code class="docutils literal notranslate"><span class="pre">ApplicationBase</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">ClockUserModuleMixin&lt;ApplicationBase&gt;</span></code>), resolve the CAN interface ID
+from <code class="docutils literal notranslate"><span class="pre">IInterfaceTable</span></code> at <code class="docutils literal notranslate"><span class="pre">INITSTAGE_APPLICATION_LAYER</span></code>, and register
+the protocol on your gates:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">MyCanApp::initialize</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">stage</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ApplicationBase</span><span class="o">::</span><span class="n">initialize</span><span class="p">(</span><span class="n">stage</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stage</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">INITSTAGE_APPLICATION_LAYER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="n">ift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getModuleFromPar</span><span class="o">&lt;</span><span class="n">IInterfaceTable</span><span class="o">&gt;</span><span class="p">(</span><span class="n">par</span><span class="p">(</span><span class="s">"interfaceTableModule"</span><span class="p">),</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
+<span class="w">        </span><span class="n">interfaceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ift</span><span class="o">-&gt;</span><span class="n">findInterfaceByName</span><span class="p">(</span><span class="n">par</span><span class="p">(</span><span class="s">"interfaceName"</span><span class="p">))</span><span class="o">-&gt;</span><span class="n">getInterfaceId</span><span class="p">();</span>
+<span class="w">        </span><span class="n">registerProtocol</span><span class="p">(</span><span class="n">can</span><span class="o">::</span><span class="n">protocol</span><span class="p">,</span><span class="w"> </span><span class="n">gate</span><span class="p">(</span><span class="s">"socketOut"</span><span class="p">),</span><span class="w"> </span><span class="n">gate</span><span class="p">(</span><span class="s">"socketIn"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyCanApp::sendCanFrame</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">uint8_t</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">bytes</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="n">packet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Packet</span><span class="p">(</span><span class="s">"MyCanFrame"</span><span class="p">,</span><span class="w"> </span><span class="n">makeShared</span><span class="o">&lt;</span><span class="n">BytesChunk</span><span class="o">&gt;</span><span class="p">(</span><span class="n">bytes</span><span class="p">));</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="o">-&gt;</span><span class="n">addTag</span><span class="o">&lt;</span><span class="n">can</span><span class="o">::</span><span class="n">CanReq</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="n">req</span><span class="o">-&gt;</span><span class="n">setFrameFormat</span><span class="p">(</span><span class="n">can</span><span class="o">::</span><span class="n">CAN_FBFF</span><span class="p">);</span>
+<span class="w">    </span><span class="n">req</span><span class="o">-&gt;</span><span class="n">setCanId</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="n">req</span><span class="o">-&gt;</span><span class="n">setBrs</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="w">    </span><span class="n">packet</span><span class="o">-&gt;</span><span class="n">addTag</span><span class="o">&lt;</span><span class="n">DispatchProtocolReq</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setProtocol</span><span class="p">(</span><span class="o">&amp;</span><span class="n">can</span><span class="o">::</span><span class="n">protocol</span><span class="p">);</span>
+<span class="w">    </span><span class="n">packet</span><span class="o">-&gt;</span><span class="n">addTag</span><span class="o">&lt;</span><span class="n">InterfaceReq</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setInterfaceId</span><span class="p">(</span><span class="n">interfaceId</span><span class="p">);</span>
+<span class="w">    </span><span class="n">send</span><span class="p">(</span><span class="n">packet</span><span class="p">,</span><span class="w"> </span><span class="s">"socketOut"</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>On receive, inspect <code class="docutils literal notranslate"><span class="pre">CanInd</span></code> (or <code class="docutils literal notranslate"><span class="pre">IsoTpInd</span></code> when registering
+<code class="docutils literal notranslate"><span class="pre">isotp::protocol</span></code>) on incoming <code class="docutils literal notranslate"><span class="pre">Packet</span></code> objects.</p>
+<p>To replace or extend lower layers, implement the NED/C++ contracts
+<code class="docutils literal notranslate"><span class="pre">IPacketQueue</span></code> (<code class="docutils literal notranslate"><span class="pre">CanInterface.queue.typename</span></code>), <code class="docutils literal notranslate"><span class="pre">ICanMac</span></code>
+(<code class="docutils literal notranslate"><span class="pre">CanInterface.mac.typename</span></code>), <code class="docutils literal notranslate"><span class="pre">ICanPhy</span></code> (<code class="docutils literal notranslate"><span class="pre">CanInterface.phy.typename</span></code>),
+or <code class="docutils literal notranslate"><span class="pre">ICanBus</span></code>, preserving the <code class="docutils literal notranslate"><span class="pre">IActivePacketSink</span></code> /
+<code class="docutils literal notranslate"><span class="pre">IPassivePacketSource</span></code> contract at <code class="docutils literal notranslate"><span class="pre">queue</span> <span class="pre">↔</span> <span class="pre">mac</span></code> and the
+<code class="docutils literal notranslate"><span class="pre">CanSignal</span></code> protocol (including <code class="docutils literal notranslate"><span class="pre">CAN_SIG_WITHDRAW</span></code> / <code class="docutils literal notranslate"><span class="pre">CAN_SIG_REJOIN</span></code>
+for <code class="docutils literal notranslate"><span class="pre">ILifecycle</span></code>) across <code class="docutils literal notranslate"><span class="pre">mac</span> <span class="pre">↔</span> <span class="pre">phy</span> <span class="pre">↔</span> <span class="pre">bus</span></code>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-flexray.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">FlexRay Architecture</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-automotive-extensions.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">CAN and ISO-TP Architecture</a><ul>
+<li><a class="reference internal" href="#design-rationale-why-frame-granularity-discrete-events">Design Rationale: Why Frame-Granularity Discrete Events?</a></li>
+<li><a class="reference internal" href="#architecture-and-ownership-boundaries">Architecture and Ownership Boundaries</a></li>
+<li><a class="reference internal" href="#packet-and-signal-transformation-pipeline">Packet and Signal Transformation Pipeline</a></li>
+<li><a class="reference internal" href="#mac-bus-and-iso-tp-state-machines">MAC, Bus, and ISO-TP State Machines</a></li>
+<li><a class="reference internal" href="#writing-custom-applications-and-extending-layers">Writing Custom Applications and Extending Layers</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

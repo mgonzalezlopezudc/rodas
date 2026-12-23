@@ -1,0 +1,713 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="FlexRay" href="ch-flexray.html"><link rel="prev" title="Controller Area Network (CAN) and ISO-TP" href="ch-can.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Local Interconnect Network (LIN) - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-lin.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="local-interconnect-network-lin">
+<span id="ug-cha-lin"></span><h1>Local Interconnect Network (LIN)<a class="headerlink" href="#local-interconnect-network-lin" title="Link to this heading">¶</a></h1>
+<p>Imagine designing the electronics inside a car’s four doors, two heated side
+mirrors, rain sensor, sunroof, and interior lighting. None of these devices
+need megabits per second or sub-millisecond braking determinism — a window
+switch pressed by a human finger is perfectly happy with a 10–20 ms response
+time and a 2-byte payload. Putting a differential CAN transceiver and an
+accurate quartz crystal oscillator inside every door lock and mirror motor
+would add unnecessary dollars and copper weight to every car rolled off the
+assembly line.</p>
+<p>The <strong>Local Interconnect Network (LIN)</strong> — standardized in the LIN 2.2A
+specification and ISO 17987 — solves exactly this problem. It is a single-wire,
+19.2 kbit/s, master-slave sub-bus engineered for maximum simplicity and minimum
+cost in body electronics. This chapter explains the communication theory that
+makes LIN so inexpensive yet predictable, and shows how to model LIN clusters
+and schedules in INET. For C++ internals, see
+<a class="reference internal" href="../developers-guide/ch-automotive-extensions.html"><span class="doc">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</span></a>.</p>
+<section id="theoretical-foundations-of-lin">
+<span id="ug-sec-lin-theory"></span><h2>Theoretical Foundations of LIN<a class="headerlink" href="#theoretical-foundations-of-lin" title="Link to this heading">¶</a></h2>
+<section id="single-wire-physical-layer-and-crystal-free-slaves">
+<h3>Single-Wire Physical Layer and Crystal-Free Slaves<a class="headerlink" href="#single-wire-physical-layer-and-crystal-free-slaves" title="Link to this heading">¶</a></h3>
+<p>Unlike CAN or Ethernet, which use differential twisted-pair cables, LIN runs
+over a <strong>single open-drain wire</strong> pulled up to the vehicle’s 12 V battery
+voltage (recessive logic <code class="docutils literal notranslate"><span class="pre">1</span></code> near <code class="docutils literal notranslate"><span class="pre">Vbat</span></code>) and pulled toward ground by any
+transmitting node (dominant logic <code class="docutils literal notranslate"><span class="pre">0</span></code> near <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">V</span></code>). Notice two immediate
+physical consequences:</p>
+<ul class="simple">
+<li><p><strong>Slew-rate limiting and 20 kbit/s cap</strong>: Because an unshielded single wire
+acts like a loop antenna, sharp high-frequency square-wave edges would
+radiate electromagnetic noise into the car’s radio receivers. LIN
+transceivers deliberately round their voltage edges (typically 1–3 V/µs) and
+cap the bitrate at <strong>20 kbit/s</strong> (typically <strong>19.2 kbit/s</strong>) to stay cleanly
+within automotive EMC limits.</p></li>
+<li><p><strong>Physical wired-AND behavior</strong>: Just like CAN, any node pulling the line low
+overrides nodes leaving it high — which is how the Master reliably detects
+bit-level corruption when two slaves answer an event-triggered header at the
+same time!</p></li>
+</ul>
+<p>Even more clever is how LIN eliminates the costliest timing component on a
+microcontroller board: the <strong>quartz crystal</strong>. A cheap internal RC oscillator
+drifts by up to ±14% with temperature and supply voltage — far too inaccurate
+for standard UART serial communication, which fails beyond ~2% clock mismatch.
+LIN overcomes this by having a single <strong>Master</strong> node (which already has a
+precise quartz crystal because it sits on a CAN or Ethernet backbone) begin
+every single frame with two synchronization fields:</p>
+<ol class="arabic simple">
+<li><p><strong>Sync Break</strong> (at least 13 consecutive dominant bits followed by a 1-bit
+recessive delimiter): Because normal 8N1 UART bytes can never produce more
+than 9 consecutive <code class="docutils literal notranslate"><span class="pre">0</span></code> bits (1 start bit + 8 zero data bits), every slave
+unambiguously recognizes the start of a new frame even with a badly drifted
+local clock.</p></li>
+<li><p><strong>Sync Byte</strong> (<code class="docutils literal notranslate"><span class="pre">0x55</span></code> = <code class="docutils literal notranslate"><span class="pre">01010101</span></code> in LSB-first UART framing): Produces
+five crisp falling edges separated by exactly 2 bit-times each (spanning
+<strong>8 exact bit-times</strong> from the first falling edge to the fifth). Each slave
+captures that interval with its internal timer, divides by 8, and
+immediately re-tunes its UART baud rate to within ±2% for the rest of the
+frame!</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/lin_sync_and_voltage.png"><img alt="../_images/lin_sync_and_voltage.png" src="../_images/lin_sync_and_voltage.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">LIN 12 V single-wire physical signaling (A): EMC slew-rate-limited edges,
+Sync Break, and the five falling edges of Sync Byte <code class="docutils literal notranslate"><span class="pre">0x55</span></code> enabling
+crystal-free RC-oscillator slaves to match the Master’s quartz bitrate (B).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="master-slave-frame-anatomy-and-timing">
+<h3>Master-Slave Frame Anatomy and Timing<a class="headerlink" href="#master-slave-frame-anatomy-and-timing" title="Link to this heading">¶</a></h3>
+<p>In LIN, <strong>slaves never speak unless spoken to</strong>. Every frame is split into two
+halves across the shared wire:</p>
+<ul class="simple">
+<li><p><strong>Header</strong> (transmitted exclusively by the Master): Sync Break (14 nominal
+bits including delimiter) + Sync Byte (10 UART bits: start + 8 data + stop)
++ <strong>Protected Identifier (PID)</strong> (10 UART bits) = <strong>34 nominal bits</strong>.</p></li>
+<li><p><strong>Response</strong> (transmitted by whichever Slave — or Master — owns that ID):
+<code class="docutils literal notranslate"><span class="pre">n</span></code> data bytes (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">≤</span> <span class="pre">n</span> <span class="pre">≤</span> <span class="pre">8</span></code>, 10 UART bits each) + 1 Checksum byte
+(10 UART bits) = <strong>10 × (n + 1) nominal bits</strong>.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/lin_topology_and_frame.png"><img alt="../_images/lin_topology_and_frame.png" src="../_images/lin_topology_and_frame.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">LIN 2.2A single-wire body cluster topology (A), wire-level header/response
+frame format (B), and cyclic schedule execution with automatic collision
+resolution for event-triggered frames (C).</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Why is the identifier called a <em>Protected</em> ID (PID)? A LIN frame ID is 6 bits
+wide (<code class="docutils literal notranslate"><span class="pre">0..63</span></code>, where <code class="docutils literal notranslate"><span class="pre">0..59</span></code> carry ordinary signals, <code class="docutils literal notranslate"><span class="pre">60</span></code> is the master
+diagnostic/go-to-sleep request, and <code class="docutils literal notranslate"><span class="pre">61</span></code> is the slave diagnostic response).
+The remaining two upper bits of the PID byte carry <strong>two parity bits</strong> (<code class="docutils literal notranslate"><span class="pre">P0</span></code>
+and <code class="docutils literal notranslate"><span class="pre">P1</span></code>) computed as XOR combinations of the 6 ID bits:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P_0 = \text{ID}_0 \oplus \text{ID}_1 \oplus \text{ID}_2 \oplus \text{ID}_4, \qquad
+P_1 = \neg(\text{ID}_1 \oplus \text{ID}_3 \oplus \text{ID}_4 \oplus \text{ID}_5)\]</div>
+</div>
+<p>If noise flips a bit in the ID, slaves reject the corrupted header instead of
+responding in the wrong slot and colliding on the wire.</p>
+<p>Similarly, the trailing 8-bit <strong>Checksum</strong> is the bitwise-inverted carry-added
+sum (modulo 255 — whenever an addition overflows 8 bits, the carry is folded
+back into bit 0) over the data bytes alone (<strong>classic checksum</strong>, mandatory for
+diagnostic IDs 60–61 and LIN 1.x compatibility) or over <strong>both the PID and the
+data bytes</strong> (<strong>enhanced checksum</strong>, default in LIN 2.x). Including the PID in
+the enhanced checksum catches any single-bit corruption in the header that
+might somehow slip past parity.</p>
+<div class="admonition-worked-wire-example-computing-pid-parity-enhanced-checksum-and-slot-time admonition">
+<p class="admonition-title">Worked Wire Example: Computing PID Parity, Enhanced Checksum, and Slot Time</p>
+<p>Suppose a door module publishes 2 bytes <code class="docutils literal notranslate"><span class="pre">[0x11,</span> <span class="pre">0x22]</span></code> on frame ID
+<code class="docutils literal notranslate"><span class="pre">0x12</span></code> (binary <code class="docutils literal notranslate"><span class="pre">010010</span></code>, so <code class="docutils literal notranslate"><span class="pre">ID0=0,</span> <span class="pre">ID1=1,</span> <span class="pre">ID2=0,</span> <span class="pre">ID3=0,</span> <span class="pre">ID4=1,</span> <span class="pre">ID5=0</span></code>)
+at <code class="docutils literal notranslate"><span class="pre">19,200</span> <span class="pre">bit/s</span></code>:</p>
+<ol class="arabic">
+<li><p><strong>Protected ID (PID)</strong>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P_0 = 0 \oplus 1 \oplus 0 \oplus 1 = 0, \qquad
+P_1 = \neg(1 \oplus 0 \oplus 1 \oplus 0) = 1\]</div>
+</div>
+<p>Placing <code class="docutils literal notranslate"><span class="pre">P0</span></code> in bit 6 and <code class="docutils literal notranslate"><span class="pre">P1</span></code> in bit 7 gives
+<code class="docutils literal notranslate"><span class="pre">PID</span> <span class="pre">=</span> <span class="pre">0b1001_0010</span> <span class="pre">=</span> <span class="pre">0x92</span></code>.</p>
+</li>
+<li><p><strong>Enhanced Checksum</strong>:
+Add <code class="docutils literal notranslate"><span class="pre">0x92</span> <span class="pre">+</span> <span class="pre">0x11</span> <span class="pre">=</span> <span class="pre">0xA3</span></code> (no carry), then <code class="docutils literal notranslate"><span class="pre">0xA3</span> <span class="pre">+</span> <span class="pre">0x22</span> <span class="pre">=</span> <span class="pre">0xC5</span></code>
+(no carry). Bitwise inverting <code class="docutils literal notranslate"><span class="pre">0xC5</span></code> yields <code class="docutils literal notranslate"><span class="pre">0x3A</span></code> on the wire.
+(If an intermediate sum ever reaches <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0x100</span></code>, subtract <code class="docutils literal notranslate"><span class="pre">0xFF</span></code> —
+i.e., fold the carry back into the LSB — before adding the next byte.)</p></li>
+<li><p><strong>Wire Duration &amp; 1.4× Schedule Margin</strong>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[T_{\text{nominal}} = \frac{34 + 10 \times (2 + 1)}{19{,}200\text{ bit/s}}
+                   = \frac{64\text{ bits}}{19{,}200\text{ bit/s}}
+                   \approx 3.333\text{ ms}\]</div>
+</div>
+<p>The header alone finishes after <span class="math notranslate nohighlight">\(34 / 19{,}200 \approx 1.771\text{ ms}\)</span>.
+To absorb slave response-space delays, inter-byte gaps, and residual ±2%
+clock jitter, LIN 2.2A requires every scheduled slot to be at least
+<span class="math notranslate nohighlight">\(1.4 \times T_{\text{nominal}} \approx 4.67\text{ ms}\)</span>, so a 5 ms or
+10 ms schedule slot accommodates the frame with deterministic margin.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="schedule-tables-and-the-four-frame-types">
+<h3>Schedule Tables and the Four Frame Types<a class="headerlink" href="#schedule-tables-and-the-four-frame-types" title="Link to this heading">¶</a></h3>
+<p>Because the Master controls every header, LIN’s medium access is completely
+<strong>time-triggered and collision-free</strong> in normal operation. The Master loops
+through a <strong>schedule table</strong> specifying which header to send in each time slot.
+To balance determinism with bandwidth efficiency, LIN defines four slot/frame
+behaviors:</p>
+<ol class="arabic simple">
+<li><p><strong>Unconditional frames</strong>: The workhorse of LIN. In its assigned slot, the
+Master sends the header and exactly one designated publisher always supplies
+the response. Every other node listening for that ID receives it.</p></li>
+<li><p><strong>Event-triggered frames</strong>: Polling four doors unconditionally every cycle
+wastes slots when nobody is touching a button. An event-triggered slot lets
+the Master send one shared event header; <em>only</em> slaves whose data actually
+changed since their last transmission respond (placing their own
+unconditional PID in data byte 0 so receivers know who answered). If zero
+slaves changed, the slot stays validly silent. If <strong>two or more slaves
+respond simultaneously</strong>, their responses collide — the Master detects the
+collision and automatically switches to a <strong>collision-resolution schedule</strong>
+that polls each member individually before returning to the main table (see
+Panel C of the figure above).</p></li>
+<li><p><strong>Sporadic frames</strong>: Owned exclusively by the Master (typically for rare
+master-to-slave commands). The Master checks a prioritized list of candidate
+IDs and transmits the first one that has a pending update; if none changed,
+the Master stays silent for the entire slot.</p></li>
+<li><p><strong>Go-to-sleep and Wakeup</strong>: To avoid draining the parked car’s 12 V battery,
+the Master can transmit a <strong>go-to-sleep</strong> command (ID <code class="docutils literal notranslate"><span class="pre">60</span></code>, classic
+checksum) — or the cluster automatically enters sleep after <strong>4 to 10
+seconds</strong> of bus inactivity. Any node can later wake the sleeping cluster by
+pulling the wire dominant for <strong>250 µs to 5 ms</strong>, after which the Master
+resumes its schedule once slaves become ready.</p></li>
+</ol>
+</section>
+</section>
+<section id="lin-modeling-in-inet">
+<span id="ug-sec-lin-inet-model"></span><h2>LIN Modeling in INET<a class="headerlink" href="#lin-modeling-in-inet" title="Link to this heading">¶</a></h2>
+<p>INET’s LIN implementation is enabled by the <code class="docutils literal notranslate"><span class="pre">Lin</span></code> build feature and lives
+under <code class="docutils literal notranslate"><span class="pre">inet.linklayer.lin</span></code>. It models LIN 2.2A parity, classic/enhanced
+checksums, exact bit-count wire durations, multi-table XML schedules, event
+collision recovery, sporadic priority groups, sleep/inactivity timeouts, and
+wakeup pulses:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LinBus</span></code>: Combines the single-wire shared bus and the LIN Master
+scheduler. It owns all wire timing, broadcasts each header to every
+connected node, detects missing responses, invalid checksums, or event
+collisions, and broadcasts completed valid frames via its <code class="docutils literal notranslate"><span class="pre">linFrame</span></code> signal
+and to all connected <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> modules.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LinNode</span></code>: Models a LIN slave (publisher, event responder, or passive
+monitor when <code class="docutils literal notranslate"><span class="pre">frameId</span></code> is <code class="docutils literal notranslate"><span class="pre">-1</span></code>). Connects directly to a port of
+<code class="docutils literal notranslate"><span class="pre">LinBus</span></code> via its <code class="docutils literal notranslate"><span class="pre">bus</span></code> gate and optionally accepts live fixed-size
+payload replacements via its loose <code class="docutils literal notranslate"><span class="pre">dataIn</span></code> gate.</p></li>
+</ul>
+<section id="building-a-lin-body-cluster">
+<h3>Building a LIN Body Cluster<a class="headerlink" href="#building-a-lin-body-cluster" title="Link to this heading">¶</a></h3>
+<p>Connect any number of <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> instances directly to the vector gate
+<code class="docutils literal notranslate"><span class="pre">port</span></code> of a <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> module:</p>
+<div class="highlight-ned notranslate"><div class="highlight"><pre><span></span>network BodyLinCluster
+{
+    submodules:
+        master: LinBus {
+            @display("p=120,120;i=automotive/realistic/controller");
+        }
+        door: LinNode {
+            @display("p=280,80;i=automotive/realistic/door");
+        }
+        mirror: LinNode {
+            @display("p=280,160;i=automotive/realistic/mirror");
+        }
+        monitor: LinNode {
+            @display("p=420,120;i=automotive/realistic/monitor");
+        }
+    connections:
+        door.bus &lt;--&gt; master.port++;
+        mirror.bus &lt;--&gt; master.port++;
+        monitor.bus &lt;--&gt; master.port++;
+}
+</pre></div>
+</div>
+<p>For a simple uniform schedule, configure <code class="docutils literal notranslate"><span class="pre">frameIds</span></code>, <code class="docutils literal notranslate"><span class="pre">dataLengths</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">slotDuration</span></code> directly in <code class="docutils literal notranslate"><span class="pre">omnetpp.ini</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.master.bitrate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">19200bps</span>
+<span class="na">*.master.slotDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10ms</span>
+<span class="na">*.master.frameIds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[0x12, 0x23]</span>
+<span class="na">*.master.dataLengths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[2, 4]</span>
+
+<span class="na">*.door.frameId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x12</span>
+<span class="na">*.door.data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[0x11, 0x22]</span>
+<span class="na">*.mirror.frameId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x23</span>
+<span class="na">*.mirror.data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[0xA1, 0xB2, 0xC3, 0xD4]</span>
+<span class="na">*.monitor.frameId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">-1</span>
+</pre></div>
+</div>
+</section>
+<section id="xml-schedule-tables-event-collisions-and-sleep-wake">
+<h3>XML Schedule Tables, Event Collisions, and Sleep/Wake<a class="headerlink" href="#xml-schedule-tables-event-collisions-and-sleep-wake" title="Link to this heading">¶</a></h3>
+<p>For realistic body clusters with variable slot durations, event-triggered
+polling, sporadic master updates, and sleep transitions, pass an XML document
+to <code class="docutils literal notranslate"><span class="pre">schedule</span></code> on <code class="docutils literal notranslate"><span class="pre">LinBus</span></code>:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;lin&gt;</span>
+<span class="w">  </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"18"</span><span class="w"> </span><span class="na">length=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"19"</span><span class="w"> </span><span class="na">length=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"21"</span><span class="w"> </span><span class="na">length=</span><span class="s">"3"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"32"</span><span class="w"> </span><span class="na">length=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"8"</span><span class="w">  </span><span class="na">length=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;schedule</span><span class="w"> </span><span class="na">name=</span><span class="s">"normal"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;event</span><span class="w"> </span><span class="na">id=</span><span class="s">"32"</span><span class="w"> </span><span class="na">duration=</span><span class="s">"6ms"</span><span class="w"> </span><span class="na">resolve=</span><span class="s">"doorResolve"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sporadic</span><span class="w"> </span><span class="na">duration=</span><span class="s">"6ms"</span><span class="w"> </span><span class="na">frames=</span><span class="s">"8"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;slot</span><span class="w"> </span><span class="na">id=</span><span class="s">"21"</span><span class="w"> </span><span class="na">duration=</span><span class="s">"8ms"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/schedule&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;schedule</span><span class="w"> </span><span class="na">name=</span><span class="s">"doorResolve"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;slot</span><span class="w"> </span><span class="na">id=</span><span class="s">"18"</span><span class="w"> </span><span class="na">duration=</span><span class="s">"5ms"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;slot</span><span class="w"> </span><span class="na">id=</span><span class="s">"19"</span><span class="w"> </span><span class="na">duration=</span><span class="s">"7ms"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/schedule&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;schedule</span><span class="w"> </span><span class="na">name=</span><span class="s">"park"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sleep</span><span class="w"> </span><span class="na">duration=</span><span class="s">"10ms"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/schedule&gt;</span>
+<span class="nt">&lt;/lin&gt;</span>
+</pre></div>
+</div>
+<p>Key schedule behaviors to keep in mind:</p>
+<ul class="simple">
+<li><p><strong>Validation</strong>: <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> enforces that every XML slot exceeds both the
+modeled frame duration (including <code class="docutils literal notranslate"><span class="pre">responseDelay</span></code>) and the LIN 2.2A
+<span class="math notranslate nohighlight">\(1.4 \times T_{\text{nominal}}\)</span> bound, and verifies that every event
+member appears in its <code class="docutils literal notranslate"><span class="pre">resolve</span></code> table.</p></li>
+<li><p><strong>Event publishers</strong>: Configure <code class="docutils literal notranslate"><span class="pre">eventId</span></code> (and optionally
+<code class="docutils literal notranslate"><span class="pre">initiallyUpdated</span> <span class="pre">=</span> <span class="pre">true</span></code>) on each participating <code class="docutils literal notranslate"><span class="pre">LinNode</span></code>. The
+node automatically populates byte 0 with its own unconditional PID.</p></li>
+<li><p><strong>Timestamped signal updates</strong>: Use <code class="docutils literal notranslate"><span class="pre">dataUpdates</span></code> on <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">masterUpdates</span></code> on <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> for sporadic frames) to inject
+time-varying payloads, e.g. <code class="docutils literal notranslate"><span class="pre">[{time:</span> <span class="pre">5ms,</span> <span class="pre">data:</span> <span class="pre">[1,</span> <span class="pre">2]}]</span></code>.</p></li>
+<li><p><strong>Runtime schedule switching</strong>: <code class="docutils literal notranslate"><span class="pre">activeSchedule</span></code> is mutable and can be
+changed via <code class="docutils literal notranslate"><span class="pre">ScenarioManager</span></code> at runtime; switches take effect cleanly
+at the next slot boundary.</p></li>
+<li><p><strong>Sleep and wakeup</strong>: Either schedule a <code class="docutils literal notranslate"><span class="pre">&lt;sleep/&gt;</span></code> slot or allow
+<code class="docutils literal notranslate"><span class="pre">inactivityTimeout</span></code> (4–10 s) to elapse without bus activity. Any node
+can wake the cluster at <code class="docutils literal notranslate"><span class="pre">wakeTime</span></code> with a dominant pulse of
+<code class="docutils literal notranslate"><span class="pre">wakeDuration</span></code> (250 µs – 5 ms), followed by <code class="docutils literal notranslate"><span class="pre">wakeDelay</span></code> readiness
+time before the Master restarts its schedule.</p></li>
+</ul>
+</section>
+</section>
+<section id="fault-injection-signal-packing-ldf-and-diagnostics">
+<span id="ug-sec-lin-faults-and-ldf"></span><h2>Fault Injection, Signal Packing (LDF), and Diagnostics<a class="headerlink" href="#fault-injection-signal-packing-ldf-and-diagnostics" title="Link to this heading">¶</a></h2>
+<p>To test receiver resilience and master fault counters, <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> provides
+two built-in fault controls:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">suppressResponse</span> <span class="pre">=</span> <span class="pre">true</span></code>: Simulates an unplugged or powered-off slave.
+<code class="docutils literal notranslate"><span class="pre">LinBus</span></code> records <code class="docutils literal notranslate"><span class="pre">linMissingResponse</span></code> at the end of the unanswered
+slot while all other slots remain undisturbed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">corruptChecksum</span> <span class="pre">=</span> <span class="pre">true</span></code>: Flips the least-significant bit of every
+transmitted checksum. <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> rejects the frame and emits
+<code class="docutils literal notranslate"><span class="pre">linInvalidResponse</span></code> without delivering corrupt bytes to subscribers.</p></li>
+</ul>
+<p>For physical signal encoding from industry <strong>LIN Description Files (LDF)</strong>,
+INET ships <code class="docutils literal notranslate"><span class="pre">python/inet/automotive/ldf.py</span></code>, which translates physical units
+into LIN byte layouts (filling unused bits with <code class="docutils literal notranslate"><span class="pre">1</span></code> per LIN 2.2A convention).
+See <a class="reference internal" href="ch-automotive-platform.html"><span class="doc">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</span></a> for signal database workflows and how LIN
+body clusters also generate background CPU load on automotive gateways.</p>
+<p>Key statistics on <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> include <code class="docutils literal notranslate"><span class="pre">linHeader</span></code>, <code class="docutils literal notranslate"><span class="pre">linFrame</span></code>,
+<code class="docutils literal notranslate"><span class="pre">linMissingResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">linInvalidResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">linCollision</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">linSleeping</span></code>; each <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> records <code class="docutils literal notranslate"><span class="pre">linFrameReceived</span></code>. In Qtenv,
+enabling <code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> with <code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;LIN&quot;</span></code> displays
+live header/response status and highlights the active header source.</p>
+</section>
+<section id="where-to-go-next">
+<span id="ug-sec-lin-next"></span><h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<div class="admonition-chapter-check-make-sure-you-can-explain admonition">
+<p class="admonition-title">Chapter Check — Make Sure You Can Explain</p>
+<ol class="arabic simple">
+<li><p>How do the <strong>Sync Break</strong> (≥ 13 dominant bits) and <strong>Sync Byte
+(``0x55``)</strong> let a slave ECU operate reliably with a ±14% drifting RC
+oscillator and zero quartz crystal?</p></li>
+<li><p>Why does LIN cap its bitrate at 20 kbit/s and require every schedule slot
+to be at least <span class="math notranslate nohighlight">\(1.4 \times T_{\text{nominal}}\)</span>?</p></li>
+<li><p>What happens on the wire when two door ECUs reply to the same
+<strong>event-triggered</strong> header simultaneously, and how does the Master
+recover without dropping either button press?</p></li>
+</ol>
+</div>
+<p>LIN achieves extraordinary simplicity and low cost by giving one Master total
+control over a 19.2 kbit/s wire. However, when a brake-pedal sensor or engine
+knock detector needs to announce an urgent event <em>immediately</em> — without
+waiting for a slow polling table — and at bitrates 25× to 1,000× faster than
+LIN, vehicles turn to <strong>Controller Area Network (CAN)</strong>. Continue to
+<a class="reference internal" href="ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-flexray.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">FlexRay</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-can.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Controller Area Network (CAN) and ISO-TP</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Local Interconnect Network (LIN)</a><ul>
+<li><a class="reference internal" href="#theoretical-foundations-of-lin">Theoretical Foundations of LIN</a><ul>
+<li><a class="reference internal" href="#single-wire-physical-layer-and-crystal-free-slaves">Single-Wire Physical Layer and Crystal-Free Slaves</a></li>
+<li><a class="reference internal" href="#master-slave-frame-anatomy-and-timing">Master-Slave Frame Anatomy and Timing</a></li>
+<li><a class="reference internal" href="#schedule-tables-and-the-four-frame-types">Schedule Tables and the Four Frame Types</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#lin-modeling-in-inet">LIN Modeling in INET</a><ul>
+<li><a class="reference internal" href="#building-a-lin-body-cluster">Building a LIN Body Cluster</a></li>
+<li><a class="reference internal" href="#xml-schedule-tables-event-collisions-and-sleep-wake">XML Schedule Tables, Event Collisions, and Sleep/Wake</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fault-injection-signal-packing-ldf-and-diagnostics">Fault Injection, Signal Packing (LDF), and Diagnostics</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

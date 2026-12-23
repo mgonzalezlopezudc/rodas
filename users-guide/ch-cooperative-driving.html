@@ -1,0 +1,635 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="CAN Bus Showcases" href="../showcases/can/index.html"><link rel="prev" title="ETSI ITS-G5 Vehicular Networking" href="ch-its-g5.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Cooperative Driving Applications and Connected Vehicle Studies - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-cooperative-driving.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="cooperative-driving-applications-and-connected-vehicle-studies">
+<span id="ug-cha-cooperative-driving"></span><h1>Cooperative Driving Applications and Connected Vehicle Studies<a class="headerlink" href="#cooperative-driving-applications-and-connected-vehicle-studies" title="Link to this heading">¶</a></h1>
+<p>Over the preceding chapters, we built an entire connected-vehicle engineering
+stack from the ground up:</p>
+<ul class="simple">
+<li><p><strong>Inside the vehicle</strong>: 1-wire body clusters (<a class="reference internal" href="ch-lin.html"><span class="doc">Local Interconnect Network (LIN)</span></a>), priority-driven
+CAN/FD/XL and ISO-TP diagnostics (<a class="reference internal" href="ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a>), fault-tolerant dual-channel
+FlexRay (<a class="reference internal" href="ch-flexray.html"><span class="doc">FlexRay</span></a>), switchless 10BASE-T1S edge Ethernet
+(<a class="reference external" href="https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-10base-t1s.rst">10BASE-T1S</a>), gigabit deterministic TSN backbones
+(<a class="reference internal" href="ch-automotive-ethernet.html"><span class="doc">Automotive Ethernet Backbones and Time-Sensitive Networking</span></a>, <a class="reference external" href="https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-tsn.rst">Time-Sensitive Networking</a>), dynamic SOME/IP middleware
+(<a class="reference internal" href="ch-someip.html"><span class="doc">SOME/IP Service-Oriented Middleware</span></a>), and cross-bus gateways plus fixed-priority real-time ECU
+schedulers (<a class="reference internal" href="ch-automotive-platform.html"><span class="doc">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</span></a>).</p></li>
+<li><p><strong>Outside the vehicle</strong>: 5.9 GHz ETSI ITS-G5 wireless networking with
+three-layer DCC and geographic routing (<a class="reference internal" href="ch-its-g5.html"><span class="doc">ETSI ITS-G5 Vehicular Networking</span></a>), coupled
+bidirectionally to microscopic road traffic, traffic lights, pedestrians, and
+3D metallic vehicle obstructions in Eclipse SUMO (<a class="reference internal" href="ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a>).</p></li>
+</ul>
+<p>This capstone chapter brings every single layer together. It explains the
+<strong>physical and control-theoretic foundations</strong> behind the four flagship
+<strong>cooperative driving applications</strong> modeled in INET — Emergency Electronic
+Brake Lights, Smart Intersections (GLOSA and Emergency Corridor Priority),
+Cooperative Platooning and Highway Merging, and Vulnerable Road User / 3D
+Obstruction Awareness — and concludes with a practical <strong>experimental
+methodology guide</strong> so your own vehicular simulation studies produce rigorous,
+defensible engineering conclusions.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/cooperative_driving_scenarios.png"><img alt="../_images/cooperative_driving_scenarios.png" src="../_images/cooperative_driving_scenarios.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The four flagship cooperative driving use cases modeled end-to-end in INET
+(A–C) alongside the four methodological pillars required for rigorous
+automotive and vehicular co-simulation studies (D).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="emergency-electronic-brake-lights-eebl-and-stopping-margin-physics">
+<span id="ug-sec-coop-eebl"></span><h2>Emergency Electronic Brake Lights (EEBL) and Stopping-Margin Physics<a class="headerlink" href="#emergency-electronic-brake-lights-eebl-and-stopping-margin-physics" title="Link to this heading">¶</a></h2>
+<section id="why-200-milliseconds-can-separate-safety-from-a-collision">
+<h3>Why 200 Milliseconds Can Separate Safety from a Collision<a class="headerlink" href="#why-200-milliseconds-can-separate-safety-from-a-collision" title="Link to this heading">¶</a></h3>
+<p>When a lead vehicle on a highway slams on its brakes, a following driver (or
+line-of-sight radar) reacts only after seeing brake lights directly ahead —
+which can be blocked completely by an intervening tall freight truck or delayed
+by 0.8–1.5 seconds of human perception time.</p>
+<p>Basic kinematics immediately shows why wireless V2X latency matters in physical
+meters. A vehicle cruising at initial speed <span class="math notranslate nohighlight">\(v\)</span> with total perception +
+communication + actuation reaction time <span class="math notranslate nohighlight">\(t_{\text{react}}\)</span> and maximum
+braking deceleration <span class="math notranslate nohighlight">\(a_{\max}\)</span> travels a total stopping distance of:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[d_{\text{stop}} = v \cdot t_{\text{react}} + \frac{v^2}{2 a_{\max}}\]</div>
+</div>
+<div class="admonition-worked-stopping-margin-calculation admonition">
+<p class="admonition-title">Worked Stopping-Margin Calculation</p>
+<p>At a typical European motorway speed of <strong>108 km/h</strong>
+(<span class="math notranslate nohighlight">\(v = 30\text{ m/s}\)</span>), every <strong>100 ms</strong> saved in end-to-end reaction
+time saves:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\Delta d = 30\text{ m/s} \times 0.1\text{ s} = 3.0\text{ meters}\]</div>
+</div>
+<p>Cutting reaction delay by <strong>200 ms</strong> (for example, receiving a 5.9 GHz DENM
+around an occluding truck instead of waiting for line-of-sight brake lights,
+or preventing a missed 100 ms control boundary under ECU contention) saves
+<strong>6.0 meters</strong> — more than an entire car length of rear-end clearance!</p>
+</div>
+</section>
+<section id="from-radio-warning-to-multi-event-braking-in-inet">
+<h3>From Radio Warning to Multi-Event Braking in INET<a class="headerlink" href="#from-radio-warning-to-multi-event-braking-in-inet" title="Link to this heading">¶</a></h3>
+<p>INET models full closed-loop EEBL across <code class="docutils literal notranslate"><span class="pre">inet.applications.its.sumo</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rodas.applications.automotive.vehicle</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong>Sender (:ned:`EmergencyBrakeApp`)</strong>: Monitors the lead vehicle’s
+deceleration and triggers an ETSI <strong>DENM</strong> (Cause <code class="docutils literal notranslate"><span class="pre">99</span></code> <em>Dangerous
+Situation</em>, SubCause <code class="docutils literal notranslate"><span class="pre">1</span></code> <em>Emergency Electronic Brake Engagement</em>) over
+<code class="docutils literal notranslate"><span class="pre">DenmService</span></code>. Because wireless broadcasts have no link-layer ACK,
+<code class="docutils literal notranslate"><span class="pre">EmergencyBrakeApp</span></code> supports <strong>adaptive repetition scheduling</strong> —
+repeating the DENM within the station’s ETSI DCC airtime budget based on
+local channel load and estimated following-vehicle stopping margin (using
+incoming CAMs to identify dangerously short headways!).</p></li>
+<li><p><strong>Receiver (:ned:`DenmHazardResponseApp`)</strong>: Accepts incoming DENMs,
+filters duplicates by full ETSI <strong>Action ID</strong>
+<code class="docutils literal notranslate"><span class="pre">(originatingStationId,</span> <span class="pre">sequenceNumber)</span></code>, optionally projects the event
+onto the vehicle’s forward driving corridor, and tracks <strong>multiple
+overlapping hazards simultaneously</strong> — each with its own validity timer and
+cancellation state.</p></li>
+<li><p><strong>In-Vehicle Propagation and Speed Arbitration</strong>: Either commands
+<code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code>’s speed arbiter directly (for pure V2X studies) or
+encodes the active demand into an <strong>8-byte numbered state snapshot</strong>
+(<code class="docutils literal notranslate"><span class="pre">BrakeCanApp</span></code> → CAN / Gateway / ECU / FlexRay or TSN →
+<code class="docutils literal notranslate"><span class="pre">BrakeActuator</span></code> / <code class="docutils literal notranslate"><span class="pre">BrakeCommandSink</span></code> → <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code>). If
+two cars ahead both send warnings and the first later cancels, the second
+warning’s braking demand remains safely active.</p></li>
+</ol>
+</section>
+</section>
+<section id="smart-intersections-glosa-and-emergency-corridor-priority">
+<span id="ug-sec-coop-intersections"></span><h2>Smart Intersections: GLOSA and Emergency Corridor Priority<a class="headerlink" href="#smart-intersections-glosa-and-emergency-corridor-priority" title="Link to this heading">¶</a></h2>
+<p>Urban traffic lights force thousands of unnecessary stop-and-go cycles every
+day, wasting energy (or EV battery range) and creating intersection rear-end
+hazards. Two V2I applications built on ETSI <strong>MAPEM</strong> (lane geometry) and
+<strong>SPATEM</strong> (live signal phase &amp; remaining time) transform how vehicles approach
+signalized junctions:</p>
+<ol class="arabic">
+<li><p><strong>Green Light Optimal Speed Advisory (GLOSA)</strong>:
+Suppose a vehicle is at longitudinal distance <span class="math notranslate nohighlight">\(d\)</span> from the stop bar
+and receives a SPATEM message announcing that its movement’s next green
+phase spans the future interval <span class="math notranslate nohighlight">\([t_{\text{green,start}},\;
+t_{\text{green,end}}]\)</span>. To glide cleanly through the green window without
+coming to a full stop, the vehicle computes the feasible speed window:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[v_{\min} = \frac{d}{t_{\text{green,end}}}, \qquad
+v_{\max} = \frac{d}{t_{\text{green,start}}}\]</div>
+</div>
+<p>Clamped to legal road limits <span class="math notranslate nohighlight">\([v_{\text{min,road}},\; v_{\text{limit}}]\)</span>,
+choosing a smooth speed inside <span class="math notranslate nohighlight">\([v_{\min}, v_{\max}]\)</span> replaces hard
+braking + idling + full-throttle launch with a gentle coast! In INET,
+<code class="docutils literal notranslate"><span class="pre">SumoIntersectionStateProvider</span></code> reads live SUMO signal programs and
+timing predictions into an RSU’s <code class="docutils literal notranslate"><span class="pre">MapemService</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code>, while <code class="docutils literal notranslate"><span class="pre">IntersectionObservationApp</span></code> computes
+advisory speeds and submits them to <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code>.</p>
+</li>
+<li><p><strong>Emergency Vehicle Corridor Priority (Signal Preemption)</strong>:
+When an ambulance or fire truck approaches a red intersection,
+<code class="docutils literal notranslate"><span class="pre">CorridorPriorityApp</span></code> requests an early green phase through the RSU and
+<code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code>’s validated <code class="docutils literal notranslate"><span class="pre">requestTrafficLightPhase()</span></code> API
+(which checks that the controller’s active program and phase still match
+before switching, rejecting stale requests). Notice the classic traffic
+engineering trade-off that co-simulation reveals immediately: giving priority
+to an emergency corridor can cut the emergency vehicle’s trip time by over
+40%, <strong>while simultaneously adding waiting delay to cross-street vehicles</strong>.
+Closed-loop SUMO + ITS-G5 lets you measure both sides of that trade-off
+quantitatively!</p></li>
+</ol>
+</section>
+<section id="cooperative-platooning-cacc-and-highway-on-ramp-merging">
+<span id="ug-sec-coop-platooning-merge"></span><h2>Cooperative Platooning (CACC) and Highway On-Ramp Merging<a class="headerlink" href="#cooperative-platooning-cacc-and-highway-on-ramp-merging" title="Link to this heading">¶</a></h2>
+<section id="string-stability-why-radar-alone-causes-phantom-traffic-jams">
+<h3>String Stability: Why Radar Alone Causes Phantom Traffic Jams<a class="headerlink" href="#string-stability-why-radar-alone-causes-phantom-traffic-jams" title="Link to this heading">¶</a></h3>
+<p>If you drive a line of ten cars equipped only with radar-based Adaptive Cruise
+Control (ACC), each car reacts only <em>after</em> measuring a distance change from
+the bumper directly in front of it. Because of sensor filtering and actuator
+lag, a tiny 1 m/s tap of the brakes by Car 1 amplifies as it propagates
+backward — Car 2 brakes harder, Car 3 brakes harder still, and by Car 10
+traffic comes to a standstill (<strong>string instability</strong>, the root cause of
+“phantom traffic jams”).</p>
+<p><strong>Cooperative Adaptive Cruise Control (CACC)</strong> eliminates string instability by
+sharing each vehicle’s instantaneous speed, position, and acceleration over
+<strong>10 Hz ITS-G5 CAMs</strong>. Because Car 5 receives Car 1’s and Car 4’s kinematics
+within milliseconds over radio — before physical spacing even changes — every
+platoon member responds in unison, damping braking waves instead of amplifying
+them and allowing tighter, fuel-saving aerodynamic headways.</p>
+<p>INET models CAM-driven car-following in <code class="docutils literal notranslate"><span class="pre">CooperativeCruiseControl</span></code> and
+cooperative highway on-ramp gap negotiation in <code class="docutils literal notranslate"><span class="pre">CooperativeMergeApp</span></code>: when
+a ramp vehicle announces its merge approach, a cooperating mainline vehicle
+temporarily moderates its target speed to open a safe merge gap while SUMO’s
+underlying lane-change and right-of-way engine enforces physical collision
+avoidance.</p>
+</section>
+</section>
+<section id="vulnerable-road-users-vrus-and-3d-vehicular-obstruction-shadowing">
+<span id="ug-sec-coop-vru-shadowing"></span><h2>Vulnerable Road Users (VRUs) and 3D Vehicular Obstruction Shadowing<a class="headerlink" href="#vulnerable-road-users-vrus-and-3d-vehicular-obstruction-shadowing" title="Link to this heading">¶</a></h2>
+<p>Urban intersections mix cars with <strong>Vulnerable Road Users (VRUs)</strong> —
+pedestrians and cyclists who lack heavy metal crumple zones and are easily
+hidden behind parked vans or building corners. INET models pedestrians
+natively alongside vehicles via <code class="docutils literal notranslate"><span class="pre">SumoPedestrianMobility</span></code>, dynamic
+<code class="docutils literal notranslate"><span class="pre">pedestrian[]</span></code> hosts in <code class="docutils literal notranslate"><span class="pre">SumoNodeManager</span></code>, zebra crosswalks and
+<code class="docutils literal notranslate"><span class="pre">WALK</span></code>/<code class="docutils literal notranslate"><span class="pre">WAIT</span></code> signal heads in Qtenv, and roadside observation/awareness
+exchanges.</p>
+<p>Equally critical for realistic V2X evaluation is <strong>3D vehicular radio
+shadowing</strong>. At 5.9 GHz, the radio wavelength is just <strong>5.1 cm</strong> — meaning
+metallic car roofs and tall freight trucks act as substantial physical
+obstacles that block the first Fresnel zone and introduce 10–20 dB (or total
+NLOS) attenuation. By attaching <code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code> (with
+vehicle-type body and cabin geometries) and probing spatial received power with
+<code class="docutils literal notranslate"><span class="pre">SumoCoverageProbe</span></code>, you can measure exactly how intervening trucks create
+moving radio dead zones and why multi-hop GeoBroadcast relaying or elevated
+RSU placement is essential on busy multi-lane motorways.</p>
+</section>
+<section id="designing-rigorous-automotive-and-vehicular-simulation-studies">
+<span id="ug-sec-coop-methodology"></span><h2>Designing Rigorous Automotive and Vehicular Simulation Studies<a class="headerlink" href="#designing-rigorous-automotive-and-vehicular-simulation-studies" title="Link to this heading">¶</a></h2>
+<p>Co-simulating continuous wireless radios, real-time in-vehicle buses, RTOS
+CPUs, and discrete-step road traffic is extraordinarily powerful — and also
+notoriously easy to misinterpret if an experiment lacks careful controls.
+Before publishing or drawing engineering decisions from an INET automotive
+study, apply four core methodological rules:</p>
+<ol class="arabic simple">
+<li><p><strong>Always compare against a matched control</strong>:
+Observing that a following car slowed down after receiving a DENM does
+<em>not</em> by itself prove the radio message caused the slowdown — SUMO’s normal
+car-following model might have braked anyway! Always run a paired control
+with the <strong>exact same SUMO network, route file, traffic seed, and OMNeT++
+seed</strong>, toggling <em>only</em> the communication, scheduling, or V2X policy under
+test.</p></li>
+<li><p><strong>Watch out for SUMO step-boundary quantization</strong>:
+As we proved in <a class="reference internal" href="ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a>, a coarse 100 ms SUMO step quantizes
+continuous millisecond bus/radio latencies into discrete 100 ms jumps. A
+2 ms FlexRay slot delay can appear to have <em>zero</em> effect at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">810</span> <span class="pre">ms</span></code>
+and a massive <em>100 ms</em> penalty at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">898</span> <span class="pre">ms</span></code>! Either <strong>sweep the
+incident phase</strong> uniformly across the traffic step or reduce SUMO’s native
+<code class="docutils literal notranslate"><span class="pre">step-length</span></code> (e.g., to 10 ms or 1 ms) when comparing millisecond-scale
+in-vehicle architectures.</p></li>
+<li><p><strong>Distinguish bit-exact reproducibility from statistical generalization</strong>:
+Running the same configuration twice with the same OMNeT++ and SUMO seeds
+(including switching between TraCI and embedded <code class="docutils literal notranslate"><span class="pre">libsumo</span></code>) verifies
+<strong>determinism</strong> — zero unintended nondeterminism. To make statistical claims
+about rear-end collision probability, channel congestion, or stopping
+clearance, vary independent random seeds, traffic realizations, and radio
+fading/interference episodes and report paired differences with confidence
+intervals.</p></li>
+<li><p><strong>Verify causality end-to-end visually before aggregating scalars</strong>:
+A missing braking event in a summary CSV could stem from a wireless radio
+collision, a DCC airtime throttle, a CAN acceptance-filter mismatch, an ECU
+buffer overflow, a gateway outage, or a severed FlexRay star branch. Always
+spot-check representative runs in Qtenv using
+<code class="docutils literal notranslate"><span class="pre">AutomotiveEventChainCanvasVisualizer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ItsPacketExchangeCanvasVisualizer</span></code> to confirm that every stage of the
+chain behaves as intended before launching a large parameter sweep.</p></li>
+</ol>
+</section>
+<section id="continuing-your-journey-under-the-hood-in-the-developer-s-guide">
+<span id="ug-sec-coop-next"></span><h2>Continuing Your Journey: Under the Hood in the Developer’s Guide<a class="headerlink" href="#continuing-your-journey-under-the-hood-in-the-developer-s-guide" title="Link to this heading">¶</a></h2>
+<div class="admonition-capstone-check-putting-the-whole-book-together admonition">
+<p class="admonition-title">Capstone Check — Putting the Whole Book Together</p>
+<ol class="arabic simple">
+<li><p>At 108 km/h (30 m/s), how many meters of stopping clearance does saving
+<strong>200 ms</strong> of end-to-end reaction latency recover — and which layers in
+the 7-stage latency budget can consume or save those 200 ms?</p></li>
+<li><p>Why does a radar-only ACC platoon suffer <strong>string instability</strong> while a
+CAM-fed CACC platoon damps braking ripples?</p></li>
+<li><p>Suppose a simulation shows a rear vehicle slowing down after receiving a
+DENM at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">810</span> <span class="pre">ms</span></code> with a 100 ms SUMO step. What two methodological
+checks must you run before claiming your architecture improved stopping
+performance?</p></li>
+</ol>
+</div>
+<p>You have now completed the full user-level journey through in-vehicle and
+vehicular communications in INET — from a single 12 V LIN door wire all the way
+to closed-loop cooperative driving across live 5.9 GHz radio and SUMO road
+traffic.</p>
+<p>Whenever you are ready to inspect C++ class hierarchies, state machines, packet
+serializers, or write your own custom automotive applications, protocols, or
+SUMO observations, continue in the companion <em>INET Developer’s Guide</em>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../developers-guide/ch-can.html"><span class="doc">CAN and ISO-TP Architecture</span></a> — CAN / CAN FD / CAN XL &amp; ISO-TP C++ pipeline
+and state machines</p></li>
+<li><p><a class="reference internal" href="../developers-guide/ch-flexray.html"><span class="doc">FlexRay Architecture</span></a> — FlexRay 17-state POC machine, clock
+correction, and event priority ordering</p></li>
+<li><p><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html"><span class="doc">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</span></a> — LIN, SOME/IP, gateways,
+real-time ECU scheduler, canvas visualizers, and DBC/LDF/FIBEX Python codecs</p></li>
+<li><p><a class="reference internal" href="../developers-guide/ch-its-g5.html"><span class="doc">ETSI ITS-G5 Architecture</span></a> — ETSI ITS-G5 access profiles, DCC
+admission hooks, GeoNetworking, BTP sockets, and ASN.1 UPER codecs</p></li>
+<li><p><a class="reference internal" href="../developers-guide/ch-sumo.html"><span class="doc">Eclipse SUMO Integration Architecture</span></a> — TraCI &amp; embedded <code class="docutils literal notranslate"><span class="pre">libsumo</span></code> session
+architecture, step pipeline, and discontinuous mobility integration</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../showcases/can/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">CAN Bus Showcases</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-its-g5.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">ETSI ITS-G5 Vehicular Networking</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Cooperative Driving Applications and Connected Vehicle Studies</a><ul>
+<li><a class="reference internal" href="#emergency-electronic-brake-lights-eebl-and-stopping-margin-physics">Emergency Electronic Brake Lights (EEBL) and Stopping-Margin Physics</a><ul>
+<li><a class="reference internal" href="#why-200-milliseconds-can-separate-safety-from-a-collision">Why 200 Milliseconds Can Separate Safety from a Collision</a></li>
+<li><a class="reference internal" href="#from-radio-warning-to-multi-event-braking-in-inet">From Radio Warning to Multi-Event Braking in INET</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#smart-intersections-glosa-and-emergency-corridor-priority">Smart Intersections: GLOSA and Emergency Corridor Priority</a></li>
+<li><a class="reference internal" href="#cooperative-platooning-cacc-and-highway-on-ramp-merging">Cooperative Platooning (CACC) and Highway On-Ramp Merging</a><ul>
+<li><a class="reference internal" href="#string-stability-why-radar-alone-causes-phantom-traffic-jams">String Stability: Why Radar Alone Causes Phantom Traffic Jams</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#vulnerable-road-users-vrus-and-3d-vehicular-obstruction-shadowing">Vulnerable Road Users (VRUs) and 3D Vehicular Obstruction Shadowing</a></li>
+<li><a class="reference internal" href="#designing-rigorous-automotive-and-vehicular-simulation-studies">Designing Rigorous Automotive and Vehicular Simulation Studies</a></li>
+<li><a class="reference internal" href="#continuing-your-journey-under-the-hood-in-the-developer-s-guide">Continuing Your Journey: Under the Hood in the Developer’s Guide</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

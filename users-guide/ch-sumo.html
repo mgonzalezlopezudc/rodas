@@ -1,0 +1,676 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="ETSI ITS-G5 Vehicular Networking" href="ch-its-g5.html"><link rel="prev" title="In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration" href="ch-automotive-platform.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Traffic Co-Simulation with Eclipse SUMO - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-sumo.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="traffic-co-simulation-with-eclipse-sumo">
+<span id="ug-cha-sumo"></span><h1>Traffic Co-Simulation with Eclipse SUMO<a class="headerlink" href="#traffic-co-simulation-with-eclipse-sumo" title="Link to this heading">¶</a></h1>
+<p>If you simulate a highway V2X network by moving cars along straight mathematical
+lines (such as <code class="docutils literal notranslate"><span class="pre">LinearMobility</span></code>) or replaying a static prerecorded GPS
+trace file, your simulation misses two defining realities of vehicular
+communications:</p>
+<ol class="arabic simple">
+<li><p><strong>Realistic microscopic road behavior</strong>: Real vehicles obey <strong>microscopic
+car-following models</strong> (such as SUMO’s default <strong>Krauss</strong> model or the
+<strong>Intelligent Driver Model, IDM</strong>) and lane-changing rules — accelerating
+smoothly from red lights with bounded traction, maintaining safe headway
+gaps proportional to speed and reaction time, queuing behind slower trucks,
+yielding to pedestrians at crosswalks, and entering or leaving the road
+network dynamically. Because of physical inertia and finite braking
+deceleration, even an instant wireless brake command takes seconds and tens
+of meters to stop a highway car.</p></li>
+<li><p><strong>Bidirectional (closed-loop) feedback</strong>: When a car receives an ITS-G5
+emergency brake warning or a roadside green-light speed advisory, the car
+<em>actually slows down or changes routes</em>! That physical reaction alters the
+inter-vehicle spacing, changes whether a tall truck blocks the 5.9 GHz radio
+line-of-sight, and changes traffic density (and therefore Channel Busy Ratio)
+for every other car on the road.</p></li>
+</ol>
+<p><strong>Eclipse SUMO</strong> (<em>Simulation of Urban MObility</em>) is the de facto open-source
+microscopic road traffic simulator. INET integrates natively with Eclipse SUMO
+to drive vehicle and pedestrian mobility, dynamic host lifecycles, live
+traffic-light observations, dynamic 3D vehicle radio obstructions, closed-loop
+speed/route/signal control, and synchronized 2D/3D Qtenv visualizations. This
+chapter explains the co-simulation theory behind coupling two fundamentally
+different simulation engines, and shows how to configure and analyze SUMO
+scenarios in INET. For C++ internals, session backends, and extending
+observations, see <a class="reference internal" href="../developers-guide/ch-sumo.html"><span class="doc">Eclipse SUMO Integration Architecture</span></a>.</p>
+<section id="theoretical-foundations-of-networktraffic-co-simulation">
+<span id="ug-sec-sumo-theory"></span><h2>Theoretical Foundations of Network–Traffic Co-Simulation<a class="headerlink" href="#theoretical-foundations-of-networktraffic-co-simulation" title="Link to this heading">¶</a></h2>
+<section id="coupling-a-discrete-event-simulator-with-a-time-stepped-simulator">
+<h3>Coupling a Discrete-Event Simulator with a Time-Stepped Simulator<a class="headerlink" href="#coupling-a-discrete-event-simulator-with-a-time-stepped-simulator" title="Link to this heading">¶</a></h3>
+<p>OMNeT++/INET and Eclipse SUMO advance simulated time in two fundamentally
+different ways:</p>
+<ul class="simple">
+<li><p><strong>OMNeT++/INET is discrete-event</strong>: Events occur at arbitrary continuous
+timestamps down to picosecond precision — a 5.9 GHz radio frame might start
+at <code class="docutils literal notranslate"><span class="pre">810.248334</span> <span class="pre">ms</span></code>, trigger a CAN arbitration at <code class="docutils literal notranslate"><span class="pre">810.484334</span> <span class="pre">ms</span></code>, and
+finish a FlexRay slot at <code class="docutils literal notranslate"><span class="pre">812.146075</span> <span class="pre">ms</span></code>.</p></li>
+<li><p><strong>Eclipse SUMO is time-stepped</strong>: All vehicles, pedestrians, and traffic
+lights advance together in fixed discrete steps <span class="math notranslate nohighlight">\(\Delta t\)</span> (commonly
+<code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">ms</span></code>, configurable down to <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">ms</span></code>).</p></li>
+</ul>
+<p>Synchronizing these two worlds cleanly requires solving four subtle engineering
+problems — all of which INET handles explicitly:</p>
+<ol class="arabic simple">
+<li><p><strong>Deterministic event ordering at step boundaries (Priority ``−1``)</strong>:
+Suppose a SUMO step and a periodic application broadcast are both scheduled
+at exactly <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">200.0</span> <span class="pre">ms</span></code>. Which one should run first? INET’s
+<code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> assigns its internal step timer <strong>OMNeT++
+scheduling priority ``−1``</strong>, strictly ahead of ordinary priority-<code class="docutils literal notranslate"><span class="pre">0</span></code>
+network events. Consequently, a packet transmitted at <code class="docutils literal notranslate"><span class="pre">200.0</span> <span class="pre">ms</span></code> <em>always</em>
+uses the fresh <code class="docutils literal notranslate"><span class="pre">200.0</span> <span class="pre">ms</span></code> vehicle pose, never the stale <code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">ms</span></code> pose.</p></li>
+<li><p><strong>Zero-Order Hold (ZOH) poses and discontinuous motion</strong>: Between SUMO steps
+(for example, at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">150</span> <span class="pre">ms</span></code> with a 100 ms step), vehicles hold their
+last sampled pose and then <em>jump</em> discretely to their new coordinates at
+<code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code>. In standard wireless simulators, a sudden position jump across a
+spatial grid boundary can fool a radio medium’s spatial <strong>neighbor cache</strong>
+into missing a newly in-range receiver. INET’s <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SumoPedestrianMobility</span></code> explicitly declare
+<code class="docutils literal notranslate"><span class="pre">isPositionContinuous()</span> <span class="pre">==</span> <span class="pre">false</span></code>, instructing <code class="docutils literal notranslate"><span class="pre">RadioMedium</span></code> to
+bypass stale neighbor-cache cells automatically.</p></li>
+<li><p><strong>Closed-loop command causality</strong>: When an application reacts to a received
+packet at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">135</span> <span class="pre">ms</span></code> by requesting a slower speed from SUMO, that
+command is queued and submitted to SUMO at the end of the <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code> step
+(strictly requiring <code class="docutils literal notranslate"><span class="pre">requestedAt</span> <span class="pre">&lt;</span> <span class="pre">snapshot.time</span></code>), so SUMO’s physics
+engine integrates the deceleration during <code class="docutils literal notranslate"><span class="pre">[200</span> <span class="pre">ms,</span> <span class="pre">300</span> <span class="pre">ms]</span></code> and the
+slower speed first appears in the <strong>``300 ms``</strong> snapshot. (If an
+application instead submits a request <em>inside</em> a <code class="docutils literal notranslate"><span class="pre">stepCompleted</span></code> listener
+at <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">&lt;</span> <span class="pre">200</span></code> is false, so it waits cleanly for the <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">ms</span></code>
+step — preventing zero-time feedback loops.)</p></li>
+<li><p><strong>Step-boundary quantization</strong>: Because discrete traffic steps act like a
+periodic sampler, a tiny 2 ms communication delay can have <strong>zero effect</strong>
+at one incident time — yet shift observed vehicle braking by a full
+<strong>100 ms</strong> if that 2 ms pushes actuation across a SUMO step boundary!</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/sumo_step_quantization.png"><img alt="../_images/sumo_step_quantization.png" src="../_images/sumo_step_quantization.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">How discrete 100 ms SUMO steps quantize continuous INET communication
+latencies: an incident at 810 ms produces identical 1.000 s braking across
+Distributed, Domain, and Zonal layouts, whereas an incident at 898 ms
+exposes the Domain/FlexRay extra delay as a full 100 ms reaction penalty!</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="coordinate-mapping-and-dynamic-3d-vehicle-obstructions">
+<h3>Coordinate Mapping and Dynamic 3D Vehicle Obstructions<a class="headerlink" href="#coordinate-mapping-and-dynamic-3d-vehicle-obstructions" title="Link to this heading">¶</a></h3>
+<p>SUMO and INET also use slightly different geometric conventions:</p>
+<ul>
+<li><p><strong>Position</strong>: SUMO’s Cartesian <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> coordinate marks the <strong>center of
+the vehicle’s front bumper</strong> on the ground plane (<code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span></code>), already
+including any network offset stored in <code class="docutils literal notranslate"><span class="pre">.net.xml</span></code>.</p></li>
+<li><p><strong>Orientation</strong>: SUMO measures compass heading <strong>clockwise from north</strong>
+(<code class="docutils literal notranslate"><span class="pre">0°</span> <span class="pre">=</span> <span class="pre">North,</span> <span class="pre">90°</span> <span class="pre">=</span> <span class="pre">East</span></code>), whereas INET uses standard mathematical yaw
+<strong>counter-clockwise from east</strong>. INET converts automatically via:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{yaw}_{\text{INET}} = 90^\circ - \text{heading}_{\text{SUMO}}\]</div>
+</div>
+</li>
+</ul>
+<p>Furthermore, vehicles are not just radio antennas — their steel bodies and
+cabins physically <strong>shadow and attenuate</strong> 5.9 GHz radio waves! A tall freight
+truck sitting between two passenger cars can easily add 10–20 dB of obstruction
+loss (or completely block line-of-sight). INET’s <code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code>
+automatically updates dynamic 3D vehicle body and cabin cuboids at every SUMO
+step so INET’s wireless obstacle-loss models account for moving traffic
+shadowing alongside static buildings.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/sumo_coords_and_carfollowing.png"><img alt="../_images/sumo_coords_and_carfollowing.png" src="../_images/sumo_coords_and_carfollowing.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">SUMO-to-INET front-bumper origin and compass-to-yaw transform (A), dynamic
+3D metallic truck shadowing vs. elevated RSU line-of-sight (B), and the
+exact causal timeline showing why a radio warning accepted at <code class="docutils literal notranslate"><span class="pre">135</span> <span class="pre">ms</span></code>
+first slows the vehicle at <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">ms</span></code> under a 100 ms traffic step (C).</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="inet-s-sumo-co-simulation-architecture">
+<span id="ug-sec-sumo-architecture"></span><h2>INET’s SUMO Co-Simulation Architecture<a class="headerlink" href="#inet-s-sumo-co-simulation-architecture" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/sumo_architecture.png"><img alt="../_images/sumo_architecture.png" src="../_images/sumo_architecture.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Dataflow and control loop between Eclipse SUMO, <code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code>,
+predefined and dynamic road-user hosts, discontinuous <code class="docutils literal notranslate"><span class="pre">RadioMedium</span></code>,
+3D <code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code>, and 2D/3D Qtenv visualizers.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="operating-modes-and-build-prerequisites">
+<h3>Operating Modes and Build Prerequisites<a class="headerlink" href="#operating-modes-and-build-prerequisites" title="Link to this heading">¶</a></h3>
+<p>RODAS supports three operating modes depending on whether you need live traffic
+or just static road maps:</p>
+<ol class="arabic simple">
+<li><p><strong>Static road viewer</strong>:
+<code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkCanvasVisualizer</span></code> (2D) and
+<code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkOsgVisualizer</span></code> (3D) render a SUMO <code class="docutils literal notranslate"><span class="pre">.net.xml</span></code> road
+network directly in Qtenv without starting a traffic simulation.</p></li>
+<li><p><strong>Live TraCI backend (``backend = “traci”``)</strong>:
+<code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> launches one headless <code class="docutils literal notranslate"><span class="pre">sumo</span></code> child process per
+OMNeT++ process and communicates over IPv4 loopback. On Linux, this requires
+the <code class="docutils literal notranslate"><span class="pre">sumo</span></code> executable, matching C++ headers, <code class="docutils literal notranslate"><span class="pre">libtracicpp</span></code>, and kernel
+support for <code class="docutils literal notranslate"><span class="pre">pidfd_open</span></code> / <code class="docutils literal notranslate"><span class="pre">pidfd_getfd</span></code> to verify the child’s TraCI
+listener securely before connecting.</p></li>
+<li><p><strong>Embedded libsumo backend (``backend = “embedded”``)</strong>:
+RODAS runs the traffic simulation in the OMNeT++ process through
+<code class="docutils literal notranslate"><span class="pre">libsumocpp</span></code>. This avoids launching a child process for each run.</p></li>
+</ol>
+<p>Only <strong>one active SUMO session</strong> is permitted per OMNeT++ process across both
+live backends. The standalone RODAS build links both SUMO backends.
+Load OMNeT++, INET and RODAS in that order as described in the repository
+README. Start a live run from the RODAS root.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>showcases/mobility/sumo/basic
+rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-c<span class="w"> </span>General<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="predefined-vs-dynamic-road-user-hosts">
+<span id="ug-sec-sumo-hosts"></span><h2>Predefined vs. Dynamic Road-User Hosts<a class="headerlink" href="#predefined-vs-dynamic-road-user-hosts" title="Link to this heading">¶</a></h2>
+<p>You can bind SUMO vehicles and pedestrians to INET network hosts in two
+complementary ways:</p>
+<ul class="simple">
+<li><p><strong>Predefined hosts</strong>: Declare fixed hosts in your NED network equipped with
+<code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code> (setting <code class="docutils literal notranslate"><span class="pre">vehicleId</span></code>, <code class="docutils literal notranslate"><span class="pre">sumoManagerModule</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">maxSpeed</span></code>) or <code class="docutils literal notranslate"><span class="pre">SumoPedestrianMobility</span></code> (setting <code class="docutils literal notranslate"><span class="pre">personId</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sumoManagerModule</span></code>, and <code class="docutils literal notranslate"><span class="pre">maxSpeed</span></code>). Each host stays at its
+configured initial pose until the first live sample and holds its last pose
+with zero velocity after arrival or during pedestrian gaps.</p></li>
+<li><p><strong>Dynamic hosts (mixed market penetration)</strong>: Add <code class="docutils literal notranslate"><span class="pre">SumoNodeManager</span></code> with
+<code class="docutils literal notranslate"><span class="pre">hostType</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;ItsStation&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;AdhocHost&quot;</span></code>) and/or
+<code class="docutils literal notranslate"><span class="pre">pedestrianHostType</span></code>. Whenever a selected road user enters the SUMO
+network, <code class="docutils literal notranslate"><span class="pre">SumoNodeManager</span></code> dynamically instantiates a host inside the
+parent network’s <code class="docutils literal notranslate"><span class="pre">vehicle[]</span></code> or <code class="docutils literal notranslate"><span class="pre">pedestrian[]</span></code> vector, initializes its
+radio at the exact entry pose, and deletes it cleanly on arrival.</p></li>
+</ul>
+<p>To study partial V2X market penetration (e.g., 30% of cars equipped with
+ITS-G5), filter eligibility by <code class="docutils literal notranslate"><span class="pre">vehicleIds</span></code> or <code class="docutils literal notranslate"><span class="pre">vehicleTypeIds</span></code>, or
+set <code class="docutils literal notranslate"><span class="pre">equipmentRate</span></code> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> with a fixed <code class="docutils literal notranslate"><span class="pre">equipmentSeed</span></code>.
+Selection is deterministic per vehicle ID and independent of entry order!
+Unequipped vehicles and pedestrians remain active in SUMO traffic (affecting
+congestion and shadowing) and can be rendered as background markers in Qtenv.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.sumoManager.configFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"crossing.sumocfg"</span>
+<span class="na">*.sumoManager.backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"embedded"</span>
+<span class="na">*.sumoManager.observePedestrians</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.sumoManager.observeVehicleLanes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.sumoManager.trafficLightIds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"J0"</span>
+<span class="na">*.sumoManager.observeTrafficLightTiming</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+
+<span class="na">*.nodeManager.hostType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"rodas.node.its.ItsStation"</span>
+<span class="na">*.nodeManager.equipmentRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0.5</span>
+<span class="na">*.nodeManager.equipmentSeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">42</span>
+</pre></div>
+</div>
+</section>
+<section id="observations-closed-loop-control-and-speed-arbitration">
+<span id="ug-sec-sumo-observations-control"></span><h2>Observations, Closed-Loop Control, and Speed Arbitration<a class="headerlink" href="#observations-closed-loop-control-and-speed-arbitration" title="Link to this heading">¶</a></h2>
+<p>Optional observation switches on <code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> expose rich traffic
+context to INET applications and visualizers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">observePedestrians</span></code>: Samples walking and waiting pedestrians along with
+departure and arrival lifecycle events.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">observeVehicleLanes</span></code>: Samples each vehicle’s current road edge, lane,
+longitudinal lane position, and nearest upcoming traffic signal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trafficLightIds</span></code> and <code class="docutils literal notranslate"><span class="pre">observeTrafficLightTiming</span></code>: Samples live
+red/yellow/green signal strings, active program IDs, phase indices, and
+predicted next-switch timestamps.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">laneAreaDetectorIds</span></code>: Samples last-step vehicle and halting counts for
+E2 induction/camera detectors defined in a SUMO additional file.</p></li>
+</ul>
+<p>Applications close the loop with SUMO by issuing <strong>speed</strong>, <strong>route</strong>, or
+<strong>traffic-light phase</strong> requests — for example, <code class="docutils literal notranslate"><span class="pre">SumoHazardWarningApp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SumoSignalAdvisorySender</span></code> / <code class="docutils literal notranslate"><span class="pre">SumoSignalAdvisoryReceiver</span></code>, or the
+ITS-G5 cooperative apps described in <a class="reference internal" href="ch-its-g5.html"><span class="doc">ETSI ITS-G5 Vehicular Networking</span></a>.</p>
+<p>When multiple safety apps or overlapping DENM warnings request competing speed
+caps on the same car simultaneously, <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code>’s built-in <strong>speed
+arbiter</strong> cleanly selects the lowest active target and restores lower-priority
+targets (or releases control back to SUMO’s car-following model) as individual
+warnings expire or cancel. Before applying a route change or signal phase
+request, <code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> validates that the car is still on the
+route’s starting edge or that the traffic controller still matches the expected
+program and phase — preventing stale packets from corrupting traffic state.</p>
+</section>
+<section id="synchronized-2d-and-3d-qtenv-visualization">
+<span id="ug-sec-sumo-visualization"></span><h2>Synchronized 2D and 3D Qtenv Visualization<a class="headerlink" href="#synchronized-2d-and-3d-qtenv-visualization" title="Link to this heading">¶</a></h2>
+<p>INET provides matching 2D canvas and 3D OpenSceneGraph (OSG) visualizers driven
+by the exact same live SUMO snapshot:</p>
+<ul class="simple">
+<li><p><strong>2D Canvas</strong>: <code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkCanvasVisualizer</span></code> (centerlines or
+width-aware asphalt lanes, sidewalks, and zebra crosswalks via
+<code class="docutils literal notranslate"><span class="pre">displayRoadSurfaces</span></code>), <code class="docutils literal notranslate"><span class="pre">SumoTrafficCanvasVisualizer</span></code> (rotating
+icons for unequipped cars and pedestrians), and
+<code class="docutils literal notranslate"><span class="pre">SumoTrafficLightCanvasVisualizer</span></code> (movement arrows or compact 3-lamp /
+<code class="docutils literal notranslate"><span class="pre">WALK</span></code>–<code class="docutils literal notranslate"><span class="pre">WAIT</span></code> signal heads via <code class="docutils literal notranslate"><span class="pre">displaySignalHeads</span></code>).</p></li>
+<li><p><strong>3D OSG</strong> (requires <code class="docutils literal notranslate"><span class="pre">VisualizationOsg</span></code> and <code class="docutils literal notranslate"><span class="pre">SumoOsgVisualization</span></code>):
+<code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkOsgVisualizer</span></code>, <code class="docutils literal notranslate"><span class="pre">SumoTrafficOsgVisualizer</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">SumoTrafficLightOsgVisualizer</span></code>.</p></li>
+</ul>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/sumo_qtenv_crossing_2d.png"><img alt="../_images/sumo_qtenv_crossing_2d.png" src="../_images/sumo_qtenv_crossing_2d.png" style="width: 84%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Qtenv 2D canvas view of a signalized SUMO crossing showing width-aware
+asphalt lanes, zebra crosswalks, unequipped vehicle markers, a dynamic
+pedestrian host, a roadside unit, and <code class="docutils literal notranslate"><span class="pre">WALK</span></code>/<code class="docutils literal notranslate"><span class="pre">WAIT</span></code> signal heads.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/sumo_qtenv_crossing_3d.png"><img alt="../_images/sumo_qtenv_crossing_3d.png" src="../_images/sumo_qtenv_crossing_3d.png" style="width: 84%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Qtenv 3D OSG scene of the exact same signalized crossing at the exact same
+simulation timestamp, with 3D vehicle models, signal poles, and the
+pedestrian on the sidewalk.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="licensing-note">
+<span id="ug-sec-sumo-licensing"></span><h2>Licensing Note<a class="headerlink" href="#licensing-note" title="Link to this heading">¶</a></h2>
+<p>Eclipse SUMO is installed separately and linked dynamically. SUMO’s source code
+is available under EPL-2.0 or, under its secondary-license terms,
+GPL-2.0-or-later. The packaged Linux TraCI client links the standard C and C++
+runtimes. See the <a class="reference external" href="https://eclipse.dev/sumo/docs/Libraries_Licenses.html">SUMO dependency licenses</a> for the executable’s
+additional dependencies and distribution terms.</p>
+</section>
+<section id="where-to-go-next">
+<span id="ug-sec-sumo-next"></span><h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<div class="admonition-chapter-check-make-sure-you-can-explain admonition">
+<p class="admonition-title">Chapter Check — Make Sure You Can Explain</p>
+<ol class="arabic simple">
+<li><p>Why does <code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> run its step timer at OMNeT++
+scheduling priority <code class="docutils literal notranslate"><span class="pre">−1</span></code>, and why must <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code> declare
+<code class="docutils literal notranslate"><span class="pre">isPositionContinuous()</span> <span class="pre">==</span> <span class="pre">false</span></code>?</p></li>
+<li><p>If a car receives an emergency warning at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">135</span> <span class="pre">ms</span></code> with a 100 ms
+SUMO step, why does its first slower speed appear at <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">ms</span></code> rather
+than <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code>?</p></li>
+<li><p>How can a 2 ms FlexRay slot delay shift observed vehicle braking by a
+full <strong>100 ms</strong> at one incident phase yet have <strong>0 ms</strong> effect at another?</p></li>
+</ol>
+</div>
+<p>Now that you understand both in-vehicle networks (LIN, CAN, FlexRay,
+10BASE-T1S, Automotive Ethernet/TSN, SOME/IP, Gateways/ECUs) and external V2X
+co-simulation (ETSI ITS-G5 + Eclipse SUMO), proceed to the capstone chapter
+<a class="reference internal" href="ch-cooperative-driving.html"><span class="doc">Cooperative Driving Applications and Connected Vehicle Studies</span></a> to see how all of these pieces combine in
+Emergency Electronic Brake Lights, Smart Intersections (GLOSA and corridor
+priority), Cooperative Platooning and Merging, and rigorous experimental study
+design.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-its-g5.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">ETSI ITS-G5 Vehicular Networking</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-automotive-platform.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Traffic Co-Simulation with Eclipse SUMO</a><ul>
+<li><a class="reference internal" href="#theoretical-foundations-of-networktraffic-co-simulation">Theoretical Foundations of Network–Traffic Co-Simulation</a><ul>
+<li><a class="reference internal" href="#coupling-a-discrete-event-simulator-with-a-time-stepped-simulator">Coupling a Discrete-Event Simulator with a Time-Stepped Simulator</a></li>
+<li><a class="reference internal" href="#coordinate-mapping-and-dynamic-3d-vehicle-obstructions">Coordinate Mapping and Dynamic 3D Vehicle Obstructions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#inet-s-sumo-co-simulation-architecture">INET’s SUMO Co-Simulation Architecture</a><ul>
+<li><a class="reference internal" href="#operating-modes-and-build-prerequisites">Operating Modes and Build Prerequisites</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#predefined-vs-dynamic-road-user-hosts">Predefined vs. Dynamic Road-User Hosts</a></li>
+<li><a class="reference internal" href="#observations-closed-loop-control-and-speed-arbitration">Observations, Closed-Loop Control, and Speed Arbitration</a></li>
+<li><a class="reference internal" href="#synchronized-2d-and-3d-qtenv-visualization">Synchronized 2D and 3D Qtenv Visualization</a></li>
+<li><a class="reference internal" href="#licensing-note">Licensing Note</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

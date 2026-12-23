@@ -1,0 +1,631 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration" href="ch-automotive-platform.html"><link rel="prev" title="Automotive Ethernet Backbones and Time-Sensitive Networking" href="ch-automotive-ethernet.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>SOME/IP Service-Oriented Middleware - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-someip.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="some-ip-service-oriented-middleware">
+<span id="ug-cha-someip"></span><h1>SOME/IP Service-Oriented Middleware<a class="headerlink" href="#some-ip-service-oriented-middleware" title="Link to this heading">¶</a></h1>
+<p>Every bus we studied so far — LIN, CAN, and FlexRay — operates on a
+<strong>signal-oriented</strong> philosophy: sensors broadcast fixed numeric signals
+(wheel speed, steering angle, door latch) cyclically onto the wire, whether or
+not any ECU currently needs them. That model works wonderfully for small
+control loops, yet it starts creaking loudly in modern <strong>Software-Defined
+Vehicles (SDVs)</strong> equipped with Ethernet backbones, surround-view cameras,
+navigation apps, and over-the-air (OTA) software updates.</p>
+<p>Suppose a rear-view parking camera streams 50 Mbit/s of video, or an ADAS path
+planner occasionally queries a map-matching microservice. Broadcasting every
+possible data stream cyclically to everyone would saturate even a gigabit
+backbone, and hard-coding static frame tables across 100 ECUs makes software
+updates painfully brittle.</p>
+<p><strong>SOME/IP (Scalable service-Oriented MiddlewarE over IP)</strong> — standardized by
+AUTOSAR — brings <strong>Service-Oriented Architecture (SOA)</strong> into the vehicle over
+standard IP/UDP and IP/TCP. Instead of static frame tables, ECUs <strong>offer</strong>
+named services, <strong>discover</strong> each other dynamically at runtime using
+<strong>SOME/IP Service Discovery (SOME/IP-SD)</strong>, and exchange data only when a
+client requests a method or subscribes to an event. This chapter explains the
+theory behind SOME/IP and SOME/IP-SD and shows how to simulate service
+discovery and RPC transactions in INET. For C++ implementation details, see
+<a class="reference internal" href="../developers-guide/ch-automotive-extensions.html"><span class="doc">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</span></a>.</p>
+<section id="theoretical-foundations-of-some-ip">
+<span id="ug-sec-someip-theory"></span><h2>Theoretical Foundations of SOME/IP<a class="headerlink" href="#theoretical-foundations-of-some-ip" title="Link to this heading">¶</a></h2>
+<section id="signal-oriented-vs-service-oriented-communication">
+<h3>Signal-Oriented vs. Service-Oriented Communication<a class="headerlink" href="#signal-oriented-vs-service-oriented-communication" title="Link to this heading">¶</a></h3>
+<p>Understanding the leap from CAN/FlexRay to SOME/IP comes down to three
+architectural differences:</p>
+<ul class="simple">
+<li><p><strong>Loose coupling</strong>: In a signal-oriented bus, every sender and receiver is
+tightly bound to static frame IDs and bit offsets in a DBC or FIBEX file. In
+SOME/IP, a client only needs to know a logical <strong>Service ID</strong>, <strong>Instance
+ID</strong>, and <strong>Interface Version</strong> — it learns the provider’s current IP address
+and UDP/TCP port dynamically at boot time.</p></li>
+<li><p><strong>On-demand bandwidth</strong>: Data travels across the Ethernet backbone only when
+a client calls a method or holds an active subscription.</p></li>
+<li><p><strong>Structured communication patterns</strong>: SOME/IP standardizes four clean
+interaction styles on top of a compact binary <strong>16-byte header</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Request / Response (RPC Method)</strong>: A client sends a <code class="docutils literal notranslate"><span class="pre">REQUEST</span></code> carrying
+serialized arguments to a specific <code class="docutils literal notranslate"><span class="pre">(Service</span> <span class="pre">ID,</span> <span class="pre">Method</span> <span class="pre">ID)</span></code> and awaits a
+matching <code class="docutils literal notranslate"><span class="pre">RESPONSE</span></code> carrying the same <code class="docutils literal notranslate"><span class="pre">(Client</span> <span class="pre">ID,</span> <span class="pre">Session</span> <span class="pre">ID)</span></code>.</p></li>
+<li><p><strong>Fire &amp; Forget</strong>: A one-way <code class="docutils literal notranslate"><span class="pre">REQUEST_NO_RETURN</span></code> command when the sender
+does not need a reply.</p></li>
+<li><p><strong>Events (Publish / Subscribe)</strong>: Clients subscribe to an <em>Eventgroup</em>
+(e.g., detected radar objects); the server pushes <code class="docutils literal notranslate"><span class="pre">NOTIFICATION</span></code> packets
+only to active subscribers.</p></li>
+<li><p><strong>Fields</strong>: State variables exposed by a service combining a <em>Getter</em>
+(RPC), an optional <em>Setter</em> (RPC), and a <em>Notifier</em> (event on change).</p></li>
+</ol>
+</li>
+</ul>
+<div class="admonition-why-some-ip-instead-of-http-json-or-grpc admonition">
+<p class="admonition-title">Why SOME/IP Instead of HTTP/JSON or gRPC?</p>
+<p>A software engineer coming from cloud networking naturally asks: <em>once a car
+has Ethernet and IP, why invent SOME/IP instead of using REST/JSON or gRPC?</em>
+Three automotive constraints answer that question:</p>
+<ol class="arabic simple">
+<li><p><strong>Tiny microcontroller footprint</strong>: Classic AUTOSAR ECUs often have only
+a few hundred kilobytes of RAM and cannot afford HTTP/2 stacks, TLS
+handshakes on every microservice, or text JSON parsers with dynamic
+garbage collection. SOME/IP uses a <strong>16-byte fixed binary header</strong> and
+direct C-struct binary serialization with deterministic memory usage.</p></li>
+<li><p><strong>Sub-second ignition-to-ready boot time</strong>: Drivers expect the rear-view
+camera and parking radar within 1–2 seconds of pressing the start button.
+SOME/IP-SD discovers all endpoints over UDP in milliseconds without
+waiting for DNS servers or heavy broker handshakes.</p></li>
+<li><p><strong>Large-payload segmentation over UDP (SOME/IP-TP)</strong>: When a radar or
+camera object list exceeds Ethernet’s 1,400-byte UDP payload limit,
+AUTOSAR defines <strong>SOME/IP-TP</strong> segmentation without forcing real-time
+sensor streams onto TCP’s retransmission/head-of-line-blocking semantics.</p></li>
+</ol>
+</div>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/someip_architecture_and_sd.png"><img alt="../_images/someip_architecture_and_sd.png" src="../_images/someip_architecture_and_sd.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Why vehicles adopt Service-Oriented Architecture (A), the SOME/IP-SD
+unicast discovery, RPC echo, and TTL-expiry lifecycle modeled by
+<code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> (B), and the standard 16-byte AUTOSAR SOME/IP header (C).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="wire-header-anatomy-and-service-discovery-some-ip-sd">
+<h3>Wire Header Anatomy and Service Discovery (SOME/IP-SD)<a class="headerlink" href="#wire-header-anatomy-and-service-discovery-some-ip-sd" title="Link to this heading">¶</a></h3>
+<p>Every SOME/IP packet begins with a compact <strong>16-byte big-endian header</strong>
+(Panel C above):</p>
+<ul class="simple">
+<li><p><strong>Message ID (32 bits)</strong>: <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">ID</span></code> (16 bits) + <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">/</span> <span class="pre">Event</span> <span class="pre">ID</span></code>
+(16 bits).</p></li>
+<li><p><strong>Length (32 bits)</strong>: Byte length from the Client ID field through the end
+of the payload (<code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">+</span> <span class="pre">payloadBytes</span></code>).</p></li>
+<li><p><strong>Request ID (32 bits)</strong>: <code class="docutils literal notranslate"><span class="pre">Client</span> <span class="pre">ID</span></code> (16 bits) + <code class="docutils literal notranslate"><span class="pre">Session</span> <span class="pre">ID</span></code> (16 bits,
+incremented per call to match replies to outstanding requests and reject
+stale or out-of-order responses).</p></li>
+<li><p><strong>Protocol / Interface / Message Type / Return Code (32 bits)</strong>: Protocol
+version (<code class="docutils literal notranslate"><span class="pre">0x01</span></code>), interface major version, message type (<code class="docutils literal notranslate"><span class="pre">REQUEST</span> <span class="pre">=</span> <span class="pre">0x00</span></code>,
+<code class="docutils literal notranslate"><span class="pre">RESPONSE</span> <span class="pre">=</span> <span class="pre">0x80</span></code>, <code class="docutils literal notranslate"><span class="pre">NOTIFICATION</span> <span class="pre">=</span> <span class="pre">0x02</span></code>, <code class="docutils literal notranslate"><span class="pre">ERROR</span> <span class="pre">=</span> <span class="pre">0x81</span></code>), and return
+code (<code class="docutils literal notranslate"><span class="pre">E_OK</span> <span class="pre">=</span> <span class="pre">0x00</span></code>).</p></li>
+</ul>
+<p><strong>SOME/IP-SD</strong> is itself just a well-known SOME/IP service (<code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">ID</span> <span class="pre">=</span>
+<span class="pre">0xFFFF</span></code>, <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">ID</span> <span class="pre">=</span> <span class="pre">0x8100</span></code>, typically on UDP port <code class="docutils literal notranslate"><span class="pre">30490</span></code>). It uses
+control entries and endpoint options to manage service availability without
+static IP/port tables:</p>
+<ul class="simple">
+<li><p>A client sends a <strong>FindService</strong> entry naming the desired <code class="docutils literal notranslate"><span class="pre">(Service</span> <span class="pre">ID,</span>
+<span class="pre">Instance</span> <span class="pre">ID,</span> <span class="pre">Major</span> <span class="pre">Version)</span></code>.</p></li>
+<li><p>A matching provider replies with an <strong>OfferService</strong> entry carrying a finite
+<strong>Time-To-Live (TTL)</strong> in seconds and an <strong>IPv4 Endpoint Option</strong> advertising
+its transport protocol (UDP/TCP) and <strong>Method Port</strong> (e.g., UDP <code class="docutils literal notranslate"><span class="pre">30501</span></code>).</p></li>
+<li><p>Once the offer’s TTL expires (or the server stops), the client marks the
+service unavailable and triggers rediscovery — cleanly recovering if a
+zonal computer reboots or migrates to a backup IP/port.</p></li>
+</ul>
+<p>In full AUTOSAR deployments, SOME/IP-SD providers cycle through an <em>Initial
+Wait Phase</em> (randomized jitter so 50 ECUs booting at ignition do not flood the
+switch simultaneously), a <em>Repetition Phase</em> (doubling offer intervals for fast
+startup), and a <em>Main Phase</em> (periodic cyclic offers).</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/someip_patterns_and_sd_phases.png"><img alt="../_images/someip_patterns_and_sd_phases.png" src="../_images/someip_patterns_and_sd_phases.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): The four AUTOSAR SOME/IP communication patterns (RPC, Fire &amp;
+Forget, Publish/Subscribe Events, and Fields). Bottom (B): Full SOME/IP-SD
+boot phases preventing ignition-time offer storms, alongside SOME/IP-TP
+segmentation for multi-kilobyte UDP payloads.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition-worked-wire-example-reading-a-20-byte-some-ip-request-in-hex admonition">
+<p class="admonition-title">Worked Wire Example: Reading a 20-Byte SOME/IP Request in Hex</p>
+<p>Suppose a diagnostic client (<code class="docutils literal notranslate"><span class="pre">Client</span> <span class="pre">ID</span> <span class="pre">=</span> <span class="pre">0x0001</span></code>, <code class="docutils literal notranslate"><span class="pre">Session</span> <span class="pre">=</span> <span class="pre">0x0001</span></code>)
+invokes <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">0x1234</span></code>, <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">0x0001</span></code> with a 4-byte argument
+<code class="docutils literal notranslate"><span class="pre">0x12345678</span></code>. On the UDP payload wire (big-endian), the 20 bytes read:</p>
+<p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">34</span> <span class="pre">00</span> <span class="pre">01</span> <span class="pre">|</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">0C</span> <span class="pre">|</span> <span class="pre">00</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">01</span> <span class="pre">|</span> <span class="pre">01</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">|</span> <span class="pre">12</span> <span class="pre">34</span> <span class="pre">56</span> <span class="pre">78</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">34</span> <span class="pre">00</span> <span class="pre">01</span></code>: Service ID <code class="docutils literal notranslate"><span class="pre">0x1234</span></code> + Method ID <code class="docutils literal notranslate"><span class="pre">0x0001</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">00</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">0C</span></code>: Length = <code class="docutils literal notranslate"><span class="pre">12</span></code> bytes (<code class="docutils literal notranslate"><span class="pre">8</span></code> remaining header bytes + <code class="docutils literal notranslate"><span class="pre">4</span></code> payload bytes)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">00</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">01</span></code>: Client ID <code class="docutils literal notranslate"><span class="pre">1</span></code> + Session ID <code class="docutils literal notranslate"><span class="pre">1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">01</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">00</span></code>: Protocol v1, Interface v1, Type <code class="docutils literal notranslate"><span class="pre">REQUEST</span> <span class="pre">(0x00)</span></code>, Return <code class="docutils literal notranslate"><span class="pre">E_OK</span> <span class="pre">(0x00)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">34</span> <span class="pre">56</span> <span class="pre">78</span></code>: 4-byte serialized method argument!</p></li>
+</ul>
+<p>The matching server reply simply flips Message Type from <code class="docutils literal notranslate"><span class="pre">0x00</span></code> to
+<code class="docutils literal notranslate"><span class="pre">RESPONSE</span> <span class="pre">(0x80)</span></code>, keeping the exact same Service, Method, Client, and
+Session IDs so the client matches the reply unambiguously.</p>
+</div>
+</section>
+</section>
+<section id="some-ip-modeling-in-inet">
+<span id="ug-sec-someip-inet-model"></span><h2>SOME/IP Modeling in INET<a class="headerlink" href="#some-ip-modeling-in-inet" title="Link to this heading">¶</a></h2>
+<p>INET’s SOME/IP model is enabled by the <code class="docutils literal notranslate"><span class="pre">Someip</span></code> feature and lives under
+<code class="docutils literal notranslate"><span class="pre">inet.applications.someip</span></code>. It provides <code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> (implementing
+<code class="docutils literal notranslate"><span class="pre">IApp</span></code> with full node lifecycle support), modeling a
+SOME/IP 1.0 service instance with unicast SOME/IP-SD discovery and a 32-bit
+request/response echo RPC over IPv4 UDP.</p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> manages two distinct UDP sockets:</p>
+<ul class="simple">
+<li><p>A <strong>discovery socket</strong> bound to <code class="docutils literal notranslate"><span class="pre">discoveryPort</span></code> (default <code class="docutils literal notranslate"><span class="pre">30490</span></code>) for
+<code class="docutils literal notranslate"><span class="pre">FindService</span></code> and <code class="docutils literal notranslate"><span class="pre">OfferService</span></code> messages.</p></li>
+<li><p>A <strong>method socket</strong> bound to <code class="docutils literal notranslate"><span class="pre">localPort</span></code> (default <code class="docutils literal notranslate"><span class="pre">30500</span></code>) — the
+server advertises this port in its IPv4 Endpoint Option, and the client sends
+RPC calls from its own local port to the server’s advertised endpoint.</p></li>
+</ul>
+<section id="configuring-a-some-ip-client-and-server">
+<h3>Configuring a SOME/IP Client and Server<a class="headerlink" href="#configuring-a-some-ip-client-and-server" title="Link to this heading">¶</a></h3>
+<p>Drop <code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> onto any IPv4-capable <code class="docutils literal notranslate"><span class="pre">StandardHost</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">TsnDevice</span></code> / Ethernet ECU) connected over Ethernet or 10BASE-T1S:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="c1"># Server (service provider)</span>
+<span class="na">*.server.numApps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.server.app[0].typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SomeIpApp"</span>
+<span class="na">*.server.app[0].provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.server.app[0].discoveryPort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">30490</span>
+<span class="na">*.server.app[0].localPort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">30501</span>
+<span class="na">*.server.app[0].serviceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x1234</span>
+<span class="na">*.server.app[0].instanceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.server.app[0].methodId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.server.app[0].ttlSeconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+
+<span class="c1"># Client (service consumer)</span>
+<span class="na">*.client.numApps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.client.app[0].typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SomeIpApp"</span>
+<span class="na">*.client.app[0].provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+<span class="na">*.client.app[0].discoveryAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"server"</span>
+<span class="na">*.client.app[0].discoveryPort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">30490</span>
+<span class="na">*.client.app[0].localPort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">30500</span>
+<span class="na">*.client.app[0].serviceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x1234</span>
+<span class="na">*.client.app[0].instanceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.client.app[0].methodId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.client.app[0].clientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.client.app[0].argument</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0x12345678</span>
+<span class="na">*.client.app[0].startDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10ms</span>
+<span class="na">*.client.app[0].findInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">100ms</span>
+<span class="na">*.client.app[0].rpcTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">50ms</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="failure-modes-lifecycle-and-statistics">
+<span id="ug-sec-someip-failure-modes"></span><h2>Failure Modes, Lifecycle, and Statistics<a class="headerlink" href="#failure-modes-lifecycle-and-statistics" title="Link to this heading">¶</a></h2>
+<p>Because automotive SOA networks must gracefully handle silent servers,
+mismatched versions, expired offers, and ECU reboots, <code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> lets you
+exercise all five classic fault conditions cleanly:</p>
+<ol class="arabic simple">
+<li><p><strong>Nominal discovery &amp; TTL renewal</strong>: The client finds the server, completes
+an echo RPC, records <code class="docutils literal notranslate"><span class="pre">rpcRoundTripTime</span></code>, waits until the <code class="docutils literal notranslate"><span class="pre">ttlSeconds</span></code>
+offer expires (emitting <code class="docutils literal notranslate"><span class="pre">serviceAvailable</span> <span class="pre">=</span> <span class="pre">false</span></code>), and automatically
+rediscovers the service.</p></li>
+<li><p><strong>Silent provider (``suppressResponse = true``)</strong>: Discovery succeeds
+(<code class="docutils literal notranslate"><span class="pre">serviceAvailable</span> <span class="pre">=</span> <span class="pre">true</span></code>), proving the provider is alive on port 30490,
+yet the RPC call times out after <code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code> (recording <code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code>).</p></li>
+<li><p><strong>Instance or method mismatch</strong>: A wrong <code class="docutils literal notranslate"><span class="pre">instanceId</span></code> yields no offer
+(client retries <code class="docutils literal notranslate"><span class="pre">FindService</span></code> every <code class="docutils literal notranslate"><span class="pre">findInterval</span></code>); a wrong
+<code class="docutils literal notranslate"><span class="pre">methodId</span></code> passes discovery but times out on the RPC.</p></li>
+<li><p><strong>Offer expiry mid-call</strong>: If an offer’s TTL expires <em>before</em>
+<code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code>, the client aborts the pending call immediately at offer
+expiry rather than waiting for a dead endpoint.</p></li>
+<li><p><strong>Lifecycle shutdown &amp; restart</strong>: Stopping or crashing the server via
+<code class="docutils literal notranslate"><span class="pre">ScenarioManager</span></code> closes both sockets cleanly; restarting the client
+cancels pending timeouts, withdraws availability, and starts fresh discovery.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Current modeling scope</strong>: <code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> focuses on unicast IPv4 UDP
+discovery, exact single-instance version 1.0 matching, and one outstanding
+request/response echo per offer. Multicast SD phases, cyclic periodic offers,
+eventgroup publish/subscribe, TCP transport, and SOME/IP-TP segmentation are
+not yet modeled by this profile.</p>
+</div>
+<p>In Qtenv, attach <code class="docutils literal notranslate"><span class="pre">PacketExchangeCanvasVisualizer</span></code> watching <code class="docutils literal notranslate"><span class="pre">packetSent</span></code>
+and <code class="docutils literal notranslate"><span class="pre">packetReceived</span></code> on <code class="docutils literal notranslate"><span class="pre">**.app[0]</span></code> to draw live colored arcs between the
+client laptop and server rack — and inspect the packet names to distinguish
+SOME/IP-SD discovery offers from RPC requests and replies.</p>
+</section>
+<section id="where-to-go-next">
+<span id="ug-sec-someip-next"></span><h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<div class="admonition-chapter-check-make-sure-you-can-explain admonition">
+<p class="admonition-title">Chapter Check — Make Sure You Can Explain</p>
+<ol class="arabic simple">
+<li><p>Why do modern Software-Defined Vehicles add <strong>SOME/IP</strong> on top of
+Automotive Ethernet instead of broadcasting every camera and ADAS signal
+cyclically — and why choose SOME/IP over HTTP/JSON?</p></li>
+<li><p>What are the roles of <strong>Service ID</strong>, <strong>Method ID</strong>, <strong>Client ID</strong>, and
+<strong>Session ID</strong> in the 16-byte SOME/IP header?</p></li>
+<li><p>How does <strong>OfferService TTL</strong> let a client recover cleanly when a zonal
+server reboots or migrates to a backup IP/port?</p></li>
+</ol>
+</div>
+<p>You now know every individual in-vehicle communication layer in INET: LIN,
+CAN/FD/XL + ISO-TP, FlexRay, 10BASE-T1S, Ethernet TSN, and SOME/IP. In a real
+car, however, these networks do not live in isolation — an emergency command
+crosses <strong>gateways</strong>, competes for <strong>CPU time on real-time ECUs</strong>, carries
+<strong>DBC/LDF-encoded physical signals</strong>, and connects to the outside world.
+Chapter <a class="reference internal" href="ch-automotive-platform.html"><span class="doc">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</span></a> brings all the pieces together into a
+complete connected vehicle architecture.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-automotive-platform.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-automotive-ethernet.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Automotive Ethernet Backbones and Time-Sensitive Networking</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">SOME/IP Service-Oriented Middleware</a><ul>
+<li><a class="reference internal" href="#theoretical-foundations-of-some-ip">Theoretical Foundations of SOME/IP</a><ul>
+<li><a class="reference internal" href="#signal-oriented-vs-service-oriented-communication">Signal-Oriented vs. Service-Oriented Communication</a></li>
+<li><a class="reference internal" href="#wire-header-anatomy-and-service-discovery-some-ip-sd">Wire Header Anatomy and Service Discovery (SOME/IP-SD)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#some-ip-modeling-in-inet">SOME/IP Modeling in INET</a><ul>
+<li><a class="reference internal" href="#configuring-a-some-ip-client-and-server">Configuring a SOME/IP Client and Server</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#failure-modes-lifecycle-and-statistics">Failure Modes, Lifecycle, and Statistics</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

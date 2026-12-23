@@ -1,0 +1,832 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Cooperative Driving Applications and Connected Vehicle Studies" href="ch-cooperative-driving.html"><link rel="prev" title="Traffic Co-Simulation with Eclipse SUMO" href="ch-sumo.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>ETSI ITS-G5 Vehicular Networking - RODAS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RODAS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RODAS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Installation and first run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../COMPATIBILITY.html">Compatibility with stock INET</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-overview.html">Automotive and Vehicular Communications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-flexray.html">FlexRay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-someip.html">SOME/IP Service-Oriented Middleware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">ETSI ITS-G5 Vehicular Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/startup/doc/index.html">Coldstart and Late Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/synchronization/doc/index.html">Keeping FlexRay Cycles Aligned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html">Static Slots and Independent Dynamic Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/mobility/sumo/doc/index.html">Road Traffic and Wireless Communication with SUMO</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../showcases/wireless/itsg5/doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/cam.html">Cooperative awareness messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/profiles.html">Access profiles on a shared channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../showcases/wireless/itsg5/doc/congestion.html">Decentralized congestion control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../showcases/wireless/itsg5/highway/doc/index.html">ETSI ITS-G5 3D SUMO Highway Showcase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-flexray.html">FlexRay Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/users-guide/ch-its-g5.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This chapter describes the original automotive branch. RODAS with stock
+INET 4.8 supports profile 1 with limitations. Profile 2 and full airtime
+admission require additional framework support. See COMPATIBILITY.md
+in the RODAS repository before selecting a configuration.</p>
+</div>
+<section id="etsi-its-g5-vehicular-networking">
+<span id="ug-cha-its-g5"></span><h1>ETSI ITS-G5 Vehicular Networking<a class="headerlink" href="#etsi-its-g5-vehicular-networking" title="Link to this heading">¶</a></h1>
+<p>Radar, cameras, and lidar give an automated vehicle <em>“line-of-sight eyes”</em> —
+yet they cannot see around a blind urban corner, through a tall freight truck
+blocking the lane ahead, or three cars up a foggy motorway where an emergency
+brake event just started. <strong>Vehicle-to-Everything (V2X)</strong> wireless
+communication gives vehicles <em>“cooperative vision”</em>: cars broadcast their own
+kinematics (V2V), roadside traffic lights announce upcoming signal phases
+(V2I), and hazards propagate instantaneously around corners and through
+occluding traffic.</p>
+<p>In Europe, direct short-range V2X on the dedicated <strong>5.9 GHz ITS spectrum</strong> is
+standardized as <strong>ETSI ITS-G5</strong>, built on <strong>IEEE 802.11p</strong> (Access Profile 1)
+and its next-generation evolution <strong>IEEE 802.11bd NGV</strong> (Access Profile 2).
+If you already know ordinary IEEE 802.11 Wi-Fi, you might wonder why cars
+cannot just use standard 20 MHz Wi-Fi. This chapter explains the physics and
+networking principles that make vehicular wireless uniquely challenging —
+Doppler spread, OCB mode, NGV midambles, Decentralized Congestion Control
+(DCC), geographic routing (<strong>GeoNetworking</strong>), <strong>BTP</strong>, and cooperative
+<strong>Facilities</strong> services — and shows how to configure and experiment with
+INET’s ETSI ITS-G5 Release 2 stack. For C++ architecture, packet formats, and
+extension APIs, see <a class="reference internal" href="../developers-guide/ch-its-g5.html"><span class="doc">ETSI ITS-G5 Architecture</span></a>.</p>
+<section id="theoretical-foundations-of-vehicular-wireless-v2x">
+<span id="ug-sec-itsg5-theory"></span><h2>Theoretical Foundations of Vehicular Wireless (V2X)<a class="headerlink" href="#theoretical-foundations-of-vehicular-wireless-v2x" title="Link to this heading">¶</a></h2>
+<section id="why-standard-wi-fi-fails-at-highway-speeds">
+<h3>Why Standard Wi-Fi Fails at Highway Speeds<a class="headerlink" href="#why-standard-wi-fi-fails-at-highway-speeds" title="Link to this heading">¶</a></h3>
+<p>Ordinary indoor IEEE 802.11a/g/n/ac Wi-Fi breaks down in three distinct ways
+when mounted on moving vehicles:</p>
+<ol class="arabic">
+<li><p><strong>Association takes far too long → OCB mode</strong>: Two cars passing in opposite
+highway lanes at 130 km/h each have a relative closing speed of <strong>260 km/h
+(72 m/s)</strong>. Within a typical 300 m radio range, they stay in contact for
+barely 8 seconds — and in an urban intersection, less than 2 seconds!
+Standard Wi-Fi scanning, authentication, BSS association, and DHCP take
+hundreds of milliseconds to several seconds. ITS-G5 therefore operates
+<strong>Outside the Context of a BSS (OCB)</strong>: every station tunes directly to the
+shared 5.9 GHz control channel with a wildcard BSSID and transmits data
+frames <strong>immediately with zero association handshake</strong>.</p></li>
+<li><p><strong>Outdoor multipath delay spread → 10 MHz half-clocked OFDM</strong>: Inside an
+office, radio reflections bounce off nearby walls within ~50–100 ns. On a
+highway with trucks, bridges, and buildings, delayed echoes arrive up to
+<strong>1 µs</strong> after the direct ray — exceeding standard 20 MHz Wi-Fi’s 0.8 µs
+OFDM cyclic prefix (guard interval) and causing severe Inter-Symbol
+Interference (ISI). IEEE 802.11p halves the channel bandwidth from 20 MHz
+to <strong>10 MHz</strong>, which <strong>doubles every OFDM time parameter</strong>: the cyclic
+prefix stretches to <strong>1.6 µs</strong> and the symbol duration doubles to <strong>8 µs</strong>,
+making the signal resilient to outdoor reflections.</p></li>
+<li><p><strong>High relative velocity → Doppler spread and 802.11bd NGV midambles</strong>:
+At carrier frequency <span class="math notranslate nohighlight">\(f_c = 5.9\text{ GHz}\)</span> and relative speed
+<span class="math notranslate nohighlight">\(v = 72\text{ m/s}\)</span>, the maximum Doppler shift is:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[f_d = \frac{v \cdot f_c}{c} \approx \frac{72 \times 5.9 \times 10^9}{3 \times 10^8} \approx 1{,}416\text{ Hz}\]</div>
+</div>
+<p>The wireless channel’s <strong>coherence time</strong> (<span class="math notranslate nohighlight">\(T_c \approx 0.423 / f_d\)</span>)
+shrinks to just <strong>~300 µs</strong>! In legacy IEEE 802.11p, the receiver estimates
+the channel <em>only once</em> during the frame’s opening preamble — so long frames
+suffer degrading channel estimates near the tail. <strong>IEEE 802.11bd (Next
+Generation V2X, Profile 2)</strong> directly fixes this by inserting periodic
+<strong>midambles</strong> (fresh training symbols every 4, 8, or 16 OFDM symbols) inside
+the data payload, upgrading coding to LDPC, and optionally transmitting up
+to <strong>3 SIFS-spaced group-frame repetitions</strong> to boost broadcast reliability
+without waiting for ACKs (which broadcasts cannot use).</p>
+</li>
+<li><p><strong>Vehicular shadowing and EDCA safety prioritization</strong>: At 5.9 GHz
+(wavelength <strong>5.1 cm</strong>), metallic car roofs, urban corner buildings, and
+tall freight trucks block the first Fresnel zone, adding 10–20 dB of
+non-line-of-sight (NLOS) attenuation. At the MAC layer, ITS-G5 uses IEEE
+802.11 <strong>EDCA QoS</strong> to give urgent hazard warnings (<strong>DENMs</strong>, Traffic Class
+<code class="docutils literal notranslate"><span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">AC_VO</span></code>) shorter Arbitration Inter-Frame Spaces (AIFS) and smaller
+contention windows than routine awareness beacons (<strong>CAMs</strong>, Traffic Class
+<code class="docutils literal notranslate"><span class="pre">2</span></code> / <code class="docutils literal notranslate"><span class="pre">AC_BE</span></code>), so emergencies immediately jump ahead on the air.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/itsg5_ofdm_doppler_and_cam.png"><img alt="../_images/itsg5_ofdm_doppler_and_cam.png" src="../_images/itsg5_ofdm_doppler_and_cam.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): How 10 MHz IEEE 802.11p doubles the OFDM cyclic prefix to beat
+highway multipath echoes, and how IEEE 802.11bd NGV adds periodic midambles
+and SIFS repetitions to survive 260 km/h Doppler spread. Bottom (B):
+Kinematic CAM generation rate adapting automatically between 1 Hz and 10 Hz.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="the-hidden-danger-of-traffic-jams-decentralized-congestion-control-dcc">
+<h3>The Hidden Danger of Traffic Jams: Decentralized Congestion Control (DCC)<a class="headerlink" href="#the-hidden-danger-of-traffic-jams-decentralized-congestion-control-dcc" title="Link to this heading">¶</a></h3>
+<p>Every vehicle broadcasts safety status beacons (CAMs) up to <strong>10 times per
+second</strong>. On an empty country road that consumes less than 1% of the 10 MHz
+channel. Now place <strong>200 vehicles</strong> inside radio range during a multi-lane
+highway traffic jam: <span class="math notranslate nohighlight">\(200 \times 10 = 2{,}000\)</span> unacknowledged broadcast
+packets per second fight over one contention-based channel! Collisions surge,
+the channel enters <strong>congestion collapse</strong>, and an urgent emergency brake
+warning gets drowned out by routine beacons.</p>
+<p>ETSI ITS-G5 prevents channel collapse through <strong>Decentralized Congestion
+Control (DCC)</strong> driven by the <strong>Channel Busy Ratio (CBR)</strong> — the fraction of
+each 100 ms window during which the radio detects channel energy above
+−85 dBm (or transmits locally). Because congestion is a neighborhood problem
+(including hidden terminals two hops away), INET implements <strong>three
+coordinated DCC layers</strong>:</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/itsg5_dcc_mechanism.png"><img alt="../_images/itsg5_dcc_mechanism.png" src="../_images/itsg5_dcc_mechanism.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">How ETSI EN 303 797 Access-Layer DCC off-time (<span class="math notranslate nohighlight">\(t_{\text{off}}\)</span>) and
+Facilities CAM rate adaptation stretch smoothly above the <code class="docutils literal notranslate"><span class="pre">CBR</span> <span class="pre">=</span> <span class="pre">0.62</span></code>
+threshold to prevent channel collapse in dense traffic jams.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><p><strong>Access-Layer Admission Gate</strong>: Enforces a hard <strong>4 ms</strong> per-frame airtime
+cap, a <strong>30 ms rolling 1-second airtime budget</strong> per station, and the
+<strong>ETSI EN 303 797 V2.1.1</strong> adaptive quiet <strong>off-time</strong> <span class="math notranslate nohighlight">\(t_{\text{off}}\)</span>
+between successive data transmissions. Below <span class="math notranslate nohighlight">\(\text{CBR} = 0.62\)</span>,
+<span class="math notranslate nohighlight">\(t_{\text{off}} = 25\text{ ms}\)</span>; above <code class="docutils literal notranslate"><span class="pre">0.62</span></code>, it scales
+proportionally with the station’s own last frame airtime <span class="math notranslate nohighlight">\(t_{\text{on}}\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[t_{\text{off}} = \text{clamp}\!\left(
+  t_{\text{on}} \cdot \left(\frac{4000 \cdot (\text{CBR} - 0.62)}{\text{CBR}} - 1\right),\;
+  25\text{ ms},\; 1000\text{ ms}
+\right)\]</div>
+</div>
+<p>Notice the elegant <strong>duty-cycle fairness</strong> built into that formula: a
+station sending a compact 0.4 ms CAM earns a much shorter wait than a
+station hogging the channel with a 1.0 ms frame (which hits the 1,000 ms cap
+already at <span class="math notranslate nohighlight">\(\text{CBR} \approx 0.83\)</span>, as plotted in the figure above)!</p>
+</li>
+<li><p><strong>Network-Layer 2-Hop Global CBR</strong>: Stations piggyback their local and
+1-hop neighbor CBR values inside Single-Hop Broadcast headers so every
+station learns the worst-case congestion across its <strong>2-hop interference
+neighborhood</strong> (<code class="docutils literal notranslate"><span class="pre">globalChannelBusyRatio</span></code>).</p></li>
+<li><p><strong>Facilities-Layer CAM Feedback</strong>: Rather than letting the application keep
+generating 10 Hz CAMs only to watch them stall or drop at the MAC gate,
+<code class="docutils literal notranslate"><span class="pre">CamService</span></code> reads the effective CBR and smoothly stretches its minimum
+CAM generation interval linearly from 100 ms (at <code class="docutils literal notranslate"><span class="pre">CBR</span> <span class="pre">≤</span> <span class="pre">0.62</span></code>) up to
+1,000 ms (at <code class="docutils literal notranslate"><span class="pre">CBR</span> <span class="pre">=</span> <span class="pre">1.0</span></code>) — keeping queues clear so high-priority hazard
+warnings (<strong>DENMs</strong>) sail straight onto the air!</p></li>
+</ol>
+</section>
+<section id="why-geographic-routing-replaces-ip-geonetworking-and-btp">
+<h3>Why Geographic Routing Replaces IP: GeoNetworking and BTP<a class="headerlink" href="#why-geographic-routing-replaces-ip-geonetworking-and-btp" title="Link to this heading">¶</a></h3>
+<p>Suppose an icy bridge or stalled car appears at GPS coordinates
+<code class="docutils literal notranslate"><span class="pre">(43.3328°</span> <span class="pre">N,</span> <span class="pre">8.4106°</span> <span class="pre">W)</span></code>. Who needs that warning? <strong>Not</strong> a specific IP
+address — you do not even know the IP addresses of approaching cars! You want
+to reach <strong>every vehicle currently inside a 100-meter geographic zone upstream
+of the hazard</strong>, even if the hazard is beyond your own single-hop radio range.</p>
+<p><strong>ETSI GeoNetworking</strong> (EtherType <code class="docutils literal notranslate"><span class="pre">0x8947</span></code>) replaces topological IP routing
+with <strong>position-based geographic routing</strong>. Every station maintains a
+<strong>Location Table</strong> of nearby neighbors’ coordinates (refreshed by periodic
+beacons and Single-Hop Broadcast headers) and supports two key dissemination
+modes in INET:</p>
+<ul class="simple">
+<li><p><strong>Single-Hop Broadcast (SHB)</strong>: Broadcasts directly to all 1-hop radio
+neighbors (used for CAM, MAPEM, and SPATEM).</p></li>
+<li><p><strong>GeoBroadcast (GBC)</strong>: Targets a geographic <strong>circle</strong>, <strong>rectangle</strong>, or
+<strong>ellipse</strong> destination area (used for DENM hazard warnings):</p>
+<ol class="arabic simple">
+<li><p><strong>Outside the target area (Greedy Unicast)</strong>: The sender looks up its
+Location Table and unicasts the packet to the neighbor physically closest
+to the center of the destination area. If no neighbor is closer yet,
+optional <strong>store-carry-forward</strong> buffers the packet until a moving car
+carries it into range of a better forwarder!</p></li>
+<li><p><strong>Inside the target area (Simple Broadcast)</strong>: Once the packet crosses
+into the target zone, receiving stations deliver it upward to the
+Facilities layer and rebroadcast it across the area — bounded by hop
+limit, duplicate sequence filtering, and per-source rate limits so
+broadcast storms never form.</p></li>
+</ol>
+</li>
+</ul>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/itsg5_geobroadcast_forwarding.png"><img alt="../_images/itsg5_geobroadcast_forwarding.png" src="../_images/itsg5_geobroadcast_forwarding.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Multi-hop GeoBroadcast (GBC) hazard delivery: an RSU outside the target
+zone sends greedy unicast hops via a relay vehicle until the warning enters
+the circular destination area, where it is accepted and broadcast to all
+vehicles inside the zone.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Sitting right above GeoNetworking is the <strong>Basic Transport Protocol (BTP)</strong> —
+an ultra-lean 4-byte alternative to UDP that multiplexes Facilities messages by
+16-bit destination port (<code class="docutils literal notranslate"><span class="pre">BTP-B</span></code>): <code class="docutils literal notranslate"><span class="pre">2001</span></code> for CAM, <code class="docutils literal notranslate"><span class="pre">2002</span></code> for DENM,
+<code class="docutils literal notranslate"><span class="pre">2003</span></code> for MAPEM, and <code class="docutils literal notranslate"><span class="pre">2004</span></code> for SPATEM.</p>
+</section>
+<section id="facilities-layer-cooperative-awareness-hazards-and-smart-intersections">
+<h3>Facilities Layer: Cooperative Awareness, Hazards, and Smart Intersections<a class="headerlink" href="#facilities-layer-cooperative-awareness-hazards-and-smart-intersections" title="Link to this heading">¶</a></h3>
+<p>The <strong>Facilities layer</strong> defines the standardized cooperative messages encoded
+compactly via <strong>ASN.1 Unaligned Packed Encoding Rules (UPER)</strong> — bit-packing
+integer fields with zero wasted byte-alignment padding so an entire GPS
+position, speed, heading, and timestamp CAM fits in roughly <strong>50–100 bytes</strong>
+(finishing on air in under 0.3 ms before highway Doppler changes the channel!).
+In real public deployments, ETSI TS 103 097 also attaches digital ECDSA
+signatures and rotating <strong>pseudonym certificates</strong> so receivers verify message
+authenticity without letting eavesdroppers track individual drivers; INET’s
+current <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code> models the unsigned Release 2 protocol profile.</p>
+<ul class="simple">
+<li><p><strong>CAM (Cooperative Awareness Message, port 2001)</strong>: <em>“Here I am!”</em> —
+announces station type, position, speed, and heading over SHB. Rather than
+blindly sending at a fixed rate, a vehicle checks <strong>kinematic triggers</strong>
+every 100 ms and transmits whenever its position moved <strong>&gt; 4 m</strong>, its heading
+changed <strong>&gt; 4°</strong>, or its speed changed <strong>&gt; 0.5 m/s</strong> (clamped between
+<code class="docutils literal notranslate"><span class="pre">dccMinimumInterval</span></code> and a 1 s heartbeat). For example, a car cruising
+straight at <strong>108 km/h (30 m/s)</strong> covers 4 m every 133 ms (emitting CAMs at
+~7.5 Hz), jumps to <strong>10 Hz</strong> while braking or curving, and drops
+automatically to the <strong>1 Hz</strong> heartbeat when stopped at a red light (see
+Panel B of the radio/CAM figure above).</p></li>
+<li><p><strong>DENM (Decentralized Environmental Notification Message, port 2002)</strong>:
+<em>“Watch out ahead!”</em> — event-driven hazard alerts (e.g., stationary vehicle
+or emergency electronic brake engagement, Cause 99 / SubCause 1) identified
+by a globally unique <strong>Action ID</strong> <code class="docutils literal notranslate"><span class="pre">(originatingStationId,</span> <span class="pre">sequenceNumber)</span></code>,
+with configurable geographic destination area, validity duration,
+repetitions, and explicit cancellation.</p></li>
+<li><p><strong>MAPEM (MAP Extended Message, port 2003)</strong> and <strong>SPATEM (Signal Phase and
+Timing Extended Message, port 2004)</strong>: Broadcast by an RSU at a signalized
+intersection. MAPEM describes the digital lane geometry and which traffic
+movements map to which signal groups; SPATEM broadcasts the live signal
+color (red/yellow/green) and remaining phase timing bounds so approaching
+vehicles can optimize green-wave speed (GLOSA) or request emergency-vehicle
+corridor priority.</p></li>
+</ul>
+</section>
+</section>
+<section id="etsi-its-g5-modeling-in-inet">
+<span id="ug-sec-itsg5-overview"></span><h2>ETSI ITS-G5 Modeling in INET<a class="headerlink" href="#etsi-its-g5-modeling-in-inet" title="Link to this heading">¶</a></h2>
+<p>An ITS-G5 station in INET is modeled by the <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code> compound node,
+which acts as either a vehicle <strong>On-Board Unit (OBU)</strong>
+(<code class="docutils literal notranslate"><span class="pre">roadsideUnit</span> <span class="pre">=</span> <span class="pre">false</span></code>) or a <strong>Roadside Unit (RSU)</strong>
+(<code class="docutils literal notranslate"><span class="pre">roadsideUnit</span> <span class="pre">=</span> <span class="pre">true</span></code>). It connects Facilities services over <code class="docutils literal notranslate"><span class="pre">Btp</span></code> and
+<code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code> to an <code class="docutils literal notranslate"><span class="pre">ItsG5Interface</span></code> operating in OCB mode on a
+10 MHz channel in <code class="docutils literal notranslate"><span class="pre">band5_9GHz</span></code>.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/itsg5_stack.png"><img alt="../_images/itsg5_stack.png" src="../_images/itsg5_stack.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Complete protocol stack, Facilities services, BTP-B ports, GeoNetworking,
+Access Profiles 1 &amp; 2, and the three-layer closed-loop DCC architecture
+inside <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code>.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The model is enabled by the <code class="docutils literal notranslate"><span class="pre">ItsG5</span></code> feature (enabled by default), with
+optional <code class="docutils literal notranslate"><span class="pre">ItsG5Showcases</span></code>, <code class="docutils literal notranslate"><span class="pre">ItsG5OsgShowcases</span></code>, <code class="docutils literal notranslate"><span class="pre">ItsG5SumoShowcases</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ItsG5SumoOsgShowcases</span></code> features for 2D/3D and SUMO-coupled scenarios.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/itsg5_road.png"><img alt="A roadside mast followed by the relay, sending vehicle and receiver on a straight road." src="../_images/itsg5_road.png" style="width: 82%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Qtenv view of an ITS-G5 road scenario using INET’s realistic icons: the
+roadside unit (left) overlooks the relay car, sending vehicle, and receiver
+sharing <code class="docutils literal notranslate"><span class="pre">radioMedium</span></code> and <code class="docutils literal notranslate"><span class="pre">coordinateSystem</span></code>.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Key modules inside <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code> include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ItsStation</span></code>: complete unsigned ETSI ITS-G5 Release 2 station combining
+<code class="docutils literal notranslate"><span class="pre">ItsPosition</span></code>, <code class="docutils literal notranslate"><span class="pre">ItsG5Interface</span></code>, <code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code>, <code class="docutils literal notranslate"><span class="pre">Btp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CamService</span></code>, <code class="docutils literal notranslate"><span class="pre">DenmService</span></code>, optional <code class="docutils literal notranslate"><span class="pre">MapemService</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code>, <code class="docutils literal notranslate"><span class="pre">DenmEventSource</span></code>, and optional
+<code class="docutils literal notranslate"><span class="pre">PcapRecorder</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ItsG5Interface</span></code>: extends <code class="docutils literal notranslate"><span class="pre">Ieee80211Interface</span></code> for 10 MHz OCB
+operation with EDCA QoS, <code class="docutils literal notranslate"><span class="pre">Ieee80211MgmtOcb</span></code>, channel busy ratio
+measurement, and <code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code> admission control.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code> and <code class="docutils literal notranslate"><span class="pre">ItsPosition</span></code>: geographic addressing, periodic
+beacons, SHB, GBC forwarding, and 2-hop global congestion reporting.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Btp</span></code>: ETSI Basic Transport Protocol multiplexing Facilities services
+over BTP-A and BTP-B ports.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CamService</span></code>, <code class="docutils literal notranslate"><span class="pre">DenmService</span></code>, <code class="docutils literal notranslate"><span class="pre">MapemService</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code>: Release 2 Facilities services with ASN.1 UPER encoding.</p></li>
+</ul>
+</section>
+<section id="access-layer-profiles-802-11p-and-802-11bd-ngv">
+<span id="ug-sec-itsg5-access-profiles"></span><h2>Access Layer Profiles (802.11p and 802.11bd NGV)<a class="headerlink" href="#access-layer-profiles-802-11p-and-802-11bd-ngv" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ItsG5Interface</span></code> operates in OCB mode with Block Ack, aggregation, and
+fragmentation disabled by default. Channels <code class="docutils literal notranslate"><span class="pre">0..6</span></code> map to 10 MHz channels
+starting at 5.855 GHz (default <code class="docutils literal notranslate"><span class="pre">channelNumber</span> <span class="pre">=</span> <span class="pre">4</span></code>, 5.900 GHz). Select
+between Profile 1 and Profile 2 via <code class="docutils literal notranslate"><span class="pre">profile</span></code>:</p>
+<div class="table-wrapper colwidths-given docutils container" id="id6">
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Comparison of ITS-G5 access profiles in INET</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 21.0%" />
+<col style="width: 20.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile</p></th>
+<th class="head"><p>Radio Mode Set</p></th>
+<th class="head"><p>Default Bitrate</p></th>
+<th class="head"><p>LLC / Framing</p></th>
+<th class="head"><p>Busy Ratio Observer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Profile 1 (<code class="docutils literal notranslate"><span class="pre">profile</span> <span class="pre">=</span> <span class="pre">1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;p&quot;</span></code> (IEEE 802.11p, 10 MHz OFDM)</p></td>
+<td><p>6 Mbps</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ieee80211LlcLpd</span></code> (LLC/SNAP, EtherType <code class="docutils literal notranslate"><span class="pre">0x8947</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ItsG5LocalBusyRatio</span></code> (medium arrivals &gt; −85 dBm)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile 2 (<code class="docutils literal notranslate"><span class="pre">profile</span> <span class="pre">=</span> <span class="pre">2</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;bd&quot;</span></code> (IEEE 802.11bd, 10 MHz NGV)</p></td>
+<td><p>6.5 Mbps (MCS 1, QPSK)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ItsG5Llc</span></code> (EPD for native NGV; LLC/SNAP for legacy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ItsG5RadioEnvironmentMeasurement</span></code> (100 ms radio states)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When a Profile 2 station must interoperate with Profile 1 stations, set
+<code class="docutils literal notranslate"><span class="pre">legacyGeoNetworking</span> <span class="pre">=</span> <span class="pre">true</span></code> on <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code> so GeoNetworking frames
+(including forwarded relays) use legacy <code class="docutils literal notranslate"><span class="pre">NON_NGV_10</span></code> format with LLC/SNAP
+encapsulation. Profile 2 also models NGV midamble periodicity (4, 8, or 16
+symbols) and 0–3 SIFS-spaced group-frame repetitions via <code class="docutils literal notranslate"><span class="pre">ItsG5Tx</span></code> with
+automatic duplicate suppression in <code class="docutils literal notranslate"><span class="pre">ItsG5Mac</span></code>.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/itsg5_edca_and_v2x_channels.png"><img alt="../_images/itsg5_edca_and_v2x_channels.png" src="../_images/itsg5_edca_and_v2x_channels.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top (A): European 5.9 GHz ITS-G5 10 MHz channel allocation mapped in INET
+(with Channel 4 at 5.900 GHz as default safety Control Channel). Bottom (B):
+IEEE 802.11 EDCA Access Categories mapping Traffic Classes <code class="docutils literal notranslate"><span class="pre">0..3</span></code> so
+urgent DENMs (<code class="docutils literal notranslate"><span class="pre">AC_VO</span></code>) jump ahead of routine CAMs (<code class="docutils literal notranslate"><span class="pre">AC_BE</span></code>) on the air.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For Profile 1 channel busy ratio measurement (<code class="docutils literal notranslate"><span class="pre">ItsG5LocalBusyRatio</span></code>),
+configure <code class="docutils literal notranslate"><span class="pre">Ieee80211ScalarRadioMedium</span></code> with arrival filters disabled
+(<code class="docutils literal notranslate"><span class="pre">rangeFilter</span> <span class="pre">=</span> <span class="pre">&quot;&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">listeningFilter</span> <span class="pre">=</span> <span class="pre">false</span></code>,
+<code class="docutils literal notranslate"><span class="pre">macAddressFilter</span> <span class="pre">=</span> <span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">radioModeFilter</span> <span class="pre">=</span> <span class="pre">false</span></code>) so signals above
+−85 dBm are observed even during local transmission.</p>
+</div>
+</section>
+<section id="configuring-decentralized-congestion-control-dcc">
+<span id="ug-sec-itsg5-dcc"></span><h2>Configuring Decentralized Congestion Control (DCC)<a class="headerlink" href="#configuring-decentralized-congestion-control-dcc" title="Link to this heading">¶</a></h2>
+<p>All three DCC layers can be toggled and observed independently:</p>
+<ol class="arabic simple">
+<li><p><strong>Access-layer admission (:ned:`ItsG5Dcc`)</strong>: Enabled by default
+(<code class="docutils literal notranslate"><span class="pre">wlan.dccEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>). Enforces the 4 ms per-exchange cap, 30 ms
+rolling 1 s airtime budget, and ETSI EN 303 797 off-time curve.</p></li>
+<li><p><strong>Network-layer global CBR (:ned:`GeoNetworking`)</strong>: Enabled by default
+(<code class="docutils literal notranslate"><span class="pre">globalCongestionEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>). Computes <code class="docutils literal notranslate"><span class="pre">globalChannelBusyRatio</span></code>
+from 1-hop neighbor reports, which <code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code> prefers over local CBR
+when available.</p></li>
+<li><p><strong>Facilities CAM feedback (:ned:`CamService`)</strong>: Enabled by setting
+<code class="docutils literal notranslate"><span class="pre">camCongestionFeedbackEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code> on <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code>. Scales the
+minimum CAM interval linearly from <code class="docutils literal notranslate"><span class="pre">dccMinimumInterval</span></code> (default
+<code class="docutils literal notranslate"><span class="pre">100ms</span></code>) at CBR ≤ 0.62 up to 1 s at CBR 1.0.</p></li>
+</ol>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../_images/itsg5_cam_congestion_feedback.png"><img alt="../_images/itsg5_cam_congestion_feedback.png" src="../_images/itsg5_cam_congestion_feedback.png" style="width: 86%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Empirical INET measurement across five random seeds comparing Profile 1
+(802.11p) and Profile 2 (802.11bd NGV) under sustained background load:
+enabling Facilities CAM congestion feedback cleanly trims routine CAM
+transmissions (~190 → ~155 over 25 s) at the source, preserving wireless
+headroom for safety-critical DENMs without degrading reception ratio.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="configuring-geonetworking-and-btp">
+<span id="ug-sec-itsg5-geonet-btp"></span><h2>Configuring GeoNetworking and BTP<a class="headerlink" href="#configuring-geonetworking-and-btp" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code> automatically constructs its 64-bit GN address from
+<code class="docutils literal notranslate"><span class="pre">stationType</span></code> and the interface MAC address, maps Traffic Classes <code class="docutils literal notranslate"><span class="pre">0..3</span></code>
+to IEEE 802.11 EDCA User Priorities <code class="docutils literal notranslate"><span class="pre">{7,</span> <span class="pre">5,</span> <span class="pre">3,</span> <span class="pre">1}</span></code>, and maintains its
+neighbor Location Table automatically.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Btp</span></code> demultiplexes upper-layer services using its <code class="docutils literal notranslate"><span class="pre">localPorts</span></code>
+array, pre-configured on <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code> to <code class="docutils literal notranslate"><span class="pre">2001</span></code> (<code class="docutils literal notranslate"><span class="pre">CamService</span></code>),
+<code class="docutils literal notranslate"><span class="pre">2002</span></code> (<code class="docutils literal notranslate"><span class="pre">DenmService</span></code>), <code class="docutils literal notranslate"><span class="pre">2003</span></code> (<code class="docutils literal notranslate"><span class="pre">MapemService</span></code> when
+<code class="docutils literal notranslate"><span class="pre">mapemEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>), and <code class="docutils literal notranslate"><span class="pre">2004</span></code> (<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code> when
+<code class="docutils literal notranslate"><span class="pre">spatemEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>).</p>
+</section>
+<section id="configuring-facilities-services">
+<span id="ug-sec-itsg5-facilities"></span><h2>Configuring Facilities Services<a class="headerlink" href="#configuring-facilities-services" title="Link to this heading">¶</a></h2>
+<p>A minimal <code class="docutils literal notranslate"><span class="pre">omnetpp.ini</span></code> setup for an RSU triggering a circular DENM hazard
+zone alongside moving vehicles on a 5.9 GHz scalar medium:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">*.coordinateSystem.sceneLatitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">43.3328deg</span>
+<span class="na">*.coordinateSystem.sceneLongitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">-8.4106deg</span>
+
+<span class="na">*.radioMedium.rangeFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span>
+<span class="na">*.radioMedium.listeningFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+<span class="na">*.radioMedium.macAddressFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+<span class="na">*.radioMedium.radioModeFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+
+<span class="na">*.rsu.roadsideUnit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">*.rsu.wlan.profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.rsu.eventSource.triggerTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1s</span>
+<span class="na">*.rsu.eventSource.destinationShape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"circle"</span>
+<span class="na">*.rsu.eventSource.radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">50m</span>
+
+<span class="na">*.car*.wlan.profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">*.car*.camCongestionFeedbackEnabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+</pre></div>
+</div>
+<p>To inspect multi-hop forwarding visually in Qtenv, attach
+<code class="docutils literal notranslate"><span class="pre">ItsPacketExchangeCanvasVisualizer</span></code> (see <a class="reference internal" href="ch-automotive-platform.html"><span class="doc">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</span></a>),
+which draws separate color-coded delivery curves and live latency tooltips for
+CAM, DENM, MAPEM, and SPATEM right over the moving cars.</p>
+</section>
+<section id="coupling-its-g5-with-eclipse-sumo-and-cooperative-driving-applications">
+<span id="ug-sec-itsg5-sumo"></span><h2>Coupling ITS-G5 with Eclipse SUMO and Cooperative Driving Applications<a class="headerlink" href="#coupling-its-g5-with-eclipse-sumo-and-cooperative-driving-applications" title="Link to this heading">¶</a></h2>
+<p>ITS-G5 stations come alive when driven by real microscopic road traffic from
+<strong>Eclipse SUMO</strong> (detailed next in <a class="reference internal" href="ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a>). Replace <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code>’s
+mobility submodule with <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code> (or spawn vehicles dynamically via
+<code class="docutils literal notranslate"><span class="pre">SumoNodeManager</span></code>), and add INET’s cooperative driving applications under
+<code class="docutils literal notranslate"><span class="pre">inet.applications.its.sumo</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EmergencyBrakeApp</span></code> and <code class="docutils literal notranslate"><span class="pre">DenmHazardResponseApp</span></code>: Trigger an
+electronic brake DENM (Cause 99 / SubCause 1) with optional congestion- and
+stopping-margin-aware repetition scheduling, and react on following vehicles
+with multi-event speed arbitration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SumoIntersectionStateProvider</span></code> and <code class="docutils literal notranslate"><span class="pre">IntersectionObservationApp</span></code>:
+Bridge live SUMO traffic-light timing into an RSU’s <code class="docutils literal notranslate"><span class="pre">MapemService</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code>, enabling approaching vehicles to calculate Green Light
+Optimal Speed Advisory (GLOSA) or emergency-vehicle <code class="docutils literal notranslate"><span class="pre">CorridorPriorityApp</span></code>
+preemption.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CooperativeCruiseControl</span></code> and <code class="docutils literal notranslate"><span class="pre">CooperativeMergeApp</span></code>: Model
+CAM-driven platoon following and highway on-ramp gap coordination.</p></li>
+</ul>
+</section>
+<section id="where-to-go-next">
+<span id="ug-sec-itsg5-next"></span><h2>Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<div class="admonition-chapter-check-make-sure-you-can-explain admonition">
+<p class="admonition-title">Chapter Check — Make Sure You Can Explain</p>
+<ol class="arabic simple">
+<li><p>Why does ETSI ITS-G5 abandon Wi-Fi BSS association (using <strong>OCB mode</strong>),
+halve channel width to <strong>10 MHz</strong>, and introduce <strong>periodic midambles</strong>
+in IEEE 802.11bd NGV?</p></li>
+<li><p>In the ETSI EN 303 797 off-time formula, why does <span class="math notranslate nohighlight">\(t_{\text{off}}\)</span>
+scale proportionally with the station’s own packet airtime
+<span class="math notranslate nohighlight">\(t_{\text{on}}\)</span> — and how do all three DCC layers cooperate?</p></li>
+<li><p>Why does <strong>GeoBroadcast (GBC)</strong> use <em>Greedy Unicast</em> outside the target
+area and <em>Simple Broadcast</em> inside it instead of IP routing?</p></li>
+</ol>
+</div>
+<p>In V2X simulations, wireless packets do not merely observe cars moving along
+fixed tracks — a brake warning or green-wave advisory actively <em>changes</em> how
+drivers accelerate, brake, and change lanes, which in turn changes future radio
+distances, truck shadowing, and channel congestion! Chapter <a class="reference internal" href="ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a>
+explains the theory and mechanics of <strong>bidirectional traffic co-simulation with
+Eclipse SUMO</strong>, and <a class="reference internal" href="ch-cooperative-driving.html"><span class="doc">Cooperative Driving Applications and Connected Vehicle Studies</span></a> brings ITS-G5, SUMO, and
+in-vehicle networks together across full cooperative driving use cases.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ch-cooperative-driving.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Cooperative Driving Applications and Connected Vehicle Studies</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ch-sumo.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Traffic Co-Simulation with Eclipse SUMO</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">ETSI ITS-G5 Vehicular Networking</a><ul>
+<li><a class="reference internal" href="#theoretical-foundations-of-vehicular-wireless-v2x">Theoretical Foundations of Vehicular Wireless (V2X)</a><ul>
+<li><a class="reference internal" href="#why-standard-wi-fi-fails-at-highway-speeds">Why Standard Wi-Fi Fails at Highway Speeds</a></li>
+<li><a class="reference internal" href="#the-hidden-danger-of-traffic-jams-decentralized-congestion-control-dcc">The Hidden Danger of Traffic Jams: Decentralized Congestion Control (DCC)</a></li>
+<li><a class="reference internal" href="#why-geographic-routing-replaces-ip-geonetworking-and-btp">Why Geographic Routing Replaces IP: GeoNetworking and BTP</a></li>
+<li><a class="reference internal" href="#facilities-layer-cooperative-awareness-hazards-and-smart-intersections">Facilities Layer: Cooperative Awareness, Hazards, and Smart Intersections</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#etsi-its-g5-modeling-in-inet">ETSI ITS-G5 Modeling in INET</a></li>
+<li><a class="reference internal" href="#access-layer-profiles-802-11p-and-802-11bd-ngv">Access Layer Profiles (802.11p and 802.11bd NGV)</a></li>
+<li><a class="reference internal" href="#configuring-decentralized-congestion-control-dcc">Configuring Decentralized Congestion Control (DCC)</a></li>
+<li><a class="reference internal" href="#configuring-geonetworking-and-btp">Configuring GeoNetworking and BTP</a></li>
+<li><a class="reference internal" href="#configuring-facilities-services">Configuring Facilities Services</a></li>
+<li><a class="reference internal" href="#coupling-its-g5-with-eclipse-sumo-and-cooperative-driving-applications">Coupling ITS-G5 with Eclipse SUMO and Cooperative Driving Applications</a></li>
+<li><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>
