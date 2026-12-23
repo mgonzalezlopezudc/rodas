@@ -48,6 +48,8 @@ Compare the identifiers and delivery times in the simulation results. Use `-u Qt
 
 ## Documentation and history
 
+Read the [RODAS documentation](https://mgonzalezlopezudc.github.io/rodas/) or [build it locally](doc/README.md).
+
 Start with the [automotive overview](doc/src/users-guide/ch-automotive-overview.rst), [user guide chapters](doc/src/users-guide) and [developer chapters](doc/src/developers-guide). The original design records, studies and plans describe the integrated branch. Check [current compatibility](COMPATIBILITY.md) before relying on those results.
 
 RODAS was extracted from [Miguel González-López’s automotive branch](https://github.com/mgonzalezlopezudc/inet/tree/9f3774cc43736e4bdff329a621dab4c388291e67). The history retains changes to automotive files and their authorship. The model sources carry [LGPL-3.0-or-later](https://www.gnu.org/licenses/lgpl-3.0.html) notices. See the [INET credits](https://github.com/inet-framework/inet/blob/v4.8.0/CREDITS.md) for the underlying framework.

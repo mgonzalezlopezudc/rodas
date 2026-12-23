@@ -9,17 +9,15 @@ intersection.
 Running the showcases
 ---------------------
 
-Enable the ``SumoShowcases`` feature in a Linux INET build with SUMO and
-``libtracicpp`` installed. The reference runs used SUMO 1.25.0, OMNeT++
-seed set 0, and SUMO seed 42. The ``Embedded`` configuration additionally
-requires the ``SumoEmbedded`` feature and ``libsumocpp``. Build and installation
-details are in :ref:`ug:sec:mobility:sumo`.
+For standalone RODAS, follow the :doc:`build instructions </README>`. Both
+TraCI and embedded runs require a build with ``libtracicpp`` and ``libsumocpp``.
+The reference runs used SUMO 1.25.0, OMNeT++ seed set 0 and SUMO seed 42.
+See :ref:`ug:cha:sumo` for the co-simulation model.
 
-From the INET root, build the debug configuration after enabling the features.
+With debug builds of OMNeT++ and INET loaded, build RODAS from its root.
 
 .. code-block:: sh
 
-   opp_featuretool enable SumoShowcases
    make MODE=debug -j4
 
 Run the commands below from ``showcases/mobility/sumo`` with the debug

@@ -1,5 +1,5 @@
 ETSI ITS-G5 3D SUMO Highway Showcase
-===================================
+====================================
 
 This showcase demonstrates the complete ``inet-automotive`` V2X simulation
 stack in a sunlit European motorway interchange rendered in 3D with
@@ -32,8 +32,8 @@ operate simultaneously.
    GeoBroadcast DENM dissemination across the motorway overpass.
 
 Every major subsystem provided by ``inet-automotive`` is represented in one
-network (`ItsG5Highway <../ItsG5Highway.ned>`__) and ten reproducible
-configurations (`omnetpp.ini <../omnetpp.ini>`__):
+network (:download:`ItsG5Highway <../ItsG5Highway.ned>`) and ten reproducible
+configurations (:download:`omnetpp.ini <../omnetpp.ini>`):
 
 .. list-table:: Feature coverage across showcase configurations and modules
    :header-rows: 1
@@ -44,7 +44,7 @@ configurations (`omnetpp.ini <../omnetpp.ini>`__):
      - Showcase Realization
    * - 3D Scenery & Vehicles
      - Co-registered OSG bridge, gantry, barriers, breakdown bay, and car models
-     - Procedural assets from `generate_highway.cc <../../../../images/3d/automotive/generate_highway.cc>`__ + ``SumoRoadNetworkOsgVisualizer`` + ``SumoTrafficOsgVisualizer``
+     - Procedural assets from `generate_highway.cc <https://github.com/mgonzalezlopezudc/rodas/blob/main/images/3d/automotive/generate_highway.cc>`__ + ``SumoRoadNetworkOsgVisualizer`` + ``SumoTrafficOsgVisualizer``
    * - Co-Simulation Backends
      - Identical execution over socket TraCI vs. in-process ``libsumo``
      - ``HighwayProfile1`` (TraCI) vs. ``HighwayEmbedded`` (``backend = "embedded"``)
@@ -53,7 +53,7 @@ configurations (`omnetpp.ini <../omnetpp.ini>`__):
      - ``*.nodeManager.vehicleTypeIds`` equips ``connected_*`` while ``legacy_car`` remains RF-silent
    * - Obstacle Attenuation
      - Dynamic + static RF dielectric occlusion and 3D ray intersections
-     - ``SumoPhysicalEnvironment`` + ``DielectricObstacleLoss`` (`highway_env.xml <../highway_env.xml>`__) vs. ``HighwayNoObstacles``
+     - ``SumoPhysicalEnvironment`` + ``DielectricObstacleLoss`` (:download:`highway_env.xml <../highway_env.xml>`) vs. ``HighwayNoObstacles``
    * - Access Profiles & Interop
      - ITS-G5 10 MHz OFDM (Profile 1), 802.11bd NGV (Profile 2), mixed ``NON_NGV_10`` fallback
      - ``HighwayProfile1``, ``HighwayProfile2``, ``HighwayMixed``, ``HighwayMixedNgvControl``
@@ -68,14 +68,14 @@ configurations (`omnetpp.ini <../omnetpp.ini>`__):
      - ``HighwayCongestionDccOff``, ``HighwayCongestionDccOn``, ``HighwayCongestionCamFeedback``
    * - Packet Inspection & Analysis
      - Standard Wireshark PCAPNG dissections and OMNeT++ Python scalar/vector plots
-     - ``PcapRecorder`` with ``fcsMode = "computed"``, ``tshark``, and `plot_highway.py <../plot_highway.py>`__
+     - ``PcapRecorder`` with ``fcsMode = "computed"``, ``tshark``, and :download:`plot_highway.py <../plot_highway.py>`
 
 Scenario Architecture and Co-Registered 3D Geometry
 ---------------------------------------------------
 
-The SUMO road network (`highway.sumocfg <../highway.sumocfg>`__, compiled from
-`highway.nod.xml <../highway.nod.xml>`__, `highway.edg.xml <../highway.edg.xml>`__,
-`highway.con.xml <../highway.con.xml>`__, and `highway.tll.xml <../highway.tll.xml>`__)
+The SUMO road network (:download:`highway.sumocfg <../highway.sumocfg>`, compiled from
+:download:`highway.nod.xml <../highway.nod.xml>`, :download:`highway.edg.xml <../highway.edg.xml>`,
+:download:`highway.con.xml <../highway.con.xml>`, and :download:`highway.tll.xml <../highway.tll.xml>`)
 models a 700 m east–west motorway corridor (``x ∈ [0, 700] m``) with:
 
 * **Mainline carriageways**: three eastbound lanes (``y = -4.0, -7.5, -11.0 m``)
@@ -98,8 +98,8 @@ models a 700 m east–west motorway corridor (``x ∈ [0, 700] m``) with:
    :align: center
    :alt: Plan-view map showing SUMO motorway lanes, concrete overpass, acrylic noise barriers, metered ramp RSU, hazard RSU gantry, and the 220 m by 30 m rectangular DENM target zone.
 
-   Plan-view topology (from `highway_env.xml <../highway_env.xml>`__ and
-   `highway.net.xml <../highway.net.xml>`__): roadside infrastructure, physical
+   Plan-view topology (from :download:`highway_env.xml <../highway_env.xml>` and
+   :download:`highway.net.xml <../highway.net.xml>`): roadside infrastructure, physical
    obstacles, and the upstream ``220 m × 30 m`` rectangular DENM target zone
    covering ``x ∈ [140, 360] m``.
 
@@ -115,7 +115,7 @@ Dielectric Obstacle Loss and Mixed-Autonomy Traffic
 
 All concrete piers, median walls, acrylic acoustic barriers, control hut, trees,
 and dynamic SUMO vehicle bodies are registered in ``SumoPhysicalEnvironment``
-using exact dimensions from `highway_env.xml <../highway_env.xml>`__ matching the
+using exact dimensions from :download:`highway_env.xml <../highway_env.xml>` matching the
 OSG meshes in ``images/3d/automotive/``. Because ``SumoPhysicalEnvironment``
 tracks every SUMO vehicle (equipped and unequipped alike), even the four
 background ``legacy_car`` vehicles (``eb_legacy0``, ``eb_legacy1``,
@@ -213,7 +213,7 @@ Closed-Loop SUMO Adaptation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Every ``SumoHighwayVehicle`` instantiates the new ``DenmHazardResponseApp``
-(`src/rodas/applications/its/sumo/DenmHazardResponseApp.ned <../../../../src/rodas/applications/its/sumo/DenmHazardResponseApp.ned>`__),
+(`src/rodas/applications/its/sumo/DenmHazardResponseApp.ned <https://github.com/mgonzalezlopezudc/rodas/blob/main/src/rodas/applications/its/sumo/DenmHazardResponseApp.ned>`__),
 connecting Facilities hazard lifecycle signals to live SUMO vehicle control:
 
 * On receiving an active (non-cancellation) DENM, if ``respondToHazard = true``,
@@ -239,7 +239,7 @@ Metered On-Ramp MAPEM/SPATEM and Infrastructure-to-Vehicle Observation
 
 At the southwest on-ramp, ``SumoIntersectionStateProvider`` reads live phase
 timing and topology from SUMO (``trafficLightIds = "n_ramp_meter"`` +
-`ramp_intersection.xml <../ramp_intersection.xml>`__) and drives ``rampRsu``'s
+:download:`ramp_intersection.xml <../ramp_intersection.xml>`) and drives ``rampRsu``'s
 ``MapemService`` (BTP-B port 2003, ``its.messageId = 5``, 1 Hz) and
 ``SpatemService`` (BTP-B port 2004, ``its.messageId = 4``, 10 Hz). On-ramp
 vehicles ``ramp0``, ``ramp1``, and ``ramp2`` instantiate
