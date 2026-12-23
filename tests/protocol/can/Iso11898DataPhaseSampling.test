@@ -10,7 +10,7 @@ clock mismatch causes the receiver to flag the frame and withhold ACK.
 #include <cmath>
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
-#include "inet/physicallayer/wired/can/CanBus.h"
+#include "rodas/physicallayer/wired/can/CanBus.h"
 
 %global:
 
@@ -119,10 +119,10 @@ EV << "iso11898_data_phase_sampling compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
-import inet.physicallayer.wired.can.ICanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
+import rodas.physicallayer.wired.can.ICanBus;
 
 simple CanObservedPhy extends CanPhy
 {

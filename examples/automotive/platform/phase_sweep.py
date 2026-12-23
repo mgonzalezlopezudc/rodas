@@ -7,7 +7,7 @@ from decimal import Decimal
 import subprocess
 import xml.etree.ElementTree as ET
 
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 import experiments
 from check import HERE, LAYOUTS, STEPS
@@ -51,7 +51,7 @@ extends = Sweep, {layout}
 def simulate(folder, layout, step, start, end):
     name = f"{layout}{step}"
     path = folder / f"{name}-{start}.log"
-    cmd = ["inet", "--release", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "phase.ini",
+    cmd = ["rodas", "--release", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "phase.ini",
            "-c", name, "-r", f"{start}..{end}", f"--result-dir={folder}"]
     with path.open("w") as log:
         proc = subprocess.run(cmd, cwd=HERE, stdout=log, stderr=subprocess.STDOUT)

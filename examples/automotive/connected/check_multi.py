@@ -118,7 +118,7 @@ if __name__ == "__main__":
     if not args.reuse:
         args.results.mkdir(parents=True, exist_ok=True)
         for case in CASES:
-            command = ["inet", "--debug", "-u", "Cmdenv", "-f", "multievent.ini", "-c", case,
+            command = ["rodas", "--debug", "-u", "Cmdenv", "-f", "multievent.ini", "-c", case,
                        "-r", "0", "--result-dir=" + str(args.results)]
             if case in ("MultiEvent", "MultiExpired"):
                 command += ["--cmdenv-express-mode=false", "--cmdenv-event-banners=false"]

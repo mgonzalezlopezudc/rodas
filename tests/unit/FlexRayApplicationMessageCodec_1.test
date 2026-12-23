@@ -3,7 +3,7 @@ Check FlexRayApplicationIdentity big-endian encoding/decoding (reference id=1, s
 8-byte minimum frame, uint32 max value, short-buffer rejection, and odd/small length errors.
 
 %includes:
-#include "inet/applications/flexray/FlexRayApplicationIdentity.h"
+#include "rodas/applications/flexray/FlexRayApplicationIdentity.h"
 
 using namespace inet;
 using namespace inet::flexray;

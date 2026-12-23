@@ -2,13 +2,14 @@
 """Run vehicle studies, compare reference tables or inventory storage."""
 
 import argparse
+import os
 from pathlib import Path
 import platform
 import shutil
 import subprocess
 import sys
 
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -39,13 +40,13 @@ def inputs(study):
     debug = study == "architecture"
     suffix = "_dbg" if debug else ""
     files = [HERE / "check.py", HERE / "experiments.py", HERE / "omnetpp.ini",
-             Path(campaign.__file__), ROOT / "bin/inet", ROOT / "src/inet/features.h",
+             Path(campaign.__file__), ROOT / "bin/rodas",
              ROOT / "showcases/mobility/sumo/basic/road.net.xml",
              HERE.parent / "connected/omnetpp.ini", HERE.parent / "connected/cars.sumocfg",
              HERE.parent / "connected/cars.rou.xml"]
     files.extend((HERE.parent / "gateway").glob("*.xml"))
     files.extend(HERE.parent.glob("*/*.ned"))
-    files.extend((ROOT / "src/inet").rglob("*.ned"))
+    files.extend((ROOT / "src/rodas").rglob("*.ned"))
     # Each warning study builds on the previous simulation layer. Capability
     # branches from risk and reads the same fixed-policy reference data.
     layers = ["resilience", "adaptive", "risk", "deadline", "queueing", "onset", "localbusy"]
@@ -56,13 +57,15 @@ def inputs(study):
         files.extend(HERE / STUDIES[name] for name in layers[:layers.index(parent) + 1])
     if script in {"deadline", "capability", "queueing", "onset", "localbusy"}:
         files.append(HERE / "risk.csv")
-    library = ROOT / f"src/libINET{suffix}.so"
-    launcher = shutil.which("inet")
+    library = ROOT / f"src/libRODAS{suffix}.so"
+    launcher = shutil.which("rodas")
     runtime = shutil.which("opp_run_dbg" if debug else "opp_run_release")
-    if not launcher or not runtime or Path(launcher).resolve() != (ROOT / "bin/inet").resolve():
+    if not launcher or not runtime or Path(launcher).resolve() != (ROOT / "bin/rodas").resolve():
         raise ValueError("Source setenv from this checkout before starting simulations")
     hashes = {str(path.relative_to(ROOT)): campaign.digest(path) for path in set(files)}
-    binaries = {path.name: campaign.digest(path) for path in (library, Path(runtime))}
+    inet = Path(os.environ["INET_ROOT"])
+    hashes["inet/features.h"] = campaign.digest(inet / "src/inet/features.h")
+    binaries = {path.name: campaign.digest(path) for path in (library, inet / f"src/libINET{suffix}.so", Path(runtime))}
     # SUMO runs embedded. Record the linked libraries rather than a standalone CLI version.
     for line in subprocess.check_output(["ldd", library], text=True).splitlines():
         if line.strip().startswith(("libsumocpp.", "liboppsim")) and " => " in line:

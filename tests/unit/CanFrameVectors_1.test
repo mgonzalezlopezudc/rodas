@@ -10,7 +10,7 @@ exercise the receiver's checks with independent valid and malformed inputs.
 #include <string>
 #include <vector>
 
-#include "inet/linklayer/can/common/CanBitTiming.h"
+#include "rodas/linklayer/can/common/CanBitTiming.h"
 
 using namespace inet;
 using namespace inet::can;

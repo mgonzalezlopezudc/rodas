@@ -7,11 +7,11 @@ that the host, IPv4 address, and first antenna pose were ready before the send.
 %file: TestDynamicHost.cc
 #include "inet/common/Simsignals.h"
 #include "inet/common/packet/Packet.h"
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 #include "inet/networklayer/common/NetworkInterface.h"
 #include "inet/networklayer/contract/IInterfaceTable.h"
 #include "inet/networklayer/ipv4/Ipv4InterfaceData.h"
-#include "inet/node/sumo/SumoNodeManager.h"
+#include "rodas/node/sumo/SumoNodeManager.h"
 #include "inet/physicallayer/wireless/common/contract/packetlevel/IAntenna.h"
 #include "inet/physicallayer/wireless/common/contract/packetlevel/IRadio.h"
 #include "inet/physicallayer/wireless/common/contract/packetlevel/IReception.h"
@@ -163,10 +163,10 @@ Define_Module(DynamicHostProbe);
 } // namespace SumoDynamicHost
 
 %file: DynamicHostNetwork.ned
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.node.sumo.SumoNodeManager;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.node.sumo.SumoNodeManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.showcases.mobility.sumo.dynamic.SumoBroadcastHost;
+import rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost;
 
 simple ScriptedManager extends SumoScenarioManager
 {
@@ -186,7 +186,7 @@ network DynamicHostNetwork
         radioMedium: Ieee80211ScalarRadioMedium;
         sumoManager: ScriptedManager;
         nodeManager: SumoNodeManager {
-            hostType = "inet.showcases.mobility.sumo.dynamic.SumoBroadcastHost";
+            hostType = "rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost";
         }
         probe: DynamicHostProbe;
 }

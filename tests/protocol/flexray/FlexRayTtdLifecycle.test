@@ -146,12 +146,12 @@ EV << "flexray_ttd_lifecycle compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 sim-time-limit = 91ms
 simtime-resolution = fs
 seed-set = ${0,1}
 *.numNodes = 3
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.node[*].hasStatus = true
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='A' pKeySlotID='1' pdListenTimeout='4000' pDelayCompensationA='5'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/><transmit slotId='3' channel='A' headerCrc='0x5d2' mode='continuous'/></node><node name='node[1]' channels='A' pKeySlotID='2' pdListenTimeout='20000' pDelayCompensationA='5'><transmit slotId='2' channel='A' headerCrc='0x304' mode='continuous'/></node><node name='node[2]' channels='A' pDelayCompensationA='7'/></cluster>")
 

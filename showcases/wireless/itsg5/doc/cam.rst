@@ -19,7 +19,7 @@ within range. CAMs use GeoNetworking single-hop broadcast and BTP-B port
 .. code-block:: sh
 
    for config in CamStationary CamMoving; do
-       inet --debug -u Cmdenv -c "$config" -r 0
+       rodas --debug -u Cmdenv -c "$config" -r 0
        tshark -n -r "results/$config-cam.pcapng" -Y 'btpb.dstport == 2001' \
            -T fields -e frame.time_epoch -e its.stationId -e its.speedValue
    done

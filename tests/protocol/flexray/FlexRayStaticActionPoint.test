@@ -65,11 +65,11 @@ EV << "FlexRay static action point compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 sim-time-limit = 16ms
 simtime-resolution = fs
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster bitRate='10000000' microtickNs='25' macrotickNs='1000' gdActionPointOffset='4' gdTSSTransmitter='11'><node name='node[0]' channels='A'><transmit slotId='2' channel='A' cycleRepetition='2' cycleOffset='1' headerCrc='0x427' mode='continuous'/><transmit slotId='2' channel='A' cycleRepetition='2' cycleOffset='0' headerCrc='0x427' mode='continuous'/></node><node name='node[1]' channels='A'/></cluster>")
 
 %contains: stdout

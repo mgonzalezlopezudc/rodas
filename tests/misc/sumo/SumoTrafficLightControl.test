@@ -4,7 +4,7 @@ clearance. Run the same traffic without a phase request. Script conflicting
 and stale requests and check callback timing.
 
 %file: PhaseProbe.cc
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 using namespace inet;
 
@@ -129,7 +129,7 @@ Define_Module(PhaseProbe);
 } // namespace SumoTrafficLightControl
 
 %file: PhaseNetwork.ned
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 
 simple PhaseManager extends SumoScenarioManager
 {

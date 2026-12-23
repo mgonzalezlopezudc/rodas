@@ -62,11 +62,11 @@ EV << "flexray_static_dual_channel compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 16ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.numNodes = 3
 *.dualChannel = true
 *.node[1].hasChannelB = false

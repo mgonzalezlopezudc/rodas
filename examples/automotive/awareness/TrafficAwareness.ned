@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.awareness;
+package rodas.examples.automotive.awareness;
 
-import inet.applications.its.CamStoppedVehicleDetector;
-import inet.applications.its.PerceptionService;
+import rodas.applications.its.CamStoppedVehicleDetector;
+import rodas.applications.its.PerceptionService;
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.node.its.ItsStation;
+import rodas.node.its.ItsStation;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 
 // Keep the first two inherited BTP gate pairs for CAM and DENM.

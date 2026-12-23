@@ -14,7 +14,7 @@ The scope covers four subtrees: `src/inet/node/can/`, `src/inet/applications/can
 
 A CAN network connects one or more `CanNode` compound modules (`node/CanNode.ned`) to a shared `CanBus` module (`phy/CanBus.ned`) through bidirectional `cang` and `phys` gates. Rather than simulating individual bit-level voltage transitions across a wired-AND cable, INET models the shared bus as a central event-driven `CanBus` module that resolves priority arbitration, ACK aggregation, and error/overload superposition at frame-event granularity while preserving exact ISO 11898-1:2024 bit-level arbitration order and stuffed frame durations.
 
-Each `CanNode` holds an `InterfaceTable`, optional `PcapRecorder` instances, generic `IApp` slots defaulting to `CanApp`, two `MessageDispatcher` modules (`at` and `li`), an optional `isotp` layer between them, and one or more `CanInterface` compound modules (`src/inet/linklayer/can/CanInterface.ned`). Inside `CanInterface`, optional traffic conditioners surround a priority `PacketQueue`, `CanMac`, and `CanPhy`.
+Each `CanNode` holds an `InterfaceTable`, optional `PcapRecorder` instances, generic `IApp` slots defaulting to `CanApp`, two `MessageDispatcher` modules (`at` and `li`), an optional `isotp` layer between them, and one or more `CanInterface` compound modules (`src/rodas/linklayer/can/CanInterface.ned`). Inside `CanInterface`, optional traffic conditioners surround a priority `PacketQueue`, `CanMac`, and `CanPhy`.
 
 ```mermaid
 flowchart TD
@@ -332,7 +332,7 @@ Both `CanIdPacketComparator` (inside `PacketQueue`) and `CanBus::resolveArbitrat
 
 | Part | Files | Responsibility |
 | --- | --- | --- |
-| `CanInterface` | `src/inet/linklayer/can/CanInterface.ned`, `contract/ICanInterface.ned` | Compound `NetworkInterface` wiring optional `egressTC`/`ingressTC`, `queue`, `mac`, and `phy`. |
+| `CanInterface` | `src/rodas/linklayer/can/CanInterface.ned`, `contract/ICanInterface.ned` | Compound `NetworkInterface` wiring optional `egressTC`/`ingressTC`, `queue`, `mac`, and `phy`. |
 | `CanAcceptanceFilter` | `mac/CanAcceptanceFilter.{h,cc}` | Plain C++ object owned by `CanMac`. Parses comma/semicolon-separated `id/mask` or CAN XL `id/mask@vcid/vcidMask:af/afMask` rules and evaluates SocketCAN mask matching `(rxId & mask) == (id & mask)`. An empty rule list accepts every frame (promiscuous). |
 | `CanMac` | `mac/CanMac.{ned,h,cc}`, `contract/ICanMac.ned` | Extends `MacProtocolBase`, implements `IMacProtocol` and `IActivePacketSink`. Pulls (or peeks under `reselectOnRetry`) frames from `txQueue`, encapsulates `CanReq` into `CanFrameHeader`, coordinates arbitration bidding and retransmission (unless `oneShotMode` is true), preserves requested `ESI` while synchronizing CAN FD `ESI` with `errorState` on retries, supports `controllerCapability` (`canClassic`, `canFdTolerant`, `canFd`, `canXl`), `listenOnlyMode`, internal/external `loopbackMode`, bounded RX FIFO (`rxBufferCapacity`), acceptance filtering, TEC/REC error confinement (`CAN_ERROR_ACTIVE`, `CAN_ERROR_PASSIVE`, `CAN_BUS_OFF`), 8-bit Suspend Transmission (`suspendTimer` starting at `CAN_SIG_BUS_IDLE` after IFS), and bus-driven 128 × 11-recessive-bit Bus-Off recovery (`CAN_SIG_RECESSIVE_SEQ`). |
 

@@ -61,11 +61,11 @@ EV << "flexray_dynamic_overrun compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 16ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster ><node name='node[0]' channels='A' pLatestTx='215'><transmit slotId='268' channel='A' headerCrc='0x72e' payloadWords='127' mode='singleShot' /><transmit slotId='269' channel='A' headerCrc='0x6db' payloadWords='127' mode='singleShot' /></node><node name='node[1]' channels='A' ></node></cluster>")
 
 %contains: stdout

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+    <name>rodas</name>
+    <comment>RODAS - Automotive Network Simulator</comment>
+    <projects><project>inet</project></projects>
+    <buildSpec>
+        <buildCommand>
+            <name>org.eclipse.cdt.make.core.makeBuilder</name>
+            <arguments>
+                <dictionary><key>org.eclipse.cdt.make.core.buildCommand</key><value>make</value></dictionary>
+                <dictionary><key>org.eclipse.cdt.make.core.buildLocation</key><value>${workspace_loc:/rodas}</value></dictionary>
+            </arguments>
+        </buildCommand>
+        <buildCommand>
+            <name>org.omnetpp.scave.builder.vectorfileindexer</name>
+            <arguments/>
+        </buildCommand>
+    </buildSpec>
+    <natures>
+        <nature>org.eclipse.cdt.core.cnature</nature>
+        <nature>org.eclipse.cdt.core.ccnature</nature>
+        <nature>org.eclipse.cdt.make.core.makeNature</nature>
+        <nature>org.omnetpp.main.omnetppnature</nature>
+    </natures>
+</projectDescription>

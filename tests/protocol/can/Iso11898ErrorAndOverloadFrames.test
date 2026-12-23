@@ -8,9 +8,9 @@ individual recessive bits of a passive flag.
 
 %includes:
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/physicallayer/wired/can/CanPhy.h"
-#include "inet/physicallayer/wired/can/CanSignal_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/physicallayer/wired/can/CanPhy.h"
+#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
 %global:
 
@@ -82,9 +82,9 @@ EV << "iso11898_lone_node_ack_exception compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
 
 simple LoneNodeAckObserver extends CanPhy { @class(LoneNodeAckObserver); }
 

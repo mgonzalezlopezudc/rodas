@@ -4,7 +4,7 @@ A car can announce where it is, a roadside unit can send a warning to cars beyon
 
 ## Architecture
 
-`ItsStation` composes mobility, position, facilities services, transport, routing and an ITS-G5 interface. The send path runs down the stack and the receive path runs back up. The diagram shows one station. [Station NED](../../../../src/inet/node/its/ItsStation.ned) · [Implementation anatomy](../../../../doc/project/design/its-g5-anatomy.md)
+`ItsStation` composes mobility, position, facilities services, transport, routing and an ITS-G5 interface. The send path runs down the stack and the receive path runs back up. The diagram shows one station. [Station NED](../../../../src/rodas/node/its/ItsStation.ned) · [Implementation anatomy](../../../../doc/project/design/its-g5-anatomy.md)
 
 ```mermaid
 flowchart TB
@@ -32,9 +32,9 @@ flowchart TB
 | MAP Extended Message (MAPEM) | Intersection geometry, lane connections and signal-group mapping | SHB | 2003 |
 | Signal Phase and Timing Extended Message (SPATEM) | Signal-group phase and a timing bound | SHB | 2004 |
 
-Facilities payloads use modeled Release 2 UPER encodings. BTP writes a four-byte header and demultiplexes by destination port. GeoNetworking writes the delivery type, chooses a MAC destination and maps the traffic class to Wi-Fi user priority. A receiving station reconstructs delivery indications from the transmitted headers. The modeled stack uses unsigned facilities messages. [Facilities sources](../../../../src/inet/applications/its/) · [BTP](../../../../src/inet/transportlayer/btp/Btp.cc) · [GeoNetworking](../../../../src/inet/networklayer/geonetworking/GeoNetworking.cc)
+Facilities payloads use modeled Release 2 UPER encodings. BTP writes a four-byte header and demultiplexes by destination port. GeoNetworking writes the delivery type, chooses a MAC destination and maps the traffic class to Wi-Fi user priority. A receiving station reconstructs delivery indications from the transmitted headers. The modeled stack uses unsigned facilities messages. [Facilities sources](../../../../src/inet/applications/its/) · [BTP](../../../../src/rodas/transportlayer/btp/Btp.cc) · [GeoNetworking](../../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc)
 
-Both access profiles use outside-the-context-of-a-BSS (OCB) operation. Stations exchange frames directly on the channel without associating. EDCA handles contention. The profile defaults disable aggregation, fragmentation and Block Ack. Unicast can use ordinary ACK and RTS/CTS. [Access interface](../../../../src/inet/linklayer/ieee80211/ItsG5Interface.ned)
+Both access profiles use outside-the-context-of-a-BSS (OCB) operation. Stations exchange frames directly on the channel without associating. EDCA handles contention. The profile defaults disable aggregation, fragmentation and Block Ack. Unicast can use ordinary ACK and RTS/CTS. [Access interface](../../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned)
 
 | Access profile | PHY and encapsulation | When to select it |
 |---|---|---|
@@ -45,7 +45,7 @@ Setting `legacyGeoNetworking = true` on a profile 2 station selects legacy GeoNe
 
 ### C++ classes and ownership
 
-Each facilities service owns a `BtpSocket` and implements its receive callback. `Btp` owns the port bindings. `GeoNetworking` owns neighbor locations, recent GeoBroadcast identities and buffered packets. `ItsPosition` provides position and time on demand. `Hcf` owns channel access and consults a data-admission interface implemented by `ItsG5Dcc`. The NED station composition connects the packet path shown above. [State and interfaces](../../../../doc/project/design/its-g5-model-architecture.md) · [Admission implementation](../../../../src/inet/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
+Each facilities service owns a `BtpSocket` and implements its receive callback. `Btp` owns the port bindings. `GeoNetworking` owns neighbor locations, recent GeoBroadcast identities and buffered packets. `ItsPosition` provides position and time on demand. `Hcf` owns channel access and consults a data-admission interface implemented by `ItsG5Dcc`. The NED station composition connects the packet path shown above. [State and interfaces](../../../../doc/project/design/its-g5-model-architecture.md) · [Admission implementation](../../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
 
 ```mermaid
 classDiagram
@@ -81,7 +81,7 @@ Congestion feedback crosses two boundaries. GeoNetworking exchanges busy-ratio r
 
 ### A moving car sends a CAM
 
-`CamService` samples motion from `ItsPosition` and compares it with the position encoded in the last CAM that started transmission. BTP-B sends the new CAM on port 2001. The receiver's router can learn the sender's position from the SHB header before BTP delivers the CAM. In `CamMoving`, a car at 15 m/s crosses the 4 m motion threshold between successive transmission samples in about 300 ms. The stationary case sends roughly once per second. The first transmission occurs at about 1.055 s in both four-second runs. [CAM walkthrough](cam.rst) · [CAM service](../../../../src/inet/applications/its/CamService.cc)
+`CamService` samples motion from `ItsPosition` and compares it with the position encoded in the last CAM that started transmission. BTP-B sends the new CAM on port 2001. The receiver's router can learn the sender's position from the SHB header before BTP delivers the CAM. In `CamMoving`, a car at 15 m/s crosses the 4 m motion threshold between successive transmission samples in about 300 ms. The stationary case sends roughly once per second. The first transmission occurs at about 1.055 s in both four-second runs. [CAM walkthrough](cam.rst) · [CAM service](../../../../src/rodas/applications/its/CamService.cc)
 
 ![Source MAC timeline for the parked and moving CAM cases.](media/cam-transmissions.png)
 
@@ -105,7 +105,7 @@ sequenceDiagram
     E->>E: Deliver locally to DENM on port 2002
 ```
 
-Outside the area, the router looks for a known direct neighbor closer to the center. With no advancing neighbor, it can buffer an eligible packet for store-carry-forward or fall back to broadcast according to the packet's request. Inside the area, it can deliver locally and rebroadcast subject to the hop limit and forwarding rules. The GeoBroadcast sequence identifies one network-layer submission. Repeated submissions can carry the same DENM action ID, so the receiving service recognizes the repeated warning. The router supports circular, rectangular and elliptical destination areas. [Forwarding code](../../../../src/inet/networklayer/geonetworking/GeoNetworkingForwarding.cc) · [Destination area types](../../../../doc/src/migration-guide/development/geonetworking-destination-areas.rst)
+Outside the area, the router looks for a known direct neighbor closer to the center. With no advancing neighbor, it can buffer an eligible packet for store-carry-forward or fall back to broadcast according to the packet's request. Inside the area, it can deliver locally and rebroadcast subject to the hop limit and forwarding rules. The GeoBroadcast sequence identifies one network-layer submission. Repeated submissions can carry the same DENM action ID, so the receiving service recognizes the repeated warning. The router supports circular, rectangular and elliptical destination areas. [Forwarding code](../../../../src/rodas/networklayer/geonetworking/GeoNetworkingForwarding.cc) · [Destination area types](../../../../doc/src/migration-guide/development/geonetworking-destination-areas.rst)
 
 ![Three captured DENM departures show two unicasts followed by an in-area broadcast.](summary-figures/denm-forwarding.png)
 
@@ -113,7 +113,7 @@ Outside the area, the router looks for a known direct neighbor closer to the cen
 
 ### A vehicle learns its movement's signal phase
 
-In the SUMO intersection, the roadside `SumoIntersectionStateProvider` provides the lane map and publishes signal state after each completed 100 ms SUMO step. MAPEM repeats every second. The vehicle's `IntersectionObservationApp` joins MAPEM and SPATEM by intersection and geometry revision, uses its ingress-to-egress lane pair to find a signal group, and expires the observation when the SPATEM sample is 300 ms old. In the example, west-to-east lanes 1 → 3 use group 2 and south-to-east lanes 2 → 3 use group 1. SUMO drives both vehicles. [Intersection walkthrough](../sumo/README.md#signalized-intersection) · [Provider](../../../../src/inet/applications/its/sumo/SumoIntersectionStateProvider.cc) · [Observer](../../../../src/inet/applications/its/sumo/IntersectionObservationApp.cc)
+In the SUMO intersection, the roadside `SumoIntersectionStateProvider` provides the lane map and publishes signal state after each completed 100 ms SUMO step. MAPEM repeats every second. The vehicle's `IntersectionObservationApp` joins MAPEM and SPATEM by intersection and geometry revision, uses its ingress-to-egress lane pair to find a signal group, and expires the observation when the SPATEM sample is 300 ms old. In the example, west-to-east lanes 1 → 3 use group 2 and south-to-east lanes 2 → 3 use group 1. SUMO drives both vehicles. [Intersection walkthrough](../sumo/README.md#signalized-intersection) · [Provider](../../../../src/rodas/applications/its/sumo/SumoIntersectionStateProvider.cc) · [Observer](../../../../src/rodas/applications/its/sumo/IntersectionObservationApp.cc)
 
 ```mermaid
 flowchart LR
@@ -142,10 +142,10 @@ Run the synthetic examples from `showcases/wireless/itsg5` with OMNeT++ configur
 
 ```sh
 # From showcases/wireless/itsg5
-inet --debug -u Cmdenv -c DenmGeoBroadcast -r 0
+rodas --debug -u Cmdenv -c DenmGeoBroadcast -r 0
 
 # From showcases/wireless/itsg5/sumo
-inet --debug -u Cmdenv -f intersection.ini -c Intersection -r 0
+rodas --debug -u Cmdenv -f intersection.ini -c Intersection -r 0
 ```
 
 For focused checks, the [end-to-end station fixture](../../../../tests/protocol/itsg5/end-to-end-stations.md) exercises the facilities stack over the simulated radio, and [the SUMO intersection fixture](../../../../tests/misc/sumo/sumo-its-g5-intersection.md) checks phase and timing delivery. The [Vanetza interoperability fixture](../../../../doc/project/design/its-g5-model-architecture.md#vanetza-interoperability) covers the packet boundary with another implementation.
@@ -178,7 +178,7 @@ The sender offers 40 broadcast packets of 1,200 bytes every 4 ms starting at 120
 
 ![Per-run transmitted and received CAM counts, grouped by profile and feedback setting.](summary-figures/cam-congestion-feedback.png)
 
-`CamCongestionFeedback` keeps the moving car and background workload fixed within each profile. The background source starts offering traffic at 5 s. When enabled, CAM feedback raises the minimum generation interval as the effective channel busy ratio rises. The figure counts first radio transmissions at the moving car and decoded CAMs at the final receiver over 25 s. Each dot is one run. The line in each group marks the mean of seed sets 0–4. [Scenario settings](../omnetpp.ini) · [CAM feedback implementation](../../../../src/inet/applications/its/CamService.cc)
+`CamCongestionFeedback` keeps the moving car and background workload fixed within each profile. The background source starts offering traffic at 5 s. When enabled, CAM feedback raises the minimum generation interval as the effective channel busy ratio rises. The figure counts first radio transmissions at the moving car and decoded CAMs at the final receiver over 25 s. Each dot is one run. The line in each group marks the mean of seed sets 0–4. [Scenario settings](../omnetpp.ini) · [CAM feedback implementation](../../../../src/rodas/applications/its/CamService.cc)
 
 With feedback enabled, mean CAM transmissions fell from 189 to 155 in profile 1 and from 176.8 to 153 in profile 2. Mean decodes at the final receiver fell from 189 to 155 and from 175.2 to 152.6 respectively. The chart shows the individual runs behind those means.
 
@@ -191,10 +191,10 @@ The six SUMO road and intersection configurations in the showcase table also rea
 ```sh
 # From showcases/wireless/itsg5, with the OMNeT++ Python result API available
 for config in CamStationary CamMoving DenmGeoBroadcast Profile1 Profile2 Mixed MixedNgv; do
-    inet --debug -u Cmdenv -c "$config" -r 0
+    rodas --debug -u Cmdenv -c "$config" -r 0
 done
-inet --debug -u Cmdenv -c Load -r 0..5
-inet --debug -u Cmdenv -c CamCongestionFeedback -r 0..19
+rodas --debug -u Cmdenv -c Load -r 0..5
+rodas --debug -u Cmdenv -c CamCongestionFeedback -r 0..19
 python3 plot_itsg5.py
 python3 doc/plot_summary_feedback.py results doc/summary-figures/cam-congestion-feedback.png
 opp_charttool imageexport ItsG5Congestion.anf -f png -d results -o channel-busy-ratio
@@ -220,8 +220,8 @@ These are existing Qtenv exports from the showcase media checkout. To recreate t
 
 ```sh
 # From showcases/wireless/itsg5/osg
-inet --debug -u Qtenv -c CamMoving-3D -r 0
+rodas --debug -u Qtenv -c CamMoving-3D -r 0
 
 # From showcases/wireless/itsg5/sumo/osg
-inet --debug -u Qtenv -f intersection.ini -c Intersection-3D -r 0
+rodas --debug -u Qtenv -f intersection.ini -c Intersection-3D -r 0
 ```

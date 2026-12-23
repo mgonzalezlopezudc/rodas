@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.crossing;
+package rodas.showcases.mobility.sumo.crossing;
 
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.inet.AdhocHost;
-import inet.node.sumo.SumoNodeManager;
+import rodas.node.sumo.SumoNodeManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 
 network SumoPedestrianBeaconCrossing extends SumoPedestrianCrossing
@@ -19,7 +19,7 @@ network SumoPedestrianBeaconCrossing extends SumoPedestrianCrossing
             @display("p=95,55;is=s");
         }
         nodeManager: SumoNodeManager {
-            pedestrianHostType = default("inet.showcases.mobility.sumo.crossing.SumoPedestrianHost");
+            pedestrianHostType = default("rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost");
             @display("p=185,55;is=s");
         }
         roadsideUnit: AdhocHost {

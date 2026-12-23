@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.lin;
+package rodas.examples.automotive.lin;
 
 import inet.common.scenario.ScenarioManager;
-import inet.linklayer.lin.LinBus;
-import inet.linklayer.lin.LinNode;
+import rodas.linklayer.lin.LinBus;
+import rodas.linklayer.lin.LinNode;
 
 network LinScheduledNetwork
 {

@@ -9,7 +9,7 @@ and records NodeStatus interruptions into manifest.json["wireOperationalInterrup
 #include <sstream>
 
 #include "inet/common/INETDefs.h"
-#include "inet/physicallayer/wired/flexray/FlexRayWireSignal.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/lifecycle/LifecycleController.h"
 #include "inet/common/lifecycle/ModuleOperations.h"
@@ -69,7 +69,7 @@ class WireRecordingDriver : public cSimpleModule, public LifecycleController
 
     void checkMissingStatus()
     {
-        auto recorder = cModuleType::get("inet.applications.flexray.measurement.FlexRayEventRecorder")
+        auto recorder = cModuleType::get("rodas.applications.flexray.measurement.FlexRayEventRecorder")
                 ->create("invalidRecorder", getParentModule());
         recorder->par("enabled") = true;
         recorder->par("outputDir") = "results/wirerec_test";
@@ -123,12 +123,12 @@ Define_Module(WireRecordingDriver);
 } // namespace wirerecordingtest
 
 %file: WireRecordingTest.ned
-import inet.applications.flexray.FlexRayDemoApp;
-import inet.applications.flexray.measurement.FlexRayEventRecorder;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.applications.flexray.FlexRayDemoApp;
+import rodas.applications.flexray.measurement.FlexRayEventRecorder;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple PreClean
 {

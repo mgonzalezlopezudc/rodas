@@ -213,7 +213,7 @@ Closed-Loop SUMO Adaptation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Every ``SumoHighwayVehicle`` instantiates the new ``DenmHazardResponseApp``
-(`src/inet/applications/its/sumo/DenmHazardResponseApp.ned <../../../../src/inet/applications/its/sumo/DenmHazardResponseApp.ned>`__),
+(`src/rodas/applications/its/sumo/DenmHazardResponseApp.ned <../../../../src/rodas/applications/its/sumo/DenmHazardResponseApp.ned>`__),
 connecting Facilities hazard lifecycle signals to live SUMO vehicle control:
 
 * On receiving an active (non-cancellation) DENM, if ``respondToHazard = true``,
@@ -389,17 +389,17 @@ from ``showcases/wireless/itsg5/highway``:
    cd showcases/wireless/itsg5/highway
 
    # Interactive 3D OpenSceneGraph presets (SUMO must be installed)
-   inet --release -u Qtenv -c ViewOverview -r 0
-   inet --release -u Qtenv -c ViewOverpass -r 0
-   inet --release -u Qtenv -c ViewRampMeter -r 0
-   inet --release -u Qtenv -c ViewHazardGantry -r 0
-   inet --release -u Qtenv -c ViewObstacleRays -r 0
+   rodas --release -u Qtenv -c ViewOverview -r 0
+   rodas --release -u Qtenv -c ViewOverpass -r 0
+   rodas --release -u Qtenv -c ViewRampMeter -r 0
+   rodas --release -u Qtenv -c ViewHazardGantry -r 0
+   rodas --release -u Qtenv -c ViewObstacleRays -r 0
 
    # Headless release batch run of all experimental configurations
    for cfg in HighwayProfile1 HighwayProfile2 HighwayMixed HighwayMixedNgvControl \
               HighwayNoHazardResponse HighwayNoObstacles HighwayEmbedded \
               HighwayCongestionDccOff HighwayCongestionDccOn HighwayCongestionCamFeedback; do
-       inet --release -u Cmdenv -c "$cfg" -r 0
+       rodas --release -u Cmdenv -c "$cfg" -r 0
    done
 
    # Regenerate Matplotlib figures (inside the OMNeT++ Python environment)

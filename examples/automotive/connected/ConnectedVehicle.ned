@@ -2,17 +2,17 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.connected;
+package rodas.examples.automotive.connected;
 
-import inet.applications.its.sumo.DenmHazardResponseApp;
-import inet.applications.its.sumo.CooperativeCruiseControl;
-import inet.applications.its.sumo.EmergencyBrakeApp;
+import rodas.applications.its.sumo.DenmHazardResponseApp;
+import rodas.applications.its.sumo.CooperativeCruiseControl;
+import rodas.applications.its.sumo.EmergencyBrakeApp;
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
 import inet.common.scenario.ScenarioManager;
-import inet.examples.automotive.gateway.GatewayScenario;
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.examples.automotive.gateway.GatewayScenario;
+import rodas.mobility.sumo.SumoScenarioManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.showcases.wireless.itsg5.sumo.SumoItsVehicle;
+import rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle;
 
 module BrakeVehicle extends SumoItsVehicle
 {

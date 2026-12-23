@@ -5,8 +5,8 @@ XML / busy / sleeping error diagnostics.
 
 %file: StarBranchStateTest.cc
 #include "inet/common/scenario/IScriptable.h"
-#include "inet/physicallayer/wired/flexray/FlexRayActiveStar.h"
-#include "inet/physicallayer/wired/flexray/FlexRayWireSignal.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayActiveStar.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -108,8 +108,8 @@ Define_Module(StarScriptDriver);
 } // namespace starbranchstatetest
 
 %file: StarBranchStateTest.ned
-import inet.physicallayer.wired.flexray.FlexRayActiveStar;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayActiveStar;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple StarScriptDriver
 {

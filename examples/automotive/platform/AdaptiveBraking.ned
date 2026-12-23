@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-package inet.examples.automotive.platform;
+package rodas.examples.automotive.platform;
 
-import inet.showcases.wireless.itsg5.ItsG5LoadStation;
+import rodas.showcases.wireless.itsg5.ItsG5LoadStation;
 
 // Competing 802.11p broadcasts contribute to the profile 1 busy ratio.
 // The separate noise source inherited from WirelessBraking affects reception.

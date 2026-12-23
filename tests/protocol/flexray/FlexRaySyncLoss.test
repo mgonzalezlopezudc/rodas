@@ -34,11 +34,11 @@ EV << "flexray_sync_loss compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 45ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='2'><node name='node[0]' channels='A' pKeySlotID='1' pAllowHaltDueToClock='true'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/></node><node name='node[1]' channels='A' ><transmit slotId='2' channel='A' headerCrc='0x427' mode='continuous'/></node></cluster>")
 
 %contains: stdout

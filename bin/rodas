@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+export INET_ROOT=${INET_ROOT:-"$root/../inet"}
+if [[ ! -x "$INET_ROOT/bin/inet" ]]; then
+    echo "Set INET_ROOT to your INET checkout" >&2
+    exit 1
+fi
+mode=${RODAS_MODE:-release}
+case ${1:-} in
+    --debug|--release) mode=${1#--}; shift ;;
+esac
+folders=()
+while read -r dir; do folders+=("$root/$dir"); done < "$root/.nedfolders"
+export OMNETPP_IMAGE_PATH="$root/images:$INET_ROOT/images:${OMNETPP_IMAGE_PATH:-}"
+# Resolve libRODAS's INET dependency to the same checkout loaded by bin/inet.
+export LD_LIBRARY_PATH="$INET_ROOT/src${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+IFS=:
+# OMNeT++ adds the mode suffix to each -l base name, including test probes.
+exec "$INET_ROOT/bin/inet" "--$mode" -l "$root/src/RODAS" -n "${folders[*]}" "$@"

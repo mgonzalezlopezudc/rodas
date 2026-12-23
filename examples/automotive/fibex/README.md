@@ -23,15 +23,15 @@ and the FlexRay and FlexRayExamples features enabled.
 
 ```sh
 output="$(mktemp -d)"
-PYTHONPATH=python python3 -m inet.automotive.fibex \
+PYTHONPATH=python python3 -m rodas.automotive.fibex \
     examples/automotive/fibex/passive.fibex.xml examples/flexray/passive.xml \
     "$output/imported.xml" --channel bus A --ecu sender 'node[0]' \
     --ecu responder 'node[1]' --ecu listener 'node[2]'
-PYTHONPATH=python python3 -m unittest inet.automotive.test_fibex -v
+PYTHONPATH=python python3 -m unittest rodas.automotive.test_fibex -v
 (
     cd examples/flexray
-    inet --debug -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/reference"
-    inet --debug -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/imported" \
+    rodas --debug -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/reference"
+    rodas --debug -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/imported" \
         "--**.configuration.schedule=xmldoc(\"$output/imported.xml\")"
 )
 ```
@@ -57,7 +57,7 @@ The INET template supplies the physical channels, timing geometry, key
 slots and controller settings. All template transmit entries are replaced.
 Use even byte lengths up to 254, matching the template payload length in
 static slots. The importer computes the header CRC using the key-slot
-flags set by [FlexRayController](../../../src/inet/linklayer/flexray/FlexRayController.cc)
+flags set by [FlexRayController](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
 and the [FlexRay v3.0.1 protocol](../../../standards/flexray-sources.md)
 §§4.2.8 and 4.5.2, PDF pages 114 and 119.
 

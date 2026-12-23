@@ -11,9 +11,9 @@ length validation, and rejection of invalid XML/buffer/legacy combinations.
 #include "inet/common/lifecycle/ModuleOperations.h"
 #include "inet/common/lifecycle/NodeStatus.h"
 #include "inet/common/packet/Packet.h"
-#include "inet/linklayer/flexray/FlexRayProtocol.h"
-#include "inet/linklayer/flexray/FlexRayReq_m.h"
-#include "inet/applications/flexray/FlexRayDemoApp.h"
+#include "rodas/linklayer/flexray/FlexRayProtocol.h"
+#include "rodas/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/applications/flexray/FlexRayDemoApp.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -68,7 +68,7 @@ class TrafficValidationDriver : public cSimpleModule, public LifecycleController
             int staticSlot = 0, const char *channels = "AB")
     {
         auto sys = cSimulation::getActiveSimulation()->getSystemModule();
-        auto appType = cModuleType::get("inet.applications.flexray.FlexRayDemoApp");
+        auto appType = cModuleType::get("rodas.applications.flexray.FlexRayDemoApp");
         auto lowType = cModuleType::get("DummyFlexRayLower");
         auto low = lowType->create("tmpLower", sys);
         auto app = appType->create("tmpApp", sys);
@@ -193,17 +193,17 @@ Define_Module(TrafficValidationDriver);
 } // namespace multistreamtraffictest
 
 %file: MultiStreamTrafficTest.ned
-import inet.applications.flexray.FlexRayDemoApp;
+import rodas.applications.flexray.FlexRayDemoApp;
 import inet.clock.model.OscillatorBasedClock;
 import inet.clock.oscillator.ConstantDriftOscillator;
 import inet.common.MessageDispatcher;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.linklayer.flexray.FlexRayInterface;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.linklayer.flexray.FlexRayInterface;
 import inet.networklayer.common.InterfaceTable;
 import inet.node.base.NodeBase;
-import inet.node.flexray.FlexRayNode;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple RecordingDispatcher extends MessageDispatcher
 {

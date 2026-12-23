@@ -6,9 +6,9 @@ Run once with the panel disabled and once enabled in the fake GUI.
 %extraargs: -r 0..1
 
 %file: Test.ned
-import inet.linklayer.lin.LinBus;
-import inet.linklayer.lin.LinNode;
-import inet.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer;
+import rodas.linklayer.lin.LinBus;
+import rodas.linklayer.lin.LinNode;
+import rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer;
 
 simple BusProbe
 {

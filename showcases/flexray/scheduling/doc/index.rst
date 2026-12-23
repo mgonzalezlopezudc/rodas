@@ -76,7 +76,7 @@ Run from ``showcases/flexray/scheduling``.
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c EarlierSlotEmpty -r 0
-   inet --debug -u Cmdenv -c EarlierSlotOccupied -r 0
+   rodas --debug -u Cmdenv -c EarlierSlotEmpty -r 0
+   rodas --debug -u Cmdenv -c EarlierSlotOccupied -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

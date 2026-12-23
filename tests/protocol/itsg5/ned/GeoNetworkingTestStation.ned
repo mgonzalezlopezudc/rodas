@@ -2,12 +2,12 @@
 
 package inet.protocoltest.itsg5;
 
-import inet.linklayer.ieee80211.ItsG5Interface;
+import rodas.linklayer.ieee80211.ItsG5Interface;
 import inet.mobility.static.StationaryMobility;
 import inet.networklayer.common.InterfaceTable;
-import inet.networklayer.geonetworking.GeoNetworking;
-import inet.networklayer.geonetworking.ItsPosition;
-import inet.transportlayer.btp.Btp;
+import rodas.networklayer.geonetworking.GeoNetworking;
+import rodas.networklayer.geonetworking.ItsPosition;
+import rodas.transportlayer.btp.Btp;
 
 simple GeoNetworkingTestEndpoint
 {

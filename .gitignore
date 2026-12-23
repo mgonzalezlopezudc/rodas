@@ -1,0 +1,16 @@
+/out/
+/src/out/
+/src/Makefile
+/src/libRODAS*
+*_m.cc
+*_m.h
+__pycache__/
+results/
+*.sca
+*.vci
+*.vec
+*.elog
+.oppfeaturestate
+.nedexclusions
+/.settings/
+.rodas-test.*/

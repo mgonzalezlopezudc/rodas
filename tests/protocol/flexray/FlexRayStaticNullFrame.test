@@ -32,11 +32,11 @@ EV << "flexray_static_null_frame compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 16ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='A'><transmit slotId='2' channel='A' headerCrc='0x427' mode='continuous'/></node><node name='node[1]' channels='A'></node></cluster>")
 
 %contains: stdout

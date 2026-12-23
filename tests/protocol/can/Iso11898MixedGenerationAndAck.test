@@ -21,8 +21,8 @@ and ecuD (canFdTolerant):
 #include "../../CanObservedPhy.h"
 #include "../../CanTestChecks.h"
 #include "inet/queueing/contract/IPacketQueue.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
 %global:
 
@@ -134,9 +134,9 @@ EV << "iso11898_mixed_generation_and_ack compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
 simple CanObservedPhy extends CanPhy { @class(::CanObservedPhy); }
 
 network CanMixedGenAckNet

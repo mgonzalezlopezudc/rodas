@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.flexray;
+package rodas.examples.flexray;
 
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayActiveStar;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayActiveStar;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 network FlexRayCluster
 {
@@ -23,7 +23,7 @@ network FlexRayCluster
         node[3]: FlexRayNode {
             configurationModule = "^.configuration";
             hasChannelB = parent.dualChannel;
-            host.typename = "inet.applications.flexray.FlexRayDemoApp";
+            host.typename = "rodas.applications.flexray.FlexRayDemoApp";
             @display("p=135,130,row,170;i=automotive/realistic/ecu");
         }
         tap[3]: WireJunction if !starOnA {

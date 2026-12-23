@@ -6,8 +6,8 @@ The receiver capture alone does not establish that no undecodable signal was sen
 %file: test.ned
 
 import inet.common.scenario.ScenarioManager;
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanLifecycleTestNet
 {

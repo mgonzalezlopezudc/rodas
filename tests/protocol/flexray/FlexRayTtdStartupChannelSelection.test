@@ -50,11 +50,11 @@ EV << "flexray_ttd_startup_channel_selection compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 80ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.dualChannel = true
 *.delayB = 125ns
 *.configuration.schedule = xml("<cluster ><node name='node[0]' channels='AB' ></node><node name='node[1]' channels='AB' pKeySlotID='2' pDelayCompensationA='5' pDelayCompensationB='5'><transmit slotId='2' channel='A' headerCrc='0x304' mode='continuous'/><transmit slotId='2' channel='B' headerCrc='0x304' mode='continuous'/></node></cluster>")

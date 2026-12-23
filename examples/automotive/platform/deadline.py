@@ -12,7 +12,7 @@ import experiments
 import resilience as base
 import risk
 from check import HERE
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 EPISODES = range(3000, 3128)
 POLICIES = ("fixed15", "fixed30", "threshold", "deadline")

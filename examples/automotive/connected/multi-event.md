@@ -10,7 +10,7 @@ speed reduction takes the rear car from 15 to 8.745 m/s.
 
 Each Decentralized Environmental Notification Message (DENM) carries an
 action ID made of the originating station and its sequence number. The
-[CAN sender](../../../src/inet/applications/automotive/vehicle/BrakeCanApp.cc)
+[CAN sender](../../../src/rodas/applications/automotive/vehicle/BrakeCanApp.cc)
 tracks each accepted brake action separately. On activation, update or
 cancellation it sends the combined state. The gateway writes the latest
 value to FlexRay slot 3 on channel A. Times below are simulation milliseconds
@@ -34,7 +34,7 @@ sequenceDiagram
     Note over A: 2210 release the speed limit
 ```
 
-The [actuator](../../../src/inet/applications/automotive/vehicle/BrakeActuator.cc)
+The [actuator](../../../src/rodas/applications/automotive/vehicle/BrakeActuator.cc)
 requests a decreasing speed limit every 10 ms, starting from the sampled
 speed at first application. Repeated slots leave the ramp and deadline
 unchanged. SUMO applies vehicle dynamics and updates the observed speed
@@ -44,7 +44,7 @@ and seed pair.
 
 ## Decode the command
 
-The [eight-byte format](../../../src/inet/applications/automotive/vehicle/BrakeCommand.h)
+The [eight-byte format](../../../src/rodas/applications/automotive/vehicle/BrakeCommand.h)
 is specific to this experiment. The default CAN identifier is `0x100`.
 Multi-byte fields use big-endian order.
 

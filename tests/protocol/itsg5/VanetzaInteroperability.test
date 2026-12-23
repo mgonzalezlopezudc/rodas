@@ -9,13 +9,13 @@ Capture INET's serialized PDUs at the same link service boundary for Vanetza.
 #include <iterator>
 
 #include "ProtocolTest.h"
-#include "inet/applications/its/ItsFacilitiesCodec.h"
+#include "rodas/applications/its/ItsFacilitiesCodec.h"
 #include "inet/common/Simsignals.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/linklayer/common/MacAddressTag_m.h"
-#include "inet/networklayer/geonetworking/GeoNetworking.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingReq_m.h"
-#include "inet/transportlayer/contract/btp/BtpPortTag_m.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
 
 namespace inet::protocoltest {
 
@@ -179,18 +179,18 @@ Define_ProtocolTest(vanetza_interoperability)
 %file: VanetzaInteroperability.ned
 @namespace(inet::protocoltest);
 
-import inet.applications.its.CamService;
-import inet.applications.its.DenmEventSource;
-import inet.applications.its.DenmService;
+import rodas.applications.its.CamService;
+import rodas.applications.its.DenmEventSource;
+import rodas.applications.its.DenmService;
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.linklayer.ieee80211.ItsG5Interface;
+import rodas.linklayer.ieee80211.ItsG5Interface;
 import inet.mobility.static.StationaryMobility;
 import inet.networklayer.common.InterfaceTable;
-import inet.networklayer.geonetworking.GeoNetworking;
-import inet.networklayer.geonetworking.ItsPosition;
+import rodas.networklayer.geonetworking.GeoNetworking;
+import rodas.networklayer.geonetworking.ItsPosition;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 import inet.protocoltest.ProtocolTester;
-import inet.transportlayer.btp.Btp;
+import rodas.transportlayer.btp.Btp;
 
 simple VanetzaBoundary
 {

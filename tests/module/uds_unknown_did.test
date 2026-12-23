@@ -3,8 +3,8 @@ An unknown DID produces a negative response through ISO-TP and CAN.
 The DID and single data byte are local fixture values.
 
 %file: test.ned
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 simple ReceivedFrames {}
 
 network UdsUnknownDidTestNet

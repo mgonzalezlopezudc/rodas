@@ -3,7 +3,7 @@ Observe real E2 detector counts as eastCar enters, queues at the red signal,
 and leaves on green. With the detector list empty the vehicle still queues.
 
 %file: LaneAreaProbe.cc
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 using namespace inet;
 
@@ -46,7 +46,7 @@ Define_Module(LaneAreaProbe);
 } // namespace SumoLaneAreaDetector
 
 %file: LaneAreaNetwork.ned
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 
 simple LaneAreaProbe
 {

@@ -27,7 +27,7 @@ out=$(mktemp -d)
     cd ../../../../examples/automotive/platform || exit 1
     for config in Domain DomainOutage Distributed Zonal NoWarning DomainCut DomainCutSingle
     do
-        ../../../bin/inet --debug -u Cmdenv -c "$config" -r 0 --cmdenv-express-mode=false \
+        ../../../bin/rodas --debug -u Cmdenv -c "$config" -r 0 --cmdenv-express-mode=false \
             --result-dir="$out/results" > "$out/$config.log" || exit 1
     done
 )

@@ -22,7 +22,7 @@ These are different questions and require different controls.
 
 In the [connected example](../connected/) the rear car queues a direct request
 at 810.248 ms or an onboard request at 812.146 ms. The
-[scenario manager](../../../src/inet/mobility/sumo/SumoScenarioManager.cc)
+[scenario manager](../../../src/rodas/mobility/sumo/SumoScenarioManager.cc)
 advances SUMO, publishes the sample and only then submits pending requests.
 Both requests therefore enter the 900 ms submission, with the first observed
 speed decrease at 1,000 ms. This is a result for one phase and one road.
@@ -44,8 +44,8 @@ break the simple interpretation. A late submission need not change speed.
    side of a boundary and exactly on it. Record submission and observation
    separately. Report tie handling. Test the analytical fraction away from ties.
 2. **Hold control semantics fixed.** Use the same activation and absolute
-   release time in both paths. The current [direct responder](../../../src/inet/applications/its/sumo/DenmHazardResponseApp.cc)
-   tracks warning expiry while the [actuator](../../../src/inet/applications/automotive/vehicle/BrakeActuator.cc)
+   release time in both paths. The current [direct responder](../../../src/rodas/applications/its/sumo/DenmHazardResponseApp.cc)
+   tracks warning expiry while the [actuator](../../../src/rodas/applications/automotive/vehicle/BrakeActuator.cc)
    starts a hold on receipt. Otherwise changing latency also changes the release.
 3. **Vary one clock at a time.** Sweep the hazard offset across a common period
    of the FlexRay cycle and traffic step. Compare direct, replayed delay and

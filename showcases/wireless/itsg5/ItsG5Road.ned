@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5;
+package rodas.showcases.wireless.itsg5;
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.node.its.ItsStation;
+import rodas.node.its.ItsStation;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
+import rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
 import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
 
 network ItsG5Road

@@ -67,7 +67,7 @@ flowchart TD
     G --> H["Mainline may cross first"]
 ```
 
-*Figure 2. A plausible feedback loop from the [current controller](../../../src/inet/applications/its/sumo/CooperativeMergeApp.cc).
+*Figure 2. A plausible feedback loop from the [current controller](../../../src/rodas/applications/its/sumo/CooperativeMergeApp.cc).
 This logic does not establish which condition caused a particular withdrawal.
 A Cooperative Awareness Message (CAM) reports motion, without a commitment
 to cross.*

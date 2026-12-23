@@ -6,7 +6,7 @@ Use the detailed definition in 4.4 and the functions in 5.3–5.4.
 INET includes points on the border (F = 0).
 
 %includes:
-#include "inet/networklayer/geonetworking/GeoNetworkingArea.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingArea.h"
 #include "inet/common/geometry/common/GeographicCoordinateSystem.h"
 
 using namespace inet;

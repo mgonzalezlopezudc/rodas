@@ -4,10 +4,10 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.can;
+package rodas.examples.can;
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 //
 // Three-ECU automotive CAN bus example supporting Classical CAN, CAN FD,

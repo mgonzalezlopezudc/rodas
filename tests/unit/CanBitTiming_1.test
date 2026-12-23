@@ -10,11 +10,11 @@ arbitration ordering, SocketCAN DLT 227 header serialization, and CanIdPacketCom
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/ByteCountChunk.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/linklayer/can/common/CanBitTiming.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanIdPacketComparator.h"
-#include "inet/linklayer/can/common/CanProtocol.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/common/CanBitTiming.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanIdPacketComparator.h"
+#include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
 
 using namespace inet;
 using namespace inet::can;

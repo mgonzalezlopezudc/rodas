@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5;
+package rodas.showcases.wireless.itsg5;
 
-import inet.visualizer.canvas.common.PacketExchangeCanvasVisualizer;
+import rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer;
 import inet.visualizer.canvas.linklayer.DataLinkCanvasVisualizer;
 import inet.visualizer.canvas.physicallayer.PhysicalLinkCanvasVisualizer;
 

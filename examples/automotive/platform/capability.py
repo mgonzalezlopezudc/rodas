@@ -7,7 +7,7 @@ from itertools import product
 import random
 from statistics import mean, quantiles
 
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 import experiments
 import adaptive

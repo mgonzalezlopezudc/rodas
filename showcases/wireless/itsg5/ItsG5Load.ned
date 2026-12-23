@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5;
+package rodas.showcases.wireless.itsg5;
 
-import inet.applications.its.ItsG5ReplayEndpoint;
-import inet.linklayer.ieee80211.ItsG5Interface;
+import rodas.applications.its.ItsG5ReplayEndpoint;
+import rodas.linklayer.ieee80211.ItsG5Interface;
 import inet.mobility.static.StationaryMobility;
 import inet.networklayer.common.InterfaceTable;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;

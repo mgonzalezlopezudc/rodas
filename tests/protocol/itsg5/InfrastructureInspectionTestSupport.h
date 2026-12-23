@@ -7,12 +7,12 @@
 
 #include "inet/common/ProtocolTag_m.h"
 #include "inet/linklayer/ieee80211/mac/Ieee80211Frame_m.h"
-#include "inet/networklayer/geonetworking/GeoNetworking.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
 #include "inet/common/packet/PacketFilter.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/common/packet/dissector/PacketDissector.h"
 #include "inet/common/packet/printer/PacketPrinter.h"
-#include "inet/transportlayer/contract/btp/BtpProtocol.h"
+#include "rodas/transportlayer/contract/btp/BtpProtocol.h"
 
 namespace inet::protocoltest {
 

@@ -12,8 +12,8 @@ not establish that every version or zero-lifetime packet must be rejected.
 %file: GeoNetworkingShb.cc
 #include "GeoNetworkingTestSupport.h"
 #include "inet/linklayer/ieee80211/mac/Ieee80211Frame_m.h"
-#include "inet/networklayer/geonetworking/GeoNetworking.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
 #include "inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.h"
 
 namespace inet::protocoltest {

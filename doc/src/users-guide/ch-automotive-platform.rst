@@ -153,7 +153,7 @@ Look closely at Panel B above: a 6 ms periodic background job starts at
 Modeling an ECU with :ned:`AutomotiveEcu`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-:ned:`AutomotiveEcu` (under ``inet.applications.automotive.gateway``) models a
+:ned:`AutomotiveEcu` (under ``rodas.applications.automotive.gateway``) models a
 single-core fixed-priority ECU processor with full node lifecycle support
 (``Shutdown`` and ``Crash`` cleanly abort in-flight jobs).
 Foreground packets enter on :gate:`in` and exit on :gate:`out` with all INET
@@ -234,15 +234,15 @@ that bridge industry database files directly into INET simulations:
      - What It Translates for INET
    * - **DBC**
      - CAN / CAN FD
-     - ``inet.automotive.dbc``
+     - ``rodas.automotive.dbc``
      - Parses ``BO_`` / ``SG_`` messages (signed/unsigned, Intel/Motorola, linear scale/offset), encodes/decodes SocketCAN payloads, and generates :ned:`CanSignalApp` layouts.
    * - **LDF**
      - LIN 2.2A
-     - ``inet.automotive.ldf``
+     - ``rodas.automotive.ldf``
      - Parses LIN Description File signals and frames, packing physical samples with LIN's ``1``-bit unused-bit fill convention for :ned:`LinNode` / :ned:`LinBus`.
    * - **FIBEX**
      - FlexRay
-     - ``inet.automotive.fibex``
+     - ``rodas.automotive.fibex``
      - Translates FIBEX output ports, frame triggerings, base cycles, cycle repetitions, and 11-bit header CRCs into :ned:`FlexRayClusterConfiguration` XML schedules.
 
 With :ned:`CanSignalApp`, you can feed time-varying physical dictionaries

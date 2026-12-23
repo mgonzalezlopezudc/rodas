@@ -117,7 +117,7 @@ Define_Module(RoadProbe);
 %file: RoadScene.ned
 import inet.visualizer.osg.scene.NetworkNodeOsgVisualizer;
 import inet.visualizer.osg.scene.SceneOsgVisualizer;
-import inet.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer;
+import rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer;
 
 simple RoadProbe
 {

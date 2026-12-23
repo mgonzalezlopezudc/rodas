@@ -35,11 +35,11 @@ EV << "flexray_ttd_coldstart_one_idle_channel compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 220us
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.dualChannel = true
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='AB' pKeySlotID='1' pdListenTimeout='4000'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/><transmit slotId='1' channel='B' headerCrc='0x11b' mode='continuous'/></node><node name='node[1]' channels='AB'/></cluster>")
 

@@ -15,7 +15,7 @@ SINK = "AutomotiveGateway.receiver.sink"
 
 
 def run(config, folder, debug, override=None, error=None, *, identify=False):
-    command = ["inet"] + (["--debug"] if debug else [])
+    command = ["rodas"] + (["--debug"] if debug else [])
     command += ["-u", "Cmdenv", "-f", "routing.ini", "-c", config, "-r", "0",
                 f"--result-dir={folder}", "--cmdenv-interactive=false", "--cmdenv-express-mode=false",
                 "--cmdenv-event-banners=false", "--**.cmdenv-log-level=info"]

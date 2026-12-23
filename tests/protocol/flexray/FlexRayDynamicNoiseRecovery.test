@@ -48,11 +48,11 @@ EV << "flexray_dynamic_noise_recovery compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 16ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster ><node name='node[0]' channels='A' ></node><node name='node[1]' channels='A' ><transmit slotId='88' channel='A' headerCrc='0x7e4' payloadWords='1' mode='continuous' /></node></cluster>")
 
 %contains: stdout

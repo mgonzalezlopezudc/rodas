@@ -52,11 +52,11 @@ EV << "flexray_active_star_forwarding compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayStarTestNetwork
+network = rodas.tests.flexray.FlexRayStarTestNetwork
 simtime-resolution = fs
 sim-time-limit = 20ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.numNodes = 4
 *.star.disabledBranches = "3"
 *.configuration.schedule = xml("<cluster ><node name='node[0]' channels='A' ><transmit slotId='2' channel='A' headerCrc='0x427' mode='continuous' /></node><node name='node[1]' channels='A' ></node><node name='node[2]' channels='A' ></node><node name='node[3]' channels='A' ></node></cluster>")

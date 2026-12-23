@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.dynamic;
+package rodas.showcases.mobility.sumo.dynamic;
 
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.node.sumo.SumoNodeManager;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.node.sumo.SumoNodeManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
-import inet.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
 
 network SumoDynamicVehicles
 {
@@ -22,7 +22,7 @@ network SumoDynamicVehicles
             @display("p=235,35");
         }
         nodeManager: SumoNodeManager {
-            hostType = default("inet.showcases.mobility.sumo.dynamic.SumoBroadcastHost");
+            hostType = default("rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost");
             @display("p=365,35");
         }
         sceneVisualizer: SceneCanvasVisualizer {

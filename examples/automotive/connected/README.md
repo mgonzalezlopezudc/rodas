@@ -35,7 +35,7 @@ The check runs each configuration once at run 0, OMNeT++ seed set 0 and
 SUMO seed 42. Each run lasts 3 s except the stop and crash cases, which last
 2 s. The detailed runs use the digital FlexRay PHY and take longer than the
 direct cases. To check existing run 0 vectors again, add `--reuse`. To
-inspect only the detailed case, run `inet --debug -u Cmdenv -c Detailed -r 0`.
+inspect only the detailed case, run `rodas --debug -u Cmdenv -c Detailed -r 0`.
 
 ### A and B. Delivery and actuation
 
@@ -58,7 +58,7 @@ sequenceDiagram
     S-->>V: At 1000 ms, 14.55 m/s
 ```
 
-The [brake source](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc)
+The [brake source](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
 requests a zero speed target for one second. It originates a Decentralized
 Environmental Notification Message (DENM) with a 250 m destination radius
 and one-second validity. The [ETSI common data dictionary](../../../standards/ETSI-ITS-CDD-v2.4.1.asn)

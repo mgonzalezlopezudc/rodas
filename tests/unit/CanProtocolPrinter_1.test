@@ -9,11 +9,11 @@ decapsulated CAN indications do not mis-parse payload bytes as CanFrameHeader.
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/ByteCountChunk.h"
 #include "inet/common/packet/printer/PacketPrinter.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanProtocol.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
-#include "inet/transportlayer/contract/isotp/IsoTpProtocol.h"
-#include "inet/transportlayer/isotp/common/IsoTpHeader_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpProtocol.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
 
 using namespace omnetpp;
 using namespace inet;

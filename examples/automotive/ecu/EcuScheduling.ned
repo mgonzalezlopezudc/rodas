@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.ecu;
+package rodas.examples.automotive.ecu;
 
-import inet.applications.automotive.gateway.AutomotiveEcu;
+import rodas.applications.automotive.gateway.AutomotiveEcu;
 import inet.common.scenario.ScenarioManager;
 import inet.queueing.sink.PassivePacketSink;
 import inet.queueing.source.ActivePacketSource;

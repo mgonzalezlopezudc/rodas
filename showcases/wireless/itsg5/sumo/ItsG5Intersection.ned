@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5.sumo;
+package rodas.showcases.wireless.itsg5.sumo;
 
-import inet.applications.its.sumo.IntersectionObservationApp;
-import inet.applications.its.sumo.SumoIntersectionStateProvider;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
+import rodas.applications.its.sumo.IntersectionObservationApp;
+import rodas.applications.its.sumo.SumoIntersectionStateProvider;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
 
 module SumoIntersectionVehicle extends SumoItsVehicle
 {
@@ -31,7 +31,7 @@ network ItsG5Intersection extends ItsG5Sumo
     parameters:
         bool intersectionProviderEnabled = default(true);
         int utcOriginMilliseconds = default(3599500);
-        nodeManager.hostType = "inet.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle";
+        nodeManager.hostType = "rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle";
         roadside.mapemEnabled = true;
         roadside.spatemEnabled = true;
         exchangeVisualizer.displayIntersectionMessages = true;

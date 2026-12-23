@@ -14,7 +14,7 @@ and run from this directory. The script uses the OMNeT++ Python environment,
 NumPy and Matplotlib. The default TraCI backend needs a local SUMO executable.
 
 ```sh
-inet --debug -u Cmdenv -c General -r 0..3 --result-dir=results
+rodas --debug -u Cmdenv -c General -r 0..3 --result-dir=results
 python3 plot.py results
 ```
 

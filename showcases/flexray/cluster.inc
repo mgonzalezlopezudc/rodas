@@ -1,5 +1,5 @@
 [General]
-network = inet.showcases.flexray.FlexRayShowcase
+network = rodas.showcases.flexray.FlexRayShowcase
 sim-time-limit = 240ms
 simtime-resolution = fs
 seed-set = 0

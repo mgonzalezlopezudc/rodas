@@ -60,11 +60,11 @@ EV << "flexray_ttd_late_integration_boundary compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 26ms
 seed-set = ${0,1}
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.dualChannel = true
 *.configuration.schedule = xml("<cluster gPayloadLengthStatic='4'><node name='node[0]' channels='AB' ></node><node name='node[1]' channels='AB' pDelayCompensationA='5' pDelayCompensationB='10' pdAcceptedStartupRange='281'></node></cluster>")
 

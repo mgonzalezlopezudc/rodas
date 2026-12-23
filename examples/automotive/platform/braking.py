@@ -8,7 +8,7 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 import experiments
 from check import HERE, LAYOUTS
@@ -58,7 +58,7 @@ sim-time-limit = 5s
 def simulate(folder, case):
     configure(folder, case)
     with (folder / "trial.log").open("w") as log:
-        subprocess.run(["inet", "--release", "-u", "Cmdenv", "-f", "omnetpp.ini",
+        subprocess.run(["rodas", "--release", "-u", "Cmdenv", "-f", "omnetpp.ini",
                         "-f", folder / "trial.ini", "-c", "Trial", "-r", "0",
                         f"--result-dir={folder}"], cwd=HERE, stdout=log, stderr=subprocess.STDOUT, check=True)
 

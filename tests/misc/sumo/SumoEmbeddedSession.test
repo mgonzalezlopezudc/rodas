@@ -5,8 +5,8 @@ process, and mutual exclusion between embedded and TraCI sessions.
 %includes:
 #include <sys/wait.h>
 
-#include "inet/mobility/sumo/embedded/SumoEmbeddedSession.h"
-#include "inet/mobility/sumo/SumoTraCISession.h"
+#include "rodas/mobility/sumo/embedded/SumoEmbeddedSession.h"
+#include "rodas/mobility/sumo/SumoTraCISession.h"
 
 %activity:
 auto root = std::getenv("INET_ROOT");

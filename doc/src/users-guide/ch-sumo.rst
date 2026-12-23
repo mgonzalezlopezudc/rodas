@@ -144,35 +144,32 @@ INET's SUMO Co-Simulation Architecture
 Operating Modes and Build Prerequisites
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-INET supports three operating modes depending on whether you need live traffic
+RODAS supports three operating modes depending on whether you need live traffic
 or just static road maps:
 
-1. **Static road viewer (no SUMO installation required)**:
+1. **Static road viewer**:
    :ned:`SumoRoadNetworkCanvasVisualizer` (2D) and
    :ned:`SumoRoadNetworkOsgVisualizer` (3D) render a SUMO ``.net.xml`` road
-   network directly in Qtenv without live SUMO or external libraries.
-2. **Live TraCI backend (``backend = "traci"``, feature ``SumoTraCI``)**:
+   network directly in Qtenv without starting a traffic simulation.
+2. **Live TraCI backend (``backend = "traci"``)**:
    :ned:`SumoScenarioManager` launches one headless ``sumo`` child process per
    OMNeT++ process and communicates over IPv4 loopback. On Linux, this requires
    the ``sumo`` executable, matching C++ headers, ``libtracicpp``, and kernel
    support for ``pidfd_open`` / ``pidfd_getfd`` to verify the child's TraCI
    listener securely before connecting.
-3. **Embedded libsumo backend (``backend = "embedded"``, optional feature
-   ``SumoEmbedded``)**: Links ``libsumocpp`` directly into INET to run SUMO
-   in-process with zero child process or socket IPC overhead — producing
-   identical traffic steps, poses, and packet deliveries much faster for large
-   parameter sweeps!
+3. **Embedded libsumo backend (``backend = "embedded"``)**:
+   RODAS runs the traffic simulation in the OMNeT++ process through
+   ``libsumocpp``. This avoids launching a child process for each run.
 
 Only **one active SUMO session** is permitted per OMNeT++ process across both
-live backends. Enable the desired features from the INET root and rebuild:
+live backends. The standalone RODAS build links both SUMO backends.
+Load OMNeT++, INET and RODAS in that order as described in the repository
+README. Start a live run from the RODAS root.
 
 .. code-block:: sh
 
-   opp_featuretool enable SumoShowcases
-   # Optional in-process libsumo backend:
-   opp_featuretool enable -r SumoEmbedded
-   make makefiles
-   make -j"$(nproc)"
+   cd showcases/mobility/sumo/basic
+   rodas --release -u Cmdenv -c General -r 0
 
 .. _ug:sec:sumo:hosts:
 
@@ -211,7 +208,7 @@ congestion and shadowing) and can be rendered as background markers in Qtenv.
    *.sumoManager.trafficLightIds = "J0"
    *.sumoManager.observeTrafficLightTiming = true
 
-   *.nodeManager.hostType = "inet.node.its.ItsStation"
+   *.nodeManager.hostType = "rodas.node.its.ItsStation"
    *.nodeManager.equipmentRate = 0.5
    *.nodeManager.equipmentSeed = 42
 

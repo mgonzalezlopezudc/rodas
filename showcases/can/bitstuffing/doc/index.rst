@@ -90,7 +90,7 @@ Reproducing the Results
    for c in ClassicalNone ClassicalExactAA ClassicalExact00 ClassicalWorstCase \
             CanFdNone CanFdExactAA CanFdExact00 CanFdWorstCase \
             CanXlNone CanXlExactAA CanXlExact00 CanXlWorstCase; do
-       inet -u Cmdenv -c "$c"
+       rodas -u Cmdenv -c "$c"
    done
    python3 plot_results.py
 

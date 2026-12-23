@@ -203,7 +203,7 @@ EV << "flexray_digital_link_omission compiled\n";
 
 %file: test.ned
 import inet.common.scenario.ScenarioManager;
-import inet.tests.flexray.FlexRayFaultLinkPair;
+import rodas.tests.flexray.FlexRayFaultLinkPair;
 
 network FlexRayDigitalLinkOmissionNetwork
 {
@@ -241,7 +241,7 @@ network = FlexRayDigitalLinkOmissionNetwork
 simtime-resolution = fs
 sim-time-limit = 20ms
 seed-set = 0
-*.*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.omitPair.faultLinkA.linkStateChanged.result-recording-modes = +vector
 *.scenarioManager.script = xml("<scenario><at t='100us'><set-link-state module='omitShortenPair.faultLinkA' enabled='false'/><set-link-state module='restoreOmitPair.faultLinkA' enabled='false'/></at><at t='2ms'><set-link-state module='omitPair.faultLinkA' enabled='false'/></at><at t='3.504ms'><set-link-state module='admitDisablePair.faultLinkA' enabled='false'/></at><at t='3.708ms'><set-link-state module='restoreOmitPair.faultLinkA' enabled='true'/></at><at t='12ms'><set-link-state module='omitPair.faultLinkA' enabled='true'/></at></scenario>")
 *.directPair.configuration.schedule = xml("<cluster><node name='node[0]' channels='A' pKeySlotID='1' pDelayCompensationA='5'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/></node><node name='node[1]' channels='A' pKeySlotID='2' pDelayCompensationA='5'><transmit slotId='2' channel='A' headerCrc='0x427' mode='continuous'/></node></cluster>")

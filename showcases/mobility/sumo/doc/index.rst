@@ -31,8 +31,8 @@ Roadside telemetry
 
 .. code-block:: sh
 
-   (cd roadside && inet --debug -u Qtenv -c General)
-   (cd roadside && inet --debug -u Cmdenv -c Embedded)
+   (cd roadside && rodas --debug -u Qtenv -c General)
+   (cd roadside && rodas --debug -u Cmdenv -c Embedded)
 
 :ned:`SumoNodeManager` creates a Wi-Fi host for each car as it enters and removes
 the host when the car arrives. Its antenna follows the pose read by
@@ -54,8 +54,8 @@ Building shadow
 
 .. code-block:: sh
 
-   (cd shadowing && inet --debug -u Qtenv -c General)
-   (cd shadowing && inet --debug -u Qtenv -c BuildingShadow)
+   (cd shadowing && rodas --debug -u Qtenv -c General)
+   (cd shadowing && rodas --debug -u Qtenv -c BuildingShadow)
 
 The two configurations use the same routes, hosts, and packet schedule as
 the roadside showcase. ``BuildingShadow`` loads the warehouse footprint as
@@ -72,8 +72,8 @@ Signalized intersection
 
 .. code-block:: sh
 
-   (cd crossing && inet --debug -u Qtenv -c General)
-   (cd crossing && inet --debug -u Qtenv -c NoSignalOverlay)
+   (cd crossing && rodas --debug -u Qtenv -c General)
+   (cd crossing && rodas --debug -u Qtenv -c NoSignalOverlay)
 
 Two cars approach a four-way junction from perpendicular roads.
 :ned:`SumoTrafficCanvasVisualizer` draws a top-down icon for each car, and
@@ -96,9 +96,9 @@ Pedestrian markers and beacons
 
 .. code-block:: sh
 
-   (cd crossing && inet --debug -u Qtenv -c PedestrianMarkers)
-   (cd crossing && inet --debug -u Qtenv -c PedestrianBeacon)
-   (cd crossing && inet --debug -u Cmdenv -c PedestrianBeaconNoDelivery)
+   (cd crossing && rodas --debug -u Qtenv -c PedestrianMarkers)
+   (cd crossing && rodas --debug -u Qtenv -c PedestrianBeacon)
+   (cd crossing && rodas --debug -u Cmdenv -c PedestrianBeaconNoDelivery)
 
 In ``PedestrianMarkers``, an orange pedestrian icon appears for ``walker`` at 1.1 s.
 At 20 s the marker is stopped in the waiting area. At 26.1 s it enters the
@@ -128,9 +128,9 @@ Signal advisory
 
 .. code-block:: sh
 
-   (cd crossing && inet --debug -u Qtenv -c SignalAdvisory)
-   (cd crossing && inet --debug -u Cmdenv -c SignalAdvisoryNoResponse)
-   (cd crossing && inet --debug -u Cmdenv -c SignalAdvisoryNoDelivery)
+   (cd crossing && rodas --debug -u Qtenv -c SignalAdvisory)
+   (cd crossing && rodas --debug -u Cmdenv -c SignalAdvisoryNoResponse)
+   (cd crossing && rodas --debug -u Cmdenv -c SignalAdvisoryNoDelivery)
 
 The roadside unit broadcasts one signal advisory at 135 ms. The equipment
 selection gives ``northCar`` a radio and leaves ``eastCar`` in background
@@ -161,7 +161,7 @@ Use the ``3D scene`` button on the network inspector's toolbar to open the
    opp_featuretool enable SumoOsgShowcases
    make -j"$(nproc)"
    cd showcases/mobility/sumo/osg/crossing
-   inet -u Qtenv -c PedestrianBeacon3D -r 0
+   rodas -u Qtenv -c PedestrianBeacon3D -r 0
 
 ``PedestrianMarkers3D`` shows the unequipped pedestrian. In
 ``PedestrianBeacon3D``, inspect the equipped pedestrian's host from its 3D
@@ -175,7 +175,7 @@ and signals. The 3D renderers read the snapshots and leave traffic and
 wireless communication unchanged.
 
 For a build without SUMO libraries, leave ``SumoTraCI`` disabled and enable
-``VisualizationOsgShowcases``. Rebuild INET, then run ``inet -u Qtenv`` from
+``VisualizationOsgShowcases``. Rebuild INET, then run ``rodas -u Qtenv`` from
 ``showcases/visualizer/osg/sumoroads`` to view the network XML.
 
 Regenerating the inputs

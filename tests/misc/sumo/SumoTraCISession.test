@@ -9,7 +9,7 @@ one-session enforcement, an occupied port, and restart after loss of the owned c
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "inet/mobility/sumo/SumoTraCISession.h"
+#include "rodas/mobility/sumo/SumoTraCISession.h"
 
 %global:
 class TestSession : public inet::SumoTraCISession {

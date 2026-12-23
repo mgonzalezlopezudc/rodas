@@ -5,7 +5,7 @@ mode and assignment inputs. Check the errors and load disjoint controls.
 %global:
 static void checkSchedule(const std::string& xml, const char *rejection = nullptr)
 {
-    auto type = cModuleType::get("inet.linklayer.flexray.FlexRayClusterConfiguration");
+    auto type = cModuleType::get("rodas.linklayer.flexray.FlexRayClusterConfiguration");
     auto fixture = type->create("configuration", getSimulation()->getSystemModule());
     fixture->par("schedule").setXMLValue(getEnvir()->getParsedXMLString(xml.c_str()));
     fixture->finalizeParameters();

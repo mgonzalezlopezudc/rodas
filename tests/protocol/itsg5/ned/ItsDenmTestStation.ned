@@ -2,7 +2,7 @@
 
 package inet.protocoltest.itsg5;
 
-import inet.applications.its.DenmService;
+import rodas.applications.its.DenmService;
 
 simple ItsFacilitiesTestTransport
 {

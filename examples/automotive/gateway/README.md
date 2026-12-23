@@ -40,9 +40,9 @@ After building the debug INET library and setting up the OMNeT++ environment,
 run the two baseline checks from this directory.
 
 ```sh
-../../../bin/inet --debug -u Cmdenv -f omnetpp.ini -c General -r 0
+../../../bin/rodas --debug -u Cmdenv -f omnetpp.ini -c General -r 0
 python3 check_results.py
-../../../bin/inet --debug -u Cmdenv -f omnetpp.ini -c Outage -r 0
+../../../bin/rodas --debug -u Cmdenv -f omnetpp.ini -c Outage -r 0
 python3 check_results.py Outage
 ```
 
@@ -66,7 +66,7 @@ using one traffic class. The gate closes for the first 500 µs of each
 millisecond and opens for the second half. The schedule uses simulation time.
 
 ```sh
-../../../bin/inet --debug -u Cmdenv -f omnetpp.ini -c TimeAware -r 0
+../../../bin/rodas --debug -u Cmdenv -f omnetpp.ini -c TimeAware -r 0
 python3 check_results.py TimeAware
 ```
 

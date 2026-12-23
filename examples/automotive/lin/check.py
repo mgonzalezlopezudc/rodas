@@ -50,7 +50,7 @@ def check(directory, case, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--debug", action="store_true", help="use the debug INET library")
+    parser.add_argument("--debug", action="store_true", help="use the debug RODAS library")
     parser.add_argument("--output", type=Path, help="retain the scalar, vector and console files")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
@@ -58,7 +58,7 @@ def main():
         directory.mkdir(parents=True, exist_ok=True)
 
         def run(case, *options, error=None):
-            result = subprocess.run(["inet", "--debug" if args.debug else "--release", "-u", "Cmdenv",
+            result = subprocess.run(["rodas", "--debug" if args.debug else "--release", "-u", "Cmdenv",
                                      "-c", case, "-r", "0", f"--result-dir={directory}", *options],
                                     cwd=Path(__file__).parent, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, text=True)

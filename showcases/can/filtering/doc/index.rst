@@ -113,8 +113,8 @@ Reproducing the Results
 .. code-block:: bash
 
    cd showcases/can/filtering
-   inet -u Cmdenv -c VirtualChannelFiltering
-   inet -u Cmdenv -c UnfilteredComparison
+   rodas -u Cmdenv -c VirtualChannelFiltering
+   rodas -u Cmdenv -c UnfilteredComparison
    tshark -r - -c 6 < results/canxl_backbone.pcap
    python3 plot_results.py
 

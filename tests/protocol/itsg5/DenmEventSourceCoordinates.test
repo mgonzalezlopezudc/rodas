@@ -4,7 +4,7 @@ wire coordinate before the DENM service or GeoNetworking could check it.
 
 %file: test.ned
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.node.its.ItsStation;
+import rodas.node.its.ItsStation;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 
 network DenmEventSourceCoordinatesNetwork

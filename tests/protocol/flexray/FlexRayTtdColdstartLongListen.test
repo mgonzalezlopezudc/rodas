@@ -133,11 +133,11 @@ EV << "flexray_ttd_coldstart_long_listen compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 80ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.numNodes = 3
 *.dualChannel = true
 *.node[0].clock.oscillator.driftRate = -100ppm

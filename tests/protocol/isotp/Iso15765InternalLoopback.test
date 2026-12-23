@@ -7,7 +7,7 @@ Observe immediate confirmation of each looped frame and silence at the CAN bus.
 
 %includes:
 #include "ProtocolTest.h"
-#include "inet/transportlayer/isotp/common/IsoTpHeader_m.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
 
 %global:
 using namespace inet;
@@ -84,8 +84,8 @@ Define_ProtocolTestProgram()
 EV << "iso15765_internal_loopback compiled\n";
 
 %file: test.ned
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 simple LoopbackConfirmationMonitor {}
 network IsoTpLoopbackNet
 {

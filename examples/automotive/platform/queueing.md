@@ -99,7 +99,7 @@ can finish before either workload begins. A delayed or repeated
 warning can face different traffic. Both levels keep the intermittent
 noise source and Nakagami fading from the earlier study.
 
-The [ECU](../../../src/inet/applications/automotive/gateway/AutomotiveEcu.cc)
+The [ECU](../../../src/rodas/applications/automotive/gateway/AutomotiveEcu.cc)
 releases a lower-priority job every 40 ms. Each demands 30 ms of
 processor time, giving 75% background utilization. Its first release
 is 0–39 whole milliseconds before the incident, drawn uniformly once

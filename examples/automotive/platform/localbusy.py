@@ -14,7 +14,7 @@ import onset
 import queueing
 import resilience as base
 from check import HERE
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 EPISODES = range(6000, 6064)
 CASES = ("early", "onset", "false")

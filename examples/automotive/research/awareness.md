@@ -21,7 +21,7 @@ Decentralized congestion control (DCC) lets each ITS-G5 station limit its use of
 
 ### A test of controller expiry
 
-[ETSI TS 103 900 V2.3.1, §6.1.2](https://www.etsi.org/deliver/etsi_ts/103900_103999/103900/02.03.01_60/ts_103900v020301p.pdf#page=13) bounds vehicle CAM generation intervals between 100 and 1,000 ms. [INET’s optional feedback](../../../src/inet/node/its/ItsStation.ned) defaults to off. When enabled, [CamService](../../../src/inet/applications/its/CamService.cc) raises the minimum linearly from its default 100 ms at an effective channel busy ratio of 0.62 to 1,000 ms at 1. This interpolation is a model choice.
+[ETSI TS 103 900 V2.3.1, §6.1.2](https://www.etsi.org/deliver/etsi_ts/103900_103999/103900/02.03.01_60/ts_103900v020301p.pdf#page=13) bounds vehicle CAM generation intervals between 100 and 1,000 ms. [INET’s optional feedback](../../../src/rodas/node/its/ItsStation.ned) defaults to off. When enabled, [CamService](../../../src/rodas/applications/its/CamService.cc) raises the minimum linearly from its default 100 ms at an effective channel busy ratio of 0.62 to 1,000 ms at 1. This interpolation is a model choice.
 
 ```mermaid
 flowchart LR
@@ -31,9 +31,9 @@ flowchart LR
     E["Sustained busy ratio 0.85<br/>feedback enabled"] --> D
 ```
 
-*Hypothetical timing with the default [controller deadline](../../../src/inet/applications/its/sumo/CooperativeCruiseControl.ned). For a sustained effective busy ratio r between 0.62 and 1, the minimum interval in milliseconds is 100 + 900 × (r − 0.62) / 0.38. It crosses 600 ms at about 0.831. At 0.85 the shortest lapse is about 45 ms, even with perfect delivery. Motion checks and access delays can extend it. The threshold is sufficient for a lapse in this calculation. A quieter channel can also have long gaps between reports.*
+*Hypothetical timing with the default [controller deadline](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.ned). For a sustained effective busy ratio r between 0.62 and 1, the minimum interval in milliseconds is 100 + 900 × (r − 0.62) / 0.38. It crosses 600 ms at about 0.831. At 0.85 the shortest lapse is about 45 ms, even with perfect delivery. Motion checks and access delays can extend it. The threshold is sufficient for a lapse in this calculation. A quieter channel can also have long gaps between reports.*
 
-Extend [Platoon](../connected/omnetpp.ini) with competing traffic. With the [DCC transmission gate](../../../src/inet/linklayer/ieee80211/itsg5/ItsG5Dcc.cc) always enabled, switch generation feedback on and off across matched seeds and braking events. Test whether feedback lowers packet latency yet increases time without a cruise target and the 95th percentile of absolute spacing error. Sweep the deadline across the predicted interval and include light traffic. Measure spacing directly from SUMO at every step because [the controller](../../../src/inet/applications/its/sumo/CooperativeCruiseControl.cc) records errors only on usable updates. If target lapses increase but spacing is unchanged, the evidence stops at controller availability.
+Extend [Platoon](../connected/omnetpp.ini) with competing traffic. With the [DCC transmission gate](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc) always enabled, switch generation feedback on and off across matched seeds and braking events. Test whether feedback lowers packet latency yet increases time without a cruise target and the 95th percentile of absolute spacing error. Sweep the deadline across the predicted interval and include light traffic. Measure spacing directly from SUMO at every step because [the controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc) records errors only on usable updates. If target lapses increase but spacing is unchanged, the evidence stops at controller availability.
 
 ## 15. Which objects to report under congestion
 
@@ -50,6 +50,6 @@ Extend [Platoon](../connected/omnetpp.ini) with competing traffic. With the [DCC
 
 ### A test of missed pedestrian reports
 
-The [awareness example](../awareness/) uses an ideal sensor and [private payloads](../../../src/inet/applications/its/PerceptionService.cc) with sender-local object IDs. It sends every in-range target and lacks ETSI encoding, occlusion and receiver tracking.
+The [awareness example](../awareness/) uses an ideal sensor and [private payloads](../../../src/rodas/applications/its/PerceptionService.cc) with sender-local object IDs. It sends every in-range target and lacks ETSI encoding, occlusion and receiver tracking.
 
 Add a crossing with a blocked view, competing vehicle tracks and a pedestrian who waits before stepping out. Disable pedestrian self-reports to isolate roadside perception. Compare prediction error ranking, an ETSI-inspired class and time rule, and prediction ranking with a reserved pedestrian refresh. Match packet sizes, send opportunities and traffic seeds. Drop the first pedestrian report in one paired condition. Test whether refresh reduces the fraction of crossings with no pedestrian track before curb departure without increasing vehicle tracking error. Count never-detected pedestrians and check false tracks under sensor noise. Use ground truth only for scoring. A gain confined to perfect sensing would limit the result to that model.

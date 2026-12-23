@@ -52,12 +52,12 @@ Run from ``showcases/flexray/dependability``:
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c Reference -r 0
-   inet --debug -u Cmdenv -c ChannelAFault -r 0
-   inet --debug -u Cmdenv -c RecoverableTargetIsolation -r 0
-   inet --debug -u Cmdenv -c FatalTargetIsolation -r 0
-   inet --debug -u Cmdenv -c CorruptedRedundantCopy -r 0
-   inet --debug -u Cmdenv -c StarBranchIsolation -r 0
+   rodas --debug -u Cmdenv -c Reference -r 0
+   rodas --debug -u Cmdenv -c ChannelAFault -r 0
+   rodas --debug -u Cmdenv -c RecoverableTargetIsolation -r 0
+   rodas --debug -u Cmdenv -c FatalTargetIsolation -r 0
+   rodas --debug -u Cmdenv -c CorruptedRedundantCopy -r 0
+   rodas --debug -u Cmdenv -c StarBranchIsolation -r 0
 
 Analyze and plot with ``python3 ../analyze.py dependability``.
 

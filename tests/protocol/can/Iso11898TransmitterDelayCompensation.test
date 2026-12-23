@@ -12,7 +12,7 @@ latter still accepts a timed receiver ACK despite a scheduled local fault.
 #include <cmath>
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
-#include "inet/physicallayer/wired/can/CanBus.h"
+#include "rodas/physicallayer/wired/can/CanBus.h"
 
 %global:
 
@@ -108,10 +108,10 @@ EV << "iso11898_transmitter_delay_compensation compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.ICanBus;
-import inet.physicallayer.wired.can.CanPhy;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.ICanBus;
+import rodas.physicallayer.wired.can.CanPhy;
 
 simple CanObservedPhy extends CanPhy
 {

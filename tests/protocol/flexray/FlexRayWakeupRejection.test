@@ -58,11 +58,11 @@ EV << "flexray_wakeup_rejection compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 5ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.node[1].initiallyAwake = false
 *.configuration.schedule = xml("<cluster gdWakeupRxWindow='480'><node name='node[0]' channels='A' pdListenTimeout='20000'/><node name='node[1]' channels='A' /></cluster>")
 

@@ -82,7 +82,7 @@ the INET run. The INET configuration uses seed set 0 and SUMO seed 42.
 
 ```sh
 sumo -c cars.sumocfg --seed 42 --end 21 --no-step-log true --fcd-output cars.fcd.xml
-inet --debug -u Cmdenv -c General -r 0 --record-eventlog=true \
+rodas --debug -u Cmdenv -c General -r 0 --record-eventlog=true \
     --eventlog-file=basic.elog --cmdenv-express-mode=false '--**.cmdenv-log-level=detail'
 python3 "$INET_ROOT/tests/misc/sumo/check-showcase.py" cars.fcd.xml basic.elog
 ```

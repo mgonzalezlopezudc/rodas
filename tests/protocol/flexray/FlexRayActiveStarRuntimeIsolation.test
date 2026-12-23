@@ -80,13 +80,13 @@ EV << "flexray_active_star_runtime_isolation compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayStarTestNetwork
+network = rodas.tests.flexray.FlexRayStarTestNetwork
 simtime-resolution = fs
 sim-time-limit = 20ms
 seed-set = 0
 *.numNodes = 3
 *.hasScenarioManager = true
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.star.branchStateChanged.result-recording-modes = +vector
 *.scenarioManager.script = xml("<scenario><at t='60us'><set-branch-state module='star' branch='1' enabled='true'/></at><at t='2ms'><set-branch-state module='star' branch='1' enabled='false'/></at><at t='12ms'><set-branch-state module='star' branch='1' enabled='true'/></at></scenario>")
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='A'><transmit slotId='2' channel='A' headerCrc='0x427' mode='continuous'/></node><node name='node[1]' channels='A'><transmit slotId='3' channel='A' headerCrc='0x5d2' mode='continuous'/></node><node name='node[2]' channels='A'/></cluster>")

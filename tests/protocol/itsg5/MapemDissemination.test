@@ -7,9 +7,9 @@ Oversize rejection is specific to the single-SDU model. TS 103 301 V2.3.1
 #include "InfrastructureInspectionTestSupport.h"
 #include "InfrastructureReferenceVectors.h"
 #include "ItsFacilitiesTestSupport.h"
-#include "inet/applications/its/MapemService.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingReq_m.h"
-#include "inet/transportlayer/contract/btp/BtpPortTag_m.h"
+#include "rodas/applications/its/MapemService.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
 
 namespace inet::protocoltest {
 
@@ -138,7 +138,7 @@ Define_ProtocolTest(mapem_dissemination)
 @namespace(inet::protocoltest);
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.node.its.ItsStation;
+import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
 import inet.protocoltest.ProtocolTester;
 

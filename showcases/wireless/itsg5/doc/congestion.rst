@@ -16,7 +16,7 @@ traffic fixed so that the effect of admission is visible.
 .. code-block:: sh
 
    for run in 0 1 2 3 4 5; do
-       inet --debug -u Cmdenv -c Load -r "$run" \
+       rodas --debug -u Cmdenv -c Load -r "$run" \
            --cmdenv-express-mode=false --cmdenv-log-level=info \
            > "load-$run.log"
    done

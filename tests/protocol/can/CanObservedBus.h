@@ -2,7 +2,7 @@
 #ifndef __INET_CAN_OBSERVED_BUS_H
 #define __INET_CAN_OBSERVED_BUS_H
 
-#include "inet/physicallayer/wired/can/CanBus.h"
+#include "rodas/physicallayer/wired/can/CanBus.h"
 
 // Expose the public pulse details to ProtocolTester as two values per port.
 // These are calculated endpoints, reported when the bus schedules the pulse.

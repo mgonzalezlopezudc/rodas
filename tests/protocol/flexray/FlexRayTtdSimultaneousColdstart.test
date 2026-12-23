@@ -116,11 +116,11 @@ EV << "flexray_ttd_simultaneous_coldstart compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 80ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster gColdstartAttempts='3'><node name='node[0]' channels='A' pKeySlotID='1' pDelayCompensationA='5'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/><transmit slotId='3' channel='A' headerCrc='0x5d2' mode='continuous'/></node><node name='node[1]' channels='A' pKeySlotID='2' pDelayCompensationA='5'><transmit slotId='2' channel='A' headerCrc='0x304' mode='continuous'/></node></cluster>")
 
 %contains: stdout

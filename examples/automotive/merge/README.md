@@ -32,7 +32,7 @@ flowchart LR
     S -->|"100 ms traffic samples"| R
 ```
 
-[CooperativeMergeApp](../../../src/inet/applications/its/sumo/CooperativeMergeApp.cc)
+[CooperativeMergeApp](../../../src/rodas/applications/its/sumo/CooperativeMergeApp.cc)
 listens to the local CAM service. A Cooperative Awareness Message (CAM)
 from the designated ramp vehicle supplies the distance and speed for a
 constant-speed arrival estimate. The mainline vehicle divides its own
@@ -61,7 +61,7 @@ Enable `ItsG5SumoShowcases` and `SumoEmbedded`, build INET in debug mode
 and run the following in this directory with the INET environment loaded.
 
 ```sh
-inet --debug -u Cmdenv -c Cooperate -r 0 '--*.sumoManager.backend="embedded"'
+rodas --debug -u Cmdenv -c Cooperate -r 0 '--*.sumoManager.backend="embedded"'
 python3 check.py /tmp/auto-merge --plot merge.png
 ```
 

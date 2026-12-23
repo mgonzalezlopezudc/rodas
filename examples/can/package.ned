@@ -1,3 +1,3 @@
-package inet.examples.can;
+package rodas.examples.can;
 
 @license(LGPL);

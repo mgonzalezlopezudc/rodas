@@ -8,8 +8,8 @@ burst against the rolling airtime budget and time the next initiated attempt.
 
 %file: ItsG5Profile2Congestion.cc
 #include "OcbTestSupport.h"
-#include "inet/linklayer/ieee80211/itsg5/ItsG5LocalBusyRatio.h"
-#include "inet/linklayer/ieee80211/itsg5/ItsG5TransmissionReq_m.h"
+#include "rodas/linklayer/ieee80211/itsg5/ItsG5LocalBusyRatio.h"
+#include "rodas/linklayer/ieee80211/itsg5/ItsG5TransmissionReq_m.h"
 #include "inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Transmission.h"
 
 namespace inet::protocoltest {

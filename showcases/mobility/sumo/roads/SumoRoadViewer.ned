@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.roads;
+package rodas.showcases.mobility.sumo.roads;
 
-import inet.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
 
 network SumoRoadViewer
 {

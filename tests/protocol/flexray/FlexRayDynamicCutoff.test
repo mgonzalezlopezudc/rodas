@@ -49,11 +49,11 @@ EV << "flexray_dynamic_cutoff compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 16ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster gdTSSTransmitter='6'><node name='node[0]' channels='A' pLatestTx='215'><transmit slotId='300' channel='A' headerCrc='0x764' payloadWords='8' mode='singleShot' cycleRepetition='4'/><transmit slotId='300' channel='A' headerCrc='0x4e1' payloadWords='9' mode='singleShot' cycleRepetition='4' cycleOffset='1'/><transmit slotId='300' channel='A' headerCrc='0x06e' payloadWords='10' mode='singleShot' cycleRepetition='4' cycleOffset='2'/></node><node name='node[1]' channels='A' ></node></cluster>")
 
 %contains: stdout

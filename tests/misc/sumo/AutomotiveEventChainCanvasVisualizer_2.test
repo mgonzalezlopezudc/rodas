@@ -5,7 +5,7 @@ independent Ethernet monitor still verifies its copy.
 %extraargs: -c CheckCut
 
 %file: CheckCut.ned
-import inet.examples.automotive.platform.VisualizedVehiclePlatform;
+import rodas.examples.automotive.platform.VisualizedVehiclePlatform;
 
 simple CutProbe {}
 

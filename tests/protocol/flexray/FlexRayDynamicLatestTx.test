@@ -33,11 +33,11 @@ EV << "flexray_dynamic_latest_tx compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 16ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster ><node name='node[0]' channels='A' ><transmit slotId='86' channel='A' headerCrc='0x7f7' payloadWords='1' mode='continuous' cycleRepetition='2'/><transmit slotId='86' channel='A' headerCrc='0x266' payloadWords='5' mode='continuous' cycleRepetition='2' cycleOffset='1'/></node><node name='node[1]' channels='A' pLatestTx='5'><transmit slotId='87' channel='A' headerCrc='0x602' payloadWords='1' mode='continuous' /></node></cluster>")
 
 %contains: stdout

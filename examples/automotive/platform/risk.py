@@ -8,7 +8,7 @@ from itertools import product
 import re
 from statistics import mean, median
 
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 import experiments
 import adaptive

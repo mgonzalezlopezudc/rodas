@@ -3,7 +3,7 @@ Check eight-byte brake snapshots, including cancellation with and without
 remaining actions, serial wrap, and a delayed enable following a release.
 
 %includes:
-#include "inet/applications/automotive/vehicle/BrakeCommand.h"
+#include "rodas/applications/automotive/vehicle/BrakeCommand.h"
 
 using inet::automotive::BrakeCommand;
 

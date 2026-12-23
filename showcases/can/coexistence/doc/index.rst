@@ -106,7 +106,7 @@ Reproducing the Results
 
    cd showcases/can/coexistence
    for c in ControlAlone ControlWithIsoTpClassical ControlWithIsoTpCanFd ControlWithCanXlBulk; do
-       inet -u Cmdenv -c "$c"
+       rodas -u Cmdenv -c "$c"
    done
    python3 plot_results.py
 

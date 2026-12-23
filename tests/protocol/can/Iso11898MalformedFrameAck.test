@@ -14,8 +14,8 @@ Each retry crosses the same bus without corruption and is delivered once.
 #include "../../CanTestChecks.h"
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/physicallayer/wired/can/CanBus.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/physicallayer/wired/can/CanBus.h"
 
 %global:
 
@@ -113,9 +113,9 @@ EV << "iso11898_malformed_frame_ack compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
 
 simple CanObservedPhy extends CanPhy
 {

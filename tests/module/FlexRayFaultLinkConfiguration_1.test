@@ -5,9 +5,9 @@ omitted and shortened transmissions.
 
 %file: FaultLinkConfigTest.cc
 #include "inet/common/scenario/IScriptable.h"
-#include "inet/physicallayer/wired/flexray/FlexRayFaultLink.h"
-#include "inet/physicallayer/wired/flexray/FlexRayPhy.h"
-#include "inet/physicallayer/wired/flexray/FlexRayWireSignal.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayFaultLink.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayPhy.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -82,13 +82,13 @@ class FaultLinkDriver : public cSimpleModule
 
     static void expectInitError(const char *name, int ports, bool connectFirst, bool connectSecond, const char *substr)
     {
-        auto type = cModuleType::get("inet.physicallayer.wired.flexray.FlexRayFaultLink");
+        auto type = cModuleType::get("rodas.physicallayer.wired.flexray.FlexRayFaultLink");
         auto sys = cSimulation::getActiveSimulation()->getSystemModule();
         auto link = type->create(name, sys);
         link->setGateSize("port", ports);
         link->finalizeParameters();
         link->buildInside();
-        auto chanType = cChannelType::get("inet.physicallayer.wired.flexray.FlexRayWire");
+        auto chanType = cChannelType::get("rodas.physicallayer.wired.flexray.FlexRayWire");
         std::vector<cModule *> stubs;
         auto epType = cModuleType::get("FaultLinkEndpoint");
         if (connectFirst && ports > 0) {
@@ -281,8 +281,8 @@ Define_Module(FaultLinkDriver);
 } // namespace faultlinkconfigtest
 
 %file: FaultLinkConfigTest.ned
-import inet.physicallayer.wired.flexray.FlexRayFaultLink;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayFaultLink;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple FaultLinkEndpoint
 {

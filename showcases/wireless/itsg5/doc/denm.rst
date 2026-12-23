@@ -22,7 +22,7 @@ destination circle.
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c DenmGeoBroadcast -r 0
+   rodas --debug -u Cmdenv -c DenmGeoBroadcast -r 0
    for station in roadside relay vehicle; do
        printf '%s\n' "$station"
        tshark -n -r "results/denm-$station.pcapng" \

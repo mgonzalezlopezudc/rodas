@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.tests.flexray;
+package rodas.tests.flexray;
 
 import inet.common.scenario.ScenarioManager;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayActiveStar;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayActiveStar;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 network FlexRayStarTestNetwork
 {

@@ -4,7 +4,7 @@ FlexRay gives electronic control units (ECUs) a repeating schedule for exchangin
 
 ## Architecture
 
-A `FlexRayNode` contains a message dispatcher, an interface table, a local oscillator-based clock, and an optional host. Its `FlexRayInterface` contains one controller and one PHY per enabled channel. In the mixed cluster below, all three ECUs attach to the same passive bus on A and the same active star on B. The shared XML configuration supplies cycle geometry, channel assignments, key slots, and transmit buffer entries. Each controller reads that configuration at initialization and runs its own schedule. [Node wiring](../../src/inet/node/flexray/FlexRayNode.ned) · [Interface wiring](../../src/inet/linklayer/flexray/FlexRayInterface.ned) · [Architecture reference](../../doc/project/design/flexray-model-architecture.md)
+A `FlexRayNode` contains a message dispatcher, an interface table, a local oscillator-based clock, and an optional host. Its `FlexRayInterface` contains one controller and one PHY per enabled channel. In the mixed cluster below, all three ECUs attach to the same passive bus on A and the same active star on B. The shared XML configuration supplies cycle geometry, channel assignments, key slots, and transmit buffer entries. Each controller reads that configuration at initialization and runs its own schedule. [Node wiring](../../src/rodas/node/flexray/FlexRayNode.ned) · [Interface wiring](../../src/rodas/linklayer/flexray/FlexRayInterface.ned) · [Architecture reference](../../doc/project/design/flexray-model-architecture.md)
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
 
 ### Class diagram
 
-The controller owns the local cycle, host buffers, slot snapshots, and clock correction. The PHY owns the driver, wire activity, and in-flight receptions for one channel. It times encoded bits using the same oscillator that the controller uses to schedule MAC boundaries. The star selects ingress signals and forwards them to its other enabled branches. The diagram shows C++ relationships at those boundaries. Diamonds mark owned state, arrows mark references, and dashed lines mark message paths. [Controller header](../../src/inet/linklayer/flexray/FlexRayController.h) · [PHY header](../../src/inet/physicallayer/wired/flexray/FlexRayPhy.h) · [Star header](../../src/inet/physicallayer/wired/flexray/FlexRayActiveStar.h)
+The controller owns the local cycle, host buffers, slot snapshots, and clock correction. The PHY owns the driver, wire activity, and in-flight receptions for one channel. It times encoded bits using the same oscillator that the controller uses to schedule MAC boundaries. The star selects ingress signals and forwards them to its other enabled branches. The diagram shows C++ relationships at those boundaries. Diamonds mark owned state, arrows mark references, and dashed lines mark message paths. [Controller header](../../src/rodas/linklayer/flexray/FlexRayController.h) · [PHY header](../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.h) · [Star header](../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.h)
 
 ```mermaid
 classDiagram
@@ -53,10 +53,10 @@ classDiagram
 
 ## From wakeup to a delivered payload
 
-1. **Wake the line.** The initiating host selects a channel and requests wakeup. The controller listens and can emit a wakeup pattern. A sleeping PHY reports remote wakeup so its host can enable that driver. A sleeping active star first detects the pattern and wakes, then forwards the remaining activity. In the mixed example the host wakes B, waits for `READY`, and selects A for the second wakeup. [Wakeup control](../../src/inet/linklayer/flexray/FlexRayControllerWakeup.cc) · [Demo host](../../src/inet/applications/flexray/FlexRayDemoApp.cc)
-2. **Establish the schedule.** After the host issues `RUN`, a permitted coldstarter that finds an idle channel can send a collision avoidance symbol (CAS) and start a local cycle. It sends startup/sync frames in its key slot. An integrating ECU uses an even/odd startup frame pair to initialize timing and checks the required startup identities before joining. Redundant copies of one key-slot frame count as one identity. [Startup control](../../src/inet/linklayer/flexray/FlexRayControllerStartup.cc)
+1. **Wake the line.** The initiating host selects a channel and requests wakeup. The controller listens and can emit a wakeup pattern. A sleeping PHY reports remote wakeup so its host can enable that driver. A sleeping active star first detects the pattern and wakes, then forwards the remaining activity. In the mixed example the host wakes B, waits for `READY`, and selects A for the second wakeup. [Wakeup control](../../src/rodas/linklayer/flexray/FlexRayControllerWakeup.cc) · [Demo host](../../src/rodas/applications/flexray/FlexRayDemoApp.cc)
+2. **Establish the schedule.** After the host issues `RUN`, a permitted coldstarter that finds an idle channel can send a collision avoidance symbol (CAS) and start a local cycle. It sends startup/sync frames in its key slot. An integrating ECU uses an even/odd startup frame pair to initialize timing and checks the required startup identities before joining. Redundant copies of one key-slot frame count as one identity. [Startup control](../../src/rodas/linklayer/flexray/FlexRayControllerStartup.cc)
 3. **Send and receive in slots.** A host writes a payload with a `FlexRayReq` tag identifying its configured buffer. The controller snapshots the buffer at slot start and starts transmission at the action point inside that slot. It assembles a five-byte header, the payload and any padding, and a three-byte CRC trailer. The PHY encodes the frame and sends a `FlexRayWireSignal`. The receiving PHY decodes it and reports it to its controller. After slot and frame validation, the receiving controller delivers a non-null payload with `FlexRayInd` identifying the observed slot, cycle, and channel. A dual-channel frame can yield one indication per channel. [Frame path](../../doc/project/design/flexray-anatomy.md#follow-a-static-payload)
-4. **Keep the clocks aligned.** The controller compares eligible sync-frame receive timestamps with its own expected action points after compensating for delays. At network idle start it computes offset and, in odd cycles, rate corrections. The offset is applied near the end of the odd cycle, and the new rate is used from the next even cycle. These terms move the MAC schedule. The oscillator continues to determine PHY bit timing. [Clock correction](../../src/inet/linklayer/flexray/FlexRayControllerSync.cc)
+4. **Keep the clocks aligned.** The controller compares eligible sync-frame receive timestamps with its own expected action points after compensating for delays. At network idle start it computes offset and, in odd cycles, rate corrections. The offset is applied near the end of the odd cycle, and the new rate is used from the next even cycle. These terms move the MAC schedule. The oscillator continues to determine PHY bit timing. [Clock correction](../../src/rodas/linklayer/flexray/FlexRayControllerSync.cc)
 
 ```mermaid
 %%{init: {"sequence": {"actorMargin": 25, "width": 120, "mirrorActors": false}}}%%
@@ -79,11 +79,11 @@ sequenceDiagram
 
 In the example cluster a nominal 5 ms cycle has **85 static slots × 35 µs**, then **219 dynamic minislots × 9 µs**, a **40 µs symbol window**, and **14 µs of network idle time**. Both action points are four nominal 1 µs macroticks into the slot or minislot. The example uses key slots 1 and 2 for startup and synchronization, and slot 3 for the periodic two-byte host value. The static slot can send a null frame when its buffer has no valid data. [Example schedule](../../examples/flexray/README.md)
 
-The dynamic scheduler tracks slot ID and minislot position independently on A and B. An empty slot takes one minislot. Occupying slot 86 on A uses additional minislots on A, so ECU 1 reaches its A and B slot 87 buffers at different times in the same cycle. The controller also enforces a transmit cutoff so an overlong transmission can be shortened before it overruns its allowed window. [Dynamic controller](../../src/inet/linklayer/flexray/FlexRayControllerDynamic.cc)
+The dynamic scheduler tracks slot ID and minislot position independently on A and B. An empty slot takes one minislot. Occupying slot 86 on A uses additional minislots on A, so ECU 1 reaches its A and B slot 87 buffers at different times in the same cycle. The controller also enforces a transmit cutoff so an overlong transmission can be shortened before it overruns its allowed window. [Dynamic controller](../../src/rodas/linklayer/flexray/FlexRayControllerDynamic.cc)
 
 ## Runnable examples and showcases
 
-The three example configurations each run a three-ECU cluster for 240 ms. Two ECUs can coldstart the cluster and the third integrates. All three examples completed in the same debug environment used for the charts below. Enable the `FlexRay` and `FlexRayExamples` build features. From `examples/flexray`, run `inet --debug -u Qtenv -c MixedDualChannel -r 0` to see the two paths together. [Example configurations](../../examples/flexray/README.md)
+The three example configurations each run a three-ECU cluster for 240 ms. Two ECUs can coldstart the cluster and the third integrates. All three examples completed in the same debug environment used for the charts below. Enable the `FlexRay` and `FlexRayExamples` build features. From `examples/flexray`, run `rodas --debug -u Qtenv -c MixedDualChannel -r 0` to see the two paths together. [Example configurations](../../examples/flexray/README.md)
 
 | Example | Medium and traffic |
 | --- | --- |
@@ -140,7 +140,7 @@ run_study() {
     (
         cd "showcases/flexray/$study" || exit
         for config in "$@"; do
-            inet --debug -u Cmdenv -c "$config" -r 0 \
+            rodas --debug -u Cmdenv -c "$config" -r 0 \
                 --result-dir="$result_dir/$study" --cmdenv-express-mode=true || exit
         done
     )

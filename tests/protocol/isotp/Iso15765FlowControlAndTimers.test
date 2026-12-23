@@ -7,9 +7,9 @@ The overflow check observes diagnostic signals, not a service confirmation.
 
 %includes:
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/transportlayer/isotp/common/IsoTpHeader_m.h"
-#include "inet/transportlayer/contract/isotp/IsoTpTag_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
 
 %global:
 
@@ -107,8 +107,8 @@ EV << "iso15765_flow_control_and_timers compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network IsoTpFcNet
 {

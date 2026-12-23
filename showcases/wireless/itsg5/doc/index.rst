@@ -40,7 +40,7 @@ ID, even across forwarding hops.
 
 .. code-block:: sh
 
-   inet --debug -u Qtenv -c DenmGeoBroadcast -r 0
+   rodas --debug -u Qtenv -c DenmGeoBroadcast -r 0
 
 .. figure:: figures/denm-exchange.png
    :align: center
@@ -63,7 +63,7 @@ forwarding. Arrow curvature separates messages on screen. The endpoints
 follow the vehicles as they move.
 
 Try ``CamMoving`` for teal position reports. In ``sumo/``, run
-``inet --debug -u Qtenv -f intersection.ini -c IntersectionVisualized -r 0`` with
+``rodas --debug -u Qtenv -f intersection.ini -c IntersectionVisualized -r 0`` with
 the SUMO features enabled. Blue arrows show lane maps (MAPEM) and purple
 arrows show signal phase and timing (SPATEM). Try ``CorridorPriorityVisualized``
 in the same INI file or ``Profile1Visualized`` in ``omnetpp.ini``. In
@@ -92,7 +92,7 @@ view in the network inspector.
 
 .. code-block:: sh
 
-   inet --debug -u Qtenv -c CamMoving-3D --result-dir=results/3d
+   rodas --debug -u Qtenv -c CamMoving-3D --result-dir=results/3d
 
 Each named configuration has a corresponding ``-3D`` variant. The CAM and DENM
 views animate radio transmissions. The packet captures and results show
@@ -139,7 +139,7 @@ Run the trace with event numbers, simulation times, and module paths:
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -f trace.ini -c Trace -r 0 \
+   rodas --debug -u Cmdenv -f trace.ini -c Trace -r 0 \
        --cmdenv-express-mode=false --cmdenv-event-banners=false \
        '--cmdenv-log-prefix=[%l] event=%e time=%t module=%M: '
 

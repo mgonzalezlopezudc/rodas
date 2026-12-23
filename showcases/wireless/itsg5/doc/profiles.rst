@@ -20,7 +20,7 @@ of a basic service set (OCB).
 .. code-block:: sh
 
    for config in Profile1 Profile2 Mixed MixedNgv; do
-       inet --debug -u Cmdenv -c "$config" -r 0
+       rodas --debug -u Cmdenv -c "$config" -r 0
    done
 
 The table gives facilities-layer notifications at the final ``receiver``

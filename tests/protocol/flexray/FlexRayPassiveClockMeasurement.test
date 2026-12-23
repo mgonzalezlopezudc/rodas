@@ -84,10 +84,10 @@ Define_ProtocolTestProgram()
 EV << "flexray_passive_clock_measurement compiled\n";
 
 %file: test.ned
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 module PassiveClockPair
 {
@@ -122,7 +122,7 @@ network = FlexRayPassiveClockMeasurementNetwork
 simtime-resolution = fs
 sim-time-limit = 20ms
 seed-set = 0
-*.*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.passivePair.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='4'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pKeySlotID='1' pDelayCompensationA='5' pAllowHaltDueToClock='false'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/></node></cluster>")
 *.activePair.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='4'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pKeySlotID='1' pDelayCompensationA='5' pAllowHaltDueToClock='false'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/></node></cluster>")
 *.missingPair.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='4'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pKeySlotID='1' pDelayCompensationA='5' pAllowHaltDueToClock='false'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/></node></cluster>")

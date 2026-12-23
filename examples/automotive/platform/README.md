@@ -1,6 +1,6 @@
 # Integrated vehicle platform and implementation report
 
-Run `inet --debug -u Qtenv -c DomainVisualized -r 0` here and pause at
+Run `rodas --debug -u Qtenv -c DomainVisualized -r 0` here and pause at
 813 ms. Both followers accept the lead car's warning. The panel follows the
 rear car's command through the ECU and gateway. The Ethernet monitor
 verifies a parallel copy before the FlexRay actuator accepts its own.
@@ -333,7 +333,7 @@ opp_featuretool enable AutomotivePlatform
 make makefiles
 make MODE=debug -j6
 cd examples/automotive/platform
-inet --debug -u Cmdenv -c Distributed -r 0
+rodas --debug -u Cmdenv -c Distributed -r 0
 python3 check.py --jobs 4 --results results --plot timing.png --replay results/connected.html
 python3 check_sink.py
 ```

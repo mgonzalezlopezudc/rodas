@@ -11,11 +11,11 @@ Check that DENMs with expiry outside the simulation time range are discarded.
 #include <omnetpp/cmemcommbuffer.h>
 
 #include "ItsFacilitiesTestSupport.h"
-#include "inet/applications/its/DenmPacket_m.h"
-#include "inet/applications/its/DenmService.h"
-#include "inet/networklayer/geonetworking/GeoNetworking.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingReq_m.h"
-#include "inet/transportlayer/contract/btp/BtpPortTag_m.h"
+#include "rodas/applications/its/DenmPacket_m.h"
+#include "rodas/applications/its/DenmService.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
 
 namespace inet::protocoltest {
 

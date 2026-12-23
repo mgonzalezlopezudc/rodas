@@ -113,8 +113,8 @@ Run both configurations and regenerate the error-counter figure:
 .. code-block:: bash
 
    cd showcases/can/errorconfinement
-   inet -u Cmdenv -c BusOffIsolationAndRecovery
-   inet -u Cmdenv -c ErrorPassiveRecovery
+   rodas -u Cmdenv -c BusOffIsolationAndRecovery
+   rodas -u Cmdenv -c ErrorPassiveRecovery
    python3 plot_results.py
 
 Sources: :download:`omnetpp.ini <../omnetpp.ini>`,

@@ -189,7 +189,7 @@ Run all five configurations and regenerate the figures from the recorded
 
    cd showcases/can/arbitration
    for c in PriorityArbitration FormatClassical FormatCanFdNoBrs FormatCanFdBrs FormatCanXl; do
-       inet -u Cmdenv -c "$c"
+       rodas -u Cmdenv -c "$c"
    done
    python3 plot_results.py
 

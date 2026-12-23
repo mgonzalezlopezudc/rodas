@@ -87,11 +87,11 @@ EV << "flexray_wakeup_header_long_listen compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 58ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.dualChannel = true
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='AB' pdListenTimeout='400242' pRateCorrectionOut='121'/><node name='node[1]' channels='AB' /></cluster>")
 

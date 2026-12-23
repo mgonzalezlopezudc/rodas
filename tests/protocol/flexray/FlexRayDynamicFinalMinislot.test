@@ -50,11 +50,11 @@ EV << "flexray_dynamic_final_minislot compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 sim-time-limit = 6ms
 simtime-resolution = fs
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='A' pLatestTx='219'><transmit slotId='303' channel='A' headerCrc='0x659' payloadWords='1' mode='continuous'/></node><node name='node[1]' channels='A'/></cluster>")
 
 %contains: stdout

@@ -13,7 +13,7 @@ CASES = ("Domain", "DomainOutage", "DomainCutSingle")
 
 def simulate(folder, case):
     # Match the event-chain tests. The panel observes signals synchronously.
-    command = ["inet", "--debug", "-u", "Cmdenv", "-c", case, "-r", "0",
+    command = ["rodas", "--debug", "-u", "Cmdenv", "-c", case, "-r", "0",
                f"--result-dir={folder / 'results'}", "--cmdenv-fake-gui=true"]
     for phase in ("before-event", "after-event", "on-simtime", "on-hold"):
         command.append(f"--cmdenv-fake-gui-{phase}-probability=0")
@@ -28,7 +28,7 @@ def verify(folder):
         visual = case + "Visualized"
         for name, network in ((case, "VehiclePlatform"), (visual, "VisualizedVehiclePlatform")):
             lines = set((folder / "results" / f"{name}-#0.sca").read_text().splitlines())
-            required = {f"attr network inet.examples.automotive.platform.{network}", "attr seedset 0",
+            required = {f"attr network rodas.examples.automotive.platform.{network}", "attr seedset 0",
                         f"par {network}.sumoManager sumoSeed 42", "config cmdenv-fake-gui true"}
             if name == visual:
                 required.update({f"par {network}.eventChainVisualizer displayEventChain true",

@@ -8,8 +8,8 @@
 #include "ProtocolTest.h"
 #include "inet/common/Simsignals.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingReq_m.h"
-#include "inet/transportlayer/contract/btp/BtpPortTag_m.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
 
 namespace inet::protocoltest {
 

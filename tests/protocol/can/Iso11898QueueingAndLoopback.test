@@ -19,10 +19,10 @@ INET CAN MAC queueing, retry reselection, loopback, and RX buffer (PR 7a/7b):
 %includes:
 #include "ProtocolTest.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
-#include "inet/physicallayer/wired/can/CanBus.h"
-#include "inet/physicallayer/wired/can/CanSignal_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/physicallayer/wired/can/CanBus.h"
+#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
 %global:
 
@@ -154,8 +154,8 @@ EV << "iso11898_queueing_and_loopback compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 simple LoopbackBidObserver extends CanBus { @class(LoopbackBidObserver); }
 
 network CanQueueingLoopbackNet

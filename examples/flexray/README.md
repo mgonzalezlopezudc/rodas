@@ -5,9 +5,9 @@ The three configurations run the same controller and host program on different m
 Build INET with the `FlexRay` and `FlexRayExamples` features enabled. From `examples/flexray`, run any of the three configurations.
 
 ```sh
-inet --debug -u Cmdenv -c PassiveBus -r 0
-inet --debug -u Cmdenv -c ActiveStar -r 0
-inet --debug -u Cmdenv -c MixedDualChannel -r 0
+rodas --debug -u Cmdenv -c PassiveBus -r 0
+rodas --debug -u Cmdenv -c ActiveStar -r 0
+rodas --debug -u Cmdenv -c MixedDualChannel -r 0
 ```
 
 | Configuration | Channels | Wakeup sequence |

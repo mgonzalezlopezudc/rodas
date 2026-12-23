@@ -16,14 +16,14 @@ Verify FlexRayDemoApp latestValue redundant reception policy:
 #include <map>
 #include <vector>
 
-#include "inet/applications/flexray/FlexRayApplicationEvent.h"
-#include "inet/applications/flexray/FlexRayDemoApp.h"
+#include "rodas/applications/flexray/FlexRayApplicationEvent.h"
+#include "rodas/applications/flexray/FlexRayDemoApp.h"
 #include "inet/common/lifecycle/LifecycleController.h"
 #include "inet/common/lifecycle/ModuleOperations.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/linklayer/flexray/FlexRayProtocol.h"
-#include "inet/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/linklayer/flexray/FlexRayProtocol.h"
+#include "rodas/linklayer/flexray/FlexRayReq_m.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -91,7 +91,7 @@ class LatestValueDriver : public cSimpleModule, public LifecycleController
 
     static bool initializationFails(cModule *parent, const char *name, const char *diagnostic, const char *xmlStr)
     {
-        cModuleType *mt = cModuleType::get("inet.applications.flexray.FlexRayDemoApp");
+        cModuleType *mt = cModuleType::get("rodas.applications.flexray.FlexRayDemoApp");
         cModule *mod = mt->create(name, parent);
         cXMLElement *xml = getEnvir()->getParsedXMLString(xmlStr);
         mod->par("configurationModule").setStringValue("^.configuration");
@@ -317,11 +317,11 @@ Define_Module(PersistentCheckDriver);
 } // namespace latestvaluetest
 
 %file: LatestValueReceptionTest.ned
-import inet.applications.flexray.FlexRayDemoApp;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.applications.flexray.FlexRayDemoApp;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple LatestValueApp extends FlexRayDemoApp
 {

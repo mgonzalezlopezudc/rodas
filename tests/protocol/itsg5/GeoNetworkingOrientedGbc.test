@@ -14,7 +14,7 @@ INET's interfaces while that apparent editorial conflict remains unresolved.
 #include "inet/common/Simsignals_m.h"
 #include "inet/linklayer/ieee8022/Ieee8022SnapHeader_m.h"
 #include "inet/linklayer/ieee80211/mac/Ieee80211Frame_m.h"
-#include "inet/networklayer/geonetworking/GeoNetworking.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
 #include "inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.h"
 
 namespace inet::protocoltest {

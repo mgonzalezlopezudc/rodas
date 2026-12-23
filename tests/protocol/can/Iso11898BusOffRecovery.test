@@ -8,8 +8,8 @@ The model represents idle intervals analytically, without individual bus bits.
 
 %includes:
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/mac/CanMac.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/mac/CanMac.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "../../CanRecoveryObserver.h"
 
 %global:
@@ -121,10 +121,10 @@ EV << "iso11898_bus_off_recovery compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
-import inet.linklayer.can.mac.CanMac;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
+import rodas.linklayer.can.mac.CanMac;
 
 simple RecoveryTestMac extends CanMac { @class(RecoveryTestMac); }
 

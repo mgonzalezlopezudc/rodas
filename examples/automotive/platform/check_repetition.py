@@ -67,7 +67,7 @@ def check_warning_transmissions(folder):
 class EmergencyRepetition(unittest.TestCase):
     def simulate(self, invalid=None, fast_steps=False, observe_duplicates=False, **parameters):
         with tempfile.TemporaryDirectory() as tmp:
-            args = ["inet", "--release", "-u", "Cmdenv", "-c", "Distributed", "-r", "0",
+            args = ["rodas", "--release", "-u", "Cmdenv", "-c", "Distributed", "-r", "0",
                     "--sim-time-limit=2s", f"--result-dir={Path(tmp)}"]
             args.extend(f"--*.front.brake.{key}={value}" for key, value in parameters.items())
             if observe_duplicates:

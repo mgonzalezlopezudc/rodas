@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.shadowing;
+package rodas.showcases.mobility.sumo.shadowing;
 
 import inet.environment.common.PhysicalEnvironment;
-import inet.showcases.mobility.sumo.roadside.SumoRoadsideTelemetry;
+import rodas.showcases.mobility.sumo.roadside.SumoRoadsideTelemetry;
 import inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer;
 
 network SumoBuildingShadow extends SumoRoadsideTelemetry

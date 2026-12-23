@@ -12,8 +12,8 @@ not exercised. The final-EOF fault is configured but its bit position is not obs
 
 %includes:
 #include "ProtocolTest.h"
-#include "inet/transportlayer/isotp/common/IsoTpHeader_m.h"
-#include "inet/transportlayer/contract/isotp/IsoTpTag_m.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
 
 %global:
 using namespace inet;
@@ -114,8 +114,8 @@ Define_ProtocolTestProgram()
 EV << "iso15765_timeouts compiled\n";
 
 %file: test.ned
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 network IsoTpTimeoutNet
 {
     submodules:

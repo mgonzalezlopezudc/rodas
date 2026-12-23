@@ -9,7 +9,7 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 import experiments
 from check import HERE, LAYOUTS
@@ -80,7 +80,7 @@ def configure(folder, trial, arm, *, network="WirelessBraking", interval_ms=None
 """ if trial["burst"] else ""
     (folder / "trial.ini").write_text(f"""[Config Study]
 extends = {layout}
-network = inet.examples.automotive.platform.{network}
+network = rodas.examples.automotive.platform.{network}
 sim-time-limit = {trial.get("seconds", 5)}s
 seed-set = {13000 + trial["episode"]}
 num-rngs = 3
@@ -111,7 +111,7 @@ num-rngs = 3
 def simulate(folder, trial, arm, **options):
     configure(folder, trial, arm, **options)
     with (folder / "trial.log").open("w") as log:
-        subprocess.run(["inet", "--release", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "trial.ini",
+        subprocess.run(["rodas", "--release", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "trial.ini",
                         "-c", "Study", "-r", "0", f"--result-dir={folder}"], cwd=HERE, stdout=log,
                        stderr=subprocess.STDOUT, check=True)
 

@@ -6,14 +6,14 @@ lifecycle stop/restart cancellation and counter reset, and invalid attribute rej
 
 %file: SporadicTrafficTest.cc
 #include <random>
-#include "inet/applications/flexray/FlexRayDemoApp.h"
+#include "rodas/applications/flexray/FlexRayDemoApp.h"
 #include "inet/common/IProtocolRegistrationListener.h"
 #include "inet/common/MessageDispatcher.h"
 #include "inet/common/lifecycle/LifecycleController.h"
 #include "inet/common/lifecycle/ModuleOperations.h"
 #include "inet/common/packet/Packet.h"
-#include "inet/linklayer/flexray/FlexRayProtocol.h"
-#include "inet/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/linklayer/flexray/FlexRayProtocol.h"
+#include "rodas/linklayer/flexray/FlexRayReq_m.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -65,7 +65,7 @@ class SporadicDriver : public cSimpleModule, public LifecycleController
     static void expectTrafficError(const char *trafficXml, const char *substr)
     {
         auto sys = cSimulation::getActiveSimulation()->getSystemModule();
-        auto appType = cModuleType::get("inet.applications.flexray.FlexRayDemoApp");
+        auto appType = cModuleType::get("rodas.applications.flexray.FlexRayDemoApp");
         auto lowType = cModuleType::get("DummyLower");
         auto low = lowType->create("tmpLower", sys);
         auto app = appType->create("tmpApp", sys);
@@ -221,16 +221,16 @@ Define_Module(SporadicDriver);
 } // namespace sporadictraffictest
 
 %file: SporadicTrafficTest.ned
-import inet.applications.flexray.FlexRayDemoApp;
+import rodas.applications.flexray.FlexRayDemoApp;
 import inet.clock.model.OscillatorBasedClock;
 import inet.clock.oscillator.ConstantDriftOscillator;
 import inet.common.MessageDispatcher;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.linklayer.flexray.FlexRayInterface;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.linklayer.flexray.FlexRayInterface;
 import inet.networklayer.common.InterfaceTable;
 import inet.node.base.NodeBase;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple RecordingDispatcher extends MessageDispatcher
 {

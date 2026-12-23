@@ -142,10 +142,10 @@ Define_ProtocolTestProgram()
 EV << "flexray_normal_correction_result compiled\n";
 
 %file: test.ned
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 module NormalCorrectionPair
 {
@@ -184,7 +184,7 @@ network = FlexRayNormalCorrectionResultNetwork
 simtime-resolution = fs
 sim-time-limit = 45ms
 seed-set = 0
-*.*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.mixedHaltFalse.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='2'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pDelayCompensationA='5' pOffsetCorrectionOut='15' pAllowHaltDueToClock='false'/></cluster>")
 *.controlMissing.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='2'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pDelayCompensationA='5' pAllowHaltDueToClock='true'/></cluster>")
 *.mixedHaltTrue.configuration.schedule = xml("<cluster gMaxWithoutClockCorrectionPassive='1' gMaxWithoutClockCorrectionFatal='2'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pDelayCompensationA='5' pOffsetCorrectionOut='15' pAllowHaltDueToClock='true'/></cluster>")

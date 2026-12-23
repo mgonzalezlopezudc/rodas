@@ -35,10 +35,10 @@ percentage cannot distinguish the two causes.
 
 ![Calculated minimum generation interval for optional CAM feedback, showing the intersection with a 600 ms controller timeout](cam-interval.svg)
 
-*Figure 1. With [generation feedback](../../../src/inet/applications/its/CamService.cc)
+*Figure 1. With [generation feedback](../../../src/rodas/applications/its/CamService.cc)
 enabled and sustained effective channel occupancy of 85%, the minimum interval
 between Cooperative Awareness Messages is about 645 ms. The
-[cruise controller](../../../src/inet/applications/its/sumo/CooperativeCruiseControl.cc)
+[cruise controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc)
 withdraws a target 600 ms after message generation by default. This is a
 calculation for these parameters. Feedback defaults to off. Neither a gap
 in actual traffic nor a change in vehicle motion has been demonstrated here.*

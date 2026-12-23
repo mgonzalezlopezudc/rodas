@@ -5,7 +5,7 @@ last committed snapshot.
 
 %file: TestSynchronization.cc
 #include <limits>
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 using namespace inet;
 
@@ -144,7 +144,7 @@ Define_Module(SnapshotProbe);
 } // namespace SumoSynchronization
 
 %file: SynchronizationNetwork.ned
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 
 simple ScriptedManager extends SumoScenarioManager
 {

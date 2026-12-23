@@ -173,7 +173,7 @@ def plot(folder, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--debug", action="store_true", help="use the debug INET library")
+    parser.add_argument("--debug", action="store_true", help="use the debug RODAS library")
     parser.add_argument("--output", type=Path, help="retain the scalar, vector and console files in this directory")
     parser.add_argument("--plot", type=Path, help="plot the two schedules using Matplotlib and the OMNeT++ Python API")
     args = parser.parse_args()
@@ -183,7 +183,7 @@ def main():
         print("Case             Completed Sent Misses Drops Aborts     CPU")
         for case in CASES:
             with (folder / f"{case}.log").open("w") as log:
-                status = subprocess.run(["inet", "--debug" if args.debug else "--release", "-u", "Cmdenv",
+                status = subprocess.run(["rodas", "--debug" if args.debug else "--release", "-u", "Cmdenv",
                                          "-c", case, "-r", "0", f"--result-dir={folder}"],
                                         cwd=Path(__file__).parent, stdout=log, stderr=subprocess.STDOUT)
             if status.returncode:

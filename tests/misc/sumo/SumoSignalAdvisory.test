@@ -4,13 +4,13 @@ stale, future-dated, mismatched and wrong-movement advisories, and release
 one accepted override on expiry, stop, or crash while SUMO keeps the car alive.
 
 %file: AdvisoryProbe.cc
-#include "inet/applications/sumo/SumoSignalAdvisoryReceiver.h"
-#include "inet/applications/sumo/SumoSignalAdvisory_m.h"
+#include "rodas/applications/sumo/SumoSignalAdvisoryReceiver.h"
+#include "rodas/applications/sumo/SumoSignalAdvisory_m.h"
 #include "inet/common/TimeTag_m.h"
 #include "inet/common/lifecycle/LifecycleController.h"
 #include "inet/common/lifecycle/ModuleOperations.h"
 #include "inet/linklayer/common/InterfaceTag_m.h"
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 #include "inet/networklayer/common/HopLimitTag_m.h"
 #include "inet/networklayer/common/L3AddressTag_m.h"
 #include "inet/transportlayer/common/L4PortTag_m.h"
@@ -142,8 +142,8 @@ Define_Module(AdvisoryProbe);
 } // namespace SumoSignalAdvisory
 
 %file: AdvisoryNetwork.ned
-import inet.applications.sumo.SumoSignalAdvisoryReceiver;
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.applications.sumo.SumoSignalAdvisoryReceiver;
+import rodas.mobility.sumo.SumoScenarioManager;
 import inet.node.inet.StandardHost;
 
 simple AdvisoryManager extends SumoScenarioManager

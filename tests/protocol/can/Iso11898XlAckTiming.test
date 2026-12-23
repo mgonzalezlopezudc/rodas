@@ -12,7 +12,7 @@ mismatch does not abort the frame before the ACK slot.
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
 #include "../../CanObservedBus.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
 
 %global:
 
@@ -80,9 +80,9 @@ EV << "iso11898_xl_ack_timing compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
 
 simple CanObservedBus extends CanBus { @class(::CanObservedBus); }
 

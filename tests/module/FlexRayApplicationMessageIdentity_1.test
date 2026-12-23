@@ -6,16 +6,16 @@ sequence across stop/start + overflow at UINT32_MAX+1, receive-only host with em
 unexpectedStreamId rejections.
 
 %file: ApplicationIdentityTest.cc
-#include "inet/applications/flexray/FlexRayDemoApp.h"
+#include "rodas/applications/flexray/FlexRayDemoApp.h"
 #include "inet/common/IProtocolRegistrationListener.h"
 #include "inet/common/lifecycle/LifecycleController.h"
 #include "inet/common/lifecycle/ModuleOperations.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/linklayer/flexray/FlexRayProtocol.h"
-#include "inet/linklayer/flexray/FlexRayBufferEvent.h"
-#include "inet/physicallayer/wired/flexray/FlexRayWireSignal.h"
-#include "inet/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/linklayer/flexray/FlexRayProtocol.h"
+#include "rodas/linklayer/flexray/FlexRayBufferEvent.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
+#include "rodas/linklayer/flexray/FlexRayReq_m.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -244,11 +244,11 @@ Define_Module(IdentityDriver);
 } // namespace appidentitytest
 
 %file: ApplicationIdentityTest.ned
-import inet.applications.flexray.FlexRayDemoApp;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.applications.flexray.FlexRayDemoApp;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple ObservedDemoApp extends FlexRayDemoApp
 {

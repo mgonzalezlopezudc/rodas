@@ -47,8 +47,8 @@ Define_ProtocolTest(lin_unconditional)
 %file: LinUnconditional.ned
 @namespace(inet::protocoltest);
 
-import inet.linklayer.lin.LinBus;
-import inet.linklayer.lin.LinNode;
+import rodas.linklayer.lin.LinBus;
+import rodas.linklayer.lin.LinNode;
 import inet.protocoltest.ProtocolTester;
 
 network LinTestNetwork

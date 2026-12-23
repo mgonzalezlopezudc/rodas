@@ -8,7 +8,7 @@ operation, release commands after the last peer has joined the cluster.
 
 ## Step 1. Fit each cycle to the supported schedule
 
-The [cluster parser](../../../src/inet/linklayer/flexray/FlexRayClusterConfiguration.cc)
+The [cluster parser](../../../src/rodas/linklayer/flexray/FlexRayClusterConfiguration.cc)
 requires 1 µs macroticks, the shared time units for scheduling. It accepts
 8–16,000 macroticks per cycle, 2–1,023 static slots, 0–7,988 minislots
 and 1–805 macroticks of network idle time. These individual limits do
@@ -56,7 +56,7 @@ in a temporary result directory. It requires each controller to enter and
 stay in `NORMAL_ACTIVE`, verifies every observed interval between successive
 slot 3 receptions at both peers, and checks delivery of all ten Ethernet
 payloads. For a separate run with retained vectors, use
-`inet --debug -u Cmdenv -f routing.ini -c Cycle2500 -r 0`.
+`rodas --debug -u Cmdenv -f routing.ini -c Cycle2500 -r 0`.
 
 The following observations use seed 0, the same wakeup commands and the
 same ten CAN frames sent every 10 ms from 50 ms through 140 ms.

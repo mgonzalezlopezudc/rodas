@@ -5,7 +5,7 @@ Check both limits of the representable millisecond offsets and reject overflow.
 
 %file: ItsPosition.cc
 #include "ProtocolTest.h"
-#include "inet/networklayer/geonetworking/ItsPosition.h"
+#include "rodas/networklayer/geonetworking/ItsPosition.h"
 
 namespace inet::protocoltest {
 
@@ -44,7 +44,7 @@ Define_ProtocolTest(its_position)
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import inet.mobility.static.StationaryMobility;
-import inet.networklayer.geonetworking.ItsPosition;
+import rodas.networklayer.geonetworking.ItsPosition;
 import inet.protocoltest.ProtocolTester;
 
 module ItsPositionTestNode

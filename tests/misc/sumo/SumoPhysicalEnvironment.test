@@ -5,7 +5,7 @@ Check antenna positions, vehicle motion and removal independently of rendering.
 %extraargs: -c Verify -r 0..1
 
 %file: Probe.cc
-#include "inet/environment/sumo/SumoPhysicalEnvironment.h"
+#include "rodas/environment/sumo/SumoPhysicalEnvironment.h"
 #include "inet/physicallayer/wireless/common/contract/packetlevel/IAntenna.h"
 #include "inet/physicallayer/wireless/common/contract/packetlevel/ITracingObstacleLoss.h"
 
@@ -100,8 +100,8 @@ Define_Module(VolumeProbe);
 } // namespace SumoPhysicalEnvironment
 
 %file: Probe.ned
-import inet.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg;
-import inet.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg;
+import rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg;
+import rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg;
 
 simple VolumeProbe {}
 

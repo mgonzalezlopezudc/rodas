@@ -8,11 +8,11 @@ malformed frames, recorder disabled neutrality, and overwrite/parameter checks.
 #include <fstream>
 #include <sstream>
 
-#include "inet/applications/flexray/FlexRayApplicationIdentity.h"
-#include "inet/applications/flexray/FlexRayDemoApp.h"
+#include "rodas/applications/flexray/FlexRayApplicationIdentity.h"
+#include "rodas/applications/flexray/FlexRayDemoApp.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/linklayer/flexray/FlexRayReq_m.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -75,7 +75,7 @@ class EventsDriver : public cSimpleModule
     static void expectRecorderError(const char *name, bool enabled, const char *prefix,
             const char *appSources, const char *dir, const char *substr)
     {
-        auto type = cModuleType::get("inet.applications.flexray.measurement.FlexRayEventRecorder");
+        auto type = cModuleType::get("rodas.applications.flexray.measurement.FlexRayEventRecorder");
         auto sys = cSimulation::getActiveSimulation()->getSystemModule();
         auto mod = type->create(name, sys);
         mod->par("enabled") = enabled;
@@ -229,12 +229,12 @@ Define_Module(EventsDriver);
 } // namespace appeventstest
 
 %file: ApplicationEventsTest.ned
-import inet.applications.flexray.FlexRayDemoApp;
-import inet.applications.flexray.measurement.FlexRayEventRecorder;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.applications.flexray.FlexRayDemoApp;
+import rodas.applications.flexray.measurement.FlexRayEventRecorder;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple TestRxApp extends FlexRayDemoApp
 {

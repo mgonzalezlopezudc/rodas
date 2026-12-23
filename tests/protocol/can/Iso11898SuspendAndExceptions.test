@@ -18,10 +18,10 @@ ESI preservation, and synthetic error-signal response (PR 5):
 #include "inet/common/ProtocolTag_m.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/ByteCountChunk.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanProtocol.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
-#include "inet/physicallayer/wired/can/CanSignal_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
 %global:
 
@@ -151,8 +151,8 @@ EV << "iso11898_suspend_and_exceptions compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanSuspendAndExceptionsNet
 {

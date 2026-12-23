@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.crossing;
+package rodas.showcases.mobility.sumo.crossing;
 
 import inet.node.inet.AdhocHost;
 

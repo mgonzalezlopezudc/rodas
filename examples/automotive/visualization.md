@@ -4,7 +4,7 @@ Start in `showcases/wireless/itsg5` and run the following command in an
 INET environment with a debug build and the relevant automotive features.
 
 ```sh
-inet --debug -u Qtenv -c DenmLayers -r 0
+rodas --debug -u Qtenv -c DenmLayers -r 0
 ```
 
 Open the network's 2D canvas. Run until 0.8 s, then hover over the two

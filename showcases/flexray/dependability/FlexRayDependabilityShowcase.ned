@@ -2,15 +2,15 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.flexray.dependability;
+package rodas.showcases.flexray.dependability;
 
-import inet.applications.flexray.measurement.FlexRayEventRecorder;
+import rodas.applications.flexray.measurement.FlexRayEventRecorder;
 import inet.common.scenario.ScenarioManager;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
-import inet.physicallayer.wired.flexray.FlexRayActiveStar;
-import inet.physicallayer.wired.flexray.FlexRayFaultLink;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
+import rodas.physicallayer.wired.flexray.FlexRayActiveStar;
+import rodas.physicallayer.wired.flexray.FlexRayFaultLink;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 // Symmetric 3-ECU dual active-star FlexRay topology with link/star fault injection on ECU 2.
 network FlexRayDependabilityShowcase

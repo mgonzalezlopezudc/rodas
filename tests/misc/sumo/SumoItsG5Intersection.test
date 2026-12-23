@@ -6,9 +6,9 @@ Check the west vehicle's actual speed and withdrawal of advice on loss of fresh 
 %extraargs: -c IntersectionVerification -r 0..5
 
 %file: SumoItsG5Intersection.cc
-#include "inet/applications/its/MapemService.h"
-#include "inet/applications/its/SpatemService.h"
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/applications/its/MapemService.h"
+#include "rodas/applications/its/SpatemService.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 namespace SumoItsG5Intersection {
 
@@ -275,7 +275,7 @@ Define_Module(IntersectionProbe);
 } // namespace SumoItsG5Intersection
 
 %file: SumoItsG5Intersection.ned
-import inet.showcases.wireless.itsg5.sumo.ItsG5Intersection;
+import rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection;
 
 simple IntersectionProbe
 {

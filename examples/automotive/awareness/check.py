@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: LGPL-3.0-or-later
-"""Exercise the ITS-G5 traffic awareness example with a freshly built INET library."""
+"""Exercise the ITS-G5 traffic awareness example with a freshly built RODAS library."""
 
 import argparse
 from collections import defaultdict
@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 def run(config, result_dir, debug):
     output = Path(result_dir) / f"{config}.sca"
-    command = ["inet"] + (["--debug"] if debug else [])
+    command = ["rodas"] + (["--debug"] if debug else [])
     command.extend(["-u", "Cmdenv", "-f", "omnetpp.ini", "-c", config, "-r", "0",
                     f"--result-dir={result_dir}", f"--output-scalar-file={output}",
                     "--vector-recording=false", "--cmdenv-express-mode=false",

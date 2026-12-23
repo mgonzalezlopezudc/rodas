@@ -67,7 +67,7 @@ For a release build, omit `--debug`.
 
 ```sh
 python3 check.py --debug --output /tmp/ecu-results
-inet --debug -u Cmdenv -c Preemptive -r 0 --cmdenv-express-mode=false
+rodas --debug -u Cmdenv -c Preemptive -r 0 --cmdenv-express-mode=false
 ```
 
 The [check](check.py) runs each configuration once with seed 0. It compares
@@ -92,7 +92,7 @@ OMNeT++ Python result analysis API.
 
 Set `gateway.hasProcessor = true` on a
 [gateway scenario](../gateway/AutomotiveGateway.ned) to insert
-[AutomotiveEcu](../../../src/inet/applications/automotive/gateway/AutomotiveEcu.ned)
+[AutomotiveEcu](../../../src/rodas/applications/automotive/gateway/AutomotiveEcu.ned)
 between the CAN interface and its dispatcher. The module passes protocol registration
 through `in` and `out` and forwards the original foreground packet, including
 its tags. Configure `executionTime`, `priority` and `deadline` for foreground

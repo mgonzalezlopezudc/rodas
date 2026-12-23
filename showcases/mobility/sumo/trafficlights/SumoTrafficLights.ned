@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.trafficlights;
+package rodas.showcases.mobility.sumo.trafficlights;
 
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
 
 network SumoTrafficLights
 {

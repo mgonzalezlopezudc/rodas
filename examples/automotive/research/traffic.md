@@ -86,7 +86,7 @@ derived spacing limits for a controller that predicts through delays and
 packet losses, then evaluated it in simulation.
 
 **Proposed test.** The [three-car example](../connected/#d-cooperative-cruise-control)
-lasts three seconds. Its [controller](../../../src/inet/applications/its/sumo/CooperativeCruiseControl.cc)
+lasts three seconds. Its [controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc)
 uses the predecessor's reported speed and position and withdraws its speed
 cap when the report expires. Extend the straight road and platoon, settle
 at a speed below the cap, then impose small periodic speed changes on the
@@ -125,7 +125,7 @@ recovery from 88.36 to 75.61 s by compensating affected movements.
 Off-peak delays barely changed. Neither mean identifies the worst-served
 approach.
 
-**Proposed test.** The [local controller](../../../src/inet/applications/its/sumo/CorridorPriorityApp.cc)
+**Proposed test.** The [local controller](../../../src/rodas/applications/its/sumo/CorridorPriorityApp.cc)
 can end a side-road green once per signal. Extend it to repeated emergency
 trips and compare fixed timing, the existing early clearance and a policy
 that restores lost green time after passage. Preserve yellow intervals.

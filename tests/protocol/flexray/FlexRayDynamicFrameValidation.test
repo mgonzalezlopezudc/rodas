@@ -51,11 +51,11 @@ EV << "flexray_dynamic_frame_validation compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayPassiveTestNetwork
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 20ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster ><node name='node[0]' channels='A' ></node><node name='node[1]' channels='A' ><transmit slotId='87' channel='A' headerCrc='0x602' payloadWords='1' mode='continuous' /></node></cluster>")
 
 %contains: stdout

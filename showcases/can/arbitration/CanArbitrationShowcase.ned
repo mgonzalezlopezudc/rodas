@@ -4,11 +4,11 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.can.arbitration;
+package rodas.showcases.can.arbitration;
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.visualizer.contract.IAutomotiveBusVisualizer;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.visualizer.contract.IAutomotiveBusVisualizer;
 
 network CanArbitrationShowcase
 {

@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.merge;
+package rodas.examples.automotive.merge;
 
-import inet.applications.its.sumo.CooperativeMergeApp;
+import rodas.applications.its.sumo.CooperativeMergeApp;
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.showcases.wireless.itsg5.sumo.SumoItsVehicle;
+import rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle;
 
 module MergeVehicle extends SumoItsVehicle
 {

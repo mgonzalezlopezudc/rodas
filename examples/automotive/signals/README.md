@@ -29,7 +29,7 @@ From the repository root, run the two-sample check and the codec tests.
 
 ```sh
 PYTHONPATH=python python3 examples/automotive/signals/check.py --debug
-PYTHONPATH=python python3 -m unittest inet.automotive.test_dbc -v
+PYTHONPATH=python python3 -m unittest rodas.automotive.test_dbc -v
 ```
 
 Each check runs the three-ECU [CAN example](../../can/CanBusExample.ned)
@@ -43,7 +43,7 @@ bytes in each fixed-size SocketCAN data area are outside the payload.
 | 0 | 87 | 15 | `00 00 7f 0f` |
 
 To keep a capture of the first sample, run
-`inet --debug -u Cmdenv -c Vehicle -r 0` from this directory. The receiver
+`rodas --debug -u Cmdenv -c Vehicle -r 0` from this directory. The receiver
 writes `results/received.pcap`. The two-sample check uses temporary files.
 
 ## Encode your own sample
@@ -54,7 +54,7 @@ definitions and converts physical values to and from payload bytes. Set
 
 ```python
 from pathlib import Path
-from inet.automotive.dbc import parse
+from rodas.automotive.dbc import parse
 
 messages = parse(Path('examples/automotive/signals/vehicle.dbc').read_text())
 vehicle = messages[256]

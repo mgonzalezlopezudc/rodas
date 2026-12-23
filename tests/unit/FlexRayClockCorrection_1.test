@@ -3,7 +3,7 @@ Check PS10 Figure 8-16 midpoint trimming and signed rounding, channel-local
 even/odd pairs, missing-term retention, damping, and Figure 8-25 distribution.
 
 %includes:
-#include "inet/linklayer/flexray/FlexRayClockCorrection.h"
+#include "rodas/linklayer/flexray/FlexRayClockCorrection.h"
 
 using namespace inet;
 using namespace inet::flexray;

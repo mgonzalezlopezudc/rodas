@@ -10,8 +10,8 @@ boundary, retained trailing bytes and truncated input.
 #include "inet/common/packet/dissector/PacketDissector.h"
 #include "inet/common/packet/dissector/ProtocolDissectorRegistry.h"
 #include "inet/common/packet/printer/ProtocolPrinterRegistry.h"
-#include "inet/networklayer/geonetworking/GeoNetworking.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingBasicHeader_m.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingBasicHeader_m.h"
 
 using namespace omnetpp;
 using namespace inet;

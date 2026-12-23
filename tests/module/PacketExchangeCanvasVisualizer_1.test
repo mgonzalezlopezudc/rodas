@@ -8,7 +8,7 @@ between samples. Also run with the exchange display disabled.
 %extraargs: -c CheckExchanges -r 0..1
 
 %file: CheckExchanges.ned
-import inet.showcases.wireless.itsg5.ItsG5Road;
+import rodas.showcases.wireless.itsg5.ItsG5Road;
 
 simple ExchangeProbe
 {

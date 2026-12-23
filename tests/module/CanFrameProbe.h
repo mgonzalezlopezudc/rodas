@@ -4,7 +4,7 @@
 #define __INET_TEST_CANFRAMEPROBE_H
 
 #include "inet/common/packet/Packet.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
 namespace inet::can {
 

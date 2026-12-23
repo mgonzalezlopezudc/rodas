@@ -137,10 +137,10 @@ processor and bus delays in the actual response.
 
 ## Implementation and reproduction
 
-[`EmergencyBrakeApp`](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.ned)
+[`EmergencyBrakeApp`](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.ned)
 accepts two equal-length interval lists, a deadline step, an onboard
 allowance and an optional maximum number of active warning submissions.
-The [implementation](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc)
+The [implementation](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
 shortens the exclusive repetition window to enforce that maximum.
 Expiry and cancellation can still stop repeats earlier. Cancellation
 messages are separate. Empty tables preserve the threshold rule and

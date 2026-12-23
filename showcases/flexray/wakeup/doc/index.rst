@@ -94,8 +94,8 @@ Run from ``showcases/flexray/wakeup``.
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c PassiveWakeup -r 0
-   inet --debug -u Cmdenv -c StarWakeup -r 0
-   inet --debug -u Cmdenv -c SequentialWakeup -r 0
+   rodas --debug -u Cmdenv -c PassiveWakeup -r 0
+   rodas --debug -u Cmdenv -c StarWakeup -r 0
+   rodas --debug -u Cmdenv -c SequentialWakeup -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

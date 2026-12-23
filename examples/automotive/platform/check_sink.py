@@ -7,7 +7,7 @@ import tempfile
 
 
 def simulate(case, results):
-    command = ["inet", "--debug", "-u", "Cmdenv", "-f", "sink.ini", "-c", case, "-r", "0",
+    command = ["rodas", "--debug", "-u", "Cmdenv", "-f", "sink.ini", "-c", case, "-r", "0",
                f"--result-dir={results}"]
     run = subprocess.run(command, cwd=Path(__file__).resolve().parent, text=True, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT)

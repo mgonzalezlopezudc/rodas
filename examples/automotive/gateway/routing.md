@@ -99,7 +99,7 @@ The first preserves results for inspection. The second runs the checks
 in a temporary directory.
 
 ```sh
-inet --debug -u Cmdenv -f routing.ini -c Routes -r 0
+rodas --debug -u Cmdenv -f routing.ini -c Routes -r 0
 python3 check_routing.py --debug
 ```
 

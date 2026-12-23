@@ -76,7 +76,7 @@ From Radio Warning to Multi-Event Braking in INET
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 INET models full closed-loop EEBL across ``inet.applications.its.sumo`` and
-``inet.applications.automotive.vehicle``:
+``rodas.applications.automotive.vehicle``:
 
 1. **Sender (:ned:`EmergencyBrakeApp`)**: Monitors the lead vehicle's
    deceleration and triggers an ETSI **DENM** (Cause ``99`` *Dangerous

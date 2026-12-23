@@ -5,8 +5,8 @@
 #ifndef __INET_CAN_OBSERVED_PHY_H
 #define __INET_CAN_OBSERVED_PHY_H
 
-#include "inet/physicallayer/wired/can/CanPhy.h"
-#include "inet/physicallayer/wired/can/CanSignal_m.h"
+#include "rodas/physicallayer/wired/can/CanPhy.h"
+#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
 // Observe an error indication delivered to this PHY. For signed signals, a
 // positive value denotes its own detection and a negative value another node's error.

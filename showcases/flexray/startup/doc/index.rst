@@ -82,8 +82,8 @@ Run from ``showcases/flexray/startup``.
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c ClusterStartup -r 0
-   inet --debug -u Cmdenv -c LateIntegration -r 0
-   inet --debug -u Cmdenv -c SingleColdstarter -r 0
+   rodas --debug -u Cmdenv -c ClusterStartup -r 0
+   rodas --debug -u Cmdenv -c LateIntegration -r 0
+   rodas --debug -u Cmdenv -c SingleColdstarter -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

@@ -1,3 +1,10 @@
+.. important::
+
+   This chapter describes the original automotive branch. RODAS with stock
+   INET 4.8 supports profile 1 with limitations. Profile 2 and full airtime
+   admission require additional framework support. See COMPATIBILITY.md
+   in the RODAS repository before selecting a configuration.
+
 .. _dg:cha:its-g5:
 
 ETSI ITS-G5 Architecture

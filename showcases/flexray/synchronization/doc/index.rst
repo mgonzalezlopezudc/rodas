@@ -69,8 +69,8 @@ Run from ``showcases/flexray/synchronization``.
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c NominalClocks -r 0
-   inet --debug -u Cmdenv -c OscillatorDrift -r 0
+   rodas --debug -u Cmdenv -c NominalClocks -r 0
+   rodas --debug -u Cmdenv -c OscillatorDrift -r 0
 
 Scripted runtime drift steps
 ----------------------------
@@ -90,8 +90,8 @@ activity on ECU 0's PHY. Plot the step response with
 
 .. code-block:: sh
 
-   inet --debug -u Cmdenv -c NominalReference -r 0
-   inet --debug -u Cmdenv -c FrequencyStep -r 0
-   inet --debug -u Cmdenv -c TemporaryFrequencyStep -r 0
+   rodas --debug -u Cmdenv -c NominalReference -r 0
+   rodas --debug -u Cmdenv -c FrequencyStep -r 0
+   rodas --debug -u Cmdenv -c TemporaryFrequencyStep -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

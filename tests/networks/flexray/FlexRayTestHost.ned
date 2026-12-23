@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.tests.flexray;
+package rodas.tests.flexray;
 
-import inet.linklayer.flexray.contract.IFlexRayHost;
+import rodas.linklayer.flexray.contract.IFlexRayHost;
 
 // Host endpoint supplied by the standalone protocol fixtures.
 simple FlexRayTestHost like IFlexRayHost

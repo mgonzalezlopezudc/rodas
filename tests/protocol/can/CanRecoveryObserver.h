@@ -7,9 +7,9 @@
 
 #include <algorithm>
 
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/physicallayer/wired/can/CanPhy.h"
-#include "inet/physicallayer/wired/can/CanSignal_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/physicallayer/wired/can/CanPhy.h"
+#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
 // Both fixtures run one simulation and put this observer on the recovering ECU.
 struct RecoveryTrace

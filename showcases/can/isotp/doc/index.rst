@@ -123,8 +123,8 @@ the comparison figure:
 .. code-block:: bash
 
    cd showcases/can/isotp
-   inet -u Cmdenv -c IsoTpClassicalCan
-   inet -u Cmdenv -c IsoTpCanFdBrs
+   rodas -u Cmdenv -c IsoTpClassicalCan
+   rodas -u Cmdenv -c IsoTpCanFdBrs
    tshark -r - < results/isotp_canfd.pcap
    python3 plot_results.py
 

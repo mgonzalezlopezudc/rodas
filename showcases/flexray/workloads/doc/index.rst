@@ -56,7 +56,7 @@ Run from ``showcases/flexray/workloads``:
    for c in PhaseBefore PhaseAfter EarlierSlotEmpty EarlierSlotOccupied \
             FastContinuous FastSingleShot SparseContinuous SparseSingleShot \
             AOnly RedundantAB AOnlyFault RedundantABFault; do
-       inet --debug -u Cmdenv -c "$c" -r 0
+       rodas --debug -u Cmdenv -c "$c" -r 0
    done
 
 Analyze and plot with ``python3 ../analyze.py workloads``.

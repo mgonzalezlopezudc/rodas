@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Run from the scenario directory so SUMO and OMNeT++ see the same inputs.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/setenv"
+output=$(mktemp -d)
+trap 'rm -rf "$output"' EXIT
+run() (
+    cd "$root/$1"
+    echo "Running $1 / $2"
+    rodas "--${MODE:-release}" -u Cmdenv -c "$2" -r 0 --result-dir="$output/$2" --cmdenv-express-mode=true
+)
+run examples/can ClassicalCanArbitration
+run showcases/can/isotp IsoTpClassicalCan
+run examples/flexray PassiveBus
+run examples/flexray ActiveStar
+run examples/automotive/lin Nominal
+run examples/automotive/ecu Preemptive
+run examples/automotive/someip EchoVisualized
+run examples/automotive/gateway Outage
+run showcases/mobility/sumo/basic General
+run showcases/wireless/itsg5 CamStationary
+run examples/automotive/connected Direct
+
+# A run can reach its time limit even when no frames arrive.
+expect_scalar() {
+    local file="$output/$1/$1-#0.sca"
+    if ! grep -Fxq "scalar $2 $3 $4" "$file"; then
+        echo "$1 expected $2 $3 = $4" >&2
+        exit 1
+    fi
+}
+expect_scalar ClassicalCanArbitration CanBusExample.bus packetReceived:count 30
+expect_scalar IsoTpClassicalCan 'CanIsoTpShowcase.engineEcu.app[0]' 'packetReceived:sum(packetBytes)' 256
+for topology in PassiveBus ActiveStar; do
+    expect_scalar "$topology" 'FlexRayCluster.node[1].host' receivedOnA:count 37
+done
+expect_scalar Nominal LinBodyNetwork.door linFrameReceived:count 4
+expect_scalar Preemptive EcuScheduling.ecu ecuPreempted:count 1
+expect_scalar EchoVisualized 'SomeIpExchange.client.app[0]' packetReceived:count 4
+expect_scalar Outage AutomotiveGateway.gateway.host gatewayOutageDropped:count 3
+expect_scalar Outage AutomotiveGateway.gateway.host gatewayForwarded:count 7
+expect_scalar General 'SumoVehicles.follow.wlan[0].mac' packetReceivedFromLower:count 1
+expect_scalar CamStationary ItsG5Road.vehicle.cam camGenerated:count 3
+expect_scalar CamStationary ItsG5Road.receiver.cam camReceived:count 3
+expect_scalar Direct ConnectedVehicle.rear.denm denmReceived:count 1
+
+if run showcases/wireless/itsg5 Profile2 >"$output/profile2.log" 2>&1 ||
+        ! grep -q 'ITS-G5 profile 2 requires NGV PHY support' "$output/profile2.log"; then
+    cat "$output/profile2.log" >&2
+    exit 1
+fi
+echo "RODAS simulation checks passed"

@@ -3,12 +3,12 @@
 The client uses a configured unicast discovery address. It learns the remote method port from the provider's IPv4 endpoint option. The two hosts use UDP over 100 Mbit/s Ethernet. Enable the `Someip` feature and run from this directory after a debug build.
 
 ```sh
-inet --debug -u Cmdenv -c Echo -r 0
-inet --debug -u Cmdenv -c NoReply -r 0
-inet --debug -u Cmdenv -c WrongInstance -r 0
-inet --debug -u Cmdenv -c WrongMethod -r 0
-inet --debug -u Cmdenv -c ExpireDuringCall -r 0
-inet --debug -u Cmdenv -c Restart -r 0
+rodas --debug -u Cmdenv -c Echo -r 0
+rodas --debug -u Cmdenv -c NoReply -r 0
+rodas --debug -u Cmdenv -c WrongInstance -r 0
+rodas --debug -u Cmdenv -c WrongMethod -r 0
+rodas --debug -u Cmdenv -c ExpireDuringCall -r 0
+rodas --debug -u Cmdenv -c Restart -r 0
 ```
 
 Each run uses seed 0 and lasts 1.2 s except for the 500 ms restart case. Read the client's `rpcRoundTripTime`, `rpcTimeout` and `serviceAvailable` statistics.

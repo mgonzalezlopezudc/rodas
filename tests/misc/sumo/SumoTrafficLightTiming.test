@@ -4,7 +4,7 @@ time at the fixed-time crossing. An estimate equal to the sample time can
 still accompany the old phase. The disabled case keeps the state-only view.
 
 %file: SignalTimingProbe.cc
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 using namespace inet;
 
@@ -47,7 +47,7 @@ Define_Module(SignalTimingProbe);
 } // namespace SumoTrafficLightTiming
 
 %file: SignalTimingNetwork.ned
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 
 simple SignalTimingProbe
 {

@@ -31,7 +31,7 @@ def require(condition, message):
 
 
 def record(directory):
-    library = ROOT / "src/libINET_dbg.so"
+    library = ROOT / "src/libRODAS_dbg.so"
     stamp = library.stat()
     runner = Path(shutil.which("opp_run_dbg")).resolve()
     metadata = {
@@ -45,7 +45,7 @@ def record(directory):
         metadata["sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     for config in HIGHWAY + GATEWAY:
         ini = "highway.ini" if config in HIGHWAY else "gateway.ini"
-        command = [str(ROOT / "bin/inet"), "--debug", "-u", "Cmdenv", "-f", ini, "-c", config,
+        command = [str(ROOT / "bin/rodas"), "--debug", "-u", "Cmdenv", "-f", ini, "-c", config,
                    "-r", "0", f"--result-dir={directory}"]
         if config in HIGHWAY:
             # SUMO resolves detector output relative to the additional file.
@@ -61,7 +61,7 @@ def record(directory):
             result = subprocess.run(command, cwd=HERE, stdout=stream, stderr=subprocess.STDOUT)
         require(result.returncode == 0, f"{config} failed, see {log}")
         require(library.stat().st_mtime_ns == stamp.st_mtime_ns and library.stat().st_ino == stamp.st_ino,
-                "INET library changed during the comparison. Run again with a stable build.")
+                "RODAS library changed during the comparison. Run again with a stable build.")
         metadata["commands"].append(command)
     (directory / "recording.json").write_text(json.dumps(metadata, indent=2))
 

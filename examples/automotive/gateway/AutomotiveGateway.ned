@@ -2,28 +2,28 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.gateway;
+package rodas.examples.automotive.gateway;
 
-import inet.applications.automotive.gateway.CanGateway;
-import inet.applications.automotive.gateway.AutomotiveEcu;
-import inet.applications.automotive.gateway.GatewayPayloadVerifier;
+import rodas.applications.automotive.gateway.CanGateway;
+import rodas.applications.automotive.gateway.AutomotiveEcu;
+import rodas.applications.automotive.gateway.GatewayPayloadVerifier;
 import inet.applications.ethernet.EthernetSocketIo;
 import inet.clock.model.OscillatorBasedClock;
 import inet.clock.oscillator.ConstantDriftOscillator;
 import inet.common.MessageDispatcher;
-import inet.linklayer.can.CanInterface;
+import rodas.linklayer.can.CanInterface;
 import inet.linklayer.ethernet.basic.EthernetInterface;
 import inet.linklayer.ethernet.basic.EthernetEncapsulation;
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.linklayer.flexray.FlexRayInterface;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.linklayer.flexray.FlexRayInterface;
 import inet.networklayer.common.InterfaceTable;
 import inet.node.base.NodeBase;
-import inet.node.can.CanNode;
-import inet.node.flexray.FlexRayNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.node.flexray.FlexRayNode;
+import rodas.physicallayer.wired.can.CanBus;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
-import inet.physicallayer.wired.flexray.FlexRayActiveStar;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayActiveStar;
 
 module GatewayNode extends NodeBase
 {
@@ -139,7 +139,7 @@ module GatewayScenario
         peer[2]: FlexRayNode {
             configurationModule = "^.configuration";
             hasChannelB = parent.dualChannel;
-            host.typename = default("inet.applications.flexray.FlexRayDemoApp");
+            host.typename = default("rodas.applications.flexray.FlexRayDemoApp");
         }
         tap[3]: WireJunction if !dualChannel;
         starA: FlexRayActiveStar if dualChannel;

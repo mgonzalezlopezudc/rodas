@@ -11,8 +11,8 @@ data-phase duration at 500 kbps nominal / 10 Mbps XL data (stuffingMode = "none"
 %includes:
 #include <cmath>
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
 
 %global:
 
@@ -60,8 +60,8 @@ EV << "iso11898_can_xl_payload compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanXlPayloadNet
 {

@@ -2,26 +2,26 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.platform;
+package rodas.examples.automotive.platform;
 
-import inet.applications.automotive.gateway.AutomotiveEcu;
-import inet.applications.automotive.vehicle.BrakeCommandSink;
-import inet.applications.automotive.vehicle.LinTelemetry;
-import inet.applications.automotive.vehicle.VehicleCommandAdapter;
+import rodas.applications.automotive.gateway.AutomotiveEcu;
+import rodas.applications.automotive.vehicle.BrakeCommandSink;
+import rodas.applications.automotive.vehicle.LinTelemetry;
+import rodas.applications.automotive.vehicle.VehicleCommandAdapter;
 import inet.applications.ethernet.EthernetSocketIo;
 import inet.common.MessageDispatcher;
-import inet.examples.automotive.connected.ConnectedVehicle;
-import inet.examples.automotive.lin.LinBodyNetwork;
-import inet.linklayer.can.CanInterface;
+import rodas.examples.automotive.connected.ConnectedVehicle;
+import rodas.examples.automotive.lin.LinBodyNetwork;
+import rodas.linklayer.can.CanInterface;
 import inet.linklayer.ethernet.basic.EthernetEncapsulation;
 import inet.linklayer.ethernet.basic.EthernetInterface;
 import inet.networklayer.common.InterfaceTable;
 import inet.node.base.NodeBase;
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 import inet.queueing.common.PacketMultiplexer;
-import inet.visualizer.contract.IAutomotiveEventChainVisualizer;
-import inet.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
+import rodas.visualizer.contract.IAutomotiveEventChainVisualizer;
+import rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
 import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
 
 module BrakeCanReceiver extends NodeBase
@@ -160,7 +160,7 @@ network VisualizedVehiclePlatform extends VehiclePlatform
         @figure[edge2](type=line; points=0,194,830,194; lineColor=#ffffff; lineWidth=2);
         @figure[submodules];
     submodules:
-        eventChainVisualizer: <default("inet.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer")> like IAutomotiveEventChainVisualizer {
+        eventChainVisualizer: <default("rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer")> like IAutomotiveEventChainVisualizer {
             @display("p=719,524;is=vs");
         }
         sceneVisualizer: SceneCanvasVisualizer {

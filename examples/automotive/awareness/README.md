@@ -28,7 +28,7 @@ and run from this directory. The automated checks use a temporary results
 directory. Omit `--debug` for a release build.
 
 ```sh
-inet --debug -u Cmdenv -c Stopped -r 0
+rodas --debug -u Cmdenv -c Stopped -r 0
 python3 check.py --debug
 ```
 

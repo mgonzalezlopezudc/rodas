@@ -79,9 +79,9 @@ intermittent noise, vehicle traffic and all onboard work.
 
 ## What changed in the running model
 
-The [brake application](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc)
+The [brake application](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
 selects one repetition interval at brake onset. The effective channel
-busy ratio comes from [ITS-G5 congestion control](../../../src/inet/linklayer/ieee80211/itsg5/ItsG5Dcc.h).
+busy ratio comes from [ITS-G5 congestion control](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h).
 It normally follows the GeoNetworking global estimate and falls back
 to the radio's local measurement when the global estimate is unavailable.
 The [earlier signal traces](onset.md#why-the-estimate-can-lag) show

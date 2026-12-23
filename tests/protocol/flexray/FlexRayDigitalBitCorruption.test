@@ -116,7 +116,7 @@ EV << "flexray_digital_bit_corruption compiled\n";
 
 %file: test.ned
 import inet.common.scenario.ScenarioManager;
-import inet.tests.flexray.FlexRayFaultLinkPair;
+import rodas.tests.flexray.FlexRayFaultLinkPair;
 
 network FlexRayDigitalBitCorruptionNetwork
 {
@@ -151,7 +151,7 @@ network = FlexRayDigitalBitCorruptionNetwork
 simtime-resolution = fs
 sim-time-limit = 15ms
 seed-set = 0
-*.*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.*.faultLink*.frameCorrupted.result-recording-modes = +vector
 *.scenarioManager.script = xml("<scenario><at t='40us'><corrupt-next-frame module='bssPair.faultLinkA' ingressPort='0' bitIndex='12'/><corrupt-next-frame module='crcPair.faultLinkA' ingressPort='0' bitIndex='64'/><corrupt-next-frame module='abPair.faultLinkA' ingressPort='0' bitIndex='64'/><set-link-state module='omitArmPair.faultLinkA' enabled='false'/></at><at t='41us'><corrupt-next-frame module='omitArmPair.faultLinkA' ingressPort='0' bitIndex='64'/></at><at t='2ms'><set-link-state module='omitArmPair.faultLinkA' enabled='true'/></at></scenario>")
 *.bssPair.configuration.schedule = xml("<cluster><node name='node[0]' channels='A'><transmit slotId='2' channel='A' headerCrc='0x427' mode='continuous'/></node><node name='node[1]' channels='A'/></cluster>")

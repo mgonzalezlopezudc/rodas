@@ -4,8 +4,8 @@ The eight repeated bytes are synthetic data for identifier routing only.
 They do not represent a J1939 Request or engine data encoding.
 
 %file: test.ned
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 simple ReceivedFrames {}
 
 network J1939TestNet

@@ -65,7 +65,7 @@ available for each vehicle to stop.
   applied the command at 834.635 ms and the cars made contact.
 - In episode 1032 the adaptive sender submitted six times, but the
   radio started those transmissions at 802.000, 827.248, 852.496,
-  877.744, 902.992 and 928.240 ms. The [DCC admission logic](../../../src/inet/linklayer/ieee80211/itsg5/ItsG5Dcc.cc)
+  877.744, 902.992 and 928.240 ms. The [DCC admission logic](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc)
   enforces at least 25 ms after the preceding data transmission ends.
   Only the sixth submission reached the rear, 126.489 ms after onset.
   Contact followed. The third fixed 30 ms submission arrived after
@@ -95,7 +95,7 @@ flowchart TD
 
 ## Design and pilot
 
-The [emergency brake app](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc)
+The [emergency brake app](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
 reads the effective channel busy ratio from the sender's decentralized
 congestion control module (DCC) once at brake onset. DCC uses its latest
 finite global estimate, falling back to the local observation. The app

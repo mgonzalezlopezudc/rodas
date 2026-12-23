@@ -6,8 +6,8 @@ TShark external dissection (TR-VALIDATE-EXTERNAL).
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanPcapTestNet
 {

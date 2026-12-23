@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 
-from inet.automotive import dbc, ldf, runtime
+from rodas.automotive import dbc, ldf, runtime
 from check import received_frames
 
 
@@ -28,7 +28,7 @@ def parameters(module, values):
 
 
 def simulate(directory, output, debug, settings, config='General', error=None):
-    command = ['inet'] + (['--debug'] if debug else [])
+    command = ['rodas'] + (['--debug'] if debug else [])
     command += ['-u', 'Cmdenv', '-c', config, '-r', '0', '--vector-recording=false',
                 '--cmdenv-express-mode=false', '--cmdenv-log-level=info', '--cmdenv-log-prefix=%J ',
                 f'--result-dir={output}']
@@ -53,7 +53,7 @@ def timed_samples(start_ms):
 
 
 def can_app(message, samples=()):
-    return {'typename': '"inet.applications.canapp.CanSignalApp"', **runtime.can_parameters(message, samples)}
+    return {'typename': '"rodas.applications.canapp.CanSignalApp"', **runtime.can_parameters(message, samples)}
 
 
 def check_payloads(label, message, payloads, repeats):
@@ -117,7 +117,7 @@ def check_gateway(message, output, debug):
         'sim-time-limit': '120ms',
         **parameters('source.app[0]', {**can_app(message, timed_samples(60)), 'startTime': '60ms', 'sendCount': 6}),
         '*.receiver.sink.expectedByte': -1,
-        '*.peer[0].host.typename': '"inet.applications.automotive.gateway.SignalFlexRayReceiver"',
+        '*.peer[0].host.typename': '"rodas.applications.automotive.gateway.SignalFlexRayReceiver"',
         '*.peer[0].host.gatewaySlot': 3,
     }
     log = simulate(HERE.parent / 'gateway', output, debug, settings)

@@ -157,6 +157,8 @@ seed-set = 0
 **.wlan.radio.channelNumber = 4
 **.wlan.radio.typename = "Ieee80211ScalarRadio"
 **.wlan.radio.receiver.bandwidth = 10MHz
+# Keep the generic p-mode LLC control on the same 10 MHz signal as the RODAS sender.
+**.wlan.radio.transmitter.analogModel.typename = "ItsG5ScalarTransmitterAnalogModel"
 
 %inifile: test.ini
 [General]

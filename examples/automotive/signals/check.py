@@ -8,7 +8,7 @@ import struct
 import subprocess
 import tempfile
 
-from inet.automotive.dbc import parse
+from rodas.automotive.dbc import parse
 
 
 HERE = Path(__file__).resolve().parent
@@ -43,7 +43,7 @@ def received_frame(path):
 def check(message, values, expected, debug):
     parameters = message.can_parameters(values)
     with tempfile.TemporaryDirectory() as output:
-        command = ['inet'] + (['--debug'] if debug else [])
+        command = ['rodas'] + (['--debug'] if debug else [])
         command += ['-u', 'Cmdenv', '-c', 'General', '-r', '0', '--vector-recording=false',
                     f'--result-dir={output}', f'--output-scalar-file={output}/counts.sca']
         command += [f'--*.powertrainEcu.app[0].{key}={value}' for key, value in parameters.items()]

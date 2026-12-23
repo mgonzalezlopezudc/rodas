@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Keep fixtures separate because several probes register the same class name.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/setenv"
+mode=${MODE:-debug}
+if (( !$# )); then echo "Usage: tests/run-test FILE.test ..." >&2; exit 2; fi
+for file in "$@"; do (
+    cd "$(dirname "$file")"
+    file=$(basename "$file")
+    # Relative fixture inputs expect <suite>/<work>/<test>.
+    work=$(mktemp -d .rodas-test.XXXXXX)
+    trap 'rm -rf "$work"' EXIT
+    opp_test gen -w "$work" "$file"
+    args=(-n ".:$root/tests/networks")
+    protocol="$INET_ROOT/tests/protocol/lib"
+    if [[ $PWD == "$root/tests/protocol/"* ]]; then
+        args+=(-n "$protocol" -l "$protocol/protocoltest")
+        if [[ -d ned ]]; then args+=(-n "$PWD/ned"); fi
+        if [[ $PWD == "$root/tests/protocol/wifi/"* ]]; then args+=(-n "$root/tests/protocol/wifi/ned"); fi
+    fi
+    if compgen -G "$work/*/*.cc" >/dev/null; then
+        (cd "$work" && opp_makemake --deep --make-so -o probe -I.. -I"$root/src" -I"$INET_ROOT/src" \
+            -I"$protocol" -I"$root/tests/protocol/wifi" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY &&
+            make MODE="$mode" O=.build)
+        args+=(-l "$PWD/$work/probe")
+    fi
+    if ! RODAS_MODE="$mode" opp_test run -v -w "$work" -p "$root/bin/rodas" -a "${args[@]}" -- "$file"; then
+        tail -n 30 "$work"/*/test.err >&2
+        exit 1
+    fi
+) done

@@ -3,11 +3,11 @@
 A door controller publishes two bytes in even slots and a mirror controller publishes four bytes in odd slots. A third node receives every valid frame. Run from this directory after enabling the `Lin` feature and building INET in debug mode.
 
 ```sh
-inet --debug -u Cmdenv -c Nominal -r 0
-inet --debug -u Cmdenv -c Missing -r 0
-inet --debug -u Cmdenv -c Corrupt -r 0
-inet --debug -u Cmdenv -c Scheduled -r 0
-inet --debug -u Cmdenv -c Inactive -r 0
+rodas --debug -u Cmdenv -c Nominal -r 0
+rodas --debug -u Cmdenv -c Missing -r 0
+rodas --debug -u Cmdenv -c Corrupt -r 0
+rodas --debug -u Cmdenv -c Scheduled -r 0
+rodas --debug -u Cmdenv -c Inactive -r 0
 python3 check.py --debug
 ```
 

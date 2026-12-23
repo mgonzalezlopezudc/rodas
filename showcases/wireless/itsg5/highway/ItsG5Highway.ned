@@ -2,29 +2,29 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5.highway;
+package rodas.showcases.wireless.itsg5.highway;
 
-import inet.applications.its.sumo.DenmHazardResponseApp;
-import inet.applications.its.sumo.IntersectionObservationApp;
-import inet.applications.its.sumo.SumoIntersectionStateProvider;
+import rodas.applications.its.sumo.DenmHazardResponseApp;
+import rodas.applications.its.sumo.IntersectionObservationApp;
+import rodas.applications.its.sumo.SumoIntersectionStateProvider;
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
-import inet.environment.sumo.SumoPhysicalEnvironment;
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.node.its.ItsStation;
-import inet.node.sumo.SumoNodeManager;
+import rodas.environment.sumo.SumoPhysicalEnvironment;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.node.its.ItsStation;
+import rodas.node.sumo.SumoNodeManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.showcases.wireless.itsg5.ItsG5LoadStation;
-import inet.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
+import rodas.showcases.wireless.itsg5.ItsG5LoadStation;
+import rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
 import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
-import inet.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
 import inet.visualizer.osg.physicallayer.MediumOsgVisualizer;
 import inet.visualizer.osg.physicallayer.TracingObstacleLossOsgVisualizer;
 import inet.visualizer.osg.scene.NetworkNodeOsgVisualizer;
-import inet.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer;
-import inet.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer;
-import inet.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
+import rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer;
+import rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer;
+import rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
 
 //
 // Connected vehicle on the SUMO highway corridor with closed-loop DENM braking
@@ -96,7 +96,7 @@ network ItsG5Highway
         sumoManager: SumoScenarioManager { @display("p=530,535;is=vs"); }
         nodeManager: SumoNodeManager {
             @display("p=662,535;is=vs");
-            hostType = default("inet.showcases.wireless.itsg5.highway.SumoHighwayVehicle");
+            hostType = default("rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle");
         }
         rampRsu: ItsStation {
             @display("i=automotive/realistic/roadside;is=s");

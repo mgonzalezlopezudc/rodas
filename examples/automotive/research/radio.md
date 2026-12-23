@@ -20,7 +20,7 @@ already used burst length to adapt following time in simulations.
 found that, at moderate loss, abruptly switching the desired following
 time amplified disturbances down a simulated platoon. Keeping it fixed
 while losing the predecessor's acceleration input preserved stability.
-The [local controller](../../../src/inet/applications/its/sumo/CooperativeCruiseControl.cc)
+The [local controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc)
 instead withdraws its speed request when the last Cooperative Awareness
 Message (CAM) reaches its age limit, leaving SUMO to govern motion.
 
@@ -35,7 +35,7 @@ flowchart TD
 ```
 
 *Illustration with zero delivery delay and the default 600 ms limit.
-Live [CAM generation](../../../src/inet/applications/its/CamService.cc)
+Live [CAM generation](../../../src/rodas/applications/its/CamService.cc)
 also depends on motion and channel load.*
 
 **Proposed test.** Extend [Platoon](../connected/) and first impose a
@@ -111,7 +111,7 @@ compatible format and none with native NGV.
 to randomize upgrades among equipped vehicles while keeping unequipped
 traffic fixed. Compare compatible transmission throughout, native NGV
 throughout for upgraded senders, and compatibility for DENMs alone. The
-last policy needs [per-packet selection](../../../src/inet/linklayer/ieee80211/itsg5/ItsG5Llc.cc)
+last policy needs [per-packet selection](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Llc.cc)
 at sources and relays. The station-wide switch covers all GeoNetworking
 traffic. At matched offered load, test whether selective use preserves
 timely legacy warnings within a prespecified margin of the compatible

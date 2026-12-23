@@ -4,7 +4,7 @@ Compare committed light state and absolute next switch around a phase transition
 %extraargs: -r 0..1
 
 %file: SumoTrafficLightOffsetTiming.cc
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 namespace SumoTrafficLightOffsetTiming {
 
@@ -46,7 +46,7 @@ Define_Module(SumoTrafficLightOffsetTimingProbe);
 } // namespace SumoTrafficLightOffsetTiming
 
 %file: SumoTrafficLightOffsetTiming.ned
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 
 simple SumoTrafficLightOffsetTimingProbe
 {

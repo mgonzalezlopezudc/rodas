@@ -3,8 +3,8 @@ Read optional pedestrian samples at the native traffic tick, keep trip events
 independently of usable samples, and reject malformed input before publication.
 
 %file: TestPedestrianObservation.cc
-#include "inet/mobility/sumo/SumoObservationReader.h"
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoObservationReader.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 
 using namespace inet;
 
@@ -118,7 +118,7 @@ Define_Module(ObservationProbe);
 } // namespace SumoPedestrianObservation
 
 %file: PedestrianObservationNetwork.ned
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 
 simple ObservationProbe extends SumoScenarioManager
 {

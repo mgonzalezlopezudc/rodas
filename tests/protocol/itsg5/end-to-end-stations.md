@@ -42,7 +42,7 @@ the transmitted MAC header, LLC/SNAP EtherType, and PHY mode request.
 
 ## Live generation
 
-From `showcases/wireless/itsg5`, run `inet --debug -u Cmdenv -c Profile1`
+From `showcases/wireless/itsg5`, run `rodas --debug -u Cmdenv -c Profile1`
 and repeat for `Profile2` and `Mixed`. Each 4 s run at seed set 0 recorded
 16 CAM generations, 22 CAM delivery notifications, four DENM submissions,
 and two DENM notifications across the four stations. All three use live
@@ -87,7 +87,7 @@ delivery delay is calculated per run over delivered packets.
 
 ```sh
 for run in 0 1 2 3 4 5; do
-  inet --debug -u Cmdenv -c Load -r "$run" \
+  rodas --debug -u Cmdenv -c Load -r "$run" \
     --cmdenv-express-mode=false --cmdenv-log-level=info > "load-$run.log"
 done
 for run in 0 1 2; do

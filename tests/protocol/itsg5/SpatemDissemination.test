@@ -7,9 +7,9 @@ Observe one SPATEM per trigger, independent MAPEM/SPATEM gates, and timing acros
 #include "InfrastructureInspectionTestSupport.h"
 #include "InfrastructureReferenceVectors.h"
 #include "ItsFacilitiesTestSupport.h"
-#include "inet/applications/its/SpatemService.h"
-#include "inet/networklayer/geonetworking/GeoNetworkingReq_m.h"
-#include "inet/transportlayer/contract/btp/BtpPortTag_m.h"
+#include "rodas/applications/its/SpatemService.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
 
 namespace inet::protocoltest {
 
@@ -110,7 +110,7 @@ Define_ProtocolTest(spatem_dissemination)
 @namespace(inet::protocoltest);
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.node.its.ItsStation;
+import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
 import inet.protocoltest.ProtocolTester;
 

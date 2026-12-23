@@ -39,7 +39,7 @@ EV << "star_frame_during_wakeup_idle compiled\n";
 
 %inifile: omnetpp.ini
 [General]
-network = inet.tests.flexray.FlexRayStarTestNetwork
+network = rodas.tests.flexray.FlexRayStarTestNetwork
 simtime-resolution = fs
 sim-time-limit = 150us
 seed-set = 0

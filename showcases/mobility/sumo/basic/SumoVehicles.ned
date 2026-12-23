@@ -2,15 +2,15 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.mobility.sumo.basic;
+package rodas.showcases.mobility.sumo.basic;
 
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.mobility.sumo.SumoScenarioManager;
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.inet.AdhocHost;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
-import inet.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
 
 network SumoVehicles
 {

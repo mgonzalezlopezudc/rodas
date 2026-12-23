@@ -6,7 +6,7 @@ They remain in the serialized header and contribute to the frame CRC.
 %includes:
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
-#include "inet/linklayer/flexray/FlexRayFrameSerializer.h"
+#include "rodas/linklayer/flexray/FlexRayFrameSerializer.h"
 
 using namespace inet;
 using namespace inet::flexray;

@@ -2,16 +2,16 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5.sumo;
+package rodas.showcases.wireless.itsg5.sumo;
 
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.node.its.ItsStation;
-import inet.node.sumo.SumoNodeManager;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.node.its.ItsStation;
+import rodas.node.sumo.SumoNodeManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
+import rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer;
 import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
-import inet.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
+import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
 
 module SumoItsVehicle extends ItsStation
 {
@@ -49,7 +49,7 @@ network ItsG5Sumo
         radioMedium: Ieee80211ScalarRadioMedium { @display("p=215,94;is=vs"); }
         sumoManager: SumoScenarioManager { @display("p=352,94;is=vs"); }
         nodeManager: SumoNodeManager {
-            hostType = default("inet.showcases.wireless.itsg5.sumo.SumoItsVehicle");
+            hostType = default("rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle");
             @display("p=485,94;is=vs");
         }
         roadside: ItsStation {

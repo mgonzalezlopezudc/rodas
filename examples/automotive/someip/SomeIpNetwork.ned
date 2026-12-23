@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.examples.automotive.someip;
+package rodas.examples.automotive.someip;
 
 import inet.common.scenario.ScenarioManager;
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.ethernet.Eth100M;
 import inet.node.inet.StandardHost;
-import inet.visualizer.canvas.integrated.IntegratedCanvasVisualizer;
+import rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer;
 
 network SomeIpNetwork
 {
@@ -38,5 +38,5 @@ network SomeIpExchange extends SomeIpNetwork
         @figure[title](type=text; pos=26,16; text="SOME/IP   /   Ethernet service calls"; color=#17344a; font=Sans,15,bold);
         @figure[key](type=text; pos=26,49; text="Teal curves   UDP socket delivery         Orange lines   Ethernet activity"; color=#17344a; font=Sans,10);
     submodules:
-        visualizer: IntegratedCanvasVisualizer { @display("p=502,100;is=vs"); }
+        visualizer: AutomotiveIntegratedCanvasVisualizer { @display("p=502,100;is=vs"); }
 }

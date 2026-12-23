@@ -13,8 +13,8 @@ stays silent until an explicit restart and 128 idle sequences.
 #include "../../CanTestChecks.h"
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
 #include "inet/queueing/contract/IPacketQueue.h"
 
 %global:
@@ -170,9 +170,9 @@ EV << "iso11898_controller_modes compiled\n";
 %file: test.ned
 
 import inet.common.scenario.ScenarioManager;
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
-import inet.physicallayer.wired.can.CanPhy;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.physicallayer.wired.can.CanPhy;
 simple CanObservedPhy extends CanPhy { @class(::CanObservedPhy); }
 
 module CanControllerModeLink

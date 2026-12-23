@@ -11,7 +11,7 @@ ISO 11898-1:2024 opt-in analytical propagation-delay and bit-timing model (PR 10
 %includes:
 #include <cmath>
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
 %global:
 
@@ -69,8 +69,8 @@ EV << "iso11898_bit_timing_model compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanBitTimingModelNet
 {

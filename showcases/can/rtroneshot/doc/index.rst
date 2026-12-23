@@ -95,7 +95,7 @@ Reproducing the Results
 
    cd showcases/can/rtroneshot
    for c in RtrOnDemandPolling PeriodicStreaming NormalRetryMode OneShotMode; do
-       inet -u Cmdenv -c "$c"
+       rodas -u Cmdenv -c "$c"
    done
    tshark -r - -c 6 < results/rtr_polling.pcap
    python3 plot_results.py

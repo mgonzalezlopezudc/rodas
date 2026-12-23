@@ -14,10 +14,10 @@
 #include "inet/common/packet/PacketFilter.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/common/packet/printer/PacketPrinter.h"
-#include "inet/linklayer/flexray/FlexRayController.h"
-#include "inet/linklayer/flexray/FlexRayProtocol.h"
-#include "inet/linklayer/flexray/FlexRayReq_m.h"
-#include "inet/physicallayer/wired/flexray/FlexRayPhy.h"
+#include "rodas/linklayer/flexray/FlexRayController.h"
+#include "rodas/linklayer/flexray/FlexRayProtocol.h"
+#include "rodas/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayPhy.h"
 
 namespace inet::flexray {
 

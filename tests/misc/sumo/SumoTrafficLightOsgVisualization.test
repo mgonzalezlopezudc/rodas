@@ -5,8 +5,8 @@ Check shared and independent traffic signals, pedestrian indications and malform
 #include <array>
 #include <osg/Geode>
 
-#include "inet/mobility/sumo/SumoScenarioManager.h"
-#include "inet/visualizer/osg/sumo/traffic/SumoTrafficLightOsgVisualizer.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/visualizer/osg/sumo/traffic/SumoTrafficLightOsgVisualizer.h"
 
 using namespace inet;
 using namespace inet::visualizer;
@@ -141,8 +141,8 @@ Define_Module(SignalProbe);
 } // namespace SumoTrafficLightOsgVisualization
 
 %file: SignalScene.ned
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer;
 
 simple SignalSceneManager extends SumoScenarioManager
 {

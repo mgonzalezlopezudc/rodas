@@ -9,8 +9,8 @@ ISO 11898-1:2024 CAN FD Bit Rate Switch (BRS) dual-bitrate timing and 64-byte pa
 %includes:
 #include <cmath>
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
-#include "inet/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
 
 %global:
 
@@ -87,8 +87,8 @@ EV << "iso11898_can_fd_brs compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanFdBrsNet
 {

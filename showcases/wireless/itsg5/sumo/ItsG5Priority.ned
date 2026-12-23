@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.wireless.itsg5.sumo;
+package rodas.showcases.wireless.itsg5.sumo;
 
-import inet.applications.its.sumo.CorridorPriorityApp;
-import inet.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
+import rodas.applications.its.sumo.CorridorPriorityApp;
+import rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer;
 
 module SumoPriorityVehicle extends SumoItsVehicle
 {
@@ -21,7 +21,7 @@ network ItsG5Priority extends ItsG5Sumo
         bool priorityEnabled = default(true);
         exchangeVisualizer.panelPosition = "220 610";
         @display("bgb=830,710,#edf4f4");
-        nodeManager.hostType = "inet.showcases.wireless.itsg5.sumo.SumoPriorityVehicle";
+        nodeManager.hostType = "rodas.showcases.wireless.itsg5.sumo.SumoPriorityVehicle";
     submodules:
         priority: CorridorPriorityApp if priorityEnabled {
             emergencyStationId = default(501);

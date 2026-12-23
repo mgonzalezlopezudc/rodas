@@ -74,7 +74,7 @@ only congestion. A missing congestion estimate counts as below threshold.
 A 90 ms window excludes its endpoint, so 15, 30 and 45 ms give six,
 three and two submissions, respectively. Medium access can delay them.*
 
-The [application](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc)
+The [application](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
 keeps the most recent report from each station. It unwraps the 16-bit
 generation timestamp and rejects reports at least 500 ms old. A new
 unavailable position, heading or speed invalidates older information.

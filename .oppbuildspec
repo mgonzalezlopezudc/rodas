@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<buildspec version="4.0">
+    <!-- The root Makefile selects OSG sources from the referenced INET build. -->
+    <dir path="." type="custom"/>
+</buildspec>

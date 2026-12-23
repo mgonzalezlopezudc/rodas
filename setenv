@@ -1,0 +1,6 @@
+# Source in Bash after loading OMNeT++ and INET.
+export RODAS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export INET_ROOT=${INET_ROOT:-"$RODAS_ROOT/../inet"}
+export PATH="$RODAS_ROOT/bin:$PATH"
+export OMNETPP_IMAGE_PATH="$RODAS_ROOT/images:${OMNETPP_IMAGE_PATH:-}"
+export PYTHONPATH="$RODAS_ROOT/python${PYTHONPATH:+:$PYTHONPATH}"

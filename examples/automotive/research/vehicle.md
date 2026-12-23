@@ -30,7 +30,7 @@ messages that have won arbitration. Reusing its timestamps as release times
 can count contention twice.
 
 For the [two DBC samples](../signals/), an offline calculation following
-[CanBitTiming](../../../src/inet/linklayer/can/common/CanBitTiming.cc)
+[CanBitTiming](../../../src/rodas/linklayer/can/common/CanBitTiming.cc)
 gives the following values for identifier `0x100`. Each bit takes 2 µs at
 500 kbit/s. The 79 bits before stuffing comprise 32 data bits and 47
 other bits, including the three-bit intermission between frames.
@@ -42,18 +42,18 @@ other bits, including the three-bit intermission between frames.
 
 Occupancy and delivery differ. In the [gateway example](../gateway/),
 eight `0xaa` bytes take 226 µs including intermission. The gateway reports
-218 µs because [CanBus](../../../src/inet/physicallayer/wired/can/CanBus.cc)
+218 µs because [CanBus](../../../src/rodas/physicallayer/wired/can/CanBus.cc)
 delivers the frame with one end-of-frame bit and three intermission
 bits remaining. The four bits account for 8 µs.
 
 **Proposed test.** Does preserving signal order change the fraction of
-updates that miss the next FlexRay slot? Extend the [fixed sender](../../../src/inet/applications/canapp/CanDataApp.cc)
+updates that miss the next FlexRay slot? Extend the [fixed sender](../../../src/rodas/applications/canapp/CanDataApp.cc)
 to replay eight-byte samples compatible with the [gateway](../gateway/).
 The four-byte fixture would be rejected. Use sender-side release logs
 or explicitly assumed periods. Shuffle whole payloads within each
 identifier, preserving release times, priorities and competing load.
 Compare ordered and shuffled runs across release phases with
-[exact and average stuffing](../../../src/inet/physicallayer/wired/can/CanPhy.ned).
+[exact and average stuffing](../../../src/rodas/physicallayer/wired/can/CanPhy.ned).
 An order effect persisting under fixed average durations would challenge
 the stuffing explanation.
 
@@ -103,7 +103,7 @@ decisions, the trip to the central processor cannot fully explain it.
 
 **A small change in task completion time can cost an entire bus cycle.**
 The [gateway](../gateway/) sends the latest buffered value in slot 3 every
-5 ms. Its [FlexRay controller](../../../src/inet/linklayer/flexray/FlexRayController.cc)
+5 ms. Its [FlexRay controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
 selects the buffer version at slot start. The diagram assumes an existing
 valid value, one update and no later overwrite.
 
@@ -137,7 +137,7 @@ Its source chains frequently reuse middleware tasks.
 
 **Proposed test.** Does joint scheduling reduce deadline misses beyond
 task phasing alone when CAN contention varies? Add finite processor time,
-preemption and competing jobs to the [event-driven gateway](../../../src/inet/applications/automotive/gateway/CanGateway.cc).
+preemption and competing jobs to the [event-driven gateway](../../../src/rodas/applications/automotive/gateway/CanGateway.cc).
 Compare independent, task-only, slot-only and joint schedules under equal
 compute budgets and slot counts. Freeze each schedule before testing unseen
 release jitter and clock offsets. Trace each sample through the selected

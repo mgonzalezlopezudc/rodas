@@ -5,7 +5,7 @@ crosses it. Verify the configured body and cabin and an unmapped vehicle.
 %file: Probe.cc
 #include <cmath>
 
-#include "inet/environment/sumo/SumoPhysicalEnvironment.h"
+#include "rodas/environment/sumo/SumoPhysicalEnvironment.h"
 #include "inet/physicallayer/wireless/common/contract/packetlevel/IObstacleLoss.h"
 
 using namespace inet;
@@ -58,8 +58,8 @@ Define_Module(GeometryProbe);
 } // namespace SumoVehicleGeometry
 
 %file: Probe.ned
-import inet.environment.sumo.SumoPhysicalEnvironment;
-import inet.mobility.sumo.SumoScenarioManager;
+import rodas.environment.sumo.SumoPhysicalEnvironment;
+import rodas.mobility.sumo.SumoScenarioManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 simple GeometryProbe {}
 network GeometryNetwork

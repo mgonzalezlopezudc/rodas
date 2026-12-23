@@ -10,7 +10,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 import experiments
-from inet.automotive import campaign
+from rodas.automotive import campaign
 
 HERE = Path(__file__).resolve().parent
 STEPS = (1, 5, 10, 20, 50)
@@ -45,7 +45,7 @@ def step_cases(folder):
 
 
 def simulate(folder, case):
-    command = ["inet", "--debug", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "steps.ini",
+    command = ["rodas", "--debug", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "steps.ini",
                "-c", case, "-r", "0", f"--result-dir={folder / 'results'}"]
     log = folder / (case + ".log")
     with log.open("w") as stream:

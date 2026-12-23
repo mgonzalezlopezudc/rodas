@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-package inet.examples.automotive.platform;
+package rodas.examples.automotive.platform;
 
 import inet.physicallayer.wireless.noise.NoiseSource;
 

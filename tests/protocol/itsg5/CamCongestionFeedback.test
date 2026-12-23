@@ -5,8 +5,8 @@ Use the access DCC measurements to control vehicle CAM generation.
 
 %file: CamCongestionFeedback.cc
 #include "ItsFacilitiesTestSupport.h"
-#include "inet/applications/its/CamTransmissionTag_m.h"
-#include "inet/linklayer/ieee80211/itsg5/ItsG5Dcc.h"
+#include "rodas/applications/its/CamTransmissionTag_m.h"
+#include "rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h"
 
 namespace inet::protocoltest {
 
@@ -71,7 +71,7 @@ Define_ProtocolTest(cam_congestion_feedback)
 @namespace(inet::protocoltest);
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
-import inet.node.its.ItsStation;
+import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
 import inet.protocoltest.ProtocolTester;
 

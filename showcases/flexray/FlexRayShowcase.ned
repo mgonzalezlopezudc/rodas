@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
-package inet.showcases.flexray;
+package rodas.showcases.flexray;
 
 import inet.common.scenario.ScenarioManager;
-import inet.examples.flexray.FlexRayCluster;
-import inet.visualizer.contract.IAutomotiveBusVisualizer;
+import rodas.examples.flexray.FlexRayCluster;
+import rodas.visualizer.contract.IAutomotiveBusVisualizer;
 
 // Shared three-ECU cluster for the controlled FlexRay showcase configurations.
 network FlexRayShowcase extends FlexRayCluster

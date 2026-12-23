@@ -49,7 +49,7 @@ flowchart TD
 is missing, each falls back to the original congestion rule.*
 
 The point policy passes the two noisy braking estimates to
-[`EmergencyBrakeApp`](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc).
+[`EmergencyBrakeApp`](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc).
 The bounded policy adds the error radius to the leader estimate and
 subtracts it from the follower estimate. A stronger leader stops sooner,
 and a weaker follower takes longer to stop. These endpoints give the

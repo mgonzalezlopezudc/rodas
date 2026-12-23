@@ -6,7 +6,7 @@ plus overlapping interval [152, 156)us yield 35.4us / 200us = 17.7% union occupa
 
 %includes:
 #include "FlexRayTestSupport.h"
-#include "inet/physicallayer/wired/flexray/FlexRayWireSignal.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 #include <algorithm>
 #include <map>
 #include <vector>
@@ -153,10 +153,10 @@ Define_ProtocolTestProgram()
 EV << "flexray_wire_observation compiled\n";
 
 %file: test.ned
-import inet.linklayer.flexray.FlexRayClusterConfiguration;
-import inet.node.flexray.FlexRayNode;
+import rodas.linklayer.flexray.FlexRayClusterConfiguration;
+import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
-import inet.physicallayer.wired.flexray.FlexRayWire;
+import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple WireInjector
 {
@@ -187,7 +187,7 @@ network = WireObservationNetwork
 simtime-resolution = fs
 sim-time-limit = 1ms
 seed-set = 0
-*.node[*].host.typename = "inet.tests.flexray.FlexRayTestHost"
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.configuration.schedule = xml("<cluster><node name='node[0]' channels='A'><transmit slotId='2' channel='A' headerCrc='0x427' mode='singleShot'/></node><node name='node[1]' channels='A'/></cluster>")
 
 %contains: stdout

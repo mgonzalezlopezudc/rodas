@@ -107,9 +107,9 @@ below the busy threshold and 30 ms otherwise.
 
 ## Why the estimate can lag
 
-The sender's [congestion controller](../../../src/inet/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
+The sender's [congestion controller](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
 prefers a finite global busy ratio to its latest local radio value.
-The [GeoNetworking update](../../../src/inet/networklayer/geonetworking/GeoNetworkingCongestion.cc)
+The [GeoNetworking update](../../../src/rodas/networklayer/geonetworking/GeoNetworkingCongestion.cc)
 runs every 100 ms after an initial random phase. It combines the
 previous local sample with summaries of neighbor reports before
 storing the current local sample for the next update. A recently

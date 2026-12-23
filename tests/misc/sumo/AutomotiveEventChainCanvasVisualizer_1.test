@@ -6,7 +6,7 @@ enabled and disabled. A monitor receipt must not be mistaken for actuation.
 %extraargs: -c Check -r 0..3
 
 %file: Check.ned
-import inet.examples.automotive.platform.VisualizedVehiclePlatform;
+import rodas.examples.automotive.platform.VisualizedVehiclePlatform;
 
 simple ChainProbe {}
 

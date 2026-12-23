@@ -131,7 +131,7 @@ measured traffic density.
 
 ### Implementation and pilot
 
-The [emergency brake app](../../../src/inet/applications/its/sumo/EmergencyBrakeApp.cc)
+The [emergency brake app](../../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
 passes a repetition interval and duration to the existing DENM service.
 Both default to zero, preserving a single submission. The service owns
 the timer, action identifier, expiry and cancellation. The 90 ms window
@@ -208,7 +208,7 @@ pair counts from 1 through 48, respectively.
 The first release run of the existing DENM protocol regression exposed
 a separate timestamp conversion problem. An expiry offset exceeding
 20 billion ms wrapped to a representable future time when scaled to
-simulation ticks. The [ITS position adapter](../../../src/inet/networklayer/geonetworking/ItsPosition.cc)
+simulation ticks. The [ITS position adapter](../../../src/rodas/networklayer/geonetworking/ItsPosition.cc)
 now rejects out-of-range offsets before scaling. The campaign used the
 same pre-fix release library throughout. Its six-second event lifetimes
 are within range. Repeating eight selected trials with the corrected

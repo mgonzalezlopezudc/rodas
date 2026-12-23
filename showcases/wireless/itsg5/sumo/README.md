@@ -1,6 +1,6 @@
 # ITS-G5 stations on a SUMO road
 
-Enable `ItsG5SumoShowcases` and use the native SUMO dependencies. Run from this directory with `inet -u Cmdenv -c Profile1`, `Profile2` or `Mixed`. Use `-u Qtenv` to see the sampled vehicles. These three configurations use a 100 ms SUMO step, SUMO seed 42, OMNeT++ seed set 0 and a 4 s time limit.
+Enable `ItsG5SumoShowcases` and use the native SUMO dependencies. Run from this directory with `rodas -u Cmdenv -c Profile1`, `Profile2` or `Mixed`. Use `-u Qtenv` to see the sampled vehicles. These three configurations use a 100 ms SUMO step, SUMO seed 42, OMNeT++ seed set 0 and a 4 s time limit.
 
 The roadside station at the origin publishes a 35 m circular DENM. One vehicle is in the area and another is within radio reach outside the circle. A third vehicle arrives and its station is deleted. The surviving vehicles continue to transmit CAMs over BTP-B and GeoNetworking SHB. The profile matrix varies the radio while preserving the SUMO routes.
 
@@ -21,12 +21,12 @@ These views use `dusk.rou.xml`, which starts the cars closer to the stop lines a
 Use the original `Intersection-3D` for the standard approach distances.
 
 ```sh
-inet --release -u Qtenv -f intersection.ini -c CivicSquare
-inet --release -u Qtenv -f intersection.ini -c WestApproach
-inet --release -u Qtenv -f intersection.ini -c SouthApproach
-inet --release -u Qtenv -f intersection.ini -c StreetLevel
-inet --debug -u Qtenv -c Profile1-3D --result-dir=results/road-3d
-inet --debug -u Qtenv -f intersection.ini -c Intersection-3D --result-dir=results/intersection-3d
+rodas --release -u Qtenv -f intersection.ini -c CivicSquare
+rodas --release -u Qtenv -f intersection.ini -c WestApproach
+rodas --release -u Qtenv -f intersection.ini -c SouthApproach
+rodas --release -u Qtenv -f intersection.ini -c StreetLevel
+rodas --debug -u Qtenv -c Profile1-3D --result-dir=results/road-3d
+rodas --debug -u Qtenv -f intersection.ini -c Intersection-3D --result-dir=results/intersection-3d
 ```
 
 In the 3D intersection the signal heads display the latest SUMO sample.
@@ -93,7 +93,7 @@ netconvert --node-files road.nod.xml --edge-files road.edg.xml \
 
 ## Signalized intersection
 
-Run `inet -u Cmdenv -f intersection.ini -c Intersection` for legacy 10 MHz OFDM. Use `IntersectionProfile2` or `IntersectionMixed` for the other radio configurations. Select Qtenv with `-u Qtenv`. The 5 s run covers a full fixed-time program and spans a UTC hour boundary.
+Run `rodas -u Cmdenv -f intersection.ini -c Intersection` for legacy 10 MHz OFDM. Use `IntersectionProfile2` or `IntersectionMixed` for the other radio configurations. Select Qtenv with `-u Qtenv`. The 5 s run covers a full fixed-time program and spans a UTC hour boundary.
 
 The roadside station publishes MAPEM once per second and sends SPATEM from each completed SUMO step. The movement from west to east uses lane pair 1 to 3 and signal group 2. The movement from south to east uses lane pair 2 to 3 and signal group 1. Both messages carry geometry revision 9. Vehicles observe their own movement through the radio and use the incoming phase until it is 300 ms old. A timing bound is the earliest possible change based on SUMO's next controller switch. SUMO drives both vehicles.
 

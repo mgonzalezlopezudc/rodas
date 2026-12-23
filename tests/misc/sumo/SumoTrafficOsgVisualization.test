@@ -8,7 +8,7 @@ In the equipped case check the actual OSG network-node models at the same poses.
 #include <osg/PositionAttitudeTransform>
 #include <omnetpp/osgutil.h>
 
-#include "inet/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
 #include "inet/visualizer/osg/scene/NetworkNodeOsgVisualizer.h"
 
 using namespace inet;
@@ -126,13 +126,13 @@ Define_Module(TrafficProbe);
 } // namespace SumoTrafficOsgVisualization
 
 %file: TrafficScene.ned
-import inet.mobility.sumo.SumoScenarioManager;
-import inet.node.sumo.SumoNodeManager;
+import rodas.mobility.sumo.SumoScenarioManager;
+import rodas.node.sumo.SumoNodeManager;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.showcases.mobility.sumo.crossing.SumoPedestrianHost;
-import inet.showcases.mobility.sumo.dynamic.SumoAdhocHost;
+import rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost;
+import rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost;
 import inet.visualizer.osg.scene.NetworkNodeOsgVisualizer;
-import inet.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
+import rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
 
 simple TrafficSceneManager extends SumoScenarioManager
 {
@@ -152,8 +152,8 @@ network TrafficScene
     submodules:
         sumoManager: TrafficSceneManager;
         nodeManager: SumoNodeManager if equipped {
-            hostType = "inet.showcases.mobility.sumo.dynamic.SumoAdhocHost";
-            pedestrianHostType = "inet.showcases.mobility.sumo.crossing.SumoPedestrianHost";
+            hostType = "rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost";
+            pedestrianHostType = "rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost";
         }
         radioMedium: Ieee80211ScalarRadioMedium if equipped;
         networkNodeVisualizer: NetworkNodeOsgVisualizer if equipped;

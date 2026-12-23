@@ -12,7 +12,7 @@ INET with debug logging. Load the OMNeT++ and INET environments and run
 these commands from the repository root.
 
 ```sh
-PYTHONPATH=python python3 -m unittest inet.automotive.test_dbc inet.automotive.test_runtime -v
+PYTHONPATH=python python3 -m unittest rodas.automotive.test_dbc rodas.automotive.test_runtime -v
 PYTHONPATH=python python3 examples/automotive/signals/check_dynamic.py --debug
 ```
 
@@ -73,7 +73,7 @@ INI file or as OMNeT++ command-line overrides.
 
 ```python
 from pathlib import Path
-from inet.automotive import dbc, ldf, runtime
+from rodas.automotive import dbc, ldf, runtime
 
 root = Path("examples/automotive/signals")
 drive = dbc.parse((root / "gateway.dbc").read_text())[256]
@@ -85,7 +85,7 @@ schedule_xml = cluster.schedule_xml()
 door = cluster.publisher_parameters("Motion", [(0, {"Speed": 123.4}), (20, {"Speed": 0})])
 ```
 
-**CAN.** Set both application types to `inet.applications.canapp.CanSignalApp`.
+**CAN.** Set both application types to `rodas.applications.canapp.CanSignalApp`.
 The sender samples the newest complete map at or before each release time.
 The sample timestamps above are absolute simulation times in milliseconds.
 Changing the mutable `signalValues` map overrides the timed data until the

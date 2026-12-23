@@ -5,7 +5,7 @@ arbitration precedence on identical 11-bit ID 0x100 (CBFF r0=0 beats FBFF FDF=1)
 
 %includes:
 #include "ProtocolTest.h"
-#include "inet/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
 %global:
 
@@ -48,8 +48,8 @@ EV << "iso11898_can_fd_dlc_and_arb compiled\n";
 
 %file: test.ned
 
-import inet.node.can.CanNode;
-import inet.physicallayer.wired.can.CanBus;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
 
 network CanFdDlcNet
 {
