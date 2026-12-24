@@ -60,8 +60,14 @@ class ExchangeNode : public cSimpleModule
         inet::Packet ignored("background"), first("brake"), second("brake");
         emit(sent, &ignored);
         rx->emit(received, &ignored);
+        other->emit(received, &ignored);
+        check("packetExchangeVisualizer[0]", 0);
+        check("packetExchangeVisualizer[1]", 0);
         other->emit(sent, &first);
         rx->emit(received, &first);
+        other->emit(received, &first);
+        check("packetExchangeVisualizer[0]", 0);
+        check("packetExchangeVisualizer[1]", 0);
         emit(sent, &first);
         other->emit(received, &first);
         emit(sent, &second);

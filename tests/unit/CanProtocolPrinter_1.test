@@ -6,6 +6,7 @@ decapsulated CAN indications do not mis-parse payload bytes as CanFrameHeader.
 
 %includes:
 #include "inet/common/ProtocolTag_m.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/ByteCountChunk.h"
 #include "inet/common/packet/printer/PacketPrinter.h"
@@ -39,6 +40,14 @@ decapsulatedCan.addTag<can::CanInd>()->setCanId(0x100);
 decapsulatedCan.addTag<PacketProtocolTag>()->setProtocol(&can::protocol);
 std::cout << "can-ind-proto: " << printer.printPacketToString(&decapsulatedCan, "%p") << std::endl;
 std::cout << "can-ind-info: " << printer.printPacketToString(&decapsulatedCan, "%i") << std::endl;
+
+// A complete SocketCAN header is still application data after decapsulation.
+Packet lookalike("lookalike", makeShared<BytesChunk>(std::vector<uint8_t>{0, 0, 1, 0, 0, 0, 0, 0}));
+lookalike.addTag<can::CanInd>()->setCanId(0x200);
+lookalike.addTag<PacketProtocolTag>()->setProtocol(&can::protocol);
+auto raw = printer.printPacketToString(&lookalike, "%i");
+if (raw.find("(CAN) (inet::BytesChunk)") != 0 || raw.find("id=") != std::string::npos)
+    throw cRuntimeError("Misinterpreted CAN indication: %s", raw.c_str());
 
 Packet isotpFrame("isotp-sf");
 auto isotpHeader = makeShared<isotp::IsoTpHeader>();

@@ -9,10 +9,13 @@ the ACK slot and enters protocol exception on a later dominant delimiter.
 
 %includes:
 #include "ProtocolTest.h"
+#include "../../CanObservedPhy.h"
 
 %global:
 
 using namespace inet;
+using namespace inet::physicallayer;
+using namespace inet::can;
 using namespace inet::protocoltest;
 
 Define_ProtocolTestProgram()
@@ -23,6 +26,8 @@ Define_ProtocolTestProgram()
         return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
     };
     return ProtocolTest("iso11898_receiver_trailer_sampling")
+        .meanwhile(exactlyTimes(1, on("delimiter.bus").signal("canReceiverAckDelimiter").filterValue(3).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("delimiter.receiver[0].can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_FORM).filterEvent(at(3234250)).within(0.004)))
         // Port 1 reports the calculated bit position before the scheduled reaction.
         .meanwhile(exactlyTimes(1, on("penultimate.bus").signal("canReceiverEofFault").filterValue(2).within(0.012)))
         .meanwhile(never(on("penultimate.bus").signal("canReceiverOverload").within(0.012)))
@@ -115,6 +120,7 @@ network CanReceiverTrailerSamplingNet
 %inifile: omnetpp.ini
 
 [General]
+*.delimiter.receiver[0].can[0].phy.typename = "CanObservedPhy"
 network = CanReceiverTrailerSamplingNet
 seed-set = 0
 sim-time-limit = 13ms

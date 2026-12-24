@@ -48,18 +48,26 @@ for (const auto& vector : vectors) {
     if (computeFlexRayFrameCrc(expected, FlexRayChannel::A) != vector.crcA ||
         computeFlexRayFrameCrc(expected, FlexRayChannel::B) != vector.crcB)
         throw cRuntimeError("Wrong frame CRC for frame %d", vector.id);
-    auto trailer = makeShared<FlexRayTrailer>();
-    trailer->setFrameCrc(vector.crcA);
-    packet.insertAtBack(trailer);
+    for (auto crc : {vector.crcA, vector.crcB}) {
+        Packet frame(packet);
+        auto bytes = expected;
+        auto trailer = makeShared<FlexRayTrailer>();
+        trailer->setFrameCrc(crc);
+        frame.insertAtBack(trailer);
+        bytes.push_back(crc >> 16);
+        bytes.push_back(crc >> 8);
+        bytes.push_back(crc);
+        if (frame.peekAllAsBytes()->getBytes() != bytes)
+            throw cRuntimeError("Wrong trailer bytes for frame %d", vector.id);
+        Packet decoded("wire", makeShared<BytesChunk>(bytes));
+        if (decoded.peekAtFront<FlexRayHeader>()->getPayloadWords() * 2 != vector.payload.size() ||
+            decoded.peekAtBack<FlexRayTrailer>(B(3))->getFrameCrc() != crc)
+            throw cRuntimeError("Wrong decoded length or CRC for frame %d", vector.id);
+    }
+    // Retain a complete channel A frame for the reserved-bit decode check.
     expected.push_back(vector.crcA >> 16);
     expected.push_back(vector.crcA >> 8);
     expected.push_back(vector.crcA);
-    if (packet.peekAllAsBytes()->getBytes() != expected)
-        throw cRuntimeError("Wrong trailer bytes for frame %d", vector.id);
-    Packet decoded("wire", makeShared<BytesChunk>(expected));
-    if (decoded.peekAtFront<FlexRayHeader>()->getPayloadWords() * 2 != vector.payload.size() ||
-        decoded.peekAtBack<FlexRayTrailer>(B(3))->getFrameCrc() != vector.crcA)
-        throw cRuntimeError("Wrong decoded length or CRC for frame %d", vector.id);
     expected.front() |= 0x80;
     Packet reserved("reserved", makeShared<BytesChunk>(expected));
     auto received = reserved.peekAtFront<FlexRayHeader>();

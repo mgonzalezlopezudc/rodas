@@ -3,7 +3,7 @@
 ISO 15765-2:2024 Flow Control (BS=2, STmin=5ms, FC(WAIT)) and buffer overflow (FC(OVFLW)).
 The overflow check observes diagnostic signals, not a service confirmation.
 
-%extraargs: -r 0..1
+%extraargs: -r 0..2
 
 %includes:
 #include "ProtocolTest.h"
@@ -19,30 +19,34 @@ using namespace inet::protocoltest;
 
 Define_ProtocolTestProgram()
 {
+    const bool late = getEnvir()->getConfigEx()->getActiveRunNumber() == 2;
     const bool overflow = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
     const auto sent = on("ecuA.isotp").signal("packetSentToLower");
     const auto control = on("ecuB.isotp").signal("packetSentToLower");
     const auto delivered = on("ecuB.isotp").signal("packetSentToUpper");
     ProtocolTest test("iso15765_flow_control_and_timers");
     // The ordered steps alone would ignore premature frames during WAIT or at a block boundary.
-    test.meanwhile(exactlyTimes(overflow ? 1 : 5, EventPattern(sent).within(0.49)))
-        .meanwhile(exactlyTimes(overflow ? 1 : 3, EventPattern(control).within(0.49)))
-        .meanwhile(exactlyTimes(overflow ? 1 : 0, on("ecuA.isotp").signal("isotpError").within(0.49)))
+    test.meanwhile(exactlyTimes(overflow || late ? 1 : 5, EventPattern(sent).within(0.49)))
+        .meanwhile(exactlyTimes(overflow ? 1 : late ? 2 : 3, EventPattern(control).within(0.49)))
+        .meanwhile(exactlyTimes(overflow || late ? 1 : 0, on("ecuA.isotp").signal("isotpError").within(0.49)))
         .meanwhile(exactlyTimes(overflow ? 1 : 0, on("ecuB.isotp").signal("isotpError").within(0.49)))
-        .meanwhile(exactlyTimes(overflow ? 0 : 1, EventPattern(delivered).within(0.49)))
+        .meanwhile(exactlyTimes(overflow || late ? 0 : 1, EventPattern(delivered).within(0.49)))
         .once(EventPattern(sent).assertEvent([](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<IsoTpHeader>();
             return h->getPciType() == ISOTP_FF && h->getDataLength() == 30;
-        }).within(0.005));
+        }).capture("ffTree", [](const PacketEvent& e) { return e.treeId; }).within(0.005));
     if (overflow)
         return test.once(EventPattern(control).assertEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<IsoTpHeader>();
-                return h->getPciType() == ISOTP_FC && c.event.packet->peekDataAsBytes()->getBytes().at(0) == 0x32 && h->getFlowStatus() == ISOTP_FS_OVFLW;
+                const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
+                // BS and STmin are present but ignored for overflow. Their values are model choices.
+                return h->getPciType() == ISOTP_FC && h->getFlowStatus() == ISOTP_FS_OVFLW &&
+                    bytes.size() >= 3 && bytes[0] == 0x32 && bytes[1] == 2 && bytes[2] == 5;
             }).capture("overflowTree", [](const PacketEvent& e) { return e.treeId; }).within(0.01))
             .once(on("ecuB.isotp").signal("isotpError").assertValue(ISOTP_N_BUFFER_OVFLW).within(0.001))
             .once(on("ecuA.isotp").signal("packetReceivedFromLower").assertEvent([](const MatchContext& c) {
                 const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
-                return c.event.treeId == c.get("overflowTree").intValue() && !bytes.empty() && bytes[0] == 0x32;
+                return c.event.treeId == c.get("overflowTree").intValue() && bytes.size() >= 3 && bytes[0] == 0x32 && bytes[1] == 2 && bytes[2] == 5;
             }).within(0.01))
             .once(on("ecuA.isotp").signal("isotpError").assertValue(ISOTP_N_BUFFER_OVFLW).within(0.001));
 
@@ -51,16 +55,18 @@ Define_ProtocolTestProgram()
     // a pair separated by a renewed flow-control grant.
     const auto winner = on("ecuA.can[0].mac").signal("packetSentToLower");
     const auto finished = on("ecuA.can[0].mac").signal("canTransmissionConfirmed");
-    test.meanwhile(exactlyTimes(5, EventPattern(winner).within(0.48)))
-        .meanwhile(exactlyTimes(5, EventPattern(finished).within(0.48)));
+    test.meanwhile(exactlyTimes(late ? 1 : 5, EventPattern(winner).within(0.48)))
+        .meanwhile(exactlyTimes(late ? 1 : 5, EventPattern(finished).within(0.48)));
 
     test.unordered({EventPattern(control).assertEvent([](const MatchContext& c) {
         auto h = c.event.packet->peekAtFront<IsoTpHeader>();
         return h->getPciType() == ISOTP_FC && c.event.packet->peekDataAsBytes()->getBytes().at(0) == 0x31 && h->getFlowStatus() == ISOTP_FS_WAIT;
-    }).within(0.005), EventPattern(finished).capture("ffComplete", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.005)})
+    }).within(0.005), EventPattern(finished).assertEvent([](const MatchContext& c) {
+        return c.event.value == c.get("ffTree").intValue();
+    }).capture("ffComplete", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.005)})
         .once(on("ecuA.isotp").signal("packetReceivedFromLower").assertEvent([](const MatchContext& c) {
             const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
-            return !bytes.empty() && bytes[0] == 0x31;
+            return bytes.size() >= 3 && bytes[0] == 0x31;
         }).capture("waitArrival", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.005));
     auto cts = EventPattern(control).assertEvent([](const MatchContext& c) {
         auto h = c.event.packet->peekAtFront<IsoTpHeader>();
@@ -71,6 +77,15 @@ Define_ProtocolTestProgram()
         const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
         return bytes.size() >= 3 && bytes[0] == 0x30 && bytes[1] == 2 && bytes[2] == 5;
     });
+    // ISO 15765-2:2024 clause 9.8. The 10 ms timeout is a test setting.
+    // The later grant reaches the sender after the renewed interval expires.
+    if (late)
+        return test.once(on("ecuA.isotp").signal("isotpError").assertValue(ISOTP_N_TIMEOUT_BS)
+                .assertEvent([](const MatchContext& c) {
+                    return c.event.time == SimTime(c.get("waitArrival").doubleValue()) + SimTime(10, SIMTIME_MS);
+                }).within(0.011))
+            .once(EventPattern(cts).within(0.001))
+            .once(EventPattern(grant).within(0.001));
     test.once(EventPattern(cts).within(0.011)).once(EventPattern(grant).assertEvent([](const MatchContext& c) {
         return c.event.time > SimTime(c.get("ffComplete").doubleValue()) + SimTime(10, SIMTIME_MS) &&
             c.event.time < SimTime(c.get("waitArrival").doubleValue()) + SimTime(10, SIMTIME_MS);
@@ -85,8 +100,10 @@ Define_ProtocolTestProgram()
             auto frame = c.event.packet->peekAtFront<can::CanFrameHeader>();
             auto bytes = c.event.packet->peekDataAt<BytesChunk>(frame->getChunkLength(), B(1));
             return frame->getCanId() == 0x7e0 && bytes->getBytes().at(0) == 0x20 + sequence;
-        }).within(0.001));
-        auto completion = EventPattern(finished).capture("previousCompletion", [](const PacketEvent& e) {
+        }).capture("cfTree", [](const PacketEvent& e) { return e.treeId; }).within(0.001));
+        auto completion = EventPattern(finished).assertEvent([](const MatchContext& c) {
+            return c.event.value == c.get("cfTree").intValue();
+        }).capture("previousCompletion", [](const PacketEvent& e) {
             return e.time.dbl();
         }).within(0.001);
         if (sequence == 2)
@@ -138,9 +155,9 @@ seed-set = 0
 *.ecuB.isotp.rxCanId = 0x7E0
 *.ecuB.isotp.blockSize = 2
 *.ecuB.isotp.stMin = 5
-*.ecuB.isotp.rxMaxBufferSize = ${capacity=30B,29B}
-*.ecuB.isotp.rxFcWaitCount = ${1,0 ! capacity}
-*.ecuB.isotp.rxFcWaitInterval = 9.9ms
+*.ecuB.isotp.rxMaxBufferSize = ${capacity=30B,29B,30B}
+*.ecuB.isotp.rxFcWaitCount = ${1,0,1 ! capacity}
+*.ecuB.isotp.rxFcWaitInterval = ${9.9ms,9.9ms,10.5ms ! capacity}
 *.ecuA.isotp.nBsTimeout = 10ms
 
 *.ecuA.numApps = 1

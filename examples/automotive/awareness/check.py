@@ -18,10 +18,11 @@ def run(config, result_dir, debug):
     command = ["rodas"] + (["--debug"] if debug else [])
     command.extend(["-u", "Cmdenv", "-f", "omnetpp.ini", "-c", config, "-r", "0",
                     f"--result-dir={result_dir}", f"--output-scalar-file={output}",
-                    "--vector-recording=false", "--cmdenv-express-mode=false",
+                    f"--output-vector-file={result_dir}/{config}.vec", "--cmdenv-express-mode=false",
                     "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
                     "--*.roadside.cam.cmdenv-log-level=info",
-                    "--**.reportAge.result-recording-modes=min,max"])
+                    "--*.roadside.denm.cmdenv-log-level=info",
+                    "--**.reportAge.result-recording-modes=vector,min,max"])
     run = subprocess.run(command, cwd=HERE, check=True, text=True, stdout=subprocess.PIPE)
     values = {}
     for line in output.read_text().splitlines():
@@ -34,7 +35,62 @@ def run(config, result_dir, debug):
             r"(?m)^([0-9.]+)\|TrafficAwareness\.roadside\.cam\|Received CAM .*?stationId=(\d+)", run.stdout):
         arrivals[int(station)].append(float(time))
     values["roadside.cam", "arrivals"] = dict(arrivals)
+    values["roadside.denm", "submissions"] = [float(time) for time in re.findall(
+        r"(?m)^([0-9.]+)\|TrafficAwareness\.roadside\.denm\|Submitted DENM ", run.stdout)]
+    vectors = {}
+    for line in output.with_suffix(".vec").read_text().splitlines():
+        fields = line.split()
+        if fields[:1] == ["vector"] and fields[2] == "TrafficAwareness.receiver.cpm":
+            key = ("receiver.cpm", fields[3])
+            vectors[fields[1]] = key
+            values[key] = []
+        elif fields and fields[0] in vectors:
+            values[vectors[fields[0]]].append((float(fields[2]), float(fields[3])))
     return values
+
+
+def check_reports(config, values):
+    reports = values["receiver.cpm", "reportAge:vector"]
+    if len(reports) != 12:
+        raise AssertionError(f"{config} missing CPM samples")
+    expected = defaultdict(list)
+    for index, (received, age) in enumerate(reports):
+        sample = 0.3 + 0.5 * index
+        if abs(received - age - sample) > 1e-9:
+            raise AssertionError(f"{config} expected CPM sample at {sample} s")
+        # Object IDs follow observedMobilityModules. Both targets travel along y=100 m.
+        car_speed = 5 if config == "Moving" else 0
+        radius = 1 if config == "NoContinuity" else 10
+        objects = [(1, 25 + sample * 1.5), (2, 45 + sample * car_speed)]
+        visible = [(ident, round(x, 2)) for ident, x in objects if abs(x - 40) <= radius]
+        expected["reportedObjects"].append((received, len(visible)))
+        for ident, x in visible:
+            expected["objectId"].append((received, ident))
+            expected["objectX"].append((received, x))
+            expected["objectY"].append((received, 100))
+    for name in ("reportedObjects", "objectId", "objectX", "objectY"):
+        if values["receiver.cpm", name + ":vector"] != expected[name]:
+            raise AssertionError(f"{config} unexpected {name} in received CPM samples")
+
+
+def check_warnings(config, arrivals, submissions):
+    expected = []
+    if config in ("Stopped", "Queue"):
+        # A stop needs two observations at least 3 s apart. In Queue both stations
+        # must have qualified before the current CAM sender can trigger a warning.
+        qualified = set()
+        warned = set()
+        events = sorted((t, station) for station, times in arrivals.items() for t in times)
+        if len(set(t for t, _ in events)) != len(events):
+            raise AssertionError(f"{config} simultaneous CAMs make the triggering station ambiguous")
+        for t, station in events:
+            if t - arrivals[station][0] >= 3:
+                qualified.add(station)
+            if len(qualified) == len(arrivals) and station not in warned:
+                expected.append(t)
+                warned.add(station)
+    if submissions != expected:
+        raise AssertionError(f"{config} expected warnings at {expected}, got {submissions}")
 
 
 def check(config, values, objects, peak, alerts):
@@ -75,6 +131,8 @@ def check(config, values, objects, peak, alerts):
                 raise AssertionError("NoContinuity does not cross the 400 ms observation timeout")
         elif any(gap > 2 for gap in gaps):
             raise AssertionError(f"{config} station {station} has a gap over the 2 s observation timeout")
+    check_reports(config, values)
+    check_warnings(config, arrivals, values["roadside.denm", "submissions"])
     for service in ("receiver.vam", "receiver.cpm"):
         if not 0 < values[service, "reportAge:min"] <= values[service, "reportAge:max"] < 1:
             raise AssertionError(f"{config} {service} report age outside packet lifetime")

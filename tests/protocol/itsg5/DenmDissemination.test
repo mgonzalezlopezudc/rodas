@@ -358,17 +358,27 @@ Define_ProtocolTest(denm_dissemination)
     }
     test.act(action().at(0.150).run<DenmService>("first.denm", [](DenmService& service) {
         service.update(actionId, event(1));
-    })).once(EventPattern(received).assertEvent(checkMessage(150, 1, false)).within(0.02))
-        .act(action().at(0.190).run<DenmService>("first.denm", [=](DenmService& service) {
+    })).once(EventPattern(received).assertEvent(checkMessage(150, 1, false)).within(0.02));
+    auto cancellationBytes = std::make_shared<std::vector<uint8_t>>();
+    // cancel() submits synchronously, so start observing before the action.
+    if (run == 1)
+        test.meanwhile(exactlyTimes(1, EventPattern(submitted).assertEvent(checkMessage(190, 1, true))
+            .capture("cancellationTree", [=](const PacketEvent& e) {
+                *cancellationBytes = e.packet->peekDataAsBytes()->getBytes();
+                return static_cast<intval_t>(e.treeId);
+            }).within(0.05)));
+    test.act(action().at(0.190).run<DenmService>("first.denm", [=](DenmService& service) {
             service.cancel(actionId, SimTime(run == 1 ? 0.04 : 0), SimTime(run == 1 ? 0.10 : 0));
         }))
         .once(EventPattern(received).assertEvent(checkMessage(190, 1, true)).within(0.02))
         .meanwhile(never(EventPattern(received).within(0.16)));
     if (run == 1)
-        test.once(EventPattern(submitted).assertEvent(checkMessage(190, 1, true))
-                .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(0.23); }).within(0.045))
-            .once(EventPattern(submitted).assertEvent(checkMessage(190, 1, true))
-                .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(0.27); }).within(0.045));
+        for (int timeMs : {230, 270})
+            test.once(EventPattern(submitted).assertEvent(checkMessage(190, 1, true))
+                .assertEvent([=](const MatchContext& c) {
+                    return c.event.time == SimTime(timeMs, SIMTIME_MS) &&
+                        c.event.packet->peekDataAsBytes()->getBytes() == *cancellationBytes;
+                }).within(0.045));
     return test.meanwhile(never(EventPattern(submitted).within(0.12)))
         .act(action().at(0.300).run<ItsFacilitiesTestTransport>("first.transport", [](ItsFacilitiesTestTransport& transport) {
             transport.replay();

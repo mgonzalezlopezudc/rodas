@@ -129,14 +129,26 @@ for (const uint8_t subtype : {1, 2}) {
     checkPacket(packet, {"GeoNetworkingBasicHeader", "GeoNetworkingCommonHeader", "GeoNetworkingGbcHeader"}, {4, 8, 44}, false);
     const auto common = packet.peekAt<GeoNetworkingCommonHeader>(B(4));
     const auto gbc = packet.peekAt<GeoNetworkingGbcHeader>(B(12));
-    ASSERT(common->getHeaderSubtype() == subtype && gbc->getSequenceNumber() == 7);
-    ASSERT(gbc->getDistanceA() == 40 && gbc->getDistanceB() == 20 && gbc->getAngle() == 45);
+    const bool identityMatches = common->getHeaderSubtype() == subtype && gbc->getSequenceNumber() == 7;
+    ASSERT(identityMatches);
+    if (!identityMatches)
+        throw cRuntimeError("Incorrect GBC identity for subtype %d", subtype);
+    const bool dimensionsMatches = gbc->getDistanceA() == 40 && gbc->getDistanceB() == 20 && gbc->getAngle() == 45;
+    ASSERT(dimensionsMatches);
+    if (!dimensionsMatches)
+        throw cRuntimeError("Incorrect GBC dimensions for subtype %d", subtype);
     ProtocolPrinter::Context gbcContext;
     printer->print(common, &GeoNetworking::protocol, nullptr, gbcContext);
     printer->print(gbc, &GeoNetworking::protocol, nullptr, gbcContext);
     const auto info = gbcContext.infoColumn.str();
-    ASSERT(info.find(subtype == 1 ? "area:rectangle" : "area:ellipse") != std::string::npos);
-    ASSERT(info.find("a:40 m b:20 m angle:45 deg") != std::string::npos);
+    const bool shapeMatches = info.find(subtype == 1 ? "area:rectangle" : "area:ellipse") != std::string::npos;
+    ASSERT(shapeMatches);
+    if (!shapeMatches)
+        throw cRuntimeError("Incorrect GBC shape for subtype %d", subtype);
+    const bool descriptionMatches = info.find("a:40 m b:20 m angle:45 deg") != std::string::npos;
+    ASSERT(descriptionMatches);
+    if (!descriptionMatches)
+        throw cRuntimeError("Incorrect GBC description for subtype %d", subtype);
 }
 std::cout << "GeoNetworking introspection passed" << std::endl;
 

@@ -25,8 +25,6 @@ namespace inet::protocoltest {
 
 class ItsG5PpduProbe : public cSimpleModule, public cListener
 {
-    int denms = 0;
-    int cams = 0;
     bool ngv = false;
   protected:
     using cListener::finish;
@@ -35,7 +33,7 @@ class ItsG5PpduProbe : public cSimpleModule, public cListener
         for (const char *station : {"roadside", "relay", "vehicle"})
             getParentModule()->getSubmodule(station)->getSubmodule("wlan")->getSubmodule("radio")->subscribe(transmissionStartedSignal, this);
     }
-    void receiveSignal(cComponent *, simsignal_t, cObject *value, cObject *) override {
+    void receiveSignal(cComponent *source, simsignal_t, cObject *value, cObject *) override {
         const auto tx = check_and_cast<const physicallayer::Ieee80211Transmission *>(value);
         const auto packet = tx->getPacket();
         const bool denm = !strcmp(packet->getName(), "DENM");
@@ -46,12 +44,8 @@ class ItsG5PpduProbe : public cSimpleModule, public cListener
         if (ngv ? !dynamicPtrCast<const physicallayer::Ieee80211NgvPhyHeader>(header) :
                   !dynamicPtrCast<const physicallayer::Ieee80211OfdmPhyHeader>(header))
             throw cRuntimeError("Unexpected emitted ITS-G5 PPDU format");
-        denms += denm;
-        cams += cam;
-    }
-    void finish() override {
-        if (denms < 3 || cams < 1)
-            throw cRuntimeError("Missing observed DENM or CAM PPDU");
+        const auto station = source->getParentModule()->getParentModule();
+        emit(registerSignal((std::string(station->getName()) + "Ppdu").c_str()), packet);
     }
 };
 Define_Module(ItsG5PpduProbe);
@@ -104,6 +98,7 @@ Define_ProtocolTest(itsg5_end_to_end)
     const bool ngv = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
     const auto identity = [](const PacketEvent& e) { return static_cast<intval_t>(e.treeId); };
     const auto sameDenm = [](const MatchContext& c) { return c.event.treeId == c.get("denmTree").intValue(); };
+    const auto sameCam = [](const MatchContext& c) { return c.event.treeId == c.get("camTree").intValue(); };
     return ProtocolTest("itsg5_end_to_end")
         .act(enableBeacon(0.105, "roadside.router"))
         .act(enableBeacon(0.140, "relay.router"))
@@ -111,10 +106,13 @@ Define_ProtocolTest(itsg5_end_to_end)
         .act(enableBeacon(0.210, "receiver.router"))
         .once(queued("roadside.wlan.mac.hcf.edca.edcaf[3].pendingQueue", "DENM").capture("denmTree", identity).within(0.35))
         .once(frame("roadside.wlan.mac", "DENM", ngv, 0, 7).assertEvent(sameDenm).within(0.04))
+        .once(on("ppduProbe").signal("roadsidePpdu").assertEvent(sameDenm).within(0.001))
         .once(queued("relay.wlan.mac.hcf.edca.edcaf[3].pendingQueue", "DENM").assertEvent(sameDenm).within(0.04))
         .once(frame("relay.wlan.mac", "DENM", ngv, 0, 7).assertEvent(sameDenm).within(0.04))
+        .once(on("ppduProbe").signal("relayPpdu").assertEvent(sameDenm).within(0.001))
         .once(queued("vehicle.wlan.mac.hcf.edca.edcaf[3].pendingQueue", "DENM").assertEvent(sameDenm).within(0.04))
         .once(frame("vehicle.wlan.mac", "DENM", ngv, 0, 7).assertEvent(sameDenm).within(0.04))
+        .once(on("ppduProbe").signal("vehiclePpdu").assertEvent(sameDenm).within(0.001))
         .once(on("receiver.denm").signal("denmReceived").assertEvent(sameDenm).assertEvent([](const MatchContext& c) {
             const auto gn = c.event.packet->getTag<GeoNetworkingInd>();
             const auto denm = its::Denm::decode(c.event.packet->peekDataAsBytes()->getBytes());
@@ -122,9 +120,10 @@ Define_ProtocolTest(itsg5_end_to_end)
                 denm.actionId.stationId == 100 && denm.eventPosition.longitude == -79981868 &&
                 denm.approachingPath.size() == 1;
         }).within(0.01))
-        .once(queued("vehicle.wlan.mac.hcf.edca.edcaf[1].pendingQueue", "CAM").within(0.75))
-        .once(frame("vehicle.wlan.mac", "CAM", ngv, 2, 3).within(0.04))
-        .once(on("receiver.cam").signal("camReceived").assertEvent([](const MatchContext& c) {
+        .once(queued("vehicle.wlan.mac.hcf.edca.edcaf[1].pendingQueue", "CAM").capture("camTree", identity).within(0.75))
+        .once(frame("vehicle.wlan.mac", "CAM", ngv, 2, 3).assertEvent(sameCam).within(0.04))
+        .once(on("ppduProbe").signal("vehiclePpdu").assertEvent(sameCam).within(0.001))
+        .once(on("receiver.cam").signal("camReceived").assertEvent(sameCam).assertEvent([](const MatchContext& c) {
             const auto btp = c.event.packet->getTag<BtpInd>();
             const auto gn = c.event.packet->getTag<GeoNetworkingInd>();
             const auto cam = its::Cam::decode(c.event.packet->peekDataAsBytes()->getBytes());
@@ -146,7 +145,12 @@ import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
 import rodas.protocoltest.RodasProtocolTester;
 
-simple ItsG5PpduProbe {}
+simple ItsG5PpduProbe
+{
+    @signal[roadsidePpdu](type=inet::Packet);
+    @signal[relayPpdu](type=inet::Packet);
+    @signal[vehiclePpdu](type=inet::Packet);
+}
 
 network ItsG5EndToEndNetwork
 {

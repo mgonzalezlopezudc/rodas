@@ -64,6 +64,12 @@ Define_ProtocolTestProgram()
                       double dt = (c.event.time - txStartCeff).dbl();
                       return h->getCanId() == 0x1ABCDE01 && h->getPayloadLength() == 8 && std::fabs(dt - 254e-6) < 1e-9;
                   })
+                  .within(0.01))
+        .once(on("ecuB.can[0].mac").signal("packetSentToUpper")
+                  .filterEvent([](const MatchContext& c) {
+                      auto ind = c.event.packet->findTag<CanInd>();
+                      return ind != nullptr && ind->getCanId() == 0x1ABCDE01 && ind->getFrameFormat() == CAN_CEFF && c.event.packet->getByteLength() == 8;
+                  })
                   .within(0.01));
 }
 

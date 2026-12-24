@@ -23,20 +23,31 @@ def require(condition, message):
         raise ValueError(message)
 
 
+ADVISORY_SEND = re.compile(r"^ES id (\d+) tid (\d+) .*? c inet::Packet n signal-advisory-0 ")
+
+
 def read_trace(path, radio_positions=False):
     records = []
+    advisory_trees = {}
     with path.open() as stream:
         time = None
         for line in stream:
-            event = EVENT_TIME.match(line)
-            if event:
+            if event := EVENT_TIME.match(line):
+                message = line.split(" msg ")[1].split()[0]
                 time = Decimal(event[1])
+            # OMNeT++ duplicates packets between layers but preserves the packet tree ID.
+            if line.startswith("ES ") and (send := ADVISORY_SEND.match(line)):
+                advisory_trees[send[1]] = send[2]
             traffic = SUMO_RECORD.match(line)
             if traffic:
                 records.append((time, "traffic", *traffic[1].split()))
+                if traffic[1].startswith("advisory received "):
+                    records.append((time, "advisory receipt tree", advisory_trees.get(message)))
             packet = PACKET_RECORD.match(line)
             if packet:
                 records.append((time, *packet.groups()))
+                if packet[2] == "signal-advisory-0" and packet[1] in ("Transmission started", "Received packet"):
+                    records.append((time, "advisory packet tree", packet[1], advisory_trees.get(message)))
                 if radio_positions and packet[1] in ("Transmission started", "Reception started"):
                     position = re.search(r"startPosition = \(([-0-9.]+), ([-0-9.]+), ([-0-9.]+)\)", line)
                     require(position is not None, "Missing radio position")
@@ -232,6 +243,24 @@ def person_events(trace):
         ("traffic", "person", "departed"), ("traffic", "person", "arrived")}]
 
 
+def check_beacon(beacon, backend, config_name):
+    first, last = Decimal("1.1"), Decimal("44.1")
+    send_time, next_tick = Decimal("1.135"), Decimal("1.2")
+    creations = [record for record in beacon if record[1:5] == ("traffic", "person", "created", "host")]
+    removals = [record for record in beacon if record[1:5] == ("traffic", "person", "removed", "host")]
+    require(len(creations) == 1 and creations[0][0] == first and creations[0][5] == "walker" and
+            removals == [(last, "traffic", "person", "removed", "host", "walker")],
+            f"{backend}/{config_name}: unexpected pedestrian host lifetime")
+    sent = [record[0] for record in beacon if record[1:] == ("Transmission started", "pedestrian-beacon-0")]
+    received = [record[0] for record in beacon if record[1:] == ("Received packet", "pedestrian-beacon-0")]
+    require(len(sent) == 1 and send_time <= sent[0] < next_tick, f"{backend}/{config_name}: expected one beacon transmission")
+    if config_name == "PedestrianBeacon":
+        require(len(received) == 1 and sent[0] < received[0] < next_tick,
+                f"{backend}: expected one beacon delivery before the next traffic tick")
+    else:
+        require(not received, f"{backend}: beacon received on the wrong channel")
+
+
 def check_pedestrian_crossing(run, root, output):
     directory = "mobility/sumo/crossing"
     base = root / "showcases" / directory / "traffic.sumocfg"
@@ -258,7 +287,6 @@ def check_pedestrian_crossing(run, root, output):
     config.write(config_path, encoding="utf-8", xml_declaration=True)
 
     first, last = Decimal("1.1"), Decimal("44.1")
-    send_time, next_tick = Decimal("1.135"), Decimal("1.2")
     first_samples = None
     observe = "--*.sumoManager.observePedestrians=true"
     fake_gui = "--cmdenv-fake-gui=true"
@@ -301,19 +329,7 @@ def check_pedestrian_crossing(run, root, output):
         for config_name in ("PedestrianBeacon", "PedestrianBeaconNoDelivery"):
             beacon = run(directory, f"{config_name}-{backend}", config_name, backend)
             require(pedestrian_crossing_traffic(beacon) == traffic, f"{backend}/{config_name}: wireless changed traffic")
-            creations = [record for record in beacon if record[1:5] == ("traffic", "person", "created", "host")]
-            removals = [record for record in beacon if record[1:5] == ("traffic", "person", "removed", "host")]
-            require(len(creations) == 1 and creations[0][0] == first and creations[0][5] == "walker" and
-                    removals == [(last, "traffic", "person", "removed", "host", "walker")],
-                    f"{backend}/{config_name}: unexpected pedestrian host lifetime")
-            sent = [record[0] for record in beacon if record[1:] == ("Transmission started", "pedestrian-beacon-0")]
-            received = [record[0] for record in beacon if record[1:] == ("Received packet", "pedestrian-beacon-0")]
-            require(len(sent) == 1 and send_time <= sent[0] < next_tick, f"{backend}/{config_name}: expected one beacon transmission")
-            if config_name == "PedestrianBeacon":
-                require(len(received) == 1 and sent[0] < received[0] < next_tick,
-                        f"{backend}: expected one beacon delivery before the next traffic tick")
-            else:
-                require(not received, f"{backend}: beacon received on the wrong channel")
+            check_beacon(beacon, backend, config_name)
         print(f"{backend}: 430 pedestrian samples matched SUMO and only the matched-channel beacon was delivered")
 
 
@@ -339,8 +355,14 @@ def check_signal_advisory(run, root, output):
             if variant == "NoDelivery":
                 require(not received, f"{name}: received a broadcast on the wrong channel")
             else:
-                require(len(received) == 1 and initial_send < received[0][0] < boundary and received[0][4:] == ("crossing", "0.1"),
+                require(len(received) == 1 and frame[0] < received[0][0] < boundary and received[0][4:] == ("crossing", "0.1"),
                         f"{name}: missing timely delivery of the advertised crossing sample")
+                trees = [record for record in trace if record[1] in ("advisory packet tree", "advisory receipt tree")]
+                require(trees and trees[0][-1] is not None and trees == [
+                    (frame[0], "advisory packet tree", "Transmission started", trees[0][-1]),
+                    (received[0][0], "advisory packet tree", "Received packet", trees[0][-1]),
+                    (received[0][0], "advisory receipt tree", trees[0][-1]),
+                ], f"{name}: Wi-Fi frame and received advisory do not share a packet tree")
             if variant:
                 require(not requests and not speeds and not releases, f"{name}: feedback affected a control run")
             else:
@@ -497,6 +519,9 @@ def check_3d_crossing(run):
         for config in ("PedestrianMarkers", "PedestrianBeacon"):
             base = run("mobility/sumo/crossing", f"2d-{config}-{backend}", config, backend, fake_gui)
             osg = run("mobility/sumo/osg/crossing", f"3d-{config}-{backend}", config + "3D", backend, fake_gui)
+            if config == "PedestrianBeacon":
+                check_beacon(base, backend, config)
+                check_beacon(osg, backend, config)
             require(pedestrian_crossing_traffic(osg) == pedestrian_crossing_traffic(base),
                     f"{backend}/{config}: 3D visualization changed the traffic trace")
             require(host_lifecycle(osg) == host_lifecycle(base),

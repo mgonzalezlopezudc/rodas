@@ -1,8 +1,8 @@
 %description:
 
-ISO 15765-2:2024 Single Frame (SF, 5 B), Classical CAN multi-frame (112 B, SN wrap
+ISO 15765-2:2024 clauses 9.6.2 through 9.6.5. Single Frame (SF, 5 B), Classical CAN multi-frame (112 B, SN wrap
 past 15), and CAN FD 32-bit escape First Frame (5000 B, FF_DL > 4095) segmentation
-and reassembly.
+and reassembly. The configured 0xCC pad value is a model choice.
 
 %extraargs: -r 0..1
 
@@ -25,9 +25,15 @@ Define_ProtocolTestProgram()
     const auto sent = on("ecuA.isotp").signal("packetSentToLower");
     const auto upper = on("ecuB.isotp").signal("packetSentToUpper");
     const auto received = on("ecuB.app[0]").signal("packetReceived");
-    auto payload = [](size_t size) {
+    auto pattern = [](size_t size) {
+        std::vector<uint8_t> data(size);
+        for (size_t i = 0; i < size; ++i)
+            data[i] = static_cast<uint8_t>(i);
+        return data;
+    };
+    auto payload = [=](size_t size) {
         return [=](const MatchContext& c) {
-            return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(size, 0xaa);
+            return c.event.packet->peekDataAsBytes()->getBytes() == pattern(size);
         };
     };
     ProtocolTest test("iso15765_single_and_multi_frame");
@@ -35,19 +41,22 @@ Define_ProtocolTestProgram()
     if (!fd) {
         test.once(EventPattern(sent).assertEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<IsoTpHeader>();
-                return c.event.packet->peekDataAsBytes()->getBytes().at(0) == 5 && h->getPciType() == ISOTP_SF && h->getDataLength() == 5;
+                return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>{5, 0, 1, 2, 3, 4, 0xcc, 0xcc} &&
+                    h->getPciType() == ISOTP_SF && h->getDataLength() == 5;
             }).within(0.005))
             .once(EventPattern(upper).assertEvent(payload(5)).within(0.005))
             .once(EventPattern(received).assertEvent(payload(5)).within(0.005));
     }
     const int size = fd ? 5000 : 112;
+    const auto data = pattern(size);
     test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<IsoTpHeader>();
             auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
             const std::vector<uint8_t> prefix = fd ? std::vector<uint8_t>{0x10, 0, 0, 0, 0x13, 0x88} :
                                                      std::vector<uint8_t>{0x10, 0x70};
             return h->getPciType() == ISOTP_FF && h->getDataLength() == size &&
-                bytes.size() == (fd ? 64 : 8) && std::equal(prefix.begin(), prefix.end(), bytes.begin());
+                bytes.size() == (fd ? 64 : 8) && std::equal(prefix.begin(), prefix.end(), bytes.begin()) &&
+                std::equal(bytes.begin() + prefix.size(), bytes.end(), data.begin());
         }).within(0.1))
         .once(on("ecuA.can[0].mac").signal("packetSentToLower").assertEvent([=](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<CanFrameHeader>();
@@ -71,7 +80,7 @@ Define_ProtocolTestProgram()
             int frameSize = fd ? (i == count ? 32 : 64) : 8;
             return h->getPciType() == ISOTP_CF && h->getSequenceNumber() == (i % 16) &&
                 bytes.size() == frameSize && bytes[0] == (0x20 | (i % 16)) &&
-                std::all_of(bytes.begin() + 1, bytes.begin() + 1 + dataSize, [](uint8_t b) { return b == 0xaa; }) &&
+                std::equal(bytes.begin() + 1, bytes.begin() + 1 + dataSize, data.begin() + (fd ? 58 : 6) + (i - 1) * capacity) &&
                 std::all_of(bytes.begin() + 1 + dataSize, bytes.end(), [](uint8_t b) { return b == 0xcc; });
         }).within(0.01));
     return test.once(EventPattern(upper).assertEvent(payload(size)).within(0.5))
@@ -119,6 +128,7 @@ seed-set = 0
 *.ecuB.isotp.rxCanId = 0x7E0
 
 *.ecuA.numApps = 3
+*.ecuA.app[*].payloadPattern = "counter"
 *.ecuA.app[*].useIsoTp = true
 *.ecuA.app[*].canId = 0x7E0
 *.ecuA.app[*].isotpRxCanId = 0x7E8

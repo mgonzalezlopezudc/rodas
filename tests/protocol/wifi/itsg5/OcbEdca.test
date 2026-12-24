@@ -39,9 +39,29 @@ Define_ProtocolTest(ocb_edca)
         return c.event.packet && c.event.packet->peekAtFront<Ieee80211MacHeader>()->getType() == ST_ACK &&
                c.event.packet->peekAtFront<Ieee80211MacHeader>()->getReceiverAddress() == senderAddress;
     }); };
+    const auto rawTime = [](const PacketEvent& e) { return static_cast<intval_t>(e.time.raw()); };
+    const auto atSifs = [](const MatchContext& c) {
+        // 158-byte QoS MPDU at 6 Mb/s takes 256 us, followed by 32 us SIFS.
+        return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(288, SIMTIME_US).raw();
+    };
+    auto nextDraw = [=] {
+        return on(contentionPath.c_str()).signal("backoffPeriodGenerated")
+            .capture("drawSlots", [](const PacketEvent& e) { return e.value; })
+            .capture("drawTime", rawTime);
+    };
+    auto afterDraw = [=](const MatchContext& c, int cw) {
+        auto slots = c.get("drawSlots").doubleValue();
+        return slots >= 0 && slots <= cw &&
+            c.event.time.raw() - c.get("drawTime").intValue() == (aifs + slot * slots).raw();
+    };
     ProtocolTest test("ocb_edca");
-    test.intercept(tap("radioMedium").from("receiver").to("sender")
-        .within(0.1).drop().describe("drop ACKs for the first unicast"))
+    // Ordered steps skip unrelated events. Count across the whole exchange,
+    // including waits for ACK, retry-limit notification and discard.
+    test.meanwhile(exactlyTimes(10, data().within(0.249)))
+        .meanwhile(exactlyTimes(9, ack().within(0.249)))
+        .meanwhile(exactlyTimes(10, on(contentionPath.c_str()).signal("backoffPeriodGenerated").within(0.249)))
+        .intercept(tap("radioMedium").from("receiver").to("sender")
+            .within(0.1).drop().describe("drop ACKs for the first unicast"))
         .act(action().at(0.001).run<OcbTestEndpoint>("peer.endpoint", [](OcbTestEndpoint& endpoint) {
             endpoint.sendPayload(9, MacAddress::BROADCAST_ADDRESS, -1, 1000);
         }))
@@ -54,7 +74,7 @@ Define_ProtocolTest(ocb_edca)
         .once(on("sender.wlan.mac").signal("packetReceivedFromLower").filterEvent(isDataFrame)
             .capture("idle", [](const PacketEvent& e) { return e.time.dbl(); })
             .describe("the end of the peer's busy period").within(0.002))
-        .once(data().assertEvent([=](const MatchContext& c) {
+        .once(data().capture("attemptTime", rawTime).assertEvent([=](const MatchContext& c) {
             auto slots = c.get("slots").doubleValue();
             // Seed 0 draws 15 slots from a 16-slot window or 3 from a 4-slot window here.
             return slots == (priority == 7 ? 3 : 15) &&
@@ -63,27 +83,19 @@ Define_ProtocolTest(ocb_edca)
         }).capture("sequence", [](const PacketEvent& e) { return e.packet->peekAtFront<Ieee80211DataHeader>()->getSequenceNumber().get(); })
           .capture("fragment", [](const PacketEvent& e) { return e.packet->peekAtFront<Ieee80211DataHeader>()->getFragmentNumber(); })
           .describe("first grant at CWmin after the OCB AIFS and the observed backoff").within(0.002))
-        .once(ack().describe("receiver sends ACK for the first attempt").within(0.002));
+        .once(ack().assertEvent(atSifs).describe("receiver sends ACK for the first attempt").within(0.002));
 
     int cw = cwMin;
     for (int attempt = 1; attempt <= 8; ++attempt) {
         cw = std::min(cwMax, 2 * cw + 1);
-        auto drawSlots = "retrySlots" + std::to_string(attempt);
-        auto drawTime = "retryDrawTime" + std::to_string(attempt);
-        test.once(on(contentionPath.c_str()).signal("backoffPeriodGenerated")
-            .capture(drawSlots.c_str(), [](const PacketEvent& e) { return e.value; })
-            .capture(drawTime.c_str(), [](const PacketEvent& e) { return e.time.dbl(); })
-            .describe("retry backoff draw").within(0.002))
-            .once(data().assertEvent([=](const MatchContext& c) {
-            auto slots = c.get(drawSlots.c_str()).doubleValue();
-            auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
-            return slots >= 0 && slots <= cw &&
-                c.event.time >= SimTime(c.get(drawTime.c_str()).doubleValue()) + slot * slots &&
-                verifyAttempt(c, cw, true, 1) && h->getSequenceNumber().get() == c.get("sequence").intValue() &&
-                h->getFragmentNumber() == c.get("fragment").intValue();
-        })
-            .describe("a retry in a fresh grant with the expected contention window").within(0.018))
-            .once(ack().describe("receiver sends ACK for this retry").within(0.002));
+        test.once(nextDraw().describe("retry backoff draw").within(0.002))
+            .once(data().capture("attemptTime", rawTime).assertEvent([=](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
+                return afterDraw(c, cw) && verifyAttempt(c, cw, true, 1) &&
+                    h->getSequenceNumber().get() == c.get("sequence").intValue() &&
+                    h->getFragmentNumber() == c.get("fragment").intValue();
+            }).describe("a retry in a fresh grant with the expected contention window").within(0.018))
+            .once(ack().assertEvent(atSifs).describe("receiver sends ACK for this retry").within(0.002));
     }
     test.once(on((edcafPath + ".recoveryProcedure").c_str()).signal("retryLimitReached").filterEvent(isDataFrame)
         .describe("the first frame reaches the retry limit").within(0.002))
@@ -91,7 +103,10 @@ Define_ProtocolTest(ocb_edca)
             auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
             return c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength() + B(8) + IPv4_MIN_HEADER_LENGTH, B(1))->getBytes().at(0) == 1;
         }).describe("the first MSDU is discarded").within(0.001));
-    return test.once(data().assertEvent([=](const MatchContext& c) { return verifyAttempt(c, cwMax, false, 2); })
+    return test.once(nextDraw().describe("backoff draw for the second MSDU").within(0.002))
+        .once(data().assertEvent([=](const MatchContext& c) {
+            return afterDraw(c, cwMax) && verifyAttempt(c, cwMax, false, 2);
+        })
         .describe("the second queued MSDU in its own zero-limit TXOP after the first reaches its retry limit").within(0.018));
 }
 

@@ -103,7 +103,7 @@ class BufferAnalysisTests(unittest.TestCase):
                 ("0.000040", ctrl, "bufferUpdated", 4, "A", 1, 0, 2, 1, "", ""),
                 ("0.000050", ctrl, "bufferCleared", 269, "A", 1, 0, "", 2, "", "lifecycle"),
                 # Post-T1 rejection excluded
-                ("0.000060", ctrl, "writeRejected", 9, "A", 1, 0, "", "", "", "unconfigured transmit buffer"),
+                ("0.000060", ctrl, "writeRejected", "", "", "", "", "", "", "", "missing or invalid FlexRayReq"),
             ]
             m, e = _write_buffer_fixture(root, rows=rows)
             res = analyze_buffer_run(m, e, "0.000010", "0.000050")
@@ -114,10 +114,26 @@ class BufferAnalysisTests(unittest.TestCase):
                 "clearedByLifecycleWithoutSent": 1,
                 "pending": 1,  # slot 4 v2 still current at T1=0.000050
             })
+            terminal = [(row["slotId"], row["version"], row["terminalTime"], row["outcome"])
+                        for row in res["terminal"]]
+            self.assertCountEqual(terminal, [
+                (3, 2, "0.00001", "supersededWithoutSent"),
+                (3, 3, "0.000025", "invalidatedWithoutSent"),
+                (4, 1, "0.00004", "sent"),
+                (269, 1, "0.000035", "supersededWithoutSent"),
+                (269, 2, "0.00005", "clearedByLifecycleWithoutSent"),
+            ])
             self.assertEqual(res["writeRejected"]["total"], 3)
             self.assertEqual(res["writeRejected"]["byReason"], {
                 "unconfigured transmit buffer": 1,
                 "wrong transmit payload length": 2,
+            })
+
+            # A shorter window places the second rejection exactly at T1.
+            endpoints = analyze_buffer_run(m, e, "0.000010", "0.000020")
+            self.assertEqual(endpoints["writeRejected"]["byReason"], {
+                "unconfigured transmit buffer": 1,
+                "wrong transmit payload length": 1,
             })
 
             # At T1=0.000032, slot 269 v1 is no longer current, still has openSnapshot=1 -> pending!

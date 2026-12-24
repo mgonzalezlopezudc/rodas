@@ -64,6 +64,8 @@ def check_traffic(records, fcd):
     expected_keys = [(time, vehicle) for time in times for vehicle in VEHICLES]
     samples = [(time, fields[0]) for time, kind, *fields in records if kind == "sample"]
     require(samples == expected_keys, "Unexpected traffic sample IDs or order")
+    pose_keys = [(time, fields[0]) for time, kind, *fields in records if kind == "pose"]
+    require(pose_keys == expected_keys, "Unexpected mobility pose IDs or order")
     poses = {}
     for time, kind, *fields in records:
         if kind != "pose":
@@ -76,7 +78,6 @@ def check_traffic(records, fcd):
         require(abs(math.remainder(yaw - (90 - heading), 360)) <= 0.1,
                 f"Heading mismatch for {vehicle} at {time}")
         poses[time, vehicle] = (x, y, z)
-    require(list(poses) == expected_keys, "Unexpected mobility pose IDs or order")
     require(poses[STEP, "lead"] == (20, 10, 0), "First lead sample ignored the network coordinates")
     return poses
 

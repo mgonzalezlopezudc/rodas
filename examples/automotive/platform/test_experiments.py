@@ -69,4 +69,6 @@ class StudyPlanTest(unittest.TestCase):
             for vector in batch:
                 self.assertIn(vector.removesuffix(".vec") + ".vci", files)
             vectors.extend(batch)
+        self.assertEqual(sum(item["layout"] == "NoWarning" for item in plan.values()), 12)
+        self.assertEqual(len(vectors), 1812)
         self.assertEqual(len(set(vectors)), 1812)

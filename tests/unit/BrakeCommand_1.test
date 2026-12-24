@@ -8,38 +8,44 @@ remaining actions, serial wrap, and a delayed enable following a release.
 using inet::automotive::BrakeCommand;
 
 %activity:
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Brake command failed %s", description);
+};
 const BrakeCommand enable{255, 0x12345678, 1000, 45, false};
 const std::vector<uint8_t> expected = {0xff, 0x12, 0x34, 0x56, 0x78, 0x03, 0xe8, 0x2d};
-ASSERT(enable.encode() == expected);
+require(enable.encode() == expected, "enable bytes");
 auto padded = expected;
 padded.resize(46);
 auto decoded = BrakeCommand::decode(padded);
-ASSERT(decoded && decoded->encode() == expected);
-ASSERT(!decoded->isNewerThan(enable));
+require(decoded && decoded->encode() == expected, "padded command");
+require(!decoded->isNewerThan(enable), "duplicate serial");
 
 // Two commands in one millisecond straddle the serial wrap.
 const BrakeCommand release{0, enable.generationMs, 0, 0, true};
-ASSERT(release.isNewerThan(enable));
-ASSERT(!enable.isNewerThan(release));
-ASSERT(release.encode().back() == 0x80);
-ASSERT(BrakeCommand::decode(release.encode())->expirationMs() == enable.generationMs);
+require(release.isNewerThan(enable), "serial wrap");
+require(!enable.isNewerThan(release), "reverse wrap");
+require(release.encode().back() == 0x80, "cancellation bit");
+auto cancelled = BrakeCommand::decode(release.encode());
+require(cancelled && cancelled->expirationMs() == enable.generationMs, "release expiry");
 const BrakeCommand ambiguous{128, enable.generationMs, 1000, 45, false};
-ASSERT(!ambiguous.isNewerThan(release));
+require(!ambiguous.isNewerThan(release), "half range");
 const BrakeCommand delayed{1, enable.generationMs - 1, 1000, 45, false};
-ASSERT(!delayed.isNewerThan(release));
+require(!delayed.isNewerThan(release), "old generation");
 
 // The triggering action cancelled, but another one remains.
 const BrakeCommand remaining{0, UINT32_MAX, UINT16_MAX, 127, true};
-ASSERT(remaining.isNewerThan(release));
-ASSERT(remaining.encode().back() == 0xff);
+require(remaining.isNewerThan(release), "new generation");
+require(remaining.encode().back() == 0xff, "maximum deceleration");
 decoded = BrakeCommand::decode(remaining.encode());
-ASSERT(decoded && decoded->cancellation && decoded->decelerationTenths == 127);
-ASSERT(decoded->expirationMs() == 4295032830LL);
+require(decoded && decoded->cancellation && decoded->decelerationTenths == 127, "remaining action");
+require(decoded->expirationMs() == 4295032830LL, "wide expiry");
 
-ASSERT(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 1}));
-ASSERT(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 1, 0x80}));
-ASSERT(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 0, 45}));
-ASSERT(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 0, 0}));
+require(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 1}), "truncated command");
+require(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 1, 0x80}), "zero deceleration");
+require(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 0, 45}), "missing lifetime");
+require(!BrakeCommand::decode({1, 0, 0, 0, 1, 0, 0, 0}), "empty enable");
 EV << "Verified brake snapshots and ordering\n";
 
 %contains: stdout

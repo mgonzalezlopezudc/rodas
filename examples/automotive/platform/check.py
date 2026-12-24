@@ -140,13 +140,18 @@ def measure(folder, case, run, data):
         assert abs(release - ended) < 1e-9, case
         assert abs(response - submitted - speeds[0][0]) < 1e-9, case
     positions = {"front": {}, "middle": {}, "rear": {}}
-    for t, vehicle, x in re.findall(r"^([0-9.]+)\|[^|]+\|SUMO sample (\w+) ([-0-9.]+) ", text, re.M):
+    sumo_speeds = {}
+    pattern = r"^([0-9.]+)\|[^|]+\|SUMO sample (\w+) (\S+) \S+ \S+ (\S+) "
+    for t, vehicle, x, speed in re.findall(pattern, text, re.M):
         time = float(t)
         assert time not in positions[vehicle], case
         positions[vehicle][time] = float(x)
+        if vehicle == "rear":
+            sumo_speeds[time] = float(speed)
     rear = positions["rear"]
     # Mobility notifications may omit unchanged positions while the car stands still.
-    step = speeds[0][0]
+    step = int(case[4:case.index("ms")]) / 1000 if case.startswith("Step") else 0.1
+    assert speeds[0][0] == step, case
     # All selected Stop scenarios run for 5 s; the others run for 2 s.
     # Use the configured horizon, so truncating all three traces cannot pass.
     end = 5 if case.endswith("Stop") else 2
@@ -154,6 +159,20 @@ def measure(folder, case, run, data):
     assert {round(t, 9) for t in rear} == expected_ticks and all(t in rear for t, _ in speeds), case
     assert speeds[-1][0] == end or case.endswith("Stop") and speeds[-1][1] == 0, case
     assert positions["middle"].keys() == rear.keys() == positions["front"].keys(), case
+    recorded = dict(speeds)
+    assert [t for t, _ in speeds] == sorted(recorded), case
+    previous = None
+    for t in sorted(rear):
+        speed = sumo_speeds[t]
+        if t in recorded:
+            assert abs(recorded[t] - speed) < 0.000051, (case, t, recorded[t], speed)
+            assert (recorded[t] == 0) == (speed == 0), (case, t)
+        else:
+            assert case.endswith("Stop") and previous is not None and sumo_speeds[previous] == speed == 0, (case, t)
+        if previous is not None:
+            # SUMO advances by the new speed times the step. The log prints six significant digits.
+            assert abs(rear[t] - rear[previous] - speed * step) < 0.00011, (case, t, speed)
+        previous = t
     gap = min(positions["middle"][t] - rear[t] for t in rear if t >= incident)
     front_gap = min(positions["front"][t] - positions["middle"][t] for t in rear if t >= incident)
     stop = next((time for time, speed in speeds if speed < 1e-8), None)

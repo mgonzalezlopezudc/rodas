@@ -39,10 +39,16 @@ Define_ProtocolTestProgram()
         .once(on("node[0].flexray.controller").signal("dynamicOverrun").filterValue(0).within(0.00009)
             .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(4942, SIMTIME_US); }))
         .act(action().at(4949e-6).run<FlexRayTestHost>("node[0].host", [](FlexRayTestHost& host) {
+            if (host.transmissionIds[0].size() != 2 || host.transmissionEnds[0].size() != 2 ||
+                host.transmissionEnds[0].back() != std::make_pair(host.transmissionIds[0][1], SimTime(4942, SIMTIME_US)))
+                throw cRuntimeError("Expected slot 269 to stop at the local cutoff");
             if (host.sentIds != std::vector<int>{268})
                 throw cRuntimeError("Aborted frame 269 must not report FrameSent");
         }))
         .act(action().at(4950e-6).run<FlexRayTestHost>("node[1].host", [](FlexRayTestHost& host) {
+            auto it = std::find(host.receivedStarts[0].begin(), host.receivedStarts[0].end(), SimTime(4915125, SIMTIME_NS));
+            if (it == host.receivedStarts[0].end() || host.updateIds[0] != std::vector<long>{host.receivedIds[0].at(it - host.receivedStarts[0].begin())})
+                throw cRuntimeError("Shortening did not identify slot 269");
             if (host.updates[0] != std::vector<simtime_t>{SimTime(4942125, SIMTIME_NS)})
                 throw cRuntimeError("Shortening did not reach the receiver at the propagated cutoff");
         }))
@@ -50,7 +56,7 @@ Define_ProtocolTestProgram()
             .assertEvent([](const MatchContext& c) { return FlexRayTestSupport::isPayload(c, 269, 0, 1, {}, 127); }))
         .act(action().at(9990e-6).run<FlexRayTestHost>("node[0].host", [](FlexRayTestHost& host) {
             if (host.starts[0] != std::vector<simtime_t>{SimTime(4627, SIMTIME_US), SimTime(4915, SIMTIME_US), SimTime(9636, SIMTIME_US)})
-                throw cRuntimeError("Unexpected FlexRay wire starts on channel B");
+                throw cRuntimeError("Unexpected FlexRay wire starts on channel A");
             if (host.sentIds != std::vector<int>{268, 269} || host.sentCycles != std::vector<int>{0, 1})
                 throw cRuntimeError("The aborted frame should only report FrameSent on its retry");
         }));

@@ -40,6 +40,12 @@ Define_ProtocolTestProgram()
                       auto h = c.event.packet->peekAtFront<CanFrameHeader>();
                       return h->getFrameFormat() == CAN_FEFF && h->getPayloadLength() == 48 && h->getDlc() == 14;
                   })
+                  .within(0.01))
+        .once(on("ecuA.can[0].mac").signal("packetReceivedFromLower")
+                  .filterEvent([](const MatchContext& c) {
+                      auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                      return h->getFrameFormat() == CAN_FBFF && h->getPayloadLength() == 12 && h->getDlc() == 9 && h->getCanId() == 0x101;
+                  })
                   .within(0.01));
 }
 
@@ -80,7 +86,7 @@ seed-set = 0
 *.ecuA.app[0].startTime = 1ms
 *.ecuA.app[0].sendCount = 1
 
-*.ecuB.numApps = 2
+*.ecuB.numApps = 3
 *.ecuB.app[0].frameFormat = "fbff"
 *.ecuB.app[0].canId = 0x100
 *.ecuB.app[0].brs = true
@@ -96,6 +102,14 @@ seed-set = 0
 *.ecuB.app[1].startTime = 4ms
 *.ecuB.app[1].sendCount = 1
 *.ecuB.app[1].receiveEnabled = false
+
+*.ecuB.app[2].frameFormat = "fbff"
+*.ecuB.app[2].canId = 0x101
+*.ecuB.app[2].brs = true
+*.ecuB.app[2].payloadLength = 12B
+*.ecuB.app[2].startTime = 7ms
+*.ecuB.app[2].sendCount = 1
+*.ecuB.app[2].receiveEnabled = false
 
 %contains: stdout
 PROTOCOLTEST iso11898_can_fd_dlc_and_arb: PASS

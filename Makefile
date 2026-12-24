@@ -35,4 +35,5 @@ check: all
 	python3 -m unittest discover -s showcases/flexray/tests
 	python3 -m unittest discover -s showcases/wireless/itsg5/replay
 	python3 -m unittest discover -s tests/misc/sumo -p test_buildings.py
+	python3 -m unittest discover -s tests/misc/featurestate
 	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/smoke

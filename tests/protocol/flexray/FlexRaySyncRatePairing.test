@@ -36,7 +36,17 @@ Define_ProtocolTestProgram()
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 6, 0, true, true, true); }))
         .meanwhile(exactlyTimes(1, on("node[1].flexray.controller").signal("rateCorrectionStatus").within(0.010)))
         .meanwhile(exactlyTimes(1, on("node[1].flexray.controller").signal("rateCorrectionStatus").within(0.010).assertValue(1)))
-        .once(on("node[1].flexray.controller").signal("rateCorrection").within(0.010).assertValue(8));
+        .once(on("node[1].flexray.controller").signal("rateCorrection").within(0.010).assertValue(8))
+        .act(action().at(40.1e-3).run<FlexRayTestHost>("node[1].host", [](FlexRayTestHost& host) {
+            // Even cycles have no offset contribution. Each rate tick adds 25 ns.
+            for (auto [cycle, rate] : {std::pair{2, 0}, {4, 4}, {6, 8}}) {
+                auto start = host.cycleStarts.at(cycle);
+                auto next = host.cycleStarts.at(cycle + 1);
+                if (start.first != cycle || next.first != cycle + 1 ||
+                    next.second - start.second != SimTime(5000000 + 25 * rate, SIMTIME_NS))
+                    throw cRuntimeError("Rate correction not applied during cycle %d", cycle);
+            }
+        }));
 }
 
 %activity:

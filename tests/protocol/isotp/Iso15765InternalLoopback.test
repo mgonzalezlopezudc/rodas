@@ -20,13 +20,22 @@ class LoopbackConfirmationMonitor : public cSimpleModule, public cListener
     long pendingTree = -1;
     simtime_t submitted;
     int confirmations = 0;
+    int busFrames = 0;
 
     virtual void initialize() override {
         auto mac = getModuleByPath("^.ecu.can[0].mac");
+        getModuleByPath("^.bus")->subscribe("packetReceived", this);
         mac->subscribe("packetSentToLower", this);
         mac->subscribe("canTransmissionConfirmed", this);
     }
-    virtual void receiveSignal(cComponent *, simsignal_t, cObject *object, cObject *) override {
+    virtual void receiveSignal(cComponent *, simsignal_t signal, cObject *object, cObject *) override {
+        // The bus emits CanSignal, not an INET Packet.
+        if (signal == registerSignal("packetReceived")) {
+            if (simTime() < SimTime(110, SIMTIME_MS))
+                throw cRuntimeError("Internal transfer escaped onto the bus");
+            ++busFrames;
+            return;
+        }
         if (pendingTree != -1)
             throw cRuntimeError("Loopback frame submitted without confirmation of previous frame");
         pendingTree = check_and_cast<Packet *>(object)->getTreeId();
@@ -40,6 +49,8 @@ class LoopbackConfirmationMonitor : public cSimpleModule, public cListener
     }
     virtual void finish() override {
         int expected = getEnvir()->getConfigEx()->getActiveRunNumber() == 1 ? 9 : 6;
+        if (busFrames != 1)
+            throw cRuntimeError("Expected one normal bus delivery, saw %d", busFrames);
         if (pendingTree != -1 || confirmations != expected)
             throw cRuntimeError("Missing loopback confirmations");
     }
@@ -52,8 +63,7 @@ Define_ProtocolTestProgram()
     auto sent = on("ecu.isotp").signal("packetSentToLower");
     auto delivered = on("ecu.isotp").signal("packetSentToUpper");
     ProtocolTest test("iso15765_internal_loopback");
-    test.meanwhile(never(on("bus").signal("packetReceived").within(0.1)))
-        .meanwhile(never(on("bus").signal("canBusArbitrationTime").within(0.1)))
+    test.meanwhile(never(on("bus").signal("canBusArbitrationTime").within(0.1)))
         .meanwhile(exactlyTimes(singleFrameBlock ? 9 : 6, EventPattern(sent).within(0.1)))
         .meanwhile(exactlyTimes(0, on("ecu.isotp").signal("isotpError").within(0.1)))
         .meanwhile(exactlyTimes(1, EventPattern(delivered).within(0.1)))
@@ -77,6 +87,8 @@ Define_ProtocolTestProgram()
     return test.once(EventPattern(delivered).assertEvent([](const MatchContext& c) {
             return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(30, 0xaa);
         }).within(0.005))
+        // A normal sender exercises the same two observers after the silence window.
+        .once(on("bus").signal("canBusArbitrationTime").within(0.12))
         .act(action().at(0.12).run<cModule>("ecu", [](cModule&) {}));
 }
 
@@ -95,16 +107,31 @@ network IsoTpLoopbackNet
         bus: CanBus;
         monitor: LoopbackConfirmationMonitor;
         ecu: CanNode;
+        control: CanNode;
+        peer: CanNode;
     connections:
         ecu.cang[0] <--> bus.port++;
+        control.cang[0] <--> bus.port++;
+        peer.cang[0] <--> bus.port++;
 }
 
 %inifile: omnetpp.ini
 [General]
 network = IsoTpLoopbackNet
 sim-time-limit = 0.13s
+*.control.numApps = 1
+*.control.app[0].startTime = 110ms
+*.control.app[0].sendCount = 1
+*.control.app[0].canId = 0x321
+*.bus.arbitrationWindow = 100ns
+*.peer.numApps = 1
+*.peer.app[0].sendCount = 0
+*.peer.app[0].receiveEnabled = true
+*.control.can[0].bitrate = 500kbps
+*.peer.can[0].bitrate = 500kbps
 *.bus.nominalBitrate = 500kbps
 *.ecu.can[0].bitrate = 500kbps
+*.ecu.can[0].mac.acceptanceFilter = "0x7E0/0x7FF"
 *.ecu.can[0].mac.loopbackMode = "internal"
 *.ecu.isotp.typename = "IsoTp"
 *.ecu.isotp.txCanId = 0x7E0

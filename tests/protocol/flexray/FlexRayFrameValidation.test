@@ -10,6 +10,28 @@ using namespace inet;
 using namespace inet::flexray;
 using namespace inet::protocoltest;
 
+// PS10 chapters 3 and 4. Each vector supplies five header bytes, sixteen
+// zero data bytes and three trailer bytes. Keep the receiver codec out of
+// the stimulus, including the framing bits and the shortened duration.
+static void sendVector(FlexRayPhy& phy, uint64_t header, uint32_t trailer, int durationBits = 254)
+{
+    auto wire = new FlexRayWireSignal("staticVector");
+    wire->tssBits = 11;
+    wire->bits = std::vector<bool>(11, false);
+    wire->bits.push_back(true);
+    for (int i = 0; i < 24; ++i) {
+        uint8_t byte = i < 5 ? header >> (8 * (4 - i)) : i < 21 ? 0 : trailer >> (8 * (23 - i));
+        wire->bits.insert(wire->bits.end(), {true, false});
+        for (int bit = 7; bit >= 0; --bit)
+            wire->bits.push_back((byte >> bit) & 1);
+    }
+    wire->frameEndBit = wire->bits.size();
+    wire->bits.insert(wire->bits.end(), {false, true});
+    wire->setBitLength(wire->bits.size());
+    wire->encodingDuration = SimTime(25400, SIMTIME_NS);
+    phy.send(wire, SendOptions().transmissionId(wire->getId()).duration(SimTime(durationBits * 100, SIMTIME_NS)), "wire$o");
+}
+
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("flexray_frame_validation")
@@ -22,24 +44,24 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("node[1].host").signal("packetReceivedFromLower").within(0.0004)
             .filterEvent([](const MatchContext& c) { return FlexRayTestSupport::isPayload(c, 11, 0, 0, {}); })))
         .act(action().at(49e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 0, 0); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x20021109c0, 0xc51af3); }))
         .act(action().at(84e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 3, 0, 0, true, false, false, false, false, true); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x2003117480, 0x289f3f); }))
         .act(action().at(119e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 5, 0, 0); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x2005107b00, 0xff5806); }))
         .act(action().at(154e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 5, 0, 0, true, false, false, false, false, false, 50); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x2005107b00, 0xff5806, 50); }))
         .act(action().at(216e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 6, 0, 0); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x200610fcc0, 0x94bb9a); }))
         .act(action().at(259e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 8, 0, 0, true, false, true); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x2808104040, 0xee6515); }))
         .act(action().at(294e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 9, 0, 0, false, false, false, true); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x4009108540, 0x661381); }))
         .act(action().at(329e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 10, 0, 0, true, false, false, false, true); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0xa00a100280, 0xccce25); }))
         // 369.475 us + 125 ns propagation + 25.4 us encoding = 395 us at slot end.
         .act(action().at(369.475e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 11, 0, 0); }))
+            [](FlexRayPhy& phy) { sendVector(phy, 0x200b107fc0, 0x9603c8); }))
         .act(action().at(0.0004).run<FlexRayTestHost>("node[1].host", [](FlexRayTestHost& host) {
             const std::vector<std::string> expected = {"frame CRC", "static slot content", "coding",
                 "spanning frame", "static slot content", "static slot content"};

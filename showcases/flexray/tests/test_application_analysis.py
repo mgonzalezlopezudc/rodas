@@ -179,11 +179,14 @@ class ApplicationAnalysisTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             rows = [
-                # Stream 1: warmup at exact T0=5ms with gen=2ms (age(5+)=3ms -> age(15-)=13ms, mean=8ms)
+                # Stream 1: warmup at 4ms before T0=5ms with gen=2ms (age(5+)=3ms -> age(15-)=13ms, mean=8ms)
                 ("0.002", "Net.node[0].host", "generated", 1, 0, "", 8, ""),
                 # Stream 2: generated at 2ms (<T0), accepted at 7ms (in (T0, T1)) -> t_start=7ms, eff=8ms, age 5..13ms -> mean 9ms
                 ("0.002", "Net.node[0].host", "generated", 2, 0, "", 8, ""),
-                ("0.005", "Net.node[2].host", "accepted", 1, 0, "A", 8, ""),
+                # Stream 5 has the same generation but is accepted exactly at T0.
+                ("0.002", "Net.node[0].host", "generated", 5, 0, "", 8, ""),
+                ("0.004", "Net.node[2].host", "accepted", 1, 0, "A", 8, ""),
+                ("0.005", "Net.node[2].host", "accepted", 5, 0, "A", 8, ""),
                 ("0.007", "Net.node[2].host", "accepted", 2, 0, "A", 8, ""),
                 # Stream 3: only accepted at exact T1=15ms -> eff=0, None
                 ("0.010", "Net.node[0].host", "generated", 3, 0, "", 8, ""),
@@ -201,9 +204,11 @@ class ApplicationAnalysisTests(unittest.TestCase):
                     {"streamId": 2, "source": "Net.node[0].host", "destinations": ["Net.node[2].host"]},
                     {"streamId": 3, "source": "Net.node[0].host", "destinations": ["Net.node[2].host"]},
                     {"streamId": 4, "source": "Net.node[0].host", "destinations": ["Net.node[2].host"]},
+                    {"streamId": 5, "source": "Net.node[0].host", "destinations": ["Net.node[2].host"]},
                 ],
             }
             streams = analyze_application_run(manifest_path, events_path, cfg)["streams"]
+            self.assertEqual(streams["5:Net.node[2].host"]["aoi"], streams["1:Net.node[2].host"]["aoi"])
             self.assertEqual(Decimal(streams["1:Net.node[2].host"]["aoi"]["effectiveDuration"]), Decimal("0.010"))
             self.assertEqual(Decimal(streams["1:Net.node[2].host"]["aoi"]["meanAoI"]), Decimal("0.008"))
             self.assertEqual(Decimal(streams["1:Net.node[2].host"]["aoi"]["maxObservedAge"]), Decimal("0.013"))

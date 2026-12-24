@@ -13,6 +13,7 @@ using namespace inet::protocoltest;
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("flexray_static_null_frame")
+        .meanwhile(exactlyTimes(1, on("node[1].host").signal("packetReceivedFromLower").within(0.0051)))
         .act(FlexRayTestSupport::epoch("node[0].flexray.controller", 0, SimTime(10, SIMTIME_US)))
         .act(FlexRayTestSupport::epoch("node[1].flexray.controller", 0, SimTime(10, SIMTIME_US)))
         .once(on("node[1].flexray.phyA").signal("packetReceivedFromLower").within(0.00008)

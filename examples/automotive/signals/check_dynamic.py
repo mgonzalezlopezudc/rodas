@@ -29,10 +29,10 @@ def parameters(module, values):
 
 def simulate(directory, output, debug, settings, config='General', error=None):
     command = ['rodas'] + (['--debug'] if debug else [])
-    command += ['-u', 'Cmdenv', '-c', config, '-r', '0', '--vector-recording=false',
-                '--cmdenv-express-mode=false', '--cmdenv-log-level=info', '--cmdenv-log-prefix=%J ',
+    command += ['-u', 'Cmdenv', '-c', config, '-r', '0',
+                '--cmdenv-express-mode=false', '--cmdenv-log-level=info', '--cmdenv-log-prefix=%t|%J ',
                 f'--result-dir={output}']
-    command += [f'--{key}={value}' for key, value in settings.items()]
+    command += [f'--{key}={value}' for key, value in {'vector-recording': 'false', **settings}.items()]
     run = subprocess.run(command, cwd=directory, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if error is not None:
         if run.returncode == 0 or error not in run.stdout or 'undisposed object:' in run.stdout:
@@ -115,6 +115,7 @@ def check_gateway(message, output, debug):
     settings = {
         # Begin after FlexRay startup so every sample spans four active cycles.
         'sim-time-limit': '120ms',
+        'vector-recording': 'true',
         **parameters('source.app[0]', {**can_app(message, timed_samples(60)), 'startTime': '60ms', 'sendCount': 6}),
         '*.receiver.sink.expectedByte': -1,
         '*.peer[0].host.typename': '"rodas.applications.automotive.gateway.SignalFlexRayReceiver"',
@@ -122,7 +123,23 @@ def check_gateway(message, output, debug):
     }
     log = simulate(HERE.parent / 'gateway', output, debug, settings)
     check_payloads('Ethernet', message, re.findall(r'Ethernet monitor .*?payload=([0-9a-f]+)', log), 2)
-    check_payloads('FlexRay', message, re.findall(r'FlexRay monitor payload=([0-9a-f]+)', log), 4)
+    frames = re.findall(r'(?m)^([0-9.]+)\|.*?FlexRay monitor payload=([0-9a-f]+)', log)
+    check_payloads('FlexRay', message, [payload for _, payload in frames], 4)
+    # Bind each payload to the host's slot indication and the controller cycle containing it.
+    series = {('AutomotiveGateway.peer[0].host', 'receivedOnA:vector'): [],
+              ('AutomotiveGateway.peer[0].flexray.controller', 'cycleStarted:vector'): []}
+    vectors = {}
+    for line in (output / 'General-#0.vec').read_text().splitlines():
+        fields = line.split()
+        if fields[:1] == ['vector'] and (fields[2], fields[3]) in series:
+            vectors[fields[1]] = (fields[2], fields[3])
+        elif fields and fields[0] in vectors:
+            series[vectors[fields[0]]].append((float(fields[2]), int(fields[3])))
+    slots = [t for t, slot in series['AutomotiveGateway.peer[0].host', 'receivedOnA:vector'] if slot == 3]
+    check_values('FlexRay slot 3 times', slots, [float(t) for t, _ in frames])
+    starts = series['AutomotiveGateway.peer[0].flexray.controller', 'cycleStarted:vector']
+    cycles = [max((start, cycle) for start, cycle in starts if start <= t)[1] for t in slots]
+    check_values('FlexRay cycles', cycles, [(cycles[0] + i) % 64 for i in range(12)])
 
 
 if __name__ == '__main__':

@@ -64,8 +64,12 @@ ASSERT(!surfaces.lanes[3].hasRightLaneDivider);
 ASSERT(surfaces.lanes[4].kind == LaneKind::CROSSING && surfaces.lanes[4].width == 4.0);
 ASSERT(surfaces.lanes[5].kind == LaneKind::WALKING_AREA);
 checkPoints(surfaces.lanes[5].points, {{10, 0, 0}, {11, 0, 0}, {11, 1, 0}});
-ASSERT(parse(street).lanes.size() == 4);
-ASSERT(parse(street, EdgeSelection::ALL).lanes.size() == 7);
+auto normal = parse(street);
+auto all = parse(street, EdgeSelection::ALL);
+ASSERT(normal.lanes.size() == 4);
+ASSERT(all.lanes.size() == 7);
+if (normal.lanes.size() != 4 || all.lanes.size() != 7)
+    throw cRuntimeError("Expected four normal lanes and seven lanes overall");
 
 auto checkRejected = [&](const char *xml, const char *diagnostic, EdgeSelection selection = EdgeSelection::NORMAL) {
     try {

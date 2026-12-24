@@ -42,8 +42,21 @@ Define_Module(LoopbackBidObserver);
 
 Define_ProtocolTestProgram()
 {
+    auto request = [](int us, uint8_t byte) {
+        return [=](const MatchContext& c) {
+            auto req = c.event.packet->findTag<CanReq>();
+            return c.event.time == SimTime(us, SIMTIME_US) && req && req->getCanId() == 0x250 &&
+                c.event.packet->peekAllAsBytes()->getBytes() == std::vector<uint8_t>(4, byte);
+        };
+    };
     static bool selected100 = false;
     return ProtocolTest("iso11898_queueing_and_loopback")
+        .meanwhile(exactlyTimes(1, on("ecuC.app[0]").signal("packetSent").filterEvent(request(5020, 0x11)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("ecuC.app[1]").signal("packetSent").filterEvent(request(5050, 0x22)).within(0.009)))
+        .meanwhile(exactlyTimes(2, on("bus").signal("observedBidPort").filterValue(5).within(0.025)))
+        .meanwhile(exactlyTimes(1, on("ecuF.can[0].mac").signal("packetSentToLower").within(0.025)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canPayloadBytesSent")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(20216, SIMTIME_US); }).within(0.025)))
         .meanwhile(never(on("ecuB.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x300 && !selected100;
@@ -91,8 +104,8 @@ Define_ProtocolTestProgram()
                       auto h = c.event.packet->peekAtFront<CanFrameHeader>();
                       if (h->getCanId() != 0x250)
                           return false;
-                      auto raw = c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(1));
-                      return raw->getByte(0) == 0x22;
+                      auto raw = c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(4));
+                      return h->getPayloadLength() == 4 && raw->getBytes() == std::vector<uint8_t>(4, 0x22);
                   })
                   .describe("CanLatestValueQueue delivers latest 0x22 payload")
                   .within(0.009))
@@ -143,7 +156,7 @@ Define_ProtocolTestProgram()
                   .within(0.025))
         .once(on("ecuF.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
-                      return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x600;
+                      return c.event.time == SimTime(20222, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x600;
                   })
                   .describe("ecuF re-arbitrates 0x600 after arbitration loss with one-shot error retry")
                   .within(0.002));

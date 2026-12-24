@@ -60,6 +60,9 @@ Define_ProtocolTestProgram()
     };
     static long selectedBit = -1;
     return ProtocolTest("iso11898_transmitter_delay_compensation")
+        .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("canAckPulseScheduled").filterValue(1).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("canAckContributor").filterValue(1).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("canAckSample").filterValue(1).within(0.014)))
         // BER selects a local data-phase position; the model records a fault marker.
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.sender.can[0].phy").signal("canInjectedErrorType").filterValue(CAN_ERR_BIT).within(0.014)))
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.sender.can[0].phy").signal("canInjectedErrorBitPos").filterEvent([](const MatchContext& c) {

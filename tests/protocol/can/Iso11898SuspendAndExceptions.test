@@ -7,7 +7,8 @@ ESI preservation, and synthetic error-signal response (PR 5):
    stuffingMode="none", txTime=216us). After frame 1's TX_ACKED (TEC 136->135,
    still ERROR_PASSIVE), frame 2 starts arbitration after 3-bit IFS + 8-bit
    Suspend Transmission = 22 us (exact offset 238 us from frame 1 start).
-3. At t=25ms, ecuB sends an explicit ESI=true CAN FD request; ecuC receives it.
+3. At t=25ms, ecuB sends an explicit ESI=true CAN FD request. The first
+   transmission fails. The retry keeps ESI set at the sender and ecuC.
 4. At t=30ms, ecuC injects an error signal with duringArbitration and
    dominantAfterErrorFlag metadata. This is a regression for the response to
    those markers; it does not establish a physical stuff error or error flag.
@@ -33,9 +34,19 @@ using namespace inet::protocoltest;
 Define_ProtocolTestProgram()
 {
     static simtime_t tTx1 = SIMTIME_ZERO;
+    static long explicitTree = -1;
     static simtime_t rec15 = SIMTIME_ZERO;
 
     return ProtocolTest("iso11898_suspend_and_exceptions")
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("packetSentToLower").within(0.028)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                if (explicitTree == -1)
+                    explicitTree = c.event.treeId;
+                return c.event.treeId == explicitTree && h->getCanId() == 0x250 && h->getFrameFormat() == CAN_FBFF && h->getEsi();
+            }).within(0.028)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTecChanged").filterValue(8).within(0.028)))
         .meanwhile(never(on("ecuA.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
                 return tTx1 != SIMTIME_ZERO && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x200 &&
@@ -90,7 +101,7 @@ Define_ProtocolTestProgram()
                   })
                   .describe("Error Passive frame 2 waits 3-bit IFS + 8-bit Suspend Transmission (238 us)")
                   .within(0.025))
-        // Inject explicit CanReq::esi=true frame on ecuB, plus arbitration error to verify esi preserved on retry
+        // The PHY error schedule corrupts only the first B attempt.
         .act(action()
                  .at(0.025)
                  .run("ecuB.app[0]", [](cModule *m) {
@@ -110,7 +121,7 @@ Define_ProtocolTestProgram()
         .once(on("ecuC.can[0].mac").signal("packetReceivedFromLower")
                   .filterEvent([](const MatchContext& c) {
                       auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                      return h->getCanId() == 0x250 && h->getEsi();
+                      return c.event.treeId == explicitTree && h->getCanId() == 0x250 && h->getEsi();
                   })
                   .describe("explicit CanReq::esi=true preserved even while ecuB is ERROR_ACTIVE")
                   .within(0.028))
@@ -201,6 +212,7 @@ seed-set = 0
 *.ecuA.app[2].startTime = 30ms
 *.ecuA.app[2].sendCount = 1
 
+*.ecuB.can[0].phy.errorFrameSchedule = "1"
 *.ecuB.numApps = 1
 *.ecuB.app[0].sendCount = 0
 *.ecuB.app[0].receiveEnabled = true

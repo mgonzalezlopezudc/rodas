@@ -4,12 +4,13 @@
 import argparse
 import csv
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
 
 CASES = "Control Direct Detailed Outage Overlap Timed Cancel Behind Platoon Stale Arbitration StopActuator CrashActuator".split()
-METRICS = "vehicleSpeed activeHazards hazardReceptionDelay hazardResponseDelay brakeCommand brakeApplied gatewayIngressDelay cruiseTarget".split()
+METRICS = "vehicleSpeed activeHazards hazardReceptionDelay hazardResponseDelay brakeCommand brakeApplied gatewayIngressDelay cruiseTarget camPositionSampled".split()
 
 
 def read_vectors(folder, cases=CASES, metrics=METRICS):
@@ -37,6 +38,41 @@ def read_vectors(folder, cases=CASES, metrics=METRICS):
             raise ValueError("Missing or duplicate Behind DENM reception count")
         vectors["Behind", "middle.denm", "denmReceived"] = float(matches[0][3])
     return vectors
+
+
+def check_stale(data, folder):
+    log = folder / "Stale.log"
+    if not log.exists() or ("Stale", "middle.cam", "camPositionSampled") not in data:
+        raise ValueError("Missing Stale CAM evidence. Run check.py without --reuse to record it.")
+    trace = log.read_text()
+    with (folder / "Stale-#0.vec").open() as stream:
+        run_id = next(line.split()[1] for line in stream if line.startswith("run "))
+    assert f"Assigned runID={run_id}\n" in trace and "Simulation time limit reached" in trace
+
+    # The middle vehicle is station 11. Its CAMs are farther apart than the 80 ms lifetime.
+    epoch_ms = 710000001234
+    times, stamps = data["Stale", "middle.cam", "camPositionSampled"]
+    samples = dict(zip(times, stamps, strict=True))
+    sent = {}
+    expected = []
+    pattern = (r"(?m)^([0-9.]+)\|ConnectedVehicle\.(middle|rear)\.cam\|"
+               r"(Generated|Received) CAM treeId=(\d+) stationId=11 generationDeltaTime=(\d+)")
+    for time, car, event, tree, mark in re.findall(pattern, trace):
+        if (car, event) == ("middle", "Generated"):
+            stamp = samples[float(time)]
+            assert stamp == epoch_ms + int(float(time) * 1000)
+            assert tree not in sent and stamp % 65536 == int(mark)
+            sent[tree] = stamp
+        elif (car, event) == ("rear", "Received"):
+            stamp = sent[tree]
+            assert stamp % 65536 == int(mark)
+            expiry = (stamp - epoch_ms + 80) / 1000
+            assert float(time) < expiry
+            expected.extend([(float(time), True), (expiry, False)])
+    times, targets = data["Stale", "rear.cruise", "cruiseTarget"]
+    assert expected and len(expected) == len(times)
+    for (time, active), actual, target in zip(expected, times, targets, strict=True):
+        assert abs(actual - time) < 1e-9 and (target >= 0 if active else target == -1), (time, actual, target)
 
 
 def check(data):
@@ -157,10 +193,19 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.reuse:
         for case in CASES:
-            subprocess.run(["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", case, "-r", "0",
-                            "--result-dir=" + str(args.results)], check=True)
+            command = ["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", case, "-r", "0",
+                       "--result-dir=" + str(args.results)]
+            if case == "Stale":
+                command += ["--*.middle.cam.camPositionSampled.result-recording-modes=vector",
+                            "--cmdenv-express-mode=false", "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
+                            "--**.cam.cmdenv-log-level=info", "--**.cmdenv-log-level=warn"]
+                with (args.results / "Stale.log").open("w") as log:
+                    subprocess.run(command, check=True, stdout=log)
+            else:
+                subprocess.run(command, check=True)
     data = read_vectors(args.results)
     check(data)
+    check_stale(data, args.results)
     check_cancellation(args.results / "cancel-timed", args.reuse)
     if args.plot:
         plot(data, args.plot)

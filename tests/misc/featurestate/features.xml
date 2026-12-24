@@ -1,0 +1,27 @@
+<features cppSourceRoots="src" definesFile="src/inet/features.h">
+  <feature id="Lin" name="LIN scheduled bus" initiallyEnabled="true" requires="" nedPackages="inet.linklayer.lin inet.examples.automotive.lin" />
+  <feature id="Someip" name="SOME/IP" initiallyEnabled="true" requires="Udp Ipv4 Ethernet Loopback" nedPackages="inet.applications.someip inet.examples.automotive.someip" />
+  <feature id="ConnectedVehicle" name="Connected vehicle" initiallyEnabled="false" requires="ItsG5SumoShowcases AutomotiveGateway" nedPackages="inet.applications.automotive.vehicle inet.examples.automotive.connected" />
+  <feature id="AutomotiveGateway" name="Automotive gateway" initiallyEnabled="true" requires="Can FlexRayExamples Ethernet" nedPackages="inet.applications.automotive.gateway inet.examples.automotive.gateway inet.examples.automotive.ecu" />
+  <feature id="AutomotivePlatform" name="Integrated vehicle architectures" initiallyEnabled="false" requires="ConnectedVehicle Lin" nedPackages="inet.examples.automotive.platform" />
+  <feature id="Can" name="CAN bus" initiallyEnabled="true" nedPackages="inet.linklayer.can inet.physicallayer.wired.can inet.node.can inet.applications.canapp inet.transportlayer.contract.isotp" />
+  <feature id="Ethernet" name="Ethernet" initiallyEnabled="true" nedPackages="inet.applications.ethernet inet.linklayer.ethernet inet.networks.ethernet inet.node.ethernet inet.physicallayer.wired.ethernet" />
+  <feature id="FlexRayExamples" name="FlexRay examples" initiallyEnabled="true" nedPackages="inet.applications.flexray inet.examples.flexray" />
+  <feature id="Ieee80211" name="IEEE 802.11" initiallyEnabled="true" nedPackages="inet.linklayer.ieee80211 inet.node.wireless inet.physicallayer.wireless.ieee80211" />
+  <feature id="Ipv4" name="IPv4 protocol" initiallyEnabled="true" nedPackages="inet.applications.ipapp inet.networklayer.arp.ipv4 inet.networklayer.configurator.ipv4 inet.networklayer.ipv4" />
+  <feature id="ItsG5" name="ITS-G5 stations" initiallyEnabled="true" requires="Ieee80211 Mobility PhysicalLayerWirelessCommon" nedPackages="inet.networklayer.geonetworking" />
+  <feature id="ItsG5Showcases" name="ITS-G5 showcases" initiallyEnabled="true" requires="ItsG5 WirelessShowcases" nedPackages="inet.showcases.wireless.itsg5" />
+  <feature id="ItsG5OsgShowcases" name="ITS-G5 3D showcases" initiallyEnabled="false" requires="ItsG5Showcases VisualizationOsg" nedPackages="inet.showcases.wireless.itsg5.osg" />
+  <feature id="ItsG5SumoOsgShowcases" name="ITS-G5 SUMO 3D showcases" initiallyEnabled="false" requires="ItsG5SumoShowcases SumoOsgVisualization" nedPackages="inet.showcases.wireless.itsg5.sumo.osg inet.showcases.wireless.itsg5.highway" />
+  <feature id="ItsG5SumoShowcases" name="ITS-G5 SUMO showcases" initiallyEnabled="false" requires="ItsG5Showcases SumoShowcases" nedPackages="inet.applications.its.sumo inet.showcases.wireless.itsg5.sumo inet.examples.automotive.merge" />
+  <feature id="Loopback" name="Loopback" initiallyEnabled="true" nedPackages="inet.linklayer.loopback" />
+  <feature id="Mobility" name="Mobility" initiallyEnabled="true" nedPackages="inet.mobility.base inet.mobility.group inet.mobility.single inet.mobility.static" />
+  <feature id="PhysicalLayerWirelessCommon" name="Physical layer wireless common" initiallyEnabled="true" nedPackages="inet.physicallayer.wireless.common.analogmodel inet.physicallayer.wireless.common.antenna inet.physicallayer.wireless.common.backgroundnoise inet.physicallayer.wireless.common.base inet.physicallayer.wireless.common.communicationcache inet.physicallayer.wireless.common.energyconsumer inet.physicallayer.wireless.common.errormodel inet.physicallayer.wireless.common.medium inet.physicallayer.wireless.common.modulation inet.physicallayer.wireless.common.neighborcache inet.physicallayer.wireless.common.obstacleloss inet.physicallayer.wireless.common.pathloss inet.physicallayer.wireless.common.propagation inet.physicallayer.wireless.common.radio inet.physicallayer.wireless.common.signal" />
+  <feature id="SumoTraCI" name="SUMO TraCI" initiallyEnabled="false" nedPackages="inet.mobility.sumo inet.node.sumo" />
+  <feature requires="SumoTraCI" id="SumoShowcases" name="Live SUMO showcases" initiallyEnabled="false" nedPackages="inet.applications.sumo inet.environment.sumo inet.showcases.wireless.itsg5.coverage inet.showcases.mobility.sumo.basic inet.showcases.mobility.sumo.crossing inet.showcases.mobility.sumo.dynamic inet.showcases.mobility.sumo.hazardwarning inet.showcases.mobility.sumo.roadside inet.showcases.mobility.sumo.shadowing inet.showcases.mobility.sumo.trafficlights inet.visualizer.canvas.sumo.traffic" />
+  <feature id="SumoOsgShowcases" name="3D SUMO visualizers and showcases" initiallyEnabled="false" requires="SumoShowcases SumoOsgVisualization" nedPackages="inet.showcases.mobility.sumo.osg" />
+  <feature id="SumoOsgVisualization" name="Live SUMO 3D visualization" initiallyEnabled="false" requires="SumoTraCI VisualizationOsg" nedPackages="inet.visualizer.osg.sumo.traffic" />
+  <feature id="Udp" name="UDP protocol" initiallyEnabled="true" nedPackages="inet.applications.udpapp inet.transportlayer.udp" />
+  <feature id="VisualizationOsg" name="Visualization OSG (3D)" initiallyEnabled="false" nedPackages="inet.visualizer.osg" />
+  <feature id="WirelessShowcases" name="Wireless showcases" initiallyEnabled="true" nedPackages="inet.showcases.wireless" />
+</features>

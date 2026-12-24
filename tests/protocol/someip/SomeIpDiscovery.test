@@ -30,11 +30,19 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
         auto client = getModuleByPath("^.client.app[0]");
         client->subscribe("serviceAvailable", this);
         client->subscribe("packetReceived", this);
+        client->subscribe("packetSent", this);
     }
 
-    virtual void receiveSignal(cComponent *, simsignal_t, cObject *object, cObject *) override
+    virtual void receiveSignal(cComponent *, simsignal_t signal, cObject *object, cObject *) override
     {
         auto bytes = check_and_cast<Packet *>(object)->peekDataAsBytes()->getBytes();
+        if (signal == registerSignal("packetSent")) {
+            // A Find is allowed while unavailable. An RPC requires a fresh Offer.
+            if (run == 3 && simTime() >= SimTime(100, SIMTIME_MS) && bytes.at(0) != 0xff &&
+                    (changes != 3 || latestOffer < SimTime(110, SIMTIME_MS)))
+                throw cRuntimeError("Restarted client used a stale service endpoint");
+            return;
+        }
         if (bytes.size() == 56 && bytes[0] == 0xff && bytes[1] == 0xff && bytes[24] == 1) {
             // The first offer is independently checked by the packet matcher.
             // Session and reboot flag may change while the provider remains up.
@@ -59,6 +67,8 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
             ++changes;
             return;
         }
+        if (changes == 0 && latestOffer != simTime())
+            throw cRuntimeError("Initial availability without an offer");
         if (changes == 2 && (latestOffer < SimTime(110, SIMTIME_MS) || latestOffer != simTime()))
             throw cRuntimeError("Availability must follow a new offer after client restart");
         if (changes < 3 && (available != (changes != 1) || (changes == 1 && simTime() != SimTime(30, SIMTIME_MS))))
@@ -68,8 +78,8 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
 
     virtual void finish() override
     {
-        if (run != 2 && changes < (run == 3 ? 3 : 2))
-            throw cRuntimeError("Missing SOME/IP availability transitions");
+        if (changes != (run == 2 ? 0 : run == 3 ? 3 : 2))
+            throw cRuntimeError("Unexpected SOME/IP availability transition count %u", changes);
     }
 };
 

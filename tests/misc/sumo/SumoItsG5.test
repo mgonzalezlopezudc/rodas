@@ -194,7 +194,9 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
             const auto& id = station->par("vehicleId").stdstringValue();
             ASSERT(nodes->getHostModuleId(id) == station->getId());
             generators.insert(id);
-            origins.emplace(packet->peekDataAsBytes()->getBytes(), station->getId());
+            // The station and generation timestamp make every CAM unique in this short run.
+            if (!origins.emplace(packet->peekDataAsBytes()->getBytes(), station->getId()).second)
+                throw cRuntimeError("Repeated CAM generation with identical bytes");
             // These CAMs are generated between 100 ms SUMO updates.
             if (sampleTime != manager->getSnapshot().time || sampleTime >= simTime() || simTime() - sampleTime >= SimTime(100, SIMTIME_MS))
                 throw cRuntimeError("Expected CAM between consecutive SUMO samples");

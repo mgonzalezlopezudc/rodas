@@ -34,8 +34,12 @@ def run(config, folder, debug, override=None, error=None, *, identify=False):
     return result.stdout
 
 
-def check(config, folder, debug, counts, residence_ms, ethernet, cycle_us=None, *, identify=False):
-    log = run(config, folder, debug, identify=identify)
+def check(config, folder, debug, counts, residence_ms, ethernet, cycle_us=None, *, identify=False, control=False):
+    override = None
+    if control:
+        # Keep both stars and the same schedule. Send the same burst on A to exercise both observers.
+        override = """routes=xml("<routes><route canId='0x100' slot='3' channels='A' ethernet='true'/></routes>")"""
+    log = run(config, folder, debug, override, identify=identify)
     scalars = {}
     for line in (folder / f"{config}-#0.sca").read_text().splitlines():
         if line.startswith("scalar "):
@@ -53,14 +57,15 @@ def check(config, folder, debug, counts, residence_ms, ethernet, cycle_us=None, 
         fields = line.split()
         if fields[:1] == ["vector"]:
             vectors[fields[1]] = (fields[2], fields[3])
+            samples[vectors[fields[1]]] = []
         elif len(fields) == 4 and fields[0] in vectors:
-            samples.setdefault(vectors[fields[0]], []).append((float(fields[2]), float(fields[3])))
+            samples[vectors[fields[0]]].append((float(fields[2]), float(fields[3])))
     residence = [value for _, value in samples[HOST, "gatewayResidenceTime:vector"]]
     assert residence == [ms / 1000 for ms in residence_ms], (config, residence)
-    selected = "B" if config == "GatewayChannelB" else "A"
+    selected = "B" if config == "GatewayChannelB" and not control else "A"
     for peer in (0, 1):
         for channel in "AB":
-            series = samples.get((f"AutomotiveGateway.peer[{peer}].host", f"receivedOn{channel}:vector"), [])
+            series = samples[f"AutomotiveGateway.peer[{peer}].host", f"receivedOn{channel}:vector"]
             times = [time for time, slot in series if slot == 3]
             assert bool(times) == (channel == selected), (config, peer, channel, times)
             if cycle_us and channel == selected:
@@ -105,6 +110,8 @@ def main():
             check("GatewayQueue", folder, args.debug, (3, 0, 1, 0), [3, 5, 6], payloads, identify=identify)
             check("GatewayQueueOutage", folder, args.debug, (1, 0, 0, 3), [3], payloads[:1], identify=identify)
             check("GatewayChannelB", folder, args.debug, (3, 0, 1, 0), [3, 5, 6], payloads, identify=identify)
+        check("GatewayChannelB", folder / "control", args.debug, (3, 0, 1, 0), [3, 5, 6], admitted,
+              identify=True, control=True)
         invalid = {
             "<route canId='2048' slot='3'/>": "outside [0, 2047]",
             "<route canId='256' slot='3'/><route canId='0x100' ethernet='true'/>": "Duplicate gateway route",

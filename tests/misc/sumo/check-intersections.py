@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 import re
@@ -16,6 +17,27 @@ SCENE = Path(__file__).resolve().parents[3] / "showcases/wireless/itsg5/sumo"
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def read_vectors(path):
+    """Keep the event number and timestamp so synchronous requests can be tied to receptions."""
+    selected = {}
+    samples = defaultdict(list)
+    with path.open() as stream:
+        for line in stream:
+            fields = line.split()
+            if not fields:
+                continue
+            if fields[0] == "vector":
+                _, index, module, name, columns = fields
+                signal = name.split(":")[0]
+                if signal in {"priorityRequested", "mapemReceived", "spatemReceived", "speedAdvice", "movementPhase"}:
+                    require(columns == "ETV", f"Missing event numbers for {name}")
+                    selected[index] = (module, signal)
+            elif fields[0] in selected:
+                index, event, time, value = fields
+                samples[selected[index]].append((int(event), Decimal(time), Decimal(value)))
+    return samples
 
 
 def run(config, output, backend):
@@ -32,14 +54,25 @@ def run(config, output, backend):
     devices = ET.SubElement(scenario.getroot(), "emissions")
     ET.SubElement(devices, "device.emissions.probability", value="1")
     scenario.write(directory / "scenario.sumocfg")
+    # Keep the application and signal program active in the paired no-reception runs.
+    base = config.removesuffix("NoDelivery")
+    vectors = directory / "observations.vec"
     command = [
-        "rodas", "-u", "Cmdenv", "-f", "intersection.ini", "-c", config, "-r", "0",
+        "rodas", "-u", "Cmdenv", "-f", "intersection.ini", "-c", base, "-r", "0",
         "--sim-time-limit=60s", "--cmdenv-express-mode=false", "--cmdenv-event-banners=false",
-        "--*.vehicle[*].**.cmdenv-log-level=warn", "--*.roadside.**.cmdenv-log-level=warn",
+        "--cmdenv-log-prefix=%e|%t|%M|", f"--output-vector-file={vectors}",
+        "--*.vehicle[*].**.cmdenv-log-level=warn", "--*.roadside.wlan.**.cmdenv-log-level=warn",
+        "--*.roadside.cam.cmdenv-log-level=info", "--*.nodeManager.cmdenv-log-level=detail",
         "--*.radioMedium.**.cmdenv-log-level=warn",
         "--*.sumoManager.cmdenv-log-level=detail", f'--*.sumoManager.backend="{backend}"',
         f'--*.sumoManager.sumoConfiguration="{directory / "scenario.sumocfg"}"', f"--result-dir={directory}",
     ]
+    if not corridor:
+        command.extend(["--*.vehicle[*].mapem.mapemReceived.result-recording-modes=vector(packetBytes)",
+                        "--*.vehicle[*].spatem.spatemReceived.result-recording-modes=vector(packetBytes)"])
+    if config != base:
+        receiver = "roadside" if corridor else "vehicle[*]"
+        command.append(f"--*.{receiver}.wlan.radio.receiver.sensitivity=-1dBm")
     log = directory / "simulation.log"
     with log.open("w") as stream:
         result = subprocess.run(command, cwd=SCENE, stdout=stream, stderr=subprocess.STDOUT, timeout=90)
@@ -54,13 +87,19 @@ def run(config, output, backend):
         }
     expected = {"emergency", "ordinary1", "ordinary2"} if corridor else {"west", "south"}
     require(trips.keys() == expected, f"Incomplete trips in {config}")
+    records = []
+    cams = {}
     with log.open() as stream:
-        records = [match[1].split() for line in stream if (match := re.search(r"\bSUMO (.*)$", line))]
+        for line in stream:
+            if match := re.search(r"\bSUMO (.*)$", line):
+                records.append(match[1].split())
+            elif match := re.match(r"(\d+)\|([\d.]+)\|ItsG5Priority\.roadside\.cam\|Received CAM treeId=\d+ stationId=(\d+) ", line):
+                cams[int(match[1]), Decimal(match[2])] = int(match[3])
     require(any(record[0] == "step" for record in records), f"No traffic trace in {log}")
-    return trips, records
+    return trips, records, read_vectors(vectors), cams
 
 
-def check_advice(config, records):
+def check_advice(config, records, vectors):
     requests = [r for r in records if r[:2] == ["set", "speed"]]
     releases = [r for r in records if r[:2] == ["released", "speed"]]
     commands = {}
@@ -70,19 +109,50 @@ def check_advice(config, records):
         if fields[:2] in (["set", "speed"], ["released", "speed"]):
             require(step not in commands, f"Two speed commands in step {step} of {config}")
             commands[step] = fields
-    if config == "IntersectionNoAdvice":
+    # Dynamic host indices follow the creation order logged by SumoNodeManager.
+    hosts = [r[2] for r in records if r[:2] == ["created", "host"]]
+    require(sorted(hosts) == ["south", "west"], f"Missing intersection hosts in {config}")
+    west = f"ItsG5Intersection.vehicle[{hosts.index('west')}]"
+    maps = vectors[west + ".mapem", "mapemReceived"]
+    states = vectors[west + ".spatem", "spatemReceived"]
+    advice = vectors[west + ".observer", "speedAdvice"]
+    if config == "IntersectionSpeedAdviceNoDelivery":
+        require(not maps and not states and not advice, "Blocked west receiver obtained messages or advice")
+    if config in ("IntersectionNoAdvice", "IntersectionSpeedAdviceNoDelivery"):
         require(not requests and not releases, "Unadvised vehicle received a command")
     else:
         require(requests and releases, f"Missing speed advice or withdrawal in {config}")
         require(all(r[2] == "west" and 0 < float(r[3]) < 6 for r in requests), "Invalid advice target")
         require(all(r[2] == "west" for r in releases), "Wrong release target")
+    if config == "IntersectionSpeedAdvice":
+        require(maps and states and advice, "Missing west MAPEM, SPATEM or speed observations")
+        event, time, speed = advice[0]
+        phases = vectors[west + ".observer", "movementPhase"]
+        require(maps[0][1] <= time and states[0][1] <= time and (event, time, 3) in phases and
+                any(row[:2] == (event, time) for row in maps + states) and
+                0 < speed < 6 and time < Decimal(next(iter(commands))),
+                "West advice did not follow a received red phase before the first command")
     return commands
 
 
-def check_priority(config, records):
-    changes = [r[2:] for r in records if r[:2] == ["set", "phase"]]
+def check_priority(config, records, vectors, cams):
+    changes = []
+    for record in records:
+        if record[0] == "step":
+            step = Decimal(record[1])
+        elif record[:2] == ["set", "phase"]:
+            changes.append((step, *record[2:]))
+    requests = vectors["ItsG5Priority.priority", "priorityRequested"]
+    if config == "CorridorPriorityNoDelivery":
+        require(not cams, "Blocked roadside receiver still received CAMs")
+    else:
+        require(501 in cams.values() and 999 not in cams.values(), f"Unexpected roadside CAM population in {config}")
     if config == "CorridorPriority":
-        require(changes == [["first", "1"], ["second", "1"]], f"Wrong priority commands {changes}")
+        require([(light, phase) for _, light, phase in changes] == [("first", "1"), ("second", "1")] and
+                [index for _, _, index in requests] == [0, 1], f"Wrong priority requests or commands {changes}")
+        for (event, time, _), (step, light, _) in zip(requests, changes):
+            require(cams.get((event, time)) == 501 and step - Decimal("0.1") <= time < step,
+                    f"{light} phase change at {step} did not follow an emergency CAM in the previous step")
         for light in ("first", "second"):
             samples = []
             step = None
@@ -102,7 +172,7 @@ def check_priority(config, records):
                     samples[first_green][0] == yellow[0][0] + Decimal(2),
                     f"{light} has no early main-road green with a full 2 s clearance")
     else:
-        require(not changes, f"Unexpected changes in {config}")
+        require(not changes and not requests, f"Unexpected changes in {config}")
 
 
 def main():
@@ -114,14 +184,19 @@ def main():
     results = {}
     commands = {}
     for config in ("IntersectionNoAdvice", "IntersectionPerfectAdvice", "IntersectionSpeedAdvice",
-                   "CorridorFixed", "CorridorUnmatched", "CorridorPriority"):
-        trips, records = run(config, output, args.backend)
+                   "IntersectionSpeedAdviceNoDelivery", "CorridorFixed", "CorridorUnmatched", "CorridorPriority",
+                   "CorridorPriorityNoDelivery"):
+        trips, records, vectors, cams = run(config, output, args.backend)
         if config.startswith("Intersection"):
-            commands[config] = check_advice(config, records)
+            commands[config] = check_advice(config, records, vectors)
         else:
-            check_priority(config, records)
+            check_priority(config, records, vectors, cams)
         results[config] = trips
         print(config, trips, flush=True)
+    require(results["IntersectionSpeedAdviceNoDelivery"] == results["IntersectionNoAdvice"],
+            "Blocked advice changed the unadvised trips")
+    require(results["CorridorPriorityNoDelivery"] == results["CorridorFixed"],
+            "Blocked CAMs changed the fixed corridor trips")
     require(results["CorridorFixed"] == results["CorridorUnmatched"], "Unmatched station affected traffic")
     require(commands["IntersectionSpeedAdvice"] == commands["IntersectionPerfectAdvice"],
             "The clear radio path changed controller commands at SUMO step boundaries")

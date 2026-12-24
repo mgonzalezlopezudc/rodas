@@ -4,8 +4,9 @@ ETSI TS 103 899 V2.1.1 clauses 4.3–4.4 and Figures 3–4 define the
 azimuth of the long axis. Use the long semi-axis a from 4.4 for the
 ellipse despite the reversed symbols in 3.2.
 TS 103 836-4-1 V2.2.1 Tables 14 and 38 distinguish a and b, although
-Table 36 maps both indications to a. The b check records preservation across
-INET's interfaces while that apparent editorial conflict remains unresolved.
+Table 36 maps both indications to a. Preserving a = 40 m and b = 20 m at
+the MAC and in the indication is a RODAS regression check. The normative
+mapping of b remains unresolved.
 
 %extraargs: -r 0..9
 

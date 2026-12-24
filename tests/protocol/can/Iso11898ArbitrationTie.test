@@ -42,6 +42,9 @@ Define_ProtocolTestProgram()
         };
     };
     return ProtocolTest("iso11898_arbitration_tie")
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(2).within(0.0049)))
+        .meanwhile(exactlyTimes(0, on("ecuA.can[0].phy").signal("observedTxError").within(0.0049)))
+        .meanwhile(exactlyTimes(0, on("ecuB.can[0].phy").signal("observedTxError").within(0.0049)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").filterEvent(submitted(0x155, false, 0x00)).within(0.012)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower").filterEvent(submitted(0x155, false, 0xff)).within(0.012)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").filterEvent(submitted(0x255, false, 0x55)).within(0.012)))
@@ -168,6 +171,7 @@ seed-set = 0
 *.ecu*.can[0].bitrate = 500kbps
 *.ecu*.can[0].phy.fdDataBitrate = 2Mbps
 *.ecuB.can[0].mac.oneShotMode = true
+*.ecuA.can[0].phy.typename = "CanObservedPhy"
 *.ecuB.can[0].phy.typename = "CanObservedPhy"
 
 *.ecuA.numApps = 3

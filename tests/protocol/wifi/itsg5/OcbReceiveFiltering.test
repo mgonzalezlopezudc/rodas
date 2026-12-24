@@ -1,7 +1,8 @@
 %description:
 Exercise the receive filter before OCB data delivery and immediate ACK generation.
-The medium tap alters three group sends in flight, then lets the positive control through.
-Runs 0 and 1 pair the address negatives with a positive of the same subtype.
+The medium tap alters three group sends in flight and recomputes their FCS.
+Runs 0 and 1 pair the non-wildcard BSSID with a valid broadcast of the
+same subtype and payload. The individual positive also checks ACK timing.
 Run 2 only establishes QoS discard at a DCF-only station; its address-negative
 results cannot independently establish address filtering.
 The To DS case records this model's discard behavior; it does not assert a
@@ -29,16 +30,34 @@ Define_ProtocolTest(ocb_receive_filtering)
     int priority = run == 0 ? -1 : 3;
     int positivePriority = run == 2 ? -1 : priority;
     const auto group = MacAddress::BROADCAST_ADDRESS;
+    auto groupFrame = [=](MacAddress bssid) {
+        return on("receiver.wlan.mac").signal("packetReceivedFromLower").filterEvent(isDataFrame)
+            .assertEvent([=](const MatchContext& c) {
+                auto data = c.event.packet->peekAtFront<Ieee80211DataHeader>();
+                return hasValidFcs(c.event.packet) && data->getType() == (priority < 0 ? ST_DATA : ST_DATA_WITH_QOS) &&
+                    data->getReceiverAddress() == group && data->getAddress3() == bssid &&
+                    !data->getRetry() && !data->getToDS() && !data->getFromDS();
+            });
+    };
     ProtocolTest test("ocb_receive_filtering");
     test
-        .intercept(tap("radioMedium").from("sender").to("receiver").mutate([index = 0](Packet *packet) mutable {
+        .intercept(tap("radioMedium").from("sender").to("receiver").mutate([index = 0, run, groupSequence = SequenceNumberCyclic(0)](Packet *packet) mutable {
             ++index;
-            mutateDataHeader(packet, [index](Ieee80211DataHeader& data) {
+            mutateDataHeader(packet, [index, run, &groupSequence](Ieee80211DataHeader& data) {
                 switch (index) {
                     case 1: data.setReceiverAddress(peerAddress); break;
-                    case 2: data.setAddress3(peerAddress); break;
+                    case 2:
+                        groupSequence = data.getSequenceNumber();
+                        data.setAddress3(peerAddress);
+                        break;
                     case 3: data.setReceiverAddress(receiverAddress); data.setToDS(true); break;
-                    case 4: case 5: data.setRetry(true); break;
+                    case 4:
+                        if (run == 2)
+                            data.setRetry(true);
+                        else
+                            data.setSequenceNumber(groupSequence); // Only Address 3 and the FCS should differ.
+                        break;
+                    case 5: data.setRetry(true); break;
                 }
             });
             // Recompute the MPDU FCS after changing the header, excluding PHY padding.
@@ -53,7 +72,7 @@ Define_ProtocolTest(ocb_receive_filtering)
             if (padding)
                 packet->insertAtBack(padding);
         }).describe("edit RA, BSSID and To DS, then edit Retry on the positive control"))
-        .meanwhile(exactlyTimes(1, on("receiver.endpoint").signal("packetReceivedFromLower").within(0.09)))
+        .meanwhile(exactlyTimes(run == 2 ? 1 : 2, on("receiver.endpoint").signal("packetReceivedFromLower").within(0.09)))
         .meanwhile(never(on("receiver.wlan.mac").signal("packetSentToLower").filterEvent(isAckFrame).within(0.075)))
         .act(sendPayloadAt(0.001, 1, group, priority))
         .once(on("receiver.wlan.mac").signal("packetReceivedFromLower").filterEvent(isDataFrame)
@@ -61,10 +80,7 @@ Define_ProtocolTest(ocb_receive_filtering)
                 return hasValidFcs(c.event.packet) && c.event.packet->peekAtFront<Ieee80211MacHeader>()->getReceiverAddress() == peerAddress;
             }).describe("the stimulus addressed to the third station").within(0.01))
         .act(sendPayloadAt(0.025, 2, group, priority))
-        .once(on("receiver.wlan.mac").signal("packetReceivedFromLower").filterEvent(isDataFrame)
-            .assertEvent([](const MatchContext& c) {
-                return hasValidFcs(c.event.packet) && c.event.packet->peekAtFront<Ieee80211DataHeader>()->getAddress3() == peerAddress;
-            }).describe("the stimulus with a non-wildcard BSSID").within(0.01))
+        .once(groupFrame(peerAddress).describe("the broadcast with a non-wildcard BSSID").within(0.01))
         .act(sendPayloadAt(0.05, 3, group, priority))
         .once(on("receiver.wlan.mac").signal("packetReceivedFromLower").filterEvent(isDataFrame)
             .assertEvent([](const MatchContext& c) {
@@ -78,13 +94,21 @@ Define_ProtocolTest(ocb_receive_filtering)
                     return hasValidFcs(c.event.packet) && c.event.packet->peekAtFront<Ieee80211MacHeader>()->getType() == ST_DATA_WITH_QOS;
                 }).describe("valid QoS data reaching the DCF-only OCB station").within(0.01));
     }
+    else {
+        test.act(sendPayloadAt(0.065, 2, group, priority))
+            .once(groupFrame(group).capture("groupTree", [](const PacketEvent& e) { return static_cast<intval_t>(e.treeId); })
+                .describe("the same broadcast with the wildcard BSSID").within(0.01))
+            .once(on("receiver.endpoint").signal("packetReceivedFromLower").assertEvent([=](const MatchContext& c) {
+                return c.event.treeId == c.get("groupTree").intValue() && hasPayload(c.event, 2, group, priority);
+            }).describe("delivery of the wildcard broadcast").within(0.01));
+    }
     return test.act(sendPayloadAt(0.08, 4, receiverAddress, positivePriority))
         .once(on("receiver.wlan.mac").signal("packetReceivedFromLower").filterEvent(isDataFrame)
             .assertEvent([](const MatchContext& c) { return hasValidFcs(c.event.packet) && c.event.packet->peekAtFront<Ieee80211DataHeader>()->getRetry(); })
             .capture("rxEnd", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.01))
         .once(on("receiver.endpoint").signal("packetReceivedFromLower").assertEvent([=](const MatchContext& c) {
             return hasPayload(c.event, 4, receiverAddress, positivePriority);
-        }).describe("only the valid OCB payload").within(0.01))
+        }).describe("the individually addressed OCB payload").within(0.01))
         .once(on("receiver.wlan.mac").signal("packetSentToLower").filterEvent(isAckFrame)
             .assertEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<Ieee80211AckFrame>()->getReceiverAddress() == senderAddress &&

@@ -1,8 +1,10 @@
 %description:
 ETSI EN 303 797 V2.1.1 Table 6 and IEEE Std 802.11-2024, 31.2.1, 31.2.4
 and 32.2.5.2. Exercise mixed-profile decoding, NON_NGV_10 repetition spacing
-and duplicate identity, and the Duration/ID of data and ACKs. Run 10 records
-the model behavior; the applicable ACK Duration/ID cross-reference is unresolved.
+and duplicate identity, and the Duration/ID of data and ACKs. Run 10 checks the
+model's 2 us ACK Duration/ID. Under 9.2.5.6, subtracting SIFS and ACK airtime
+leaves 96 - 32 - 64 = 0 us. The exception points to 9.2.5.7, which excludes
+responses covered by 9.2.5.6. The normative value remains unresolved.
 
 %extraargs: -r 0..12
 

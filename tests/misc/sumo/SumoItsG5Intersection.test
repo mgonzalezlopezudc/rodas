@@ -3,7 +3,7 @@ Join decoded intersection geometry and signal phases from a live SUMO junction.
 Check revision mismatch, old observations, expiry and recovery with a scripted publisher.
 Check the west vehicle's actual speed and withdrawal of advice on loss of fresh timing.
 
-%extraargs: -c IntersectionVerification -r 0..5
+%extraargs: -c IntersectionVerification -r 0..6
 
 %file: SumoItsG5Intersection.cc
 #include "rodas/applications/its/MapemService.h"
@@ -22,7 +22,17 @@ class IntersectionProbe : public cSimpleModule, public cListener
     using Messages = std::vector<std::vector<uint8_t>>;
     Messages publishedStates;
 
+    struct PhaseUpdate {
+        simtime_t observed;
+        simtime_t published;
+        int phase;
+    };
+
     struct Observation {
+        simtime_t firstMap = -1;
+        int group = -1;
+        std::map<simtime_t, std::pair<simtime_t, its::Spatem>> states;
+        std::vector<PhaseUpdate> liveUpdates;
         Messages receivedStates;
         int phase = -1;
         simtime_t bound = -1;
@@ -52,6 +62,7 @@ class IntersectionProbe : public cSimpleModule, public cListener
     cMessage *stimulus = nullptr;
     int step = 0;
     bool live = true;
+    bool remapped = false;
     bool longPhase = false;
     bool speedAdvice = false;
     bool slowed = false;
@@ -59,6 +70,7 @@ class IntersectionProbe : public cSimpleModule, public cListener
 
     void initialize() override {
         live = par("live");
+        remapped = par("remapped");
         longPhase = par("longPhase");
         speedAdvice = par("speedAdvice");
         auto network = getParentModule();
@@ -67,10 +79,10 @@ class IntersectionProbe : public cSimpleModule, public cListener
         network->subscribe("movementTimingBound", this);
         network->subscribe("movementObservationAge", this);
         network->subscribe("speedAdvice", this);
+        network->subscribe("spatemReceived", this);
+        network->subscribe("mapemReceived", this);
         if (!live) {
             network->subscribe("spatemSubmitted", this);
-            network->subscribe("spatemReceived", this);
-            network->subscribe("mapemReceived", this);
             stimulus = new cMessage("scriptIntersectionMessages");
             scheduleAt(SimTime(0.30), stimulus);
         }
@@ -134,7 +146,29 @@ class IntersectionProbe : public cSimpleModule, public cListener
         else {
             const auto id = check_and_cast<cModule *>(source)->getParentModule()->par("vehicleId").stdstringValue();
             auto& observation = vehicles[id];
-            if (signal == registerSignal("mapemReceived")) {
+            if (live && signal == registerSignal("mapemReceived")) {
+                auto map = its::Mapem::decode(bytes);
+                const bool west = id == "west";
+                const int ingress = west ? 1 : 2;
+                const int expectedGroup = remapped ? (west ? 17 : 31) : (west ? 2 : 1);
+                const auto lane = std::find_if(map.lanes.begin(), map.lanes.end(), [=](const auto& l) { return l.id == ingress; });
+                if (map.stationId != 100 || map.intersection.id != 42 || map.intersection.region != 23 ||
+                        map.geometryRevision != 9 || lane == map.lanes.end() || !lane->ingress || lane->connections.size() != 1 ||
+                        lane->connections.front().egressLane != 3 || lane->connections.front().signalGroup != expectedGroup)
+                    throw cRuntimeError("Unexpected decoded ingress connection for %s", id.c_str());
+                observation.group = lane->connections.front().signalGroup;
+                if (observation.firstMap < SIMTIME_ZERO)
+                    observation.firstMap = simTime();
+            }
+            else if (live) {
+                auto state = its::Spatem::decode(bytes);
+                const auto origin = getParentModule()->par("utcOriginMilliseconds").intValue();
+                const auto published = SimTime(state.getPublicationTime() - origin, SIMTIME_MS);
+                if (state.stationId != 100 || state.intersection.id != 42 || state.intersection.region != 23 || state.geometryRevision != 9)
+                    throw cRuntimeError("Unexpected decoded SPATEM identity");
+                observation.states.emplace(published, std::make_pair(simTime(), state));
+            }
+            else if (signal == registerSignal("mapemReceived")) {
                 if (simTime() < SimTime(0.53)) {
                     auto map = its::Mapem::decode(bytes);
                     observation.revisions.push_back(map.geometryRevision);
@@ -196,8 +230,12 @@ class IntersectionProbe : public cSimpleModule, public cListener
         if (live) {
             const auto published = simTime() - value;
             const auto& light = lightSteps.at(published);
-            const char state = light.state.at(id == "west" ? 1 : 0);
-            ASSERT(observation.phase == (state == 'G' ? 6 : state == 'y' ? 8 : 3));
+            observation.liveUpdates.push_back({simTime(), published, observation.phase});
+            const char state = light.state.at((id == "west") != remapped ? 1 : 0);
+            const int expectedPhase = state == 'G' ? 6 : state == 'y' ? 8 : 3;
+            ASSERT(observation.phase == expectedPhase);
+            if (observation.phase != expectedPhase)
+                throw cRuntimeError("Observed phase does not follow the advertised SUMO link for %s", id.c_str());
             if (light.nextSwitch && *light.nextSwitch - published >= SimTime(3600)) {
                 ASSERT(observation.bound < SIMTIME_ZERO);
                 ++observation.indefiniteUpdates;
@@ -239,6 +277,21 @@ class IntersectionProbe : public cSimpleModule, public cListener
     void finish() override {
         for (const auto id : {"west", "south"}) {
             const auto& observation = vehicles.at(id);
+            if (live) {
+                // The observer can emit synchronously before the reception reaches the network listener.
+                if (observation.liveUpdates.empty() || observation.firstMap < SIMTIME_ZERO)
+                    throw cRuntimeError("Missing live MAPEM or phase observations for %s", id);
+                if (remapped && observation.phases.size() != 3)
+                    throw cRuntimeError("Expected red, yellow and green with remapped signal groups for %s", id);
+                for (const auto& update : observation.liveUpdates) {
+                    const auto& [received, state] = observation.states.at(update.published);
+                    const auto movement = std::find_if(state.movements.begin(), state.movements.end(),
+                            [&](const auto& m) { return m.group == observation.group; });
+                    if (observation.firstMap > update.observed || received > update.observed || movement == state.movements.end() ||
+                            static_cast<int>(movement->phase) != update.phase)
+                        throw cRuntimeError("Live phase for %s does not follow the received MAPEM and SPATEM", id);
+                }
+            }
             if (speedAdvice && live) {
                 if (!strcmp(id, "west"))
                     ASSERT(slowed && observation.advice > 0 && observation.withdrawn > 0 && !observation.adviceOutstanding);
@@ -280,6 +333,7 @@ import rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection;
 simple IntersectionProbe
 {
     bool live;
+    bool remapped;
     bool control;
     bool longPhase;
     bool speedAdvice;
@@ -291,6 +345,25 @@ network SumoItsG5IntersectionVerification extends ItsG5Intersection
     submodules:
         probe: IntersectionProbe;
 }
+
+%file: remapped.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<intersection id="42" region="23" revision="9" light="crossing" x="150" y="100">
+    <lane id="1" sumoId="westIn_0" direction="ingress">
+        <node east="-560" north="0"/>
+        <node east="-3440" north="0"/>
+        <connection egress="3" group="17" linkIndex="0"/>
+    </lane>
+    <lane id="2" sumoId="southIn_0" direction="ingress">
+        <node east="0" north="560"/>
+        <node east="0" north="3440"/>
+        <connection egress="3" group="31" linkIndex="1"/>
+    </lane>
+    <lane id="3" sumoId="eastOut_0" direction="egress">
+        <node east="560" north="0"/>
+        <node east="3440" north="0"/>
+    </lane>
+</intersection>
 
 %file: longphase.add.xml
 <additional>
@@ -320,15 +393,18 @@ include ../../../../../showcases/wireless/itsg5/sumo/intersection.ini
 [Config IntersectionVerification]
 extends = Intersection
 network = SumoItsG5IntersectionVerification
-*.intersectionProviderEnabled = ${scenario=0..5} != 1 && ${scenario} != 4
+*.intersectionProviderEnabled = ${scenario=0..6} != 1 && ${scenario} != 4
 *.probe.live = ${scenario} != 1 && ${scenario} != 4
+# Cross the advertised links while keeping the SUMO network and observer linkIndex fixed.
+*.probe.remapped = ${scenario} == 6
+*.provider.intersection = xmldoc(${scenario} == 6 ? "remapped.xml" : "../../../../../showcases/wireless/itsg5/sumo/intersection.xml")
 *.probe.longPhase = ${scenario} == 2
 *.probe.control = ${scenario} == 5
 *.probe.speedAdvice = ${scenario} == 3 || ${scenario} == 4
 *.sumoManager.sumoConfiguration = ${scenario} == 2 ? absFilePath("longphase.sumocfg") : ((${scenario} == 3 || ${scenario} == 5) ? absFilePath("../../../../../showcases/wireless/itsg5/sumo/advice.sumocfg") : absFilePath("../../../../../showcases/wireless/itsg5/sumo/intersection.sumocfg"))
-sim-time-limit = ${5,5,5,15,5,5 ! scenario}s
+sim-time-limit = ${5,5,5,15,5,5,5 ! scenario}s
 *.probe.road = xmldoc("../../../../../showcases/wireless/itsg5/sumo/intersection.net.xml")
-*.sumoManager.observeVehicleLanes = ${scenario} >= 3
+*.sumoManager.observeVehicleLanes = ${scenario} >= 3 && ${scenario} != 6
 *.vehicle[*].observer.speedAdviceEnabled = ${scenario} == 3 || ${scenario} == 4
 *.vehicle[*].observer.approachSpeed = 6mps
 

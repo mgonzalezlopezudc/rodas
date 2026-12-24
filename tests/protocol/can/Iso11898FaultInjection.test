@@ -76,7 +76,19 @@ Define_ProtocolTestProgram()
     static simtime_t firstEofDelivery = SIMTIME_ZERO;
     static int eofAttempts = 0;
 
+    static int shortAttempts = 0;
+    static std::set<long> shortFrames;
     return ProtocolTest("iso11898_fault_injection")
+        .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower").within(0.35)))
+        .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                if (h->getCanId() != 0x300 || h->getPayloadLength() != 0 ||
+                    c.event.time != SimTime(10 + 3 * shortAttempts, SIMTIME_MS))
+                    return false;
+                ++shortAttempts;
+                return shortFrames.insert(c.event.packet->getTreeId()).second;
+            }).within(0.35)))
         .meanwhile(exactlyTimes(1, on("bus").signal("observedFinalEofInjection").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(430, SIMTIME_MS); }).within(0.45)))
         .meanwhile(exactlyTimes(1, on("bus").signal("observedFinalEofInjection").filterValue(0)
@@ -139,7 +151,11 @@ Define_ProtocolTestProgram()
         // 3. BER scaling: 0B CBFF succeeds >= 40/50 times (t=10..160ms), 2048B XL fails >= 45/50 times (t=170..320ms)
         .atLeastTimes(40, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
                               .filterEvent([](const MatchContext& c) {
-                                  return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x300;
+                                  if (c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() != 0x300)
+                                      return false;
+                                  if (!shortFrames.erase(c.event.packet->getTreeId()))
+                                      throw cRuntimeError("Duplicate or unknown short frame");
+                                  return true;
                               })
                               .describe("0 B CBFF survives BER=5e-4 most of the time")
                               .within(0.16))

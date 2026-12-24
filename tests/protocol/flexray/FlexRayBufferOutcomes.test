@@ -49,6 +49,7 @@ Define_ProtocolTestProgram()
             host.write(268, 0, 1, 0, {1, 2}, false);   // slot 268 configured with 127 words -> wrong length
         }))
 
+        .meanwhile(exactlyTimes(1, on("node[1].flexray.phyA").signal("packetReceivedFromLower").within(80e-6)))
         .meanwhile(exactlyTimes(1, on("node[1].flexray.phyA").signal("packetReceivedFromLower").within(80e-6)
             .assertPacket("flexray.frameId == 2 && !flexray.nonNull")))
         // Static slot 2: null frame in cycle 0 (unwritten at 45us -> no snapshotSelected/Resolved).

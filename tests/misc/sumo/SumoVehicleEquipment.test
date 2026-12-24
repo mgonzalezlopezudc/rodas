@@ -85,18 +85,30 @@ class EquipmentProbe : public cSimpleModule {
             int hostId = nodes->getHostModuleId(id);
             bool selected = samples.count(id) && std::find(expected.begin(), expected.end(), id) != expected.end();
             ASSERT((hostId != -1) == selected);
+            if ((hostId != -1) != selected)
+                throw cRuntimeError("Unexpected host selection for %s", id.c_str());
             if (selected) {
                 auto host = getSimulation()->getModule(hostId);
                 ASSERT(host != nullptr);
+                if (!host)
+                    throw cRuntimeError("Missing selected host %s", id.c_str());
                 auto mobility = check_and_cast<SumoMobility *>(host->getSubmodule("mobility"));
                 ASSERT(mobility->getCurrentPosition() == samples.at(id).position);
-                ASSERT(hosts.emplace(id, hostId).first->second == hostId);
+                auto original = hosts.emplace(id, hostId).first->second;
+                ASSERT(original == hostId);
+                if (original != hostId)
+                    throw cRuntimeError("Replaced host for %s", id.c_str());
             }
         }
         if (simTime() == 0.4) {
-            for (const auto& [id, hostId] : hosts)
+            for (const auto& [id, hostId] : hosts) {
                 ASSERT(getSimulation()->getModule(hostId) == nullptr);
+                if (getSimulation()->getModule(hostId))
+                    throw cRuntimeError("Host for %s survived arrival", id.c_str());
+            }
             ASSERT(hosts.size() == expected.size());
+            if (hosts.size() != expected.size())
+                throw cRuntimeError("Unexpected number of equipped vehicles");
             ASSERT(manager->queries.size() == (par("typed").boolValue() ? ids.size() : 0));
             if (par("typed").boolValue())
                 for (const auto& id : ids)

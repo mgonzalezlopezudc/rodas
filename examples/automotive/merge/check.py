@@ -86,7 +86,7 @@ def plot(results, path):
     plt.close(fig)
 
 
-def check_wrap(result):
+def check_cam_timestamps(result):
     # The only peer is the ramp vehicle. In free space each CAM reaches
     # the mainline before the next generation check (100 ms later).
     generated = [t for t, _ in result["ramp", "camGenerated"]]
@@ -98,6 +98,7 @@ def check_wrap(result):
     observations = {time: (tree, station, mark) for time, tree, station, mark in received_fields}
     require(len(observations) == len(received_fields), "Duplicate received CAM time")
     marks = []
+    generations = []
     for received, age in result["main", "mergeCamAge"]:
         index = bisect_right(generated, received) - 1
         require(index >= 0 and received - generated[index] < 0.1, "Missing matching ramp CAM")
@@ -114,7 +115,9 @@ def check_wrap(result):
         require(mark == sent_mark == samples[sent_time] % 65536,
                 f"Incorrect transmitted or decoded CAM generationDeltaTime at {received} s")
         marks.append(mark)
+        generations.append(generation_ms / 1000)
     require(any(a > b for a, b in zip(marks, marks[1:])), "CAM timestamp wrap not exercised")
+    return generations
 
 
 def main():
@@ -149,10 +152,11 @@ def main():
                 require(rejected[car, metric] == base[car, metric], f"{config} changed {car} {metric}")
     timed = results["Expire"]
     first, withdrawal = timed["main", "mergeTarget"][:2]
-    received, age = timed["main", "mergeCamAge"][0]
+    received, _ = timed["main", "mergeCamAge"][0]
+    generation = check_cam_timestamps(timed)[0]
     require(first[0] == received and first[1] > 0 and withdrawal[1] == -1 and
-            abs(withdrawal[0] - (received - age + 0.180)) < 1e-9, "Withdrawal did not follow CAM generation")
-    check_wrap(coop)
+            abs(withdrawal[0] - (generation + 0.180)) < 1e-9, "Withdrawal did not follow CAM generation")
+    check_cam_timestamps(coop)
     if args.plot:
         plot(results, args.plot)
 

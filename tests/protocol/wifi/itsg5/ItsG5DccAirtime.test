@@ -18,6 +18,7 @@ class AirtimeObserver : public cSimpleModule, public cListener
 {
     std::vector<std::pair<simtime_t, simtime_t>> intervals;
     int dataCount = 0;
+    simtime_t secondDataEnd;
     int protectedRtsCount = 0;
     int rollingRtsCount = 0;
     int rollingAckCount = 0;
@@ -42,6 +43,10 @@ class AirtimeObserver : public cSimpleModule, public cListener
             ++rollingAckCount;
         if (data) {
             ++dataCount;
+            if (run == 0 && dataCount == 2)
+                secondDataEnd = tx->getEndTime();
+            if (run == 0 && dataCount == 3 && tx->getStartTime() < secondDataEnd + SimTime(25, SIMTIME_MS))
+                throw cRuntimeError("Third DATA starts less than 25 ms after the second DATA PPDU ends");
             if (run == 4 && dataCount <= 8 && tx->getDuration() != SimTime(dataCount == 8 ? 2 : 4, SIMTIME_MS))
                 throw cRuntimeError("Unexpected PPDU duration in rolling-budget fill");
             if (run == 0 && ((tx->getStartTime() >= SimTime(110, SIMTIME_MS) && tx->getStartTime() < SimTime(135, SIMTIME_MS)) ||

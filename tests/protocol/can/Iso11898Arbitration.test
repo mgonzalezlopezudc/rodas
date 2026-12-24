@@ -13,6 +13,8 @@ drops, and automatic retransmission of arbitration losers after 3-bit Intermissi
 
 %includes:
 #include "ProtocolTest.h"
+#include "rodas/physicallayer/wired/can/CanBus.h"
+#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
 %global:
@@ -21,14 +23,44 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 
+// packetSentToLower reports winners only. Observe every arbitration bid at the bus.
+class ArbitrationBus : public inet::physicallayer::CanBus
+{
+    void handleMessage(cMessage *msg) override {
+        auto bid = dynamic_cast<inet::physicallayer::CanSignal *>(msg);
+        if (bid && bid->getSignalType() == inet::physicallayer::CAN_SIG_ARB_BID)
+            emit(registerSignal("bidPort"), long(msg->getArrivalGate()->getIndex()));
+        CanBus::handleMessage(msg);
+    }
+};
+Define_Module(ArbitrationBus);
+
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_arbitration")
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").within(0.005)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower").within(0.005)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetSentToLower").within(0.005)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canPayloadBytesSent").filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1216, SIMTIME_US); }).within(0.005)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canPayloadBytesSent").filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1438, SIMTIME_US); }).within(0.005)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canArbitrationLost").within(0.005)))
         .meanwhile(exactlyTimes(2, on("ecuC.can[0].mac").signal("canArbitrationLost").within(0.005)))
         .meanwhile(never(on("ecuA.can[0].mac").signal("packetDropped").within(0.005)))
         .meanwhile(never(on("ecuB.can[0].mac").signal("packetDropped").within(0.005)))
         .meanwhile(never(on("ecuC.can[0].mac").signal("packetDropped").within(0.005)))
+        .meanwhile(exactlyTimes(6, on("bus").signal("bidPort").within(0.005)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("bidPort").filterValue(0)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1000, SIMTIME_US); }).within(0.005)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("bidPort").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1000, SIMTIME_US); }).within(0.005)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("bidPort").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1222, SIMTIME_US); }).within(0.005)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("bidPort").filterValue(2)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1000, SIMTIME_US); }).within(0.005)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("bidPort").filterValue(2)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1222, SIMTIME_US); }).within(0.005)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("bidPort").filterValue(2)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1444, SIMTIME_US); }).within(0.005)))
         // 1. ecuA (0x100) wins arbitration first and ecuB receives it
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
@@ -83,10 +115,12 @@ EV << "iso11898_arbitration compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
+simple ArbitrationBus extends CanBus { @class(ArbitrationBus); @signal[bidPort](type=long); }
+
 network CanArbitrationNet
 {
     submodules:
-        bus: CanBus { @display("p=300,250"); }
+        bus: ArbitrationBus { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }
         ecuC: CanNode { @display("p=450,100"); }

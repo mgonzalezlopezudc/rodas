@@ -18,12 +18,49 @@ network CheckCut extends VisualizedVehiclePlatform
 %file: CutProbe.cc
 #include <cstring>
 #include <omnetpp.h>
+#include "inet/common/packet/Packet.h"
 using namespace omnetpp;
 
 namespace AutomotiveEventChainCanvasVisualizer_2 {
-class CutProbe : public cSimpleModule
+class CutProbe : public cSimpleModule, public cListener
 {
-    void initialize() override { scheduleAt(SimTime(813, SIMTIME_MS), new cMessage("check")); }
+    using cListener::finish;
+    int monitorCopies = 0;
+    int actuatorFrames = 0;
+    int accepted = 0;
+
+    void initialize() override
+    {
+        auto actuator = getParentModule()->getModuleByPath(".onboard.peer[1].host");
+        actuator->subscribe("receivedOnA", this);
+        actuator->subscribe("receivedOnB", this);
+        actuator->subscribe("brakeSerial", this);
+        getParentModule()->getModuleByPath(".onboard.receiver.sink")->subscribe("payloadVerified", this);
+        scheduleAt(SimTime(813, SIMTIME_MS), new cMessage("check"));
+    }
+
+    void receiveSignal(cComponent *, simsignal_t signal, intval_t value, cObject *details) override
+    {
+        if (signal == registerSignal("payloadVerified")) {
+            // Serial 1, generation 810 ms, validity 1000 ms, deceleration 4.5 m/s².
+            std::vector<uint8_t> expected{1, 0, 0, 3, 42, 3, 232, 45};
+            expected.resize(46, 0); // Ethernet padding
+            if (value != 1 || check_and_cast<inet::Packet *>(details)->peekDataAsBytes()->getBytes() != expected)
+                throw cRuntimeError("Unexpected Ethernet brake command");
+            ++monitorCopies;
+        }
+        else if (signal == registerSignal("brakeSerial"))
+            ++accepted;
+        else if (value == 3) // The gateway writes brake commands in slot 3.
+            ++actuatorFrames;
+    }
+
+    void finish() override
+    {
+        if (monitorCopies != 1 || actuatorFrames || accepted)
+            throw cRuntimeError("Expected one Ethernet copy and no FlexRay brake delivery or acceptance");
+    }
+
     void handleMessage(cMessage *msg) override
     {
         delete msg;
