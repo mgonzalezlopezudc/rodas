@@ -3,7 +3,7 @@
 INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 1. On the main bus ecuA (injectedErrorType="crc") aborts at the start of EOF (202 us).
 2. On the main bus ecuB (injectedErrorType="ack") aborts at the end of the ACK slot (200 us).
-   Three separate links check a corrupted Classical CRC, a late ACK,
+   Four separate links check corrupted Classical and FD CRCs, a late ACK,
    and a clean control with the same stuffed frame.
 3. Under faultModel="ber" (BER = 5e-4), 0 B CBFF frames (44 bits) suffer low loss
    while 2048 B CAN XL frames (~18180 bits) suffer near-100% loss.
@@ -147,6 +147,14 @@ class FaultWireObserver : public CanBus {
         if (signal && signal->getSignalType() == CAN_SIG_ARB_BID) {
             auto packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
             auto header = packet->peekAtFront<CanFrameHeader>();
+            if (getParentModule()->isName("badFdCrc")) {
+                // One stuff bit spans res, BRS, ESI and DLC. After 31
+                // bits the stuff count, CRC-17 and six fixed bits occupy 27.
+                if (header->getFrameFormat() != CAN_FBFF || header->getBrs() ||
+                        signal->getWireBitsArraySize() != 58 || signal->getBitErrorInjected())
+                    throw cRuntimeError("Unexpected FD CRC layout");
+                signal->setWireBits(57, 1 - signal->getWireBits(57));
+            }
             if (header->getCanId() == 0x321)
                 emit(registerSignal(signal->getBitErrorInjected() ? "corruptBid" : "cleanBid"), packet);
             if (header->getCanId() == 0x556)
@@ -191,6 +199,8 @@ class FaultWireObserver : public CanBus {
                     signal->setWireBits(59, 1 - signal->getWireBits(59));
             }
         }
+        if (msg == errorEndTimer)
+            emit(registerSignal("dominantInterval"), errorDominantEndTime - errorFlagStartTime);
         CanBus::handleMessage(msg);
     }
 };
@@ -243,7 +253,44 @@ Define_ProtocolTestProgram()
     auto atNs = [](int ns) {
         return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
     };
-    return ProtocolTest("iso11898_fault_injection")
+    ProtocolTest test("iso11898_fault_injection");
+    // ISO 11898-1:2024 6.6.21.3.1, Figures 28-29. From 1 ms count
+    // 99 (CC) or 58 (FD) bits through CRC, then the delimiter. At 500
+    // kbit/s the sample precedes the boundary by 500 ns. FD allows a
+    // second recessive sample. The receiver starts its flag one bit later.
+    for (bool fd : {false, true}) {
+        const std::string link = fd ? "badFdCrc" : "badCrc";
+        const auto bus = link + ".bus";
+        const auto tx = link + ".sender.can[0]";
+        const auto rx = link + ".receiver.can[0]";
+        const int first = fd ? 1119500 : 1201500;
+        const int abort = fd ? 1122000 : 1202000;
+        auto event = [&](const std::string& module, const char *name, double value, int ns) {
+            test.meanwhile(exactlyTimes(1, on(module.c_str()).signal(name).within(0.003)));
+            test.meanwhile(exactlyTimes(1, on(module.c_str()).signal(name).filterValue(value)
+                .filterEvent(atNs(ns)).within(0.003)));
+        };
+        test.meanwhile(never(on(bus.c_str()).signal("canAckPulseScheduled").within(0.003)))
+            .meanwhile(never(on(bus.c_str()).signal("canAckContributor").within(0.003)))
+            .meanwhile(never(on((tx + ".mac").c_str()).signal("canTransmissionConfirmed").within(0.003)))
+            .meanwhile(never(on((rx + ".mac").c_str()).signal("packetReceivedFromLower").within(0.003)))
+            .meanwhile(exactlyTimes(fd ? 2 : 1, on(bus.c_str()).signal("canAckSample").within(0.003)));
+        for (int i = 0; i < (fd ? 2 : 1); ++i)
+            test.meanwhile(exactlyTimes(1, on(bus.c_str()).signal("canAckSample").filterValue(0)
+                .filterEvent(atNs(first + 2000 * i)).within(0.003)));
+        event(bus, "canWireValidationError", CAN_ERR_CRC, 1000000);
+        event(tx + ".phy", "observedTxError", CAN_SIG_ACK_ERROR, abort);
+        event(tx + ".phy", "canActiveFlagDrive", CAN_ERR_ACK, abort);
+        event(tx + ".mac", "canTecChanged", 8, abort);
+        event(rx + ".phy", "observedDetectorErrorType", CAN_ERR_CRC, abort + 2000);
+        event(rx + ".phy", "observedDetectorActiveFlag", 1, abort + 2000);
+        event(rx + ".phy", "canActiveFlagDrive", CAN_ERR_CRC, abort + 2000);
+        event(rx + ".mac", "canRecChanged", 1, abort + 2000);
+        // Two overlapping six-bit flags occupy seven bits, then eight delimiter bits.
+        event(bus, "dominantInterval", 14e-6, abort + 30000);
+        event(bus, "canBusErrorTime", 30e-6, abort + 30000);
+    }
+    return test
         // Receiver recomputes PCRC at sample 60, 25 ns before the flag.
         .meanwhile(exactlyTimes(1, on("badPcrc.receiver.can[0].phy").signal("canPcrcMismatch").filterValue(60)
             .filterEvent(atNs(1040275)).within(0.003)))
@@ -291,23 +338,8 @@ Define_ProtocolTestProgram()
             .filterEvent(atNs(430075400)).within(0.45)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canBusOverloadTime").filterValue(28e-6)
             .filterEvent(atNs(430103400)).within(0.45)))
-        // A 99-bit stuffed prefix plus CRC delimiter puts ACK at
-        // 200 us. Check the actual error phase (6 flag + 8 delimiter bits)
-        // independently of the transmitter and receiver indications.
-        .meanwhile(never(on("badCrc.bus").signal("canAckPulseScheduled").within(0.003)))
-        .meanwhile(never(on("badCrc.bus").signal("canAckContributor").within(0.003)))
         .meanwhile(exactlyTimes(1, on("clean.bus").signal("canAckPulseScheduled").filterValue(1).within(0.003)))
         .meanwhile(exactlyTimes(1, on("clean.bus").signal("canAckContributor").filterValue(1).within(0.003)))
-        .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].mac").signal("canRecChanged").filterValue(1)
-            .filterEvent(atNs(1204000)).within(0.003)))
-        .meanwhile(exactlyTimes(1, on("badCrc.bus").signal("canWireValidationError").filterValue(CAN_ERR_CRC).within(0.003)))
-        .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_CRC)
-            .filterEvent(atNs(1204000)).within(0.003)))
-        .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1)
-            .filterEvent(atNs(1204000)).within(0.003)))
-        .meanwhile(exactlyTimes(1, on("badCrc.bus").signal("canBusErrorTime").filterValue(28e-6)
-            .filterEvent(atNs(1232000)).within(0.003)))
-        .meanwhile(never(on("badCrc.receiver.can[0].mac").signal("packetReceivedFromLower").within(0.003)))
         .meanwhile(exactlyTimes(1, on("lateAck.bus").signal("canAckPulseScheduled").filterValue(1).within(0.003)))
         .meanwhile(exactlyTimes(1, on("lateAck.sender.can[0].mac").signal("canTxAborted")
             .filterEvent(atNs(1202000)).within(0.003)))
@@ -563,6 +595,7 @@ simple FaultWireObserver extends CanBus
 {
     parameters:
         @class(FaultWireObserver);
+        @signal[dominantInterval](type=simtime_t);
         @signal[cleanBid](type=cPacket);
         @signal[corruptBid](type=cPacket);
         @signal[observedFinalEofInjection](type=long);
@@ -601,6 +634,7 @@ network CanFaultInjectionNet
         clean: FaultTimingLink;
         lateAck: FaultTimingLink;
         badCrc: FaultTimingLink;
+        badFdCrc: FaultTimingLink;
         bus: FaultWireObserver { @display("p=300,250"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=200,100"); }
@@ -668,6 +702,12 @@ seed-2-mt = 1${trialSeed}
 *.ber[*].sender.app[0].payloadLength = 2048B
 *.ber[*].sender.app[0].sendInterval = 3ms
 *.ber[*].sender.app[0].sendCount = 160
+*.bad*Crc.bus.enableControllerMonitoring = true
+*.badFdCrc.sender.app[0].frameFormat = "fbff"
+*.badFdCrc.sender.app[0].canId = 0x123
+*.badFdCrc.sender.app[0].brs = false
+*.badFdCrc.sender.app[0].payloadLength = 1B
+*.badFdCrc.sender.app[0].fillByte = 0x20
 *.*.bus.enableAckTiming = true
 *.lateAck.bus.nodePositions = "0, 151"
 *.*.bus.nodePositions = "0, 0"

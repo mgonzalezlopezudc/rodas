@@ -1,0 +1,216 @@
+%description:
+ISO 11898-1:2024 6.6.17.4 and 8.1.4.2 a), b), c) exception 2.
+On each isolated link disturb one actual stuffed wire bit without an
+error label. The transmitter counter stays unchanged only for a recessive
+stuff bit read dominant before the final arbitration bit. Check the
+opposite polarity, a later stuff bit and an undamaged frame separately.
+Arbitration eligibility follows the position in the frame, with one bidder.
+
+A receiver starts an active flag at 1.012 ms after detecting the disturbed
+stuff bit. A test PHY delays the transmitter's flag to extend the dominant
+interval to either side of the receiver's first post-flag sample. The
+receiver's initial +1 is followed by +8 only on the dominant sample.
+
+%includes:
+#include "../../CanPhaseObserver.h"
+#include "../../CanObservedPhy.h"
+#include "../../CanConfirmation.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class CounterBus : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override {
+        auto bid = dynamic_cast<CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID) {
+            const auto prefix = par("prefix").stdstringValue();
+            if (bid->getBitErrorInjected() || bid->getErrorType() != CAN_ERR_NONE ||
+                    prefix.empty() || bid->getWireBitsArraySize() < prefix.size())
+                throw cRuntimeError("Expected complete unlabelled bid");
+            for (size_t i = 0; i < prefix.size(); ++i)
+                if (bid->getWireBits(i) != prefix[i] - '0')
+                    throw cRuntimeError("Unexpected wire prefix at bit %zu", i);
+            if (par("disturb").boolValue()) {
+                const int bit = prefix.size() - 1;
+                bid->setWireBits(bit, 1 - bid->getWireBits(bit));
+                emit(registerSignal("disturbedBit"), 2L * bit + bid->getWireBits(bit));
+            }
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(CounterBus);
+
+class DelayedFlagPhy : public CanObservedPhy
+{
+    bool driveActiveFlag(CanErrorType error) override {
+        Enter_Method_Silent();
+        if (error != CAN_ERR_STUFF || simTime() != SimTime(1012, SIMTIME_US))
+            throw cRuntimeError("Unexpected secondary flag request");
+        auto flag = new CanSignal();
+        flag->setSignalType(CAN_SIG_ERROR_FRAME);
+        flag->setActiveErrorFlag(true);
+        flag->setErrorType(error);
+        flag->setNominalBitrate(bps(500000));
+        sendDelayed(flag, par("flagDelay"), "phys$o");
+        return false;
+    }
+};
+Define_Module(DelayedFlagPhy);
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_counter_polarity");
+    auto count = [&](const std::string& module, const char *signal, int n) {
+        test.meanwhile(exactlyTimes(n, on(module.c_str()).signal(signal).within(0.002)));
+    };
+    auto value = [&](const std::string& module, const char *signal, double expected, simtime_t at) {
+        test.meanwhile(exactlyTimes(1, on(module.c_str()).signal(signal).filterValue(expected)
+            .filterEvent([at](const MatchContext& c) { return c.event.time == at; }).within(0.002)));
+    };
+    auto check = [&](std::string link, int bit, int sampled, bool exempt, int delayNs = 0, int sampleNs = 1500) {
+        auto sender = link + ".sender.can[0]";
+        auto receiver = link + ".receiver.can[0]";
+        auto bus = link + ".bus";
+        const auto start = SimTime(1, SIMTIME_MS);
+        const auto flag = start + SimTime((bit + 1) * 2, SIMTIME_US);
+        value(bus, "disturbedBit", 2 * bit + sampled, start);
+        value(bus, "canWireValidationError", CAN_ERR_STUFF, start);
+        requireOneShotFailure(test, (sender + ".mac").c_str(), flag);
+        count(sender + ".mac", "packetDropped", 1);
+        count(receiver + ".mac", "packetReceivedFromLower", 0);
+        value(sender + ".phy", "observedDetectorErrorType", CAN_ERR_STUFF, flag);
+        value(receiver + ".phy", "canActiveFlagDrive", CAN_ERR_STUFF, flag);
+        count(sender + ".mac", "canTecChanged", exempt ? 0 : 1);
+        if (!exempt)
+            value(sender + ".mac", "canTecChanged", 8, flag);
+
+        // At 500 kbit/s six flag bits last 12 us. Sample the next bit
+        // at 12/16 or 11/16 of its duration.
+        const bool dominant = delayNs > sampleNs;
+        count(receiver + ".mac", "canRecChanged", dominant ? 2 : 1);
+        value(receiver + ".mac", "canRecChanged", 1, flag);
+        if (dominant)
+            value(receiver + ".mac", "canRecChanged", 9, flag + SimTime(12000 + sampleNs, SIMTIME_NS));
+        const auto duration = SimTime(28000 + delayNs, SIMTIME_NS);
+        value(bus, "canBusErrorTime", duration.dbl(), flag + duration);
+    };
+    check("recessive", 5, 0, true);
+    check("dominant", 6, 1, false);
+    check("controlField", 17, 0, false);
+    check("beforeIde", 13, 0, true);
+    check("beforeRtr", 32, 0, true);
+    check("fdBase", 14, 0, true);
+    check("fdExtended", 33, 0, true);
+    check("xl", 14, 0, true);
+    check("shortFlag", 5, 0, true, 1400);
+    check("earlySample", 5, 0, true, 1400, 1375);
+    check("longFlag", 5, 0, true, 1600);
+    requireConfirmation(test, "clean.sender.can[0].mac");
+    count("clean.receiver.can[0].mac", "canRecChanged", 0);
+    count("clean.receiver.can[0].mac", "packetReceivedFromLower", 1);
+    return test.once(on("clean.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.002));
+}
+
+%activity:
+EV << "iso11898_counter_polarity compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple CounterBus extends CanPhaseObserver {
+    parameters:
+        @class(CounterBus);
+        @signal[disturbedBit](type=long);
+        string prefix = default("000001");
+        bool disturb = default(true);
+}
+
+simple DelayedFlagPhy extends CanObservedPhy {
+    parameters:
+        @class(DelayedFlagPhy);
+        double flagDelay @unit(s);
+}
+
+module CounterLink {
+    submodules:
+        bus: CounterBus;
+        sender: CanNode;
+        receiver: CanNode;
+    connections:
+        sender.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+network CounterPolarity {
+    submodules:
+        protocolTester: RodasProtocolTester;
+        clean: CounterLink;
+        recessive: CounterLink;
+        dominant: CounterLink;
+        controlField: CounterLink;
+        beforeIde: CounterLink;
+        beforeRtr: CounterLink;
+        fdBase: CounterLink;
+        fdExtended: CounterLink;
+        xl: CounterLink;
+        shortFlag: CounterLink;
+        earlySample: CounterLink;
+        longFlag: CounterLink;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = CounterPolarity
+sim-time-limit = 10ms
+seed-set = 0
+*.clean.bus.disturb = false
+*.dominant.bus.prefix = "0111110"
+*.controlField.bus.prefix = "010101010101000001"
+*.beforeIde.bus.prefix = "01010101000001"
+*.beforeRtr.bus.prefix = "010101010101110101010101011000001"
+*.fdBase.bus.prefix = "010101001000001"
+*.fdExtended.bus.prefix = "0101010101011101010101010101000001"
+*.xl.bus.prefix = "010101001000001"
+*.*.bus.enableControllerMonitoring = true
+*.shortFlag.receiver.can[0].phy.enableBitTimingCheck = true
+*.longFlag.receiver.can[0].phy.enableBitTimingCheck = true
+*.earlySample.receiver.can[0].phy.enableBitTimingCheck = true
+*.earlySample.receiver.can[0].phy.phaseSeg1 = 5
+*.earlySample.receiver.can[0].phy.phaseSeg2 = 5
+*.earlySample.sender.can[0].phy.typename = "DelayedFlagPhy"
+*.earlySample.sender.can[0].phy.flagDelay = 1400ns
+*.shortFlag.sender.can[0].phy.typename = "DelayedFlagPhy"
+*.longFlag.sender.can[0].phy.typename = "DelayedFlagPhy"
+*.shortFlag.sender.can[0].phy.flagDelay = 1400ns
+*.longFlag.sender.can[0].phy.flagDelay = 1600ns
+*.*.*.can[0].phy.typename = "CanObservedPhy"
+*.*.*.can[0].bitrate = 500kbps
+*.*.sender.can[0].mac.oneShotMode = true
+*.*.receiver.numApps = 1
+*.*.receiver.app[0].sendCount = 0
+*.*.sender.numApps = 1
+*.dominant.sender.app[0].canId = 0x7C0
+*.controlField.sender.app[0].canId = 0x555
+*.beforeIde.sender.app[0].canId = 0x550
+*.beforeRtr.sender.app[0].canId = 0x15555560
+*.beforeRtr.sender.app[0].frameFormat = "ceff"
+*.fdBase.sender.app[0].canId = 0x548
+*.fdBase.sender.app[0].frameFormat = "fbff"
+*.fdExtended.sender.app[0].canId = 0x15555550
+*.fdExtended.sender.app[0].frameFormat = "feff"
+*.xl.sender.app[0].canId = 0x548
+*.xl.sender.app[0].frameFormat = "xl"
+*.*.sender.app[0].canId = 0x055
+*.*.sender.app[0].frameFormat = "cbff"
+*.*.sender.app[0].payloadLength = 1B
+*.*.sender.app[0].startTime = 1ms
+*.*.sender.app[0].sendCount = 1
+
+%contains: stdout
+PROTOCOLTEST iso11898_counter_polarity: PASS

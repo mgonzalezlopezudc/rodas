@@ -36,6 +36,7 @@ enum CanSignalType
     CAN_SIG_RECESSIVE_SEQ  = 14; // Notification of 11 consecutive recessive bit occurrences (bus-off recovery)
     CAN_SIG_BUS_BUSY       = 15; // Notification that the bus is currently busy when a node joins or recovers
     CAN_SIG_ARB_DEFERRED   = 16; // Notification that a bid arrived while the bus was busy and must retry after idle
+    CAN_SIG_DOMINANT_AFTER_FLAG = 17; // Receiver sampled dominant on the first bit following its error flag
 };
 
 //
@@ -65,8 +66,9 @@ packet CanSignal
     bool dominantPenultimateEofBit = false; // true if the penultimate EOF bit is driven dominant (triggers form error)
     inet::can::CanErrorType errorType = inet::can::CAN_ERR_NONE; // specific CAN error type associated with an error or fault signal
     bool isErrorDetector = false; // true if the receiving node is the detector of the error (+8 TX / passive flag rules)
-    bool dominantAfterErrorFlag = false; // true if a dominant bit followed a passive error flag (+8 REC/TEC)
+    bool dominantAfterErrorFlag = false; // aggregate indication of dominant after a receiver flag, or during a transmitter passive ACK flag
     bool duringArbitration = false; // true if the error occurred during the arbitration field
+    bool recessiveStuffOverridden = false; // a verified recessive arbitration stuff bit was sampled dominant
     int controllerCapability = 3; // encoded CanControllerCapability enum (0=classic, 1=fdTolerant, 2=fd, 3=xl)
     bool listenOnly = false; // true if the port is in listen-only bus-monitoring mode
     bool restrictedOperation = false; // true if the port is in restricted operation mode

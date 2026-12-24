@@ -4,7 +4,7 @@ ISO 11898-1:2024 Clauses 6.6.13–6.6.15 and 6.6.21.2. A two-node
 bus corrupts a dynamic stuff bit in a Classical frame, the leading fixed
 CRC stuff bit in an FD frame, and the final FCP bit in an XL frame.
 Check the receiver error indication before completion and the sender's
-successful retry. The corrupt XL frame aborts before ACK. Only its retry
+successful retry. The corrupt XL frame samples a recessive ACK. Only its retry
 schedules a receiver pulse, contributes ACK and samples dominant.
 Each retry crosses the same bus without corruption and is delivered once.
 
@@ -26,19 +26,28 @@ using namespace inet::physicallayer;
 using namespace inet::protocoltest;
 
 static std::map<uint32_t, int> attempts;
+static std::map<uint32_t, long> bidTrees;
 
 class CanMalformedFrameBus : public CanBus
 {
   protected:
     void handleMessage(cMessage *message) override
     {
+        if (message == errorEndTimer)
+            emit(registerSignal("dominantInterval"), errorDominantEndTime - errorFlagStartTime);
         auto *signal = dynamic_cast<CanSignal *>(message);
         if (signal && signal->getSignalType() == CAN_SIG_ARB_BID) {
             auto attempt = ++attempts[signal->getCanId()];
             CAN_CHECK(attempt <= 2);
             auto packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
             packet->setName(attempt == 1 ? "corrupt" : "clean");
+            auto id = signal->getCanId();
+            if (attempt == 1)
+                bidTrees[id] = packet->getTreeId();
             if (attempt == 2) {
+                CAN_CHECK(packet->getTreeId() == bidTrees.at(id));
+                if (id == 0)
+                    CAN_CHECK(simTime() == SimTime(5099400, SIMTIME_NS));
                 CanBus::handleMessage(message);
                 return;
             }
@@ -80,11 +89,18 @@ Define_ProtocolTestProgram()
                 auto packet = c.event.packet;
                 auto header = packet->peekAtFront<CanFrameHeader>();
                 const int length = id == 0x10 ? 8 : 1;
-                return attempts[id] == 2 && packet->isName("clean") && header->getCanId() == id &&
+                return attempts[id] == 2 && packet->getTreeId() == bidTrees.at(id) && packet->isName("clean") && header->getCanId() == id &&
                     header->getFrameFormat() == (id == 0x10 ? CAN_CBFF : id == 0x123 ? CAN_FBFF : CAN_XL) &&
                     header->getPayloadLength() == length &&
                     packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(length))->getBytes() ==
                         std::vector<uint8_t>(length, id == 0x123 ? 0x20 : 0xaa);
+            });
+    };
+    auto confirmation = [](uint32_t id) {
+        return on("sender.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([id](const MatchContext& c) {
+                return attempts[id] == 2 && c.event.value == bidTrees.at(id) &&
+                    (id != 0 || c.event.time == SimTime(5178800, SIMTIME_NS));
             });
     };
     auto tec = [](long value) {
@@ -94,20 +110,47 @@ Define_ProtocolTestProgram()
         return on("receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(type)
             .filterEvent([=](const MatchContext& c) { return c.event.time == time; });
     };
-    // Port 1 supplies the ACK. Port 0 samples dominant (1), then checks
-    // the recessive XL delimiter (0). The damaged first bid aborts before
-    // either sample. Include all XL attempts when counting these events.
+    // The failed attempt samples recessive and starts the ACK error
+    // flag one bit before the receiver starts its CRC flag. On retry
+    // port 0 samples dominant (1), then the recessive delimiter (0).
     auto xl = [](const MatchContext&) { return attempts[0] != 0; };
     auto retry = [](const MatchContext&) { return attempts[0] == 2; };
-    return ProtocolTest("iso11898_malformed_frame_ack")
+    ProtocolTest test("iso11898_malformed_frame_ack");
+    auto xlEvent = [&](const char *module, const char *signal, double value, int ns) {
+        test.meanwhile(exactlyTimes(1, on(module).signal(signal).filterValue(value)
+            .filterEvent([ns](const MatchContext& c) {
+                return attempts[0] == 1 && c.event.time == SimTime(ns, SIMTIME_NS);
+            }).within(0.009)));
+    };
+    xlEvent("sender.can[0].phy", "observedDetectorActiveFlag", 1, 5063400);
+    xlEvent("receiver.can[0].phy", "observedDetectorActiveFlag", 1, 5065400);
+    xlEvent("bus", "dominantInterval", 14e-6, 5093400);
+    xlEvent("bus", "canBusErrorTime", 30e-6, 5093400);
+    for (auto id : {0x10, 0x123, 0})
+        test.meanwhile(exactlyTimes(1, confirmation(id).within(0.009)));
+    return test
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckPulseScheduled").filterEvent(xl).within(0.009)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckPulseScheduled").filterValue(1).filterEvent(retry).within(0.009)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterEvent(xl).within(0.009)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(1).filterEvent(retry).within(0.009)))
-        .meanwhile(exactlyTimes(2, on("bus").signal("canAckSample").filterEvent(xl).within(0.009)))
-        .meanwhile(exactlyTimes(2, on("bus").signal("canAckSample")
-            .filterEvent([index = 0](const MatchContext& c) mutable {
-                return attempts[0] == 2 && index < 2 && c.event.value == 1 - index++;
+        .meanwhile(exactlyTimes(3, on("bus").signal("canAckSample").filterEvent(xl).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckSample").filterValue(0)
+            .filterEvent([](const MatchContext& c) {
+                return attempts[0] == 1 && c.event.time == SimTime(5062900, SIMTIME_NS);
+            }).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("sender.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ACK_ERROR)
+            .filterEvent([](const MatchContext& c) {
+                return attempts[0] == 1 && c.event.time == SimTime(5063400, SIMTIME_NS);
+            }).within(0.009)))
+        // The retry starts at 5099.4 us. Its ACK slot ends 63.4 us
+        // later, followed by one delimiter bit and seven EOF bits.
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckSample").filterValue(1)
+            .filterEvent([](const MatchContext& c) {
+                return attempts[0] == 2 && c.event.time == SimTime(5162300, SIMTIME_NS);
+            }).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckSample").filterValue(0)
+            .filterEvent([](const MatchContext& c) {
+                return attempts[0] == 2 && c.event.time == SimTime(5164300, SIMTIME_NS);
             }).within(0.009)))
         .meanwhile(exactlyTimes(3, on("receiver.can[0].mac").signal("packetReceivedFromLower").within(0.009)))
         .meanwhile(exactlyTimes(1, on("receiver.can[0].mac").signal("canRecChanged").filterValue(1)
@@ -127,15 +170,21 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, reception(0x10).within(0.009)))
         .meanwhile(exactlyTimes(1, reception(0x123).within(0.009)))
         .meanwhile(exactlyTimes(1, reception(0).within(0.009)))
-        .once(tec(8).describe("CBFF dynamic stuff error aborts the first attempt").within(0.002))
+        // The flipped recessive stuff bit is in arbitration. ISO 11898-1
+        // 8.1.4.2 c), Exception 2 keeps TEC at zero, even on the failed bid.
+        .meanwhile(never(on("sender.can[0].mac").signal("canTecChanged").within(0.002)))
+        .meanwhile(exactlyTimes(4, on("sender.can[0].mac").signal("canTecChanged").within(0.009)))
+        .meanwhile(exactlyTimes(3, on("sender.can[0].mac").signal("canTransmissionConfirmed").within(0.009)))
+        .once(on("sender.can[0].mac").signal("canTxAborted")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1012, SIMTIME_US); }).within(0.002))
         .once(reception(0x10).describe("the valid CBFF retry reaches the receiver").within(0.001))
-        .once(tec(7).describe("the valid CBFF retry receives ACK and completes").within(0.001))
-        .once(tec(15).describe("FBFF fixed stuff error aborts the first attempt").within(0.003))
+        .once(on("sender.can[0].mac").signal("canTransmissionConfirmed").describe("the valid CBFF retry receives ACK and completes").within(0.001))
+        .once(tec(8).describe("FBFF fixed stuff error aborts the first attempt").within(0.003))
         .once(reception(0x123).describe("the valid FBFF retry reaches the receiver").within(0.001))
-        .once(tec(14).describe("the valid FBFF retry receives ACK and completes").within(0.001))
-        .once(tec(22).describe("XLFF format check error aborts the first attempt").within(0.003))
+        .once(tec(7).describe("the valid FBFF retry receives ACK and completes").within(0.001))
+        .once(tec(15).describe("XLFF format check error aborts the first attempt").within(0.003))
         .once(reception(0).describe("the valid XLFF retry reaches the receiver").within(0.001))
-        .once(tec(21).describe("the valid XLFF retry receives ACK and completes").within(0.001));
+        .once(tec(14).describe("the valid XLFF retry receives ACK and completes").within(0.001));
 }
 
 %activity:
@@ -144,17 +193,20 @@ EV << "iso11898_malformed_frame_ack compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 
 simple CanMalformedFrameBus extends CanBus
 {
     parameters:
         @class(CanMalformedFrameBus);
+        @signal[dominantInterval](type=simtime_t);
 }
 
 network CanMalformedFrameAckNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanMalformedFrameBus;
         sender: CanNode;
         receiver: CanNode;

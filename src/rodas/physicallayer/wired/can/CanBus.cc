@@ -94,7 +94,7 @@ void CanBus::initialize()
     if (enableAckTiming && (!(propagationSpeed > 0) || !(busLength >= 0)))
         throw cRuntimeError("CAN ACK timing requires positive propagationSpeed and nonnegative busLength");
     enableControllerMonitoring = par("enableControllerMonitoring");
-    if (enableControllerMonitoring)
+    if (enableControllerMonitoring || enableAckTiming)
         monitorTimer = new cMessage("canControllerSample");
     reportArbitrationLossAtBitTime = par("reportArbitrationLossAtBitTime");
 
@@ -385,6 +385,8 @@ void CanBus::sendErrorControlToPort(int portIdx, CanSignalType type, CanErrorTyp
     sig->setIsErrorDetector(isDetector);
     sig->setActiveErrorFlag(activeFlag);
     sig->setDuringArbitration(duringArbitration);
+    if (errorType == CAN_ERR_STUFF && duringArbitration && activeFrame && isActiveWinner(portIdx))
+        sig->setRecessiveStuffOverridden(activeFrame->getRecessiveStuffOverridden());
     sig->setDominantAfterErrorFlag(dominantAfterErrorFlag);
     send(sig, "port$o", portIdx);
 }
@@ -465,7 +467,8 @@ void CanBus::handleMessage(cMessage *msg)
                 if (portErrorState[port] == CAN_ERROR_ACTIVE && !portListenOnly[port] && !portRestrictedOperation[port])
                     activeFlag |= controller(port)->driveActiveFlag(errType);
         }
-        startErrorOrOverload(false, activeFlag, rate, errType, detectors);
+        const bool duringArbitration = errType == CAN_ERR_STUFF && activeFrame && activeFrame->getDuringArbitration();
+        startErrorOrOverload(false, activeFlag, rate, errType, detectors, duringArbitration);
         delete activeFrame;
         activeFrame = nullptr;
         activeWinnerPorts.clear();
@@ -960,6 +963,9 @@ void CanBus::resolveArbitration()
     const int txPort = activeWinnerPorts.front();
     const bool signalling = portErrorSignalling[txPort];
 
+    // Only the monitored wire image can establish the arbitration stuff exception.
+    activeFrame->setDuringArbitration(false);
+    activeFrame->setRecessiveStuffOverridden(false);
     CanFrameValidation wireValidation;
     std::vector<uint8_t> bits;
     if (activeFrame->getWireBitsArraySize() != 0) {
@@ -1189,10 +1195,14 @@ void CanBus::resolveArbitration()
                 startPortIntegration(port);
     }
 
+    // ISO 11898-1:2024 6.6.21.3.1. A bad final CRC suppresses receiver
+    // ACK pulses, but the transmitter still samples the ACK slot.
+    const bool timedCrc = timeAck && signalling && !hasCollisionMismatch && detectedWireError &&
+            wireValidation.errorType == CAN_ERR_CRC && !activeFrame->getLocalFaultOnly();
     if (signalling && hasCollisionMismatch) {
         scheduleAfter(collisionDelay, errorAbortTimer);
     }
-    else if (signalling && (injectedError || detectedWireError)) {
+    else if (signalling && !timedCrc && (injectedError || detectedWireError)) {
         CanErrorType errType = detectedWireError ? wireValidation.errorType :
             activeFrame->getErrorType() != CAN_ERR_NONE ? activeFrame->getErrorType() : CAN_ERR_BIT;
         pendingErrorType = errType;
@@ -1213,6 +1223,21 @@ void CanBus::resolveArbitration()
 
         simtime_t abortDelay;
         int bitPos = detectedWireError ? wireValidation.bitIndex : activeFrame->getErrorBitPosition();
+        if (detectedWireError && errType == CAN_ERR_STUFF && bitPos >= 0 && bitPos < int(bits.size())) {
+            // ISO 11898-1:2024 6.6.17.4 and 8.1.4.2 c). Include stuff bits
+            // before the final arbitration bit, never one following it.
+            // The Classical comparison keys also contain one reserved bit.
+            auto prefix = CanBitTiming::buildArbitrationBits(winnerKey);
+            if (fmt == CAN_CBFF || fmt == CAN_CEFF)
+                prefix.pop_back(); // r0 or r1
+            prefix.pop_back(); // IDE, RTR or the bit following FDF
+            prefix.insert(prefix.begin(), 0); // SOF
+            const auto sent = CanBitTiming::applyDynamicStuffing(prefix);
+            if (bitPos < int(sent.size()) && std::equal(sent.begin(), sent.begin() + bitPos, bits.begin())) {
+                activeFrame->setDuringArbitration(true);
+                activeFrame->setRecessiveStuffOverridden(sent[bitPos] == 1 && bits[bitPos] == 0);
+            }
+        }
         if (errType == CAN_ERR_ACK) {
             abortDelay = std::max(SIMTIME_ZERO, txTime - 8 * nomBitTime);
         }
@@ -1258,6 +1283,8 @@ void CanBus::resolveArbitration()
         scheduleAfter(abortDelay, errorAbortTimer);
     }
     else {
+        if (timedCrc)
+            pendingErrorType = CAN_ERR_CRC;
         // End of ACK slot. The next bit is the ACK delimiter.
         simtime_t ackDelay = txTime - 8 * nomBitTime;
         if (ackDelay < SIMTIME_ZERO)
@@ -1273,7 +1300,7 @@ void CanBus::resolveArbitration()
                 ackObservations.push_back({port, simTime() + std::max(SIMTIME_ZERO, ackDelay - phaseSeg2), 0, 0, {}});
             }
             scheduleNextAckSample();
-            sampleReceiverTrailer = enableReceiverTrailerSampling && activeWinnerPorts.size() == 1;
+            sampleReceiverTrailer = !timedCrc && enableReceiverTrailerSampling && activeWinnerPorts.size() == 1;
         }
         scheduleAfter(ackDelay, ackSlotTimer);
         scheduleAfter(txTime, frameEndTimer);
@@ -1524,13 +1551,42 @@ void CanBus::finishUnacknowledgedFrame(simtime_t bitTime)
     cancelEvent(resXlErrorTimer);
     cancelEvent(transmitterBitErrorTimer);
     bool activeFlag = false;
+    const bool receiverCrc = timed && pendingErrorType == CAN_ERR_CRC;
     for (int port : activeWinnerPorts)
-        activeFlag |= (timed ? portErrorSignalling[port] : signalling) && portErrorState[port] == CAN_ERROR_ACTIVE;
+        if ((timed ? portErrorSignalling[port] : signalling) && portErrorState[port] == CAN_ERROR_ACTIVE)
+            activeFlag |= !receiverCrc || !enableControllerMonitoring || controller(port)->driveActiveFlag(CAN_ERR_ACK);
     for (int port : activeWinnerPorts)
         sendErrorControlToPort(port, CAN_SIG_ACK_ERROR, CAN_ERR_ACK, true, activeFlag,
             false, activeFlag && portErrorState[port] == CAN_ERROR_PASSIVE);
     setPhase(BusPhase::ERROR_OVERLOAD);
     currentErrorIsOverload = false;
+    if (receiverCrc) {
+        // CC and XL receivers start at EOF. FD transmitters already waited
+        // through a second recessive sample, so the FD receiver also starts
+        // one nominal bit after the transmitter (6.6.21.3.1, Figures 28-29).
+        pendingErrorType = CAN_ERR_NONE;
+        std::vector<int> receivers;
+        for (int port = 0; port < (int)portActive.size(); ++port)
+            if (!isActiveWinner(port) && portActive[port] && !portInProtocolException[port] &&
+                    !erroredRxPorts.count(port) && portErrorState[port] != CAN_BUS_OFF &&
+                    isFormatCompatible(portCapability[port], activeFrame->getFrameFormat()) && gate("port$o", port)->isConnected())
+                receivers.push_back(port);
+        if (!receivers.empty())
+            monitorAt(simTime() + bitTime, [this, receivers, bitTime] {
+                bool drive = false;
+                for (int port : receivers)
+                    if (portErrorState[port] == CAN_ERROR_ACTIVE && portErrorSignalling[port] &&
+                            !portListenOnly[port] && !portRestrictedOperation[port])
+                        drive |= !enableControllerMonitoring || controller(port)->driveActiveFlag(CAN_ERR_CRC);
+                for (int port : receivers)
+                    sendErrorControlToPort(port, CAN_SIG_ERROR_FRAME, CAN_ERR_CRC, true, drive);
+                if (drive) {
+                    // Superpose the two six-bit flags and count one delimiter.
+                    errorDominantEndTime = std::max(errorDominantEndTime, simTime() + 6 * bitTime);
+                    rescheduleAt(errorDominantEndTime + 8 * bitTime, errorEndTimer);
+                }
+            });
+    }
     delete activeFrame;
     activeFrame = nullptr;
     activeWinnerPorts.clear();
@@ -1925,6 +1981,18 @@ void CanBus::startErrorOrOverload(bool isOverload, bool activeFlag, bps bitrate,
             continue;
         }
         bool isDet = std::find(detectors.begin(), detectors.end(), i) != detectors.end();
+        // A later active flag can extend the dominant interval past this
+        // receiver's six flag bits. Sample the next bit once, independently
+        // of the error at the start of the flag (8.1.4.2 a and b).
+        if (enableControllerMonitoring && !isOverload && isDet && !isActiveWinner(i) &&
+                !dominantAfterErrorFlag && portErrorSignalling[i] && !portListenOnly[i] && !portRestrictedOperation[i]) {
+            const auto& cfg = portTiming[i];
+            const auto tail = SimTime(double(cfg.phaseSeg2) / (cfg.timeQuanta * bitrate.get()));
+            monitorAt(simTime() + 7 * bitTime - tail, [this, i] {
+                if (portActive[i] && simTime() < errorDominantEndTime)
+                    sendControlToPort(i, CAN_SIG_DOMINANT_AFTER_FLAG);
+            });
+        }
         const bool ackError = std::find(ackErrorPorts.begin(), ackErrorPorts.end(), i) != ackErrorPorts.end();
         const auto signalType = isOverload ? CAN_SIG_OVERLOAD_FRAME : ackError ? CAN_SIG_ACK_ERROR : CAN_SIG_ERROR_FRAME;
         sendErrorControlToPort(i, signalType, ackError ? CAN_ERR_ACK : errorType, isDet, activeFlag,

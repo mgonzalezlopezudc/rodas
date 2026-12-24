@@ -11,3 +11,9 @@ The [protocol test](Iso11898ClassicalAckTiming.test) uses 500 kbit/s, sixteen ti
 | 151 m, aggregate ACK | 1,510 ns | The eligible receiver supplies aggregate ACK and the frame completes. |
 
 The test leaves the independent analytical propagation budget check off. [CAN FD ACK timing](can-fd-ack-timing.md) and [CAN XL ACK timing](can-xl-ack-timing.md) use the same flag with their format-specific rules. [Simultaneous transmitters](can-co-winner-ack-timing.md) each sample ACK on their own nominal clock. [Receiver trailer sampling](can-receiver-trailer-sampling.md) additionally checks the delimiter and EOF at each receiver.
+
+## When the receiver rejects the CRC
+
+With timed ACK and error signalling enabled, a failed final frame check suppresses the receiver's ACK pulse. The sender still samples the slot. On the [Classical CAN link](Iso11898FaultInjection.test), it samples recessive at 1,201.5 µs and starts its ACK error flag at 1,202 µs. The receiver starts its CRC error flag one bit later, at 1,204 µs. The two active flags occupy seven dominant bits together. The eight recessive delimiter bits end at 1,232 µs.
+
+The FD case samples twice before reporting the missing ACK. The [XL case](Iso11898MalformedFrameAck.test) changes the final format check pattern bit. Both require the receiver flag to start one nominal bit after the sender flag. These observations cover the scheduled bus interval and controller indications. The model validates the supplied wire image centrally.

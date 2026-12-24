@@ -17,7 +17,10 @@ ESI preservation, and synthetic error-signal response (PR 5):
    dominantAfterErrorFlag metadata. This is a regression for the response to
    those markers. It does not establish a physical stuff error or error flag.
 
-   Cross both flags independently so neither can substitute for the other.
+   The arbitration marker alone cannot exempt the transmitter without a
+   verified recessive stuff bit sampled dominant. The receiver increments
+   by one, then by eight more if the post-flag marker is set.
+   Iso11898CounterPolarity checks actual wire and flag intervals.
 
 %extraargs: -r 0..3
 
@@ -153,10 +156,9 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x250;
             }).within(0.028)))
-        // A's synthetic frame is abandoned in every case. Only the
-        // error outside arbitration changes TEC. No transient counter values may hide.
-        .meanwhile(exactlyTimes(arbitration ? 19 : 20, on("ecuA.can[0].mac").signal("canTecChanged").within(0.031)))
-        .meanwhile(exactlyTimes(arbitration ? 0 : 1, on("ecuA.can[0].mac").signal("canTecChanged").filterValue(142)
+        // Without a verified polarity, A must increase TEC in all cases.
+        .meanwhile(exactlyTimes(20, on("ecuA.can[0].mac").signal("canTecChanged").within(0.031)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canTecChanged").filterValue(142)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(30010, SIMTIME_US); }).within(0.031)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("stuffMarkers").filterValue(2 * arbitration + dominant)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(30010, SIMTIME_US); }).within(0.031)))
@@ -164,14 +166,15 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) {
                 return c.event.time == SimTime(30010, SIMTIME_US) && c.event.treeId == markerTree;
             }).within(0.031)))
-        .meanwhile(exactlyTimes(23, on("ecuB.can[0].mac").signal("canRecChanged").within(0.031)))
-        .meanwhile(exactlyTimes(23, on("ecuB.can[0].mac").signal("canRecChanged")
+        .meanwhile(exactlyTimes(dominant ? 24 : 23, on("ecuB.can[0].mac").signal("canRecChanged").within(0.031)))
+        .meanwhile(exactlyTimes(dominant ? 24 : 23, on("ecuB.can[0].mac").signal("canRecChanged")
             .filterEvent([dominant, i = 0](const MatchContext& c) mutable {
                 ++i;
                 if (i <= 17) return c.event.value == i;
                 // B receives the three C controls and the two A transmissions.
                 if (i <= 22) return c.event.value == 34 - i;
-                return i == 23 && c.event.time == SimTime(30010, SIMTIME_US) && c.event.value == (dominant ? 20 : 13);
+                return c.event.time == SimTime(30010, SIMTIME_US) &&
+                       ((i == 23 && c.event.value == 13) || (dominant && i == 24 && c.event.value == 21));
             }).within(0.031)))
         .once(on("ecuA.can[0].mac").signal("canTecChanged")
                   .filterValue(136)
@@ -236,7 +239,7 @@ Define_ProtocolTestProgram()
         .once(on("ecuB.can[0].mac").signal("canTransmissionConfirmed").assertEvent([](const MatchContext& c) {
             return c.event.value == explicitTree;
         }).within(0.001))
-        // TX Exception 2 + RX +8 rule at t=30ms
+        // Unverified transmitter polarity and aggregate receiver indication at 30 ms
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
                       markerTree = c.event.treeId;
@@ -258,8 +261,8 @@ Define_ProtocolTestProgram()
                      sm->send(err, "phys$o");
                  })
                  .describe("inject a stuff error with independent transmitter and receiver markers"))
-        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(dominant ? 20 : 13)
-                  .describe("the next REC change is +8 with the marker and +1 without")
+        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(13)
+                  .describe("the first increment is +1 even with the post-flag marker")
                   .within(0.0001));
 }
 
@@ -353,3 +356,6 @@ seed-set = 0
 
 %contains: stdout
 PROTOCOLTEST iso11898_suspend_and_exceptions: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_suspend_and_exceptions: FAIL

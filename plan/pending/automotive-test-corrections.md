@@ -1,5 +1,9 @@
 # Automotive test corrections
 
+## CAN follow-up
+
+The [follow-up](../../audit/automotive-can-followup/README.md) addresses the five CAN findings from review eleven. It separates the two error counter increments, checks both arbitration stuff-bit polarities, traces overlapping ACK and CRC errors, distinguishes a shared bus abort from controller detection and expands the CAN XL probability checks. The findings apply to the observed configurations. The seven [standards questions](../../audit/automotive-eleventh-review/standards.md) remain open.
+
 ## Eleventh independent review of standalone RODAS
 
 The [eleventh review](../../audit/automotive-eleventh-review/README.md) covers 943 claims in 229 files. The [register](../../audit/automotive-eleventh-review/findings.csv) tracks all 24 earlier findings and the corrections made during this review. Five CAN claims still exceed the observations. The next work is to distinguish both arbitration stuff-bit polarities, separate receiver counter events, account for an abort without a local detector, and observe a missing ACK alongside the receiver CRC error. The CAN XL sweep remains finite. Seven [standards questions](../../audit/automotive-eleventh-review/standards.md) remain open.

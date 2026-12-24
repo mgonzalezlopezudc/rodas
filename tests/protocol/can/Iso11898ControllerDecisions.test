@@ -2,6 +2,9 @@
 ISO 11898-1:2024 6.6.17.4, 6.6.21.2–3 and 7.3.5.
 For each isolated bus run 0 uses normal controller decisions. In run 1 a
 test PHY changes one local observation or withholds one flag request.
+A control link sends two matching bids in each round with an ACK peer.
+Only differing wire images cause a central abort, including when a forced
+local echo leaves neither transmitter requesting an error flag.
 The bus configuration, submitted frames and other controllers are unchanged.
 These artificial inputs test causality in the model. Arbitration and timing
 checks still execute at bid resolution, not on independent clocks.
@@ -9,6 +12,7 @@ checks still execute at bid resolution, not on independent clocks.
 %extraargs: -r 0..1
 
 %includes:
+#include <memory>
 #include "../../CanPhaseObserver.h"
 #include "../../CanObservedPhy.h"
 #include "ProtocolTest.h"
@@ -97,6 +101,18 @@ class DecisionBus : public CanPhaseObserver
                 throw cRuntimeError("Expected intact SDT");
             bid->setWireBits(21, 1);
         }
+        // The absence of a first difference does not establish that both
+        // images are present, equally long and identical.
+        if (msg == arbTimer && pendingBids.size() == 2) {
+            const auto *a = pendingBids.begin()->second;
+            const auto *b = pendingBids.rbegin()->second;
+            const auto bits = a->getWireBitsArraySize();
+            bool equal = bits > 0 && bits == b->getWireBitsArraySize();
+            for (size_t i = 0; equal && i < bits; ++i)
+                equal = a->getWireBits(i) == b->getWireBits(i);
+            if (equal)
+                emit(registerSignal("matchedBids"), long(a->getCanId()));
+        }
         CanPhaseObserver::handleMessage(msg);
     }
 };
@@ -128,20 +144,61 @@ Define_ProtocolTestProgram()
             return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == (disturbed ? 0x600 : 0x500);
         }).within(0.003)));
 
-    // The collision on both links is real. Only B's local echo changes
-    // on the first. On the second, B detects it but cannot drive the flag.
-    // At 500 kbit/s the sample precedes the boundary by 0.5 us.
-    // The first difference is at data bit 20 or CAN FD BRS bit 16.
-    // The bus still aborts divergent wire images if both transmitters
-    // see their own levels. Neither then reports itself as detector.
-    for (auto node : {"echo.a.can[0]", "echo.b.can[0]"}) {
-        auto phy = std::string(node) + ".phy";
-        auto mac = std::string(node) + ".mac";
-        count(phy.c_str(), "canCollisionSample", 2);
-        count(phy.c_str(), "observedDetectorErrorType", 2);
-        count(mac.c_str(), "packetDropped", 2);
-        count(mac.c_str(), "canTransmissionConfirmed", 0);
+    // Echo and matched have the same topology and transmitters. On matched
+    // B sends A's payload and BRS. Peer port 2 must acknowledge and receive
+    // one copy while each transmitter confirms its own packet tree.
+    for (const std::string link : {"echo.", "matched.", "collision."}) {
+        const bool equal = link == "matched.";
+        auto bus = link + "bus";
+        auto peer = link + "peer.can[0].mac";
+        count(bus.c_str(), "firstDifference", equal ? 0 : 2);
+        count(bus.c_str(), "matchedBids", equal ? 2 : 0);
+        count(bus.c_str(), "scheduledDetector", equal || (link == "echo." && disturbed) ? 0 : 2);
+        count(bus.c_str(), "dominantInterval", equal ? 0 : 2);
+        count(bus.c_str(), "canAckContributor", equal ? 2 : 0);
+        if (link != "collision.")
+            count(peer.c_str(), "packetReceivedFromLower", equal ? 2 : 0);
+        for (auto node : {"a.can[0]", "b.can[0]"}) {
+            auto phy = link + node + ".phy";
+            auto mac = link + node + ".mac";
+            count(phy.c_str(), "canCollisionSample", equal ? 0 : 2);
+            count(phy.c_str(), "observedDetectorErrorType", equal ? 0 : 2);
+            if (equal)
+                count(phy.c_str(), "canActiveFlagDrive", 0);
+            count(mac.c_str(), "packetSentToLower", 2);
+            count(mac.c_str(), "canTransmissionConfirmed", equal ? 2 : 0);
+            for (auto signal : {"canTxAborted", "canFrameDropped", "packetDropped"})
+                count(mac.c_str(), signal, equal ? 0 : 2);
+            for (int round : {1, 2}) {
+                auto tree = std::make_shared<long>(-1);
+                const auto sent = SimTime(round, SIMTIME_MS);
+                const auto abort = sent + SimTime(round == 1 ? 42 : 34, SIMTIME_US);
+                test.meanwhile(exactlyTimes(1, on(mac.c_str()).signal("packetSentToLower")
+                    .filterEvent([tree, sent, round](const MatchContext& c) {
+                        auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                        if (c.event.time != sent || h->getCanId() != (round == 1 ? 0x155 : 0x255) ||
+                            h->getFrameFormat() != (round == 1 ? CAN_CBFF : CAN_FBFF))
+                            return false;
+                        *tree = c.event.treeId;
+                        return true;
+                    }).within(0.003)));
+                if (equal)
+                    test.meanwhile(exactlyTimes(1, on(mac.c_str()).signal("canTransmissionConfirmed")
+                        .filterEvent([tree, sent](const MatchContext& c) {
+                            return *tree >= 0 && c.event.value == *tree && c.event.time > sent &&
+                                   c.event.time < sent + SimTime(1, SIMTIME_MS);
+                        }).within(0.003)));
+                else
+                    for (auto signal : {"canTxAborted", "canFrameDropped", "packetDropped"})
+                        test.meanwhile(exactlyTimes(1, on(mac.c_str()).signal(signal)
+                            .filterEvent([tree, abort](const MatchContext& c) {
+                                return *tree >= 0 && c.event.treeId == *tree && c.event.time == abort;
+                            }).within(0.003)));
+            }
+        }
     }
+    // A changed echo removes B from the detector set. Withholding the
+    // flag leaves B a detector. In both cases the medium still aborts.
     count("echo.a.can[0].phy", "canActiveFlagDrive", 0);
     count("echo.b.can[0].phy", "canActiveFlagDrive", disturbed ? 0 : 2);
     count("collision.b.can[0].phy", "canActiveFlagDrive", 2);
@@ -149,6 +206,27 @@ Define_ProtocolTestProgram()
         const auto bid = SimTime(bit == 20 ? 1 : 2, SIMTIME_MS);
         const auto boundary = bid + SimTime((bit + 1) * 2, SIMTIME_US);
         const auto sample = boundary - SimTime(500, SIMTIME_NS);
+        const int id = bit == 20 ? 0x155 : 0x255;
+        value("matched.bus", "matchedBids", id, bid);
+        auto inRound = [bid](const MatchContext& c) {
+            return c.event.time >= bid && c.event.time < bid + SimTime(1, SIMTIME_MS);
+        };
+        test.meanwhile(exactlyTimes(1, on("matched.bus").signal("canAckContributor")
+            .filterValue(2).filterEvent(inRound).within(0.003)));
+        test.meanwhile(exactlyTimes(1, on("matched.peer.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([inRound, id](const MatchContext& c) {
+                auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+                const bool classical = id == 0x155;
+                const int length = classical ? 1 : 8;
+                return inRound(c) && header->getCanId() == id &&
+                    header->getFrameFormat() == (classical ? CAN_CBFF : CAN_FBFF) &&
+                    header->getPayloadLength() == length &&
+                    c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(length))->getBytes() ==
+                        std::vector<uint8_t>(length, classical ? 0 : 0x55);
+            }).within(0.003)));
+        if (!disturbed)
+            value("echo.bus", "scheduledDetector", 1, boundary);
+        value("collision.bus", "scheduledDetector", 1, boundary);
         value("echo.bus", "firstDifference", bit, bid);
         value("echo.a.can[0].phy", "canCollisionSample", 4 * bit, sample);
         value("echo.a.can[0].phy", "observedDetectorErrorType", -CAN_ERR_BIT, boundary);
@@ -156,6 +234,8 @@ Define_ProtocolTestProgram()
         value("echo.b.can[0].phy", "observedDetectorErrorType", disturbed ? -CAN_ERR_BIT : CAN_ERR_BIT, boundary);
         value("echo.bus", "dominantInterval", disturbed ? 0 : 12e-6, boundary);
         value("collision.bus", "firstDifference", bit, bid);
+        value("collision.a.can[0].phy", "observedDetectorErrorType", -CAN_ERR_BIT, boundary);
+        value("collision.b.can[0].phy", "observedDetectorErrorType", CAN_ERR_BIT, boundary);
         value("collision.b.can[0].phy", "canCollisionSample", 4 * bit + 2, sample);
         value("collision.b.can[0].phy", "canActiveFlagDrive", CAN_ERR_BIT, boundary);
         value("collision.b.can[0].phy", "observedDetectorActiveFlag", !disturbed, boundary);
@@ -196,6 +276,7 @@ EV << "iso11898_controller_decisions compiled\n";
 
 %file: test.ned
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 
 simple DecisionPhy extends CanObservedPhy {
     @class(DecisionPhy);
@@ -204,6 +285,7 @@ simple DecisionPhy extends CanObservedPhy {
 }
 simple DecisionBus extends CanPhaseObserver {
     @class(DecisionBus);
+    @signal[matchedBids](type=long);
     bool flipSdt = default(false);
 }
 module DecisionLink {
@@ -221,8 +303,10 @@ module DecisionLink {
 }
 network ControllerDecisions {
     submodules:
+        protocolTester: RodasProtocolTester;
         arbitration: DecisionLink;
         echo: DecisionLink;
+        matched: DecisionLink;
         collision: DecisionLink;
         delay: DecisionLink;
         rate: DecisionLink;
@@ -239,12 +323,18 @@ simtime-resolution = ps
 *.*.bus.enableControllerMonitoring = true
 *.*.*.can[0].phy.typename = "DecisionPhy"
 *.*.*.can[0].phy.disturb = ${false,true}
+*.echo.extraReceiver = true
+*.matched.extraReceiver = true
+*.echo.peer.numApps = 1
+*.matched.peer.numApps = 1
+*.matched.*.numApps = 2
 *.echo.*.numApps = 2
 *.collision.*.numApps = 2
 *.*.*.numApps = 1
 *.*.*.app[0].startTime = 1ms
 *.*.a.app[0].sendCount = 1
 *.arbitration.b.app[0].sendCount = 1
+*.matched.b.app[0].sendCount = 1
 *.echo.b.app[0].sendCount = 1
 *.collision.b.app[0].sendCount = 1
 *.*.*.app[0].sendCount = 0
@@ -255,8 +345,12 @@ simtime-resolution = ps
 *.arbitration.a.app[0].canId = 0x500
 *.arbitration.b.app[0].canId = 0x600
 
+*.matched.b.can[0].phy.intervention = "echo"
 *.echo.b.can[0].phy.intervention = "echo"
 *.collision.b.can[0].phy.intervention = "withhold"
+*.matched.*.app[0].canId = 0x155
+*.matched.*.app[0].payloadLength = 1B
+*.matched.b.app[1].brs = false
 *.echo.*.app[0].canId = 0x155
 *.collision.*.app[0].canId = 0x155
 *.echo.*.app[0].payloadLength = 1B
@@ -310,3 +404,6 @@ simtime-resolution = ps
 
 %contains: stdout
 PROTOCOLTEST iso11898_controller_decisions: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_controller_decisions: FAIL

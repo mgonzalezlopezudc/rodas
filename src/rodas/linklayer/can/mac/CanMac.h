@@ -272,12 +272,9 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
     /**
      * Updates TEC on a transmission error according to ISO 11898-1:2024 Clause 8.1.4.2 c).
      *
-     * @param isAckError True if the failure was an ACK error.
-     * @param errorType Specific CAN error type reported.
-     * @param duringArbitration True if the error occurred during arbitration.
-     * @param dominantAfterErrorFlag True if a dominant bit followed a passive error flag.
+     * @param signal Failure indication including the monitored arbitration polarity.
      */
-    void onTxError(bool isAckError, CanErrorType errorType, bool duringArbitration, bool dominantAfterErrorFlag);
+    void onTxError(const physicallayer::CanSignal& signal);
 
     /**
      * Decrements TEC on successful transmission and arms Suspend Transmission
@@ -288,9 +285,12 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
     /**
      * Increments REC on a reception error per ISO 11898-1:2024 Clause 8.1.4.2.
      *
-     * @param dominantAfterErrorFlag True if a dominant bit was seen right after the error flag (+8 vs +1).
+     * @param dominantAfterErrorFlag True if this indication also reports a dominant bit immediately after the flag.
      */
     void onRxError(bool dominantAfterErrorFlag = false);
+
+    /// Apply one receiver error-counter transition and publish its new value.
+    void incrementRec(int amount);
 
     /**
      * Decrements REC (or clamps from >127 to 127) on a valid frame reception.
