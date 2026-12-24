@@ -1,0 +1,21 @@
+set -eu
+out="$RUNNER_TEMP/batches"
+mkdir "$out"
+mapfile -t all < <(git ls-files 'tests/*.test')
+mapfile -t subset < <(git grep -lw RodasProtocolTester -- 'tests/protocol/can/*.test' |head -12)
+[[ ${#subset[@]} == 12 ]]
+run() {
+    label=$1
+    shift
+    runner=tests/run-test
+    if [[ $label == *shared* ]]; then runner=tests/run-extended; fi
+    ccache --zero-stats
+    export CCACHE_STATSLOG="$out/$label.stats"
+    python3 tests/performance.py measure "$out/$label.json" "$runner" --jobs 4 --keep-going "$@" >"$out/$label.log" 2>&1 || { tail -30 "$out/$label.log"; exit 1; }
+    ccache --print-stats > "$out/$label.cache"
+}
+run pilotshared "${subset[@]}"
+for label in base1 shared1 shared2 base2; do run "$label" "${all[@]}"; done
+echo 'static_assert(true, "changed tester");' >> tests/protocol/support/RodasProtocolTester.cc
+run coldbase "${subset[@]}"
+run coldshared "${subset[@]}"
