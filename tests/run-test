@@ -48,6 +48,7 @@ for file in "$@"; do (
         work=$(mktemp -d "$suite/.rodas-test.XXXXXX")
     fi
     trap 'rm -rf "$work"' EXIT
+    start=${EPOCHREALTIME:-}
     opp_test gen -w "$work" "$file"
     args=(-n ".:$root/tests/networks" "${runs[@]}")
     protocol="$INET_ROOT/tests/protocol/lib"
@@ -61,13 +62,19 @@ for file in "$@"; do (
         if [[ -d ned ]]; then args+=(-n "$PWD/ned"); fi
         if [[ $PWD == "$root/tests/protocol/wifi/"* ]]; then args+=(-n "$root/tests/protocol/wifi/ned"); fi
     fi
+    build_start=${EPOCHREALTIME:-}
     if compgen -G "$work/*/*.cc" >/dev/null; then
         (cd "$work" && opp_makemake --deep --make-so -o probe -I.. -I"$root/src" -I"$INET_ROOT/src" \
             -I"$protocol" -I"$root/tests/protocol/wifi" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY &&
             make MODE="$mode" O=.build)
         args+=(-l "$PWD/$work/probe")
     fi
-    if ! RODAS_MODE="$mode" opp_test run -v -w "$work" -p "$root/bin/rodas" -a "${args[@]}" -- "$file"; then
+    program="$root/bin/rodas"
+    if [[ -n ${RODAS_TIMING:-} ]]; then
+        printf '%s %s %s\n' "$start" "$build_start" "$EPOCHREALTIME" > "$RODAS_TIMING"
+        program="$root/tests/profile-simulator"
+    fi
+    if ! RODAS_MODE="$mode" opp_test run -v -w "$work" -p "$program" -a "${args[@]}" -- "$file"; then
         grep -A1 '^PROTOCOLTEST .*: FAIL' "$work"/*/test.out >&2 || true
         tail -n 30 "$work"/*/*.err >&2
         exit 1
