@@ -218,7 +218,7 @@ exercise all five classic fault conditions cleanly:
    an echo RPC, records ``rpcRoundTripTime``, waits until the ``ttlSeconds``
    offer expires (emitting ``serviceAvailable = false``), and automatically
    rediscovers the service.
-2. **Silent provider (``suppressResponse = true``)**: Discovery succeeds
+2. **Silent provider** (``suppressResponse = true``): Discovery succeeds
    (``serviceAvailable = true``), proving the provider is alive on port 30490,
    yet the RPC call times out after :par:`rpcTimeout` (recording ``rpcTimeout``).
 3. **Instance or method mismatch**: A wrong :par:`instanceId` yields no offer

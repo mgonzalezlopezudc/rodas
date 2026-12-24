@@ -56,11 +56,11 @@ different ways:
 Synchronizing these two worlds cleanly requires solving four subtle engineering
 problems — all of which INET handles explicitly:
 
-1. **Deterministic event ordering at step boundaries (Priority ``−1``)**:
+1. **Deterministic event ordering at step boundaries** (Priority ``−1``):
    Suppose a SUMO step and a periodic application broadcast are both scheduled
    at exactly ``t = 200.0 ms``. Which one should run first? INET's
-   :ned:`SumoScenarioManager` assigns its internal step timer **OMNeT++
-   scheduling priority ``−1``**, strictly ahead of ordinary priority-``0``
+   :ned:`SumoScenarioManager` assigns its internal step timer OMNeT++
+   scheduling priority ``−1``, strictly ahead of ordinary priority-``0``
    network events. Consequently, a packet transmitted at ``200.0 ms`` *always*
    uses the fresh ``200.0 ms`` vehicle pose, never the stale ``100.0 ms`` pose.
 2. **Zero-Order Hold (ZOH) poses and discontinuous motion**: Between SUMO steps
@@ -77,7 +77,7 @@ problems — all of which INET handles explicitly:
    command is queued and submitted to SUMO at the end of the ``200 ms`` step
    (strictly requiring ``requestedAt < snapshot.time``), so SUMO's physics
    engine integrates the deceleration during ``[200 ms, 300 ms]`` and the
-   slower speed first appears in the **``300 ms``** snapshot. (If an
+   slower speed first appears in the ``300 ms`` snapshot. (If an
    application instead submits a request *inside* a ``stepCompleted`` listener
    at ``200 ms``, ``200 < 200`` is false, so it waits cleanly for the ``300 ms``
    step — preventing zero-time feedback loops.)
@@ -151,13 +151,13 @@ or just static road maps:
    :ned:`SumoRoadNetworkCanvasVisualizer` (2D) and
    :ned:`SumoRoadNetworkOsgVisualizer` (3D) render a SUMO ``.net.xml`` road
    network directly in Qtenv without starting a traffic simulation.
-2. **Live TraCI backend (``backend = "traci"``)**:
+2. **Live TraCI backend** (``backend = "traci"``):
    :ned:`SumoScenarioManager` launches one headless ``sumo`` child process per
    OMNeT++ process and communicates over IPv4 loopback. On Linux, this requires
    the ``sumo`` executable, matching C++ headers, ``libtracicpp``, and kernel
    support for ``pidfd_open`` / ``pidfd_getfd`` to verify the child's TraCI
    listener securely before connecting.
-3. **Embedded libsumo backend (``backend = "embedded"``)**:
+3. **Embedded libsumo backend** (``backend = "embedded"``):
    RODAS runs the traffic simulation in the OMNeT++ process through
    ``libsumocpp``. This avoids launching a child process for each run.
 

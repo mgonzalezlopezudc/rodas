@@ -39,7 +39,7 @@ electromagnetic compatibility (EMC) limits — radiating radio-frequency noise
 directly into the car's own AM/FM, DAB, GNSS, and 5.9 GHz V2X antennas.
 
 IEEE therefore created a dedicated family of **Single-Pair Automotive Ethernet
-PHYs** (designated by the **``-T1``** suffix) engineered specifically for
+PHYs** (designated by the ``-T1`` suffix) engineered specifically for
 15–40 meter in-vehicle harnesses:
 
 - **One single unshielded twisted pair** (two lightweight copper wires) for

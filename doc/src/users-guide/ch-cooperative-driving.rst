@@ -78,7 +78,7 @@ From Radio Warning to Multi-Event Braking in INET
 INET models full closed-loop EEBL across ``inet.applications.its.sumo`` and
 ``rodas.applications.automotive.vehicle``:
 
-1. **Sender (:ned:`EmergencyBrakeApp`)**: Monitors the lead vehicle's
+1. **Sender** (:ned:`EmergencyBrakeApp`): Monitors the lead vehicle's
    deceleration and triggers an ETSI **DENM** (Cause ``99`` *Dangerous
    Situation*, SubCause ``1`` *Emergency Electronic Brake Engagement*) over
    :ned:`DenmService`. Because wireless broadcasts have no link-layer ACK,
@@ -86,7 +86,7 @@ INET models full closed-loop EEBL across ``inet.applications.its.sumo`` and
    repeating the DENM within the station's ETSI DCC airtime budget based on
    local channel load and estimated following-vehicle stopping margin (using
    incoming CAMs to identify dangerously short headways!).
-2. **Receiver (:ned:`DenmHazardResponseApp`)**: Accepts incoming DENMs,
+2. **Receiver** (:ned:`DenmHazardResponseApp`): Accepts incoming DENMs,
    filters duplicates by full ETSI **Action ID**
    ``(originatingStationId, sequenceNumber)``, optionally projects the event
    onto the vehicle's forward driving corridor, and tracks **multiple

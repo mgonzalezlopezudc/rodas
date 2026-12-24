@@ -4,7 +4,7 @@ from docutils.parsers.rst.roles import GenericRole
 
 project = "RODAS"
 extensions = ["myst_parser", "sphinx.ext.githubpages"]
-myst_heading_anchors = 2
+myst_heading_anchors = 3
 html_theme = "furo"
 html_title = "RODAS documentation"
 html_theme_options = {

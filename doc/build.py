@@ -19,7 +19,7 @@ def stage(src):
     shutil.copytree(ROOT / "showcases", src / "showcases", symlinks=True, ignore=shutil.ignore_patterns("results"))
     for name in ("README.md", "COMPATIBILITY.md"):
         text = (ROOT / name).read_text()
-        text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc)/)", "](" + REPO, text)
+        text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc|_scripts)/)", "](" + REPO, text)
         (src / name).write_text(text)
 
     for path in src.rglob("*.rst"):

@@ -343,14 +343,14 @@ Configuring Decentralized Congestion Control (DCC)
 
 All three DCC layers can be toggled and observed independently:
 
-1. **Access-layer admission (:ned:`ItsG5Dcc`)**: Enabled by default
+1. **Access-layer admission** (:ned:`ItsG5Dcc`): Enabled by default
    (``wlan.dccEnabled = true``). Enforces the 4 ms per-exchange cap, 30 ms
    rolling 1 s airtime budget, and ETSI EN 303 797 off-time curve.
-2. **Network-layer global CBR (:ned:`GeoNetworking`)**: Enabled by default
+2. **Network-layer global CBR** (:ned:`GeoNetworking`): Enabled by default
    (``globalCongestionEnabled = true``). Computes ``globalChannelBusyRatio``
    from 1-hop neighbor reports, which :ned:`ItsG5Dcc` prefers over local CBR
    when available.
-3. **Facilities CAM feedback (:ned:`CamService`)**: Enabled by setting
+3. **Facilities CAM feedback** (:ned:`CamService`): Enabled by setting
    ``camCongestionFeedbackEnabled = true`` on :ned:`ItsStation`. Scales the
    minimum CAM interval linearly from :par:`dccMinimumInterval` (default
    ``100ms``) at CBR ≤ 0.62 up to 1 s at CBR 1.0.
