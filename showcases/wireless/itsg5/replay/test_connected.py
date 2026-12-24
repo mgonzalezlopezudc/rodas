@@ -89,6 +89,25 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual([e["t"] for e in early["events"] if e["monitor"]], [840])
         self.assertEqual([e["t"] for e in late["events"] if e["monitor"]], [830])
 
+    def test_equal_actuator_times_keep_first_snapshot(self):
+        second = """\
+0.812|VehiclePlatform.source|BrakeCommand action=11/0 serial=2 generationMs=812 expiresMs=1812 cancel=0 deceleration=4.5
+0.812|VehiclePlatform.sink|BrakeActuation serial=2 generationMs=812 disposition=apply path=FlexRay channel=A slot=3
+"""
+        first, other = self.read(example("Domain", WARNING + FORWARD.replace("0.9|", second + "0.9|")))["warnings"]
+        self.assertEqual(first["submitted"], 900)
+        self.assertNotIn("submitted", other)
+
+    def test_motion_needs_exact_sample_and_its_successor(self):
+        text = example("Domain", WARNING + FORWARD)
+        sample = "0.9|VehiclePlatform.sumoManager|SUMO sample rear 21.5 10 90 15 0\n"
+        for replacement in ("", sample.replace("0.9|", "0.91|")):
+            trace, = self.read(text.replace(sample, replacement))["warnings"]
+            self.assertFalse(any(e["stage"] == "Motion" for e in trace["events"]))
+        trace, = self.read(text.replace(sample, sample + sample))["warnings"]
+        motion, = (e for e in trace["events"] if e["stage"] == "Motion")
+        self.assertEqual(motion["t"], 900)
+
     def test_unrelated_owner(self):
         events = WARNING + FORWARD.replace("owner=VehiclePlatform.sink", "owner=VehiclePlatform.driver")
         trace, = self.read(example("Domain", events))["warnings"]

@@ -3,6 +3,7 @@
 """Build a self-contained replay from one or more ConnectedVehicle Cmdenv logs."""
 
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import defaultdict, deque
 import json
 import math
@@ -216,16 +217,19 @@ def parse(path, vectors=None):
     # Links to SUMO use the actual speed owner, including a request generated
     # during the same synchronous call as the actuator log. Other requests
     # still appear in the raw target history but are not assigned to a command.
-    owners = defaultdict(list)
+    owners = defaultdict(dict)
     for trace in snapshots.values():
         for item in trace["events"]:
             if item["stage"] == "Actuator" and (not item["fault"] or item["label"].startswith("Released")):
-                owners[item["module"]].append((item["t"], trace))
+                # Preserve the first snapshot on a tie, as with max by time.
+                owners[item["module"]].setdefault(item["t"], trace)
+    times = {owner: sorted(matches) for owner, matches in owners.items()}
     for requested, owner, t, target, module in requests:
-        matches = owners.get(owner.partition(".")[2], [])
-        prior = [(t, trace) for t, trace in matches if t <= requested]
-        if prior:
-            trace = max(prior, key=lambda pair: pair[0])[1]
+        name_in_network = owner.partition(".")[2]
+        stamps = times.get(name_in_network, ())
+        end = bisect_right(stamps, requested)
+        if end:
+            trace = owners[name_in_network][stamps[end - 1]]
             if "submitted" not in trace:
                 trace["submitted"] = t
                 trace["batch"] = []
@@ -233,6 +237,7 @@ def parse(path, vectors=None):
                 trace["events"].append(event(t, "SUMO", "Submitted · " + target, module))
             if t == trace["submitted"]:
                 trace["batch"].append(target)
+    rear = tracks["rear"]
     for trace in warnings:
         if any(e["module"] == "outputStage" for e in trace["events"]):
             arrival = next((e for e in trace["events"] if e["module"] == "inputStage"), None)
@@ -242,11 +247,13 @@ def parse(path, vectors=None):
             batch = trace.pop("batch")
             if len(batch) > 1:
                 trace["events"][-1]["label"] = f"Submitted {len(batch)} targets · {batch[0]} → {batch[-1]}"
-            for a, b in zip(tracks["rear"], tracks["rear"][1:]):
-                if trace["submitted"] == a[0]:
-                    label = f"Next sample · {b[2]:g} m/s (Δ {b[2] - a[2]:+.3f})"
-                    trace["events"].append(event(b[0], "Motion", label, "sumoManager"))
-                    break
+            # Input times are nondecreasing. Match the first exact sample and
+            # require a successor, even when two samples have the same time.
+            index = bisect_left(rear, trace["submitted"], key=lambda sample: sample[0])
+            if index + 1 < len(rear) and rear[index][0] == trace["submitted"]:
+                a, b = rear[index], rear[index + 1]
+                label = f"Next sample · {b[2]:g} m/s (Δ {b[2] - a[2]:+.3f})"
+                trace["events"].append(event(b[0], "Motion", label, "sumoManager"))
         trace["events"].sort(key=lambda item: item["t"])
         faults = [e for e in trace["events"] if e["fault"]]
         if faults:
