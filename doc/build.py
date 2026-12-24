@@ -27,10 +27,6 @@ def stage(src):
         for chapter, title in (("ch-10base-t1s", "10BASE-T1S"), ("ch-tsn", "Time-Sensitive Networking")):
             text = text.replace(f":doc:`{chapter}`", f"`{title} <{ORIGINAL}{chapter}.rst>`__")
         text = text.replace("https://github.com/inet-framework/inet/tree/master/showcases/", REPO + "showcases/")
-        # Some generated plots were never included in the original branch.
-        for figure in re.finditer(r"^\.\. figure:: (media/.*\.png)\n(?:   :.*\n)+", text, re.M):
-            if not (path.parent / figure[1]).exists():
-                text = text.replace(figure[0], ".. admonition:: Figure unavailable in this distribution\n")
         path.write_text(text)
 
 

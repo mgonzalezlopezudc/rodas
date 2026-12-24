@@ -97,25 +97,25 @@ The showcases use short comparisons to isolate individual behaviors. The charts 
 
 In the 24 ms `PassiveWakeup`, `StarWakeup`, and `SequentialWakeup` runs, the time from the sender entering wakeup send to peer detection is about **34 µs** on the bus and **154 µs** through the sleeping star. The sequential run shows that same behavior on B, then A. Host `RUN` is scheduled beyond the observation window. [Wakeup showcase](wakeup/doc/index.rst)
 
-![Peer wakeup and sender completion relative to wakeup transmission](implementation-summary/wakeup.png)
+![Peer wakeup and sender completion relative to wakeup transmission](wakeup/doc/media/wakeup.png)
 
 ### Startup and late integration
 
 In `ClusterStartup`, the leading and following coldstarters enter normal active at **52.045 ms** and **57.045 ms**, and ECU 2 joins at **62.046 ms**. Moving ECU 2's `RUN` to 100 ms in `LateIntegration` moves its normal-active transition to **132.052 ms**. With the second coldstarter held back in `SingleColdstarter`, four attempts occur and none of the ECUs reaches normal active within the **140 ms** run. [Startup showcase](startup/doc/index.rst)
 
-![RUN commands, normal-active transitions, first slot 3 delivery, and coldstart attempts](implementation-summary/startup.png)
+![RUN commands, normal-active transitions, first slot 3 delivery, and coldstart attempts](startup/doc/media/startup.png)
 
 ### Clock alignment with oscillator drift
 
 For each cycle count from 24 through 39, take the latest minus the earliest recorded cycle start among the three controllers. In the 240 ms `NominalClocks` run the spread is **0.025 µs**. With −100, +100, and 0 ppm oscillators in `OscillatorDrift`, it ranges from **0.136 to 0.237 µs**. Both configurations use clock correction. [Synchronization showcase](synchronization/doc/index.rst)
 
-![Cycle-start spread for nominal and drifting oscillators](implementation-summary/synchronization.png)
+![Cycle-start spread for nominal and drifting oscillators](synchronization/doc/media/synchronization.png)
 
 ### Dynamic scheduling on A and B
 
 In the 100 ms `EarlierSlotEmpty` and `EarlierSlotOccupied` runs, use ECU 0's cycle 8 start as the time origin. The left panel shows static slot 3 starting **74.007 µs** into the cycle in both cases. The right panel follows slot 87 from transmission start at ECU 1 to delivery at ECU 2. Occupying slot 86 delays slot 87 on A by **26.997 µs** at transmission and **27.000 µs** at delivery. Both timestamps on B stay fixed. [Scheduling showcase](scheduling/doc/index.rst)
 
-![Static slot 3 and dynamic slot 87 timing when slot 86 on A is empty or occupied](implementation-summary/scheduling.png)
+![Static slot 3 and dynamic slot 87 timing when slot 86 on A is empty or occupied](scheduling/doc/media/scheduling.png)
 
 ## Qtenv captures
 
