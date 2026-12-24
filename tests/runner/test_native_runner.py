@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -79,6 +80,50 @@ fi
             env["MODE"] = mode
         return subprocess.run([ROOT / "tests/run-test", *args], cwd=self.directory, env=env,
                               text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+
+    def test_extended_shares_only_the_tester_and_cleans_up_on_failure(self):
+        tests = self.directory / "tests"
+        support = tests / "protocol/support"
+        suite = tests / "protocol/flexray"
+        support.mkdir(parents=True)
+        suite.mkdir()
+        (support / "RodasProtocolTester.cc").touch()
+        for name in ("run-extended", "run-test", "parallel-fixtures.py"):
+            shutil.copy(ROOT / "tests" / name, tests)
+        owned = support / ".rodas-test.release"
+        owned.mkdir()
+        self.tool("opp_makemake", """if [[ -f RodasProtocolTester.cc ]]; then
+    echo "$PWD" >> "$RODAS_ROOT/builds"
+fi
+echo 'all: ; @true' > Makefile
+""")
+        self.tool("opp_test", """
+if [[ $1 == gen ]]; then
+    mkdir "$3/case"
+    touch "$3/case/test.cc"
+    exit 0
+fi
+[[ "$RODAS_MODE" == release && "$*" == *" -l $RODAS_SHARED_TESTER "* ]]
+[[ "$*" == *" -l $PWD/$4/probe "* && ! -e "$4/RodasProtocolTester.cc" ]]
+[[ -e "${RODAS_SHARED_TESTER%/*}/RodasProtocolTester.cc" ]]
+echo "checked ${!#}"
+if [[ ${!#} == fail.test ]]; then
+    echo failed > "$4/case/test.err"
+    exit 1
+fi
+""")
+        env = dict(os.environ, PATH=f"{self.directory}:{os.environ['PATH']}",
+                   RODAS_ROOT=str(self.directory), INET_ROOT=str(self.directory), MODE="release")
+        for name in ("pass.test", "fail.test"):
+            (suite / name).touch()
+        result = subprocess.run([tests / "run-extended", "--jobs", "2", "--keep-going", "pass.test", "fail.test"],
+                                cwd=suite, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("checked pass.test", result.stdout)
+        self.assertIn("checked fail.test", result.stdout)
+        self.assertEqual(len((self.directory / "builds").read_text().splitlines()), 1)
+        self.assertEqual(list(support.glob(".rodas-test.*")), [owned])
+        self.assertFalse(list(suite.glob(".rodas-test.*")))
 
     def test_serial_work_paths_and_modes(self):
         result = self.invoke("probe.test", "probe.test", "plain.test")
