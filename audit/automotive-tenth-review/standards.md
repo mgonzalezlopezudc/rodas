@@ -1,6 +1,6 @@
 # Limits of the standards evidence
 
-Six expectations remain model choices or peer-vector comparisons. The checks below explain what additional evidence would justify a stronger conclusion. The [previous edition comparison](../automotive-ninth-review/standards.md) also covers OFDM timing and NGV padding.
+Six earlier questions remain open. The independent review also flags the bit order of the NGV signaling CRC. The checks below explain what additional evidence would justify a stronger conclusion. The [previous edition comparison](../automotive-ninth-review/standards.md) also covers OFDM timing and NGV padding.
 
 ## ISO-TP address position and filler
 
@@ -29,3 +29,7 @@ For ISO-TP, check the two missing clauses in an authenticated copy of ISO 15765-
 The [DENM test](../../tests/protocol/itsg5/denm-dissemination.md) chooses deletion at expiry, an option under ETSI TS 103 831 V2.3.1 §8.4.1.6. Figure 14 shows deletion before notification. A conforming implementation could choose another permitted behavior.
 
 The [NGV test](../../tests/protocol/wifi/itsg5/ngv-ppdu.md) checks the occupied interval from L-SIG and the FormatViolation reason under IEEE Std 802.11-2024 §32.3.14. The extended radio reports the reason at packet reception end. The observation cannot determine when a physical decoder first recognized the bad CRC.
+
+## NGV signaling CRC bit order
+
+**radio-121.** Distinguish the reaction to a corrupted CRC from generation of the CRC itself. IEEE Std 802.11-2024 Table 32-10 points to §27.3.11.7.3. The [worked comparison](../automotive-seventh-review/standards.md#wi-fi-ack-duration-and-ngv-signaling) gives 0100 under the fixture's coefficient convention for the example following Figure 27-24. The published example gives 0111. The fixture fixes one packing convention. A separate NGV vector with explicit input, bit order and transmitted CRC would help settle the interpretation. The new receive test can distinguish an altered bit from a valid-CRC mode mismatch while this question remains open.

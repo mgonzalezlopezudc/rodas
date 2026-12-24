@@ -38,7 +38,7 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
 
     std::vector<simtime_t> finds, offers;
     size_t sentFinds = 0, sentOffers = 0, receivedFinds = 0, receivedOffers = 0;
-    unsigned requests = 0;
+    unsigned rpcEvents = 0;
 
     void checkMulticast(cComponent *source, bool sent, Packet *packet)
     {
@@ -52,11 +52,14 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
                 expected[14] = 0x80;
             if (bytes != expected || changes != 1)
                 throw cRuntimeError("Unexpected RPC payload or service unavailable");
-            if (sent)
-                ++(fromServer ? responses : requests);
-            else if (packet->getTag<L3AddressInd>()->getSrcAddress() != host ||
+            // One call, in order: request send, request receipt, reply send, reply receipt.
+            unsigned stage = (fromServer ? 2 : 0) + (sent ? 0 : 1);
+            if (rpcEvents != stage)
+                throw cRuntimeError("Duplicate or out-of-order RPC event");
+            ++rpcEvents;
+            if (!sent && (packet->getTag<L3AddressInd>()->getSrcAddress() != host ||
                     packet->getTag<L3AddressInd>()->getDestAddress() != remote ||
-                    packet->getTag<L4PortInd>()->getDestPort() != (fromServer ? 30500 : 30501))
+                    packet->getTag<L4PortInd>()->getDestPort() != (fromServer ? 30500 : 30501)))
                 throw cRuntimeError("Expected unicast RPC at advertised method endpoint");
             return;
         }
@@ -200,7 +203,7 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
         if (run >= 5) {
             if (sentFinds != finds.size() || receivedFinds != finds.size() ||
                     sentOffers != offers.size() || receivedOffers != offers.size() ||
-                    changes != (run == 5 ? 0 : 1) || requests != changes || responses != changes)
+                    changes != (run == 5 ? 0 : 1) || rpcEvents != 4 * changes)
                 throw cRuntimeError("Incomplete multicast exchange in run %d", run);
             return;
         }
