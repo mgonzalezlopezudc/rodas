@@ -1,0 +1,58 @@
+# Incremental native builds
+
+The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51641451208) of `c04c60f` took 6 min 35 s. Its native compiler logs recorded 69 FlexRay misses and 31 CAN misses in each mode. A [repeat on the same commit](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51644016174) took 3 min 14 s. The repeat hit all 195 native compiler calls per mode. Over the whole job debug hit 333 of 334 calls and release hit all 334. All 197 fixtures passed with the same 272 verified runs per mode.
+
+## Which files trigger rebuilds?
+
+Every FlexRay fixture includes `FlexRayTestSupport.h`. Its inline epoch and observation helpers use the full controller definition, including private state. A change to the controller layout can therefore invalidate all 69 probes. CAN observers inspect the generated `CanSignal` directly or inherit its definition through the bus and MAC headers. The earlier performance series changed both the controller layout and the signal schema, as well as four fixtures. A cache miss alone cannot identify which input triggered it.
+
+The CAN PHY now includes the generated signal definition in its implementation. The FlexRay controller header declares the PHY event type and includes its packet dependency directly. The implementation files include wire events where needed, and the buffer event definition is included by the controller implementation and test support. This narrows dependencies for translation units such as clock synchronization. It leaves the dependencies required by the fixture helpers intact.
+
+Clang dependency lists (`-MM`) for the 38 CAN and 69 FlexRay generated probes show that 30 still depend on `CanSignal_m.h` and 69 still depend on `FlexRayController.h`. The [first run with family reporting](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51645213635) recorded 26 CAN and 69 FlexRay misses per mode after the include changes. These counts describe that particular edit.
+
+The CAN PHY needs the bitstream and stuffing mode in its interface. Only the implementation needs the timing algorithms. Separating those types into `CanFrameBitstream.h` removed `CanBitTiming.h` from all 26 probes that previously included it. Existing users of the timing header still get both types. Changing a bitstream field can still trigger all 26 rebuilds.
+
+A local debug comparison used four workers and a fresh ccache directory per version. After populating each cache with the same 26 probes, I appended a harmless `static_assert(true, "changed timing");` to `CanBitTiming.h` and repeated the batch. All four batches matched the reference fixture names and verified run counts. Before the split, 26 probes missed and only the shared tester hit. After the split, all 27 compiler calls hit. Probe builds fell from 91.41 to 4.91 worker seconds. Elapsed time including simulations fell from 47.76 to 23.52 seconds. This single comparison measures an edit confined to the timing header. It excludes rebuilding the RODAS library.
+
+## Reading the CI summary
+
+The native build table groups fixtures by the first directory below `tests/protocol`, or the suite directory below `tests` for other fixtures. The common tester appears as `shared`. Each probe build contributes its elapsed time from Makefile generation through linking. Worker seconds add parallel intervals, so two three-second builds running together contribute six worker seconds. The native elapsed row remains the measure of time on the workflow's critical path.
+
+A build can compile multiple source files. Cache hits and misses count compiler calls. A direct miss followed by a preprocessed hit counts as one hit. For detail, open `native-compiler.log` in the verification artifact. Each worker's block ends with the fixture path and start and end times. Logs without build markers still contribute to aggregate totals.
+
+## Precompiled header trial
+
+The [experiment](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51645406307) uses one hosted runner per mode with four workers, the same extended INET and the same fixture inputs. Each strategy starts with a separate empty compiler cache, repeats the same selection warm, then adds a harmless compile-time assertion to the controller header and repeats the FlexRay selection. The [compiler wrapper](https://github.com/mgonzalezlopezudc/rodas/blob/c391ca7/tests/compile-trial) only runs on misses. Clang precompiles the matching leading includes once per batch. The control runs the same wrapper without precompilation. The control runs first, so filesystem warming and host variation can affect the measurements.
+
+The [initial run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51644481296) failed because Clang recorded a temporary fixture directory that disappeared between builds. The repeat uses an absolute include path and a working directory that lasts for the batch. All figures below exclude the failed run.
+
+Keep precompiled headers experimental. The target was a 30% reduction in probe build time after the controller edit in both modes, including header preparation and worker waits. Debug improved by 29.7% and release by 28.0%. Neither cleared the threshold in this single comparison. The warm batches saved less than half a second each.
+
+| Mode | Cache and input | Control worker s | Precompiled worker s | Control elapsed s | Precompiled elapsed s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Debug | Cold | 523.90 | 375.79 | 186.94 | 148.37 |
+| Debug | Warm | 23.39 | 22.91 | 56.56 | 56.08 |
+| Debug | Controller edit | 362.53 | 254.89 | 121.16 | 92.99 |
+| Release | Cold | 564.00 | 397.14 | 165.80 | 121.40 |
+| Release | Warm | 20.01 | 19.81 | 24.17 | 23.91 |
+| Release | Controller edit | 370.45 | 266.59 | 105.97 | 79.59 |
+
+Worker seconds cover fixture builds. Elapsed time also includes the shared tester and simulations. All batches matched the reference fixtures and verified run counts. Each cold batch had 108 misses for 107 probes and the shared tester. Each warm batch hit all 108 calls. After the edit, all 69 FlexRay probes missed and the shared tester hit. The wrapper could reuse leading includes for 105 cold probes and 67 changed probes. Two FlexRay probes had a different include order.
+
+## Remaining simulation costs
+
+Local Google perftools sampling used 10 ms of CPU time per sample, the `c04c60f` model, extended INET tree `a89dc9f`, debug mode, CI NED exclusions and each fixture's normal run selection. All nine fixtures passed. Shares include callees and overlap. The profiler measures the simulator process, excluding compilation and external SUMO CPU time.
+
+| Fixture | Samples | Stack observation |
+| --- | ---: | --- |
+| AutomotiveEventChainCanvasVisualizer_1 | 2,732 | FlexRay dynamic boundaries 53.5% |
+| AutomotiveEventChainCanvasVisualizer_2 | 717 | Oscillator clock scheduling 62.9% |
+| Iso11898FaultInjection | 1,708 | CAN frame sampling 50.2% |
+| Iso11898XlBerSweep | 1,356 | CAN bitstream construction 39.8% |
+| FlexRayLatestValueReception_1 | 544 | Oscillator clock scheduling 48.7% |
+| DenmDissemination | 617 | Radio self-message handling 11.2% |
+| GeoNetworkingGbc | 680 | Layered protocol message handling 8.8% |
+| GeoNetworkingOrientedGbc | 424 | Layered protocol message handling 4.7% |
+| SumoItsG5Intersection | 436 | SUMO host creation 17.0% |
+
+Prioritize the event-chain workload and CAN sampling for further investigation. The event-chain case took 27.63 s on the warm debug run. Its clock stack accounts for much of the cost even though the fixture is named for the visualizer. The GeoNetworking profiles do not isolate a comparably dominant protocol routine.

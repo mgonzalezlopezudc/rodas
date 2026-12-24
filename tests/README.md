@@ -20,6 +20,8 @@ Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifa
 
 ### Reading the performance summary
 
+Use the [incremental build measurements](incremental-builds.md) to interpret per-family compiler misses and probe build times.
+
 After all checks pass, the run summary compares elapsed time, CPU time, peak resident memory and compiler cache hits with the last successful main baseline. Download the `performance` artifact for the commit and raw measurements. The build figures cover RODAS compilation. Framework installation and compilation remain separate steps in the job log. Peak memory is the largest process RSS, so parallel workers can use more memory together.
 
 Stock and extended runs keep separate baselines. A dash means no comparable value is available. The framework key and framework cache status must match. Build, smoke and native checks compare their inputs independently. Each fingerprint covers the command and NED exclusions. Build also tracks source files and build rules. Both simulation phases track the launcher, network definitions and scenario inputs. Smoke tracks its check script and native tracks fixtures, support files and runner code. For example, changing a fixture preserves the smoke comparison. Compiler hit totals cover both build and native work and require both to match. Compare runner CPU models in the summary when interpreting timing variation. For the connected replay, identical input must produce identical output before timing comparisons proceed. A mismatch fails the report. Timing changes alone are advisory because runner load varies.
