@@ -65,14 +65,21 @@ rodas --debug -u Cmdenv -c Cooperate -r 0 '--*.sumoManager.backend="embedded"'
 python3 check.py /tmp/auto-merge --plot merge.png
 ```
 
-The check runs six 21 s configurations with seed set 0 and SUMO seed 42.
+The check runs seven 21 s configurations with seed set 0 and SUMO seed 42.
 The recorded comparison used embedded SUMO 1.25.0 and OMNeT++ 6.5.0.
 The INI defaults to TraCI for installations without the embedded library.
 Use `--backend traci` with the check script for that configuration.
 The figure uses Matplotlib. Omit `--plot` to run the assertions alone.
-The three additional configurations probe rejection of stale CAMs
+The additional configurations probe rejection of stale CAMs
 (`Stale`), rejection of another station's CAMs (`WrongPeer`), and withdrawal
 180 ms after generation despite interleaved radio delivery (`Expire`).
+In `HeldPosition`, the ramp vehicle samples its position every 37 ms.
+The first CAM carries the 1.073 s fix at about 1.086 s. The mainline
+vehicle withdraws its initial advice at 1.253 s. The
+[trace check](../../../python/rodas/automotive/cam_trace.py) decodes the
+timestamp and coordinates from received bytes and matches them to the
+provider read. The check measures age since the position request, which
+can differ from age since SUMO updated its mobility state.
 The common ITS time origin of 64,000 ms places the 16-bit CAM timestamp
 wrap 1.536 s into each run.
 

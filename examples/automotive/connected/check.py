@@ -9,10 +9,12 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from rodas.automotive.cam_trace import held_fixes
+
 if not __debug__:
     raise SystemExit("Run this check without Python optimization (-O or -OO)")
 
-CASES = "Control Direct Detailed Outage Overlap Timed Cancel Behind Platoon Stale Arbitration StopActuator CrashActuator".split()
+CASES = "Control Direct Detailed Outage Overlap Timed Cancel Behind Platoon Stale HeldPosition Arbitration StopActuator CrashActuator".split()
 METRICS = "vehicleSpeed activeHazards hazardReceptionDelay hazardResponseDelay brakeCommand brakeApplied gatewayIngressDelay cruiseTarget camPositionSampled".split()
 
 
@@ -95,18 +97,21 @@ def check_radio_delay(data, folder):
     print(f"Direct radio transmission start to rear DENM receipt (ms) {(received - start) * 1000:.6f}")
 
 
-def check_stale(data, folder):
-    log = folder / "Stale.log"
-    if not log.exists() or ("Stale", "middle.cam", "camPositionSampled") not in data:
-        raise ValueError("Missing Stale CAM evidence. Run check.py without --reuse to record it.")
+def check_stale(data, folder, case):
+    log = folder / f"{case}.log"
+    if not log.exists() or (case, "middle.cam", "camPositionSampled") not in data:
+        raise ValueError(f"Missing {case} CAM evidence. Run check.py without --reuse to record it.")
     trace = log.read_text()
-    with (folder / "Stale-#0.vec").open() as stream:
+    with (folder / f"{case}-#0.vec").open() as stream:
         run_id = next(line.split()[1] for line in stream if line.startswith("run "))
     assert f"Assigned runID={run_id}\n" in trace and "Simulation time limit reached" in trace
 
     # The middle vehicle is station 11. Its CAMs are farther apart than the 80 ms lifetime.
     epoch_ms = 710000001234
-    times, stamps = data["Stale", "middle.cam", "camPositionSampled"]
+    held = case == "HeldPosition"
+    if held:
+        fixes = held_fixes(trace, "ConnectedVehicle.middle", "ConnectedVehicle.rear", epoch_ms)
+    times, stamps = data[case, "middle.cam", "camPositionSampled"]
     samples = dict(zip(times, stamps, strict=True))
     sent = {}
     expected = []
@@ -115,7 +120,7 @@ def check_stale(data, folder):
     for time, car, event, tree, mark in re.findall(pattern, trace):
         if (car, event) == ("middle", "Generated"):
             stamp = samples[float(time)]
-            assert stamp == epoch_ms + int(float(time) * 1000)
+            assert stamp == epoch_ms + (fixes[float(time)] if held else int(float(time) * 1000))
             assert tree not in sent and stamp % 65536 == int(mark)
             sent[tree] = stamp
         elif (car, event) == ("rear", "Received"):
@@ -124,7 +129,7 @@ def check_stale(data, folder):
             expiry = (stamp - epoch_ms + 80) / 1000
             assert float(time) < expiry
             expected.extend([(float(time), True), (expiry, False)])
-    times, targets = data["Stale", "rear.cruise", "cruiseTarget"]
+    times, targets = data[case, "rear.cruise", "cruiseTarget"]
     assert expected and len(expected) == len(times)
     for (time, active), actual, target in zip(expected, times, targets, strict=True):
         assert abs(actual - time) < 1e-9 and (target >= 0 if active else target == -1), (time, actual, target)
@@ -267,13 +272,17 @@ if __name__ == "__main__":
                 command += ["--*.rear.denm.denmReceived.result-recording-modes=+vector(packetBytes)",
                             "--record-eventlog=true", "--eventlog-recording-intervals=0.809..0.900",
                             "--eventlog-file=" + str(args.results / "Detailed.elog")]
-            if case in ("Stale", "Arbitration"):
-                if case == "Stale":
-                    command.append("--*.middle.cam.camPositionSampled.result-recording-modes=vector")
+            if case in ("Stale", "HeldPosition", "Arbitration"):
                 command += ["--cmdenv-express-mode=false", "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
-                            "--**.cam.cmdenv-log-level=info", "--*.sumoManager.cmdenv-log-level=detail"]
-                if case == "Stale":
-                    command.append("--**.cmdenv-log-level=warn")
+                            "--*.sumoManager.cmdenv-log-level=detail"]
+                if case in ("Stale", "HeldPosition"):
+                    command.append("--*.middle.cam.camPositionSampled.result-recording-modes=vector")
+                if case == "HeldPosition":
+                    command.append("--**.cmdenv-log-level=detail")
+                else:
+                    command.append("--**.cam.cmdenv-log-level=info")
+                    if case == "Stale":
+                        command.append("--**.cmdenv-log-level=warn")
                 with (args.results / f"{case}.log").open("w") as log:
                     subprocess.run(command, check=True, stdout=log)
             else:
@@ -281,7 +290,8 @@ if __name__ == "__main__":
     data = read_vectors(args.results)
     check(data)
     check_radio_delay(data, args.results)
-    check_stale(data, args.results)
+    for case in ("Stale", "HeldPosition"):
+        check_stale(data, args.results, case)
     check_cancellation(args.results / "cancel-timed", args.reuse)
     if args.plot:
         plot(data, args.plot)

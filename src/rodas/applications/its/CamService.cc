@@ -29,6 +29,7 @@ CamService::~CamService()
 {
     socket.close();
     cancelAndDelete(checkTimer);
+    cancelAndDelete(sampleTimer);
     if (radio)
         radio->unsubscribe(transmissionStartedSignal, this);
     if (congestionSource)
@@ -47,6 +48,12 @@ void CamService::initialize(int stage)
         stationId = id;
         trafficClass = tc;
         roadsideUnit = par("roadsideUnit");
+        positionUpdateInterval = par("positionUpdateInterval");
+        // TS 103 900 V2.3.1, 6.1.4.2. Roadside CAMs use generation time.
+        // Leave room for truncating a vehicle fix to whole milliseconds.
+        if (positionUpdateInterval < SIMTIME_ZERO || positionUpdateInterval > SimTime(32766, SIMTIME_MS) ||
+            (roadsideUnit && positionUpdateInterval > SIMTIME_ZERO))
+            throw cRuntimeError("CAM position update interval must be 0..32766 ms for vehicles and zero for roadside units");
         checkInterval = par("checkInterval");
         dccMinimumInterval = configuredDccMinimumInterval = par("dccMinimumInterval");
         generationInterval = roadsideUnit ? SimTime(par("roadsideInterval")) : SimTime(1);
@@ -74,6 +81,10 @@ void CamService::initialize(int stage)
                 source->subscribe(ieee80211::ItsG5Dcc::effectiveChannelBusyRatioSignal, this);
                 updateDccMinimumInterval(source->getEffectiveChannelBusyRatio());
             }
+            if (positionUpdateInterval > SIMTIME_ZERO) {
+                sampleTimer = new cMessage("acquireCamPosition");
+                scheduleAt(simTime(), sampleTimer);
+            }
             scheduleAfter(uniform(0, checkInterval.dbl()) + (roadsideUnit ? generationInterval.dbl() : 0), checkTimer);
             nextMotionCheck = checkTimer->getArrivalTime();
         }
@@ -96,7 +107,11 @@ void CamService::updateDccMinimumInterval(double ratio)
 
 void CamService::handleMessage(cMessage *message)
 {
-    if (message == checkTimer)
+    if (message == sampleTimer) {
+        latestFix = position->sample();
+        scheduleAfter(positionUpdateInterval, sampleTimer);
+    }
+    else if (message == checkTimer)
         checkGeneration();
     else
         socket.processMessage(message);
@@ -104,7 +119,7 @@ void CamService::handleMessage(cMessage *message)
 
 void CamService::checkGeneration()
 {
-    const auto sample = position->sample();
+    const auto sample = sampleTimer ? latestFix.value() : position->sample();
     emit(camPositionSampledSignal, static_cast<intval_t>(sample.timestamp));
     if (roadsideUnit) {
         generate(sample);
@@ -200,13 +215,28 @@ void CamService::receiveSignal(cComponent *, simsignal_t, cObject *value, cObjec
     }
 }
 
+static std::string hexPayload(const std::vector<uint8_t>& bytes)
+{
+    static constexpr char digits[] = "0123456789abcdef";
+    std::string result;
+    result.reserve(bytes.size() * 2);
+    for (auto byte : bytes) {
+        result += digits[byte >> 4];
+        result += digits[byte & 15];
+    }
+    return result;
+}
+
 void CamService::socketDataArrived(BtpSocket *, Packet *packet, const BtpInd& btp)
 {
     const auto geo = packet->findTag<GeoNetworkingInd>();
     if (!btp.getInteractive() && btp.getDestinationPort() == its::Cam::port && geo && !geo->getGeoBroadcast()) {
         bool decoded = false;
         try {
-            const auto cam = its::Cam::decode(packet->peekDataAsBytes()->getBytes());
+            const auto payload = packet->peekDataAsBytes();
+            const auto& bytes = payload->getBytes();
+            const auto cam = its::Cam::decode(bytes);
+            EV_DETAIL << "CAM payload treeId=" << packet->getTreeId() << " hex=" << hexPayload(bytes) << "\n";
             EV_INFO << "Received CAM treeId=" << packet->getTreeId() << " stationId=" << cam.stationId
                     << " generationDeltaTime=" << cam.generationDeltaTime << " ms\n";
             decoded = true;

@@ -10,6 +10,8 @@ from pathlib import Path
 import subprocess
 import re
 
+from rodas.automotive.cam_trace import held_fixes
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -23,12 +25,13 @@ def measure(config, output, backend):
     command = [
         "rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", config, "-r", "0",
         "--cmdenv-express-mode=false", "--cmdenv-event-banners=false",
-        "--cmdenv-log-prefix=%t|%M|", "--**.cam.cmdenv-log-level=info",
+        "--cmdenv-log-prefix=%t|%M|",
         "--*.ramp.cam.camPositionSampled.result-recording-modes=vector",
         "--*.ramp.cam.camGenerated.result-recording-modes=count,vector(packetBytes)",
         f'--*.sumoManager.backend="{backend}"', f"--result-dir={output}",
         f"--output-scalar-file={name}.sca", f"--output-vector-file={name}.vec",
     ]
+    command.append("--**.cmdenv-log-level=detail" if config == "HeldPosition" else "--**.cam.cmdenv-log-level=info")
     with name.with_suffix(".log").open("w") as log:
         process = subprocess.run(command, cwd=HERE, stdout=log, stderr=subprocess.STDOUT, timeout=90)
     require(not process.returncode, f"Run {config} failed, see {name}.log")
@@ -119,7 +122,7 @@ def plot(results, path):
     plt.close(fig)
 
 
-def check_cam_timestamps(result):
+def check_cam_timestamps(result, fixes=None):
     # The only peer is the ramp vehicle. In free space each CAM reaches
     # the mainline before the next generation check (100 ms later).
     generated = [t for t, _ in result["ramp", "camGenerated"]]
@@ -131,12 +134,12 @@ def check_cam_timestamps(result):
     observations = {time: (tree, station, mark) for time, tree, station, mark in received_fields}
     require(len(observations) == len(received_fields), "Duplicate received CAM time")
     marks = []
-    generations = []
+    acquisitions = []
     for received, age in result["main", "mergeCamAge"]:
         index = bisect_right(generated, received) - 1
         require(index >= 0 and received - generated[index] < 0.1, "Missing matching ramp CAM")
-        generation_ms = floor(generated[index] * 1000)
-        require(isclose(received - age, generation_ms / 1000, abs_tol=1e-9, rel_tol=0),
+        fix_ms = floor(generated[index] * 1000) if fixes is None else fixes[generated[index]]
+        require(isclose(received - age, fix_ms / 1000, abs_tol=1e-9, rel_tol=0),
                 f"CAM age disagrees with sender at {received} s")
         require(received in observations, f"Missing decoded CAM field at {received} s")
         tree, station, mark = observations[received]
@@ -144,13 +147,13 @@ def check_cam_timestamps(result):
         sent_time, sent_station, sent_mark = by_tree[tree]
         require(isclose(sent_time, generated[index], abs_tol=1e-12, rel_tol=0) and sent_station == station,
                 "CAM field does not match the generation event")
-        require(samples.get(sent_time) == 64000 + generation_ms, "Missing or incorrect CAM position timestamp")
+        require(samples.get(sent_time) == 64000 + fix_ms, "Missing or incorrect CAM position timestamp")
         require(mark == sent_mark == samples[sent_time] % 65536,
                 f"Incorrect transmitted or decoded CAM generationDeltaTime at {received} s")
         marks.append(mark)
-        generations.append(generation_ms / 1000)
+        acquisitions.append(fix_ms / 1000)
     require(any(a > b for a, b in zip(marks, marks[1:])), "CAM timestamp wrap not exercised")
-    return generations
+    return acquisitions
 
 
 def main():
@@ -161,7 +164,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     results = {config: measure(config, args.output.resolve(), args.backend)
-               for config in ("Control", "Cooperate", "ShortGap", "Stale", "WrongPeer", "Expire")}
+               for config in ("Control", "Cooperate", "ShortGap", "Stale", "WrongPeer", "Expire", "HeldPosition")}
     base, coop = results["Control"], results["Cooperate"]
     require(base["main", "crossing"] < base["ramp", "crossing"], "Mainline did not merge first in control")
     require(coop["main", "crossing"] > coop["ramp", "crossing"], "Yielding failed to reverse merge order")
@@ -179,12 +182,17 @@ def main():
         for car in ("main", "ramp"):
             for metric in ("crossing", "mergeApproachSpeed"):
                 require(rejected[car, metric] == base[car, metric], f"{config} changed {car} {metric}")
-    timed = results["Expire"]
-    first, withdrawal = timed["main", "mergeTarget"][:2]
-    received, _ = timed["main", "mergeCamAge"][0]
-    generation = check_cam_timestamps(timed)[0]
-    require(first[0] == received and first[1] > 0 and withdrawal[1] == -1 and
-            abs(withdrawal[0] - (generation + 0.180)) < 1e-9, "Withdrawal did not follow CAM generation")
+    for config in ("Expire", "HeldPosition"):
+        timed = results[config]
+        first, withdrawal = timed["main", "mergeTarget"][:2]
+        received, _ = timed["main", "mergeCamAge"][0]
+        fixes = None
+        if config == "HeldPosition":
+            trace = (args.output / "HeldPosition.log").read_text()
+            fixes = held_fixes(trace, "CooperativeMerge.ramp", "CooperativeMerge.main", 64000)
+        acquired = check_cam_timestamps(timed, fixes)[0]
+        require(first[0] == received and first[1] > 0 and withdrawal[1] == -1 and
+                abs(withdrawal[0] - (acquired + 0.180)) < 1e-9, f"Withdrawal did not follow position fix in {config}")
     check_cam_timestamps(coop)
     if args.plot:
         plot(results, args.plot)

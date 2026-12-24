@@ -5,6 +5,8 @@
 #ifndef __INET_CAMSERVICE_H
 #define __INET_CAMSERVICE_H
 
+#include <optional>
+
 #include "inet/common/SimpleModule.h"
 #include "rodas/networklayer/geonetworking/ItsPosition.h"
 #include "rodas/transportlayer/contract/btp/BtpSocket.h"
@@ -33,6 +35,9 @@ class INET_API CamService : public SimpleModule, public cListener, public BtpSoc
     opp_component_ptr<cModule> radio;                    ///< Local radio module monitored for PHY transmission starts.
     opp_component_ptr<cModule> congestionSource;         ///< Optional DCC module providing effective channel busy ratio.
     cMessage *checkTimer = nullptr;                      ///< Self-message timer triggering CAM generation checks.
+    cMessage *sampleTimer = nullptr;
+    simtime_t positionUpdateInterval;
+    std::optional<ItsPositionSample> latestFix;
     uint32_t stationId = 0;                              ///< Originating ITS station identifier.
     uint8_t trafficClass = 0;                            ///< GeoNetworking traffic class for outgoing CAMs.
     bool roadsideUnit = false;                           ///< True when configured in fixed-rate RSU mode.

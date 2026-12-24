@@ -32,6 +32,7 @@ simple CamService extends SimpleModule
         string radioModule = default("^.wlan.radio"); // Module path to the local radio monitored for `transmissionStarted` events of generated CAMs.
         string congestionSourceModule = default(""); // Optional ~ItsG5Dcc module path supplying `effectiveChannelBusyRatio` for vehicle CAM rate adaptation.
         int trafficClass = default(2); // GeoNetworking traffic class (0..3) assigned to outgoing CAMs.
+        double positionUpdateInterval @unit(s) = default(0s); // Zero reads position at each generation check. Vehicles may hold periodic fixes from startup for intervals up to 32766 ms.
         double checkInterval @unit(s) = default(100ms); // Periodic kinematic evaluation interval in `(0, 100ms]`.
         double dccMinimumInterval @unit(s) = default(100ms); // Baseline minimum CAM generation interval in `[100ms, 1s]`.
         double roadsideInterval @unit(s) = default(500ms); // Fixed CAM transmission interval in RSU mode (must be >= `500ms`).

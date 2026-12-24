@@ -34,9 +34,9 @@ python3 check.py --plot response.png
 The check runs each configuration once at run 0, OMNeT++ seed set 0 and
 SUMO seed 42. Each run lasts 3 s except the stop and crash cases, which last
 2 s. The detailed runs use the digital FlexRay PHY and take longer than the
-direct cases. Use `--reuse` to check existing run 0 results. The stale
-predecessor check needs both `Stale.log` and the `camPositionSampled`
-vector. The Detailed case also requires `denmReceived:vector(packetBytes)`
+direct cases. Use `--reuse` to check existing run 0 results. The predecessor
+checks need `Stale.log`, `HeldPosition.log` and the corresponding
+`camPositionSampled` vectors. The Detailed case also requires `denmReceived:vector(packetBytes)`
 at `rear.denm` and the matching `Detailed.elog`. The checker follows the
 original packet through the direct front-to-rear transmission. It reports
 the interval from transmission start to rear DENM receipt separately from
@@ -112,7 +112,16 @@ are limited to 0–15 m/s. This proportional controller assumes the same
 straight lane and uses the reported position without delay compensation.
 
 `Stale` shortens the maximum CAM age from 600 to 80 ms, forcing withdrawal
-between reports. `Arbitration` combines cruise control and a direct warning.
+between reports. `HeldPosition` repeats this case with the middle vehicle
+reading its position every 37 ms. For example, the first CAM uses the fix
+from 1.073 s when it transmits at about 1.086 s. The rear vehicle must
+withdraw its target at 1.153 s, 80 ms after the fix. The
+[trace check](../../../python/rodas/automotive/cam_trace.py) compares
+the provider read with the received CAM timestamp and coordinates by
+packet tree. This tests when the position provider was read. SUMO may
+have last updated the underlying mobility state earlier.
+
+`Arbitration` combines cruise control and a direct warning.
 Cruise updates continue during the brake hold. The lowest target wins and
 the observed speed matches `Direct`. The three-second trajectory demonstrates
 the feedback path. It cannot establish platoon stability under sustained

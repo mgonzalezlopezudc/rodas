@@ -55,6 +55,8 @@ ItsPositionSample ItsPosition::sample() const
     const_cast<ItsPosition *>(this)->emit(registerSignal("positionSampledX"), scene.x);
     const auto velocity = mobility->getCurrentVelocity();
     const auto geo = coordinateSystem->computeGeographicCoordinate(scene);
+    EV_DETAIL << "Position fix latitudeE7=" << std::lround(geo.latitude.get<deg>() * 1e7)
+              << " longitudeE7=" << std::lround(geo.longitude.get<deg>() * 1e7) << "\n";
     double heading = 0;
     if (velocity.x != 0 || velocity.y != 0) {
         const auto ahead = coordinateSystem->computeGeographicCoordinate(scene + velocity);
