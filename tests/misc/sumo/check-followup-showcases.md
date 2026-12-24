@@ -33,8 +33,8 @@ the camera, visibility, and picking checks. [3D configuration](../../../showcase
 ## Sampled radio positions
 
 The script moves the first broadcast in the basic showcase to 200 ms, the
-time of the second traffic tick. It compares a run without a neighbor cache
-to one with `QuadTreeNeighborCache` and a 3 ms refill period. At that
+time of the second traffic tick. For each SUMO backend it compares a run
+without a neighbor cache to one with `QuadTreeNeighborCache` and a 3 ms refill period. At that
 tick the updated antennas are 11.3 m apart, inside the 11.36 m
 communication range. From the updated sender to the receiver's old
 position the distance is 11.5 m, so a stale cache can miss the receiver.

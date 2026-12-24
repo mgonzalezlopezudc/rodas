@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
+#include "rodas/InetFeatures.h"
+#ifdef RODAS_WITH_INET_EXTENSIONS
+#include "inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h"
+#else
 #ifndef __INET_IEEE80211NGVMODE_H
 #define __INET_IEEE80211NGVMODE_H
 
@@ -317,4 +321,5 @@ class INET_API Ieee80211NgvMode : public Ieee80211ModeBase
 
 } // namespace inet::physicallayer
 
+#endif
 #endif

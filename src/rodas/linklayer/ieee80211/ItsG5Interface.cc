@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
+#include "rodas/InetFeatures.h"
 #include "rodas/linklayer/ieee80211/ItsG5Interface.h"
 
 #include "inet/physicallayer/wireless/ieee80211/mode/Ieee80211Band.h"
@@ -17,8 +18,10 @@ void ItsG5Interface::initialize(int stage)
         const auto profile = par("profile").intValue();
         if (profile != 1 && profile != 2)
             throw cRuntimeError("ITS-G5 profile must be 1 or 2");
+#ifndef RODAS_WITH_INET_EXTENSIONS
         if (profile == 2)
             throw cRuntimeError("ITS-G5 profile 2 requires NGV PHY support unavailable in stock INET 4.8.0");
+#endif
         const auto channelNumber = par("channelNumber").intValue();
         const auto& band = physicallayer::Ieee80211CompliantBands::band5_9GHz;
         if (channelNumber < 0 || channelNumber >= band.getNumChannels())

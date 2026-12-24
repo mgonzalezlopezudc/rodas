@@ -8,7 +8,7 @@ import inet.linklayer.contract.IWirelessInterface;
 import inet.mobility.static.StationaryMobility;
 import inet.networklayer.common.InterfaceTable;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 simple OcbTestEndpoint
 {
@@ -40,7 +40,7 @@ network OcbTestNetwork
 {
     submodules:
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         sender: OcbTestStation;
         receiver: OcbTestStation;
         peer: OcbTestStation;

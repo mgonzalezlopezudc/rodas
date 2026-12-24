@@ -5,6 +5,7 @@
 #ifndef __INET_SUMOMOBILITY_H
 #define __INET_SUMOMOBILITY_H
 
+#include "rodas/InetFeatures.h"
 #include <map>
 
 #include "inet/common/ModuleRefByPar.h"
@@ -125,7 +126,11 @@ class INET_API SumoMobility : public SumoMobilityBase
      *
      * @return False because SUMO updates vehicle position discretely at step boundaries.
      */
+#ifdef RODAS_WITH_INET_EXTENSIONS
+    virtual bool isPositionContinuous() const override { return false; }
+#else
     virtual bool isPositionContinuous() const { return false; }
+#endif
 
     /**
      * Gets the current vehicle position in metres.

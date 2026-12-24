@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
+#include "rodas/InetFeatures.h"
+#ifndef RODAS_WITH_INET_EXTENSIONS
 #include "inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.h"
 #include "rodas/linklayer/ieee80211/mac/contract/IDataTransmissionAdmission.h"
 
@@ -74,3 +76,4 @@ class ItsG5Hcf : public Hcf
 Define_Module(ItsG5Hcf);
 
 } // namespace inet::ieee80211
+#endif

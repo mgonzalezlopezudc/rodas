@@ -12,14 +12,14 @@ namespace inet::ieee80211 {
 /**
  * IEEE 802.11 management module for Outside the Context of a BSS (OCB) operation.
  *
- * Uses direct delivery with a wildcard BSSID during initialization so frames can be
- * exchanged without association or BSS synchronization per IEEE Std 802.11 clause 11.18.
+ * Selects OCB when the framework supports it. Stock INET uses independent
+ * operation with a wildcard BSSID for direct delivery without association.
  */
 class INET_API Ieee80211MgmtOcb : public Ieee80211MgmtAdhoc
 {
   protected:
     /**
-     * Sets the independent data path and wildcard BSSID in the local initialization stage.
+     * Sets the station mode in the local initialization stage.
      *
      * @param stage Current initialization stage.
      */

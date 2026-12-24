@@ -17,7 +17,7 @@ A car ahead brakes. How long does it take for a following vehicle to receive the
 
 ## Build on Linux
 
-Use OMNeT++ 6.5.0 and INET 4.8.0. Install Eclipse SUMO with its executable, C++ headers and both libraries (`libtracicpp` and `libsumocpp`). The RODAS build links both backends. Use a single compiler and build mode throughout.
+Use OMNeT++ 6.5.0 with stock INET 4.8.0 or the [extended framework](#extended-framework) for full ITS-G5 tests. Install Eclipse SUMO with its executable, C++ headers and both libraries (`libtracicpp` and `libsumocpp`). The RODAS build links both backends. Use a single compiler and build mode throughout.
 
 With OMNeT++ installed, start in the directory that will contain the two repositories. If you already built INET, load its environment and skip its build.
 
@@ -35,6 +35,22 @@ make -j4 MODE=release
 ```
 
 In a new shell, source the three environments in the same order. RODAS uses the built tree selected by `INET_ROOT`. The OMNeT++ IDE project references a workspace project named `inet`.
+
+### Extended framework
+
+Use this build for the native OCB, congestion control, NGV, passive junction and SUMO visualization tests. It requires OpenSceneGraph development libraries and OMNeT++ built with OSG. From the RODAS root, choose a new directory for the dependency.
+
+```bash
+source ~/omnetpp-6.5.0/setenv -q
+_scripts/prepare-inet ../inet-rodas
+source ../inet-rodas/setenv -q
+make -C "$INET_ROOT" -j4 MODE=release
+make -C "$INET_ROOT/tests/protocol/lib" -j4 MODE=release
+source setenv
+make -j4 MODE=release
+```
+
+The script takes an optional second argument pointing to a local repository with the `inet-automotive` branch. It leaves the framework changes staged on a detached base and enables `VisualizationOsg`. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects `libRODAS` for stock INET and `libRODAS_ext` for the extended framework. Check the path with `rodas --release --print-library`. See [compatibility](COMPATIBILITY.md) for the revisions and behavior.
 
 ## Run the first example
 

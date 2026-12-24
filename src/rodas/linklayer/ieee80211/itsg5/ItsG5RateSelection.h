@@ -5,6 +5,7 @@
 #ifndef __INET_ITSG5RATESELECTION_H
 #define __INET_ITSG5RATESELECTION_H
 
+#include "rodas/InetFeatures.h"
 #include "inet/linklayer/ieee80211/mac/rateselection/QosRateSelection.h"
 
 namespace inet::ieee80211 {
@@ -30,6 +31,20 @@ class INET_API ItsG5RateSelection : public QosRateSelection
     virtual void initialize(int stage) override;
 
   public:
+#ifdef RODAS_WITH_INET_EXTENSIONS
+    /**
+     * Selects the PHY mode for an RTS frame protecting a data packet.
+     *
+     * @param packet RTS frame packet.
+     * @param rtsFrame RTS MAC header.
+     * @param protectedPacket Data packet protected by the RTS/CTS exchange.
+     * @param txopProcedure Active TXOP procedure.
+     * @return Selected PHY mode for the RTS frame.
+     */
+    virtual const physicallayer::IIeee80211Mode *computeRtsFrameMode(Packet *packet, const Ptr<const Ieee80211RtsFrame>& rtsFrame,
+            const Packet *protectedPacket, TxopProcedure *txopProcedure) override;
+#endif
+
     /**
      * Selects the PHY mode for a frame based on its ITS-G5 transmission request tag.
      *

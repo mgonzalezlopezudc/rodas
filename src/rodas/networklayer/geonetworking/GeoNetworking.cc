@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
+#include "rodas/InetFeatures.h"
 #include "rodas/networklayer/geonetworking/GeoNetworking.h"
 
 #include <algorithm>
@@ -13,7 +14,11 @@
 #include "inet/common/ProtocolTag_m.h"
 #include "inet/common/Simsignals.h"
 #include "inet/linklayer/common/MacAddressTag_m.h"
+#ifdef RODAS_WITH_INET_EXTENSIONS
+#include "inet/linklayer/common/TransmissionDeadlineReq_m.h"
+#else
 #include "rodas/linklayer/common/TransmissionDeadlineReq_m.h"
+#endif
 #include "inet/linklayer/common/UserPriorityTag_m.h"
 #include "inet/networklayer/common/NetworkInterface.h"
 #include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"

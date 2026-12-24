@@ -1,11 +1,21 @@
 MODE ?= release
 INET_ROOT ?= $(abspath ../inet)
-OPTIONS = --deep --make-so -o RODAS -O out -pRODAS -DINET_IMPORT -I. \
+LIBRARY = RODAS
+OPTIONS = --deep --make-so -o $(LIBRARY) -O out -pRODAS -DINET_IMPORT -I. \
           -I"$(INET_ROOT)/src" -L"$(INET_ROOT)/src" '-lINET$$(D)' \
           -DINET_WITH_CAN -DINET_WITH_FLEXRAY -ltracicpp -lsumocpp
 
 ifeq ($(shell grep -c '^\#define INET_WITH_VISUALIZATIONOSG' "$(INET_ROOT)/src/inet/features.h" 2>/dev/null),0)
 OPTIONS += -X rodas/visualizer/osg
+else
+OPTIONS += -losg -losgDB -losgText
+endif
+
+# The extended framework owns these types and their OMNeT++ registrations.
+ifneq ($(wildcard $(INET_ROOT)/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h),)
+LIBRARY = RODAS_ext
+OPTIONS += -X rodas/linklayer/common -X rodas/linklayer/ieee80211/mac/contract \
+           -X rodas/physicallayer/wireless/ieee80211/mode
 endif
 
 .PHONY: all makefiles clean check

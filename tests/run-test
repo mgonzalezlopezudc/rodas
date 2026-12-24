@@ -35,7 +35,8 @@ for file in "$@"; do (
     protocol="$INET_ROOT/tests/protocol/lib"
     if [[ $PWD == "$root/tests/protocol/"* ]]; then
         args+=(-n "$protocol" -l "$protocol/protocoltest")
-        if grep -qw RodasProtocolTester "$file"; then
+        # Wi-Fi declares its tester in the shared OCB network, outside the fixture.
+        if [[ $PWD == "$root/tests/protocol/wifi/"* ]] || grep -qw RodasProtocolTester "$file"; then
             args+=(-n "$root/tests/protocol/support")
             cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
         fi

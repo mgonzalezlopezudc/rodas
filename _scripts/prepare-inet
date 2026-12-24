@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Reconstruct the framework side of the automotive split without importing its models.
+set -euo pipefail
+base=413f502e0db5d3bb6f1e8c37e8776fc2a9fea551
+revision=9f3774cc43736e4bdff329a621dab4c388291e67
+destination=${1:?Usage: prepare-inet DESTINATION [INET_REPOSITORY]}
+source_repo=${2:-https://github.com/mgonzalezlopezudc/inet.git}
+[[ ! -e $destination ]] || { echo "$destination already exists" >&2; exit 1; }
+command -v opp_featuretool >/dev/null || { echo "Source the OMNeT++ environment first" >&2; exit 1; }
+git clone --no-checkout --single-branch --branch inet-automotive -- "$source_repo" "$destination"
+cd "$destination"
+git checkout --detach "$base"
+git diff --diff-filter=M "$base" "$revision" -- src/inet/{linklayer/ieee80211,physicallayer,mobility/contract,mobility/single} | git apply --index
+git restore --source="$revision" --staged --worktree -- \
+    src/inet/linklayer/common/TransmissionDeadlineReq.msg \
+    src/inet/linklayer/ieee80211/llc/IIeee80211LlcProtocolSelector.h \
+    src/inet/linklayer/ieee80211/mac/contract/{IDataTransmissionAdmission.cc,IDataTransmissionAdmission.h,IDataTransmissionRepetition.h,IQosRateSelection.ned} \
+    src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.{cc,h}
+opp_featuretool enable -f VisualizationOsg

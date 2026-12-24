@@ -1,6 +1,6 @@
 # Running RODAS checks
 
-From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs 49 Python tests covering the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) run eleven configurations, verify recorded scalar values and require a clear diagnostic for profile 2. They check specific outcomes in the supplied scenarios. These counts do not establish standards conformance.
+From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs 49 Python tests covering the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
 
 ## Native fixtures
 
@@ -25,9 +25,26 @@ tests/run-test --runs 0..3 tests/protocol/itsg5/CamCongestionFeedback.test
 tests/run-test --runs 0 tests/protocol/itsg5/ItsG5EndToEnd.test
 ```
 
-For fixtures expecting a `PROTOCOLTEST` pass, the runner checks for one verdict per simulation. A successful simulation exit alone can hide a missed deadline. For example, the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
+For fixtures expecting a `PROTOCOLTEST` pass, the runner checks for one verdict per simulation. A successful simulation exit alone can hide a missed deadline. For example, on stock INET the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
 
-The [RODAS protocol tester](protocol/support/RodasProtocolTester.cc) extends the stock tester for fixtures that observe packet signals such as `linFrameReceived`. INET 4.8 subscribes to those names as scalar signals and ignores their packet values. The extension forwards those packets to the same matcher. The stock tester still handles standard packet signals and scalar values. The [Vanetza driver](protocol/itsg5/vanetza-interoperability.md) uses the same fixture runner for a bidirectional exchange with an external peer.
+The [RODAS protocol tester](protocol/support/RodasProtocolTester.cc) extends the stock tester for fixtures that observe packet signals such as `linFrameReceived` and the OCB retry signal `retryLimitReached`. The unmodified INET protocol tester subscribes to those names as scalar signals and ignores their packet values. The extension forwards those packets to the same matcher. The stock tester still handles standard packet signals and scalar values. The [Vanetza driver](protocol/itsg5/vanetza-interoperability.md) uses the same fixture runner for a bidirectional exchange with an external peer.
+
+## Framework regression checks
+
+The [extended framework](../README.md#extended-framework) provides the OSG classes, junction tracking, OCB, admission and NGV support required for these fixtures. From the RODAS root after building the matching protocol library, run the following in Bash.
+
+```bash
+export MODE=release
+tests/run-test tests/misc/sumo/Sumo{Road,Traffic,TrafficLight}OsgVisualization.test \
+    tests/misc/sumo/SumoPhysicalEnvironment.test \
+    tests/module/WireJunctionTransmissionTracking_1.test \
+    tests/unit/Ieee80211Ofdm10MHzBandwidth_1.test \
+    tests/protocol/wifi/itsg5/*.test \
+    tests/protocol/itsg5/{GeoNetworkingShb,GeoNetworkingDccNet,CamCongestionFeedback,ItsG5EndToEnd}.test
+RODAS_MODE="$MODE" python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --with-osg
+```
+
+The selection includes three Wi-Fi controls that already passed on stock INET. The SUMO comparison checks both TraCI and embedded operation with and without the QuadTree cache.
 
 ## Scenario checks
 
@@ -49,4 +66,8 @@ git ls-files -z 'tests/*.test' | MODE=release xargs -0 -n1 tests/run-test
 
 The command returns a nonzero status if any fixture fails. It keeps all run selections and expectations intact.
 
-The release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical feature migration test depends on the integrated branch's feature registry.
+With the [extended framework](../README.md#extended-framework), all 194 fixtures passed in both debug and release with zero skips. Each mode verified 249 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
+
+The [fifth independent review](../audit/automotive-fifth-review/README.md) assesses what those results establish. It includes a [per-fixture record](../audit/automotive-fifth-review/runs.csv) and temporary controls for duplicate notifications, missing CAN FD traffic and release assertions.
+
+The stock INET release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical feature migration test depends on the integrated branch's feature registry.

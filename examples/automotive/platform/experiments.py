@@ -62,11 +62,12 @@ def inputs(study):
         files.extend(HERE / STUDIES[name] for name in layers[:layers.index(parent) + 1])
     if script in {"deadline", "capability", "queueing", "onset", "localbusy"}:
         files.append(HERE / "risk.csv")
-    library = ROOT / f"src/libRODAS{suffix}.so"
     launcher = shutil.which("rodas")
     runtime = shutil.which("opp_run_dbg" if debug else "opp_run_release")
     if not launcher or not runtime or Path(launcher).resolve() != (ROOT / "bin/rodas").resolve():
         raise ValueError("Source setenv from this checkout before starting simulations")
+    mode = "debug" if debug else "release"
+    library = Path(subprocess.check_output([launcher, f"--{mode}", "--print-library"], text=True).strip())
     hashes = {str(path.relative_to(ROOT)): campaign.digest(path) for path in set(files)}
     inet = Path(os.environ["INET_ROOT"])
     hashes["inet/features.h"] = campaign.digest(inet / "src/inet/features.h")
@@ -76,7 +77,7 @@ def inputs(study):
         if line.strip().startswith(("libsumocpp.", "liboppsim")) and " => " in line:
             path = Path(line.split(" => ")[1].split()[0])
             binaries[path.name] = campaign.digest(path)
-    identity = dict(mode="debug" if debug else "release", python=platform.python_version(),
+    identity = dict(mode=mode, python=platform.python_version(),
                     sha256=hashes, binaries=binaries, sumo_seed=42)
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
     status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True)

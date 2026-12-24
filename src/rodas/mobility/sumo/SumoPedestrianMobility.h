@@ -5,6 +5,7 @@
 #ifndef __INET_SUMOPEDESTRIANMOBILITY_H
 #define __INET_SUMOPEDESTRIANMOBILITY_H
 
+#include "rodas/InetFeatures.h"
 #include "inet/common/ModuleRefByPar.h"
 #include "rodas/mobility/sumo/SumoMobilityBase.h"
 
@@ -79,7 +80,11 @@ class INET_API SumoPedestrianMobility : public SumoMobilityBase
      *
      * @return False because SUMO updates pedestrian position discretely at step boundaries.
      */
+#ifdef RODAS_WITH_INET_EXTENSIONS
+    virtual bool isPositionContinuous() const override { return false; }
+#else
     virtual bool isPositionContinuous() const { return false; }
+#endif
 
     /**
      * Gets the current pedestrian position in metres.

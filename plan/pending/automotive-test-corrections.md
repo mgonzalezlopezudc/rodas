@@ -1,5 +1,30 @@
 # Automotive test corrections
 
+## Fifth independent review of standalone RODAS
+
+The [fifth review](../../audit/automotive-fifth-review/README.md) found **69 open groups of related assertions in 53 of 222 files**. Six reviewers examined the test sources independently of the simulation results. Of 647 groups, 203 support the cited requirements and 375 check model behavior. The remaining groups include 60 gaps in the test setup or observations and nine unresolved standards questions. The selection and grouping differ from the fourth review.
+
+Start with the FlexRay event counts. A temporary listener repeated a PHY reception notification. The original check still accepted one notification because the assertion selected the first occurrence. A separate count over the same window detected both. The [controls](../../audit/automotive-fifth-review/probes.py) also demonstrate a missing 12-byte CAN FD stimulus and an angle comparison that only runs in debug. The review left the fixtures unchanged.
+
+## RODAS with the extended framework
+
+**All 194 native fixtures passed in debug and release.** Each mode verified 249 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. Counts use the final complete run of each tracked fixture, including reruns after the OCB tester change. There were no skipped fixtures. Release omits `ASSERT` checks.
+
+The 17 previously failing fixtures and three Wi-Fi controls account for 65 protocol verdicts in each mode. The 49 Python tests passed. The smoke checks passed on the extended framework in both modes and on a fresh stock INET 4.8.0 release build of RODAS.
+
+The [extended framework](../../README.md#extended-framework) restores the shared INET behavior needed by the 17 fixtures that failed on stock INET. The dependency uses base `413f502e0d` and the selected changes from `9f3774cc43`. A second preparation from the local automotive repository produced the same staged Git tree (`279218fd8869d80c66b37e5c1d9b6b886dfa0930`) and OSG settings. The verification used OMNeT++ 6.5.0 and SUMO 1.25.0. The local INET builds reused compiled objects from the integrated checkout after comparing source dependencies, OMNeT++ headers and compiler options. The generated feature headers differed only in the CAN and FlexRay definitions, which the selected framework sources do not use. Both builds compiled RODAS separately.
+
+| Check | Evidence |
+| --- | --- |
+| SUMO visualization | The road, vehicle, traffic light and physical environment fixtures exercised the OSG build in Cmdenv. These checks do not assess interactive rendering in Qtenv. |
+| Passive junction | The tracking fixture observed a single retained transmission, including identity and end-time checks for updates before and at the finish time. |
+| Profile 1 and congestion | The 10 MHz descriptors, filtering, contention, admission, airtime and congestion fixtures passed. Single-hop broadcast run 5 observed the queued packet expire at 51 ms. |
+| Profile 2 and mixed access | NGV PPDU, format, repetition, congestion, CAM feedback and end-to-end checks passed. In the Profile2 showcase the recorded mode was `bd`, all four stations selected `ItsG5RateSelection` and the receiver recorded one DENM. |
+
+The first extended contention run reached the retry limit but timed out waiting for `retryLimitReached` in all four access categories. INET emits a packet on that signal. The [OCB network](../../tests/protocol/wifi/ned/OcbTestNetwork.ned) now uses the same [packet matcher](../../tests/protocol/support/RodasProtocolTester.cc) as the bus and facilities fixtures. All four runs passed with the original predicates and deadlines.
+
+In both debug and release SUMO checks the cached and uncached traces matched on both TraCI and embedded SUMO. Each updated receiver got one broadcast at the 200 ms step and the stale receiver missed it. The medium bypasses the cache while a discontinuous radio is registered. This checks delivery when a cache is configured. It does not show that the QuadTree itself followed the jump. Each backend matched 430 pedestrian samples and produced the same traffic, host lifetimes and beacon events in 2D and 3D.
+
 ## RODAS with stock INET 4.8.0
 
 The fourth review below describes the integrated automotive branch. Its results cannot be carried over to RODAS. The standalone tree retains 194 of the 195 native fixtures. The shared INET radiotap recorder fixture stayed in INET. Of the 28 Python files, the feature migration test still requires the integrated branch's feature registry. The [test instructions](../../tests/README.md) describe how to run the standalone checks.
@@ -19,7 +44,7 @@ With OMNeT++ 6.5.0, INET `c2d59cfea2` and SUMO 1.25.0, **177 of 194 native fixtu
 
 The passing protocol fixtures include 193 simulations with an explicit pass verdict and a separate [invalid longitude check](../../tests/protocol/itsg5/DenmEventSourceCoordinates.test) requiring a diagnostic. In release the [Vanetza exchange](../../tests/protocol/itsg5/vanetza-interoperability.md) at `12eb84d6fac0` verified BTP-A, CAM and DENM in both directions. The SocketCAN check verified all six records byte by byte and through TShark.
 
-`make check` passed in debug and release with 49 Python tests, eleven simulation configurations and the expected profile 2 rejection. The additional release checks included all 50 vehicle platform scenarios, three gateway configurations, six intersection and corridor configurations, and the two SUMO backends for the basic showcase. Each backend matched 210 traffic ticks and both broadcasts. The vehicle platform receipt records the selected release libraries. These are scenario results. The integrated branch's fingerprint run and standards review have not been repeated for RODAS.
+`make check` passed in debug and release with 49 Python tests, eleven simulation configurations and the expected profile 2 rejection. The additional release checks included all 50 vehicle platform scenarios, three gateway configurations, six intersection and corridor configurations, and the two SUMO backends for the basic showcase. Each backend matched 210 traffic ticks and both broadcasts. The vehicle platform receipt records the selected release libraries. These are scenario results. The integrated branch's fingerprint run has not been repeated for RODAS. The fifth review above assesses the standalone tests.
 
 ### What the harness observes
 
@@ -44,7 +69,7 @@ The SUMO radio control also distinguishes two configurations. At 200 ms, the lea
 
 ## Corrections following the fourth review
 
-The changes cover 61 test files and the binary fixtures used by the 62nd test, VanetzaInteroperability. The table below maps the 87 original findings to the revised checks. Its numbers follow the rows of the fourth review's open findings, starting at 1. A **Limit** marks a question the revised fixture still cannot settle. These are engineering responses to the review. An independent reassessment would be needed for new verdicts.
+The changes cover 61 test files and the binary fixtures used by the 62nd test, VanetzaInteroperability. The table below maps the 87 original findings to the revised checks. Its numbers follow the rows of the fourth review's open findings, starting at 1. A **Limit** marks a question the revised fixture still cannot settle. These are engineering responses to the review. The fifth review gives independent verdicts for the standalone selection.
 
 Two changes affect transmitted bytes.
 

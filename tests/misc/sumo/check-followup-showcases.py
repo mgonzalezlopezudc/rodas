@@ -79,8 +79,11 @@ def check_markers(run):
     print("Background vehicle entered and left with identical traffic and packets in both runs")
 
 
-def check_sampled_radio_positions(run, check_quadtree):
-    directory = "mobility/sumo/basic"
+def check_sampled_radio_positions(run, backend, check_quadtree):
+    def sample(name, overrides, error=None):
+        return run("mobility/sumo/basic", f"sampled-radio-{backend}-{name}", backend=backend,
+                   overrides=overrides, error=error)
+
     bounds = (
         "--*.*.mobility.constraintAreaMinX=-20m",
         "--*.*.mobility.constraintAreaMinY=0m",
@@ -101,7 +104,7 @@ def check_sampled_radio_positions(run, check_quadtree):
         "--*.*.mobility.constraintAreaMaxX=40.2m",
         "--sim-time-limit=204ms",
     )
-    control = run(directory, "sampled-radio-control", overrides=bounds + radio)
+    control = sample("control", overrides=bounds + radio)
     boundary = Decimal("0.2")
     for vehicle, x in (("lead", "21.5"), ("follow", "10.2")):
         pose = (boundary, "traffic", "pose", vehicle, x, "10", "0", "0")
@@ -111,7 +114,7 @@ def check_sampled_radio_positions(run, check_quadtree):
     require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in control and
             any(record[1:] == ("radio position", "Reception started", "10.2", "10", "0") for record in control),
             "Radio did not use both updated vehicle positions")
-    stale = run(directory, "sampled-radio-stale", overrides=bounds + radio + (
+    stale = sample("stale", overrides=bounds + radio + (
         '--*.follow.mobility.typename="StationaryMobility"',
         "--*.follow.mobility.initFromDisplayString=false", "--*.follow.mobility.initialZ=0m",
     ))
@@ -120,14 +123,14 @@ def check_sampled_radio_positions(run, check_quadtree):
             "A receiver left at the previous 10 m position should miss the broadcast")
     require(sum(record[1:] == ("Received packet", "sumo-broadcast-0") for record in control) == 1,
             "The in-range broadcast should be delivered once after the position update")
-    run(directory, "sampled-radio-outside-bounds", overrides=bounds + cache + (
+    sample("outside-bounds", overrides=bounds + cache + (
         "--*.*.mobility.constraintAreaMaxX=22m", "--sim-time-limit=350ms",
     ), error="SUMO step at t=0.3 failed: SUMO vehicle 'lead' position (23, 10, 0) m is outside its mobility bounds")
     print("The updated receiver got the broadcast once. The stale receiver missed it and the invalid pose was rejected")
     if check_quadtree:
-        cached = run(directory, "sampled-radio-quadtree", overrides=bounds + radio + cache)
+        cached = sample("quadtree", overrides=bounds + radio + cache)
         require(control == cached, "QuadTree changed the packet or traffic trace across the SUMO step")
-        print("QuadTree preserved the traffic and packet trace")
+        print(f"QuadTree preserved the {backend} traffic and packet trace")
 
 
 def check_buildings(run):
@@ -517,7 +520,8 @@ def main():
         return run_showcase(root, output, *args, **kwargs)
 
     try:
-        check_sampled_radio_positions(run, not args.skip_quadtree)
+        for backend in ("traci", "embedded"):
+            check_sampled_radio_positions(run, backend, not args.skip_quadtree)
         check_markers(run)
         check_buildings(run)
         check_warning(run)

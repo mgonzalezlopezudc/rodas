@@ -31,7 +31,7 @@ def require(condition, message):
 
 
 def record(directory):
-    library = ROOT / "src/libRODAS_dbg.so"
+    library = Path(subprocess.check_output([ROOT / "bin/rodas", "--debug", "--print-library"], text=True).strip())
     stamp = library.stat()
     runner = Path(shutil.which("opp_run_dbg")).resolve()
     metadata = {

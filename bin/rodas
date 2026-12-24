@@ -10,6 +10,17 @@ mode=${RODAS_MODE:-release}
 case ${1:-} in
     --debug|--release) mode=${1#--}; shift ;;
 esac
+library=RODAS
+if [[ -f "$INET_ROOT/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h" ]]; then
+    library=RODAS_ext
+fi
+# Campaigns hash the exact Linux library selected for this build and mode.
+if [[ ${1:-} == --print-library ]]; then
+    suffix=
+    if [[ $mode == debug ]]; then suffix=_dbg; fi
+    echo "$root/src/lib$library$suffix.so"
+    exit 0
+fi
 folders=()
 while read -r dir; do folders+=("$root/$dir"); done < "$root/.nedfolders"
 export OMNETPP_IMAGE_PATH="$root/images:$INET_ROOT/images:${OMNETPP_IMAGE_PATH:-}"
@@ -17,4 +28,4 @@ export OMNETPP_IMAGE_PATH="$root/images:$INET_ROOT/images:${OMNETPP_IMAGE_PATH:-
 export LD_LIBRARY_PATH="$INET_ROOT/src${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 IFS=:
 # OMNeT++ adds the mode suffix to each -l base name, including test probes.
-exec "$INET_ROOT/bin/inet" "--$mode" -l "$root/src/RODAS" -n "${folders[*]}" "$@"
+exec "$INET_ROOT/bin/inet" "--$mode" -l "$root/src/$library" -n "${folders[*]}" "$@"

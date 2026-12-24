@@ -1,8 +1,20 @@
-# RODAS with stock INET
+# Choosing an INET build for RODAS
 
-RODAS builds `libRODAS` separately. Use the same built INET tree for compilation and simulation. The launcher loads INET via its own runner and adds the RODAS library, images and NED folders. The [build instructions](README.md#build-on-linux) assume Linux, OMNeT++ 6.5.0 and INET 4.8.0. The SUMO build requires both C++ client libraries even for a run that uses no live traffic.
+RODAS builds a separate library for each framework. Use the same built INET tree for compilation and simulation. The launcher loads INET via its own runner and adds the RODAS library, images and NED folders. The [build instructions](README.md#build-on-linux) assume Linux, OMNeT++ 6.5.0 and INET 4.8.0. The SUMO build requires both C++ client libraries even for a run that uses no live traffic.
 
-## Choosing a configuration
+## Extended framework
+
+The [extended build](README.md#extended-framework) uses INET base `413f502e0d` with 55 modified and eight new framework files selected from `9f3774cc43`. This predates INET 4.8.0. The [preparation script](_scripts/prepare-inet) leaves the automotive modules, visualizers and protocol tests in RODAS. The original framework changes conflict with the newer 4.8 MAC and radio implementation.
+
+* A passive wire junction removes records whose finish time has passed. An update at the exact finish time can still identify the forwarded transmission.
+* Profile 1 selects the OCB station mode and the framework’s 10 MHz descriptors. The MAC filters received frames and applies OCB contention rules. HCF presents each proposed data exchange to DCC before transmission and honors deadlines.
+* Profile 2 selects the `bd` mode and ITS-G5 rate selection. The radio handles NGV headers and legacy transmissions, including legacy RTS protection for a legacy data request.
+* When any radio reports discontinuous mobility, the medium bypasses the neighbor cache for recipient selection. This avoids missing a receiver after a SUMO position step and can cost more on large networks.
+* OSG support is enabled in the dependency. The RODAS build links its SUMO scene visualizers when this feature is present.
+
+The two libraries share framework types. RODAS excludes its fallback NGV definitions, deadline tag and admission signal when INET provides them. Use a single framework checkout for the simulator, protocol test library and probes.
+
+## Stock INET 4.8.0
 
 | Area | Behavior in this port |
 | --- | --- |

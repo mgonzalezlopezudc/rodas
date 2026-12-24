@@ -55,13 +55,14 @@ diagnostic and subsequent scenarios. Omit the option to reproduce the
 
 ## Checking the 3D showcases
 
-With OSG enabled in INET and RODAS, the focused fixtures inspect the
+With the [extended framework](../../../README.md#extended-framework), the focused fixtures inspect the
 scene graph in Cmdenv without a Qt window. The trace comparison checks
 the 2D and 3D crossing configurations.
 
 ```bash
-tests/run-test tests/misc/sumo/Sumo{Road,Traffic,TrafficLight}OsgVisualization.test
-python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --skip-quadtree --with-osg
+tests/run-test tests/misc/sumo/Sumo{Road,Traffic,TrafficLight}OsgVisualization.test \
+    tests/misc/sumo/SumoPhysicalEnvironment.test
+python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --with-osg
 ```
 
 ## Recording the basic showcase

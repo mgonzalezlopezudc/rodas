@@ -45,7 +45,10 @@ expect_scalar CamStationary ItsG5Road.vehicle.cam camGenerated:count 3
 expect_scalar CamStationary ItsG5Road.receiver.cam camReceived:count 3
 expect_scalar Direct ConnectedVehicle.rear.denm denmReceived:count 1
 
-if run showcases/wireless/itsg5 Profile2 >"$output/profile2.log" 2>&1 ||
+if [[ -f "$INET_ROOT/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h" ]]; then
+    run showcases/wireless/itsg5 Profile2
+    expect_scalar Profile2 ItsG5Road.receiver.denm denmReceived:count 1
+elif run showcases/wireless/itsg5 Profile2 >"$output/profile2.log" 2>&1 ||
         ! grep -q 'ITS-G5 profile 2 requires NGV PHY support' "$output/profile2.log"; then
     cat "$output/profile2.log" >&2
     exit 1

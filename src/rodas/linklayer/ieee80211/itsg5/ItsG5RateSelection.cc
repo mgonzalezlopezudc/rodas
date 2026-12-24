@@ -21,6 +21,21 @@ void ItsG5RateSelection::initialize(int stage)
         legacyDataMode = Ieee80211ModeSet::getModeSet("p")->getMode(bps(par("legacyDataBitrate")));
 }
 
+#ifdef RODAS_WITH_INET_EXTENSIONS
+const IIeee80211Mode *ItsG5RateSelection::computeRtsFrameMode(Packet *packet, const Ptr<const Ieee80211RtsFrame>& rtsFrame,
+        const Packet *protectedPacket, TxopProcedure *txopProcedure)
+{
+    const auto request = protectedPacket->findTag<ItsG5TransmissionReq>();
+    if (request && request->getFormat() == ITS_G5_NON_NGV_10) {
+        // IEEE Std 802.11-2024, 31.2.1: use the legacy format to reach a non-NGV peer.
+        if (controlFrameMode && !dynamic_cast<const Ieee80211NgvMode *>(controlFrameMode))
+            return controlFrameMode;
+        return legacyDataMode;
+    }
+    return QosRateSelection::computeRtsFrameMode(packet, rtsFrame, protectedPacket, txopProcedure);
+}
+#endif
+
 const IIeee80211Mode *ItsG5RateSelection::computeMode(Packet *packet, const Ptr<const Ieee80211MacHeader>& header, TxopProcedure *txop)
 {
     const auto request = packet->findTag<ItsG5TransmissionReq>();
