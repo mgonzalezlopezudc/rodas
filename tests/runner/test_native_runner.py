@@ -154,3 +154,16 @@ fi
         self.assertEqual(success["finished_runs"], 2)
         self.assertGreaterEqual(success["simulation_s"], 0)
         self.assertIsNone(interrupted["simulation_s"])
+
+    def test_longest_first_only_reorders_selected_fixtures(self):
+        history = self.directory / "previous.jsonl"
+        history.write_text("".join(json.dumps(dict(fixture=name, elapsed_s=seconds, exit=status)) + "\n"
+                                   for name, seconds, status in [("gone.test", 9, 0), ("plain.test", 3, 0),
+                                                                 ("probe.test", 4, 1)]))
+        result = self.invoke("--jobs", "1", "--longest-first", str(history), "--durations", "current.jsonl",
+                             "probe.test", "plain.test", "new.test", "plain.test")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        rows = [json.loads(line) for line in (self.directory / "current.jsonl").read_text().splitlines()]
+        self.assertEqual([row["fixture"] for row in rows], ["plain.test", "plain.test", "probe.test", "new.test"])
+        self.assertTrue(all(row["elapsed_s"] > 0 and "generate_s" not in row for row in rows))
+        self.assertNotEqual(self.invoke("--jobs", "1", "--durations", "current.jsonl", "new.test").returncode, 0)
