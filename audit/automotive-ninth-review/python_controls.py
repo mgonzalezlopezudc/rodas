@@ -21,7 +21,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 AUTO = ROOT / "examples/automotive"
 SUMO = ROOT / "tests/misc/sumo"
-IDS = [f"python-{i:03}" for i in (7, 9, 17, 57, 73, 77, 81, 92, 141, 152, 165, 170, 173, 175, 176)]
+IDS = [f"python-{i:03}" for i in (7, 9, 13, 17, 57, 73, 77, 81, 92, 141, 152, 165, 170, 173, 175, 176)]
 
 
 @contextmanager
@@ -39,7 +39,21 @@ def rejected(identifier, diagnostic=""):
 def connected(identifier, source, tmp):
     module = runpy.run_path(str(AUTO / "connected/check.py"))
     read = module["read_vectors"]
-    if identifier == "python-009":
+    if identifier == "python-013":
+        data = read(source, ["Detailed"])
+        check = module["check_radio_delay"]
+        check(data, source)
+        shutil.copy(source / "Detailed-#0.vec", tmp)
+        trace = (source / "Detailed.elog").read_text()
+        # WirelessSignal has a separate message tree. Lose its association
+        # with the DENM, preserving both endpoints, all times and the run ID.
+        trace, count = re.subn(r"(?m)^(ES .*? etid )\d+( c inet::physicallayer::WirelessSignal n DENM )",
+                               r"\g<1>0\2", trace)
+        assert count > 0
+        (tmp / "Detailed.elog").write_text(trace)
+        with rejected(identifier, "Wrong DENM tree"):
+            check(data, tmp)
+    elif identifier == "python-009":
         for ext in ("sca", "vec", "vci"):
             shutil.copy(source / f"Behind-#0.{ext}", tmp)
         read(tmp, ["Behind"])
