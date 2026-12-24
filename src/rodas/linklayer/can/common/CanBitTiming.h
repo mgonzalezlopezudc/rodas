@@ -13,6 +13,7 @@
 
 #include "inet/common/INETDefs.h"
 #include "inet/common/Units.h"
+#include "rodas/linklayer/can/common/CanFrameBitstream.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "rodas/linklayer/can/common/CanTag_m.h"
 
@@ -20,16 +21,6 @@ namespace inet {
 namespace can {
 
 using namespace units::values;
-
-/**
- * Bit-stuffing model used when calculating CAN frame duration.
- */
-enum class CanStuffingMode {
-    EXACT,      ///< Compute exact dynamic and fixed stuff bits from the actual frame bitstream.
-    AVERAGE,    ///< Estimate dynamic stuffing using the empirical average (~1 stuff bit per 20 bits).
-    WORST_CASE, ///< Assume worst-case dynamic stuffing (floor((rawLen - 1) / 4)).
-    NONE        ///< Omit dynamic stuff bits from duration estimates.
-};
 
 /**
  * Canonical arbitration key extracted from CanTag or CanFrameHeader for
@@ -71,27 +62,6 @@ struct INET_API CanFrameDuration
     int stuffBitsData = 0;               ///< Dynamic stuff bits (FD) or fixed stuff bits (XL) transmitted at the data bit rate.
     int fixedStuffBits = 0;              ///< Fixed stuff bits (CAN FD stuff count/CRC, CAN XL data phase).
     simtime_t duration = SIMTIME_ZERO;   ///< Total on-wire frame duration including 3-bit Intermission (IFS).
-};
-
-/**
- * On-wire bit sequence of one frame from SOF up to and including the last CRC
- * bit (CAN FD: including the stuff count and the fixed stuff bits; CAN XL:
- * through the data-phase part of DAS).
- *
- * Bits are encoded as 0 = dominant and 1 = recessive.
- */
-struct INET_API CanFrameBitstream
-{
-    std::vector<uint8_t> bits;        ///< On-wire bit sequence (0 = dominant, 1 = recessive).
-    int dataPhaseStart = 0;           ///< Index of the first bit sent at the data bit rate (`bits.size()` if no switch).
-    int reservedBitIndex = -1;        ///< Bit index of FD `res` or XL `resXL` hard-synchronization edge (-1 if none).
-    bool fdRateSwitch = false;        ///< True if CAN FD Bit Rate Switch (BRS) is active.
-    int dynamicStuffBits = 0;         ///< Total dynamic stuff bits inserted.
-    int dynamicStuffBitsNominal = 0;  ///< Dynamic stuff bits located before `dataPhaseStart`.
-    int fixedStuffBits = 0;           ///< Total fixed stuff bits inserted.
-    uint32_t crc = 0;                 ///< CRC-15/17/21 (CC/FD) or FCRC-32 (XL) transmitted in the frame.
-    uint16_t headerCrc = 0;           ///< CAN XL 13-bit preface CRC (PCRC).
-    uint16_t stuffCount = 0;          ///< CAN FD or CAN XL stuff count field (Gray code + parity).
 };
 
 /**

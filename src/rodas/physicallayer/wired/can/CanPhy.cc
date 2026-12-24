@@ -12,6 +12,7 @@
 #include <cstring>
 
 #include "inet/common/packet/Packet.h"
+#include "rodas/linklayer/can/common/CanBitTiming.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "rodas/physicallayer/wired/can/CanSignal_m.h"
 

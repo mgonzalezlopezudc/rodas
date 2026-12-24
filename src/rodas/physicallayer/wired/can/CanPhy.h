@@ -10,7 +10,8 @@
 #include <set>
 
 #include "inet/common/SimpleModule.h"
-#include "rodas/linklayer/can/common/CanBitTiming.h"
+#include "rodas/linklayer/can/common/CanFrameBitstream.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
 
 namespace inet {
 namespace physicallayer {
