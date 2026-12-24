@@ -6,20 +6,20 @@ git ls-files 'tests/protocol/*.test' |while read -r f; do
     if [[ $f == tests/protocol/wifi/* ]] || grep -qw RodasProtocolTester "$f"; then echo "$f"; fi
 done > "$out/fixtures"
 mapfile -t selection < "$out/fixtures"
-for label in warmup base1 shared1 shared2 base2 base3 shared3; do
+for label in warmup sharedwarm base1 shared1 shared2 base2 base3 shared3; do
     ccache --zero-stats
     unset SHARED_TESTER
     start=$EPOCHREALTIME
     if [[ $label == shared* ]]; then
-        mkdir "$out/$label"
-        (cd "$out/$label"
+        mkdir "$out/support-build"
+        (cd "$out/support-build"
          cp "$RODAS_ROOT/tests/protocol/support/RodasProtocolTester.cc" .
          opp_makemake --deep --make-so -o support -I"$INET_ROOT/src" -I"$INET_ROOT/tests/protocol/lib" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY
          make MODE="$MODE" O=.build)
-        export SHARED_TESTER="$out/$label/support"
+        export SHARED_TESTER="$out/support-build/support"
     fi
     tests/run-test --jobs 4 --keep-going "${selection[@]}" >"$out/$label.log" 2>&1 || { tail -60 "$out/$label.log"; exit 1; }
     echo "$label $start $EPOCHREALTIME" >> "$out/times"
     ccache --print-stats > "$out/$label.cache"
-    if [[ $label == shared* ]]; then rm -rf "$out/$label"; fi
+    if [[ $label == shared* ]]; then rm -rf "$out/support-build"; fi
 done
