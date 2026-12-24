@@ -16,13 +16,13 @@ if prefix and os.getenv('USE_PCH'):
  with pch.with_suffix('.lock').open('w') as f:
   fcntl.flock(f,fcntl.LOCK_EX)
   if not pch.exists():
-   b=args[:-1]
+   b=['-I'+str(pathlib.Path.cwd().parent) if x=='-I..' else x for x in args[:-1]]
    for o in ('-c','-MMD','-MP'):
     if o in b:b.remove(o)
    for o in ('-MF','-o'):
     if o in b:
      i=b.index(o);del b[i:i+2]
-   subprocess.run([*b,'-x','c++-header','-','-o',pch],input='\n'.join(prefix)+'\n',text=True,check=True)
+   subprocess.run([*b,'-x','c++-header','-','-o',pch],input='\n'.join(prefix)+'\n',text=True,check=True,cwd=out)
  args+=['-include-pch',str(pch)]
 subprocess.run(args,check=True)
 with pathlib.Path(os.environ['TIMES']).open('a') as f: print(src,time.monotonic()-start,'-include-pch' in args,file=f)
