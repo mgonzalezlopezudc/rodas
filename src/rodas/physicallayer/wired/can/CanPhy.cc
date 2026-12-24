@@ -394,9 +394,9 @@ void CanPhy::handleMessage(cMessage *msg)
                     auto raw = pkt->peekDataAt<BytesChunk>(hdrLen, pkt->getDataLength() - hdrLen);
                     payloadBytes = raw->getBytes();
                 }
+                CanFrameBitstream wire;
                 auto timing = CanBitTiming::computeFrameDuration(
-                    *hdr, payloadBytes, nominalBitrate, fdDataBitrate, xlDataBitrate, stuffingMode, sampleAlignedBrs);
-                auto wire = CanBitTiming::buildFrameBitstream(*hdr, payloadBytes, true);
+                    *hdr, payloadBytes, nominalBitrate, fdDataBitrate, xlDataBitrate, stuffingMode, sampleAlignedBrs, &wire);
                 sig->setFrameDuration(timing.duration);
                 sig->setIfsDuration(SimTime(3.0 / nominalBitrate.get()));
                 if (sampleAlignedBrs && hdr->getBrs()) {

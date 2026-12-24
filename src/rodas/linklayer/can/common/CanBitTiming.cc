@@ -848,7 +848,8 @@ CanFrameDuration CanBitTiming::computeFrameDuration(
     bps fdDataBitrate,
     bps xlDataBitrate,
     CanStuffingMode stuffingMode,
-    bool sampleAlignedBrs)
+    bool sampleAlignedBrs,
+    CanFrameBitstream *wire)
 {
     if (nominalBitrate <= bps(0))
         throw cRuntimeError("CAN nominalBitrate must be > 0");
@@ -873,14 +874,12 @@ CanFrameDuration CanBitTiming::computeFrameDuration(
         }
     };
 
-    std::vector<uint8_t> normalizedPayload;
-    if (!header.getRtr() && dataLen > 0) {
-        normalizedPayload = payload;
-        normalizedPayload.resize(dataLen, 0);
-    }
+    CanFrameBitstream local;
+    auto& bs = wire ? *wire : local;
+    if (wire || stuffingMode == CanStuffingMode::EXACT)
+        bs = buildFrameBitstream(header, payload, true);
 
     if (stuffingMode == CanStuffingMode::EXACT) {
-        auto bs = buildFrameBitstream(header, normalizedPayload, true);
         res.fixedStuffBits = bs.fixedStuffBits;
         if (fmt == CAN_CBFF || fmt == CAN_CEFF) {
             // 13 trailer nominal bits: CRC Del (1) + ACK Slot (1) + ACK Del (1) + EOF (7) + IFS (3)
