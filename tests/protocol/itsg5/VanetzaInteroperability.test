@@ -107,6 +107,14 @@ static Action receiveAt(double time, const char *name)
     return action().at(time).run<VanetzaBoundary>("boundary", [=](VanetzaBoundary& boundary) { boundary.indicate(name); });
 }
 
+// Same single-hop layout as the pinned peer in vanetza/interop_peer.cpp.
+// The 4-byte basic, 8-byte common and 24-byte position headers precede
+// the congestion report. BTP starts at byte 40 in both exchanges.
+static bool matchesPeerReport(const std::vector<uint8_t>& bytes)
+{
+    return bytes.size() >= 40 && bytes[36] == 153 && bytes[37] == 0 && bytes[38] == 8 && bytes[39] == 0;
+}
+
 Define_ProtocolTest(vanetza_interoperability)
 {
     const auto onWire = on("boundary").signal("packetSentToLower");
@@ -153,6 +161,7 @@ Define_ProtocolTest(vanetza_interoperability)
         .once(EventPattern(onWire).assertEvent([](const MatchContext& c) {
             const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
             return !strcmp(c.event.packet->getName(), "interactive") && bytes.size() == 47 && (bytes[4] >> 4) == 1 &&
+                matchesPeerReport(bytes) &&
                 std::vector<uint8_t>(bytes.begin() + 40, bytes.end()) ==
                     std::vector<uint8_t>{0x0f, 0xa1, 0x10, 0xe1, 1, 2, 3};
         }).within(0.01))
@@ -167,6 +176,7 @@ Define_ProtocolTest(vanetza_interoperability)
         .once(EventPattern(onWire).assertEvent([](const MatchContext& c) {
             const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
             if (strcmp(c.event.packet->getName(), "CAM") || bytes.size() <= 44 || (bytes[4] >> 4) != 2 ||
+                !matchesPeerReport(bytes) ||
                 bytes[40] != 0x07 || bytes[41] != 0xd1)
                 return false;
             const auto cam = its::Cam::decode(std::vector<uint8_t>(bytes.begin() + 44, bytes.end()));

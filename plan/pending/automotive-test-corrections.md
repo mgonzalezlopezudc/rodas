@@ -1,5 +1,9 @@
 # Automotive test corrections
 
+## Standards follow-up
+
+The [seven open questions](../../audit/automotive-standards-followup/README.md) now distinguish the checked RODAS and peer behavior from the missing or conflicting requirements. Three fixtures gained byte comparisons at the CAN and GeoNetworking boundaries. Keep the standards verdicts open until the missing clauses or authoritative clarifications are available.
+
 ## CAN follow-up
 
 The [follow-up](../../audit/automotive-can-followup/README.md) addresses the five CAN findings from review eleven. It separates the two error counter increments, checks both arbitration stuff-bit polarities, traces overlapping ACK and CRC errors, distinguishes a shared bus abort from controller detection and expands the CAN XL probability checks. The findings apply to the observed configurations. The seven [standards questions](../../audit/automotive-eleventh-review/standards.md) remain open.

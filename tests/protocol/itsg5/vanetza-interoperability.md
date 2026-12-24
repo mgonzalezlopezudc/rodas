@@ -18,9 +18,14 @@ Vanetza sends destination-port information `0x1234` on the CAM and
 `0x4567` on the DENM. The production RODAS facilities services use the
 default of zero, which the peer checks. The SHB congestion word
 `99 00 08 00` carries a quantized local ratio of 153/255, one-hop
-ratio zero, and 1 dBm EIRP. The peer supplies this raw word; the bit
-assignment follows ETSI TS 103 836-4-2 V2.1.1 Table 3 and the
-most-significant-bit-first format convention of TS 103 836-4-1 V2.2.1 §5. A separate generated vehicle CAM
+ratio zero, and 1 dBm EIRP. The regular fixture checks all four outgoing bytes
+for both BTP-A and CAM. The pinned peer expects them at offsets 36–39,
+immediately before BTP at offset 40. This follows the SHB layout in
+ETSI TS 103 836-4-1 V2.2.1 Table 13. Part 4-2 V2.1.1 Table 3 instead
+lists 40–43 for the congestion word. The fixture checks the peer layout
+pending clarification of that discrepancy.
+
+A separate generated vehicle CAM
 vector exercises the low-frequency and very-low-frequency containers.
 
 Both routers use unsigned GeoNetworking version 1 for the shared

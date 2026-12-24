@@ -92,7 +92,7 @@ git ls-files -z 'tests/*.test' | MODE=release xargs -0 -n1 tests/run-test
 
 The command returns a nonzero status if any fixture fails. It keeps all run selections and expectations intact.
 
-With the [extended framework](../README.md#extended-framework), all [197 fixtures](../audit/automotive-can-followup/runs.csv) passed in both debug and release with zero skips. Each mode verified 271 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
+At the CAN follow-up with the [extended framework](../README.md#extended-framework), all [197 fixtures](../audit/automotive-can-followup/runs.csv) passed in both debug and release with zero skips. Each mode verified 271 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The [standards follow-up](../audit/automotive-standards-followup/README.md) adds one more ISO-TP run per mode. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
 
 The [eleventh independent review](../audit/automotive-eleventh-review/README.md) includes the [run record](../audit/automotive-eleventh-review/runs.csv), [finding register](../audit/automotive-eleventh-review/findings.csv) and commands for negative controls. The [NGV receiver test](protocol/wifi/itsg5/ngv-ppdu.md) needs the CRC failure signal in the latest extended INET build. Prepare a fresh tree if your previous build predates this signal. Use normal Python for the scenario scripts. Several explicitly reject `-O` because it removes the comparisons.
 

@@ -14,7 +14,7 @@ ISO 15765-2:2024 defines transport-layer segmentation and reassembly (SF, FF, CF
 
 ## Code correction and protocol result
 
-`C7` adds `src/inet/transportlayer/isotp/` (`IsoTpProtocol`, `IsoTpHeader` + serializer/dissector/printer, `IsoTpTag`, `IIsoTp`, `IsoTp`), conditional `isotp` wiring in `CanNode`, and ISO-TP mode in `CanApp`.
+`C7` adds `src/rodas/transportlayer/isotp/` (`IsoTpProtocol`, `IsoTpHeader` + serializer/dissector/printer, `IsoTpTag`, `IIsoTp`, `IsoTp`), conditional `isotp` wiring in `CanNode`, and ISO-TP mode in `CanApp`.
 
 ## Protocol diagrams
 
@@ -43,7 +43,11 @@ The 112-byte Classical CAN transfer leaves 106 bytes after the First Frame. At s
 
 The 30-byte receiver first asks the sender to wait. It then permits two blocks of two frames. The test checks the order, number and contents of the flow control messages and the 5 ms minimum between each CAN completion and the next CF submission, including the boundary between blocks. With 29 bytes of capacity the same request must produce one overflow response, an error at each endpoint and no further data or upper delivery through 490 ms.
 
-The extended-address case checks the serialized address, escape length and padding, plus the CAN FD format and bit rate switch at the MAC. These are packet observations. They cannot establish physical bit timing. The 0xCC pad is the configured INET default; the exact pad value is a model check.
+The extended-address fixture follows each ISO-TP submission by packet tree ID through both CAN MACs. The forward data field starts with `55 00 14` on CAN ID `0x7E0`, the reverse with `33 00 14` on `0x7E8`. Each contains twenty `AA` bytes followed by a single filler byte. Both MACs must report CAN FD with bit rate switching and DLC 12 (24 bytes). The receiver must deliver just the twenty application bytes with the correct target indication.
+
+Run 0 exercises the RODAS default filler `CC` in both directions. Run 1 overrides only ECU A with `A5`. ECU B must keep `CC`. This checks the scope of the model parameter. The [available text](../../../audit/automotive-standards-followup/README.md) leaves the requirements for address position and filler selection unresolved.
+
+The segmentation fixture checks the default filler before reassembly at ECU B. The five-byte Classical CAN Single Frame has two filler bytes. The last Consecutive Frame of the 112-byte transfer carries sequence number 0, one data byte and six filler bytes. The 5,000-byte CAN FD transfer ends with sequence number 15, 28 data bytes and three filler bytes.
 
 The timeout fixture uses one-second deadlines for the unanswered First Frame (N_Bs) and missing local confirmation (N_As). Run 3 injects a dominant final EOF bit. The peer sends CTS before the sender detects failure. The test requires the original N_As deadline to hold and the receiver's N_Cr deadline to run from CTS completion. Run 1 alone shortens N_Cr to 10 ms to provoke a timeout during a 30 ms separation. This stress case checks recovery with a later Single Frame. It cannot establish the nominal timeout value.
 
@@ -58,5 +62,3 @@ Section 9.6.5.4 measures STmin from completion of a CF transmission to the reque
 Before the timing correction, the 30-byte fixture's CF completion-to-next-submission intervals were 4770, 234 and 4768 µs; each is below the requested 5 ms. The old model started its separation timer at transport submission and sent immediately upon the next CTS. The former fixed start and completion times described that behavior and were removed when the test began checking the actual required interval.
 
 The clause text was checked in an indexed third-party reproduction of [ISO 15765-2:2024](https://standards.isodoc.my/iso/ISO%2015765-2-2024%20PDF.pdf); verify against an authorized copy when available. The [official public preview](https://webstore.ansi.org/preview-pages/ISO/preview_ISO%2B15765-2-2024.pdf) does not include these clauses.
-
-The extended-address fixture also sends a reverse Single Frame using target 0x33 on CAN ID 0x7E8. Using the forward target 0x55 in both directions fails the serialized-byte check.

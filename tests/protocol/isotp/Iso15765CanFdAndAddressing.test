@@ -1,8 +1,11 @@
 %description:
 
-ISO 15765-2:2024 clause 9.6.2, Table 14. Single frames over CAN FD (64 B TX_DL, BRS=1, FD padding to valid DLC) with
-Extended Addressing (N_TA = 0x55 in byte 0). The 0xCC pad is the
-configured model default. The length check is independent of that choice.
+ISO 15765-2:2024 clause 9.6.2, Table 14. Single frames over CAN FD
+(64 B TX_DL, BRS=1). Check both extended target addresses and all 24
+data bytes at each MAC. Run 0 checks the RODAS default filler. Run 1
+changes only A's filler to exercise the model's per-sender configuration.
+
+%extraargs: -r 0..1
 
 %includes:
 #include "ProtocolTest.h"
@@ -19,48 +22,44 @@ using namespace inet::protocoltest;
 
 Define_ProtocolTestProgram()
 {
-    return ProtocolTest("iso15765_canfd_and_addressing")
-        .once(on("ecuA.isotp").signal("packetSentToLower")
-                  .assertEvent([](const MatchContext& c) {
-                      auto h = c.event.packet->peekAtFront<IsoTpHeader>();
-                      // 20 B SF over CAN FD with extended addressing (1 B N_TA + 2 B SF PCI + 20 B = 23 B -> padded to 24 B DLC)
-                      std::vector<uint8_t> expected = {0x55, 0, 20};
-                      expected.insert(expected.end(), 20, 0xaa);
-                      expected.push_back(0xcc);
-                      return c.event.packet->peekDataAsBytes()->getBytes() == expected && h->getPciType() == ISOTP_SF && h->getExtendedAddressing()
-                             && h->getTargetAddress() == 0x55 && h->getDataLength() == 20
-                             && c.event.packet->getByteLength() == 24;
-                  })
-                  .within(0.05))
-        .once(on("ecuA.can[0].mac").signal("packetSentToLower")
-                  .assertEvent([](const MatchContext& c) {
-                      auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                      return h->getCanId() == 0x7e0 && h->getFrameFormat() == CAN_FBFF &&
-                             h->getBrs() && h->getDlc() == 12 && h->getPayloadLength() == 24;
-                  }).within(0.001))
-        .once(on("ecuB.isotp").signal("packetSentToUpper")
-                  .assertEvent([](const MatchContext& c) {
-                      auto ind = c.event.packet->findTag<IsoTpInd>();
-                      return ind != nullptr && ind->getExtendedAddressing()
-                             && ind->getTargetAddress() == 0x55 && c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(20, 0xaa);
-                  })
-                  .within(0.01))
-        .once(on("ecuB.isotp").signal("packetSentToLower").assertEvent([](const MatchContext& c) {
-            std::vector<uint8_t> expected = {0x33, 0, 20};
-            expected.insert(expected.end(), 20, 0xaa);
-            expected.push_back(0xcc);
-            return c.event.packet->peekDataAsBytes()->getBytes() == expected;
-        }).within(0.025))
-        .once(on("ecuB.can[0].mac").signal("packetSentToLower").assertEvent([](const MatchContext& c) {
+    ProtocolTest test("iso15765_canfd_and_addressing");
+    const bool custom = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    auto exchange = [&](std::string sender, std::string receiver, int id, uint8_t target, uint8_t filler) {
+        // One address byte, two PCI bytes and 20 application bytes require DLC 12.
+        std::vector<uint8_t> expected = {target, 0, 20};
+        expected.insert(expected.end(), 20, 0xaa);
+        expected.push_back(filler);
+        auto frame = [=](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-            return h->getCanId() == 0x7e8 && h->getFrameFormat() == CAN_FBFF &&
-                    h->getBrs() && h->getDlc() == 12 && h->getPayloadLength() == 24;
-        }).within(0.001))
-        .once(on("ecuA.isotp").signal("packetSentToUpper").assertEvent([](const MatchContext& c) {
-            auto ind = c.event.packet->getTag<IsoTpInd>();
-            return ind->getExtendedAddressing() && ind->getTargetAddress() == 0x33 &&
+            return c.event.treeId == c.get("submission").intValue() &&
+                h->getCanId() == id && h->getFrameFormat() == CAN_FBFF && h->getBrs() &&
+                h->getDlc() == 12 && h->getPayloadLength() == 24 &&
+                c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(24))->getBytes() == expected;
+        };
+        auto tx = on((sender + ".can[0].mac").c_str()).signal("packetSentToLower");
+        auto rx = on((receiver + ".can[0].mac").c_str()).signal("packetReceivedFromLower");
+        auto upper = on((receiver + ".isotp").c_str()).signal("packetSentToUpper");
+        test.meanwhile(exactlyTimes(1, EventPattern(tx).within(0.099)))
+            .meanwhile(exactlyTimes(1, EventPattern(rx).within(0.099)))
+            .meanwhile(exactlyTimes(1, EventPattern(upper).within(0.099)))
+            .once(on((sender + ".isotp").c_str()).signal("packetSentToLower")
+                .assertEvent([=](const MatchContext& c) {
+                    auto h = c.event.packet->peekAtFront<IsoTpHeader>();
+                    return h->getPciType() == ISOTP_SF && h->getExtendedAddressing() &&
+                        h->getTargetAddress() == target && h->getDataLength() == 20 &&
+                        c.event.packet->peekDataAsBytes()->getBytes() == expected;
+                }).capture("submission", [](const PacketEvent& e) { return e.treeId; }).within(0.025))
+            .once(tx.assertEvent(frame).within(0.001))
+            .once(rx.assertEvent(frame).within(0.01))
+            .once(upper.assertEvent([=](const MatchContext& c) {
+                auto ind = c.event.packet->getTag<IsoTpInd>();
+                return ind->getExtendedAddressing() && ind->getTargetAddress() == target &&
                     c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(20, 0xaa);
-        }).within(0.01));
+            }).within(0.01));
+    };
+    exchange("ecuA", "ecuB", 0x7e0, 0x55, custom ? 0xa5 : 0xcc);
+    exchange("ecuB", "ecuA", 0x7e8, 0x33, 0xcc);
+    return test;
 }
 
 %activity:
@@ -98,6 +97,7 @@ seed-set = 0
 *.ecu*.isotp.brs = true
 *.ecu*.isotp.txDl = 64B
 *.ecu*.isotp.extendedAddressing = true
+*.ecuA.isotp.paddingByte = ${default,0xA5}
 *.ecuA.isotp.targetAddress = 0x33
 *.ecuB.isotp.targetAddress = 0x55
 *.ecuA.isotp.txCanId = 0x7E0

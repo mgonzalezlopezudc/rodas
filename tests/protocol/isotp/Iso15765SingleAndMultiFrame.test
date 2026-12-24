@@ -56,10 +56,14 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(fd ? 1 : 2, EventPattern(upper).within(0.99)))
         .meanwhile(exactlyTimes(fd ? 1 : 2, EventPattern(received).within(0.99)));
     if (!fd) {
-        test.once(EventPattern(sent).assertEvent([](const MatchContext& c) {
+        const std::vector<uint8_t> single = {5, 0, 1, 2, 3, 4, 0xcc, 0xcc};
+        test.once(EventPattern(sent).assertEvent([single](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<IsoTpHeader>();
-                return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>{5, 0, 1, 2, 3, 4, 0xcc, 0xcc} &&
+                return c.event.packet->peekDataAsBytes()->getBytes() == single &&
                     h->getPciType() == ISOTP_SF && h->getDataLength() == 5;
+            }).within(0.005))
+            .once(on("ecuB.isotp").signal("packetReceivedFromLower").assertEvent([single](const MatchContext& c) {
+                return c.event.packet->peekDataAsBytes()->getBytes() == single;
             }).within(0.005))
             .once(EventPattern(upper).assertEvent(payload(5)).within(0.005))
             .once(EventPattern(received).assertEvent(payload(5)).within(0.005));
@@ -107,9 +111,16 @@ Define_ProtocolTestProgram()
                 std::equal(bytes.begin() + 1, bytes.begin() + 1 + dataSize, data.begin() + (fd ? 58 : 6) + (i - 1) * capacity) &&
                 std::all_of(bytes.begin() + 1 + dataSize, bytes.end(), [](uint8_t b) { return b == 0xcc; });
         }).capture("cfTree", [](const PacketEvent& e) { return e.treeId; }).within(0.01));
+    // Classical CAN carries 6 + 15*7 + 1 bytes, FD carries 58 + 78*63 + 28.
+    // Check the final PCI, payload tail and filler before the receiver strips it.
+    std::vector<uint8_t> last = {static_cast<uint8_t>(fd ? 0x2f : 0x20)};
+    last.insert(last.end(), data.end() - (fd ? 28 : 1), data.end());
+    last.resize(fd ? 32 : 8, 0xcc);
     // With zero separation an earlier frame may still be in flight when the last is submitted.
     return test.once(on("ecuB.isotp").signal("packetReceivedFromLower").filterEvent([](const MatchContext& c) {
             return c.event.treeId == c.get("cfTree").intValue();
+        }).assertEvent([last](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes() == last;
         }).within(0.5))
         .once(EventPattern(upper).assertEvent(payload(size)).within(0.5))
         .once(EventPattern(received).assertEvent(payload(size)).within(0.01));

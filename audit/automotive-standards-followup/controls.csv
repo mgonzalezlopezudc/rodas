@@ -1,0 +1,17 @@
+control,mode,observed_failure
+CAM,debug,assertion failed for step 12 [on boundary signal=packetSentToLower within=0.25 -> asserts a predicate on the event]: the predicate does not hold
+CAM,release,assertion failed for step 12 [on boundary signal=packetSentToLower within=0.25 -> asserts a predicate on the event]: the predicate does not hold
+fixed-pad,debug,assertion failed for step 3 [on ecuA.isotp signal=packetSentToLower within=0.025 -> asserts a predicate on the event]: the predicate does not hold
+fixed-pad,release,assertion failed for step 3 [on ecuA.isotp signal=packetSentToLower within=0.025 -> asserts a predicate on the event]: the predicate does not hold
+interactive,debug,assertion failed for step 10 [on boundary signal=packetSentToLower within=0.01 -> asserts a predicate on the event]: the predicate does not hold
+interactive,release,assertion failed for step 10 [on boundary signal=packetSentToLower within=0.01 -> asserts a predicate on the event]: the predicate does not hold
+peer-pad,debug,assertion failed for step 10 [on ecuB.isotp signal=packetSentToLower within=0.025 -> asserts a predicate on the event]: the predicate does not hold
+peer-pad,release,assertion failed for step 10 [on ecuB.isotp signal=packetSentToLower within=0.025 -> asserts a predicate on the event]: the predicate does not hold
+short-pad,debug,assertion failed for step 8 [on ecuB.isotp signal=packetReceivedFromLower within=0.005 -> asserts a predicate on the event]: the predicate does not hold
+short-pad,release,assertion failed for step 8 [on ecuB.isotp signal=packetReceivedFromLower within=0.005 -> asserts a predicate on the event]: the predicate does not hold
+tail-0,debug,assertion failed for step 32 [on ecuB.isotp signal=packetReceivedFromLower predicate within=0.5 -> asserts a predicate on the event]: the predicate does not hold
+tail-0,release,assertion failed for step 32 [on ecuB.isotp signal=packetReceivedFromLower predicate within=0.5 -> asserts a predicate on the event]: the predicate does not hold
+tail-1,debug,assertion failed for step 91 [on ecuB.isotp signal=packetReceivedFromLower predicate within=0.5 -> asserts a predicate on the event]: the predicate does not hold
+tail-1,release,assertion failed for step 91 [on ecuB.isotp signal=packetReceivedFromLower predicate within=0.5 -> asserts a predicate on the event]: the predicate does not hold
+target,debug,assertion failed for step 4 [on ecuA.can[0].mac signal=packetSentToLower within=0.001 -> asserts a predicate on the event]: the predicate does not hold
+target,release,assertion failed for step 4 [on ecuA.can[0].mac signal=packetSentToLower within=0.001 -> asserts a predicate on the event]: the predicate does not hold
