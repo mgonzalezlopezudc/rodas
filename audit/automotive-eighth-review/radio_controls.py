@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # Only run the case under challenge. Each replacement must hit once and
 # the changed test must fail with its intended runtime diagnostic.
 CONTROLS = {
+    "radio-N05-first": ("ItsG5Profile2Formats", 5, "dataStarts.push_back(tx->getStartTime());",
+                        "if (run != 5) dataStarts.push_back(tx->getStartTime());", "Expected 4 data starts, recorded 0"),
+    "radio-N05-second": ("ItsG5Profile2Formats", 6, "dataStarts.push_back(tx->getStartTime());",
+                         "if (dataStarts.empty()) dataStarts.push_back(tx->getStartTime());", "Expected 4 data starts, recorded 1"),
     "radio-009": ("CamCongestionFeedback", 0,
                   '"globalChannelBusyRatio", noRatio', '"globalChannelBusyRatio", 0.81',
                   "PROTOCOLTEST cam_congestion_feedback: FAIL"),

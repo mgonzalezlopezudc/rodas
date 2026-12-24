@@ -53,6 +53,8 @@ The [NGV test](../../tests/protocol/wifi/itsg5/NgvPpdu.test) changes the CRC fie
 | 411, MCS 1 | 467 bytes + 44 bits | 472 bytes + 4 bits |
 | 554, MCS 3 | 610 bytes + 96 bits | 622 bytes + 0 bits |
 
+To run the standards comparison separately, use `python3 audit/automotive-eighth-review/ngv_padding.py` from the repository root with the extended environment active. It derives the whole-byte length and remaining pad bits from each initial symbol count, runs each case separately and exits nonzero on any deviation. Runs 0, 2 and 4 passed. Runs 1, 3 and 5 failed the padding check.
+
 The fixture pins the observed split as a regression. The proposed timing patch has no effect on padding. The earlier [CRC bit-order qualification](../automotive-seventh-review/standards.md#wi-fi-ack-duration-and-ngv-signaling) still applies.
 
 ## Five reference questions carried forward
