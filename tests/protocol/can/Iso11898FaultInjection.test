@@ -8,7 +8,8 @@ INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 3. Under faultModel="ber" (BER = 5e-4), 0 B CBFF frames (44 bits) suffer low loss
    while 2048 B CAN XL frames (~18180 bits) suffer near-100% loss.
    The same XL sender also sends 50 one-byte frames. A good-state peer
-   sends a clean 2048-byte control.
+   sends a clean 2048-byte control. Four isolated links check actual
+   injection and delivery counts at two lengths and two rates.
 4. Under faultModel="burst" (Gilbert-Elliott), 20 attempts cause multiple counter
    changes. A control that cannot leave the good state sends three clean frames.
    These finite observations do not establish the burst error correlation.
@@ -39,6 +40,53 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 using namespace inet::physicallayer;
+
+// A length threshold could imitate the survival contrast on the main bus.
+// Cross two lengths with two rates and follow every one-shot transmission.
+class BerTrialMonitor : public cSimpleModule, public cListener
+{
+    using cListener::finish;
+    int faults = 0;
+    std::set<long> sent, delivered;
+    cModule *sender = nullptr;
+
+    void initialize() override {
+        sender = getModuleByPath("^.sender.can[0].mac");
+        sender->subscribe("packetSentToLower", this);
+        getModuleByPath("^.sender.can[0].phy")->subscribe("canInjectedErrorType", this);
+        getModuleByPath("^.receiver.can[0].mac")->subscribe("packetReceivedFromLower", this);
+    }
+
+    void receiveSignal(cComponent *, simsignal_t, intval_t, cObject *) override {
+        ++faults;
+    }
+
+    void receiveSignal(cComponent *source, simsignal_t, cObject *object, cObject *) override {
+        auto packet = check_and_cast<Packet *>(object);
+        auto h = packet->peekAtFront<CanFrameHeader>();
+        if (h->getFrameFormat() != CAN_XL || h->getPayloadLength() != (getParentModule()->getIndex() < 2 ? 512 : 2048))
+            throw cRuntimeError("Unexpected BER trial frame");
+        auto tree = packet->getTreeId();
+        if (source == sender) {
+            if (simTime() != SimTime(1 + sent.size() * 3, SIMTIME_MS) || !sent.insert(tree).second)
+                throw cRuntimeError("Unexpected BER trial attempt");
+        }
+        else if (!sent.count(tree) || !delivered.insert(tree).second)
+            throw cRuntimeError("Unmatched or duplicate BER trial delivery");
+    }
+
+    void finish() override {
+        int index = getParentModule()->getIndex();
+        // Data bits include fixed stuffing. Nominal BER is zero.
+        int bits = index < 2 ? 4631 : 18148;
+        double rate = index % 2 == 0 ? 3e-5 : 1e-4;
+        double p = -std::expm1(bits * std::log1p(-rate));
+        if (sent.size() != 160 || std::abs(faults - 160 * p) > 4 * std::sqrt(160 * p * (1 - p)) ||
+            faults + delivered.size() != sent.size())
+            throw cRuntimeError("BER trial %d: %zu attempts, %d injections, %zu delivered", index, sent.size(), faults, delivered.size());
+    }
+};
+Define_Module(BerTrialMonitor);
 
 // Probe the same PHY's stochastic decision separately from the end-to-end
 // deliveries. Isolate its random stream so other senders keep their seeds.
@@ -508,10 +556,19 @@ module FaultTimingLink
         receiver.cang[0] <--> bus.port++;
 }
 
+simple BerTrialMonitor { @class(BerTrialMonitor); }
+
+module BerTrialLink extends FaultTimingLink
+{
+    submodules:
+        monitor: BerTrialMonitor;
+}
+
 network CanFaultInjectionNet
 {
     submodules:
         protocolTester: RodasProtocolTester;
+        ber[4]: BerTrialLink;
         goodPcrc: FaultTimingLink;
         badPcrc: FaultTimingLink;
         goodEof: FaultTimingLink;
@@ -548,8 +605,9 @@ network CanFaultInjectionNet
 network = CanFaultInjectionNet
 sim-time-limit = 0.5s
 seed-set = 1
-num-rngs = 2
-seed-1-mt = ${17,29}
+num-rngs = 3
+seed-1-mt = ${trialSeed=17,29}
+seed-2-mt = 1${trialSeed}
 *.ecuD.can[0].phy.rng-0 = 1
 *.ecuD.can[0].phy.typename = "BerProbePhy"
 
@@ -567,6 +625,19 @@ seed-1-mt = ${17,29}
 *.*Eof.sender.app[0].payloadLength = 1B
 *.*Eof.sender.app[0].fillByte = 0xaa
 
+# Separate stream, no retransmission or fault-confinement feedback.
+*.ber[*].sender.can[0].phy.rng-0 = 2
+*.ber[*].sender.can[0].phy.faultModel = "ber"
+*.ber[0].sender.can[0].phy.dataBitErrorRate = 3e-5
+*.ber[2].sender.can[0].phy.dataBitErrorRate = 3e-5
+*.ber[*].sender.can[0].phy.dataBitErrorRate = 1e-4
+*.ber[*].sender.can[0].mac.errorSignalling = false
+*.ber[*].sender.app[0].frameFormat = "xl"
+*.ber[*].sender.app[0].canId = 0x321
+*.ber[0..1].sender.app[0].payloadLength = 512B
+*.ber[*].sender.app[0].payloadLength = 2048B
+*.ber[*].sender.app[0].sendInterval = 3ms
+*.ber[*].sender.app[0].sendCount = 160
 *.*.bus.enableAckTiming = true
 *.lateAck.bus.nodePositions = "0, 151"
 *.*.bus.nodePositions = "0, 0"

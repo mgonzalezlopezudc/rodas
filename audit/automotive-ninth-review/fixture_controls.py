@@ -17,6 +17,26 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 
 CONTROLS = {
+    "can-101": (
+        '*.ber[0].sender.can[0].phy.dataBitErrorRate = 3e-5',
+        '*.ber[0].sender.can[0].phy.dataBitErrorRate = 0',
+        'BER trial 0: 160 attempts, 0 injections, 160 delivered'),
+    "flexray-054": (
+        '.act(action().at(724e-6)',
+        '''.act(action().at(710e-6).run<cModule>("star", [](cModule& star) {
+            star.emit(cComponent::registerSignal("starWakeupDetected"), 2L);
+        }))
+        .act(action().at(724e-6)''',
+        'allows at most 1 occurrences, and saw 2'),
+    "flexray-056": (
+        'FlexRayTestSupport::isPayload(c, 86, 0, 1, {3, 4}, 1);\n            }));',
+        '''FlexRayTestSupport::isPayload(c, 86, 0, 1, {3, 4}, 1);
+            }))
+        .act(action().at(0.0085).run<FlexRayTestHost>("node[2].host", [](FlexRayTestHost& host) {
+            Packet extra("late delivery");
+            host.emit(packetReceivedFromLowerSignal, &extra);
+        }));''',
+        'allows at most 1 occurrences, and saw 2'),
     # Insert another delivery after the legitimate cycle 1 packet.
     "flexray-062": (
         '.act(action().at(0.00512)',
