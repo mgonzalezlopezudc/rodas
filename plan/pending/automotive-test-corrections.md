@@ -1,8 +1,12 @@
 # Automotive test corrections
 
+## Eleventh independent review of standalone RODAS
+
+The [eleventh review](../../audit/automotive-eleventh-review/README.md) covers 943 claims in 229 files. The [register](../../audit/automotive-eleventh-review/findings.csv) tracks all 24 earlier findings and the corrections made during this review. Five CAN claims still exceed the observations. The next work is to distinguish both arbitration stuff-bit polarities, separate receiver counter events, account for an abort without a local detector, and observe a missing ACK alongside the receiver CRC error. The CAN XL sweep remains finite. Seven [standards questions](../../audit/automotive-eleventh-review/standards.md) remain open.
+
 ## Tenth independent review of standalone RODAS
 
-The [tenth review](../../audit/automotive-tenth-review/README.md) covers 927 claims. The [register](../../audit/automotive-tenth-review/findings.csv) tracks the 16 earlier findings and the [assessments](../../audit/automotive-tenth-review/assessments.csv) identify 24 open claims. Multicast discovery now runs alongside the original directed exchange. The active priorities are controller decisions and frame outcomes on CAN, FlexRay null frames, directed discovery, ACK timeout notifications and independently timed CAM position fixes. Seven [standards questions](../../audit/automotive-tenth-review/standards.md) remain open.
+The [tenth review](../../audit/automotive-tenth-review/README.md) covers 927 claims. The [register](../../audit/automotive-tenth-review/findings.csv) tracks the 16 earlier findings and the [assessments](../../audit/automotive-tenth-review/assessments.csv) identify 24 open claims. Multicast discovery now runs alongside the original directed exchange. The priorities identified then were controller decisions and frame outcomes on CAN, FlexRay null frames, directed discovery, ACK timeout notifications and independently timed CAM position fixes. Seven [standards questions](../../audit/automotive-tenth-review/standards.md) remain open.
 
 ## Ninth independent review of standalone RODAS
 
