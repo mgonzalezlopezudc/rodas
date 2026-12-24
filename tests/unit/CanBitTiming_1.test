@@ -170,6 +170,30 @@ CAN_CHECK(CanBitTiming::computeFcrc32(sampleBits) == 0x45607AEAU);
 }
 EV << "Stuffing and CRC OK\n";
 
+// The PHY needs an exact wire image even when it estimates the duration.
+// Reuse the output across formats to catch stale rate-switch or CRC fields.
+CanFrameBitstream wireImage;
+auto checkWire = [&](const CanFrameHeader& header, const std::vector<uint8_t>& payload) {
+    auto expected = CanBitTiming::buildFrameBitstream(header, payload);
+    for (auto mode : {CanStuffingMode::EXACT, CanStuffingMode::NONE, CanStuffingMode::AVERAGE, CanStuffingMode::WORST_CASE}) {
+        auto timing = CanBitTiming::computeFrameDuration(header, payload,
+            bps(500000), bps(2000000), bps(10000000), mode, true, &wireImage);
+        auto standalone = CanBitTiming::computeFrameDuration(header, payload,
+            bps(500000), bps(2000000), bps(10000000), mode, true);
+        CAN_CHECK(timing.duration == standalone.duration);
+        CAN_CHECK(timing.nominalBits == standalone.nominalBits && timing.dataBits == standalone.dataBits);
+        CAN_CHECK(wireImage.bits == expected.bits);
+        CAN_CHECK(wireImage.dataPhaseStart == expected.dataPhaseStart);
+        CAN_CHECK(wireImage.reservedBitIndex == expected.reservedBitIndex);
+        CAN_CHECK(wireImage.fdRateSwitch == expected.fdRateSwitch);
+        CAN_CHECK(wireImage.dynamicStuffBits == expected.dynamicStuffBits);
+        CAN_CHECK(wireImage.dynamicStuffBitsNominal == expected.dynamicStuffBitsNominal);
+        CAN_CHECK(wireImage.fixedStuffBits == expected.fixedStuffBits);
+        CAN_CHECK(wireImage.crc == expected.crc && wireImage.headerCrc == expected.headerCrc);
+        CAN_CHECK(wireImage.stuffCount == expected.stuffCount);
+    }
+};
+
 // 5. Frame duration formulas (NONE stuffing mode for exact analytical verification)
 {
     CanFrameHeader ccHdr;
@@ -177,6 +201,7 @@ EV << "Stuffing and CRC OK\n";
     ccHdr.setCanId(0x100);
     ccHdr.setPayloadLength(8);
     ccHdr.setDlc(8);
+    checkWire(ccHdr, {0, 0xff});
     auto dur = CanBitTiming::computeFrameDuration(ccHdr, std::vector<uint8_t>(8, 0xAA),
         bps(500000), bps(2000000), bps(10000000), CanStuffingMode::NONE);
     // 47 + 64 = 111 bits at 500 kbps = 222 us
@@ -191,6 +216,7 @@ EV << "Stuffing and CRC OK\n";
     fdHdr.setBrs(true);
     fdHdr.setPayloadLength(64);
     fdHdr.setDlc(15);
+    checkWire(fdHdr, std::vector<uint8_t>(65, 0xff));
     auto durBrs = CanBitTiming::computeFrameDuration(fdHdr, std::vector<uint8_t>(64, 0x55),
         bps(500000), bps(2000000), bps(10000000), CanStuffingMode::NONE);
     // FBFF BRS=1: 30 nom bits @ 500k + (1+4+512+4+21+7 = 549) data bits @ 2M
@@ -287,6 +313,12 @@ EV << "Stuffing and CRC OK\n";
     xlHdr.setXlf(true);
     xlHdr.setPayloadLength(2048);
     xlHdr.setDlc(2047);
+    checkWire(xlHdr, std::vector<uint8_t>(2048, 0));
+    CanFrameHeader remote;
+    remote.setFrameFormat(CAN_CBFF);
+    remote.setRtr(true);
+    remote.setDlc(8);
+    checkWire(remote, {0xff});
     auto durXl = CanBitTiming::computeFrameDuration(xlHdr, std::vector<uint8_t>(2048, 0x33),
         bps(500000), bps(2000000), bps(10000000), CanStuffingMode::NONE);
     // XL: 34 nominal bits and 16499 raw + 1649 fixed data-rate bits.
