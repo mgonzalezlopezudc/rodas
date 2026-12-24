@@ -1,0 +1,19 @@
+set -eu
+out="$RUNNER_TEMP/headers"
+mkdir "$out"
+export CCACHE_PREFIX="$PWD/tests/compile-trial"
+mapfile -t selection < <(git ls-files 'tests/protocol/flexray/*.test' 'tests/protocol/can/*.test')
+for label in base pch; do
+    export CCACHE_DIR="$RUNNER_TEMP/cache-$label"
+    if [[ $label == pch ]]; then export USE_PCH=1; fi
+    for phase in cold warm changed; do
+        h=src/rodas/linklayer/flexray/FlexRayController.h
+        if [[ $phase == changed ]];then echo 'static_assert(true, "changed header");' >>"$h";fi
+        export STUDY="$RUNNER_TEMP/$label-$phase" TIMES="$out/$label-$phase.times" CCACHE_STATSLOG="$out/$label-$phase.stats"
+        mkdir "$STUDY"
+        files=("${selection[@]}")
+        if [[ $phase == changed ]];then files=(tests/protocol/flexray/FlexRay*.test);fi
+        python3 tests/performance.py measure "$out/$label-$phase.json" tests/run-extended --jobs 4 --profile "$out/$label-$phase.jsonl" --keep-going "${files[@]}" >"$out/$label-$phase.log" 2>&1 || { tail -25 "$out/$label-$phase.log";exit 1; }
+        git restore "$h"
+    done
+done
