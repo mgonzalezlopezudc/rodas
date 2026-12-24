@@ -57,6 +57,44 @@ def read_vectors(folder, cases=CASES, metrics=METRICS):
     return vectors
 
 
+def check_radio_delay(data, folder):
+    """Match the direct front-to-rear broadcast, excluding relayed copies."""
+    received, = data["Detailed", "rear.denm", "denmReceived"][0]
+    with (folder / "Detailed-#0.vec").open() as stream:
+        run = next(line.split()[1] for line in stream if line.startswith("run "))
+    modules = {}
+    packets = []
+    with (folder / "Detailed.elog").open() as stream:
+        header = next(stream).split()
+        assert header[0] == "SB" and header[header.index("rid") + 1] == run, "Detailed eventlog belongs to another run"
+        for line in stream:
+            if not (line.startswith("MC ") or (line.startswith("ES ") and " n DENM " in line)):
+                continue
+            fields = line.split()
+            entry = dict(zip(fields[1::2], fields[2::2], strict=True))
+            if fields[0] == "MC":
+                modules[entry["id"]] = modules.get(entry.get("pid"), ()) + (entry["n"],)
+            else:
+                packets.append(entry)
+
+    def endpoint(field, *path):
+        return [p for p in packets if modules[p[field]][-len(path):] == path]
+
+    origin, = endpoint("sm", "front", "denm")
+    direct, = [p for p in endpoint("sm", "front", "wlan", "radio")
+               if modules[p["am"]][-3:] == ("rear", "wlan", "radio")]
+    delivery, = endpoint("am", "rear", "denm")
+    # The signal has its own tree ID. Its encapsulated packet retains the DENM tree.
+    assert direct["c"].endswith("::WirelessSignal") and direct["l"] == "1272"
+    assert direct["etid"] == origin["tid"] == delivery["tid"], "Wrong DENM tree"
+    start, arrival = float(direct["st"]), float(direct["at"])
+    assert 0.81 <= float(origin["st"]) <= start < arrival < received
+    assert abs(float(delivery["at"]) - received) < 1e-12
+    # In this 6 Mb/s case the 152-byte frame takes 40 + 26 * 8 microseconds.
+    assert abs(received - arrival - 248e-6) < 1e-12, "Unexpected Detailed frame duration"
+    print(f"Direct radio transmission start to rear DENM receipt (ms) {(received - start) * 1000:.6f}")
+
+
 def check_stale(data, folder):
     log = folder / "Stale.log"
     if not log.exists() or ("Stale", "middle.cam", "camPositionSampled") not in data:
@@ -226,7 +264,9 @@ if __name__ == "__main__":
             command = ["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", case, "-r", "0",
                        "--result-dir=" + str(args.results)]
             if case == "Detailed":
-                command.append("--*.rear.denm.denmReceived.result-recording-modes=+vector(packetBytes)")
+                command += ["--*.rear.denm.denmReceived.result-recording-modes=+vector(packetBytes)",
+                            "--record-eventlog=true", "--eventlog-recording-intervals=0.809..0.900",
+                            "--eventlog-file=" + str(args.results / "Detailed.elog")]
             if case in ("Stale", "Arbitration"):
                 if case == "Stale":
                     command.append("--*.middle.cam.camPositionSampled.result-recording-modes=vector")
@@ -240,6 +280,7 @@ if __name__ == "__main__":
                 subprocess.run(command, check=True)
     data = read_vectors(args.results)
     check(data)
+    check_radio_delay(data, args.results)
     check_stale(data, args.results)
     check_cancellation(args.results / "cancel-timed", args.reuse)
     if args.plot:

@@ -17,10 +17,13 @@ class MobilitySession : public SumoSession {
   public:
     int step = 0;
     bool highSpeed;
+    std::shared_ptr<bool> closed;
 
-    explicit MobilitySession(bool highSpeed) : highSpeed(highSpeed) {}
+    MobilitySession(bool highSpeed, const std::shared_ptr<bool>& closed) : highSpeed(highSpeed), closed(closed) {}
+    // Both real backends close on destruction, including error-path resets.
+    ~MobilitySession() override { close(); }
     Clock open(const Options&) override { return {0, 0.1}; }
-    void close() noexcept override {}
+    void close() noexcept override { *closed = true; }
     void setSpeed(const std::string&, std::optional<double>) override { throw cRuntimeError("Unexpected speed command"); }
     std::string getTrafficLightState(const std::string&) override { throw cRuntimeError("Unexpected traffic light query"); }
     SumoObservation advance(bool) override {
@@ -46,9 +49,10 @@ class MobilitySession : public SumoSession {
 
 class MobilityManager : public inet::SumoScenarioManager {
     bool rejected = false;
+    std::shared_ptr<bool> closed = std::make_shared<bool>(false);
 
     std::unique_ptr<SumoSession> createSession() const override {
-        return std::make_unique<MobilitySession>(par("testCase").stdstringValue() == "highSpeed");
+        return std::make_unique<MobilitySession>(par("testCase").stdstringValue() == "highSpeed", closed);
     }
     void handleMessage(cMessage *message) override {
         try {
@@ -71,12 +75,15 @@ class MobilityManager : public inet::SumoScenarioManager {
                 auto first = check_and_cast<inet::SumoMobility *>(getParentModule()->getSubmodule("first"));
                 ASSERT(first->getCurrentPosition() == Coord(21, 10, 0));
             }
+            if (session || !*closed)
+                throw cRuntimeError("Rejected SUMO step left the test session open");
             ASSERT(session == nullptr);
             rejected = true;
         }
     }
     void finish() override {
-        ASSERT(rejected == (par("testCase").stdstringValue() != "normal"));
+        if (rejected != (par("testCase").stdstringValue() != "normal"))
+            throw cRuntimeError("Unexpected SUMO step rejection count");
         inet::SumoScenarioManager::finish();
     }
 };
