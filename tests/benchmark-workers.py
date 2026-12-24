@@ -8,24 +8,22 @@ import subprocess
 import sys
 import time
 
-output = Path(sys.argv[1]).resolve()
-output.mkdir(parents=True)
-files = subprocess.check_output(["git", "ls-files", "-z", "tests/*.test"]).decode().split("\0")[:-1]
-if not files:
-    raise ValueError("No fixtures selected")
-reference = None
+
+def cache_misses():
+    stats = subprocess.check_output(["ccache", "--print-stats"], text=True)
+    return int(dict(line.split() for line in stats.splitlines())["cache_miss"])
 
 
-def measure(label, jobs, exclude=False, profile=False):
-    global reference
+def measure(output, files, reference, label, jobs, exclude=False, profile=False):
     command = ["tests/run-test", "--jobs", str(jobs), "--keep-going"]
     if profile:
         command.extend(["--profile", str(output / f"{label}.jsonl")])
     env = os.environ.copy()
+    env.pop("OMNETPP_NED_PACKAGE_EXCLUSIONS", None)
     if exclude:
         env["OMNETPP_NED_PACKAGE_EXCLUSIONS"] = "inet.examples;inet.showcases;inet.tutorials"
     log = output / f"{label}.log"
-    subprocess.run(["ccache", "--zero-stats"], check=True)
+    misses = cache_misses()
     peak = 0
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
@@ -50,23 +48,31 @@ def measure(label, jobs, exclude=False, profile=False):
         raise ValueError(f"Failed, missing or skipped fixture in {log}")
     counts = sorted((part.splitlines()[0], re.findall(r"^Verified (\d+) run", part, re.M))
                     for part in re.split("^--- ", text, flags=re.M)[1:])
-    if reference is None:
-        reference = counts
-    elif reference != counts:
+    if reference is not None and reference != counts:
         raise ValueError(f"Different run counts in {log}")
-    stats = dict(line.split() for line in subprocess.check_output(["ccache", "--print-stats"], text=True).splitlines())
     result = dict(label=label, jobs=jobs, elapsed_s=elapsed, cpu_s=cpu, peak_sum_rss_kib=peak,
-                  cache_misses=int(stats["cache_miss"]), fixtures=len(files))
+                  cache_misses=cache_misses() - misses, fixtures=len(files))
     print(json.dumps(result), flush=True)
     with (output / "trials.jsonl").open("a") as out:
         print(json.dumps(result), file=out)
+    return counts
 
 
-print(os.environ["MODE"], os.cpu_count(), flush=True)
-measure("warmup", 2)
-measure("normal", 2, profile=True)
-measure("exclude", 2, exclude=True, profile=True)
-for repeat, order in enumerate(((2, 4, 8), (4, 8, 2), (8, 2, 4)), 1):
-    for jobs in order:
-        measure(f"round{repeat}-{jobs}", jobs)
-    measure(f"limited{repeat}", 2, exclude=True)
+def main():
+    output = Path(sys.argv[1]).resolve()
+    output.mkdir(parents=True)
+    files = subprocess.check_output(["git", "ls-files", "-z", "tests/*.test"]).decode().split("\0")[:-1]
+    if not files:
+        raise ValueError("No fixtures selected")
+    print(os.environ["MODE"], os.cpu_count(), flush=True)
+    reference = measure(output, files, None, "warmup", 2)
+    measure(output, files, reference, "normal", 2, profile=True)
+    measure(output, files, reference, "exclude", 2, exclude=True, profile=True)
+    for repeat, order in enumerate(((2, 4, 8), (4, 8, 2), (8, 2, 4)), 1):
+        for jobs in order:
+            measure(output, files, reference, f"round{repeat}-{jobs}", jobs)
+        measure(output, files, reference, f"limited{repeat}", 2, exclude=True)
+
+
+if __name__ == "__main__":
+    main()

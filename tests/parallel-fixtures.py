@@ -27,7 +27,8 @@ def main():
     if not args.profile and not args.keep_going and (args.jobs == 1 or len(args.files) == 1):
         os.execv(runner, [runner, *args.files])
 
-    profile = args.profile.open("w") if args.profile else None
+    if args.profile and args.profile.exists():
+        parser.error(f"profile already exists: {args.profile}")
     pending = iter(args.files)
     failed = threading.Event()
     lock = threading.Lock()
@@ -64,12 +65,10 @@ def main():
                     sys.stdout.flush()
 
     workers = min(args.jobs, len(args.files))
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with (args.profile.open("x") if args.profile else nullcontext()) as profile, ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(worker) for _ in range(workers)]
         for future in futures:
             future.result()
-    if profile:
-        profile.close()
     return int(failed.is_set())
 
 

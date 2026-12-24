@@ -1,5 +1,6 @@
 """Exercise the real native runner with small stand-ins for the OMNeT++ tools."""
 
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -122,3 +123,34 @@ fi
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("Verified 2 run(s)", result.stdout)
         self.assertEqual(self.invoke("--runs", "3..2", "range.test").returncode, 2)
+
+    def test_profile_keeps_failed_and_successful_results_separate(self):
+        profile = self.directory / "profile.jsonl"
+        result = self.invoke("--jobs", "2", "--keep-going", "--profile", str(profile), "plain.test", "fail.test")
+        self.assertEqual(result.returncode, 1, result.stdout)
+        rows = [json.loads(line) for line in profile.read_text().splitlines()]
+        self.assertCountEqual([(row["fixture"], row["exit"]) for row in rows],
+                              [("plain.test", 0), ("fail.test", 1)])
+        for row in rows:
+            self.assertGreaterEqual(row["elapsed_s"], row["generate_s"] + row["build_s"])
+            self.assertNotIn("startup_s", row)
+        self.assertIn("diagnostic for fail.test", result.stdout)
+
+    def test_profile_preserves_simulator_output_and_status(self):
+        (self.directory / "bin").mkdir()
+        self.tool("bin/rodas", 'cat "$1"\nexit "$2"\n')
+        output = self.directory / "output"
+        timing = self.directory / "timing"
+        env = dict(os.environ, RODAS_ROOT=str(self.directory), RODAS_TIMING=str(timing))
+        start = b"Running simulation...\n"
+        complete = start + b"Calling finish() at end of Run #0...\n"
+        for data, status in [(complete * 2, 0), (complete + start + b"failure", 7)]:
+            output.write_bytes(data)
+            result = subprocess.run([ROOT / "tests/profile-simulator", output, str(status)], env=env,
+                                    stdout=subprocess.PIPE, timeout=10)
+            self.assertEqual(result.stdout, data)
+            self.assertEqual(result.returncode, status)
+        success, interrupted = map(json.loads, timing.read_text().splitlines())
+        self.assertEqual(success["finished_runs"], 2)
+        self.assertGreaterEqual(success["simulation_s"], 0)
+        self.assertIsNone(interrupted["simulation_s"])
