@@ -6,25 +6,38 @@ crosses it. Verify the configured body and cabin and an unmapped vehicle.
 #include <cmath>
 
 #include "rodas/environment/sumo/SumoPhysicalEnvironment.h"
-#include "inet/physicallayer/wireless/common/contract/packetlevel/IObstacleLoss.h"
+#include "inet/physicallayer/wireless/common/contract/packetlevel/ITracingObstacleLoss.h"
 
 using namespace inet;
 using namespace inet::physicalenvironment;
 
 namespace SumoVehicleGeometry {
 
-class GeometryProbe : public cSimpleModule
+using physicallayer::ITracingObstacleLoss;
+
+class GeometryProbe : public cSimpleModule, public cListener
 {
+    std::vector<std::pair<const IPhysicalObject *, double>> penetrations;
+
+    void receiveSignal(cComponent *, simsignal_t, cObject *object, cObject *) override {
+        auto event = check_and_cast<ITracingObstacleLoss::ObstaclePenetratedEvent *>(object);
+        penetrations.emplace_back(event->object, event->loss);
+    }
+
     void initialize() override {
         for (int time : {50, 550, 2250})
             scheduleAt(SimTime(time, SIMTIME_MS), new cMessage("check"));
     }
     void handleMessage(cMessage *message) override {
         delete message;
-        auto loss = check_and_cast<physicallayer::IObstacleLoss *>(getParentModule()->getModuleByPath(".radioMedium.obstacleLoss"));
+        auto module = getParentModule()->getModuleByPath(".radioMedium.obstacleLoss");
+        auto loss = check_and_cast<ITracingObstacleLoss *>(module);
+        penetrations.clear();
+        module->subscribe(ITracingObstacleLoss::obstaclePenetratedSignal, this);
         double factor = loss->computeObstacleLoss(Hz(5.9e9), Coord(-10, -5, 2), Coord(-10, 5, 2));
+        module->unsubscribe(ITracingObstacleLoss::obstaclePenetratedSignal, this);
         if (simTime() != SimTime(550, SIMTIME_MS)) {
-            if (factor != 1)
+            if (factor != 1 || !penetrations.empty())
                 throw cRuntimeError("A clear path is obstructed");
             if (simTime() > 2)
                 EV_INFO << "Vehicle geometry checked" << endl;
@@ -39,8 +52,10 @@ class GeometryProbe : public cSimpleModule
             std::string name = object->getName();
             auto size = object->getShape()->computeBoundingBoxSize();
             if (name == "inside-body") {
+                if (penetrations.size() != 1 || penetrations.front().first != object || penetrations.front().second != factor)
+                    throw cRuntimeError("Expected the truck body alone to account for the link loss");
                 configured = size.distance(Coord(10, 2.5, 3)) < 1e-6;
-                if (object->getPosition().distance(Coord(-11.8, 0, 1.5)) > 1e-6)
+                if (!(object->getPosition().distance(Coord(-11.8, 0, 1.5)) < 1e-6))
                     throw cRuntimeError("Configured body position is incorrect");
             }
             if (name == "inside-cabin")

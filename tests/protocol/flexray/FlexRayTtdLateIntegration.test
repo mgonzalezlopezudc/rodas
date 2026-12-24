@@ -4,6 +4,7 @@ initialize the schedule. The later check rejects a second identity outside
 the accepted startup range, then integrates after two valid double cycles.
 
 %includes:
+#include <set>
 #include "FlexRayTestSupport.h"
 
 %global:
@@ -13,6 +14,20 @@ using namespace inet::protocoltest;
 
 Define_ProtocolTestProgram()
 {
+    struct StartupObserver : cListener {
+        using Identity = std::tuple<int, int, int>;
+        std::multiset<Identity> measured, eligible;
+        void receiveSignal(cComponent *, simsignal_t signal, intval_t value, cObject *details) override {
+            auto *identity = check_and_cast<FlexRaySyncMeasurement *>(details);
+            if (signal == cComponent::registerSignal("syncMeasured"))
+                measured.emplace(identity->frameId, identity->channel, identity->cycle);
+            else if (value == 1)
+                eligible.emplace(identity->frameId, identity->channel, identity->cycle);
+            else
+                throw cRuntimeError("Unexpected ineligible startup copy in cycles 2 and 3");
+        }
+    };
+    auto observer = std::make_shared<StartupObserver>();
     return ProtocolTest("flexray_ttd_late_integration")
         .meanwhile(exactlyTimes(0, on("node[1].flexray.controller").signal("controllerState").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time < SimTime(60100, SIMTIME_US); }).within(0.0601)))
@@ -42,6 +57,10 @@ Define_ProtocolTestProgram()
         .act(action().at(5104e-6).run<FlexRayPhy>("node[0].flexray.phyB",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 1, 1, true, true, true, false, false, false, -1, false, 4); }))
         .once(on("node[1].flexray.controller").signal("controllerState").filterValue(16).within(0.00005))
+        .act(action().at(0.0101).run<FlexRayController>("node[1].flexray.controller", [observer](FlexRayController& cc) {
+            cc.subscribe("syncMeasured", observer.get());
+            cc.subscribe("startupIdentityEligible", observer.get());
+        }))
         .act(action().at(10104e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 2, 0, true, true, true, false, false, false, -1, false, 4); }))
         .act(action().at(10104e-6).run<FlexRayPhy>("node[0].flexray.phyB",
@@ -50,6 +69,13 @@ Define_ProtocolTestProgram()
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 3, 0, true, true, true, false, false, false, -1, false, 4); }))
         .act(action().at(15104e-6).run<FlexRayPhy>("node[0].flexray.phyB",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 3, 1, true, true, true, false, false, false, -1, false, 4); }))
+        .act(action().at(0.0201).run<FlexRayController>("node[1].flexray.controller", [observer](FlexRayController& cc) {
+            cc.unsubscribe("syncMeasured", observer.get());
+            cc.unsubscribe("startupIdentityEligible", observer.get());
+            const std::multiset<StartupObserver::Identity> expected = {{1, 0, 2}, {1, 1, 2}, {1, 0, 3}, {1, 1, 3}};
+            if (observer->measured != expected || observer->eligible != expected)
+                throw cRuntimeError("Expected measured and eligible ID 1 on A and B in cycles 2 and 3");
+        }))
         .act(action().at(20104e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 4, 0, true, true, true, false, false, false, -1, false, 4); }))
         .act(action().at(20104e-6).run<FlexRayPhy>("node[0].flexray.phyB",
