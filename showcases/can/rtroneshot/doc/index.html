@@ -295,11 +295,11 @@
 <p>Classical CAN provides two complementary mechanisms for managing sensor traffic
 and real-time freshness:</p>
 <ol class="arabic simple">
-<li><p><strong>Remote Transmission Requests (``RTR = 1``)</strong>: a master ECU requests a
+<li><p><strong>Remote Transmission Requests</strong> (<code class="docutils literal notranslate"><span class="pre">RTR</span> <span class="pre">=</span> <span class="pre">1</span></code>): a master ECU requests a
 specific CAN ID on demand, and the owning sensor ECU replies automatically
 with a data frame (<code class="docutils literal notranslate"><span class="pre">autoReplyRtr</span> <span class="pre">=</span> <span class="pre">true</span></code>), avoiding continuous periodic
 bus load when readings are only needed occasionally.</p></li>
-<li><p><strong>MAC One-Shot Mode (``oneShotMode = true``)</strong>: a transmission error
+<li><p><strong>MAC One-Shot Mode</strong> (<code class="docutils literal notranslate"><span class="pre">oneShotMode</span> <span class="pre">=</span> <span class="pre">true</span></code>): a transmission error
 exhausts the retry limit. A pending frame that loses arbitration still
 participates in the next arbitration.</p></li>
 </ol>

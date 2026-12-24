@@ -633,14 +633,14 @@ configure <code class="docutils literal notranslate"><span class="pre">Ieee80211
 <span id="ug-sec-itsg5-dcc"></span><h2>Configuring Decentralized Congestion Control (DCC)<a class="headerlink" href="#configuring-decentralized-congestion-control-dcc" title="Link to this heading">¶</a></h2>
 <p>All three DCC layers can be toggled and observed independently:</p>
 <ol class="arabic simple">
-<li><p><strong>Access-layer admission (:ned:`ItsG5Dcc`)</strong>: Enabled by default
+<li><p><strong>Access-layer admission</strong> (<code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code>): Enabled by default
 (<code class="docutils literal notranslate"><span class="pre">wlan.dccEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>). Enforces the 4 ms per-exchange cap, 30 ms
 rolling 1 s airtime budget, and ETSI EN 303 797 off-time curve.</p></li>
-<li><p><strong>Network-layer global CBR (:ned:`GeoNetworking`)</strong>: Enabled by default
+<li><p><strong>Network-layer global CBR</strong> (<code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code>): Enabled by default
 (<code class="docutils literal notranslate"><span class="pre">globalCongestionEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>). Computes <code class="docutils literal notranslate"><span class="pre">globalChannelBusyRatio</span></code>
 from 1-hop neighbor reports, which <code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code> prefers over local CBR
 when available.</p></li>
-<li><p><strong>Facilities CAM feedback (:ned:`CamService`)</strong>: Enabled by setting
+<li><p><strong>Facilities CAM feedback</strong> (<code class="docutils literal notranslate"><span class="pre">CamService</span></code>): Enabled by setting
 <code class="docutils literal notranslate"><span class="pre">camCongestionFeedbackEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code> on <code class="docutils literal notranslate"><span class="pre">ItsStation</span></code>. Scales the
 minimum CAM interval linearly from <code class="docutils literal notranslate"><span class="pre">dccMinimumInterval</span></code> (default
 <code class="docutils literal notranslate"><span class="pre">100ms</span></code>) at CBR ≤ 0.62 up to 1 s at CBR 1.0.</p></li>

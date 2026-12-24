@@ -335,9 +335,9 @@ signaling cancels external electromagnetic noise because interference induces
 nearly identical voltages on both wires while the receiver reads only their
 difference <span class="math notranslate nohighlight">\(V_{\text{diff}} = V_{\text{CAN\_H}} - V_{\text{CAN\_L}}\)</span>:</p>
 <ul class="simple">
-<li><p><strong>Recessive bit (logic ``1``)</strong>: Transceivers release the bus; resistors hold
+<li><p><strong>Recessive bit</strong> (logic <code class="docutils literal notranslate"><span class="pre">1</span></code>): Transceivers release the bus; resistors hold
 <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> together (<span class="math notranslate nohighlight">\(V_{\text{diff}} \approx 0\text{ V}\)</span>).</p></li>
-<li><p><strong>Dominant bit (logic ``0``)</strong>: Any transceiver actively drives <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code>
+<li><p><strong>Dominant bit</strong> (logic <code class="docutils literal notranslate"><span class="pre">0</span></code>): Any transceiver actively drives <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code>
 high (~3.5 V) and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> low (~1.5 V), creating
 <span class="math notranslate nohighlight">\(V_{\text{diff}} \approx 2\text{ V}\)</span>.</p></li>
 </ul>
@@ -579,8 +579,8 @@ in <code class="docutils literal notranslate"><span class="pre">omnetpp.ini</spa
 and <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> compare exact MSB-first on-wire arbitration bit sequences,
 where dominant <code class="docutils literal notranslate"><span class="pre">0</span></code> beats recessive <code class="docutils literal notranslate"><span class="pre">1</span></code>. For the exact same 11-bit base
 identifier, wire-level control bits produce the deterministic precedence order:
-<strong>Classical Data &gt; CAN FD &gt; CAN XL &gt; Classical Remote (``RTR``) &gt; Extended ID
-(``IDE = 1``)</strong>.</p>
+Classical Data &gt; CAN FD &gt; CAN XL &gt; Classical Remote (<code class="docutils literal notranslate"><span class="pre">RTR</span></code>) &gt; Extended ID
+(<code class="docutils literal notranslate"><span class="pre">IDE</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p>
 <p><strong>Non-preemptive blocking and real-time Response-Time Analysis (RTA)</strong>: Once
 any ECU wins arbitration and enters its data phase, transmission is
 <strong>non-preemptive</strong> — even if an urgent Brake frame arrives 1 µs later, it must
@@ -668,8 +668,8 @@ driving an <strong>Error Flag</strong> onto the bus so no node accepts bad data.
 creates an obvious hazard: what if a single broken transceiver constantly
 misreads the wire and blasts Error Flags forever?</p>
 <p>ISO 11898-1 solves this through <strong>Fault Confinement</strong> (Clause 8.1.4). Every
-<code class="docutils literal notranslate"><span class="pre">CanMac</span></code> maintains a <strong>Transmit Error Counter (``TEC``)</strong> and <strong>Receive
-Error Counter (``REC``)</strong> with asymmetric weights (<strong>+8</strong> on TX error vs <strong>−1</strong>
+<code class="docutils literal notranslate"><span class="pre">CanMac</span></code> maintains a <strong>Transmit Error Counter</strong> (<code class="docutils literal notranslate"><span class="pre">TEC</span></code>) and <strong>Receive
+Error Counter</strong> (<code class="docutils literal notranslate"><span class="pre">REC</span></code>) with asymmetric weights (<strong>+8</strong> on TX error vs <strong>−1</strong>
 on TX success; <strong>+1</strong> on RX error vs <strong>−1</strong> on RX success). A node with a
 persistent local fault rapidly climbs from <strong>Error Active</strong> to <strong>Error
 Passive</strong> (where its passive recessive flags can no longer disrupt healthy
@@ -729,9 +729,9 @@ Multi-Frame transfer with Flow Control pacing (B).</span><a class="headerlink" h
 firmware image (Panel B above). The sender transmits a <strong>First Frame (FF)</strong>
 declaring the total byte length and starts its <code class="docutils literal notranslate"><span class="pre">N_Bs</span></code> timer. The receiver
 replies with a <strong>Flow Control (FC)</strong> frame specifying Flow Status
-(<code class="docutils literal notranslate"><span class="pre">CTS</span></code> = Clear-to-Send, <code class="docutils literal notranslate"><span class="pre">WAIT</span></code>, or <code class="docutils literal notranslate"><span class="pre">OVFLW</span></code>), <strong>Block Size (``BS``)</strong>
+(<code class="docutils literal notranslate"><span class="pre">CTS</span></code> = Clear-to-Send, <code class="docutils literal notranslate"><span class="pre">WAIT</span></code>, or <code class="docutils literal notranslate"><span class="pre">OVFLW</span></code>), <strong>Block Size</strong> (<code class="docutils literal notranslate"><span class="pre">BS</span></code>)
 (how many frames may arrive before the next FC), and <strong>Minimum Separation
-Time (``STmin``)</strong> so a fast tester cannot overrun a small ECU’s RAM buffer.
+Time</strong> (<code class="docutils literal notranslate"><span class="pre">STmin</span></code>) so a fast tester cannot overrun a small ECU’s RAM buffer.
 The sender then paces <strong>Consecutive Frames (CF)</strong> with wrapping 4-bit
 sequence numbers <code class="docutils literal notranslate"><span class="pre">0..15</span></code> while the receiver guards against lost frames with
 its <code class="docutils literal notranslate"><span class="pre">N_Cr</span></code> timeout.</p></li>

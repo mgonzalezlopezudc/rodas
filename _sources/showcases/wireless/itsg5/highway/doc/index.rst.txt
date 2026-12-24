@@ -193,18 +193,18 @@ from reaching vehicles west of the overpass directly, GeoNetworking routes each
 DENM across multiple westbound and eastbound hops. For repetition
 ``geonw.seq_num = 5`` emitted at ``t = 4.250000 s``:
 
-1. **Hop 1 (``t = 4.250104 s``, RHL 10)**: ``hazardRsu`` (``0a:aa:00:00:00:02``)
+1. **Hop 1** (``t = 4.250104 s``, RHL 10): ``hazardRsu`` (``0a:aa:00:00:00:02``)
    transmits Contention-Based/greedy unicast to ``vehicle[9]`` (``wb_sedan0``,
    ``0a:aa:00:00:00:0c``).
-2. **Hop 2 (``t = 4.250415 s``, RHL 9)**: ``vehicle[9]`` forwards unicast to
+2. **Hop 2** (``t = 4.250415 s``, RHL 9): ``vehicle[9]`` forwards unicast to
    ``vehicle[8]`` (``wb_patrol0``, ``0a:aa:00:00:00:0b``).
-3. **Hop 3 (``t = 4.250856 s``, RHL 8)**: ``vehicle[8]``, now inside the target
+3. **Hop 3** (``t = 4.250856 s``, RHL 8): ``vehicle[8]``, now inside the target
    rectangle, delivers the DENM to its local ``denm`` service and rebroadcasts
    inside the GeoBroadcast area.
-4. **Hop 4 (``t = 4.264486 s``, RHL 7)**: Eastbound platoon leader ``vehicle[1]``
+4. **Hop 4** (``t = 4.264486 s``, RHL 7): Eastbound platoon leader ``vehicle[1]``
    (``eb_platoon0``) receives and rebroadcasts downstream across the westbound
    lanes and bridge piers.
-5. **Hop 5 (``t = 4.264806 .. 4.265564 s``, RHL 6 → 5)**: ``vehicle[3]``,
+5. **Hop 5** (``t = 4.264806 .. 4.265564 s``, RHL 6 → 5): ``vehicle[3]``,
    ``vehicle[2]``, ``vehicle[4]``, and ``vehicle[10]`` deliver and re-disseminate
    inside the rectangle. Meanwhile, out-of-area ``vehicle[7]`` (``ramp0``) and
    ``rampRsu`` drop forwarding with ``FORWARDING_DISABLED``.

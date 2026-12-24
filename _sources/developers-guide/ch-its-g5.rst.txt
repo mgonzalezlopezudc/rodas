@@ -109,7 +109,7 @@ Both profiles share :cpp:`Ieee80211MgmtOcb` (which sets
   - :cpp:`ItsG5RadioEnvironmentMeasurement`: samples 100 ms radio busy/TX
     states quantized to whole percentages.
 
-**DCC admission (:cpp:`ItsG5Dcc`)**: implements
+**DCC admission** (:cpp:`ItsG5Dcc`): implements
 :cpp:`IDataTransmissionAdmission` (``isAvailable()``, ``canEverAdmit()``,
 ``getEarliestStart()``), which :cpp:`Hcf` queries before starting a channel
 access exchange. :cpp:`ItsG5Dcc` subscribes to ``transmissionEndedSignal`` (to

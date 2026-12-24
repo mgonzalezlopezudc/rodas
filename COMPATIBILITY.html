@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Automotive and Vehicular Communications" href="users-guide/ch-automotive-overview.html"><link rel="prev" title="RODAS – Automotive Network Simulator" href="README.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>RODAS with stock INET - RODAS documentation</title>
+        <title>Choosing an INET build for RODAS - RODAS documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -288,11 +288,27 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="rodas-with-stock-inet">
-<h1>RODAS with stock INET<a class="headerlink" href="#rodas-with-stock-inet" title="Link to this heading">¶</a></h1>
-<p>RODAS builds <code class="docutils literal notranslate"><span class="pre">libRODAS</span></code> separately. Use the same built INET tree for compilation and simulation. The launcher loads INET via its own runner and adds the RODAS library, images and NED folders. The <a class="reference internal" href="README.html#build-on-linux"><span class="std std-ref">build instructions</span></a> assume Linux, OMNeT++ 6.5.0 and INET 4.8.0. The SUMO build requires both C++ client libraries even for a run that uses no live traffic.</p>
-<section id="choosing-a-configuration">
-<h2>Choosing a configuration<a class="headerlink" href="#choosing-a-configuration" title="Link to this heading">¶</a></h2>
+          <section id="choosing-an-inet-build-for-rodas">
+<h1>Choosing an INET build for RODAS<a class="headerlink" href="#choosing-an-inet-build-for-rodas" title="Link to this heading">¶</a></h1>
+<p>RODAS builds a separate library for each framework. Use the same built INET tree for compilation and simulation. The launcher loads INET via its own runner and adds the RODAS library, images and NED folders. The <a class="reference internal" href="README.html#build-on-linux"><span class="std std-ref">build instructions</span></a> assume Linux, OMNeT++ 6.5.0 and INET 4.8.0. The SUMO build requires both C++ client libraries even for a run that uses no live traffic.</p>
+<section id="extended-framework">
+<h2>Extended framework<a class="headerlink" href="#extended-framework" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="README.html#extended-framework"><span class="std std-ref">extended build</span></a> uses INET base <code class="docutils literal notranslate"><span class="pre">413f502e0d</span></code> with 55 modified and eight new framework files selected from <code class="docutils literal notranslate"><span class="pre">9f3774cc43</span></code>. This predates INET 4.8.0. The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/_scripts/prepare-inet">preparation script</a> leaves the automotive modules, visualizers and protocol tests in RODAS. The original framework changes conflict with the newer 4.8 MAC and radio implementation.</p>
+<p>After importing those files, the script applies the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/_scripts/inet-wireless.patch">wireless patch</a>. The expected staged tree is <code class="docutils literal notranslate"><span class="pre">a89dc9f21ee31a6dc6c08a23764506a74545fb8c</span></code>. Stock INET is unaffected.</p>
+<ul class="simple">
+<li><p>OFDM receive-start delays are 20, 40 and 80 µs at 20, 10 and 5 MHz respectively. This changes automatic ACK, Block ACK and CTS deadlines when the response uses that mode.</p></li>
+<li><p>NGV now includes complete padding octets in the physical layer service data unit (PSDU). The simulator tracks their count in packet metadata so the receiver can strip them. SIGNAL bytes alone recover the filled length but cannot distinguish those octets from payload. This packet-level convention does not implement aggregate framing.</p></li>
+<li><p>A packet-level NGV receiver reports a failed NGV-SIG CRC after a valid legacy rate and parity check via <code class="docutils literal notranslate"><span class="pre">ngvSignalCrcFormatViolation</span></code> at reception end. Generic mode mismatches alone do not trigger this indication.</p></li>
+<li><p>A passive wire junction removes records whose finish time has passed. An update at the exact finish time can still identify the forwarded transmission.</p></li>
+<li><p>Profile 1 selects the OCB station mode and the framework’s 10 MHz descriptors. The MAC filters received frames and applies OCB contention rules. HCF presents each proposed data exchange to DCC before transmission and honors deadlines.</p></li>
+<li><p>Profile 2 selects the <code class="docutils literal notranslate"><span class="pre">bd</span></code> mode and ITS-G5 rate selection. The radio handles NGV headers and legacy transmissions, including legacy RTS protection for a legacy data request.</p></li>
+<li><p>When any radio reports discontinuous mobility, the medium bypasses the neighbor cache for recipient selection. This avoids missing a receiver after a SUMO position step and can cost more on large networks.</p></li>
+<li><p>OSG support is enabled in the dependency. The RODAS build links its SUMO scene visualizers when this feature is present.</p></li>
+</ul>
+<p>The two libraries share framework types. RODAS excludes its fallback NGV definitions, deadline tag and admission signal when INET provides them. Use a single framework checkout for the simulator, protocol test library and probes.</p>
+</section>
+<section id="stock-inet-4-8-0">
+<span id="stock-inet-480"></span><h2>Stock INET 4.8.0<a class="headerlink" href="#stock-inet-4-8-0" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -308,7 +324,7 @@
 <td><p>Use <code class="docutils literal notranslate"><span class="pre">ItsG5Interface</span></code> on a fixed 5.9 GHz channel. The management module selects INET’s independent data path with a wildcard BSSID and no association. The original branch’s separate OCB mode, receive filtering and TXOP changes are absent. Do not infer equivalent behavior for foreign BSS traffic or channel contention.</p></td>
 </tr>
 <tr class="row-even"><td><p>Channel width</p></td>
-<td><p>The RODAS scalar transmitter model emits a 10 MHz signal. Stock 802.11p mode descriptors still report 20 MHz. A generic INET interface needs the same analog model to reproduce the signal width. The profile 1 fixture sets it for the generic LLC control.</p></td>
+<td><p>The RODAS scalar transmitter model emits a 10 MHz signal. Stock 802.11p mode descriptors still report 20 MHz. A generic INET interface needs the same analog model to reproduce the signal width. The profile 1 fixture and shared Wi-Fi test configuration select it for generic interfaces.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Congestion control</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ItsG5Hcf</span></code> gates contention on channel measurements and checks the off-time again on a grant. Stock HCF does not expose the projected exchange at this point. The adapter cannot enforce the 4 ms data cap or reserve the 30 ms sliding-window budget for an upcoming exchange. Avoid using these runs to validate airtime limits or retry timing.</p></td>
@@ -323,7 +339,7 @@
 <td><p>RODAS supplies automotive canvas visualizers and two extended integrated canvas types. Stock visualizers do not acquire automotive submodules. OSG code is excluded from compilation when INET has OSG disabled.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Tests and documents</p></td>
-<td><p>The original branch modified INET’s protocol tester, serializer fixtures and other shared test infrastructure. Those modifications are outside this repository. Historical plans, release fragments, feature migration tools and evidence refer to the integrated project.</p></td>
+<td><p>RODAS extends the stock protocol tester locally for named packet signals. The integrated branch’s shared serializer fixtures and feature registry remain outside this repository. The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/misc/featurestate/test_itsg5_upgrade.py">migration test</a> uses a reduced copy of the historical registry in a temporary project. Historical plans, release fragments, feature migration tools and evidence refer to the integrated project.</p></td>
 </tr>
 </tbody>
 </table>
@@ -331,7 +347,7 @@
 </section>
 <section id="moving-a-configuration">
 <h2>Moving a configuration<a class="headerlink" href="#moving-a-configuration" title="Link to this heading">¶</a></h2>
-<p>Change automotive NED names to <code class="docutils literal notranslate"><span class="pre">rodas.*</span></code>, for example <code class="docutils literal notranslate"><span class="pre">rodas.networklayer.geonetworking.GeoNetworking</span></code>. Keep framework names such as <code class="docutils literal notranslate"><span class="pre">inet.mobility.static.StationaryMobility</span></code>. C++ registrations retain their existing namespaces. Include RODAS headers under <code class="docutils literal notranslate"><span class="pre">rodas/</span></code> and import Python helpers from <code class="docutils literal notranslate"><span class="pre">rodas.automotive</span></code>. Run the simulation with <code class="docutils literal notranslate"><span class="pre">rodas</span></code> after sourcing the three environments.</p>
+<p>Change automotive NED names to <code class="docutils literal notranslate"><span class="pre">rodas.*</span></code>, for example <code class="docutils literal notranslate"><span class="pre">rodas.networklayer.geonetworking.GeoNetworking</span></code>. Keep framework names such as <code class="docutils literal notranslate"><span class="pre">inet.mobility.static.StationaryMobility</span></code>. C++ registrations retain their existing namespaces. Include RODAS headers under <code class="docutils literal notranslate"><span class="pre">rodas/</span></code> and import Python helpers from <code class="docutils literal notranslate"><span class="pre">rodas.automotive</span></code>. Run the simulation with <code class="docutils literal notranslate"><span class="pre">rodas</span></code> after <a class="reference internal" href="README.html#build-on-linux"><span class="std std-ref">activating RODAS</span></a>.</p>
 </section>
 <section id="extraction-and-verification">
 <h2>Extraction and verification<a class="headerlink" href="#extraction-and-verification" title="Link to this heading">¶</a></h2>
@@ -395,8 +411,9 @@
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">RODAS with stock INET</a><ul>
-<li><a class="reference internal" href="#choosing-a-configuration">Choosing a configuration</a></li>
+<li><a class="reference internal" href="#">Choosing an INET build for RODAS</a><ul>
+<li><a class="reference internal" href="#extended-framework">Extended framework</a></li>
+<li><a class="reference internal" href="#stock-inet-4-8-0">Stock INET 4.8.0</a></li>
 <li><a class="reference internal" href="#moving-a-configuration">Moving a configuration</a></li>
 <li><a class="reference internal" href="#extraction-and-verification">Extraction and verification</a></li>
 </ul>

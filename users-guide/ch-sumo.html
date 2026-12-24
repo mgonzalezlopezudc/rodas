@@ -338,11 +338,11 @@ lights advance together in fixed discrete steps <span class="math notranslate no
 <p>Synchronizing these two worlds cleanly requires solving four subtle engineering
 problems — all of which INET handles explicitly:</p>
 <ol class="arabic simple">
-<li><p><strong>Deterministic event ordering at step boundaries (Priority ``−1``)</strong>:
+<li><p><strong>Deterministic event ordering at step boundaries</strong> (Priority <code class="docutils literal notranslate"><span class="pre">−1</span></code>):
 Suppose a SUMO step and a periodic application broadcast are both scheduled
 at exactly <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">200.0</span> <span class="pre">ms</span></code>. Which one should run first? INET’s
-<code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> assigns its internal step timer <strong>OMNeT++
-scheduling priority ``−1``</strong>, strictly ahead of ordinary priority-<code class="docutils literal notranslate"><span class="pre">0</span></code>
+<code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> assigns its internal step timer OMNeT++
+scheduling priority <code class="docutils literal notranslate"><span class="pre">−1</span></code>, strictly ahead of ordinary priority-<code class="docutils literal notranslate"><span class="pre">0</span></code>
 network events. Consequently, a packet transmitted at <code class="docutils literal notranslate"><span class="pre">200.0</span> <span class="pre">ms</span></code> <em>always</em>
 uses the fresh <code class="docutils literal notranslate"><span class="pre">200.0</span> <span class="pre">ms</span></code> vehicle pose, never the stale <code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">ms</span></code> pose.</p></li>
 <li><p><strong>Zero-Order Hold (ZOH) poses and discontinuous motion</strong>: Between SUMO steps
@@ -359,7 +359,7 @@ packet at <code class="docutils literal notranslate"><span class="pre">t</span> 
 command is queued and submitted to SUMO at the end of the <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code> step
 (strictly requiring <code class="docutils literal notranslate"><span class="pre">requestedAt</span> <span class="pre">&lt;</span> <span class="pre">snapshot.time</span></code>), so SUMO’s physics
 engine integrates the deceleration during <code class="docutils literal notranslate"><span class="pre">[200</span> <span class="pre">ms,</span> <span class="pre">300</span> <span class="pre">ms]</span></code> and the
-slower speed first appears in the <strong>``300 ms``</strong> snapshot. (If an
+slower speed first appears in the <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">ms</span></code> snapshot. (If an
 application instead submits a request <em>inside</em> a <code class="docutils literal notranslate"><span class="pre">stepCompleted</span></code> listener
 at <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">&lt;</span> <span class="pre">200</span></code> is false, so it waits cleanly for the <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">ms</span></code>
 step — preventing zero-time feedback loops.)</p></li>
@@ -434,13 +434,13 @@ or just static road maps:</p>
 <code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkCanvasVisualizer</span></code> (2D) and
 <code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkOsgVisualizer</span></code> (3D) render a SUMO <code class="docutils literal notranslate"><span class="pre">.net.xml</span></code> road
 network directly in Qtenv without starting a traffic simulation.</p></li>
-<li><p><strong>Live TraCI backend (``backend = “traci”``)</strong>:
+<li><p><strong>Live TraCI backend</strong> (<code class="docutils literal notranslate"><span class="pre">backend</span> <span class="pre">=</span> <span class="pre">&quot;traci&quot;</span></code>):
 <code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> launches one headless <code class="docutils literal notranslate"><span class="pre">sumo</span></code> child process per
 OMNeT++ process and communicates over IPv4 loopback. On Linux, this requires
 the <code class="docutils literal notranslate"><span class="pre">sumo</span></code> executable, matching C++ headers, <code class="docutils literal notranslate"><span class="pre">libtracicpp</span></code>, and kernel
 support for <code class="docutils literal notranslate"><span class="pre">pidfd_open</span></code> / <code class="docutils literal notranslate"><span class="pre">pidfd_getfd</span></code> to verify the child’s TraCI
 listener securely before connecting.</p></li>
-<li><p><strong>Embedded libsumo backend (``backend = “embedded”``)</strong>:
+<li><p><strong>Embedded libsumo backend</strong> (<code class="docutils literal notranslate"><span class="pre">backend</span> <span class="pre">=</span> <span class="pre">&quot;embedded&quot;</span></code>):
 RODAS runs the traffic simulation in the OMNeT++ process through
 <code class="docutils literal notranslate"><span class="pre">libsumocpp</span></code>. This avoids launching a child process for each run.</p></li>
 </ol>

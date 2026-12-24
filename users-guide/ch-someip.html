@@ -495,7 +495,7 @@ exercise all five classic fault conditions cleanly:</p>
 an echo RPC, records <code class="docutils literal notranslate"><span class="pre">rpcRoundTripTime</span></code>, waits until the <code class="docutils literal notranslate"><span class="pre">ttlSeconds</span></code>
 offer expires (emitting <code class="docutils literal notranslate"><span class="pre">serviceAvailable</span> <span class="pre">=</span> <span class="pre">false</span></code>), and automatically
 rediscovers the service.</p></li>
-<li><p><strong>Silent provider (``suppressResponse = true``)</strong>: Discovery succeeds
+<li><p><strong>Silent provider</strong> (<code class="docutils literal notranslate"><span class="pre">suppressResponse</span> <span class="pre">=</span> <span class="pre">true</span></code>): Discovery succeeds
 (<code class="docutils literal notranslate"><span class="pre">serviceAvailable</span> <span class="pre">=</span> <span class="pre">true</span></code>), proving the provider is alive on port 30490,
 yet the RPC call times out after <code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code> (recording <code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code>).</p></li>
 <li><p><strong>Instance or method mismatch</strong>: A wrong <code class="docutils literal notranslate"><span class="pre">instanceId</span></code> yields no offer

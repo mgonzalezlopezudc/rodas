@@ -108,8 +108,8 @@ arbitration, forgetting that every frame must be *processed* by an embedded
 microcontroller running a fixed-priority real-time operating system (such as
 OSEK/VDX or AUTOSAR OS). In real-time scheduling theory (Liu & Layland), each
 ECU task :math:`i` is characterized by four parameters: its **Worst-Case
-Execution Time (WCET, :math:`C_i`)**, its **Period or Minimum Inter-Arrival
-Time (:math:`T_i`)**, its **Relative Deadline (:math:`D_i`)**, and its
+Execution Time** (WCET, :math:`C_i`), its **Period or Minimum Inter-Arrival
+Time** (:math:`T_i`), its **Relative Deadline** (:math:`D_i`), and its
 **Fixed Priority**.
 
 A classic pitfall for newcomers is judging CPU safety by **average CPU

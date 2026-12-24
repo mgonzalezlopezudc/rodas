@@ -336,8 +336,8 @@ Where to Go Next
 
 .. admonition:: Chapter Check — Make Sure You Can Explain
 
-   1. How do the **Sync Break** (≥ 13 dominant bits) and **Sync Byte
-      (``0x55``)** let a slave ECU operate reliably with a ±14% drifting RC
+   1. How do the **Sync Break** (≥ 13 dominant bits) and **Sync Byte**
+      (``0x55``) let a slave ECU operate reliably with a ±14% drifting RC
       oscillator and zero quartz crystal?
    2. Why does LIN cap its bitrate at 20 kbit/s and require every schedule slot
       to be at least :math:`1.4 \times T_{\text{nominal}}`?

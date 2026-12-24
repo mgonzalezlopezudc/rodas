@@ -358,7 +358,7 @@ or preventing a missed 100 ms control boundary under ECU contention) saves
 <p>INET models full closed-loop EEBL across <code class="docutils literal notranslate"><span class="pre">inet.applications.its.sumo</span></code> and
 <code class="docutils literal notranslate"><span class="pre">rodas.applications.automotive.vehicle</span></code>:</p>
 <ol class="arabic simple">
-<li><p><strong>Sender (:ned:`EmergencyBrakeApp`)</strong>: Monitors the lead vehicle’s
+<li><p><strong>Sender</strong> (<code class="docutils literal notranslate"><span class="pre">EmergencyBrakeApp</span></code>): Monitors the lead vehicle’s
 deceleration and triggers an ETSI <strong>DENM</strong> (Cause <code class="docutils literal notranslate"><span class="pre">99</span></code> <em>Dangerous
 Situation</em>, SubCause <code class="docutils literal notranslate"><span class="pre">1</span></code> <em>Emergency Electronic Brake Engagement</em>) over
 <code class="docutils literal notranslate"><span class="pre">DenmService</span></code>. Because wireless broadcasts have no link-layer ACK,
@@ -366,7 +366,7 @@ Situation</em>, SubCause <code class="docutils literal notranslate"><span class=
 repeating the DENM within the station’s ETSI DCC airtime budget based on
 local channel load and estimated following-vehicle stopping margin (using
 incoming CAMs to identify dangerously short headways!).</p></li>
-<li><p><strong>Receiver (:ned:`DenmHazardResponseApp`)</strong>: Accepts incoming DENMs,
+<li><p><strong>Receiver</strong> (<code class="docutils literal notranslate"><span class="pre">DenmHazardResponseApp</span></code>): Accepts incoming DENMs,
 filters duplicates by full ETSI <strong>Action ID</strong>
 <code class="docutils literal notranslate"><span class="pre">(originatingStationId,</span> <span class="pre">sequenceNumber)</span></code>, optionally projects the event
 onto the vehicle’s forward driving corridor, and tracks <strong>multiple

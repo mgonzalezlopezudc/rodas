@@ -294,8 +294,8 @@
 <h2>Goals<a class="headerlink" href="#goals" title="Link to this heading">¶</a></h2>
 <p>Modern zonal automotive backbones multiplex multiple functional domains onto a
 single high-speed CAN XL bus alongside legacy Classical CAN traffic.
-ISO 11898-1:2024 adds an 8-bit <strong>Virtual CAN Network ID (``VCID``)</strong> and a
-32-bit <strong>Acceptance Field (``AF``)</strong> to CAN XL frames so MAC hardware filters
+ISO 11898-1:2024 adds an 8-bit <strong>Virtual CAN Network ID</strong> (<code class="docutils literal notranslate"><span class="pre">VCID</span></code>) and a
+32-bit <strong>Acceptance Field</strong> (<code class="docutils literal notranslate"><span class="pre">AF</span></code>) to CAN XL frames so MAC hardware filters
 can discard unrelated domains before interrupting the host ECU.</p>
 <p>This showcase demonstrates INET’s <code class="docutils literal notranslate"><span class="pre">CanAcceptanceFilter</span></code>
 (<code class="docutils literal notranslate"><span class="pre">id/mask&#64;vcid/vcidMask:af/afMask</span></code>) isolating three CAN XL virtual channels

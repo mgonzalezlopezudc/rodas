@@ -303,7 +303,7 @@ configuration, and cooperative driving methodology, see
 <p>Co-simulating an external traffic engine inside OMNeT++ introduces three subtle
 engineering risks that INET’s C++ layer prevents by construction:</p>
 <ol class="arabic simple">
-<li><p><strong>Identical results across TraCI and embedded ``libsumo``</strong>: Both
+<li><p>Identical results across TraCI and embedded <code class="docutils literal notranslate"><span class="pre">libsumo</span></code>: Both
 <code class="docutils literal notranslate"><span class="pre">SumoTraCISession</span></code> and <code class="docutils literal notranslate"><span class="pre">SumoEmbeddedSession</span></code> share the exact same
 templated observation readers in <code class="docutils literal notranslate"><span class="pre">SumoObservationReader.h</span></code> and implement
 one abstract <code class="docutils literal notranslate"><span class="pre">SumoSession</span></code> interface. Switching from TraCI to embedded
@@ -361,8 +361,8 @@ Mobility modules bind at <code class="docutils literal notranslate"><span class=
 <section id="single-step-execution-pipeline">
 <span id="dg-sec-sumo-step-sequence"></span><h2>Single-Step Execution Pipeline<a class="headerlink" href="#single-step-execution-pipeline" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> schedules its self-message <code class="docutils literal notranslate"><span class="pre">stepTimer</span></code> at
-multiples of SUMO’s native millisecond <code class="docutils literal notranslate"><span class="pre">stepLength</span></code> with <strong>scheduling
-priority ``-1``</strong> so every traffic update completes before priority-<code class="docutils literal notranslate"><span class="pre">0</span></code>
+multiples of SUMO’s native millisecond <code class="docutils literal notranslate"><span class="pre">stepLength</span></code> with scheduling
+priority <code class="docutils literal notranslate"><span class="pre">-1</span></code> so every traffic update completes before priority-<code class="docutils literal notranslate"><span class="pre">0</span></code>
 network events at the same timestamp:</p>
 <figure class="align-center" id="id2">
 <a class="reference internal image-reference" href="../_images/dev_sumo_step_sequence.png"><img alt="../_images/dev_sumo_step_sequence.png" src="../_images/dev_sumo_step_sequence.png" style="width: 100%;" />

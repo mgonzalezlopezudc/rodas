@@ -57,9 +57,9 @@ signaling cancels external electromagnetic noise because interference induces
 nearly identical voltages on both wires while the receiver reads only their
 difference :math:`V_{\text{diff}} = V_{\text{CAN\_H}} - V_{\text{CAN\_L}}`:
 
-- **Recessive bit (logic ``1``)**: Transceivers release the bus; resistors hold
+- **Recessive bit** (logic ``1``): Transceivers release the bus; resistors hold
   ``CAN_H`` and ``CAN_L`` together (:math:`V_{\text{diff}} \approx 0\text{ V}`).
-- **Dominant bit (logic ``0``)**: Any transceiver actively drives ``CAN_H``
+- **Dominant bit** (logic ``0``): Any transceiver actively drives ``CAN_H``
   high (~3.5 V) and ``CAN_L`` low (~1.5 V), creating
   :math:`V_{\text{diff}} \approx 2\text{ V}`.
 
@@ -298,8 +298,8 @@ Both the transmit queue (:ned:`PacketQueue` using ``CanIdPacketComparator``)
 and :ned:`CanBus` compare exact MSB-first on-wire arbitration bit sequences,
 where dominant ``0`` beats recessive ``1``. For the exact same 11-bit base
 identifier, wire-level control bits produce the deterministic precedence order:
-**Classical Data > CAN FD > CAN XL > Classical Remote (``RTR``) > Extended ID
-(``IDE = 1``)**.
+Classical Data > CAN FD > CAN XL > Classical Remote (``RTR``) > Extended ID
+(``IDE = 1``).
 
 **Non-preemptive blocking and real-time Response-Time Analysis (RTA)**: Once
 any ECU wins arbitration and enters its data phase, transmission is
@@ -401,8 +401,8 @@ creates an obvious hazard: what if a single broken transceiver constantly
 misreads the wire and blasts Error Flags forever?
 
 ISO 11898-1 solves this through **Fault Confinement** (Clause 8.1.4). Every
-:ned:`CanMac` maintains a **Transmit Error Counter (``TEC``)** and **Receive
-Error Counter (``REC``)** with asymmetric weights (**+8** on TX error vs **−1**
+:ned:`CanMac` maintains a **Transmit Error Counter** (``TEC``) and **Receive
+Error Counter** (``REC``) with asymmetric weights (**+8** on TX error vs **−1**
 on TX success; **+1** on RX error vs **−1** on RX success). A node with a
 persistent local fault rapidly climbs from **Error Active** to **Error
 Passive** (where its passive recessive flags can no longer disrupt healthy
@@ -464,9 +464,9 @@ over Classical CAN, CAN FD, or CAN XL:
   firmware image (Panel B above). The sender transmits a **First Frame (FF)**
   declaring the total byte length and starts its ``N_Bs`` timer. The receiver
   replies with a **Flow Control (FC)** frame specifying Flow Status
-  (``CTS`` = Clear-to-Send, ``WAIT``, or ``OVFLW``), **Block Size (``BS``)**
+  (``CTS`` = Clear-to-Send, ``WAIT``, or ``OVFLW``), **Block Size** (``BS``)
   (how many frames may arrive before the next FC), and **Minimum Separation
-  Time (``STmin``)** so a fast tester cannot overrun a small ECU's RAM buffer.
+  Time** (``STmin``) so a fast tester cannot overrun a small ECU's RAM buffer.
   The sender then paces **Consecutive Frames (CF)** with wrapping 4-bit
   sequence numbers ``0..15`` while the receiver guards against lost frames with
   its ``N_Cr`` timeout.

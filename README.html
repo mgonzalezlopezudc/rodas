@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="RODAS with stock INET" href="COMPATIBILITY.html"><link rel="prev" title="RODAS Automotive Network Simulator" href="index.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Choosing an INET build for RODAS" href="COMPATIBILITY.html"><link rel="prev" title="RODAS Automotive Network Simulator" href="index.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>RODAS – Automotive Network Simulator - RODAS documentation</title>
@@ -326,8 +326,10 @@
 </section>
 <section id="build-on-linux">
 <h2>Build on Linux<a class="headerlink" href="#build-on-linux" title="Link to this heading">¶</a></h2>
-<p>Use OMNeT++ 6.5.0 and INET 4.8.0. Install Eclipse SUMO with its executable, C++ headers and both libraries (<code class="docutils literal notranslate"><span class="pre">libtracicpp</span></code> and <code class="docutils literal notranslate"><span class="pre">libsumocpp</span></code>). The RODAS build links both backends. Use a single compiler and build mode throughout.</p>
-<p>With OMNeT++ installed, start in the directory that will contain the two repositories. If you already built INET, load its environment and skip its build.</p>
+<p>Use OMNeT++ 6.5.0 with stock INET 4.8.0 or the <a class="reference internal" href="#extended-framework">extended framework</a> for full ITS-G5 tests. Install Eclipse SUMO with its executable, C++ headers and both libraries (<code class="docutils literal notranslate"><span class="pre">libtracicpp</span></code> and <code class="docutils literal notranslate"><span class="pre">libsumocpp</span></code>). The RODAS build links both backends. Use a single compiler and build mode throughout.</p>
+<p>If you already built both frameworks, run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">setenv</span></code> from the RODAS root in Bash and then <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-j4</span> <span class="pre">MODE=release</span></code>. You can reuse the same framework builds across RODAS and ARDORA checkouts.</p>
+<p>RODAS uses the selected <code class="docutils literal notranslate"><span class="pre">OMNETPP_ROOT</span></code> and <code class="docutils literal notranslate"><span class="pre">INET_ROOT</span></code> or the already loaded environments. With neither selected, it looks for <code class="docutils literal notranslate"><span class="pre">~/omnetpp-6.5.0</span></code> and the first INET library under <code class="docutils literal notranslate"><span class="pre">~/workspace/inet-4.8.0-osg</span></code>, <code class="docutils literal notranslate"><span class="pre">~/workspace/inet-4.8.0</span></code> or <code class="docutils literal notranslate"><span class="pre">../inet</span></code>, in that order. To choose another installation, export its root before sourcing <code class="docutils literal notranslate"><span class="pre">setenv</span></code>. For example, use <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">INET_ROOT=&quot;$HOME/workspace/inet-rodas&quot;</span></code> for a prepared extended build. The script checks versions and available Git revisions. The extended build also needs the staged tree left by the preparation script.</p>
+<p>For a first build with OMNeT++ installed, start in the directory that will contain the two repositories.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/omnetpp-6.5.0/setenv<span class="w"> </span>-q
 git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v4.8.0<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/inet-framework/inet.git<span class="w"> </span>inet
 <span class="nb">source</span><span class="w"> </span>inet/setenv<span class="w"> </span>-q
@@ -340,7 +342,22 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/mgonz
 make<span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</span><span class="o">=</span>release
 </pre></div>
 </div>
-<p>In a new shell, source the three environments in the same order. RODAS uses the built tree selected by <code class="docutils literal notranslate"><span class="pre">INET_ROOT</span></code>. The OMNeT++ IDE project references a workspace project named <code class="docutils literal notranslate"><span class="pre">inet</span></code>.</p>
+<p>In a new shell, select the same roots and source the RODAS environment. The OMNeT++ IDE project references a workspace project named <code class="docutils literal notranslate"><span class="pre">inet</span></code>.</p>
+<section id="extended-framework">
+<h3>Extended framework<a class="headerlink" href="#extended-framework" title="Link to this heading">¶</a></h3>
+<p>Use this build for the native OCB, congestion control, NGV, passive junction and SUMO visualization tests. It requires OpenSceneGraph development libraries and OMNeT++ built with OSG. From the RODAS root, choose a new directory for the dependency.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/omnetpp-6.5.0/setenv<span class="w"> </span>-q
+_scripts/prepare-inet<span class="w"> </span>../inet-rodas
+<span class="nb">source</span><span class="w"> </span>../inet-rodas/setenv<span class="w"> </span>-q
+make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$INET_ROOT</span><span class="s2">"</span><span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</span><span class="o">=</span>release
+make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$INET_ROOT</span><span class="s2">/tests/protocol/lib"</span><span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</span><span class="o">=</span>release
+<span class="nb">source</span><span class="w"> </span>setenv
+make<span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</span><span class="o">=</span>release
+</pre></div>
+</div>
+<p>The current extended build includes <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/_scripts/inet-wireless.patch">wireless corrections</a> for OFDM response timing, NGV padding and CRC error reporting. If you have an earlier prepared tree, use a fresh destination in the commands above and rebuild both INET and RODAS. The generated PHY header has changed.</p>
+<p>The script takes an optional second argument pointing to a local repository with the <code class="docutils literal notranslate"><span class="pre">inet-automotive</span></code> branch. It leaves the framework changes staged on a detached base and enables <code class="docutils literal notranslate"><span class="pre">VisualizationOsg</span></code>. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects <code class="docutils literal notranslate"><span class="pre">libRODAS</span></code> for stock INET and <code class="docutils literal notranslate"><span class="pre">libRODAS_ext</span></code> for the extended framework. Check the path with <code class="docutils literal notranslate"><span class="pre">rodas</span> <span class="pre">--release</span> <span class="pre">--print-library</span></code>. See <a class="reference internal" href="COMPATIBILITY.html"><span class="std std-doc">compatibility</span></a> for the revisions and behavior.</p>
+</section>
 </section>
 <section id="run-the-first-example">
 <h2>Run the first example<a class="headerlink" href="#run-the-first-example" title="Link to this heading">¶</a></h2>
@@ -368,7 +385,7 @@ make<span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</sp
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">RODAS with stock INET</div>
+                <div class="title">Choosing an INET build for RODAS</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -415,7 +432,10 @@ make<span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</sp
             <ul>
 <li><a class="reference internal" href="#">RODAS – Automotive Network Simulator</a><ul>
 <li><a class="reference internal" href="#explore-the-models">Explore the models</a></li>
-<li><a class="reference internal" href="#build-on-linux">Build on Linux</a></li>
+<li><a class="reference internal" href="#build-on-linux">Build on Linux</a><ul>
+<li><a class="reference internal" href="#extended-framework">Extended framework</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#run-the-first-example">Run the first example</a></li>
 <li><a class="reference internal" href="#documentation-and-history">Documentation and history</a></li>
 </ul>
