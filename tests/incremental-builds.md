@@ -55,4 +55,4 @@ Local Google perftools sampling used 10 ms of CPU time per sample, the `c04c60f`
 | GeoNetworkingOrientedGbc | 424 | Layered protocol message handling 4.7% |
 | SumoItsG5Intersection | 436 | SUMO host creation 17.0% |
 
-Prioritize the event-chain workload and CAN sampling for further investigation. The event-chain case took 27.63 s on the warm debug run. Its clock stack accounts for much of the cost even though the fixture is named for the visualizer. The GeoNetworking profiles do not isolate a comparably dominant protocol routine.
+The [paired follow-up](model-performance.md#can-sampling-and-flexray-dynamic-slots) measures the effects of reusing clock readings and tracking CAN bit boundaries. The event-chain case took 27.63 s on the warm debug run. Its clock stack accounts for much of the cost even though the fixture is named for the visualizer. The GeoNetworking profiles do not isolate a comparably dominant protocol routine.
