@@ -15,6 +15,8 @@ using namespace inet::protocoltest;
 
 Define_ProtocolTestProgram()
 {
+    // Qualify through the following BSS (11 + 1 + 5 * 10 + 2 bits).
+    // Propagation from node 1 takes 125 ns on A and 250 ns on B.
     return ProtocolTest("flexray_wakeup_header_long_listen")
         .meanwhile(exactlyTimes(0, on("node[0].host").signal("packetReceivedFromLower").within(50e-6)))
         .act(FlexRayTestSupport::command("node[0].host", SimTime(1, SIMTIME_US), FLEXRAY_SELECT_WAKEUP_CHANNEL, 1))
@@ -23,7 +25,7 @@ Define_ProtocolTestProgram()
         .act(action().at(20e-6).run<FlexRayPhy>("node[1].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 0, 0, true, true, true, false, false, false, 90, false, 8, 0, false, false); }))
         .once(on("node[0].flexray.controller").signal("wakeupResult").within(0.00002).assertValue(FLEXRAY_RECEIVED_HEADER)
-            .assertEvent([](const MatchContext& c) { return c.event.time >= SimTime(26525, SIMTIME_NS) && c.event.time < SimTime(29, SIMTIME_US); }))
+            .assertEvent([](const MatchContext& c) { return c.event.time >= SimTime(20000 + 125 + 64 * 100, SIMTIME_NS) && c.event.time < SimTime(29, SIMTIME_US); }))
         .never(on("node[0].host").signal("packetReceivedFromLower").within(0.00002))
         .act(FlexRayTestSupport::command("node[0].host", SimTime(50, SIMTIME_US), FLEXRAY_WAKEUP, 0))
         .act(action().at(70e-6).run<FlexRayPhy>("node[1].flexray.phyA",
@@ -87,7 +89,7 @@ Define_ProtocolTestProgram()
         .act(action().at(57220e-6).run<FlexRayPhy>("node[1].flexray.phyB",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 0, 1, true, true, true, false, false, false, 90, false, 8, 0, false, false); }))
         .once(on("node[0].flexray.controller").signal("wakeupResult").within(0.00002).assertValue(FLEXRAY_RECEIVED_HEADER)
-            .assertEvent([](const MatchContext& c) { return c.event.time >= SimTime(57226525, SIMTIME_NS) && c.event.time < SimTime(57229, SIMTIME_US); }))
+            .assertEvent([](const MatchContext& c) { return c.event.time >= SimTime(57220000 + 250 + 64 * 100, SIMTIME_NS) && c.event.time < SimTime(57229, SIMTIME_US); }))
         .never(on("node[0].host").signal("packetReceivedFromLower").within(0.00002));
 }
 
