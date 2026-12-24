@@ -204,7 +204,7 @@ jobs:
             # These INET packages are unused by the native suite. Keep smoke
             # scenarios and the general-purpose launcher on the full NED path.
             export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
-            native=(tests/run-test --jobs 4 --keep-going "${fixtures[@]}")
+            native=(tests/run-test --jobs 4 --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
           else
             native=(make check-focused JOBS=2)
           fi
@@ -213,14 +213,14 @@ jobs:
         working-directory: rodas
         shell: bash
         run: |
+          awk -F ': ' '/^model name/ {print $2; exit}' /proc/cpuinfo | tee "$RUNNER_TEMP/cpu.txt"
+          nproc
           ccache --show-stats
           ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
           echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
           {
             echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
             cat "$RUNNER_TEMP/framework.txt"
-            git ls-files -s -- .github/workflows/verification.yml
-            git ls-files -s -- Makefile tests '*.ini' '*.ned' | LC_ALL=C sort
           } | sha256sum > "$RUNNER_TEMP/workload.txt"
       - name: Save OMNeT++
         uses: actions/cache/save@v5
@@ -251,12 +251,14 @@ jobs:
           path: |
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log
+            ${{ runner.temp }}/durations.jsonl
             ${{ runner.temp }}/build.json
             ${{ runner.temp }}/native.json
             ${{ runner.temp }}/smoke.json
             ${{ runner.temp }}/ccache.txt
             ${{ runner.temp }}/framework.txt
             ${{ runner.temp }}/workload.txt
+            ${{ runner.temp }}/cpu.txt
 
   performance:
     needs: [python, simulation]

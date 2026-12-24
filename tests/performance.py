@@ -1,4 +1,5 @@
 """Measure checked commands and compare successful CI runs on matching workloads."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,9 +14,41 @@ def measure(path, command):
     start = time.perf_counter()
     subprocess.run(command, check=True)
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
-    path.write_text(json.dumps(dict(elapsed_seconds=time.perf_counter() - start,
-                                    cpu_seconds=usage.ru_utime + usage.ru_stime,
-                                    peak_rss_kib=usage.ru_maxrss)))
+    sample = dict(elapsed_seconds=time.perf_counter() - start,
+                  cpu_seconds=usage.ru_utime + usage.ru_stime, peak_rss_kib=usage.ru_maxrss)
+    if path.stem in ("build", "smoke", "native"):
+        entries = subprocess.check_output(["git", "ls-files", "-s", "-z"]).split(b"\0")[:-1]
+        sample["inputs"] = fingerprint(path.stem, entries, command,
+                                       os.getenv("OMNETPP_NED_PACKAGE_EXCLUSIONS", ""))
+    path.write_text(json.dumps(sample))
+
+
+def fingerprint(phase, entries, command, exclusions):
+    """Compare code changes on the same simulation inputs, ignoring reports."""
+    def relevant(name):
+        if phase == "build":
+            return name in ("Makefile", "setenv") or (
+                name.startswith("src/") and name.endswith((".cc", ".cpp", ".h", ".msg")))
+        if name in ("setenv", "bin/rodas", ".nedfolders"):
+            return True
+        # Native fixtures also include configurations from the examples and showcases.
+        if name.startswith(("examples/", "showcases/", "src/")):
+            return name.endswith((".ned", ".ini", ".xml", ".sumocfg"))
+        if phase == "smoke":
+            return name == "tests/smoke"
+        return name in ("Makefile", "tests/run-test", "tests/parallel-fixtures.py") or (
+            name.startswith("tests/") and name.endswith((".test", ".cc", ".cpp", ".h", ".ned",
+                                                        ".ini", ".xml", ".sumocfg", ".bin", ".uper")))
+
+    digest = hashlib.sha256(json.dumps([phase, command, exclusions]).encode())
+    for entry in entries:
+        if relevant(os.fsdecode(entry.split(b"\t", 1)[1])):
+            digest.update(b"\0" + entry)
+    return digest.hexdigest()
+
+
+def same_phase(current, previous, phase):
+    return current[phase].get("inputs") == previous[phase].get("inputs")
 
 
 def simulation(folder):
@@ -26,6 +59,7 @@ def simulation(folder):
     result["compiler"] = dict(hits=hits, calls=total)
     result["framework"] = (folder / "framework.txt").read_text().strip()
     result["workload"] = (folder / "workload.txt").read_text().strip()
+    result["cpu"] = (folder / "cpu.txt").read_text().strip()
     return result
 
 
@@ -68,7 +102,7 @@ def sustained_changes(current, history):
         run = current[mode]
         matching = [item[mode] for item in history if item[mode]["workload"] == run["workload"]]
         for step in ("build", "smoke", "native"):
-            compare(f"{mode} {step}", run[step], [item[step] for item in matching])
+            compare(f"{mode} {step}", run[step], [item[step] for item in matching if same_phase(run, item, step)])
 
 
 def report(current, prior):
@@ -98,7 +132,8 @@ def report(current, prior):
         if old.get("workload") != run["workload"]:
             old = {}
         for step in ("build", "smoke", "native"):
-            row(f"{mode} {step}", run[step], old.get(step, {}))
+            previous = old[step] if old and same_phase(run, old, step) else {}
+            row(f"{mode} {step}", run[step], previous)
     print("\n| Mode | Framework cache | Compiler hits | Previous hits |")
     print("|---|---|---:|---:|")
 
@@ -107,9 +142,18 @@ def report(current, prior):
 
     for mode in ("debug", "release"):
         run, old = current[mode], prior.get(mode, {})
-        previous = rate(old["compiler"]) if old.get("workload") == run["workload"] else "—"
+        comparable = old.get("workload") == run["workload"] and all(
+            same_phase(run, old, step) for step in ("build", "native"))
+        previous = rate(old["compiler"]) if comparable else "—"
         print(f"| {mode} | {run['framework']} | {rate(run['compiler'])} | {previous} |")
     print("\nPeak memory is the largest process RSS. Timings exclude framework setup and are advisory.")
+
+    for mode in ("debug", "release"):
+        cpu = current[mode].get("cpu")
+        previous_cpu = prior.get(mode, {}).get("cpu")
+        if cpu:
+            change = f" (previously {previous_cpu})" if previous_cpu and previous_cpu != cpu else ""
+            print(f"\n{mode.capitalize()} runner CPU {cpu}{change}.")
 
     history = previous_commits(current, prior)
     sustained_changes(current, history)

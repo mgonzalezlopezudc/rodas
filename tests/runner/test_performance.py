@@ -85,3 +85,35 @@ class PerformanceTest(unittest.TestCase):
         self.assertIn("Sustained slowdown in release native", self.report())
         self.prior["history"][0]["release"]["workload"] = "different"
         self.assertNotIn("Sustained", self.report())
+
+    def test_phase_fingerprints(self):
+        fingerprint = runpy.run_path(str(SCRIPT))["fingerprint"]
+
+        def changed(path):
+            entry = b"100644 abc 0\t" + path.encode()
+            return {phase for phase in ("build", "smoke", "native")
+                    if fingerprint(phase, [], ["cmd"], "") != fingerprint(phase, [entry], ["cmd"], "")}
+
+        self.assertEqual(changed("tests/native-trials.csv"), set())
+        self.assertEqual(changed("tests/README.md"), set())
+        self.assertEqual(changed("src/model.cc"), {"build"})
+        self.assertEqual(changed("tests/smoke"), {"smoke"})
+        self.assertEqual(changed("tests/protocol/fault.test"), {"native"})
+        self.assertEqual(changed("tests/parallel-fixtures.py"), {"native"})
+        self.assertEqual(changed("examples/config.ini"), {"smoke", "native"})
+        baseline = fingerprint("native", [], ["cmd", "4"], "")
+        self.assertNotEqual(baseline, fingerprint("native", [], ["cmd", "2"], ""))
+        self.assertNotEqual(baseline, fingerprint("native", [], ["cmd", "4"], "inet.examples"))
+
+    def test_phase_mismatch_suppresses_only_affected_rows_and_trends(self):
+        self.prior["commit"] = "previous"
+        self.prior["history"] = [dict(deepcopy(self.prior), commit=str(i)) for i in range(3)]
+        self.current["debug"]["native"].update(inputs="new", elapsed_seconds=4)
+        self.prior["debug"]["native"].update(inputs="old", elapsed_seconds=4)
+        report = self.report()
+        self.assertNotIn("Sustained", report)
+        self.assertIn("| debug native | 4.000 | — |", report)
+        self.assertIn("| debug build | 2.000 | +0.0% |", report)
+        self.assertIn("| debug smoke | 2.000 | +0.0% |", report)
+        self.assertIn("| release native | 2.000 | +0.0% |", report)
+        self.assertIn("| debug | hit | 3/4 (75.0%) | — |", report)
