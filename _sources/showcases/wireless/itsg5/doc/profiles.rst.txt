@@ -26,7 +26,9 @@ of a basic service set (OCB).
 The table gives facilities-layer notifications at the final ``receiver``
 for the four-second runs at seed set 0.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/profile-delivery.png
+   :align: center
+   :alt: The receiver decodes three CAMs and accepts one DENM action in Profile1, Profile2, and Mixed. Both counts are zero in MixedNgv.
 
    The receiver's application-layer counters show the effect of the
    profile 2 transmission format in the two mixed runs.

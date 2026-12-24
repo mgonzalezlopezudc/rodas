@@ -32,7 +32,9 @@ minislots. The A copy of slot 87 starts about 27 µs later and reaches ECU 2
 about 27 µs later. The start and delivery on B are identical across the two
 runs. Slot 3 starts at 74.007401 µs after ECU 0's cycle start in both runs.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/scheduling.png
+   :align: center
+   :alt: A two-panel timing plot showing static slot 3 at the same time in both runs and dynamic slot 87 shifting later only on A.
 
    The left panel shows static slot 3. In the dynamic window on the right,
    the orange square marks the earlier slot 86 transmission. The blue slot

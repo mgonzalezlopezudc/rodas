@@ -322,12 +322,14 @@ sequence and circular header type (<code class="docutils literal notranslate"><s
 goes from 10 at the roadside station to 9 at the relay and 8 at the
 vehicle. The first two MAC destinations identify individual stations.
 The last is the broadcast address <code class="docutils literal notranslate"><span class="pre">ff:ff:ff:ff:ff:ff</span></code>.</p>
-<div class="admonition-figure-unavailable-in-this-distribution admonition">
-<p class="admonition-title">Figure unavailable in this distribution</p>
-<p>Transmission times from the three MAC captures, relative to the
+<figure class="align-center" id="id2">
+<img alt="The first DENM appears in roadside and relay unicast captures, then in the in-area vehicle broadcast capture." src="../../../../_images/denm-forwarding.png" />
+<figcaption>
+<p><span class="caption-text">Transmission times from the three MAC captures, relative to the
 first recorded frame. The marker shape identifies the MAC destination
-mode and the labels show the GeoNetworking remaining hop limit.</p>
-</div>
+mode and the labels show the GeoNetworking remaining hop limit.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
 <p>The roadside application submits the same action four times, at 250 ms
 intervals. Each submission gets a fresh GeoNetworking sequence number.
 Forwarding postpones the next beacons, so the roadside station and relay

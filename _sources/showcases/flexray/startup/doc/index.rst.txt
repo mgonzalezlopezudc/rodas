@@ -38,7 +38,9 @@ active about 32.052 ms after its own ``RUN`` and receives slot 3 in that
 cycle. With one coldstarter, no controller becomes normal active and ECU 2
 receives no slot 3 payload during the run.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/startup.png
+   :align: center
+   :alt: Three timelines show host RUN, entry to normal active, and first delivery. Four attempts appear in the single-coldstarter run.
 
    ECU 2's later ``RUN`` shifts its first delivery to about 132 ms. The two
    coldstarters enter normal active at the same times in both successful runs.

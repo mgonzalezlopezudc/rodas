@@ -37,7 +37,9 @@ goes from 10 at the roadside station to 9 at the relay and 8 at the
 vehicle. The first two MAC destinations identify individual stations.
 The last is the broadcast address ``ff:ff:ff:ff:ff:ff``.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/denm-forwarding.png
+   :align: center
+   :alt: The first DENM appears in roadside and relay unicast captures, then in the in-area vehicle broadcast capture.
 
    Transmission times from the three MAC captures, relative to the
    first recorded frame. The marker shape identifies the MAC destination

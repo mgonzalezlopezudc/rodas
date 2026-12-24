@@ -28,7 +28,9 @@ Both runs last four seconds with seed set 0. The capture records transmitted
 MAC frames. Its timestamps are simulation seconds and the decoded speed
 field is in cm/s.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/cam-transmissions.png
+   :align: center
+   :alt: Timeline with three evenly spaced CAMs from the parked vehicle and ten more closely spaced CAMs from the moving vehicle.
 
    Each mark is one CAM in the transmitting vehicle's MAC capture.
 

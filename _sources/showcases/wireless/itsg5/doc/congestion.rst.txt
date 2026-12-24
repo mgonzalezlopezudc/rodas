@@ -59,7 +59,9 @@ busy ratio is the maximum of the measurements over 100 ms windows. The
 sender's measured busy ratio stays at zero because profile 1 measures
 received energy and the receiver sends no traffic.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/channel-busy-ratio.png
+   :align: center
+   :alt: DCC spreads the burst over a longer interval and lowers the peak receiver channel busy ratio from about 34 percent to about 7 percent.
 
    The busy-ratio trace for the matched seed set 0 pair.
 

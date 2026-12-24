@@ -356,10 +356,12 @@ packets long enough for some to expire. The receiver’s peak channel
 busy ratio is the maximum of the measurements over 100 ms windows. The
 sender’s measured busy ratio stays at zero because profile 1 measures
 received energy and the receiver sends no traffic.</p>
-<div class="admonition-figure-unavailable-in-this-distribution admonition">
-<p class="admonition-title">Figure unavailable in this distribution</p>
-<p>The busy-ratio trace for the matched seed set 0 pair.</p>
-</div>
+<figure class="align-center" id="id3">
+<img alt="DCC spreads the burst over a longer interval and lowers the peak receiver channel busy ratio from about 34 percent to about 7 percent." src="../../../../_images/channel-busy-ratio.png" />
+<figcaption>
+<p><span class="caption-text">The busy-ratio trace for the matched seed set 0 pair.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
 <p>Open <a class="reference download internal" download="" href="../../../../_downloads/9ff8fd6024e2b16ed76daa8a469f7367/ItsG5Congestion.anf"><code class="xref download docutils literal notranslate"><span class="pre">ItsG5Congestion.anf</span></code></a> in the
 OMNeT++ IDE to compare the two busy-ratio traces at seed set 0. The chart
 shows each 100 ms measurement at its report time and holds it until the

@@ -330,15 +330,17 @@ A sleeping star first qualifies an incoming pattern and waits its configured
 downstream drivers to qualify a pattern of their own. In this setup, the
 star adds about 120 µs to ECU 1’s remote wakeup time. The initiating
 controller finishes sending at the same time in the two single-channel runs.</p>
-<div class="admonition-figure-unavailable-in-this-distribution admonition">
-<p class="admonition-title">Figure unavailable in this distribution</p>
-<p>Each row starts at the first wakeup symbol on its channel. Both peer
+<figure class="align-center" id="id4">
+<img alt="Wakeup events relative to pattern start. Both peers wake after about 34 microseconds on the bus and 154 microseconds through the star." src="../../../../_images/wakeup.png" />
+<figcaption>
+<p><span class="caption-text">Each row starts at the first wakeup symbol on its channel. Both peer
 markers shift by about 120 µs when the pattern travels through the star.
-Blue marks A and green marks B.</p>
-</div>
-<div class="table-wrapper docutils container" id="id4">
-<table class="docutils align-default" id="id4">
-<caption><span class="caption-text">Wakeup events in simulation time (ms)</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+Blue marks A and green marks B.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="table-wrapper docutils container" id="id5">
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Wakeup events in simulation time (ms)</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Configuration and channel</p></th>
 <th class="head"><p>Pattern starts</p></th>

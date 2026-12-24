@@ -45,7 +45,9 @@ downstream drivers to qualify a pattern of their own. In this setup, the
 star adds about 120 µs to ECU 1's remote wakeup time. The initiating
 controller finishes sending at the same time in the two single-channel runs.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/wakeup.png
+   :align: center
+   :alt: Wakeup events relative to pattern start. Both peers wake after about 34 microseconds on the bus and 154 microseconds through the star.
 
    Each row starts at the first wakeup symbol on its channel. Both peer
    markers shift by about 120 µs when the pattern travels through the star.

@@ -322,14 +322,16 @@ same times in the first two runs. When ECU 2 starts late, it enters normal
 active about 32.052 ms after its own <code class="docutils literal notranslate"><span class="pre">RUN</span></code> and receives slot 3 in that
 cycle. With one coldstarter, no controller becomes normal active and ECU 2
 receives no slot 3 payload during the run.</p>
-<div class="admonition-figure-unavailable-in-this-distribution admonition">
-<p class="admonition-title">Figure unavailable in this distribution</p>
-<p>ECU 2’s later <code class="docutils literal notranslate"><span class="pre">RUN</span></code> shifts its first delivery to about 132 ms. The two
-coldstarters enter normal active at the same times in both successful runs.</p>
-</div>
-<div class="table-wrapper docutils container" id="id2">
-<table class="docutils align-default" id="id2">
-<caption><span class="caption-text">First normal-active transitions and first application delivery (ms)</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<figure class="align-center" id="id2">
+<img alt="Three timelines show host RUN, entry to normal active, and first delivery. Four attempts appear in the single-coldstarter run." src="../../../../_images/startup.png" />
+<figcaption>
+<p><span class="caption-text">ECU 2’s later <code class="docutils literal notranslate"><span class="pre">RUN</span></code> shifts its first delivery to about 132 ms. The two
+coldstarters enter normal active at the same times in both successful runs.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="table-wrapper docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">First normal-active transitions and first application delivery (ms)</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Configuration</p></th>
 <th class="head"><p>ECU 0 active</p></th>

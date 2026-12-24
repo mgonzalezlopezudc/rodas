@@ -98,7 +98,9 @@ Each named configuration has a corresponding ``-3D`` variant. The CAM and DENM
 views animate radio transmissions. The packet captures and results show
 which stations received and processed the messages.
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/cam-moving-3d.png
+   :align: center
+   :alt: Three vehicles and a roadside mast on a straight road in Qtenv 3D.
 
    The moving CAM scenario uses the same station positions and mobility as the canvas.
 

@@ -32,7 +32,9 @@ after reaching normal active in cycle 8.
 Results
 -------
 
-.. admonition:: Figure unavailable in this distribution
+.. figure:: media/synchronization.png
+   :align: center
+   :alt: Cycle-start spread over cycles 24 through 39. The nominal curve stays at 0.025 microseconds. The drifting case alternates between about 0.136 and 0.237 microseconds.
 
    The two traces show the spread across all three ECUs at each cycle start.
    With drift, the spread alternates between even and odd cycles and remains
