@@ -346,7 +346,7 @@ void IsoTp::handleLowerPacket(Packet *packet)
         return;
     }
 
-    emit(packetReceivedFromLowerSignal, packet);
+    // LayeredProtocolBase already reported this reception before dispatch.
     Ptr<const IsoTpHeader> hdr = nullptr;
     if (!extendedAddressing || (packet->getDataLength() > b(0) && dynamicPtrCast<const IsoTpHeader>(packet->peekAtFront<Chunk>()) != nullptr))
         hdr = packet->popAtFront<IsoTpHeader>(b(-1), Chunk::PF_ALLOW_NULLPTR);
