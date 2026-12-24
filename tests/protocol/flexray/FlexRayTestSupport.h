@@ -238,6 +238,15 @@ class FlexRayTestSupport
             std::all_of(bytes.begin() + prefix.size(), bytes.end(), [](auto byte) { return byte == 0; });
     }
 
+    static bool isPaddedNullFrame(const protocoltest::MatchContext& context)
+    {
+        // Static slot 2 carries eight payload words between a five-byte header
+        // and a three-byte CRC. The second wire bit is the preamble indicator.
+        auto bytes = context.event.packet->peekAllAsBytes()->getBytes();
+        return bytes.size() == 24 && (bytes[0] & 0x40) == 0 &&
+            std::all_of(bytes.begin() + 5, bytes.begin() + 21, [](uint8_t byte) { return byte == 0; });
+    }
+
     static bool inspectFrame(const Packet *packet, int slot)
     {
         PacketFilter filter;

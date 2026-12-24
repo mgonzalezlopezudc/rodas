@@ -22,4 +22,6 @@ sequenceDiagram
 
 [OcbEdca.test](OcbEdca.test) runs one category at a time with seed 0. The expected initial draws are 15 slots for BK, BE and VI and 3 for VO. The corresponding first-grant times are 2.800, 2.761, 2.735 and 2.553 ms. The test checks the TID, starting window, each retry's effective window through the cap, and a fresh zero-limit TXOP for the second MSDU. The medium tap removes only the receiver's responses at the sender. The test supplies a nonzero TXOP configuration to check that the OCB limit takes precedence.
 
-All four runs passed in debug mode. [N_TxopFragments.test](../11n/N_TxopFragments.test) and [N_TxopFragmentRetry.test](../11n/N_TxopFragmentRetry.test) passed for ordinary EDCA. The zero-limit result covers independent MSDUs in this OCB exchange. Fragment continuation is covered by the separate control cases.
+The retry-limit notification and discard must each occur exactly once through 249 ms, both at the ninth ACK timeout. Each notification must identify the original unicast by sequence number, fragment number, TID, receiver address and all 100 payload bytes.
+
+All four runs passed in debug and release modes. [N_TxopFragments.test](../11n/N_TxopFragments.test) and [N_TxopFragmentRetry.test](../11n/N_TxopFragmentRetry.test) passed for ordinary EDCA. The zero-limit result covers independent MSDUs in this OCB exchange. Fragment continuation is covered by the separate control cases.

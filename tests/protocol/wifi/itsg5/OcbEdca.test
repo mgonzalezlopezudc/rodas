@@ -24,15 +24,17 @@ Define_ProtocolTest(ocb_edca)
     const std::string edcafPath = "sender.wlan.mac.hcf.edca.edcaf[" + std::to_string(run) + "]";
     const std::string contentionPath = edcafPath + ".contention";
     auto data = [] { return on("sender.wlan.mac").signal("packetSentToLower").filterEvent(isDataFrame); };
+    auto limit = on((edcafPath + ".recoveryProcedure").c_str()).signal("retryLimitReached").filterEvent(isDataFrame);
+    auto discard = on("sender.wlan.mac.hcf").signal("packetDropped").filterEvent(isDataFrame);
     auto verifyAttempt = [priority, edcafPath](const MatchContext& c, int cw, bool retry, uint8_t id) {
         auto edcaf = check_and_cast<Edcaf *>(c.event.module->getSimulation()->getSystemModule()->getModuleByPath(edcafPath.c_str()));
         auto txop = edcaf->getTxopProcedure();
         auto header = c.event.packet->peekAtFront<Ieee80211DataHeader>();
-        auto payload = c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength() + B(8) + IPv4_MIN_HEADER_LENGTH, B(1));
+        auto payload = c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength() + B(8) + IPv4_MIN_HEADER_LENGTH, B(100));
         return edcaf->isOwning() && edcaf->getCw() == cw && txop->getLimit() == 0 &&
                txop->getStart() == c.event.time && header->getTid() == priority &&
                header->getReceiverAddress() == (id == 1 ? receiverAddress : MacAddress::BROADCAST_ADDRESS) &&
-               header->getRetry() == retry && payload->getBytes().at(0) == id;
+               header->getRetry() == retry && payload->getBytes() == std::vector<uint8_t>(100, id);
     };
 
     auto ack = [] { return on("receiver.wlan.mac").signal("packetSentToLower").filterEvent([](const MatchContext& c) {
@@ -58,6 +60,8 @@ Define_ProtocolTest(ocb_edca)
     // Ordered steps skip unrelated events. Count across the whole exchange,
     // including waits for ACK, retry-limit notification and discard.
     test.meanwhile(exactlyTimes(10, data().within(0.249)))
+        .meanwhile(exactlyTimes(1, EventPattern(limit).within(0.249)))
+        .meanwhile(exactlyTimes(1, EventPattern(discard).within(0.249)))
         .meanwhile(exactlyTimes(9, ack().within(0.249)))
         .meanwhile(exactlyTimes(10, on(contentionPath.c_str()).signal("backoffPeriodGenerated").within(0.249)))
         .intercept(tap("radioMedium").from("receiver").to("sender")
@@ -102,13 +106,17 @@ Define_ProtocolTest(ocb_edca)
             }).describe("a retry in a fresh grant with the expected contention window").within(0.018))
             .once(ack().assertEvent(atSifs).describe("receiver sends ACK for this retry").within(0.002));
     }
-    test.once(on((edcafPath + ".recoveryProcedure").c_str()).signal("retryLimitReached").filterEvent(isDataFrame).assertEvent(atAckTimeout)
+    auto failedUnicast = [=](const MatchContext& c) {
+        auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
+        auto payload = c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength() + B(8) + IPv4_MIN_HEADER_LENGTH, B(100));
+        return atAckTimeout(c) && h->getSequenceNumber().get() == c.get("sequence").intValue() &&
+               h->getFragmentNumber() == c.get("fragment").intValue() && h->getTid() == priority &&
+               h->getReceiverAddress() == receiverAddress && payload->getBytes() == std::vector<uint8_t>(100, 1);
+    };
+    test.once(EventPattern(limit).assertEvent(failedUnicast)
         .describe("the first frame reaches the retry limit").within(0.002))
-        .once(on("sender.wlan.mac.hcf").signal("packetDropped").filterEvent(isDataFrame)
-            .assertEvent(atAckTimeout).assertEvent([](const MatchContext& c) {
-            auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
-            return c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength() + B(8) + IPv4_MIN_HEADER_LENGTH, B(1))->getBytes().at(0) == 1;
-        }).describe("the first MSDU is discarded").within(0.001));
+        .once(EventPattern(discard).assertEvent(failedUnicast)
+            .describe("the first MSDU is discarded").within(0.001));
     return test.once(nextDraw().assertEvent(atAckTimeout).describe("backoff draw for the second MSDU").within(0.002))
         .once(data().assertEvent([=](const MatchContext& c) {
             return afterDraw(c, cwMax) && verifyAttempt(c, cwMax, false, 2);

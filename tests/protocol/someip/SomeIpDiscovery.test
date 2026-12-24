@@ -31,6 +31,7 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
     using cListener::finish;
     unsigned changes = 0;
     unsigned responses = 0;
+    bool serviceAvailable = false;
     cModule *provider = nullptr;
     int run = -1;
     std::vector<uint8_t> initialOffer;
@@ -151,8 +152,15 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
             return;
         }
         if (signal == registerSignal("packetSent")) {
-            // A Find is allowed while unavailable. An RPC requires a fresh Offer.
-            if (run == 3 && simTime() >= SimTime(100, SIMTIME_MS) && bytes.at(0) != 0xff &&
+            if (bytes.at(0) == 0xff) {
+                if (serviceAvailable)
+                    throw cRuntimeError("Directed Find while service is available");
+                ++sentFinds;
+                return;
+            }
+            if (!serviceAvailable)
+                throw cRuntimeError("Directed RPC without a current Offer");
+            if (run == 3 && simTime() >= SimTime(100, SIMTIME_MS) &&
                     ((changes != 3 && changes != 5) || latestOffer < SimTime(110, SIMTIME_MS)))
                 throw cRuntimeError("Restarted client used a stale service endpoint");
             return;
@@ -176,6 +184,7 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
                 throw cRuntimeError("Unexpected multicast availability transition");
             return;
         }
+        serviceAvailable = available;
         if (run != 3) {
             if (run == 2)
                 throw cRuntimeError("Unexpected availability change for a different instance");
@@ -207,6 +216,9 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
                 throw cRuntimeError("Incomplete multicast exchange in run %d", run);
             return;
         }
+        // Initial Find and retry or rediscovery, plus one on restart in run 3.
+        if (sentFinds != (run == 3 ? 3 : 2))
+            throw cRuntimeError("Unexpected directed Find count %zu", sentFinds);
         // Run 0 ends at the next Find, before the second Offer.
         if (responses != (run == 0 ? 1 : 0))
             throw cRuntimeError("Unexpected provider RPC response count %u", responses);
@@ -264,8 +276,24 @@ Define_ProtocolTest(someip_discovery)
                 return c.event.time == SimTime(110, SIMTIME_MS) && c.event.packet->peekDataAsBytes()->getBytes() == retry;
             }).within(0.11));
     }
-    const auto request = initialRequest;
-    test.once(EventPattern(received).assertEvent([=](const MatchContext& c) {
+    auto expectRequest = [&](uint8_t session) {
+        auto request = initialRequest;
+        request[11] = session;
+        test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
+                return c.event.packet->peekDataAsBytes()->getBytes() == request;
+            }).capture("requestTime", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.001))
+            .once(on("server.app[0]").signal("packetReceived").assertEvent([=](const MatchContext& c) {
+                return c.event.packet->getTag<L4PortInd>()->getDestPort() == servicePort &&
+                    c.event.packet->peekDataAsBytes()->getBytes() == request;
+            }).within(0.001));
+    };
+    auto expectTimeout = [&](uint8_t session) {
+        test.once(on("client.app[0]").signal("rpcTimeout").assertValue(session).assertEvent([](const MatchContext& c) {
+            return c.event.time == SimTime(c.get("requestTime").doubleValue()) + SimTime(50, SIMTIME_MS);
+        }).within(0.06));
+    };
+    auto expectOffer = [&](uint8_t session) {
+        test.once(EventPattern(received).assertEvent([=](const MatchContext& c) {
             auto offer = find;
             offer[7] = 48;
             offer[24] = 1;
@@ -274,42 +302,31 @@ Define_ProtocolTest(someip_discovery)
             auto address = c.event.packet->getTag<L3AddressInd>()->getSrcAddress().toIpv4().getInt();
             offer.insert(offer.end(), {0, 9, 4, 0, uint8_t(address >> 24), uint8_t(address >> 16),
                     uint8_t(address >> 8), uint8_t(address), 0, 17, uint8_t(servicePort >> 8), uint8_t(servicePort)});
+            // The directed provider stays up across the client restart.
+            offer[11] = session;
             return c.event.packet->peekDataAsBytes()->getBytes() == offer;
-        }).capture("offerTime", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.01))
-        .once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
-            return c.event.packet->peekDataAsBytes()->getBytes() == request;
-        }).capture("requestTime", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.001));
-    // Check delivery at the offered service port independently of the client's send signal.
-    test.once(on("server.app[0]").signal("packetReceived").assertEvent([=](const MatchContext& c) {
-        return c.event.packet->getTag<L4PortInd>()->getDestPort() == servicePort &&
-                c.event.packet->peekDataAsBytes()->getBytes() == request;
-    }).within(0.001));
+        }).capture("offerTime", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.01));
+    };
+    expectOffer(1);
+    expectRequest(1);
     if (run == 3) {
-        return test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
-                return c.event.time == SimTime(110, SIMTIME_MS) && c.event.packet->peekDataAsBytes()->getBytes() == find;
-            }).within(0.11))
-            .once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
-                auto restarted = request;
-                restarted[11] = 2;
-                return c.event.packet->peekDataAsBytes()->getBytes() == restarted;
-            }).capture("restartTime", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.01))
-            .once(on("client.app[0]").signal("rpcTimeout").assertValue(2).assertEvent([](const MatchContext& c) {
-                return c.event.time == SimTime(c.get("restartTime").doubleValue()) + SimTime(50, SIMTIME_MS);
-            }).within(0.06));
+        test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
+            return c.event.time == SimTime(110, SIMTIME_MS) && c.event.packet->peekDataAsBytes()->getBytes() == find;
+        }).within(0.11));
+        expectOffer(2);
+        expectRequest(2);
+        expectTimeout(2);
     }
-    if (run == 4) {
+    else if (run == 4) {
         test.once(on("client.app[0]").signal("rpcTimeout").assertValue(1).assertEvent([](const MatchContext& c) {
             return c.event.time == SimTime(c.get("offerTime").doubleValue()) + SimTime(1);
         }).within(1.01));
     }
-    else if (run == 1) {
-        test.once(on("client.app[0]").signal("rpcTimeout").assertValue(1).assertEvent([](const MatchContext& c) {
-                return c.event.time == SimTime(c.get("requestTime").doubleValue()) + SimTime(50, SIMTIME_MS);
-            }).within(0.06));
-    }
+    else if (run == 1)
+        expectTimeout(1);
     else {
         test.once(EventPattern(received).assertEvent([=](const MatchContext& c) {
-                auto response = request;
+                auto response = initialRequest;
                 response[14] = 0x80;
                 return c.event.packet->getTag<L4PortInd>()->getSrcPort() == 30501 &&
                         c.event.packet->peekDataAsBytes()->getBytes() == response;
@@ -319,7 +336,7 @@ Define_ProtocolTest(someip_discovery)
                 return elapsed > SIMTIME_ZERO && elapsed <= SimTime(10, SIMTIME_MS) && c.event.value == elapsed.dbl();
             }).within(0.001));
     }
-    return test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
+    test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
         auto next = find;
         next[11] = 2;
         // Withdrawal is exact. The subsequent Find may follow an initial wait.
@@ -328,6 +345,14 @@ Define_ProtocolTest(someip_discovery)
         return c.event.time >= expiry && c.event.time <= expiry + SimTime(100, SIMTIME_MS) &&
                 c.event.packet->peekDataAsBytes()->getBytes() == next;
     }).within(1.11));
+    if (run != 0) {
+        const int nextSession = run == 3 ? 3 : 2;
+        expectOffer(nextSession);
+        expectRequest(nextSession);
+        if (run != 4)
+            expectTimeout(nextSession);
+    }
+    return test;
 }
 
 } // namespace inet::protocoltest

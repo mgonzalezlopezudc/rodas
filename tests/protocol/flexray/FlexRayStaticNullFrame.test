@@ -18,10 +18,7 @@ Define_ProtocolTestProgram()
         .act(FlexRayTestSupport::epoch("node[1].flexray.controller", 0, SimTime(10, SIMTIME_US)))
         .once(on("node[1].flexray.phyA").signal("packetReceivedFromLower").within(0.00008)
             .assertPacket("flexray.frameId == 2 && flexray.payloadWords == 8 && !flexray.nonNull")
-            .assertEvent([](const MatchContext& c) {
-                auto bytes = c.event.packet->peekAllAsBytes()->getBytes();
-                return std::all_of(bytes.begin() + 5, bytes.begin() + 21, [](uint8_t byte) { return byte == 0; });
-            }))
+            .assertEvent(FlexRayTestSupport::isPaddedNullFrame))
         .never(on("node[1].host").signal("packetReceivedFromLower").within(0.0001))
         .act(FlexRayTestSupport::write("node[0].host", SimTime(200, SIMTIME_US), 2, 0, {5, 6}))
         .once(on("node[1].host").signal("packetReceivedFromLower").within(0.005)

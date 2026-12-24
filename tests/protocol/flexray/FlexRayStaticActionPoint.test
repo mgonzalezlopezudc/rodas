@@ -23,6 +23,7 @@ Define_ProtocolTestProgram()
     };
     auto listener = std::make_shared<Listener>();
     return ProtocolTest("flexray_static_action_point")
+        .meanwhile(exactlyTimes(3, on("node[1].host").signal("packetReceivedFromLower").within(0.015999)))
         .act(action().at(0).run<FlexRayController>("node[0].flexray.controller", [listener](FlexRayController& cc) {
             cc.subscribe("bufferEvent", listener.get());
         }))
@@ -56,7 +57,8 @@ Define_ProtocolTestProgram()
         .once(on("node[1].host").signal("packetReceivedFromLower").within(0.005)
             .assertEvent([](const MatchContext& c) { return FlexRayTestSupport::isPayload(c, 2, 0, 1, {0x55, 0x66}); }))
         .once(on("node[1].flexray.phyA").signal("packetReceivedFromLower").within(0.005)
-            .assertPacket("flexray.frameId == 2 && flexray.cycleCount == 2 && !flexray.nonNull"))
+            .assertPacket("flexray.frameId == 2 && flexray.cycleCount == 2 && flexray.payloadWords == 8 && !flexray.nonNull")
+            .assertEvent(FlexRayTestSupport::isPaddedNullFrame))
         .never(on("node[1].host").signal("packetReceivedFromLower").within(0.0001));
 }
 
