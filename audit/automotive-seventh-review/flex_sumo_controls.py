@@ -90,6 +90,10 @@ def run(key, path):
     if source.count(old) != 1:
         raise ValueError(f"{key} requires exactly one match in {path}")
     with tempfile.NamedTemporaryFile(mode="w", prefix="ReviewControl", suffix=".test", dir=path.parent) as tmp:
+        # opp_test derives the NED namespace from the temporary filename.
+        # Match it in the explicit C++ namespace of the SUMO probes.
+        if key.startswith("sumo-"):
+            source = source.replace(f"namespace {path.stem}", f"namespace {Path(tmp.name).stem}")
         tmp.write(source.replace(old, new))
         tmp.flush()
         result = subprocess.run([ROOT / "tests/run-test", tmp.name], cwd=ROOT, env=dict(os.environ, MODE="release"),
