@@ -664,6 +664,8 @@ network CanFaultInjectionNet
 *.*Pcrc.bus.enableControllerMonitoring = true
 network = CanFaultInjectionNet
 sim-time-limit = 0.5s
+cmdenv-event-banners = false
+**.cmdenv-log-level = warn
 seed-set = 1
 num-rngs = 3
 seed-1-mt = ${trialSeed=17,29}
