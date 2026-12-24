@@ -7,6 +7,9 @@ sample the same stuffed frame using different synchronization jump
 widths. Two time quanta suffice for this frame, while one time quantum
 allows a sample slip and the malformed reception cannot be acknowledged.
 
+The bus computes the samples and the active flag centrally. The receiver
+gets a notification and does not transmit a separate flag to the bus.
+
 %includes:
 #include "../../CanPhaseObserver.h"
 #include <cmath>
@@ -41,6 +44,10 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
         .meanwhile(exactlyTimes(1, on("slipped.receiver.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
+        .meanwhile(exactlyTimes(1, on("slipped.bus").signal("driveRequest").filterValue(0).within(0.007)))
+        .meanwhile(never(on("slipped.bus").signal("driveRequest").filterValue(1).within(0.007)))
+        .meanwhile(exactlyTimes(1, on("slipped.bus").signal("canBusErrorTime").filterValue(28e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == errorTime + SimTime(28, SIMTIME_US); }).within(0.007)))
         .meanwhile(never(on("slipped.bus").signal("canAckContributor").filterValue(1).within(0.007)))
         // These observations are produced by the analytical receiver in calculation order.
         .meanwhile(exactlyTimes(1, on("slipped.bus").signal("canReceiverSample")

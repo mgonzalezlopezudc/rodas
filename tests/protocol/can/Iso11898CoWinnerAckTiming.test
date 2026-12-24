@@ -54,6 +54,8 @@ Define_ProtocolTestProgram()
     requireConfirmation(test, "both.txB.can[0].mac");
     requireConfirmation(test, "fd.txA.can[0].mac");
     requireConfirmation(test, "fd.txB.can[0].mac");
+    requireOneShotFailure(test, "active.txA.can[0].mac", SimTime(5232000, SIMTIME_NS));
+    requireOneShotFailure(test, "active.txB.can[0].mac", SimTime(5232000, SIMTIME_NS));
     return test
         // Successful Classical transmitters sample the same pulse at 75% and 81.25%.
         .meanwhile(exactlyTimes(2, on("both.bus").signal("canAckSample").within(0.009)))
@@ -91,8 +93,6 @@ Define_ProtocolTestProgram()
             .filterEvent(at(7000000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("xl.txB.can[0].mac").signal("packetSentToLower")
             .filterEvent(at(7000000)).within(0.009)))
-        .meanwhile(never(completion("active.txA.can[0].mac").within(0.009)))
-        .meanwhile(never(completion("active.txB.can[0].mac").within(0.009)))
         .meanwhile(never(reception("active.receiver.can[0].mac").within(0.009)))
         .meanwhile(never(completion("xl.txB.can[0].mac").within(0.009)))
         .meanwhile(never(reception("xl.txB.can[0].mac").within(0.009)))
@@ -123,6 +123,7 @@ EV << "iso11898_co_winner_ack_timing compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
@@ -150,6 +151,7 @@ module CanCoWinnerAckTestLink
 network CanCoWinnerAckTimingNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         aggregate: CanCoWinnerAckTestLink;
         both: CanCoWinnerAckTestLink;
         fd: CanCoWinnerAckTestLink;

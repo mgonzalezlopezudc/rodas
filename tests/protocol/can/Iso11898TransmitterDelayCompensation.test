@@ -1,7 +1,7 @@
 %description:
 
-ISO 11898-1:2024 Clauses 7.3.4 and 6.6.21.3.1. A transmitter
-compares its data bits against its local delayed input. An FD or XL
+ISO 11898-1:2024 Clauses 7.3.4 and 6.6.21.3.1. The PHY computes
+a reaction offset from its bits and loop delay when preparing the bid. An FD or XL
 loop delay can defeat the normal sample point while the secondary
 sample point still reads the intended bit. An XL offset beyond the
 intended bit triggers an error. FD with BRS clear and XL with error
@@ -51,6 +51,29 @@ class LocalFaultObserver : public CanBus
 };
 Define_Module(LocalFaultObserver);
 
+// Probe the same PHY calculation with controlled edges, independently
+// of bus scheduling. These synthetic bit strings are not complete frames.
+class LoopbackProbePhy : public CanObservedPhy {
+    void handleMessage(cMessage *msg) override {
+        auto bid = dynamic_cast<CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID && msg->arrivedOn("upperLayerIn")) {
+            CanFrameBitstream wire;
+            wire.dataPhaseStart = 18;
+            wire.bits.assign(30, 1);
+            // 175 ns loop + 100 ns offset. Each SSP sees the next bit.
+            // A flat input agrees throughout. Moving the first falling
+            // edge by one bit must move the calculated reaction by 100 ns.
+            emit(registerSignal("flatReaction"), getTxBitErrorOffset(wire, true));
+            wire.bits[21] = 0;
+            emit(registerSignal("laterReaction"), getTxBitErrorOffset(wire, true));
+            wire.bits[20] = 0;
+            emit(registerSignal("earlierReaction"), getTxBitErrorOffset(wire, true));
+        }
+        CanObservedPhy::handleMessage(msg);
+    }
+};
+Define_Module(LoopbackProbePhy);
+
 // Change the same transmitter's loop delay between its two independent frames.
 class VaryingDelayPhy : public CanObservedPhy {
     int bids = 0;
@@ -81,7 +104,11 @@ Define_ProtocolTestProgram()
         // The PHY exposes the resulting reaction, not separate sample events.
         .meanwhile(exactlyTimes(1, on("xlBeforeSp.sender.can[0].phy").signal("canTxSampleOffset")
             .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(268750, SIMTIME_PS); }).within(0.014)))
-        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("canTxSampleOffset")
+        // The three probes and the production bid use the same offset.
+        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("flatReaction").filterValue(-1).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("laterReaction").filterValue(36600e-9).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("earlierReaction").filterValue(36500e-9).within(0.014)))
+        .meanwhile(exactlyTimes(4, on("xlAtSp.sender.can[0].phy").signal("canTxSampleOffset")
             .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(275000, SIMTIME_PS); }).within(0.014)))
         .meanwhile(exactlyTimes(1, error("xlBeforeSp.sender.can[0].mac").filterEvent(at(SimTime(9036400, SIMTIME_NS))).within(0.014)))
         .meanwhile(exactlyTimes(1, error("xlAtSp.sender.can[0].mac").filterEvent(at(SimTime(9036500, SIMTIME_NS))).within(0.014)))
@@ -177,6 +204,15 @@ simple LocalFaultObserver extends CanBus
         @signal[localFaultPosition](type=long);
 }
 
+simple LoopbackProbePhy extends CanObservedPhy
+{
+    parameters:
+        @class(LoopbackProbePhy);
+        @signal[flatReaction](type=simtime_t);
+        @signal[laterReaction](type=simtime_t);
+        @signal[earlierReaction](type=simtime_t);
+}
+
 simple VaryingDelayPhy extends CanObservedPhy { @class(VaryingDelayPhy); }
 
 module CanTransmitterDelayTestLink
@@ -216,6 +252,7 @@ simtime-resolution = ps
 *.xlBeforeSp.sender.can[0].phy.transceiverLoopDelay = 168.75ns
 *.xlAtSp.sender.can[0].phy.transceiverLoopDelay = 175ns
 *.xlBeforeSp.sender.can[0].phy.xlSspOffset = 16
+*.xlAtSp.sender.can[0].phy.typename = "LoopbackProbePhy"
 *.xlAtSp.sender.can[0].phy.xlSspOffset = 16
 *.xlBeforeSp.bus.typename = "LocalFaultObserver"
 *.xlAtSp.bus.typename = "LocalFaultObserver"

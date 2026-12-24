@@ -2,8 +2,8 @@
 
 ISO 11898-1:2024 mixed-generation Classical CAN Form Error on FDF=1 (PR 4):
 ecuA (canXl, oneShotMode=true) transmits a CAN FD frame (0x255, FBFF) on a bus
-with ecuB (canClassic). ecuB detects FDF=1 at bit 14 and starts its active
-error flag at 30 us. This aborts the frame, increments ecuB REC to 1, and
+with ecuB (canClassic). The bus models an active error flag for ecuB at
+30 us, after FDF=1 at bit 14. This aborts the frame, increments ecuB REC to 1, and
 increments ecuA TEC to 8.
 
 %includes:
@@ -20,6 +20,17 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 using namespace inet::physicallayer;
+
+// Read the bid before the medium schedules its compatibility error.
+class FormBus : public CanPhaseObserver {
+    void handleMessage(cMessage *msg) override {
+        auto bid = dynamic_cast<CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID)
+            emit(registerSignal("submittedFdf"), long(bid->getWireBits(14)));
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(FormBus);
 
 class ClassicFormObserver : public CanPhy {
     void handleMessage(cMessage *msg) override {
@@ -39,6 +50,8 @@ Define_ProtocolTestProgram()
     static simtime_t tTxFd = SIMTIME_ZERO;
 
     return ProtocolTest("iso11898_classic_form_error")
+        .meanwhile(exactlyTimes(1, on("bus").signal("submittedFdf").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1, SIMTIME_MS); }).within(0.012)))
         .meanwhile(exactlyTimes(1, on("bus").signal("scheduledDetector").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1030, SIMTIME_US); }).within(0.012)))
         .meanwhile(exactlyTimes(1, on("bus").signal("dominantInterval").filterValue(12e-6)
@@ -68,7 +81,7 @@ Define_ProtocolTestProgram()
                       // SOF(1)+ID(11,0x255)+RRS(1)+IDE(1)+FDF(1): FDF is bit index 14 -> 28 us at 500 kbps
                       return c.event.value == 8 && std::fabs(dt - 30e-6) < 1e-9;
                   })
-                  .describe("canClassic starts the error flag one bit after FDF (30 us)")
+                  .describe("sender counts the modeled error at the end of FDF (30 us)")
                   .within(0.01))
         .once(on("ecuB.can[0].mac").signal("canRecChanged")
                   .filterValue(1)
@@ -94,10 +107,12 @@ simple ClassicFormObserver extends CanPhy
         @signal[observedFormError](type=long);
 }
 
+simple FormBus extends CanPhaseObserver { @class(FormBus); @signal[submittedFdf](type=long); }
+
 network CanClassicFormErrorNet
 {
     submodules:
-        bus: CanPhaseObserver { @display("p=300,200"); }
+        bus: FormBus { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }
     connections:

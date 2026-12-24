@@ -1,8 +1,9 @@
 %description:
 
 Two CAN co-winners transmit identical bits with different local loop delays.
-With compensation, each transmitter completes. Without compensation, the
-second FD transmitter detects a bit error and drives an active error flag.
+With compensation, each transmitter completes. Without compensation,
+the bus attributes the active error to the second FD transmitter. The PHY
+computes its comparison analytically and reports an offset on the bid.
 In an XL pair an error-passive transmitter detects its own bit error and
 withdraws while the other completes. A compensated XL pair with an excessive
 secondary-sample offset provides a failure control.
@@ -22,6 +23,18 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::physicallayer;
 using namespace inet::protocoltest;
+
+// Inspect the PHY decision on its way to the bus, before resolution.
+class CoWinnerDelayBus : public CanPhaseObserver {
+    void handleMessage(cMessage *msg) override {
+        auto bid = dynamic_cast<CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID)
+            emit(registerSignal(msg->getArrivalGate()->getIndex() == 0 ? "reactionA" : "reactionB"),
+                 bid->getTxBitErrorOffset());
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(CoWinnerDelayBus);
 
 class CanCoWinnerDelayPassiveTestMac : public CanMac
 {
@@ -70,7 +83,15 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("passive.bus").signal("continuingTransmitter").within(0.009)))
         .meanwhile(exactlyTimes(1, on("passive.bus").signal("continuingTransmitter").filterValue(0)
             .filterEvent(at(5036300)).within(0.009)));
+    requireOneShotFailure(test, "active.txA.can[0].mac", SimTime(3034500, SIMTIME_NS));
+    requireOneShotFailure(test, "active.txB.can[0].mac", SimTime(3034500, SIMTIME_NS));
+    requireOneShotFailure(test, "badOffset.txA.can[0].mac", SimTime(7036500, SIMTIME_NS));
+    requireOneShotFailure(test, "badOffset.txB.can[0].mac", SimTime(7036500, SIMTIME_NS));
     return test
+        .meanwhile(exactlyTimes(1, on("active.bus").signal("reactionA").filterValue(-1).filterEvent(at(3000000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("active.bus").signal("reactionB").filterValue(34500e-9).filterEvent(at(3000000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("badOffset.bus").signal("reactionA").filterValue(-1).filterEvent(at(7000000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("badOffset.bus").signal("reactionB").filterValue(36500e-9).filterEvent(at(7000000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("good.txA.can[0].mac").signal("packetSentToLower").filterEvent(at(1000000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("good.txB.can[0].mac").signal("packetSentToLower").filterEvent(at(1000000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("active.txA.can[0].mac").signal("packetSentToLower").filterEvent(at(3000000)).within(0.009)))
@@ -87,12 +108,9 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("passive.txB.can[0].phy").signal("canTxSampleOffset").filterEvent([](const MatchContext& c) { return std::fabs(c.event.value - 75e-9) < 1e-12; }).within(0.009)))
         .meanwhile(exactlyTimes(1, on("badOffset.txA.can[0].phy").signal("canTxSampleOffset").filterEvent([](const MatchContext& c) { return std::fabs(c.event.value - 150e-9) < 1e-12; }).within(0.009)))
         .meanwhile(exactlyTimes(1, on("badOffset.txB.can[0].phy").signal("canTxSampleOffset").filterEvent([](const MatchContext& c) { return std::fabs(c.event.value - 312.5e-9) < 1e-12; }).within(0.009)))
-        .meanwhile(never(completion("badOffset.txA.can[0].mac").within(0.009)))
-        .meanwhile(never(completion("badOffset.txB.can[0].mac").within(0.009)))
         .meanwhile(exactlyTimes(1, on("badOffset.txB.can[0].phy").signal("detectedBitError").filterValue(1).within(0.009)))
-        .meanwhile(never(completion("active.txA.can[0].mac").within(0.007)))
-        .meanwhile(never(completion("active.txB.can[0].mac").within(0.007)))
-        .meanwhile(never(reception("active.receiver.can[0].mac").within(0.007)))
+        .meanwhile(never(reception("active.receiver.can[0].mac").within(0.009)))
+        .meanwhile(never(reception("badOffset.receiver.can[0].mac").within(0.009)))
         .meanwhile(never(completion("passive.txB.can[0].mac").within(0.007)))
         .meanwhile(never(reception("passive.txB.can[0].mac").within(0.007)))
         .meanwhile(never(on("passive.txA.can[0].phy").signal("detectedBitError").within(0.007)))
@@ -121,6 +139,7 @@ EV << "iso11898_co_winner_transmitter_delay compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.linklayer.can.mac.CanMac;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
@@ -139,10 +158,18 @@ simple CanCoWinnerDelayPassiveTestMac extends CanMac
         @class(CanCoWinnerDelayPassiveTestMac);
 }
 
+simple CoWinnerDelayBus extends CanPhaseObserver
+{
+    parameters:
+        @class(CoWinnerDelayBus);
+        @signal[reactionA](type=simtime_t);
+        @signal[reactionB](type=simtime_t);
+}
+
 module CanCoWinnerDelayTestLink
 {
     submodules:
-        bus: CanPhaseObserver;
+        bus: CoWinnerDelayBus;
         txA: CanNode;
         txB: CanNode;
         receiver: CanNode;
@@ -155,6 +182,7 @@ module CanCoWinnerDelayTestLink
 network CanCoWinnerTransmitterDelayNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         good: CanCoWinnerDelayTestLink;
         active: CanCoWinnerDelayTestLink;
         passive: CanCoWinnerDelayTestLink;

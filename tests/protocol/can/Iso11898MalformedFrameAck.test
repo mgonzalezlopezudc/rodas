@@ -8,7 +8,7 @@ successful retry. These indications cannot establish the sampled ACK level.
 Each retry crosses the same bus without corruption and is delivered once.
 
 %includes:
-#include <set>
+#include "inet/common/packet/chunk/BytesChunk.h"
 #include <map>
 
 #include "../../CanTestChecks.h"
@@ -28,16 +28,19 @@ static std::map<uint32_t, int> attempts;
 
 class CanMalformedFrameBus : public CanBus
 {
-  private:
-    std::set<uint32_t> corruptedIds;
-
   protected:
     void handleMessage(cMessage *message) override
     {
         auto *signal = dynamic_cast<CanSignal *>(message);
-        if (signal && signal->getSignalType() == CAN_SIG_ARB_BID)
-            ++attempts[signal->getCanId()];
-        if (signal && signal->getSignalType() == CAN_SIG_ARB_BID && corruptedIds.insert(signal->getCanId()).second) {
+        if (signal && signal->getSignalType() == CAN_SIG_ARB_BID) {
+            auto attempt = ++attempts[signal->getCanId()];
+            CAN_CHECK(attempt <= 2);
+            auto packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
+            packet->setName(attempt == 1 ? "corrupt" : "clean");
+            if (attempt == 2) {
+                CanBus::handleMessage(message);
+                return;
+            }
             size_t bit = 0;
             switch (signal->getFrameFormat()) {
                 case CAN_CBFF: bit = 5; break; // complement after SOF and four dominant ID bits
@@ -57,6 +60,10 @@ class CanMalformedFrameBus : public CanBus
                 default: throw cRuntimeError("Unexpected CAN frame format in the corruption fixture");
             }
             signal->setWireBits(bit, signal->getWireBits(bit) ^ 1U);
+            // The bus validates the wire image before any receiver sampling.
+            if (signal->getFrameFormat() == CAN_CBFF)
+                for (int i = 0; i < 6; ++i)
+                    CAN_CHECK(signal->getWireBits(i) == 0);
         }
         CanBus::handleMessage(message);
     }
@@ -69,9 +76,14 @@ Define_ProtocolTestProgram()
     auto reception = [](uint32_t id) {
         return on("receiver.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([id](const MatchContext& c) {
-                if (c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() != id)
-                    return false;
-                return attempts[id] == 2;
+                auto packet = c.event.packet;
+                auto header = packet->peekAtFront<CanFrameHeader>();
+                const int length = id == 0x10 ? 8 : 1;
+                return attempts[id] == 2 && packet->isName("clean") && header->getCanId() == id &&
+                    header->getFrameFormat() == (id == 0x10 ? CAN_CBFF : id == 0x123 ? CAN_FBFF : CAN_XL) &&
+                    header->getPayloadLength() == length &&
+                    packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(length))->getBytes() ==
+                        std::vector<uint8_t>(length, id == 0x123 ? 0x20 : 0xaa);
             });
     };
     auto tec = [](long value) {
@@ -82,6 +94,9 @@ Define_ProtocolTestProgram()
             .filterEvent([=](const MatchContext& c) { return c.event.time == time; });
     };
     return ProtocolTest("iso11898_malformed_frame_ack")
+        .meanwhile(exactlyTimes(3, on("receiver.can[0].mac").signal("packetReceivedFromLower").within(0.009)))
+        .meanwhile(exactlyTimes(1, on("receiver.can[0].mac").signal("canRecChanged").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1012, SIMTIME_US); }).within(0.009)))
         .meanwhile(never(on("receiver.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 auto id = c.event.packet->peekAtFront<CanFrameHeader>()->getCanId();

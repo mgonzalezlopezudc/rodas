@@ -10,6 +10,9 @@ ISO 11898-1:2024 arbitration tie handling (PR 2):
 3. At t = 10 ms: ecuA (BRS=0) and ecuB (BRS=1, oneShotMode=true) simultaneously send
    FBFF 0x255 (8 B, 0x55). The BRS bit error produces an active indication at 34 us.
 
+The bus compares the bids centrally. The fixture checks its attribution
+to B and the resulting one-shot drops, without observing a local bit drive.
+
 %includes:
 #include "../../CanPhaseObserver.h"
 #include <cmath>
@@ -50,6 +53,16 @@ Define_ProtocolTestProgram()
     };
     return ProtocolTest("iso11898_arbitration_tie")
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").within(0.0049)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTransmissionConfirmed").within(0.012)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("canFrameDropped").within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canFrameDropped")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(5042, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x155;
+            }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canFrameDropped")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(10034, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x255;
+            }).within(0.012)))
         // Compare both submitted wire images before the bus resolves the tie.
         .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(20)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5, SIMTIME_MS); }).within(0.010)))
@@ -204,11 +217,13 @@ EV << "iso11898_arbitration_tie compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 
 network CanArbitrationTieNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanPhaseObserver { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }

@@ -17,6 +17,10 @@ INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 6. The model marker for dominant final EOF permits delivery, causes a transmit
    retry and results in a second delivery of the same frame.
 
+The bus computes validation, ACK sampling and error phases. PHY indications
+and MAC reactions do not expose an independent receiver CRC comparison or
+a transmitter pin waveform. EOF faults are represented by bid markers.
+
 %extraargs: -r 0..1
 
 %includes:
@@ -186,9 +190,22 @@ Define_ProtocolTestProgram()
         .meanwhile(never(on("badPcrc.receiver.can[0].mac").signal("packetReceivedFromLower").within(0.003)))
         .meanwhile(exactlyTimes(1, on("goodPcrc.receiver.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent(atNs(1073400)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badPcrc.receiver.can[0].mac").signal("canRecChanged").filterValue(1)
+            .filterEvent(atNs(1040300)).within(0.003)))
+        .meanwhile(never(on("badPcrc.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.003)))
+        .meanwhile(never(on("goodPcrc.receiver.can[0].mac").signal("canRecChanged").within(0.003)))
         // Separate sampled links use the same XL frame with and without
         // the dominant final bit. The main link retries once.
         .meanwhile(exactlyTimes(1, on("badEof.bus").signal("canReceiverEofFault").filterValue(3).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("earlyEof.bus").signal("canReceiverEofFault").filterValue(2).within(0.003)))
+        .meanwhile(never(on("earlyEof.receiver.can[0].mac").signal("packetReceivedFromLower").within(0.003)))
+        .meanwhile(never(on("earlyEof.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("earlyEof.sender.can[0].mac").signal("canTxAborted")
+            .filterEvent(atNs(1073400)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badEof.sender.can[0].mac").signal("canTxAborted")
+            .filterEvent(atNs(1075400)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badEof.bus").signal("canReceiverOverload").filterValue(1).within(0.003)))
+        .meanwhile(never(on("earlyEof.bus").signal("canReceiverOverload").within(0.003)))
         .meanwhile(never(on("goodEof.bus").signal("canReceiverEofFault").within(0.003)))
         .meanwhile(exactlyTimes(1, on("badEof.receiver.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent(atNs(1073400)).within(0.003)))
@@ -207,6 +224,12 @@ Define_ProtocolTestProgram()
         // A 99-bit stuffed prefix plus CRC delimiter puts ACK at
         // 200 us. Check the actual error phase (6 flag + 8 delimiter bits)
         // independently of the transmitter and receiver indications.
+        .meanwhile(never(on("badCrc.bus").signal("canAckPulseScheduled").within(0.003)))
+        .meanwhile(never(on("badCrc.bus").signal("canAckContributor").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("clean.bus").signal("canAckPulseScheduled").filterValue(1).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("clean.bus").signal("canAckContributor").filterValue(1).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].mac").signal("canRecChanged").filterValue(1)
+            .filterEvent(atNs(1204000)).within(0.003)))
         .meanwhile(exactlyTimes(1, on("badCrc.bus").signal("canWireValidationError").filterValue(CAN_ERR_CRC).within(0.003)))
         .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_CRC)
             .filterEvent(atNs(1204000)).within(0.003)))
@@ -215,6 +238,10 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("badCrc.bus").signal("canBusErrorTime").filterValue(28e-6)
             .filterEvent(atNs(1232000)).within(0.003)))
         .meanwhile(never(on("badCrc.receiver.can[0].mac").signal("packetReceivedFromLower").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("lateAck.bus").signal("canAckPulseScheduled").filterValue(1).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("lateAck.sender.can[0].mac").signal("canTxAborted")
+            .filterEvent(atNs(1202000)).within(0.003)))
+        .meanwhile(never(on("lateAck.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.003)))
         .meanwhile(exactlyTimes(1, on("lateAck.bus").signal("canAckSample").filterValue(0)
             .filterEvent(atNs(1201500)).within(0.003)))
         .meanwhile(exactlyTimes(1, on("lateAck.sender.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ACK_ERROR)
@@ -489,6 +516,7 @@ network CanFaultInjectionNet
         badPcrc: FaultTimingLink;
         goodEof: FaultTimingLink;
         badEof: FaultTimingLink;
+        earlyEof: FaultTimingLink;
         clean: FaultTimingLink;
         lateAck: FaultTimingLink;
         badCrc: FaultTimingLink;
@@ -530,6 +558,8 @@ seed-1-mt = ${17,29}
 *.*Pcrc.sender.app[0].payloadLength = 1B
 *.*Pcrc.sender.app[0].fillByte = 0xaa
 *.*Eof.bus.enableReceiverTrailerSampling = true
+*.earlyEof.sender.can[0].phy.errorFrameSchedule = "1"
+*.earlyEof.sender.can[0].phy.injectedErrorType = "eofPenultimate"
 *.badEof.sender.can[0].phy.errorFrameSchedule = "1"
 *.badEof.sender.can[0].phy.injectedErrorType = "eof"
 *.*Eof.sender.app[0].frameFormat = "xl"

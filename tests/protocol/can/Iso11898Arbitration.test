@@ -1,7 +1,8 @@
 %description:
 
 ISO 11898-1:2024 Clauses 6.6.17.4 and 6.6.17.5 -- non-destructive CSMA/CR
-bitwise arbitration on a shared 500 kbps CAN bus.
+arbitration outcomes on a shared 500 kbps CAN bus. The bus selects the
+winner centrally. Only loss notifications reflect the differing bit time.
 
 Three CanNode ECUs simultaneously submit frames at t = 1 ms:
   - ecuA: CBFF Data ID 0x100 (highest priority)
@@ -12,6 +13,7 @@ Verifies strict on-wire arbitration order (0x100 -> 0x200 -> 0x10000001), zero f
 drops, and automatic retransmission of arbitration losers after 3-bit Intermission.
 At 6 ms the 29-bit ID 0x04000001 has base prefix 0x100. It beats CBFF
 0x200 despite being numerically larger. SOF and ID10 agree, ID9 differs.
+At 8 ms B wins over C at the last identifier bit after two stuff bits.
 
 %includes:
 #include "ProtocolTest.h"
@@ -40,6 +42,24 @@ Define_Module(ArbitrationBus);
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_arbitration")
+        // C loses at ID10 in each of the first two rounds. B loses at ID9.
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("canArbitrationLost")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1002, SIMTIME_US); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("canArbitrationLost")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1224, SIMTIME_US); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canArbitrationLost")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1004, SIMTIME_US); }).within(0.010)))
+        // SOF and ten shared zero ID bits insert two recessive stuff bits.
+        .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(13)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(8, SIMTIME_MS); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("frameStarter").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(8, SIMTIME_MS); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("canArbitrationLost")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(8026, SIMTIME_US); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(8222, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 1;
+            }).within(0.010)))
         // C drives dominant at index 2. Arbitration is resolved from the
         // bid headers at SOF, with a delayed loss notice to B.
         .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(-2)
@@ -168,7 +188,13 @@ seed-set = 0
 *.ecuA.app[0].startTime = 1ms
 *.ecuA.app[0].sendCount = 1
 
-*.ecuB.numApps = 2
+*.ecuB.numApps = 3
+*.ecuB.app[2].receiveEnabled = false
+*.ecuB.app[2].startTime = 8ms
+*.ecuB.app[2].sendCount = 1
+*.ecuB.app[2].payloadLength = 8B
+*.ecuB.app[2].canId = 0
+*.ecuB.app[2].frameFormat = "cbff"
 *.ecuB.app[1].receiveEnabled = false
 *.ecuB.app[1].startTime = 6ms
 *.ecuB.app[1].sendCount = 1
@@ -181,7 +207,13 @@ seed-set = 0
 *.ecuB.app[0].startTime = 1ms
 *.ecuB.app[0].sendCount = 1
 
-*.ecuC.numApps = 2
+*.ecuC.numApps = 3
+*.ecuC.app[2].receiveEnabled = false
+*.ecuC.app[2].startTime = 8ms
+*.ecuC.app[2].sendCount = 1
+*.ecuC.app[2].payloadLength = 8B
+*.ecuC.app[2].canId = 1
+*.ecuC.app[2].frameFormat = "cbff"
 *.ecuC.app[1].receiveEnabled = false
 *.ecuC.app[1].startTime = 6ms
 *.ecuC.app[1].sendCount = 1
