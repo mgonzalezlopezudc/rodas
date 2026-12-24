@@ -115,10 +115,12 @@ EV << "iso15765_timeouts compiled\n";
 
 %file: test.ned
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 network IsoTpTimeoutNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus;
         ecuA: CanNode;
         ecuB: CanNode;

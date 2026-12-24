@@ -21,5 +21,8 @@ clean:
 
 check: all
 	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s python/rodas/automotive
+	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s examples/automotive/platform
+	python3 -m unittest discover -s showcases/flexray/tests
+	python3 -m unittest discover -s showcases/wireless/itsg5/replay
 	python3 -m unittest discover -s tests/misc/sumo -p test_buildings.py
 	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/smoke

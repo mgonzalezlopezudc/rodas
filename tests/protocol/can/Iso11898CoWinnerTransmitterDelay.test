@@ -119,6 +119,8 @@ simple CanCoWinnerDelayTestPhy extends CanPhy
 {
     parameters:
         @class(CanCoWinnerDelayTestPhy);
+        @signal[detectedBitError](type=long);
+        @signal[dominantErrorFlag](type=long);
 }
 
 simple CanCoWinnerDelayPassiveTestMac extends CanMac

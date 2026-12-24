@@ -136,9 +136,6 @@ EV << "iso11898_mixed_generation_and_ack compiled\n";
 
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
-simple CanObservedPhy extends CanPhy { @class(::CanObservedPhy); }
-
 network CanMixedGenAckNet
 {
     submodules:

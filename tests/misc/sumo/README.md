@@ -26,44 +26,43 @@
 
 The reference release is Eclipse SUMO 1.25.0, packaged in Ubuntu 26.04 as
 `sumo=1.25.0+dfsg1-1build2`. The user guide describes the optional features
-and process requirements. [SUMO traffic](../../../doc/src/users-guide/ch-mobility.rst)
+and process requirements. [SUMO traffic](../../../doc/src/users-guide/ch-sumo.rst)
 
-With the debug library built and `SumoShowcases` and `SumoEmbedded` enabled,
-run the focused checks from the INET root.
+From the RODAS root, [load the environments and build the libraries](../../../README.md#build-on-linux).
+Run the focused checks in the matching mode. The event-chain tests use
+embedded SUMO and Cmdenv's fake GUI.
 
-```sh
-opp_run_unit_tests --load . -p inet -m debug --no-build -f 'SumoRoadGeometry\.test'
-(cd tests/misc/sumo && opp_run_opp_tests --load ../../.. -p inet -m debug --no-build \
-    -f 'Sumo(TraCISession|EmbeddedSession|Synchronization|Mobility|DynamicHost|SpeedControl|VehicleEquipment|VehicleApproach|TrafficLight(Offset)?Timing|LaneAreaDetector|RouteControl|TrafficLightControl|SignalAdvisory|PedestrianObservation|PedestrianMobility|DynamicPedestrian)\.test')
+```bash
+export MODE=release
+tests/run-test tests/unit/SumoRoadGeometry.test
+tests/run-test tests/misc/sumo/SumoItsG5{,Intersection}.test
+tests/run-test tests/misc/sumo/AutomotiveEventChainCanvasVisualizer_{1,2}.test
 python3 -m unittest discover -s tests/misc/sumo -p 'test_buildings.py' -v
-python3 tests/misc/sumo/check-followup-showcases.py /tmp/inet-sumo-checks
+python3 tests/misc/sumo/check-intersections.py "$(mktemp -d)"
+python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --skip-quadtree
 ```
 
-With `ItsG5SumoShowcases` also enabled, use the same test command with
-`-f 'SumoItsG5(Intersection)?\.test$'` to check the native ITS-G5 scenarios.
+The Python checks use the `rodas` launcher. Set `RODAS_MODE=debug` for
+a debug build. The intersection check uses embedded SUMO by default.
+Pass `--backend traci` to run it with TraCI.
 
-With `AutomotivePlatform` enabled, use the same command with
-`-f 'AutomotiveEventChainCanvasVisualizer_[12]\.test$'` for the live
-brake-command panel. These tests use embedded SUMO and Cmdenv's fake GUI.
+The follow-up check normally requires identical delivery with and without
+the QuadTree neighbor cache. With stock INET the cached run misses the
+broadcast at 200 ms. Use `--skip-quadtree` to omit that comparison while
+still checking the updated and stale receiver positions, out-of-bounds
+diagnostic and subsequent scenarios. Omit the option to reproduce the
+[cache limitation](../../../COMPATIBILITY.md).
 
 ## Checking the 3D showcases
 
-With `SumoOsgShowcases` and `SumoEmbedded` enabled, run the focused OSG checks
-and compare the 2D and 3D traffic and wireless traces. The tests inspect the
-scene graph in Cmdenv without a Qt window.
+With OSG enabled in INET and RODAS, the focused fixtures inspect the
+scene graph in Cmdenv without a Qt window. The trace comparison checks
+the 2D and 3D crossing configurations.
 
-```sh
-(cd tests/misc/sumo && opp_run_opp_tests --load ../../.. -p inet -m debug --no-build \
-    -f 'Sumo(Road|Traffic|TrafficLight)OsgVisualization\.test')
-python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --with-osg
+```bash
+tests/run-test tests/misc/sumo/Sumo{Road,Traffic,TrafficLight}OsgVisualization.test
+python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --skip-quadtree --with-osg
 ```
-
-The road test also runs with live SUMO features disabled. Use
-`-f 'SumoRoadOsgVisualization\.test'` on an OSG-enabled build.
-
-With `ItsG5SumoOsgShowcases` enabled, run the same test command with
-`-f 'SumoPhysicalEnvironment\.test'` to check antenna placement, vehicle
-removal and attenuation through each volume in both ITS-G5 scenes.
 
 ## Recording the basic showcase
 
@@ -78,13 +77,13 @@ netconvert --node-files road.nod.xml --edge-files road.edg.xml \
 ```
 
 From that directory, generate the standalone vehicle positions and record
-the INET run. The INET configuration uses seed set 0 and SUMO seed 42.
+the RODAS run. The configuration uses seed set 0 and SUMO seed 42.
 
 ```sh
 sumo -c cars.sumocfg --seed 42 --end 21 --no-step-log true --fcd-output cars.fcd.xml
-rodas --debug -u Cmdenv -c General -r 0 --record-eventlog=true \
+rodas -u Cmdenv -c General -r 0 --record-eventlog=true \
     --eventlog-file=basic.elog --cmdenv-express-mode=false '--**.cmdenv-log-level=detail'
-python3 "$INET_ROOT/tests/misc/sumo/check-showcase.py" cars.fcd.xml basic.elog
+python3 "$RODAS_ROOT/tests/misc/sumo/check-showcase.py" cars.fcd.xml basic.elog
 ```
 
 Supply additional event logs to compare ordered traffic and packet records.

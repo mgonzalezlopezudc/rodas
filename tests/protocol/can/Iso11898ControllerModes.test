@@ -172,9 +172,6 @@ EV << "iso11898_controller_modes compiled\n";
 import inet.common.scenario.ScenarioManager;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
-simple CanObservedPhy extends CanPhy { @class(::CanObservedPhy); }
-
 module CanControllerModeLink
 {
     submodules:

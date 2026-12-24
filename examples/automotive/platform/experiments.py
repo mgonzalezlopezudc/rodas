@@ -36,8 +36,13 @@ RAW = ("trial.ini", "trial.sumocfg", "trial.rou.xml", "trial.log", "motion.xml",
        "Study-#0.sca", "Study-#0.vec")
 
 
+def architecture_mode():
+    # Keep the executable and the campaign's binary hashes in the same mode.
+    return os.environ.get("RODAS_MODE", "debug")
+
+
 def inputs(study):
-    debug = study == "architecture"
+    debug = study == "architecture" and architecture_mode() == "debug"
     suffix = "_dbg" if debug else ""
     files = [HERE / "check.py", HERE / "experiments.py", HERE / "omnetpp.ini",
              Path(campaign.__file__), ROOT / "bin/rodas",

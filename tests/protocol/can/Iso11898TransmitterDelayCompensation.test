@@ -111,17 +111,15 @@ EV << "iso11898_transmitter_delay_compensation compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.ICanBus;
-import rodas.physicallayer.wired.can.CanPhy;
 
-simple CanObservedPhy extends CanPhy
+simple LocalFaultObserver extends CanBus
 {
     parameters:
-        @class(::CanObservedPhy);
+        @class(LocalFaultObserver);
+        @signal[localFaultPosition](type=long);
 }
 
-simple LocalFaultObserver extends CanBus { @class(LocalFaultObserver); }
-
-simple VaryingDelayPhy extends CanPhy { @class(VaryingDelayPhy); }
+simple VaryingDelayPhy extends CanObservedPhy { @class(VaryingDelayPhy); }
 
 module CanTransmitterDelayTestLink
 {

@@ -116,11 +116,13 @@ EV << "iso11898_canapp_features compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 
 network CanAppFeaturesNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=350,250"); }
         ecuDisabled: CanNode { @display("p=100,100"); }
         ecuA: CanNode { @display("p=220,100"); }

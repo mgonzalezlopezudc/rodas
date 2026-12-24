@@ -48,7 +48,7 @@ def run_showcase(root, output, directory, name, config="General", backend=None, 
     logfile = output / f"{name}.log"
     eventlog = output / f"{name}.elog"
     command = [
-        "inet", "--debug", "-u", "Cmdenv", "-c", config, "-r", "0", "--record-eventlog=true",
+        "rodas", "-u", "Cmdenv", "-c", config, "-r", "0", "--record-eventlog=true",
         f"--eventlog-file={eventlog}", f"--result-dir={output / name}", "--cmdenv-express-mode=false",
         "--**.cmdenv-log-level=detail", *overrides,
     ]
@@ -79,7 +79,7 @@ def check_markers(run):
     print("Background vehicle entered and left with identical traffic and packets in both runs")
 
 
-def check_sampled_radio_positions(run):
+def check_sampled_radio_positions(run, check_quadtree):
     directory = "mobility/sumo/basic"
     bounds = (
         "--*.*.mobility.constraintAreaMinX=-20m",
@@ -102,16 +102,14 @@ def check_sampled_radio_positions(run):
         "--sim-time-limit=204ms",
     )
     control = run(directory, "sampled-radio-control", overrides=bounds + radio)
-    cached = run(directory, "sampled-radio-quadtree", overrides=bounds + radio + cache)
-    require(control == cached, "QuadTree changed the packet or traffic trace across the SUMO step")
     boundary = Decimal("0.2")
     for vehicle, x in (("lead", "21.5"), ("follow", "10.2")):
         pose = (boundary, "traffic", "pose", vehicle, x, "10", "0", "0")
         send = (boundary, "Transmission started", "sumo-broadcast-0")
-        require(pose in cached and cached.index(pose) < cached.index(send),
+        require(pose in control and control.index(pose) < control.index(send),
                 f"{vehicle} pose was not updated before the broadcast")
-    require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in cached and
-            any(record[1:] == ("radio position", "Reception started", "10.2", "10", "0") for record in cached),
+    require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in control and
+            any(record[1:] == ("radio position", "Reception started", "10.2", "10", "0") for record in control),
             "Radio did not use both updated vehicle positions")
     stale = run(directory, "sampled-radio-stale", overrides=bounds + radio + (
         '--*.follow.mobility.typename="StationaryMobility"',
@@ -120,12 +118,16 @@ def check_sampled_radio_positions(run):
     require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in stale and
             not any(record[1:] == ("Received packet", "sumo-broadcast-0") for record in stale),
             "A receiver left at the previous 10 m position should miss the broadcast")
-    require(sum(record[1:] == ("Received packet", "sumo-broadcast-0") for record in cached) == 1,
+    require(sum(record[1:] == ("Received packet", "sumo-broadcast-0") for record in control) == 1,
             "The in-range broadcast should be delivered once after the position update")
     run(directory, "sampled-radio-outside-bounds", overrides=bounds + cache + (
         "--*.*.mobility.constraintAreaMaxX=22m", "--sim-time-limit=350ms",
     ), error="SUMO step at t=0.3 failed: SUMO vehicle 'lead' position (23, 10, 0) m is outside its mobility bounds")
-    print("Both radio runs delivered the broadcast at the SUMO step. The invalid pose was rejected at its source")
+    print("The updated receiver got the broadcast once. The stale receiver missed it and the invalid pose was rejected")
+    if check_quadtree:
+        cached = run(directory, "sampled-radio-quadtree", overrides=bounds + radio + cache)
+        require(control == cached, "QuadTree changed the packet or traffic trace across the SUMO step")
+        print("QuadTree preserved the traffic and packet trace")
 
 
 def check_buildings(run):
@@ -503,6 +505,8 @@ def check_3d_crossing(run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--skip-quadtree", action="store_true",
+                        help="omit the cache equivalence check for stock INET with discontinuous mobility")
     parser.add_argument("--with-osg", action="store_true", help="compare the 2D and 3D crossing configurations")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
@@ -513,7 +517,7 @@ def main():
         return run_showcase(root, output, *args, **kwargs)
 
     try:
-        check_sampled_radio_positions(run)
+        check_sampled_radio_positions(run, not args.skip_quadtree)
         check_markers(run)
         check_buildings(run)
         check_warning(run)

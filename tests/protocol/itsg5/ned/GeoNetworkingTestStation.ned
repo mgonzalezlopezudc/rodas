@@ -12,6 +12,7 @@ import rodas.transportlayer.btp.Btp;
 simple GeoNetworkingTestEndpoint
 {
     @signal[packetReceivedFromLower](type=inet::Packet);
+    @signal[localChannelBusyRatio](type=double);
     gates:
         input in;
         output out;

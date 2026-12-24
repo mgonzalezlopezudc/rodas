@@ -45,7 +45,7 @@ def step_cases(folder):
 
 
 def simulate(folder, case):
-    command = ["rodas", "--debug", "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "steps.ini",
+    command = ["rodas", "--" + experiments.architecture_mode(), "-u", "Cmdenv", "-f", "omnetpp.ini", "-f", folder / "steps.ini",
                "-c", case, "-r", "0", f"--result-dir={folder / 'results'}"]
     log = folder / (case + ".log")
     with log.open("w") as stream:

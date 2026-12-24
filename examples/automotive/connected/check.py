@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -136,7 +137,7 @@ def check_cancellation(folder, reuse):
     # The two actions share sequence zero. Assign each an 800 ms lifetime
     # from reception so swapping the erased origin shifts the final release.
     if not reuse:
-        subprocess.run(["rodas", "--debug", "-u", "Cmdenv", "-c", "Cancel", "-r", "0",
+        subprocess.run(["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", "Cancel", "-r", "0",
                         "--*.rear.response.releaseDelay=800ms", "--result-dir=" + str(folder)], check=True)
     data = read_vectors(folder, ["Cancel"], ["activeHazards", "hazardReceptionDelay"])
     times, counts = data["Cancel", "rear.response", "activeHazards"]
@@ -156,7 +157,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.reuse:
         for case in CASES:
-            subprocess.run(["rodas", "--debug", "-u", "Cmdenv", "-c", case, "-r", "0",
+            subprocess.run(["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", case, "-r", "0",
                             "--result-dir=" + str(args.results)], check=True)
     data = read_vectors(args.results)
     check(data)

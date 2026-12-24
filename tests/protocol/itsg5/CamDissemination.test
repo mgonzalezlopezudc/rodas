@@ -39,8 +39,8 @@ static Action moveAfter(double delay, double x)
 
 static Action setBusyRatio(double delay, double ratio)
 {
-    return action().after(delay).run<cModule>("sender.cam", [=](cModule& cam) {
-        cam.emit(cComponent::registerSignal("globalChannelBusyRatio"), ratio);
+    return action().after(delay).run<cModule>("sender.router", [=](cModule& router) {
+        router.emit(cComponent::registerSignal("globalChannelBusyRatio"), ratio);
     });
 }
 
@@ -204,7 +204,7 @@ Define_ProtocolTest(cam_dissemination)
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import inet.protocoltest.itsg5.ItsFacilitiesTestStation;
 
 network CamDisseminationNetwork
@@ -215,7 +215,7 @@ network CamDisseminationNetwork
             sceneLongitude = -8deg;
         }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         sender: ItsFacilitiesTestStation { stationId = 16909060; }
         receiver: ItsFacilitiesTestStation { stationId = 2; }
 }
@@ -237,7 +237,7 @@ seed-set = 0
 *.sender.cam.dccMinimumInterval = ${100ms,300ms,100ms,100ms,100ms,100ms,100ms,100ms,100ms ! rsu}
 *.sender.cam.checkInterval = ${100ms,100ms,100ms,100ms,100ms,70ms,70ms,100ms,100ms ! rsu}
 *.sender.wlan.dccEnabled = ${false,false,true,false,false,false,false,false,false ! rsu}
-*.sender.wlan.dcc.globalBusyRatioModule = "^.^.cam"
+*.sender.wlan.dcc.globalBusyRatioModule = "^.^.router"
 *.receiver.wlan.dccEnabled = false
 **.wlan.radio.transmitter.power = 1.26mW
 **.wlan.radio.receiver.sensitivity = -85dBm

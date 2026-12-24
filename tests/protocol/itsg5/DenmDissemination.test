@@ -384,7 +384,7 @@ Define_ProtocolTest(denm_dissemination)
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import inet.protocoltest.itsg5.ItsDenmTestStation;
 
 network DenmDisseminationNetwork
@@ -395,7 +395,7 @@ network DenmDisseminationNetwork
             sceneLongitude = -8deg;
         }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         first: ItsDenmTestStation { stationId = 16909060; }
         relay: ItsDenmTestStation { stationId = 2; }
         inside: ItsDenmTestStation { stationId = 3; }

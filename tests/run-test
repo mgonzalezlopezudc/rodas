@@ -4,18 +4,41 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 source "$root/setenv"
 mode=${MODE:-debug}
+first=
+last=
+runs=()
+if [[ ${1:-} == --runs ]]; then
+    if (( $# != 3 )) || [[ ! $2 =~ ^[0-9]+(\.\.[0-9]+)?$ ]]; then
+        echo "Usage: tests/run-test --runs N[..M] FILE.test" >&2
+        exit 2
+    fi
+    first=${2%%..*}
+    last=${2##*..}
+    if (( 10#$last < 10#$first )); then echo "Reversed run range: $2" >&2; exit 2; fi
+    # Cmdenv uses the last -r, after the fixture's %extraargs.
+    runs=(-r "$2")
+    echo "Selecting runs $2 of $3"
+    shift 2
+fi
 if (( !$# )); then echo "Usage: tests/run-test FILE.test ..." >&2; exit 2; fi
 for file in "$@"; do (
     cd "$(dirname "$file")"
     file=$(basename "$file")
     # Relative fixture inputs expect <suite>/<work>/<test>.
-    work=$(mktemp -d .rodas-test.XXXXXX)
+    suite=.
+    # Wi-Fi fixtures live one level below the shared ini/ and ned/ directories.
+    if [[ $PWD == "$root/tests/protocol/wifi/itsg5" ]]; then suite=..; fi
+    work=$(mktemp -d "$suite/.rodas-test.XXXXXX")
     trap 'rm -rf "$work"' EXIT
     opp_test gen -w "$work" "$file"
-    args=(-n ".:$root/tests/networks")
+    args=(-n ".:$root/tests/networks" "${runs[@]}")
     protocol="$INET_ROOT/tests/protocol/lib"
     if [[ $PWD == "$root/tests/protocol/"* ]]; then
         args+=(-n "$protocol" -l "$protocol/protocoltest")
+        if grep -qw RodasProtocolTester "$file"; then
+            args+=(-n "$root/tests/protocol/support")
+            cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
+        fi
         if [[ -d ned ]]; then args+=(-n "$PWD/ned"); fi
         if [[ $PWD == "$root/tests/protocol/wifi/"* ]]; then args+=(-n "$root/tests/protocol/wifi/ned"); fi
     fi
@@ -26,7 +49,32 @@ for file in "$@"; do (
         args+=(-l "$PWD/$work/probe")
     fi
     if ! RODAS_MODE="$mode" opp_test run -v -w "$work" -p "$root/bin/rodas" -a "${args[@]}" -- "$file"; then
-        tail -n 30 "$work"/*/test.err >&2
+        grep -A1 '^PROTOCOLTEST .*: FAIL' "$work"/*/test.out >&2 || true
+        tail -n 30 "$work"/*/*.err >&2
         exit 1
+    fi
+    # A single %contains match can hide a missing verdict in another run.
+    verdict=$(grep '^PROTOCOLTEST .*: PASS$' "$file" || true)
+    if [[ -n $verdict || ${#runs[@]} -gt 0 ]]; then
+        awk -v verdict="$verdict" -v first="$first" -v last="$last" '
+            BEGIN {
+                # A fixture can use a different program name for each run.
+                n = split(verdict, names, "\n")
+                for (i = 1; i <= n; i++) expected[names[i]] = 1
+            }
+            /^Preparing for running configuration .* run #[0-9]+/ {
+                if (verdict && count && passes != 1) bad = 1
+                sub(/^.* run #/, "")
+                if (first != "" && $0 + 0 != first + count) bad = 1
+                count++
+                passes = 0
+            }
+            verdict && ($0 in expected) { passes++ }
+            END {
+                if (bad || !count || (verdict && passes != 1) || (first != "" && count != last - first + 1))
+                    exit 1
+                print "Verified " count " run(s)"
+            }
+        ' "$work"/*/test.out || { echo "FAIL: $file had an unexpected run selection or verdict count" >&2; exit 1; }
     fi
 ) done

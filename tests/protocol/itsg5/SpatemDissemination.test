@@ -112,14 +112,14 @@ Define_ProtocolTest(spatem_dissemination)
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 network SpatemDisseminationNetwork
 {
     submodules:
         coordinateSystem: SimpleGeographicCoordinateSystem { sceneLatitude = 42deg; sceneLongitude = -8deg; }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         sender: ItsStation;
         receiver: ItsStation;
 }

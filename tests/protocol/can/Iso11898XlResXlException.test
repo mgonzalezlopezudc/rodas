@@ -117,14 +117,12 @@ EV << "iso11898_xl_resxl_exception compiled\n";
 
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
-
-simple CanObservedPhy extends CanPhy { @class(::CanObservedPhy); }
 
 simple CanResXlFaultBus extends CanBus
 {
     parameters:
         @class(CanResXlFaultBus);
+        @signal[cleanRetry](type=long);
 }
 
 module CanResXlTestLink

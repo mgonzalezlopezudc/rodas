@@ -1,6 +1,6 @@
 # Running RODAS checks
 
-From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. The [simulation checks](smoke) run eleven configurations, verify recorded scalar values and require a clear diagnostic for profile 2. They check specific outcomes in the supplied scenarios. These counts do not establish standards conformance.
+From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs 49 Python tests covering the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) run eleven configurations, verify recorded scalar values and require a clear diagnostic for profile 2. They check specific outcomes in the supplied scenarios. These counts do not establish standards conformance.
 
 ## Native fixtures
 
@@ -17,12 +17,36 @@ MODE=debug tests/run-test tests/unit/BrakeCommand_1.test \
 
 The runner isolates generated probes for each fixture. It defaults to debug because OMNeT++ removes ASSERT checks in release builds. Use `MODE=release` for a release smoke run.
 
-## Extraction results
+For a fixture with several runs, use `--runs` to select one run or a contiguous range. With no override the fixture keeps its original selection. All output expectations still apply. A subset can fail if the fixture requires messages from the omitted runs.
 
-- The release build passed 24 automotive Python tests and three SUMO building conversion tests.
-- All eleven simulation checks passed. The CAN bus recorded 30 frames. The ISO-TP receiver recovered 256 bytes. The stationary vehicle generated three CAMs and the receiver recorded three. In the coupled SUMO scenario the rear vehicle received one DENM hazard warning.
-- The four native fixtures above passed in release mode, including all five profile 1 runs. Release execution of assertion-only tests checks compilation and execution only.
-- An additional `Domain` run in [the vehicle platform](../examples/automotive/platform) completed and recorded one DENM at the rear vehicle.
-- `GeoNetworkingShb.test` failed as a combined fixture. The six profile 1 runs succeeded. Run 6 requests profile 2 and stopped at initialization. See [compatibility](../COMPATIBILITY.md) before selecting other mixed fixtures.
+```bash
+tests/run-test --runs 0..4 tests/protocol/itsg5/GeoNetworkingShb.test
+tests/run-test --runs 0..3 tests/protocol/itsg5/CamCongestionFeedback.test
+tests/run-test --runs 0 tests/protocol/itsg5/ItsG5EndToEnd.test
+```
 
-The full native suite, debug build, interactive Qtenv, OSG rendering and IDE integration have not been verified. The historical feature migration test depends on the integrated branch's feature registry.
+For fixtures expecting a `PROTOCOLTEST` pass, the runner checks for one verdict per simulation. A successful simulation exit alone can hide a missed deadline. For example, the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
+
+The [RODAS protocol tester](protocol/support/RodasProtocolTester.cc) extends the stock tester for fixtures that observe packet signals such as `linFrameReceived`. INET 4.8 subscribes to those names as scalar signals and ignores their packet values. The extension forwards those packets to the same matcher. The stock tester still handles standard packet signals and scalar values. The [Vanetza driver](protocol/itsg5/vanetza-interoperability.md) uses the same fixture runner for a bidirectional exchange with an external peer.
+
+## Scenario checks
+
+The [SUMO instructions](misc/sumo/README.md) cover both backends and the neighbor cache control. The connected, merge and platform architecture checks default to debug. To run the architecture comparison in release mode, use a fresh output directory.
+
+```bash
+RODAS_MODE=release python3 examples/automotive/platform/check.py --results "$(mktemp -d)/architecture"
+```
+
+The campaign records the selected mode and hashes of the simulator and libraries. The repetition check uses release explicitly. Scripts with a `--debug` option retain their own command-line selection.
+
+## Standalone verification
+
+To run the entire native selection and keep going after a failure, build the release libraries, including INET's protocol test library, and run from the RODAS root.
+
+```bash
+git ls-files -z 'tests/*.test' | MODE=release xargs -0 -n1 tests/run-test
+```
+
+The command returns a nonzero status if any fixture fails. It keeps all run selections and expectations intact.
+
+The release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical feature migration test depends on the integrated branch's feature registry.

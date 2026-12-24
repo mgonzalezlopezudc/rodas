@@ -194,9 +194,20 @@ import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
-simple FaultReceiverObserver extends CanPhy { @class(FaultReceiverObserver); }
+simple FaultReceiverObserver extends CanPhy
+{
+    parameters:
+        @class(FaultReceiverObserver);
+        @signal[observedPcrcError](type=long);
+}
 
-simple FaultWireObserver extends CanBus { @class(FaultWireObserver); }
+simple FaultWireObserver extends CanBus
+{
+    parameters:
+        @class(FaultWireObserver);
+        @signal[observedFinalEofInjection](type=long);
+        @signal[observedSdtCorruption](type=long);
+}
 
 network CanFaultInjectionNet
 {

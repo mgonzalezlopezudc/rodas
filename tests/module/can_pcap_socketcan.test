@@ -147,10 +147,12 @@ if tshark:
     supported = subprocess.check_output([tshark, "-G", "fields"], text=True)
     names = {line.split("\t")[2] for line in supported.splitlines() if line.startswith("F\t")}
     if "canxl.priority" in names:
-        args = [tshark, "-r", "can_capture.pcap", "-T", "fields"]
+        # The generated work directory may be inaccessible to a confined TShark.
+        args = [tshark, "-r", "-", "-T", "fields"]
         for field in fields:
             args.extend(["-e", field])
-        rows = [line.split("\t") for line in subprocess.check_output(args, text=True).splitlines()]
+        with open("can_capture.pcap", "rb") as capture:
+            rows = [line.split("\t") for line in subprocess.check_output(args, stdin=capture, text=True).splitlines()]
         expected = [[str(identifier), str(length), "", "", "", ""] for identifier, length in
                     [(0x123, 4), (0x1abcde01, 8), (0x200, 4), (0x201, 8), (0x300, 64)]]
         expected.append(["", "", "336", "256", "42", ""])

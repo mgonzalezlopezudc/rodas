@@ -74,7 +74,12 @@ import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
-simple ClassicFormObserver extends CanPhy { @class(ClassicFormObserver); }
+simple ClassicFormObserver extends CanPhy
+{
+    parameters:
+        @class(ClassicFormObserver);
+        @signal[observedFormError](type=long);
+}
 
 network CanClassicFormErrorNet
 {

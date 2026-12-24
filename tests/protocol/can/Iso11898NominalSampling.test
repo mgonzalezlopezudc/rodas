@@ -80,13 +80,6 @@ EV << "iso11898_nominal_sampling compiled\n";
 
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
-
-simple CanObservedPhy extends CanPhy
-{
-    parameters:
-        @class(::CanObservedPhy);
-}
 
 module CanNominalSamplingLink
 {

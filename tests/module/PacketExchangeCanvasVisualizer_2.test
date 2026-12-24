@@ -4,7 +4,7 @@ senders, receivers and packets contribute. Retiring a submission must prevent
 a late copy from being attributed to a different packet with the same name.
 
 %file: Test.ned
-import inet.visualizer.canvas.integrated.IntegratedMultiCanvasVisualizer;
+import rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer;
 
 simple ExchangeNode
 {
@@ -20,7 +20,7 @@ network Test
         tx: ExchangeNode;
         rx: ExchangeNode;
         other: ExchangeNode;
-        visualizer: IntegratedMultiCanvasVisualizer;
+        visualizer: AutomotiveIntegratedMultiCanvasVisualizer;
 }
 
 %file: ExchangeNode.cc

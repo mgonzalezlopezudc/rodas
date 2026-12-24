@@ -86,7 +86,12 @@ import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
-simple LoneNodeAckObserver extends CanPhy { @class(LoneNodeAckObserver); }
+simple LoneNodeAckObserver extends CanPhy
+{
+    parameters:
+        @class(LoneNodeAckObserver);
+        @signal[observedPassiveAckError](type=long);
+}
 
 network CanLoneNodeNet
 {

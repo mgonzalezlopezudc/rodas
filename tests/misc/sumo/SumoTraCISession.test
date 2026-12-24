@@ -18,9 +18,9 @@ class TestSession : public inet::SumoTraCISession {
 };
 
 %activity:
-auto root = std::getenv("INET_ROOT");
+auto root = std::getenv("RODAS_ROOT");
 if (!root)
-    throw cRuntimeError("INET_ROOT is required");
+    throw cRuntimeError("RODAS_ROOT is required");
 auto path = std::string(root) + "/showcases/mobility/sumo/basic/cars.sumocfg";
 inet::SumoSession::Options options{"sumo", path};
 TestSession session;

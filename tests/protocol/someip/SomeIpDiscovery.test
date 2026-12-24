@@ -190,7 +190,7 @@ import inet.common.scenario.ScenarioManager;
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.ethernet.Eth100M;
 import inet.node.inet.StandardHost;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 simple AvailabilityMonitor {}
 
@@ -203,7 +203,7 @@ network SomeIpTestNetwork
             script = xml("<script><at t='30ms'><shutdown module='client.app[0]'/></at><at t='100ms'><startup module='client.app[0]'/></at></script>");
         }
         monitor: AvailabilityMonitor;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         configurator: Ipv4NetworkConfigurator;
         client: StandardHost;
         server: StandardHost;

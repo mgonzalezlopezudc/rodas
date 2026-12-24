@@ -54,13 +54,6 @@ EV << "iso11898_arbitration_tie_no_ack compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
-import rodas.physicallayer.wired.can.CanPhy;
-
-simple CanObservedPhy extends CanPhy
-{
-    parameters:
-        @class(::CanObservedPhy);
-}
 
 network CanArbitrationTieNoAckNet
 {

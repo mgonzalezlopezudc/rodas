@@ -121,14 +121,7 @@ EV << "iso11898_data_phase_sampling compiled\n";
 
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
 import rodas.physicallayer.wired.can.ICanBus;
-
-simple CanObservedPhy extends CanPhy
-{
-    parameters:
-        @class(::CanObservedPhy);
-}
 
 simple SamplingWireObserver extends CanBus { @class(SamplingWireObserver); }
 

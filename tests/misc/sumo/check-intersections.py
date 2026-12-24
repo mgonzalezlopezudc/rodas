@@ -33,7 +33,7 @@ def run(config, output, backend):
     ET.SubElement(devices, "device.emissions.probability", value="1")
     scenario.write(directory / "scenario.sumocfg")
     command = [
-        "inet", "--debug", "-u", "Cmdenv", "-f", "intersection.ini", "-c", config, "-r", "0",
+        "rodas", "-u", "Cmdenv", "-f", "intersection.ini", "-c", config, "-r", "0",
         "--sim-time-limit=60s", "--cmdenv-express-mode=false", "--cmdenv-event-banners=false",
         "--*.vehicle[*].**.cmdenv-log-level=warn", "--*.roadside.**.cmdenv-log-level=warn",
         "--*.radioMedium.**.cmdenv-log-level=warn",

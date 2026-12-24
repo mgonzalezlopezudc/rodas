@@ -1,6 +1,6 @@
 # Follow-up showcase checks
 
-This script runs INET in Cmdenv at run index 0. It records console output
+This script runs RODAS in Cmdenv at run index 0. It records console output
 and event logs in the supplied directory, then compares selected traffic
 and packet records and checks expected diagnostics. It also generates a
 small SUMO grid with pedestrian crossings. [check-followup-showcases.py](check-followup-showcases.py)
@@ -38,8 +38,11 @@ to one with `QuadTreeNeighborCache` and a 3 ms refill period. At that
 tick the updated antennas are 11.3 m apart, inside the 11.36 m
 communication range. From the updated sender to the receiver's old
 position the distance is 11.5 m, so a stale cache can miss the receiver.
-Both runs must produce identical selected records and one UDP delivery of
-`sumo-broadcast-0`. In a third run, a tighter mobility bound must reject
+The default comparison requires identical selected records and one UDP
+delivery of `sumo-broadcast-0` in each run. Stock INET misses the cached
+delivery. With `--skip-quadtree`, the checker still requires delivery to
+the updated position and no delivery to a stationary receiver at 10 m.
+A tighter mobility bound must reject
 the lead car's position `(23, 10, 0)` m at 300 ms.
 [Basic configuration](../../../showcases/mobility/sumo/basic/omnetpp.ini)
 

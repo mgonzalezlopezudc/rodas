@@ -49,13 +49,6 @@ EV << "iso11898_bit_timing_violations compiled\n";
 
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
-
-simple CanObservedPhy extends CanPhy
-{
-    parameters:
-        @class(::CanObservedPhy);
-}
 
 network CanBitTimingViolationsNet
 {

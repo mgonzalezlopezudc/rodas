@@ -111,6 +111,8 @@ simple CanCoWinnerAckTestPhy extends CanPhy
 {
     parameters:
         @class(CanCoWinnerAckTestPhy);
+        @signal[observedActiveFlag](type=long);
+        @signal[observedTxError](type=long);
 }
 
 module CanCoWinnerAckTestLink

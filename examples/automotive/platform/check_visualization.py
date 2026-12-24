@@ -3,6 +3,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import os
 from pathlib import Path
 import subprocess
 
@@ -13,7 +14,7 @@ CASES = ("Domain", "DomainOutage", "DomainCutSingle")
 
 def simulate(folder, case):
     # Match the event-chain tests. The panel observes signals synchronously.
-    command = ["rodas", "--debug", "-u", "Cmdenv", "-c", case, "-r", "0",
+    command = ["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", case, "-r", "0",
                f"--result-dir={folder / 'results'}", "--cmdenv-fake-gui=true"]
     for phase in ("before-event", "after-event", "on-simtime", "on-hold"):
         command.append(f"--cmdenv-fake-gui-{phase}-probability=0")

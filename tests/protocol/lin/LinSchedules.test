@@ -78,12 +78,12 @@ Define_ProtocolTest(lin_schedules)
 
 import rodas.linklayer.lin.LinBus;
 import rodas.linklayer.lin.LinNode;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 network LinScheduleNetwork
 {
     submodules:
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         master: LinBus;
         leftDoor: LinNode {
             frameId = 0x12;

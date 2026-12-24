@@ -42,12 +42,12 @@ Define_ProtocolTest(lin_master_polling)
 
 import rodas.linklayer.lin.LinBus;
 import rodas.linklayer.lin.LinNode;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 network LinMasterPolling
 {
     submodules:
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         master: LinBus;
         monitor: LinNode;
     connections:

@@ -5,6 +5,7 @@ import argparse
 from bisect import bisect_right
 from collections import defaultdict
 from math import floor, isclose
+import os
 from pathlib import Path
 import subprocess
 import re
@@ -20,7 +21,7 @@ def require(condition, message):
 def measure(config, output, backend):
     name = output / config
     command = [
-        "rodas", "--debug", "-u", "Cmdenv", "-c", config, "-r", "0",
+        "rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", config, "-r", "0",
         "--cmdenv-express-mode=false", "--cmdenv-event-banners=false",
         "--cmdenv-log-prefix=%t|%M|", "--**.cam.cmdenv-log-level=info",
         "--*.ramp.cam.camPositionSampled.result-recording-modes=vector",

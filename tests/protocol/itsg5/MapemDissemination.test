@@ -140,14 +140,14 @@ Define_ProtocolTest(mapem_dissemination)
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 network MapemDisseminationNetwork
 {
     submodules:
         coordinateSystem: SimpleGeographicCoordinateSystem { sceneLatitude = 42deg; sceneLongitude = -8deg; }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         sender: ItsStation;
         receiver: ItsStation;
         disabled: ItsStation;

@@ -155,12 +155,19 @@ EV << "iso11898_queueing_and_loopback compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
-simple LoopbackBidObserver extends CanBus { @class(LoopbackBidObserver); }
+simple LoopbackBidObserver extends CanBus
+{
+    parameters:
+        @class(LoopbackBidObserver);
+        @signal[observedBidPort](type=long);
+}
 
 network CanQueueingLoopbackNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: LoopbackBidObserver { @display("p=350,250"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=200,100"); }

@@ -73,7 +73,7 @@ Define_ProtocolTest(cam_congestion_feedback)
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import rodas.node.its.ItsStation;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 network CamCongestionFeedbackNetwork
 {
@@ -83,7 +83,7 @@ network CamCongestionFeedbackNetwork
             sceneLongitude = -8deg;
         }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         sender: ItsStation;
         receiver: ItsStation;
 }

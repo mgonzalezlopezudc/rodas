@@ -85,11 +85,13 @@ EV << "iso15765_internal_loopback compiled\n";
 
 %file: test.ned
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 simple LoopbackConfirmationMonitor {}
 network IsoTpLoopbackNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus;
         monitor: LoopbackConfirmationMonitor;
         ecu: CanNode;

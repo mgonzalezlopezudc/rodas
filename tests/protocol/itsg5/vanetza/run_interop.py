@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 
-"""Run the pinned Vanetza peer and the INET serialized boundary fixture."""
+"""Run the pinned Vanetza peer and the RODAS serialized boundary fixture."""
 
 import argparse
 import os
@@ -61,8 +61,7 @@ def main():
         for name in ("inet-btp-a.bin", "inet-cam.bin", "inet-denm.bin"):
             (exchange / name).unlink(missing_ok=True)
         env["INET_VANETZA_EXCHANGE_DIR"] = str(exchange)
-        run(["opp_run_protocol_tests", "--load", ".", "-p", "inet", "--no-build", "-m", "debug",
-             "-w", "^tests/protocol/itsg5$", "-f", r"/VanetzaInteroperability\.test$", "--no-concurrent"], cwd=ROOT, env=env)
+        run([ROOT / "tests/run-test", HERE.parent / "VanetzaInteroperability.test"], cwd=ROOT, env=env)
         run([executable, "receive", exchange])
 
 

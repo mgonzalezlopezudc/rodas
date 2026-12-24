@@ -1,5 +1,47 @@
 # Automotive test corrections
 
+## RODAS with stock INET 4.8.0
+
+The fourth review below describes the integrated automotive branch. Its results cannot be carried over to RODAS. The standalone tree retains 194 of the 195 native fixtures. The shared INET radiotap recorder fixture stayed in INET. Of the 28 Python files, the feature migration test still requires the integrated branch's feature registry. The [test instructions](../../tests/README.md) describe how to run the standalone checks.
+
+### Standalone results
+
+With OMNeT++ 6.5.0, INET `c2d59cfea2` and SUMO 1.25.0, **177 of 194 native fixtures passed in release** after the harness corrections. Counts use the last full attempt for each fixture. A passing subset of a failed fixture does not count as a pass. Release builds omit `ASSERT`, so assertion-only fixtures show that the simulation completed. The selected debug run covered 40 complete fixtures, all passing. It also covered the first five single-hop broadcast runs, the first four CAM feedback runs and run 0 of both end-to-end delivery and network congestion.
+
+| Release selection | Passed | Total | Unresolved |
+| --- | ---: | ---: | --- |
+| Unit | 10 | 11 | The 802.11p bandwidth descriptor check fails. |
+| Module | 19 | 20 | [WireJunctionTransmissionTracking](../../tests/module/WireJunctionTransmissionTracking_1.test) finds two tracked transmissions at 4 µs where it expects one. The stock junction and the RODAS FlexRay fault link have different pruning behavior. |
+| CAN, ISO-TP, FlexRay, LIN and SOME/IP | 113 | 113 | All 35 CAN, 5 ISO-TP, 69 FlexRay, 3 LIN and 1 SOME/IP fixtures pass. |
+| ITS facilities, GeoNetworking and BTP | 10 | 14 | Four mixed or congestion fixtures fail. See the run numbers below. |
+| Wi-Fi access | 3 | 10 | Profile 1, direct exchange and local busy ratio pass. Seven fixtures need radio or MAC behavior absent from the port. |
+| SUMO | 22 | 26 | The three OSG visualization fixtures and `SumoPhysicalEnvironment` could not load their required classes in this build without OSG. |
+
+The passing protocol fixtures include 193 simulations with an explicit pass verdict and a separate [invalid longitude check](../../tests/protocol/itsg5/DenmEventSourceCoordinates.test) requiring a diagnostic. In release the [Vanetza exchange](../../tests/protocol/itsg5/vanetza-interoperability.md) at `12eb84d6fac0` verified BTP-A, CAM and DENM in both directions. The SocketCAN check verified all six records byte by byte and through TShark.
+
+`make check` passed in debug and release with 49 Python tests, eleven simulation configurations and the expected profile 2 rejection. The additional release checks included all 50 vehicle platform scenarios, three gateway configurations, six intersection and corridor configurations, and the two SUMO backends for the basic showcase. Each backend matched 210 traffic ticks and both broadcasts. The vehicle platform receipt records the selected release libraries. These are scenario results. The integrated branch's fingerprint run and standards review have not been repeated for RODAS.
+
+### What the harness observes
+
+A LIN monitor emits a packet on `linFrameReceived`. The stock tester subscribes to that name but only recognizes packet objects on a fixed list of signals. A required frame can time out, and a forbidden frame can go unnoticed. The [RODAS tester](../../tests/protocol/support/RodasProtocolTester.cc) passes packets on additional subscribed signals to the existing matcher with their original names, sources and times. It leaves standard packet and scalar observations to INET. In an isolated control, forbidding the valid first frame in [LinUnconditional](../../tests/protocol/lin/LinUnconditional.test) failed at 3.333333333 ms.
+
+The runner now checks for one expected protocol verdict per simulation. In a two-run control, a single pass in run 0 satisfied the original output match. The runner rejected the missing verdict in run 1. Debug builds also check emitted signals against NED declarations. The [CAN observers](../../tests/protocol/can/ned/CanObservers.ned) declare the measured values, including the scheduled ACK boundaries for each port. In the CAM dissemination fixture the scripted congestion report now comes from the router, with automatic reporting disabled.
+
+The local busy ratio fixture now gives the strong transmitter the same QoS receive capability as the weak transmitter. Both can hear the measuring radio's QoS frame. The original legacy receiver triggered a duplicate-removal assertion in debug. The measured power thresholds and both busy-window expectations are unchanged. The two-layer canvas fixture selects the RODAS integrated visualizer, and the SUMO session fixtures find their input files under `RODAS_ROOT`. The SocketCAN checker streams the capture to TShark because this installation denied access by path inside the generated work directory.
+
+### What remains different on the radio link
+
+| Fixture | Standalone observation |
+| --- | --- |
+| [Single-hop broadcast](../../tests/protocol/itsg5/GeoNetworkingShb.test) | Runs 0–4 pass. In run 5 the test expects a queued packet submitted at 1 ms with a 50 ms lifetime to be dropped at 51 ms. The matcher misses that observation. Run 6 requires profile 2. |
+| [CAM congestion](../../tests/protocol/itsg5/CamCongestionFeedback.test) and [end-to-end delivery](../../tests/protocol/itsg5/ItsG5EndToEnd.test) | CAM runs 0–3 and end-to-end run 0 pass. The other runs require profile 2 or mixed access. |
+| [Network congestion](../../tests/protocol/itsg5/GeoNetworkingDccNet.test) | Runs 0 and 2 pass in release. Run 1 misses the deferral signal under high load. The low-load run checks delivery timing, but silence on a signal the adapter does not emit cannot establish the absence of deferral. |
+| [Admission](../../tests/protocol/wifi/itsg5/HcfDataAdmission.test) and [airtime](../../tests/protocol/wifi/itsg5/ItsG5DccAirtime.test) | The scripted policy does not see the required proposals. The airtime fixture misses a deferral. Stock HCF does not expose the projected exchange needed for these checks. |
+| [Direct exchange](../../tests/protocol/wifi/itsg5/OcbDataExchange.test), [contention](../../tests/protocol/wifi/itsg5/OcbEdca.test) and [receive filtering](../../tests/protocol/wifi/itsg5/OcbReceiveFiltering.test) | The shared configuration selects the RODAS 10 MHz transmitter model. Direct exchanges pass. The contention check fails its first transmission predicate and the receive filter allows a second delivery where at most one is expected. |
+| [Mode descriptors](../../tests/unit/Ieee80211Ofdm10MHzBandwidth_1.test), [NGV](../../tests/protocol/wifi/itsg5/NgvPpdu.test) and the two profile 2 fixtures | Stock mode descriptors report 20 MHz. The transmitted width is checked separately in [profile 1](../../tests/protocol/wifi/itsg5/ItsG5Profile1.test). Stock INET rejects the `bd` mode and RODAS rejects profile 2 at initialization. |
+
+The SUMO radio control also distinguishes two configurations. At 200 ms, the lead and following vehicles are 11.3 m apart, inside the 11.36 m range. With no neighbor cache the broadcast arrives once. With the QuadTree cache it never arrives. The [follow-up checker](../../tests/misc/sumo/check-followup-showcases.py) still requires equality by default. With `--skip-quadtree` the other checks pass, including the stale-position control and 430 pedestrian samples on each backend.
+
 ## Corrections following the fourth review
 
 The changes cover 61 test files and the binary fixtures used by the 62nd test, VanetzaInteroperability. The table below maps the 87 original findings to the revised checks. Its numbers follow the rows of the fourth review's open findings, starting at 1. A **Limit** marks a question the revised fixture still cannot settle. These are engineering responses to the review. An independent reassessment would be needed for new verdicts.

@@ -170,7 +170,9 @@ sim-time-limit = 400ms
 *.peer.wlan.typename = "ItsG5Interface"
 *.peer.wlan.channelNumber = 0
 *.weak.mobility.initialX = 12m
+# Both stations can hear the measuring radio's QoS broadcast at 99.9495 ms.
 *.weak.wlan.mac.qosStation = true
+*.strong.wlan.mac.qosStation = true
 *.weak.wlan.radio.transmitter.power = 0.6uW
 *.strong.mobility.initialX = 12m
 *.strong.wlan.radio.transmitter.power = 0.95uW

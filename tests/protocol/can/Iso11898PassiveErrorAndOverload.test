@@ -131,7 +131,12 @@ import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
-simple PassiveOverloadObserver extends CanPhy { @class(PassiveOverloadObserver); }
+simple PassiveOverloadObserver extends CanPhy
+{
+    parameters:
+        @class(PassiveOverloadObserver);
+        @signal[observedOverload](type=long);
+}
 
 network CanPassiveErrorAndOverloadNet
 {

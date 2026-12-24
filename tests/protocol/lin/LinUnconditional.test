@@ -49,12 +49,12 @@ Define_ProtocolTest(lin_unconditional)
 
 import rodas.linklayer.lin.LinBus;
 import rodas.linklayer.lin.LinNode;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 
 network LinTestNetwork
 {
     submodules:
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         master: LinBus {
             frameIds = [0x12, 0x23];
             dataLengths = [2, 4];

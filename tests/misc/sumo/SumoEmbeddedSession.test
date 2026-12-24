@@ -9,8 +9,10 @@ process, and mutual exclusion between embedded and TraCI sessions.
 #include "rodas/mobility/sumo/SumoTraCISession.h"
 
 %activity:
-auto root = std::getenv("INET_ROOT");
+auto root = std::getenv("RODAS_ROOT");
 ASSERT(root != nullptr);
+if (!root)
+    throw cRuntimeError("RODAS_ROOT is required");
 inet::SumoSession::Options options{"sumo", std::string(root) + "/showcases/mobility/sumo/basic/cars.sumocfg"};
 inet::SumoEmbeddedSession embedded;
 inet::SumoTraCISession traci;

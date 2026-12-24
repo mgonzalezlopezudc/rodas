@@ -189,11 +189,14 @@ import inet.networklayer.common.InterfaceTable;
 import rodas.networklayer.geonetworking.GeoNetworking;
 import rodas.networklayer.geonetworking.ItsPosition;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.transportlayer.btp.Btp;
 
 simple VanetzaBoundary
 {
+    parameters:
+        @signal[packetSentToLower](type=inet::Packet);
+        @signal[localChannelBusyRatio](type=double);
     gates:
         input in;
         output out;
@@ -201,6 +204,8 @@ simple VanetzaBoundary
 
 simple VanetzaBtpPeer
 {
+    parameters:
+        @signal[packetReceivedFromLower](type=inet::Packet);
     gates:
         input in;
         output out;
@@ -227,7 +232,7 @@ network VanetzaInteroperabilityNetwork
             coordinateSystemModule = "^.coordinateSystem";
             epochMilliseconds = 710000001234;
         }
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         boundary: VanetzaBoundary;
         router: GeoNetworking {
             positionModule = "^.position";

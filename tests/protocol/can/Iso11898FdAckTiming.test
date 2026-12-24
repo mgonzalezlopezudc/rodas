@@ -97,16 +97,6 @@ EV << "iso11898_fd_ack_timing compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
-import rodas.physicallayer.wired.can.CanBus;
-import rodas.physicallayer.wired.can.CanPhy;
-
-simple CanObservedBus extends CanBus { @class(::CanObservedBus); }
-
-simple CanObservedPhy extends CanPhy
-{
-    parameters:
-        @class(::CanObservedPhy);
-}
 
 module CanFdAckTestLink
 {
