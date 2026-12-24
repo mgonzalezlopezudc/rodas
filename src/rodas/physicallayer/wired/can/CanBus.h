@@ -8,6 +8,7 @@
 #define __INET_CANBUS_H
 
 #include <algorithm>
+#include <functional>
 #include <map>
 #include <optional>
 #include <set>
@@ -19,6 +20,8 @@
 
 namespace inet {
 namespace physicallayer {
+
+class CanPhy;
 
 /** Local ACK interval reported as details of canAckPulseScheduled. */
 struct INET_API CanAckPulse : public cObject
@@ -63,6 +66,11 @@ class INET_API CanBus : public SimpleModule
     bool enablePropagationDelay = false;          ///< Enable propagation-segment budget checks and ACK delays.
     double busLength = 0.0;                       ///< Default bus length in meters when `nodePositions` is empty.
     double propagationSpeed = 2e8;                ///< Signal propagation speed along the bus in m/s.
+    bool enableControllerMonitoring = false;
+    cMessage *monitorTimer = nullptr;
+    std::multimap<simtime_t, std::function<void()>> monitorEvents;
+    CanPhy *controller(int port);
+    void monitorAt(simtime_t time, std::function<void()> check);
     bool reportArbitrationLossAtBitTime = false;  ///< Delay `CAN_SIG_ARB_LOST` notifications until the losing bit time.
     bool anyBitTimingCheckEnabled = false;        ///< True if at least one port requested bit-timing checks.
     bool enableNominalSampling = false;           ///< Enable quantum-grid waveform sampling at compatible receivers.

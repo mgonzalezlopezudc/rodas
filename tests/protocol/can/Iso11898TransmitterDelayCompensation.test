@@ -99,9 +99,21 @@ Define_ProtocolTestProgram()
     static long fdTrees[2] = {-1, -1};
     static long selectedBit = -1;
     return ProtocolTest("iso11898_transmitter_delay_compensation")
+        // DH2 at index 19 drives recessive and samples dominant (4 * 19 + 2).
+        .meanwhile(exactlyTimes(1, on("xlBeforeSp.sender.can[0].phy").signal("canSecondarySample").filterValue(78)
+            .filterEvent(at(SimTime(9036368750, SIMTIME_PS))).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlBeforeSp.sender.can[0].phy").signal("canTxMismatchReaction").filterValue(21)
+            .filterEvent(at(SimTime(9036375, SIMTIME_NS))).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("canSecondarySample").filterValue(78)
+            .filterEvent(at(SimTime(9036375000, SIMTIME_PS))).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("canTxMismatchReaction").filterValue(22)
+            .filterEvent(at(SimTime(9036475, SIMTIME_NS))).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlBadOffset.sender.can[0].phy").signal("canSecondarySample").filterValue(78)
+            .filterEvent(at(SimTime(9036412500, SIMTIME_PS))).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlBadOffset.sender.can[0].phy").signal("canTxMismatchReaction").filterValue(22)
+            .filterEvent(at(SimTime(9036475, SIMTIME_NS))).within(0.014)))
         // A 16-quantum offset samples exactly the DL1 edge for DH2.
         // Straddle the ordinary sample at 36.375 us by one quantum.
-        // The PHY exposes the resulting reaction, not separate sample events.
         .meanwhile(exactlyTimes(1, on("xlBeforeSp.sender.can[0].phy").signal("canTxSampleOffset")
             .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(268750, SIMTIME_PS); }).within(0.014)))
         // The three probes and the production bid use the same offset.
@@ -243,6 +255,9 @@ network CanTransmitterDelayCompensationNet
 %inifile: omnetpp.ini
 
 [General]
+*.xlBeforeSp.bus.enableControllerMonitoring = true
+*.xlAtSp.bus.enableControllerMonitoring = true
+*.xlBadOffset.bus.enableControllerMonitoring = true
 network = CanTransmitterDelayCompensationNet
 seed-set = 0
 sim-time-limit = 15ms

@@ -7,8 +7,8 @@ sample the same stuffed frame using different synchronization jump
 widths. Two time quanta suffice for this frame, while one time quantum
 allows a sample slip and the malformed reception cannot be acknowledged.
 
-The bus computes the samples and the active flag centrally. The receiver
-gets a notification and does not transmit a separate flag to the bus.
+The bus computes samples centrally. The receiving PHY drives the flag via
+a direct call, so there is no separate flag message on the bus gate.
 
 %includes:
 #include "../../CanPhaseObserver.h"
@@ -36,6 +36,9 @@ Define_ProtocolTestProgram()
     };
 
     return ProtocolTest("iso11898_nominal_sampling")
+        .meanwhile(exactlyTimes(1, on("slipped.receiver.can[0].phy").signal("canActiveFlagDrive").filterValue(CAN_ERR_STUFF)
+            .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
+        .meanwhile(never(on("slipped.sender.can[0].phy").signal("canActiveFlagDrive").within(0.007)))
         .meanwhile(exactlyTimes(1, on("slipped.bus").signal("scheduledDetector").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
         .meanwhile(exactlyTimes(1, on("slipped.bus").signal("dominantInterval").filterValue(12e-6)
@@ -119,6 +122,7 @@ network CanNominalSamplingNet
 %inifile: omnetpp.ini
 
 [General]
+*.slipped.bus.enableControllerMonitoring = true
 network = CanNominalSamplingNet
 seed-set = 0
 *.slipped.*.can[0].phy.typename = "CanObservedPhy"

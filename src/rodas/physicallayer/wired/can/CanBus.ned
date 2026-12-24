@@ -40,6 +40,9 @@ simple CanBus extends SimpleModule like ICanBus
         double busLength @unit(m) = default(0m); // default cable length used when nodePositions is empty
         double propagationSpeed @unit(mps) = default(2e8mps); // signal propagation speed along the wired CAN bus
         string nodePositions = default(""); // optional comma-separated linear bus offsets in meters, one per port[] index
+        // Use attached CanPhy controllers for arbitration, fault monitoring and flag drive.
+        // Arbitration is evaluated in bit order during bid resolution.
+        bool enableControllerMonitoring = default(false);
         bool reportArbitrationLossAtBitTime = default(false); // delay CAN_SIG_ARB_LOST notifications until the exact losing bit time
         @signal[canReceiverSample](type=long); // Analytical samples emitted in calculation order, 2 * port index + level
         @signal[canReceiverSampleTime](type=simtime_t); // Analytical offset from SOF, immediately after canReceiverSample

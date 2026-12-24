@@ -26,7 +26,23 @@ namespace physicallayer {
  */
 class INET_API CanPhy : public SimpleModule
 {
+  public:
+    // The bus schedules these checks only for the winning frame.
+    struct LoopCheck {
+        simtime_t sample, reaction;
+        int bit = -1, reactionBit = -1;
+        uint8_t driven = 0, received = 0;
+    };
+    const LoopCheck& getLoopCheck() const { return loopCheck; }
+    bool compareBit(int index, int driven, int sampled, simsignal_t signal);
+    void reactToMismatch(int index);
+    bool dataRateMismatch(bool xl, bps transmitterRate);
+    bool propagationLimitExceeded(double roundTrip, bps transmitterRate);
+    bool detectPcrcError(const can::CanFrameHeader& header, const std::vector<uint8_t>& bits);
+    bool driveActiveFlag(can::CanErrorType error);
+
   protected:
+    LoopCheck loopCheck;
     /**
      * Stochastic bit-error fault model.
      */

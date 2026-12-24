@@ -8,8 +8,8 @@ INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 3. Under faultModel="ber" (BER = 5e-4), 0 B CBFF frames (44 bits) suffer low loss
    while 2048 B CAN XL frames (~18180 bits) suffer near-100% loss.
    The same XL sender also sends 50 one-byte frames. A good-state peer
-   sends a clean 2048-byte control. Four isolated links check actual
-   injection and delivery counts at two lengths and two rates.
+   sends a clean 2048-byte control. Eight isolated links correlate
+   fault labels and deliveries by frame at four lengths and two rates.
 4. Under faultModel="burst" (Gilbert-Elliott), 20 attempts cause multiple counter
    changes. A control that cannot leave the good state sends three clean frames.
    These finite observations do not establish the burst error correlation.
@@ -18,9 +18,9 @@ INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 6. The model marker for dominant final EOF permits delivery, causes a transmit
    retry and results in a second delivery of the same frame.
 
-The bus computes validation, ACK sampling and error phases. PHY indications
-and MAC reactions do not expose an independent receiver CRC comparison or
-a transmitter pin waveform. EOF faults are represented by bid markers.
+The bus predicts the PCRC error and schedules a local PHY check of the
+wire prefix at the next sample. ACK sampling and error phases remain
+centralized. EOF faults use bid markers.
 
 %extraargs: -r 0..1
 
@@ -42,16 +42,19 @@ using namespace inet::protocoltest;
 using namespace inet::physicallayer;
 
 // A length threshold could imitate the survival contrast on the main bus.
-// Cross two lengths with two rates and follow every one-shot transmission.
+// Cross four lengths with two rates and follow every one-shot transmission.
 class BerTrialMonitor : public cSimpleModule, public cListener
 {
     using cListener::finish;
     int faults = 0;
-    std::set<long> sent, delivered;
+    std::set<long> sent, delivered, clean, corrupt;
+    const int lengths[4] = {512, 2048, 1024, 1536};
     cModule *sender = nullptr;
 
     void initialize() override {
         sender = getModuleByPath("^.sender.can[0].mac");
+        getModuleByPath("^.bus")->subscribe("cleanBid", this);
+        getModuleByPath("^.bus")->subscribe("corruptBid", this);
         sender->subscribe("packetSentToLower", this);
         getModuleByPath("^.sender.can[0].phy")->subscribe("canInjectedErrorType", this);
         getModuleByPath("^.receiver.can[0].mac")->subscribe("packetReceivedFromLower", this);
@@ -61,13 +64,18 @@ class BerTrialMonitor : public cSimpleModule, public cListener
         ++faults;
     }
 
-    void receiveSignal(cComponent *source, simsignal_t, cObject *object, cObject *) override {
+    void receiveSignal(cComponent *source, simsignal_t id, cObject *object, cObject *) override {
         auto packet = check_and_cast<Packet *>(object);
         auto h = packet->peekAtFront<CanFrameHeader>();
-        if (h->getFrameFormat() != CAN_XL || h->getPayloadLength() != (getParentModule()->getIndex() < 2 ? 512 : 2048))
+        if (h->getFrameFormat() != CAN_XL || h->getPayloadLength() != lengths[getParentModule()->getIndex() / 2])
             throw cRuntimeError("Unexpected BER trial frame");
         auto tree = packet->getTreeId();
-        if (source == sender) {
+        if (id == registerSignal("cleanBid") || id == registerSignal("corruptBid")) {
+            auto& bids = id == registerSignal("cleanBid") ? clean : corrupt;
+            if (!bids.insert(tree).second)
+                throw cRuntimeError("Duplicate BER trial bid");
+        }
+        else if (source == sender) {
             if (simTime() != SimTime(1 + sent.size() * 3, SIMTIME_MS) || !sent.insert(tree).second)
                 throw cRuntimeError("Unexpected BER trial attempt");
         }
@@ -78,7 +86,13 @@ class BerTrialMonitor : public cSimpleModule, public cListener
     void finish() override {
         int index = getParentModule()->getIndex();
         // Data bits include fixed stuffing. Nominal BER is zero.
-        int bits = index < 2 ? 4631 : 18148;
+        // DH1, DH2, fixed region from DL1 through FCRC and four FCP bits.
+        int fixedRegion = 24 + 13 + 8 + 32 + 8 * lengths[index / 2] + 32;
+        int bits = 2 + fixedRegion + fixedRegion / 10 + 4;
+        auto allBids = clean;
+        allBids.insert(corrupt.begin(), corrupt.end());
+        if (allBids != sent || clean != delivered || corrupt.size() != size_t(faults))
+            throw cRuntimeError("BER trial bid and delivery trees disagree");
         double rate = index % 2 == 0 ? 3e-5 : 1e-4;
         double p = -std::expm1(bits * std::log1p(-rate));
         if (sent.size() != 160 || std::abs(faults - 160 * p) > 4 * std::sqrt(160 * p * (1 - p)) ||
@@ -101,9 +115,9 @@ class BerProbePhy : public CanPhy
             const auto nominal = nominalBitErrorRate;
             const auto data = dataBitErrorRate;
             nominalBitErrorRate = 0;
-            // XL data bits for 1, 512 and 2048 bytes, including fixed stuff.
-            for (int bits : {134, 4631, 18148}) {
-                for (double rate : {0.0, 0.00005, 0.0005}) {
+            // XL data bits for 1, 512, 1024, 1536 and 2048 bytes, including fixed stuff.
+            for (int bits : {134, 4631, 9137, 13642, 18148}) {
+                for (double rate : {0.0, 3e-5, 5e-5, 1e-4, 5e-4}) {
                     dataBitErrorRate = rate;
                     constexpr int trials = 10000;
                     int hits = 0;
@@ -133,6 +147,8 @@ class FaultWireObserver : public CanBus {
         if (signal && signal->getSignalType() == CAN_SIG_ARB_BID) {
             auto packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
             auto header = packet->peekAtFront<CanFrameHeader>();
+            if (header->getCanId() == 0x321)
+                emit(registerSignal(signal->getBitErrorInjected() ? "corruptBid" : "cleanBid"), packet);
             if (header->getCanId() == 0x556)
                 emit(registerSignal("observedFinalEofInjection"), signal->getDominantFinalEofBit() ? 1L : 0L);
             if (header->getCanId() == 0x555 && header->getFrameFormat() == CAN_CBFF) {
@@ -228,7 +244,13 @@ Define_ProtocolTestProgram()
         return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
     };
     return ProtocolTest("iso11898_fault_injection")
-        .meanwhile(exactlyTimes(9, on("ecuD.can[0].phy").signal("berWithinBounds").filterValue(1).within(0.35)))
+        // Receiver recomputes PCRC at sample 60, 25 ns before the flag.
+        .meanwhile(exactlyTimes(1, on("badPcrc.receiver.can[0].phy").signal("canPcrcMismatch").filterValue(60)
+            .filterEvent(atNs(1040275)).within(0.003)))
+        .meanwhile(never(on("goodPcrc.receiver.can[0].phy").signal("canPcrcMismatch").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].phy").signal("canPcrcMismatch").filterValue(60)
+            .filterEvent(atNs(410040275)).within(0.42)))
+        .meanwhile(exactlyTimes(25, on("ecuD.can[0].phy").signal("berWithinBounds").filterValue(1).within(0.35)))
         // Validation is calculated at arbitration. The bus schedules the
         // flag after PCRC(0) and one further bit, 18 nominal + 43 fast.
         .meanwhile(exactlyTimes(1, on("badPcrc.bus").signal("canWireValidationError").filterValue(CAN_ERR_PCRC)
@@ -541,6 +563,8 @@ simple FaultWireObserver extends CanBus
 {
     parameters:
         @class(FaultWireObserver);
+        @signal[cleanBid](type=cPacket);
+        @signal[corruptBid](type=cPacket);
         @signal[observedFinalEofInjection](type=long);
         @signal[observedSdtCorruption](type=long);
 }
@@ -568,7 +592,7 @@ network CanFaultInjectionNet
 {
     submodules:
         protocolTester: RodasProtocolTester;
-        ber[4]: BerTrialLink;
+        ber[8]: BerTrialLink;
         goodPcrc: FaultTimingLink;
         badPcrc: FaultTimingLink;
         goodEof: FaultTimingLink;
@@ -602,6 +626,8 @@ network CanFaultInjectionNet
 %inifile: omnetpp.ini
 
 [General]
+*.bus.enableControllerMonitoring = true
+*.*Pcrc.bus.enableControllerMonitoring = true
 network = CanFaultInjectionNet
 sim-time-limit = 0.5s
 seed-set = 1
@@ -630,11 +656,15 @@ seed-2-mt = 1${trialSeed}
 *.ber[*].sender.can[0].phy.faultModel = "ber"
 *.ber[0].sender.can[0].phy.dataBitErrorRate = 3e-5
 *.ber[2].sender.can[0].phy.dataBitErrorRate = 3e-5
+*.ber[4].sender.can[0].phy.dataBitErrorRate = 3e-5
+*.ber[6].sender.can[0].phy.dataBitErrorRate = 3e-5
 *.ber[*].sender.can[0].phy.dataBitErrorRate = 1e-4
 *.ber[*].sender.can[0].mac.errorSignalling = false
 *.ber[*].sender.app[0].frameFormat = "xl"
 *.ber[*].sender.app[0].canId = 0x321
 *.ber[0..1].sender.app[0].payloadLength = 512B
+*.ber[4..5].sender.app[0].payloadLength = 1024B
+*.ber[6..7].sender.app[0].payloadLength = 1536B
 *.ber[*].sender.app[0].payloadLength = 2048B
 *.ber[*].sender.app[0].sendInterval = 3ms
 *.ber[*].sender.app[0].sendCount = 160

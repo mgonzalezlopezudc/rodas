@@ -10,8 +10,8 @@ ISO 11898-1:2024 arbitration tie handling (PR 2):
 3. At t = 10 ms: ecuA (BRS=0) and ecuB (BRS=1, oneShotMode=true) simultaneously send
    FBFF 0x255 (8 B, 0x55). The BRS bit error produces an active indication at 34 us.
 
-The bus compares the bids centrally. The fixture checks its attribution
-to B and the resulting one-shot drops, without observing a local bit drive.
+The bus locates the first difference. Both PHYs compare at the nominal
+sample point. B drives an active flag at the next bit boundary.
 
 %includes:
 #include "../../CanPhaseObserver.h"
@@ -52,6 +52,19 @@ Define_ProtocolTestProgram()
             c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(4))->getBytes() == std::vector<uint8_t>(4, 0x55);
     };
     return ProtocolTest("iso11898_arbitration_tie")
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("canCollisionSample").filterValue(80)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5041500, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("canCollisionSample").filterValue(82)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5041500, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("canCollisionSample").filterValue(64)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10033500, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("canCollisionSample").filterValue(66)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10033500, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("canActiveFlagDrive").filterValue(CAN_ERR_BIT)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5042000, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("canActiveFlagDrive").filterValue(CAN_ERR_BIT)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10034000, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(never(on("ecuA.can[0].phy").signal("canActiveFlagDrive").within(0.012)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").within(0.0049)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTransmissionConfirmed").within(0.012)))
         .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("canFrameDropped").within(0.012)))
@@ -237,6 +250,7 @@ network CanArbitrationTieNet
 %inifile: omnetpp.ini
 
 [General]
+*.bus.enableControllerMonitoring = true
 network = CanArbitrationTieNet
 sim-time-limit = 0.05s
 seed-set = 0

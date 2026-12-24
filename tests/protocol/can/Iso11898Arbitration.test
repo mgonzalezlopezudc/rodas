@@ -1,8 +1,9 @@
 %description:
 
 ISO 11898-1:2024 Clauses 6.6.17.4 and 6.6.17.5 -- non-destructive CSMA/CR
-arbitration outcomes on a shared 500 kbps CAN bus. The bus selects the
-winner centrally. Only loss notifications reflect the differing bit time.
+arbitration outcomes on a shared 500 kbps CAN bus. Each contender compares its
+stuffed prefix against the wired AND at bid resolution. Loss notifications
+arrive at the beginning of the differing bit.
 
 Three CanNode ECUs simultaneously submit frames at t = 1 ms:
   - ecuA: CBFF Data ID 0x100 (highest priority)
@@ -41,7 +42,22 @@ Define_Module(ArbitrationBus);
 
 Define_ProtocolTestProgram()
 {
+    auto samples = [](std::vector<long> expected) {
+        return [expected, index = size_t(0)](const MatchContext& c) mutable {
+            if (index >= expected.size() || c.event.value != expected[index++])
+                throw cRuntimeError("Unexpected CAN arbitration comparison");
+            return true;
+        };
+    };
     return ProtocolTest("iso11898_arbitration")
+        // Encoded as 4 * index + 2 * driven + sampled. A mismatch ends
+        // that contender's sequence even while the others keep comparing.
+        .meanwhile(exactlyTimes(3, on("ecuA.can[0].phy").signal("canArbitrationSample")
+            .filterEvent(samples({0, 4, 8})).within(0.010)))
+        .meanwhile(exactlyTimes(22, on("ecuB.can[0].phy").signal("canArbitrationSample")
+            .filterEvent(samples({0, 4, 10, 0, 4, 0, 4, 10, 0, 4, 8, 12, 16, 23, 24, 28, 32, 36, 40, 47, 48, 52})).within(0.010)))
+        .meanwhile(exactlyTimes(21, on("ecuC.can[0].phy").signal("canArbitrationSample")
+            .filterEvent(samples({0, 6, 0, 6, 0, 4, 8, 0, 4, 8, 12, 16, 23, 24, 28, 32, 36, 40, 47, 48, 54})).within(0.010)))
         // C loses at ID10 in each of the first two rounds. B loses at ID9.
         .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("canArbitrationLost")
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1002, SIMTIME_US); }).within(0.010)))
@@ -172,6 +188,7 @@ network CanArbitrationNet
 %inifile: omnetpp.ini
 
 [General]
+*.bus.enableControllerMonitoring = true
 network = CanArbitrationNet
 sim-time-limit = 0.05s
 seed-set = 0

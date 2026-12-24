@@ -141,8 +141,61 @@ void CanPhy::initialize()
     }
 }
 
+bool CanPhy::compareBit(int index, int driven, int sampled, simsignal_t signal)
+{
+    Enter_Method_Silent();
+    emit(signal, 4L * index + 2 * driven + sampled);
+    return driven != sampled;
+}
+
+void CanPhy::reactToMismatch(int index)
+{
+    Enter_Method_Silent();
+    emit(registerSignal("canTxMismatchReaction"), long(index));
+}
+
+bool CanPhy::dataRateMismatch(bool xl, bps transmitterRate)
+{
+    Enter_Method_Silent();
+    const auto localRate = xl ? xlDataBitrate : fdDataBitrate;
+    if (localRate == transmitterRate)
+        return false;
+    emit(registerSignal("canDataRateMismatch"), localRate.get() - transmitterRate.get());
+    return true;
+}
+
+bool CanPhy::propagationLimitExceeded(double roundTrip, bps transmitterRate)
+{
+    Enter_Method_Silent();
+    const double budget = propSeg / (transmitterRate.get() * timeQuanta);
+    if (roundTrip <= budget)
+        return false;
+    emit(registerSignal("canExcessPropagationTime"), SimTime(roundTrip - budget));
+    return true;
+}
+
+bool CanPhy::detectPcrcError(const CanFrameHeader& header, const std::vector<uint8_t>& bits)
+{
+    Enter_Method_Silent();
+    const auto validation = CanBitTiming::validateFrameBitstream(header, bits);
+    if (validation.errorType != CAN_ERR_PCRC)
+        return false;
+    emit(registerSignal("canPcrcMismatch"), long(validation.bitIndex));
+    return true;
+}
+
+bool CanPhy::driveActiveFlag(CanErrorType error)
+{
+    Enter_Method_Silent();
+    if (!errorSignalling)
+        return false;
+    emit(registerSignal("canActiveFlagDrive"), long(error));
+    return true;
+}
+
 simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
 {
+    loopCheck = {};
     const bps dataRate = xl ? xlDataBitrate : fdDataBitrate;
     const double nominalSamplePoint = 1.0 - static_cast<double>(phaseSeg2) / timeQuanta;
     const double dataSamplePoint = xl ? nominalSamplePoint : fdDataSamplePoint;
@@ -192,6 +245,8 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
             // A mismatch at the SSP is detected at the next normal sample.
             while (detectionBit <= end && bitStarts[detectionBit] + normalOffset <= sample)
                 ++detectionBit;
+            if (detectionBit < end)
+                loopCheck = {sample, bitStarts[detectionBit] + normalOffset, i, detectionBit, wire.bits[i], uint8_t(received)};
         }
         if (xl) {
             if (detectionBit < end)
