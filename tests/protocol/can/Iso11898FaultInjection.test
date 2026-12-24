@@ -130,16 +130,22 @@ Define_ProtocolTestProgram()
                 return h->getCanId() == 0x301 && h->getFrameFormat() == CAN_XL && h->getPayloadLength() == 2048 &&
                     xlRequests.count(c.event.treeId) && xlFrames.insert(c.event.treeId).second;
             }).within(0.45)))
-        // Monitor the whole train and its drain, including any late receipts.
-        .meanwhile(atMostTimes(5, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+        // A selector exception is a nonmatch. Match invalid receptions explicitly
+        // so the never guard rejects them, including during queue drain.
+        .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                if (h->getCanId() != 0x301)
-                    return false;
-                if (h->getFrameFormat() != CAN_XL || h->getPayloadLength() != 2048 ||
-                        !xlFrames.count(c.event.treeId) || !xlDeliveries.insert(c.event.treeId).second)
-                    throw cRuntimeError("Malformed, duplicate or unknown XL delivery");
-                return true;
+                if (h->getCanId() == 0x300)
+                    return h->getFrameFormat() != CAN_CBFF || h->getPayloadLength() != 0 ||
+                        !shortFrames.erase(c.event.treeId);
+                if (h->getCanId() == 0x301)
+                    return h->getFrameFormat() != CAN_XL || h->getPayloadLength() != 2048 ||
+                        !xlFrames.count(c.event.treeId) || !xlDeliveries.insert(c.event.treeId).second;
+                return false;
+            }).describe("malformed, duplicate or unknown BER delivery").within(0.45)))
+        .meanwhile(atMostTimes(5, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x301;
             }).within(0.45)))
         .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
@@ -174,11 +180,7 @@ Define_ProtocolTestProgram()
         // 3. BER scaling: 0B CBFF succeeds >= 40/50 times (t=10..160ms), 2048B XL fails >= 45/50 times (t=170..320ms)
         .atLeastTimes(40, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
                               .filterEvent([](const MatchContext& c) {
-                                  if (c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() != 0x300)
-                                      return false;
-                                  if (!shortFrames.erase(c.event.packet->getTreeId()))
-                                      throw cRuntimeError("Duplicate or unknown short frame");
-                                  return true;
+                                  return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x300;
                               })
                               .describe("0 B CBFF survives BER=5e-4 most of the time")
                               .within(0.16))

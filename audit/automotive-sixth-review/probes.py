@@ -68,3 +68,5 @@ if __name__ == "__main__":
            "PROTOCOLTEST iso15765_single_and_multi_frame: FAIL")
     change("protocol/isotp/Iso15765FlowControlAndTimers.test", "9.9ms,9.9ms,10.5ms", "9.9ms,9.9ms,9.9ms",
            "PROTOCOLTEST iso15765_flow_control_and_timers: FAIL")
+    change("protocol/can/Iso11898FaultInjection.test", "!shortFrames.erase(c.event.treeId)",
+           "!shortFrames.erase(-1)", "forbidden event occurred at t=0.010094")
