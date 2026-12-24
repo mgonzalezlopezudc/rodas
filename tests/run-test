@@ -83,6 +83,11 @@ for file in "$@"; do (
         tail -n 30 "$work"/*/*.err >&2
         exit 1
     fi
+
+    if [[ -n ${OUT:-} && -n ${label:-} ]]; then
+        find "$work" -name "*.sca" -exec grep -hE "^(scalar |statistic |field |bin )" {} + | LC_ALL=C sort > "$OUT/$label-$file.scalars"
+        grep -hE "^(PROTOCOLTEST |Preparing for run|Checked )" "$work"/*/test.out > "$OUT/$label-$file.checks" || true
+    fi
     # A single %contains match can hide a missing verdict in another run.
     verdict=$(grep '^PROTOCOLTEST .*: PASS$' "$file" || true)
     if [[ -n $verdict || ${#runs[@]} -gt 0 ]]; then
