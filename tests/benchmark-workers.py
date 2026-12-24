@@ -44,7 +44,7 @@ def measure(output, files, reference, label, jobs, exclude=False, profile=False)
     cpu = after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime
     text = log.read_text()
     actual = sorted(re.findall(r"^--- (.*) \(exit 0\)$", text, re.M))
-    if process.returncode or actual != files or text.count("SKIPPED: 0") != len(files):
+    if process.returncode or actual != sorted(files) or text.count("SKIPPED: 0") != len(files):
         raise ValueError(f"Failed, missing or skipped fixture in {log}")
     counts = sorted((part.splitlines()[0], re.findall(r"^Verified (\d+) run", part, re.M))
                     for part in re.split("^--- ", text, flags=re.M)[1:])
