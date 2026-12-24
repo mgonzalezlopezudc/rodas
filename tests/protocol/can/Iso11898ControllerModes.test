@@ -230,6 +230,7 @@ EV << "iso11898_controller_modes compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import inet.common.scenario.ScenarioManager;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
@@ -249,6 +250,7 @@ module CanControllerModeLink
 network CanControllerModeNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         scenarioManager: ScenarioManager;
         restricted: CanControllerModeLink;
         xlOnly: CanControllerModeLink;

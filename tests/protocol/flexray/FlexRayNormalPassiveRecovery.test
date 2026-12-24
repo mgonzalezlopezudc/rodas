@@ -344,6 +344,7 @@ Define_ProtocolTestProgram()
 EV << "flexray_normal_passive_recovery compiled\n";
 
 %file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.linklayer.flexray.FlexRayClusterConfiguration;
 import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
@@ -377,6 +378,7 @@ module PassiveRecoveryTriple
 network FlexRayNormalPassiveRecoveryNetwork
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         disabled: PassiveRecoveryTriple;
         ord1: PassiveRecoveryTriple;
         ord2: PassiveRecoveryTriple;

@@ -24,6 +24,14 @@ Define_ProtocolTestProgram()
 {
     ProtocolTest test("iso15765_canfd_and_addressing");
     const bool custom = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    // Start both directions at time zero. Otherwise the reverse guard
+    // starts after the forward delivery and outlasts the simulation.
+    for (const std::string ecu : {"ecuA", "ecuB"}) {
+        const auto mac = ecu + ".can[0].mac";
+        test.meanwhile(exactlyTimes(1, on(mac.c_str()).signal("packetSentToLower").within(0.099)))
+            .meanwhile(exactlyTimes(1, on(mac.c_str()).signal("packetReceivedFromLower").within(0.099)))
+            .meanwhile(exactlyTimes(1, on((ecu + ".isotp").c_str()).signal("packetSentToUpper").within(0.099)));
+    }
     auto exchange = [&](std::string sender, std::string receiver, int id, uint8_t target, uint8_t filler) {
         // One address byte, two PCI bytes and 20 application bytes require DLC 12.
         std::vector<uint8_t> expected = {target, 0, 20};
@@ -36,22 +44,16 @@ Define_ProtocolTestProgram()
                 h->getDlc() == 12 && h->getPayloadLength() == 24 &&
                 c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(24))->getBytes() == expected;
         };
-        auto tx = on((sender + ".can[0].mac").c_str()).signal("packetSentToLower");
-        auto rx = on((receiver + ".can[0].mac").c_str()).signal("packetReceivedFromLower");
-        auto upper = on((receiver + ".isotp").c_str()).signal("packetSentToUpper");
-        test.meanwhile(exactlyTimes(1, EventPattern(tx).within(0.099)))
-            .meanwhile(exactlyTimes(1, EventPattern(rx).within(0.099)))
-            .meanwhile(exactlyTimes(1, EventPattern(upper).within(0.099)))
-            .once(on((sender + ".isotp").c_str()).signal("packetSentToLower")
+        test.once(on((sender + ".isotp").c_str()).signal("packetSentToLower")
                 .assertEvent([=](const MatchContext& c) {
                     auto h = c.event.packet->peekAtFront<IsoTpHeader>();
                     return h->getPciType() == ISOTP_SF && h->getExtendedAddressing() &&
                         h->getTargetAddress() == target && h->getDataLength() == 20 &&
                         c.event.packet->peekDataAsBytes()->getBytes() == expected;
                 }).capture("submission", [](const PacketEvent& e) { return e.treeId; }).within(0.025))
-            .once(tx.assertEvent(frame).within(0.001))
-            .once(rx.assertEvent(frame).within(0.01))
-            .once(upper.assertEvent([=](const MatchContext& c) {
+            .once(on((sender + ".can[0].mac").c_str()).signal("packetSentToLower").assertEvent(frame).within(0.001))
+            .once(on((receiver + ".can[0].mac").c_str()).signal("packetReceivedFromLower").assertEvent(frame).within(0.01))
+            .once(on((receiver + ".isotp").c_str()).signal("packetSentToUpper").assertEvent([=](const MatchContext& c) {
                 auto ind = c.event.packet->getTag<IsoTpInd>();
                 return ind->getExtendedAddressing() && ind->getTargetAddress() == target &&
                     c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(20, 0xaa);
@@ -67,12 +69,14 @@ EV << "iso15765_canfd_and_addressing compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
 network IsoTpFdAddrNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }

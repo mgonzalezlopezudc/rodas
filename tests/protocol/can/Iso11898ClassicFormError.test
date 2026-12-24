@@ -96,6 +96,7 @@ EV << "iso11898_classic_form_error compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
@@ -112,6 +113,7 @@ simple FormBus extends CanPhaseObserver { @class(FormBus); @signal[submittedFdf]
 network CanClassicFormErrorNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: FormBus { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }

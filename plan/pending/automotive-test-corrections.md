@@ -1,5 +1,9 @@
 # Automotive test corrections
 
+## Observation windows
+
+The [guard follow-up](../../audit/automotive-guard-followup/README.md) addresses premature success when simulation ends during a timed concurrent check. It includes the ISO-TP and FlexRay timing corrections, a CAN boundary test and stricter per-run verdict validation.
+
 ## Standards follow-up
 
 The [seven open questions](../../audit/automotive-standards-followup/README.md) now distinguish the checked RODAS and peer behavior from the missing or conflicting requirements. Three fixtures gained byte comparisons at the CAN and GeoNetworking boundaries. Keep the standards verdicts open until the missing clauses or authoritative clarifications are available.

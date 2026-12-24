@@ -6,7 +6,19 @@ namespace inet::protocoltest {
 class RodasProtocolTester : public ProtocolTester
 {
   protected:
+    using ProtocolTester::finish;
     using ProtocolTester::receiveSignal;
+
+    void finish() override
+    {
+        // INET 4.8 checks only ordered steps at finish. An open meanwhile
+        // window still needs its minimum count and the full exclusion period.
+        if (matchingMode && !decided && guardsOutstanding()) {
+            finishing = true;
+            decide(false, "simulation ended before all meanwhile windows closed");
+        }
+        ProtocolTester::finish();
+    }
 
     void receiveSignal(cComponent *source, simsignal_t id, cObject *object, cObject *details) override
     {

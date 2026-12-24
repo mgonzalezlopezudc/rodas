@@ -53,6 +53,7 @@ EV << "iso11898_arbitration_tie_no_ack compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
@@ -60,6 +61,7 @@ import rodas.physicallayer.wired.can.CanBus;
 network CanArbitrationTieNoAckNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }

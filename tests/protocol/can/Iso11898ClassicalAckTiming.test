@@ -59,6 +59,7 @@ EV << "iso11898_classical_ack_timing compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
@@ -76,6 +77,7 @@ module CanClassicalAckTestLink
 network CanClassicalAckTimingNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         aggregate: CanClassicalAckTestLink;
         onTime: CanClassicalAckTestLink;
         late: CanClassicalAckTestLink;

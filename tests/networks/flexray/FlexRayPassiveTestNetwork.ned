@@ -4,6 +4,7 @@
 
 package rodas.tests.flexray;
 
+import rodas.protocoltest.RodasProtocolTester;
 import inet.common.scenario.ScenarioManager;
 import rodas.linklayer.flexray.FlexRayClusterConfiguration;
 import rodas.node.flexray.FlexRayNode;
@@ -11,7 +12,7 @@ import inet.physicallayer.wired.common.WireJunction;
 import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 // Two or three ECUs on a passive trunk.
-network FlexRayPassiveTestNetwork
+module FlexRayPassiveTestCluster
 {
     parameters:
         int numNodes = default(2);
@@ -37,4 +38,11 @@ network FlexRayPassiveTestNetwork
             tapA[i].port++ <--> FlexRayWire { delay = parent.delayA; } <--> tapA[i+1].port++;
             tapB[i].port++ <--> FlexRayWire { delay = parent.delayB; } <--> tapB[i+1].port++ if dualChannel;
         }
+}
+
+// Comparison networks reuse the cluster twice but run a single test program.
+network FlexRayPassiveTestNetwork extends FlexRayPassiveTestCluster
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
 }

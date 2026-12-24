@@ -167,7 +167,7 @@ Define_ProtocolTest(geonetworking_dcc_net)
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import inet.protocoltest.itsg5.GeoNetworkingTestStation;
 
 network GeoNetworkingDccNetNetwork
@@ -178,7 +178,7 @@ network GeoNetworkingDccNetNetwork
             sceneLongitude = -8deg;
         }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         first: GeoNetworkingTestStation;
         middle: GeoNetworkingTestStation;
         last: GeoNetworkingTestStation;

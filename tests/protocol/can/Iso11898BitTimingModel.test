@@ -138,6 +138,7 @@ EV << "iso11898_bit_timing_model compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
@@ -151,6 +152,7 @@ simple BrsBus extends CanBus
 network CanBitTimingModelNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: BrsBus { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }

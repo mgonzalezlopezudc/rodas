@@ -219,12 +219,14 @@ Define_ProtocolTestProgram()
 EV << "flexray_digital_link_omission compiled\n";
 
 %file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
 import inet.common.scenario.ScenarioManager;
 import rodas.tests.flexray.FlexRayFaultLinkPair;
 
 network FlexRayDigitalLinkOmissionNetwork
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         scenarioManager: ScenarioManager;
         directPair: FlexRayFaultLinkPair {
             dualChannel = false;

@@ -181,6 +181,7 @@ EV << "iso11898_data_phase_sampling compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.ICanBus;
@@ -201,6 +202,7 @@ module CanDataPhaseSamplingLink
 network CanDataPhaseSamplingNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         fdClose: CanDataPhaseSamplingLink;
         fdFar: CanDataPhaseSamplingLink;
         fdMatched: CanDataPhaseSamplingLink;

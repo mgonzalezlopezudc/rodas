@@ -193,6 +193,7 @@ EV << "iso11898_xl_ber_sweep compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.applications.canapp.CanApp;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
@@ -205,6 +206,7 @@ simple SweepBus extends CanBus { @class(SweepBus); }
 network XlBerSweep
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: SweepBus;
         sender: CanNode;
         receiver: CanNode;

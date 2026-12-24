@@ -36,11 +36,13 @@ Define_ProtocolTestProgram()
 %activity:
 EV << "rate switch probe\n";
 %file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 network CanRateSwitchEdgesNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus;
         sender: CanNode;
         receiver: CanNode;

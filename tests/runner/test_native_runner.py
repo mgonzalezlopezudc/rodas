@@ -31,6 +31,9 @@ if [[ $1 == gen ]]; then
     exit 0
 fi
 work=$4
+if [[ -f "$file.output" ]]; then
+    cp "$file.output" "$work/case/test.out"
+fi
 if [[ $file == range.test ]]; then
     [[ "$*" == *" -r 2..3 "* ]]
     for run in 2 3; do
@@ -123,6 +126,19 @@ fi
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("Verified 2 run(s)", result.stdout)
         self.assertEqual(self.invoke("--runs", "3..2", "range.test").returncode, 2)
+
+    def test_rejects_conflicting_or_misplaced_verdicts(self):
+        (self.directory / "mixed.test").write_text("PROTOCOLTEST sample: PASS\n")
+        header = "Preparing for running configuration General, run #0...\n"
+        passed = "PROTOCOLTEST sample: PASS\n"
+        for output in (passed + header + passed, header + passed * 2,
+                       header + passed + "PROTOCOLTEST sample: FAIL\n",
+                       header + "PROTOCOLTEST other: PASS\n" + passed):
+            with self.subTest(output=output):
+                (self.directory / "mixed.test.output").write_text(output)
+                result = self.invoke("mixed.test")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("unexpected run selection or verdict count, or conflicting verdict", result.stdout)
 
     def test_profile_keeps_failed_and_successful_results_separate(self):
         profile = self.directory / "profile.jsonl"

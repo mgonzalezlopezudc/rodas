@@ -83,6 +83,7 @@ EV << "iso11898_lone_node_ack_exception compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
@@ -97,6 +98,7 @@ simple LoneNodeAckObserver extends CanPhy
 network CanLoneNodeNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,200"); }
         ecuA: CanNode { @display("p=300,100"); }
     connections:

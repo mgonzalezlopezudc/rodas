@@ -204,6 +204,7 @@ EV << "iso11898_transmitter_delay_compensation compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.ICanBus;
@@ -241,6 +242,7 @@ module CanTransmitterDelayTestLink
 network CanTransmitterDelayCompensationNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         fdUncompensated: CanTransmitterDelayTestLink;
         fdCompensated: CanTransmitterDelayTestLink;
         xlUncompensated: CanTransmitterDelayTestLink;

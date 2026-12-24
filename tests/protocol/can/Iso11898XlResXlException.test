@@ -124,6 +124,7 @@ EV << "iso11898_xl_resxl_exception compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
@@ -152,6 +153,7 @@ module CanResXlTestLink
 network CanResXlExceptionNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         silent: CanResXlTestLink;
         formError: CanResXlTestLink;
         mixed: CanResXlTestLink {

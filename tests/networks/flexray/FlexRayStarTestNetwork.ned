@@ -4,6 +4,7 @@
 
 package rodas.tests.flexray;
 
+import rodas.protocoltest.RodasProtocolTester;
 import inet.common.scenario.ScenarioManager;
 import rodas.linklayer.flexray.FlexRayClusterConfiguration;
 import rodas.node.flexray.FlexRayNode;
@@ -18,6 +19,7 @@ network FlexRayStarTestNetwork
         bool mixed = default(false);
         bool hasScenarioManager = default(false);
     submodules:
+        protocolTester: RodasProtocolTester;
         configuration: FlexRayClusterConfiguration;
         scenarioManager: ScenarioManager if hasScenarioManager;
         node[numNodes]: FlexRayNode {

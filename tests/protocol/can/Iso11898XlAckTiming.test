@@ -127,6 +127,7 @@ EV << "iso11898_xl_ack_timing compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 
 simple XlValidationBus extends CanObservedBus { @class(XlValidationBus); @signal[ackDecision](type=long); }
@@ -149,6 +150,7 @@ module CanXlAckTestLink
 network CanXlAckTimingNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         onTime: CanXlAckTestLink;
         local: CanXlAckTestLink;
         late: CanXlAckTestLink;

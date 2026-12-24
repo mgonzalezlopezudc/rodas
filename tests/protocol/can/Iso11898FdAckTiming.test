@@ -96,6 +96,7 @@ EV << "iso11898_fd_ack_timing compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 
 module CanFdAckTestLink
@@ -116,6 +117,7 @@ module CanFdAckTestLink
 network CanFdAckTimingNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         first: CanFdAckTestLink;
         second: CanFdAckTestLink;
         overlap: CanFdAckTestLink { parameters: receivers = 2; }

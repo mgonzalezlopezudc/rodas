@@ -256,7 +256,7 @@ Define_ProtocolTest(btp_demultiplexing)
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import inet.protocoltest.itsg5.GeoNetworkingTestStation;
 import rodas.transportlayer.btp.Btp;
 
@@ -286,7 +286,7 @@ simple BtpDropProbe { @class(BtpDropProbe); }
 network BtpSocketNetwork
 {
     submodules:
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         probe: BtpDropProbe;
         first: BtpSocketEndpoint { localPort = 2001; }
         second: BtpSocketEndpoint { localPort = 2002; }
@@ -309,7 +309,7 @@ network BtpDemultiplexingNetwork
             sceneLongitude = -8deg;
         }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         probe: BtpDropProbe;
         sender: GeoNetworkingTestStation { btpEnabled = true; }
         receiver: GeoNetworkingTestStation { btpEnabled = true; }

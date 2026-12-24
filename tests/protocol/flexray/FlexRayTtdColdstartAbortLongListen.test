@@ -17,6 +17,8 @@ Define_ProtocolTestProgram()
     // following BSS take 64 bits. Channel A adds 125 ns propagation.
     return ProtocolTest("flexray_ttd_coldstart_abort_long_listen")
         .meanwhile(exactlyTimes(0, on("node[0].flexray.controller").signal("startupAborted")
+            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(20180000, SIMTIME_NS) && c.event.time < SimTime(20204225, SIMTIME_NS); }).within(20204226e-9)))
+        .meanwhile(exactlyTimes(0, on("node[0].flexray.controller").signal("startupAborted")
             .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(10080, SIMTIME_US) && c.event.time < SimTime(10098, SIMTIME_US); }).within(0.010098)))
         .meanwhile(exactlyTimes(0, on("node[0].host").signal("packetReceivedFromLower").within(0.02026)))
         .act(FlexRayTestSupport::command("node[0].host", SimTime(1, SIMTIME_US), FLEXRAY_CONFIG_COMPLETE))
@@ -32,8 +34,6 @@ Define_ProtocolTestProgram()
         .once(on("node[0].flexray.controller").signal("startupAborted").within(0.00002)
             .assertValue(9).assertEvent([](const MatchContext& c) { return c.event.time >= SimTime(10098000 + 125 + 64 * 100, SIMTIME_NS) && c.event.time < SimTime(10107, SIMTIME_US); }))
         .once(on("node[0].flexray.controller").signal("casSent").within(0.0101))
-        .meanwhile(exactlyTimes(0, on("node[0].flexray.controller").signal("startupAborted")
-            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(20180000, SIMTIME_NS) && c.event.time < SimTime(20204225, SIMTIME_NS); }).within(20204226e-9)))
         .act(action().at(20180e-6).run<FlexRayPhy>("node[1].flexray.phyA", [](FlexRayPhy& phy) {
             FlexRayTestSupport::sendLow(phy, SimTime(1, SIMTIME_US));
         }))

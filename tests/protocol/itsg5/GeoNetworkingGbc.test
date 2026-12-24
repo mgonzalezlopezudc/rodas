@@ -548,7 +548,7 @@ Define_ProtocolTest(geonetworking_gbc)
 
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import inet.protocoltest.itsg5.GeoNetworkingTestStation;
 
 simple ObserverArrivalProbe { @class(ObserverArrivalProbe); }
@@ -562,7 +562,7 @@ network GeoNetworkingGbcNetwork
             sceneLongitude = -8deg;
         }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         observerProbe: ObserverArrivalProbe;
         rateProbe: ReceivedRateProbe;
         first: GeoNetworkingTestStation;

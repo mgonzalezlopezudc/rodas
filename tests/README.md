@@ -53,9 +53,15 @@ tests/run-test --runs 0..3 tests/protocol/itsg5/CamCongestionFeedback.test
 tests/run-test --runs 0 tests/protocol/itsg5/ItsG5EndToEnd.test
 ```
 
-For fixtures expecting a `PROTOCOLTEST` pass, the runner checks for one verdict per simulation. A successful simulation exit alone can hide a missed deadline. For example, on stock INET the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
+For fixtures expecting a `PROTOCOLTEST` pass, the runner requires exactly one accepted PASS in each selected run. A conflicting FAIL, an unexpected PASS or a verdict before the first run header fails the check. A successful simulation exit alone can hide a missed deadline. For example, on stock INET the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
 
 The [RODAS protocol tester](protocol/support/RodasProtocolTester.cc) extends the stock tester for fixtures that observe packet signals such as `linFrameReceived` and the OCB retry signal `retryLimitReached`. The unmodified INET protocol tester subscribes to those names as scalar signals and ignores their packet values. The extension forwards those packets to the same matcher. The stock tester still handles standard packet signals and scalar values. The [Vanetza driver](protocol/itsg5/vanetza-interoperability.md) uses the same fixture runner for a bidirectional exchange with an external peer.
+
+### Completing an observation window
+
+Use `RodasProtocolTester` for programs with timed `meanwhile` checks. Declare one tester in the top-level network, including when several instances of the same cluster participate. The tester rejects a simulation that finishes with a guard timer still pending. For example, seeing one transmission by 2 ms cannot establish that exactly one occurs within 3 ms. A second transmission could still arrive.
+
+The duration in `.within()` starts when the program reaches the guard. For a window measured from simulation start, put the guard before the first ordered event. Allow enough simulation time for the last window to close. See the [regression checks](../audit/automotive-guard-followup/README.md).
 
 ## Framework regression checks
 

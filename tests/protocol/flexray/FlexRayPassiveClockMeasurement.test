@@ -84,6 +84,7 @@ Define_ProtocolTestProgram()
 EV << "flexray_passive_clock_measurement compiled\n";
 
 %file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.linklayer.flexray.FlexRayClusterConfiguration;
 import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
@@ -110,6 +111,7 @@ module PassiveClockPair
 network FlexRayPassiveClockMeasurementNetwork
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         passivePair: PassiveClockPair;
         activePair: PassiveClockPair;
         missingPair: PassiveClockPair;

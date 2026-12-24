@@ -114,12 +114,14 @@ EV << "iso11898_error_confinement compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
 network CanErrorConfinementNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }

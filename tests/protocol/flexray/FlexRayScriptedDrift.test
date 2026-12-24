@@ -221,12 +221,12 @@ Define_ProtocolTestProgram()
 EV << "flexray_scripted_drift compiled\n";
 
 %file: test.ned
-import rodas.tests.flexray.FlexRayPassiveTestNetwork;
+import rodas.tests.flexray.FlexRayPassiveTestCluster;
 network ScriptedDriftComparison
 {
     submodules:
-        timing: FlexRayPassiveTestNetwork;
-        control: FlexRayPassiveTestNetwork;
+        timing: FlexRayPassiveTestCluster;
+        control: FlexRayPassiveTestCluster;
 }
 
 %inifile: omnetpp.ini

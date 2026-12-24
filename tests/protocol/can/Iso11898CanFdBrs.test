@@ -87,12 +87,14 @@ EV << "iso11898_can_fd_brs compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
 network CanFdBrsNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,200"); }
         edgeBus: CanBus;
         edgeSender: CanNode;

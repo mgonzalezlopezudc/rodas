@@ -171,7 +171,7 @@ Define_ProtocolTest(geonetworking_oriented_gbc)
 
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
 import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
-import inet.protocoltest.ProtocolTester;
+import rodas.protocoltest.RodasProtocolTester;
 import inet.protocoltest.itsg5.GeoNetworkingTestStation;
 
 simple OrientedGbcDropProbe
@@ -183,7 +183,7 @@ network GeoNetworkingOrientedGbcNetwork
     submodules:
         coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem { sceneLatitude = 42deg; sceneLongitude = -8deg; }
         radioMedium: Ieee80211ScalarTapRadioMedium;
-        tester: ProtocolTester;
+        tester: RodasProtocolTester;
         dropProbe: OrientedGbcDropProbe;
         first: GeoNetworkingTestStation;
         relay: GeoNetworkingTestStation;

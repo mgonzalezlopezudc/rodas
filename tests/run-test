@@ -58,8 +58,8 @@ for file in "$@"; do (
     protocol="$INET_ROOT/tests/protocol/lib"
     if [[ $PWD == "$root/tests/protocol/"* ]]; then
         args+=(-n "$protocol" -l "$protocol/protocoltest")
-        # Wi-Fi declares its tester in the shared OCB network, outside the fixture.
-        if [[ $PWD == "$root/tests/protocol/wifi/"* ]] || grep -qw RodasProtocolTester "$file"; then
+        # Wi-Fi and FlexRay also declare testers in shared networks.
+        if [[ $PWD == "$root/tests/protocol/wifi/"* || $PWD == "$root/tests/protocol/flexray" ]] || grep -qw RodasProtocolTester "$file"; then
             args+=(-n "$root/tests/protocol/support")
             cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
         fi
@@ -99,12 +99,15 @@ for file in "$@"; do (
                 count++
                 passes = 0
             }
-            verdict && ($0 in expected) { passes++ }
+            verdict && /^PROTOCOLTEST .*: (PASS|FAIL)$/ {
+                if (!count || !($0 in expected)) bad = 1
+                passes++
+            }
             END {
                 if (bad || !count || (verdict && passes != 1) || (first != "" && count != last - first + 1))
                     exit 1
                 print "Verified " count " run(s)"
             }
-        ' "$work"/*/test.out || { echo "FAIL: $file had an unexpected run selection or verdict count" >&2; exit 1; }
+        ' "$work"/*/test.out || { echo "FAIL: $file had an unexpected run selection or verdict count, or conflicting verdict" >&2; exit 1; }
     fi
 ) done

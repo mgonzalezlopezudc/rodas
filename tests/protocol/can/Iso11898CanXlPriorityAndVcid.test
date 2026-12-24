@@ -119,6 +119,7 @@ EV << "iso11898_can_xl_priority_and_vcid compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.applications.canapp.CanApp;
 import rodas.physicallayer.wired.can.CanBus;
@@ -128,6 +129,7 @@ simple MaskSource extends CanApp { @class(MaskSource); }
 network CanXlMixedNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,250"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=230,100"); }

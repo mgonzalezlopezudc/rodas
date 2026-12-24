@@ -4,6 +4,7 @@
 
 package rodas.tests.flexray;
 
+import rodas.protocoltest.RodasProtocolTester;
 import inet.common.scenario.ScenarioManager;
 import rodas.linklayer.flexray.FlexRayClusterConfiguration;
 import rodas.node.flexray.FlexRayNode;
@@ -52,6 +53,7 @@ network FlexRayFaultLinkTestNetwork
         double delayA @unit(s) = default(125ns);
         double delayB @unit(s) = default(250ns);
     submodules:
+        protocolTester: RodasProtocolTester;
         scenarioManager: ScenarioManager if hasScenarioManager;
         pair: FlexRayFaultLinkPair {
             dualChannel = parent.dualChannel;

@@ -169,6 +169,7 @@ EV << "iso11898_arbitration compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
@@ -177,6 +178,7 @@ simple ArbitrationBus extends CanPhaseObserver { @class(ArbitrationBus); @signal
 network CanArbitrationNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: ArbitrationBus { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }

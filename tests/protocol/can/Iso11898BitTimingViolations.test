@@ -81,12 +81,14 @@ EV << "iso11898_bit_timing_violations compiled\n";
 
 %file: test.ned
 
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
 network CanBitTimingViolationsNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus1: CanPhaseObserver { @display("p=200,200"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=300,100"); }
