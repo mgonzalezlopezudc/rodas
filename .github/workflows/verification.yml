@@ -1,6 +1,8 @@
 name: RODAS verification
 
 on:
+  schedule:
+    - cron: '17 3 * * 1'  # Monday, UTC
   pull_request:
   push:
     branches: [main]
@@ -13,6 +15,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  EXTENDED: ${{ github.event_name == 'schedule' || inputs.extended || false }}
 
 jobs:
   python:
@@ -31,7 +36,7 @@ jobs:
 
   simulation:
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ inputs.extended && 240 || 120 }}
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.extended) && 240 || 120 }}
     strategy:
       fail-fast: false
       matrix:
@@ -46,7 +51,7 @@ jobs:
           path: rodas
       - uses: actions/checkout@v6
         id: inet
-        if: ${{ !inputs.extended }}
+        if: env.EXTENDED != 'true'
         with:
           repository: inet-framework/inet
           ref: d32fbda99f64004f9797f40da6626b1b390cf033 # INET v4.8.0
@@ -58,7 +63,7 @@ jobs:
           ref: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
           path: omnetpp
       - name: Prepare the extended INET sources
-        if: inputs.extended
+        if: env.EXTENDED == 'true'
         run: rodas/_scripts/prepare-inet --sources-only inet
       - uses: ./inet/.github/actions/packages
       - name: Install SUMO and identify the build environment
@@ -67,7 +72,7 @@ jobs:
         run: |
           sudo apt-get install -y sumo
           inet="${{ steps.inet.outputs.commit }}"
-          if [[ "${{ inputs.extended }}" == true ]]; then
+          if [[ "$EXTENDED" == true ]]; then
             # The detached HEAD alone does not identify the staged automotive changes.
             inet="extended-$(git -C inet write-tree)"
           fi
@@ -137,7 +142,7 @@ jobs:
           export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
           source ./setenv
           ccache --zero-stats
-          make -j"$(nproc)" MODE="$MODE"
+          python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
       - name: Check feature migration, smoke scenarios and native fixtures
         working-directory: rodas
         shell: bash
@@ -145,30 +150,41 @@ jobs:
           export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
           source ./setenv
           python3 -m unittest discover -s tests/misc/featurestate
-          tests/smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"
-          if [[ "${{ inputs.extended }}" == true ]]; then
+          python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"
+          if [[ "$EXTENDED" == true ]]; then
             git ls-files -z 'tests/*.test' > "$RUNNER_TEMP/fixtures"
             mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
             echo "Running ${#fixtures[@]} fixtures"
-            tests/run-test --jobs 2 --keep-going "${fixtures[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log"
+            native=(tests/run-test --jobs 2 --keep-going "${fixtures[@]}")
           else
-            make check-focused JOBS=2 2>&1 | tee "$RUNNER_TEMP/native.log"
+            native=(make check-focused JOBS=2)
           fi
-      - name: Show RODAS and probe compiler cache statistics
-        run: ccache --show-stats
+          python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log"
+      - name: Record compiler cache statistics and comparison inputs
+        working-directory: rodas
+        shell: bash
+        run: |
+          ccache --show-stats
+          ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
+          echo "${{ steps.frameworks.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
+          {
+            echo "${{ steps.cache.outputs.frameworks }}-$EXTENDED"
+            cat "$RUNNER_TEMP/framework.txt"
+            git ls-files -s -- Makefile tests '*.ini' '*.ned' | LC_ALL=C sort
+          } | sha256sum > "$RUNNER_TEMP/workload.txt"
       - name: Save OMNeT++ and INET
         uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.extended) && steps.frameworks.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.frameworks.outputs.cache-hit != 'true'
         with:
           path: *frameworks
           key: ${{ steps.frameworks.outputs.cache-primary-key }}
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.extended) && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true'
         with:
           path: /home/runner/work/ccache
           key: ${{ steps.dependencies.outputs.cache-primary-key }}
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.extended) && steps.probes.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true'
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
@@ -179,3 +195,37 @@ jobs:
           path: |
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log
+            ${{ runner.temp }}/build.json
+            ${{ runner.temp }}/native.json
+            ${{ runner.temp }}/smoke.json
+            ${{ runner.temp }}/ccache.txt
+            ${{ runner.temp }}/framework.txt
+            ${{ runner.temp }}/workload.txt
+
+  performance:
+    needs: [python, simulation]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: measurements
+      - uses: actions/cache/restore@v5
+        id: previous
+        with:
+          path: history/performance.json
+          key: performance-v1-${{ env.EXTENDED }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: performance-v1-${{ env.EXTENDED }}-
+      - name: Compare validated results
+        run: python3 tests/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: performance
+          path: history/performance.json
+          if-no-files-found: error
+      - uses: actions/cache/save@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: history/performance.json
+          key: ${{ steps.previous.outputs.cache-primary-key }}

@@ -4,13 +4,19 @@ From the repository root, load the [build environments](../README.md#build-on-li
 
 ## Continuous integration
 
-[GitHub Actions](../.github/workflows/verification.yml) runs on pull requests, pushes to main and manual dispatch. The Python job runs `make check-python` without building the simulator. By default, the debug and release jobs use stock INET 4.8.0 with OpenSceneGraph, OMNeT++ 6.5.0 and Ubuntu’s SUMO package. Each runs the feature migration tests, smoke checks and five focused fixtures covering brake commands, FlexRay recording, CAN filtering, LIN and ITS-G5 profile 1. Download the per-mode logs for simulation diagnostics.
+[GitHub Actions](../.github/workflows/verification.yml) runs on pull requests, pushes to main, manual dispatch and a weekly schedule. The Python job runs `make check-python` without building the simulator. By default, the debug and release jobs use stock INET 4.8.0 with OpenSceneGraph, OMNeT++ 6.5.0 and Ubuntu’s SUMO package. Each runs the feature migration tests, smoke checks and five focused fixtures covering brake commands, FlexRay recording, CAN filtering, LIN and ITS-G5 profile 1. Download the per-mode logs for simulation diagnostics.
 
-To run every tracked native fixture, choose **Run workflow** and enable **Use extended INET** or run `gh workflow run verification.yml --ref main -f extended=true`. Both modes use the staged automotive framework in place of stock INET. They run the smoke checks and all 194 current fixtures, with two workers per mode. A failing fixture leaves the job failed and lets the remaining fixtures run. The `native.log` artifact groups diagnostics by fixture.
+Every Monday at 03:17 UTC, the scheduled run checks every tracked native fixture on the default branch. To start the same suite manually, choose **Run workflow** and enable **Use extended INET** or run `gh workflow run verification.yml --ref main -f extended=true`. Both modes use the staged automotive framework in place of stock INET. They run the smoke checks and all 194 current fixtures, with two workers per mode. A failing fixture leaves the job failed and lets the remaining fixtures run. The `native.log` artifact groups diagnostics by fixture.
 
 The jobs restore the built frameworks and INET protocol test library only for matching revisions, mode, runner image, architecture, workspace path, compiler, linker and package versions. Separate compiler caches cover framework rebuilds and RODAS including probes. Successful simulation jobs save caches on pushes to main and extended runs on main. The extended cache key includes the staged Git tree so it cannot reuse a stock library. Bump the framework cache key version when changing build flags or feature selection.
 
 Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifact on Linux. It times parsing a synthetic log with 4,000 commands, including serial wrap, and records process CPU time, elapsed time and peak resident memory through parsing. Compare timings only when the input and parsed output hashes match and the machines have comparable load. This measures the replay parser, excluding simulation and HTML generation. See the [script profiles](script-profiles.md) for measurements on saved simulation results.
+
+### Reading the performance summary
+
+After all checks pass, the run summary compares elapsed time, CPU time, peak resident memory and compiler cache hits with the last successful main baseline. Download the `performance` artifact for the commit and raw measurements. The build figures cover RODAS compilation. Framework installation and compilation remain separate steps in the job log. Peak memory is the largest process RSS, so parallel workers can use more memory together.
+
+Stock and extended runs keep separate baselines. A dash means no comparable value is available. The comparison skips simulation timings when the framework key, framework cache status or workload fingerprint changes. For the connected replay, identical input must produce identical output before timing comparisons proceed. A mismatch fails the report. Timing changes alone are advisory because runner load varies.
 
 ## Native fixtures
 
