@@ -14,12 +14,13 @@ import threading
 def main():
     parser = argparse.ArgumentParser(prog="tests/run-test", description=__doc__)
     parser.add_argument("-j", "--jobs", type=int, required=True)
+    parser.add_argument("--keep-going", action="store_true", help="run every fixture even after failures")
     parser.add_argument("files", nargs="+", metavar="FILE.test")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     runner = Path(__file__).with_name("run-test")
-    if args.jobs == 1 or len(args.files) == 1:
+    if not args.keep_going and (args.jobs == 1 or len(args.files) == 1):
         os.execv(runner, [runner, *args.files])
 
     pending = iter(args.files)
@@ -29,7 +30,7 @@ def main():
     def worker():
         while True:
             with lock:
-                if failed.is_set():
+                if failed.is_set() and not args.keep_going:
                     return
                 path = next(pending, None)
                 if path is None:

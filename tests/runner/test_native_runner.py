@@ -108,6 +108,14 @@ fi
                 self.assertFalse(list(self.directory.glob(".rodas-test.*")))
         self.assertEqual(self.invoke("--jobs", "0", "probe.test").returncode, 2)
 
+    def test_keep_going_reports_failure_after_all_fixtures(self):
+        for jobs in ("1", "2"):
+            result = self.invoke("--jobs", jobs, "--keep-going", "fail.test", "probe.test", "plain.test")
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("diagnostic for fail.test", result.stdout)
+            self.assertIn("--- probe.test (exit 0)", result.stdout)
+            self.assertIn("--- plain.test (exit 0)", result.stdout)
+
     def test_run_selection(self):
         (self.directory / "range.test").write_text("PROTOCOLTEST sample: PASS\n")
         result = self.invoke("--runs", "2..3", "range.test")
