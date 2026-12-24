@@ -11,11 +11,11 @@ ESI preservation, and synthetic error-signal response (PR 5):
    transmission fails. The retry keeps ESI set at the sender and ecuC.
 4. At t=30ms, ecuC injects an error signal with duringArbitration and
    dominantAfterErrorFlag metadata. This is a regression for the response to
-   those markers; it does not establish a physical stuff error or error flag.
+   those markers. It does not establish a physical stuff error or error flag.
 
-   Run 1 clears both markers to check the ordinary increments.
+   Cross both flags independently so neither can substitute for the other.
 
-%extraargs: -r 0..1
+%extraargs: -r 0..3
 
 %includes:
 #include <set>
@@ -59,7 +59,8 @@ Define_Module(SuspendObserver);
 
 Define_ProtocolTestProgram()
 {
-    const bool marked = getSimulation()->getSystemModule()->par("marked").boolValue();
+    const bool arbitration = getSimulation()->getSystemModule()->par("arbitration").boolValue();
+    const bool dominant = getSimulation()->getSystemModule()->par("dominant").boolValue();
     static long explicitTree, markerTree;
     explicitTree = markerTree = -1;
     static simtime_t tTx1;
@@ -115,12 +116,12 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x250;
             }).within(0.028)))
-        // A's synthetic frame is abandoned in both cases. Only the
-        // unmarked error changes TEC. No transient counter values may hide.
-        .meanwhile(exactlyTimes(marked ? 19 : 20, on("ecuA.can[0].mac").signal("canTecChanged").within(0.031)))
-        .meanwhile(exactlyTimes(marked ? 0 : 1, on("ecuA.can[0].mac").signal("canTecChanged").filterValue(142)
+        // A's synthetic frame is abandoned in every case. Only the
+        // error outside arbitration changes TEC. No transient counter values may hide.
+        .meanwhile(exactlyTimes(arbitration ? 19 : 20, on("ecuA.can[0].mac").signal("canTecChanged").within(0.031)))
+        .meanwhile(exactlyTimes(arbitration ? 0 : 1, on("ecuA.can[0].mac").signal("canTecChanged").filterValue(142)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(30010, SIMTIME_US); }).within(0.031)))
-        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("stuffMarkers").filterValue(marked ? 3 : 0)
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("stuffMarkers").filterValue(2 * arbitration + dominant)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(30010, SIMTIME_US); }).within(0.031)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetDropped")
             .filterEvent([](const MatchContext& c) {
@@ -128,11 +129,11 @@ Define_ProtocolTestProgram()
             }).within(0.031)))
         .meanwhile(exactlyTimes(20, on("ecuB.can[0].mac").signal("canRecChanged").within(0.031)))
         .meanwhile(exactlyTimes(20, on("ecuB.can[0].mac").signal("canRecChanged")
-            .filterEvent([marked, i = 0](const MatchContext& c) mutable {
+            .filterEvent([dominant, i = 0](const MatchContext& c) mutable {
                 ++i;
                 if (i <= 17) return c.event.value == i;
                 if (i <= 19) return c.event.value == 34 - i;
-                return i == 20 && c.event.time == SimTime(30010, SIMTIME_US) && c.event.value == (marked ? 23 : 16);
+                return i == 20 && c.event.time == SimTime(30010, SIMTIME_US) && c.event.value == (dominant ? 23 : 16);
             }).within(0.031)))
         .once(on("ecuA.can[0].mac").signal("canTecChanged")
                   .filterValue(136)
@@ -206,20 +207,20 @@ Define_ProtocolTestProgram()
                   .within(0.032))
         .act(action()
                  .at(0.03001)
-                 .run("ecuC.can[0].phy", [marked](cModule *m) {
+                 .run("ecuC.can[0].phy", [arbitration, dominant](cModule *m) {
                      auto *err = new CanSignal();
                      err->setSignalType(CAN_SIG_ERROR_FRAME);
                      err->setErrorType(CAN_ERR_STUFF);
                      err->setActiveErrorFlag(true);
-                     err->setDuringArbitration(marked);
-                     err->setDominantAfterErrorFlag(marked);
+                     err->setDuringArbitration(arbitration);
+                     err->setDominantAfterErrorFlag(dominant);
                      err->setNominalBitrate(bps(500000));
                      cSimpleModule *sm = check_and_cast<cSimpleModule *>(m);
                      cContextSwitcher ctx(sm);
                      sm->send(err, "phys$o");
                  })
-                 .describe("inject a stuff error with both markers set or both clear"))
-        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(marked ? 23 : 16)
+                 .describe("inject a stuff error with independent transmitter and receiver markers"))
+        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(dominant ? 23 : 16)
                   .describe("the next REC change is +8 with the marker and +1 without")
                   .within(0.0001));
 }
@@ -245,7 +246,8 @@ simple SuspendObserver extends CanObservedPhy
 network CanSuspendAndExceptionsNet
 {
     parameters:
-        bool marked;
+        bool arbitration;
+        bool dominant;
     submodules:
         protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,250"); }
@@ -265,7 +267,8 @@ network = CanSuspendAndExceptionsNet
 sim-time-limit = 0.05s
 seed-set = 0
 
-*.marked = ${true,false}
+*.arbitration = ${true,false}
+*.dominant = ${true,false}
 *.ecu*.can[0].phy.typename = "SuspendObserver"
 *.bus.nominalBitrate = 500kbps
 *.ecu*.can[0].bitrate = 500kbps
