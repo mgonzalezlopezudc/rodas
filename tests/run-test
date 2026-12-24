@@ -61,7 +61,11 @@ for file in "$@"; do (
         # Wi-Fi and FlexRay also declare testers in shared networks.
         if [[ $PWD == "$root/tests/protocol/wifi/"* || $PWD == "$root/tests/protocol/flexray" ]] || grep -qw RodasProtocolTester "$file"; then
             args+=(-n "$root/tests/protocol/support")
-            cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
+            if [[ -n ${RODAS_SHARED_TESTER:-} ]]; then
+                args+=(-l "$RODAS_SHARED_TESTER")
+            else
+                cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
+            fi
         fi
         if [[ -d ned ]]; then args+=(-n "$PWD/ned"); fi
         if [[ $PWD == "$root/tests/protocol/wifi/"* ]]; then args+=(-n "$root/tests/protocol/wifi/ned"); fi

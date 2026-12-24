@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Build the common tester once. Each fixture still loads its own probe in a fresh process.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+if [[ ${RODAS_ROOT:-} != "$root" || -z ${INET_ROOT:-} ]]; then
+    source "$root/setenv"
+fi
+mode=${MODE:-debug}
+work="$root/tests/protocol/support/.rodas-test.$mode"
+if ! mkdir -m 700 -- "$work" 2>/dev/null; then
+    work=$(mktemp -d "$root/tests/protocol/support/.rodas-test.XXXXXX")
+fi
+trap 'rm -rf "$work"' EXIT
+(
+    cd "$work"
+    cp ../RodasProtocolTester.cc .
+    opp_makemake --deep --make-so -o support -I"$INET_ROOT/src" -I"$INET_ROOT/tests/protocol/lib" \
+        -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY
+    make MODE="$mode" O=.build
+)
+RODAS_SHARED_TESTER="$work/support" "$root/tests/run-test" "$@"
