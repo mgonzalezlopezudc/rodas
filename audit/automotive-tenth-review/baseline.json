@@ -1,0 +1,130 @@
+{
+  "commit": "0d22bc361a236efd80f66b359c82a6d17aa8aa81",
+  "inet_tree": "a4d46928e6709f4dc2e30bd3272da237d7573dd4",
+  "jobs_per_mode": 2,
+  "concurrent_modes": true,
+  "benchmark": {
+    "cpu_seconds": 0.261333612,
+    "elapsed_seconds": 0.5477949399501085,
+    "peak_rss_kib": 36968,
+    "commands": 4000,
+    "input_sha256": "4aa3bca6f8900098a2e0094761a8e6270d90c12a7bf3dfde28a98e0d3bfc1295",
+    "output_sha256": "76ddc84e674635b7783f5ffcab07a1a23faa4566017c13cf413e6fb7fdc28e2b"
+  },
+  "release": {
+    "build": {
+      "elapsed_seconds": 13.67078305897303,
+      "cpu_seconds": 28.269812,
+      "peak_rss_kib": 183604
+    },
+    "smoke": {
+      "elapsed_seconds": 22.154574770014733,
+      "cpu_seconds": 12.621387,
+      "peak_rss_kib": 188640
+    },
+    "native": {
+      "elapsed_seconds": 430.7085517439991,
+      "cpu_seconds": 313.261474,
+      "peak_rss_kib": 205176
+    }
+  },
+  "debug": {
+    "build": {
+      "elapsed_seconds": 17.025218314956874,
+      "cpu_seconds": 27.599586000000002,
+      "peak_rss_kib": 569296
+    },
+    "smoke": {
+      "elapsed_seconds": 72.31123600294814,
+      "cpu_seconds": 34.311532,
+      "peak_rss_kib": 230048
+    },
+    "native": {
+      "elapsed_seconds": 1221.1148491099011,
+      "cpu_seconds": 715.5375859999999,
+      "peak_rss_kib": 234648
+    }
+  },
+  "export_checks": {
+    "replay": {
+      "original": {
+        "ReplayControl.csv": "8fbc9964e9664f8eae801c270f5e141747485be112696aee3ac23402b201fb35",
+        "ReplayGateway.csv": "08f8b2af8610a5e7c3fbb92cf0ffef45940e5bd4fb7c76e156b0f60f241f18db",
+        "ReplayHighway.csv": "35e258c2f211c995acef7d643f8df1fb3da49fb548b99b375d1a37b709e115c2",
+        "ReplayOutage.csv": "5770937a7177c63e9b7d115e8ecf188458acb16822fd7a42692d16458e2ab4dc",
+        "replay.html": "aa5ae03e407886476fbe88f2410971d11095963b4c53b94ce0da6df38da335a3",
+        "benchmark.md": "4df6e8c91d00e00ab8e89a4001831013a531b7dc08da3110970123e24e5368bd"
+      },
+      "sha256": {
+        "fresh": {
+          "ReplayControl.csv": "8fbc9964e9664f8eae801c270f5e141747485be112696aee3ac23402b201fb35",
+          "ReplayGateway.csv": "08f8b2af8610a5e7c3fbb92cf0ffef45940e5bd4fb7c76e156b0f60f241f18db",
+          "ReplayHighway.csv": "35e258c2f211c995acef7d643f8df1fb3da49fb548b99b375d1a37b709e115c2",
+          "ReplayOutage.csv": "5770937a7177c63e9b7d115e8ecf188458acb16822fd7a42692d16458e2ab4dc",
+          "replay.html": "aa5ae03e407886476fbe88f2410971d11095963b4c53b94ce0da6df38da335a3",
+          "benchmark.md": "4df6e8c91d00e00ab8e89a4001831013a531b7dc08da3110970123e24e5368bd"
+        },
+        "cached": {
+          "ReplayControl.csv": "8fbc9964e9664f8eae801c270f5e141747485be112696aee3ac23402b201fb35",
+          "ReplayGateway.csv": "08f8b2af8610a5e7c3fbb92cf0ffef45940e5bd4fb7c76e156b0f60f241f18db",
+          "ReplayHighway.csv": "35e258c2f211c995acef7d643f8df1fb3da49fb548b99b375d1a37b709e115c2",
+          "ReplayOutage.csv": "5770937a7177c63e9b7d115e8ecf188458acb16822fd7a42692d16458e2ab4dc",
+          "replay.html": "aa5ae03e407886476fbe88f2410971d11095963b4c53b94ce0da6df38da335a3",
+          "benchmark.md": "4df6e8c91d00e00ab8e89a4001831013a531b7dc08da3110970123e24e5368bd"
+        },
+        "corrupted": {
+          "ReplayControl.csv": "8fbc9964e9664f8eae801c270f5e141747485be112696aee3ac23402b201fb35",
+          "ReplayGateway.csv": "08f8b2af8610a5e7c3fbb92cf0ffef45940e5bd4fb7c76e156b0f60f241f18db",
+          "ReplayHighway.csv": "35e258c2f211c995acef7d643f8df1fb3da49fb548b99b375d1a37b709e115c2",
+          "ReplayOutage.csv": "5770937a7177c63e9b7d115e8ecf188458acb16822fd7a42692d16458e2ab4dc",
+          "replay.html": "aa5ae03e407886476fbe88f2410971d11095963b4c53b94ce0da6df38da335a3",
+          "benchmark.md": "4df6e8c91d00e00ab8e89a4001831013a531b7dc08da3110970123e24e5368bd"
+        },
+        "reused_after_repair": {
+          "ReplayControl.csv": "8fbc9964e9664f8eae801c270f5e141747485be112696aee3ac23402b201fb35",
+          "ReplayGateway.csv": "08f8b2af8610a5e7c3fbb92cf0ffef45940e5bd4fb7c76e156b0f60f241f18db",
+          "ReplayHighway.csv": "35e258c2f211c995acef7d643f8df1fb3da49fb548b99b375d1a37b709e115c2",
+          "ReplayOutage.csv": "5770937a7177c63e9b7d115e8ecf188458acb16822fd7a42692d16458e2ab4dc",
+          "replay.html": "aa5ae03e407886476fbe88f2410971d11095963b4c53b94ce0da6df38da335a3",
+          "benchmark.md": "4df6e8c91d00e00ab8e89a4001831013a531b7dc08da3110970123e24e5368bd"
+        }
+      },
+      "elapsed_seconds": {
+        "fresh": 1.695106758037582,
+        "cached": 0.9243395519442856,
+        "corrupted": 2.0796742290258408,
+        "reused_after_repair": 1.0601531281135976
+      }
+    },
+    "platform": {
+      "original": {
+        "observations.csv": "279f67582ba8aa445bd6a5dcb84cee7069d7e1a6b2da79a8451504769cda73c2",
+        "summary.csv": "29051d087477138d2579d9dd105a673bdd7889d788298fd0c77324cecd3b564b"
+      },
+      "sha256": {
+        "fresh": {
+          "observations.csv": "36d5109a2cb234ff47fbf6ad325a941d08cc9ac54242a9a1456827bda25b3bce",
+          "summary.csv": "29051d087477138d2579d9dd105a673bdd7889d788298fd0c77324cecd3b564b"
+        },
+        "cached": {
+          "observations.csv": "36d5109a2cb234ff47fbf6ad325a941d08cc9ac54242a9a1456827bda25b3bce",
+          "summary.csv": "29051d087477138d2579d9dd105a673bdd7889d788298fd0c77324cecd3b564b"
+        },
+        "corrupted": {
+          "observations.csv": "36d5109a2cb234ff47fbf6ad325a941d08cc9ac54242a9a1456827bda25b3bce",
+          "summary.csv": "29051d087477138d2579d9dd105a673bdd7889d788298fd0c77324cecd3b564b"
+        },
+        "reused_after_repair": {
+          "observations.csv": "36d5109a2cb234ff47fbf6ad325a941d08cc9ac54242a9a1456827bda25b3bce",
+          "summary.csv": "29051d087477138d2579d9dd105a673bdd7889d788298fd0c77324cecd3b564b"
+        }
+      },
+      "elapsed_seconds": {
+        "fresh": 20.27794153103605,
+        "cached": 5.853957677958533,
+        "corrupted": 19.644939457066357,
+        "reused_after_repair": 5.654094967991114
+      }
+    }
+  }
+}
