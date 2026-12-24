@@ -1,0 +1,17 @@
+--- a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
++++ b/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
+@@ -146,10 +146,11 @@
+ const simtime_t Ieee80211OfdmMode::getPhyRxStartDelay() const
+ {
++    // IEEE 802.11-2020 Table 17-21 and IEEE 802.11-2024 Table 17-24.
+     if (channelSpacing == MHz(20))
+-        return 25E-6;
++        return 20E-6;
+     else if (channelSpacing == MHz(10))
+-        return 49E-6;
++        return 40E-6;
+     else if (channelSpacing == MHz(5))
+-        return 97E-6;
++        return 80E-6;
+     else
+         throw cRuntimeError("Unknown channel spacing = %f", channelSpacing.get());
