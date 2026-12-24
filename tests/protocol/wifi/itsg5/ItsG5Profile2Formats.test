@@ -146,6 +146,8 @@ class ItsG5Profile2FormatsAudit : public cSimpleModule, public cListener
     void finish() override
     {
         const int expectedTransmissions = run == 0 || run >= 8 ? 1 : std::min(run, 4);
+        if (dataStarts.size() != static_cast<size_t>(expectedTransmissions))
+            throw cRuntimeError("Expected %d data starts, recorded %zu", expectedTransmissions, dataStarts.size());
         const int expectedProfile1 = run == 0 || run == 8 || run == 10 ? 0 : expectedTransmissions;
         const int expectedProfile2 = run == 7 ? 2 : run == 9 || run >= 11 ? 0 : 1;
         const int expectedProtectionFrames = run >= 11 ? 1 : 0;
