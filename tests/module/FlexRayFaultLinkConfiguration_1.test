@@ -18,6 +18,9 @@ class ObservedFaultLink : public FlexRayFaultLink
 {
   public:
     size_t txCount() const { return txList.size(); }
+    bool shortened(long incomingId, simtime_t end) const {
+        return txList.size() == 1 && txList.front().incomingTxId == incomingId && txList.front().finishTime == end;
+    }
     void injectForTest(cMessage *msg) {
         Enter_Method("injectForTest");
         handleMessage(msg);
@@ -45,12 +48,19 @@ class LinkEndpoint : public cSimpleModule
     }
     void handleMessage(cMessage *msg) override { delete msg; }
   public:
-    void sendPulse()
+    long sendPulse()
     {
-        Enter_Method("sendOmitted");
+        Enter_Method("sendPulse");
         auto sig = new FlexRayWireSignal("omitted");
         long id = sig->getId();
         send(sig, SendOptions().transmissionId(id).duration(SimTime(5, SIMTIME_US)), "g$o");
+        return id;
+    }
+
+    void shortenPulse(long id)
+    {
+        Enter_Method("shortenPulse");
+        send(new FlexRayWireSignal("shorten"), SendOptions().finishTx(id), "g$o");
     }
 
     void sendLowSymbol()
@@ -79,6 +89,8 @@ class FaultLinkDriver : public cSimpleModule
   protected:
     SignalRecorder recorder;
     bool finished = false;
+    long activeId = -1;
+    int checkedUpdates = 0;
 
     static void expectInitError(const char *name, int ports, bool connectFirst, bool connectSecond, const char *substr)
     {
@@ -163,12 +175,21 @@ class FaultLinkDriver : public cSimpleModule
             for (int i = 0; i < 6; ++i) {
                 scheduleAt(SimTime(150 + i * 7, SIMTIME_US), new cMessage("beginPulse"));
                 scheduleAt(SimTime(152 + i * 7, SIMTIME_US), new cMessage("interrupt"));
+                scheduleAt(SimTime(153 + i * 7, SIMTIME_US), new cMessage("checkShortening"));
                 scheduleAt(SimTime(156 + i * 7, SIMTIME_US), new cMessage("restore"));
             }
             return;
         }
         if (msg->isName("beginPulse")) {
-            check_and_cast<LinkEndpoint *>(getParentModule()->getSubmodule("ep0"))->sendPulse();
+            activeId = check_and_cast<LinkEndpoint *>(getParentModule()->getSubmodule("ep0"))->sendPulse();
+            return;
+        }
+        if (msg->isName("checkShortening")) {
+            // The link retains its entry until the next arrival. The end
+            // must have advanced to the update instant, not natural expiry.
+            if (!link->shortened(activeId, simTime() - SimTime(1, SIMTIME_US)))
+                throw cRuntimeError("Expected a single shortened transmission at the link");
+            ++checkedUpdates;
             return;
         }
         if (msg->isName("interrupt") || msg->isName("restore")) {
@@ -178,6 +199,8 @@ class FaultLinkDriver : public cSimpleModule
             IScriptable *scriptable = link;
             scriptable->processCommand(*getEnvir()->getParsedXMLString(interrupt ?
                     "<set-link-state module='link' enabled='false'/>" : "<set-link-state module='link' enabled='true'/>"));
+            if (interrupt)
+                check_and_cast<LinkEndpoint *>(getParentModule()->getSubmodule("ep0"))->shortenPulse(activeId);
             return;
         }
         if (strcmp(msg->getName(), "omitPulse") == 0) {
@@ -269,7 +292,7 @@ class FaultLinkDriver : public cSimpleModule
             expected.push_back(0);
             expected.push_back(1);
         }
-        if (!finished || omittedSent != 20 || recorder.values != expected)
+        if (!finished || checkedUpdates != 6 || omittedSent != 20 || recorder.values != expected)
             throw cRuntimeError("Unexpected linkStateChanged sequence (size=%zu, omitted=%d)",
                     recorder.values.size(), omittedSent);
         EV_INFO << "Verified FlexRayFaultLink configuration and command semantics\n";

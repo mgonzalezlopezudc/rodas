@@ -56,6 +56,9 @@ class MobilityManager : public inet::SumoScenarioManager {
         }
         catch (const cRuntimeError& error) {
             auto testCase = par("testCase").stdstringValue();
+            if (testCase == "normal" || std::string(error.what()).find(
+                    testCase == "highSpeed" ? "vehicle 'a' speed 21 m/s exceeds" : "vehicle 'b' position (13, 10, 0) m is outside") == std::string::npos)
+                throw;
             if (testCase == "highSpeed") {
                 ASSERT(std::string(error.what()).find("vehicle 'a' speed 21 m/s exceeds") != std::string::npos);
                 ASSERT(getSnapshot().time == SIMTIME_ZERO);
@@ -111,12 +114,21 @@ class MobilityProbe : public cSimpleModule, public cListener {
     void receiveSignal(cComponent *source, simsignal_t, cObject *, cObject *) override {
         if (simTime() == SIMTIME_ZERO)
             return;
+        int tick = 1 + changes.size() / 2;
+        if (tick > 5 || simTime() != SimTime(100 * tick, SIMTIME_MS) || source != (changes.size() % 2 ? second : first))
+            throw cRuntimeError("Unexpected mobility notification at tick %d", tick);
         changes.emplace_back(source->getName());
         ASSERT(source != unsampled);
-        if (source == first && simTime() < 0.5) {
+        if (tick <= 4) {
             const Coord headings[] = {Coord::X_AXIS, Coord::Y_AXIS, -Coord::X_AXIS, -Coord::Y_AXIS};
-            int step = simTime().inUnit(SIMTIME_MS) / 100;
+            int step = tick;
             Coord forward = headings[step - 1];
+            if (antennaMobility != first || antennaMobility->getCurrentPosition() != Coord(19 + step, 10, 0) ||
+                    !(antennaMobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).distance(forward) < 1e-12) ||
+                    !(first->getCurrentVelocity().distance(forward * 5) < 1e-12) ||
+                    !(first->getCurrentAcceleration().distance(forward * -2) < 1e-12) ||
+                    second->getCurrentPosition() != Coord(10 + step, 10, 0))
+                throw cRuntimeError("Incorrect paired mobility pose at tick %d", tick);
             ASSERT(antennaMobility == first);
             ASSERT(antennaMobility->getCurrentPosition() == Coord(19 + step, 10, 0));
             ASSERT(antennaMobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).distance(forward) < 1e-12);
@@ -166,6 +178,8 @@ class MobilityProbe : public cSimpleModule, public cListener {
             expectedSteps.emplace_back(100 * step, SIMTIME_MS);
         if (published != expectedSteps)
             throw cRuntimeError("Unexpected completed SUMO steps for %s", testCase.c_str());
+        if (changes.size() != expectedChanges)
+            throw cRuntimeError("Missing paired mobility notifications");
         ASSERT(changes.size() == expectedChanges);
         for (size_t i = 0; i < changes.size(); i += 2)
             ASSERT(changes[i] == "first" && changes[i + 1] == "second");

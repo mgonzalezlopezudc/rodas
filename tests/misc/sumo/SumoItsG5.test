@@ -124,6 +124,10 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
                 return;
             auto packet = check_and_cast<Packet *>(value);
             const auto& indication = packet->getTag<GeoNetworkingInd>();
+            auto payload = packet->peekDataAsBytes()->getBytes();
+            if (roadsidePayloads.count(payload) && (!indication->getGeoBroadcast() ||
+                    gn->getParentModule()->getId() != nodes->getHostModuleId("inside")))
+                throw cRuntimeError("Mislabeled or misdirected roadside payload");
             if (indication->getGeoBroadcast()) {
                 const auto stationId = gn->getParentModule()->getId();
                 if (stationId != nodes->getHostModuleId("inside") || indication->getDestination().distanceA != 35)
@@ -131,7 +135,6 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
                 const auto& position = manager->getSnapshot().vehicles.at("inside").position;
                 if (std::hypot(position.x, position.y) > 35)
                     throw cRuntimeError("Inside vehicle is outside the GeoBroadcast circle");
-                auto payload = packet->peekDataAsBytes()->getBytes();
                 if (!insideDecisions.count(payload) || !insideIndications.insert(payload).second)
                     throw cRuntimeError("Unexpected or repeated GeoBroadcast payload at transport");
             }
@@ -160,7 +163,8 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
                 if (common->getNextHeader() != GEO_NETWORKING_BTP_B || common->getPayloadLength() < 4 || packet->getDataLength() != offset + B(44) + B(common->getPayloadLength()))
                     throw cRuntimeError("Unexpected SHB payload length");
                 const auto bytes = packet->peekDataAt<BytesChunk>(offset + B(44), B(common->getPayloadLength()) - B(4))->getBytes();
-                if (common->getHeaderSubtype() != 0 || packet->peekDataAt<GeoNetworkingBasicHeader>(offset)->getRemainingHopLimit() != 1 ||
+                if (common->getHeaderSubtype() != 0 || common->getMaximumHopLimit() != 1 ||
+                        packet->peekDataAt<GeoNetworkingBasicHeader>(offset)->getRemainingHopLimit() != 1 ||
                         !origins.count(bytes) || origins.at(bytes) != station->getId() || !transmissions.insert(bytes).second)
                     throw cRuntimeError("Expected one single-hop transmission from the CAM generator");
             }
@@ -170,7 +174,7 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
                 if (sent && station->isName("roadside")) {
                     auto area = packet->peekDataAt<GeoNetworkingGbcHeader>(offset + B(12));
                     if (common->getHeaderSubtype() != 0 || area->getLatitude() != 0 ||
-                        area->getLongitude() != 0 || area->getDistanceA() != 35 || area->getDistanceB() != 0)
+                        area->getLongitude() != 0 || area->getDistanceA() != 35 || area->getDistanceB() != 0 || area->getAngle() != 0)
                         throw cRuntimeError("Unexpected DENM destination circle");
                     if (common->getNextHeader() != GEO_NETWORKING_BTP_B || common->getPayloadLength() < 4)
                         throw cRuntimeError("Expected DENM over BTP-B");

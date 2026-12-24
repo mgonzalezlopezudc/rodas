@@ -15,6 +15,14 @@ using namespace inet::protocoltest;
 Define_ProtocolTestProgram()
 {
     auto id = std::make_shared<long>(-1);
+    // A silent drop would also give an empty host trace. Check both
+    // coding errors after each overlap, before adding new contributions.
+    auto checkRejections = [](double at, size_t count) {
+        return action().at(at).run<FlexRayTestHost>("node[2].host", [count](FlexRayTestHost& host) {
+            if (host.rejections != std::vector<std::string>(count, "coding"))
+                throw cRuntimeError("Expected coding rejection of each overlapping contribution");
+        });
+    };
     return ProtocolTest("flexray_active_star_contention")
         .act(action().at(0).run<FlexRayTestHost>("node[2].host", [](FlexRayTestHost& host) { host.captureReceivedBits = true; }))
         .act(FlexRayTestSupport::epoch("node[2].flexray.controller", 0, SimTime(10, SIMTIME_US)))
@@ -25,6 +33,7 @@ Define_ProtocolTestProgram()
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 0, 0, true, false, false, false, false, false, -1, true, 10, 0); }))
         .once(on("node[2].flexray.phyA").signal("channelIdle").within(0.00004)
             .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(80050, SIMTIME_NS); }))
+        .act(checkRejections(81e-6, 2))
         .act(action().at(5049e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 1, 0, true, false, false, false, false, false, -1, false, 8, 0); }))
         .act(action().at(5049.5e-6).run<FlexRayPhy>("node[1].flexray.phyA",
@@ -33,6 +42,7 @@ Define_ProtocolTestProgram()
             [id](FlexRayPhy& phy) { FlexRayTestSupport::shorten(phy, *id); }))
         .once(on("node[2].flexray.phyA").signal("channelIdle").within(0.00001)
             .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(5081350, SIMTIME_NS); }))
+        .act(checkRejections(5082e-6, 4))
         .act(action().at(10049e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 2, 0, true, false, false, false, false, false, -1, false, 8, 0); }))
         .act(action().at(10049.501e-6).run<FlexRayPhy>("node[1].flexray.phyA",
@@ -45,12 +55,14 @@ Define_ProtocolTestProgram()
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 3, 0, true, false, false, false, false, false, -1, true, 10, 0); }))
         .once(on("node[2].flexray.phyA").signal("channelIdle").within(0.00004)
             .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(15079850, SIMTIME_NS); }))
+        .act(checkRejections(15081e-6, 6))
         .act(action().at(20049e-6).run<FlexRayPhy>("node[1].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 4, 0, true, false, false, false, false, false, -1, true, 10, 0); }))
         .act(action().at(20049e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 4, 0, true, false, false, false, false, false, -1, false, 8, 0); }))
         .once(on("node[2].flexray.phyA").signal("channelIdle").within(0.00004)
             .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(20079850, SIMTIME_NS); }))
+        .act(checkRejections(20081e-6, 8))
         .act(action().at(21000e-6).run<FlexRayTestHost>("node[2].host", [](FlexRayTestHost& host) {
             // The PHY reports separate contributions. Compare the multiset because
             // simultaneous starts need not be delivered in transmission order.

@@ -25,17 +25,34 @@ Define_ProtocolTestProgram()
         .act(action().at(0).run<FlexRayPhy>("node[2].flexray.phyA", [level](FlexRayPhy& phy) { phy.subscribe("collisionWireLow", level.get()); }))
         .act(FlexRayTestSupport::command("node[2].host", SimTime(1, SIMTIME_US), FLEXRAY_CONFIG_COMPLETE))
         .act(FlexRayTestSupport::command("node[2].host", SimTime(3, SIMTIME_US), FLEXRAY_WAKEUP))
-        .act(action().at(10026e-6).run<FlexRayPhy>("node[0].flexray.phyA", [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 0, 0); }))
-        .act(action().at(10026.2e-6).run<FlexRayPhy>("node[1].flexray.phyA", [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 2, 0, 0); }))
-        .act(action().at(10027e-6).run<FlexRayPhy>("node[2].flexray.phyA", [level](FlexRayPhy& phy) {
+        // A 300 ns low followed after 200 ns by another 200 ns low
+        // releases after 400 ns, while 300 and 400 ns lows 200 ns apart
+        // qualifies as a collision even though neither qualifies alone.
+        .act(action().at(10026e-6).run<FlexRayPhy>("node[0].flexray.phyA", [](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendFrame(phy, 1, 0, 0, true, false, false, false, false, false, 3);
+        }))
+        .act(action().at(10026.2e-6).run<FlexRayPhy>("node[1].flexray.phyA", [](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendFrame(phy, 2, 0, 0, true, false, false, false, false, false, 2);
+        }))
+        .act(action().at(10028e-6).run<FlexRayPhy>("node[0].flexray.phyA", [](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendFrame(phy, 1, 0, 0, true, false, false, false, false, false, 3);
+        }))
+        .act(action().at(10028.2e-6).run<FlexRayPhy>("node[1].flexray.phyA", [](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendFrame(phy, 2, 0, 0, true, false, false, false, false, false, 4);
+        }))
+        .once(on("node[2].flexray.controller").signal("controllerState").filterValue(7).within(0.000001)
+            .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(10028750, SIMTIME_NS); }))
+        .act(action().at(10029e-6).run<FlexRayPhy>("node[2].flexray.phyA", [level](FlexRayPhy& phy) {
             phy.unsubscribe("collisionWireLow", level.get());
-            if (level->levels.empty() || level->levels.front() != std::make_pair(SimTime(10026250, SIMTIME_NS), true))
-                throw cRuntimeError("Combined collision level must become dominant when the first prefix arrives");
-            for (const auto& [time, low] : level->levels)
-                if (time < SimTime(10026750, SIMTIME_NS) && !low)
-                    throw cRuntimeError("Overlapping dominant prefixes must remain dominant through collision qualification");
+            const std::vector<std::pair<simtime_t, bool>> expected = {
+                {SimTime(10026250, SIMTIME_NS), true}, {SimTime(10026650, SIMTIME_NS), false},
+                {SimTime(10028250, SIMTIME_NS), true}
+            };
+            if (level->levels != expected)
+                throw cRuntimeError("Unexpected combined level during wakeup collision qualification");
         }).run<FlexRayTestHost>("node[2].host", [](FlexRayTestHost& host) {
-            if (host.receivedStarts[0] != std::vector<simtime_t>{SimTime(10026250, SIMTIME_NS), SimTime(10026450, SIMTIME_NS)})
+            if (host.receivedStarts[0] != std::vector<simtime_t>{SimTime(10026250, SIMTIME_NS), SimTime(10026450, SIMTIME_NS),
+                    SimTime(10028250, SIMTIME_NS), SimTime(10028450, SIMTIME_NS)})
                 throw cRuntimeError("Both star contributions must reach the monitoring PHY");
         }));
 }

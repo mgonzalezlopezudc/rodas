@@ -45,7 +45,7 @@ class IntersectionProbe : public cSimpleModule, public cListener
         int unknownBeforeMap = 0;
         bool expired = false;
         bool recovered = false;
-        bool validBeforeExpiry = false;
+        std::vector<simtime_t> retained;
         bool adviceOutstanding = false;
         int advice = 0;
         int withdrawn = 0;
@@ -107,7 +107,9 @@ class IntersectionProbe : public cSimpleModule, public cListener
     void handleMessage(cMessage *) override {
         const auto rsu = getParentModule()->getSubmodule("roadside");
         const auto utcOrigin = getParentModule()->par("utcOriginMilliseconds").intValue();
-        if (step == 1 || step == 2) {
+        // Replaying the same geometry asks each vehicle to report its retained
+        // signal state after the older SPATEM and just before expiry.
+        if (step == 1 || step == 2 || step == 4 || step == 5) {
             its::Mapem map;
             map.intersection = {23, 42};
             map.geometryRevision = step == 1 ? 8 : 9;
@@ -123,13 +125,15 @@ class IntersectionProbe : public cSimpleModule, public cListener
             state.setPublicationTime(utcOrigin + (step == 3 ? 250 : simTime().inUnit(SIMTIME_MS)));
             state.movements = {{1, its::MovementPhase::StopAndRemain, std::nullopt},
                 {2, its::MovementPhase::ProtectedMovementAllowed, std::nullopt}};
+            if (step == 3)
+                std::swap(state.movements[0].phase, state.movements[1].phase);
             if (speedAdvice)
                 state.movements[0].minEndTime = state.getEndTimeMark(utcOrigin + 10000);
             bool published = check_and_cast<SpatemService *>(rsu->getSubmodule("spatem"))->publish(state);
             ASSERT(published);
         }
-        const simtime_t times[] = {SimTime(0.36), SimTime(0.42), SimTime(0.53), SimTime(0.72)};
-        if (step < 4)
+        const simtime_t times[] = {SimTime(0.36), SimTime(0.42), SimTime(0.53), SimTime(0.535), SimTime(0.599), SimTime(0.72)};
+        if (step < 6)
             scheduleAt(times[step], stimulus);
         ++step;
     }
@@ -190,6 +194,8 @@ class IntersectionProbe : public cSimpleModule, public cListener
                 ++observation.unknownBeforeMap;
                 observation.unknown = simTime();
             }
+            if (observation.updates > 0 && simTime() < SimTime(0.6))
+                throw cRuntimeError("Scripted observation disappeared before expiry");
             if (simTime() == SimTime(0.6))
                 observation.expired = true;
         }
@@ -250,8 +256,15 @@ class IntersectionProbe : public cSimpleModule, public cListener
             ASSERT(observation.bound == SimTime(speedAdvice && id == "south" ? 10 : -1));
             ASSERT(simTime() >= SimTime(0.42));
             ASSERT(simTime() - value == (simTime() < SimTime(0.6) ? SimTime(0.30) : SimTime(0.72)));
-            if (simTime() < SimTime(0.6))
-                observation.validBeforeExpiry = true;
+            if (simTime() < SimTime(0.6)) {
+                if (observation.phase != (id == "west" ? 6 : 3) || simTime() - value != SimTime(0.30))
+                    throw cRuntimeError("Scripted phase or publication changed before expiry");
+                if (simTime() >= SimTime(0.535)) {
+                    if (observation.receivedStates.size() != 2)
+                        throw cRuntimeError("Expected older SPATEM before probing the retained phase");
+                    observation.retained.push_back(simTime());
+                }
+            }
             if (simTime() >= SimTime(0.72))
                 observation.recovered = true;
         }
@@ -311,7 +324,12 @@ class IntersectionProbe : public cSimpleModule, public cListener
                 if (observation.revisions != std::vector<int>{8, 9} || observation.mismatch < SimTime(0.36) ||
                     observation.unknown != observation.mismatch)
                     throw cRuntimeError("Missing unknown phase on receipt of mismatched geometry");
-                ASSERT(observation.unknownBeforeMap == 2 && observation.validBeforeExpiry && observation.expired && observation.recovered);
+                const auto& retained = observation.retained;
+                bool validBeforeExpiry = retained.size() == 2 && retained[0] < SimTime(0.56) && retained[1] >= SimTime(0.599);
+                ASSERT(observation.unknownBeforeMap == 2 && validBeforeExpiry && observation.expired && observation.recovered);
+                if (!validBeforeExpiry || !observation.expired || !observation.recovered ||
+                        publishedStates.size() != 3 || observation.receivedStates != publishedStates)
+                    throw cRuntimeError("Missing retained observations, expiry or recovery for %s", id);
                 if (speedAdvice && !strcmp(id, "south"))
                     ASSERT(observation.advice && observation.releasedOnExpiry && !observation.adviceOutstanding);
             }

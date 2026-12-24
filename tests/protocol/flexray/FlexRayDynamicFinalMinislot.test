@@ -14,10 +14,14 @@ Define_ProtocolTestProgram()
 {
     struct Listener : cListener {
         std::vector<int> kinds;
+        bool replacedFirst = false;
         void receiveSignal(cComponent *, simsignal_t, cObject *obj, cObject *) override {
             auto *event = check_and_cast<FlexRayBufferEvent *>(obj);
-            if (event->key && event->key->slotId == 303)
+            if (event->key && event->key->slotId == 303) {
                 kinds.push_back(static_cast<int>(event->kind));
+                if (event->version == 2 && event->previousValidVersion == 1)
+                    replacedFirst = true;
+            }
         }
     };
     auto listener = std::make_shared<Listener>();
@@ -30,9 +34,12 @@ Define_ProtocolTestProgram()
         .meanwhile(never(on("node[0].flexray.controller").signal("dynamicOverrun").within(0.005)))
         .once(on("node[0].flexray.controller").signal("dynamicSlotA").filterValue(303).within(0.005)
             .assertEvent([](const MatchContext& c) { return c.event.time == SimTime(4938, SIMTIME_US); }))
+        // Replacing a still-valid buffer must report exactly the version
+        // originally accepted, even when it could not be selected.
+        .act(FlexRayTestSupport::write("node[0].host", SimTime(4970, SIMTIME_US), 303, 0, {3, 4}))
         .act(action().at(0.005).run<FlexRayController>("node[0].flexray.controller", [listener](FlexRayController& cc) {
             cc.unsubscribe("bufferEvent", listener.get());
-            if (listener->kinds != std::vector<int>{0})
+            if (listener->kinds != std::vector<int>{0, 0} || !listener->replacedFirst)
                 throw cRuntimeError("Slot 303 must be accepted and remain pending without selection or clearing");
         }))
         .act(action().at(0.005).run<FlexRayTestHost>("node[0].host", [](FlexRayTestHost& host) {

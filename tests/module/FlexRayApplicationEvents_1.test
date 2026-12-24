@@ -13,6 +13,7 @@ malformed frames, recorder disabled neutrality, and overwrite/parameter checks.
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "rodas/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/linklayer/flexray/FlexRayBufferEvent.h"
 
 using namespace inet;
 using namespace inet::flexray;
@@ -62,6 +63,26 @@ Define_Module(PreClean);
 class EventsDriver : public cSimpleModule
 {
   protected:
+    struct SelectionObserver : cListener {
+        bool integrated = false;
+        std::map<std::pair<std::string, std::string>, int> eligible;
+        void receiveSignal(cComponent *, simsignal_t, intval_t state, cObject *) override {
+            integrated = state == 1 || state == 2; // NORMAL_ACTIVE or NORMAL_PASSIVE
+        }
+        void receiveSignal(cComponent *, simsignal_t, cObject *obj, cObject *) override {
+            auto event = check_and_cast<FlexRayBufferEvent *>(obj);
+            if (!integrated || event->kind != FlexRayBufferEvent::Kind::SNAPSHOT_SELECTED ||
+                    !event->key || event->key->slotId != 3)
+                return;
+            // Each channel receives one write per generation. Controller
+            // versions start at one and application sequences at zero.
+            if (!event->version || *event->version == 0)
+                throw cRuntimeError("Missing selected buffer version");
+            auto channel = static_cast<int>(event->key->channel);
+            ++eligible[{std::to_string(*event->version - 1), channel == 0 ? "A" : "B"}];
+        }
+    } selection;
+
     static std::string readTextFile(const std::filesystem::path& path)
     {
         std::ifstream in(path);
@@ -98,6 +119,8 @@ class EventsDriver : public cSimpleModule
 
     void initialize() override
     {
+        getModuleByPath("^.observer.flexray.controller")->subscribe("controllerState", &selection);
+        getModuleByPath("^.node[0].flexray.controller")->subscribe("bufferEvent", &selection);
         expectRecorderError("missingPrefix", true, "", "node[0].host", "results/appevents_test", "outputPrefix");
         expectRecorderError("missingSources", true, "bad", "", "results/appevents_test", "source list");
         expectRecorderError("missingModule", true, "bad", "nonexistent.mod", "results/appevents_test", "could not find");
@@ -126,7 +149,8 @@ class EventsDriver : public cSimpleModule
 
     void finish() override
     {
-        // Trigger finish order independence? Recorder is destroyed/finished in network finish(); wait:
+        getModuleByPath("^.observer.flexray.controller")->unsubscribe("controllerState", &selection);
+        getModuleByPath("^.node[0].flexray.controller")->unsubscribe("bufferEvent", &selection);
         // network submodules finish in declaration order, so place driver AFTER recorder in NED!
         auto disabledDir = std::filesystem::path("results/appevents_test/disabled");
         if (std::filesystem::exists(disabledDir))
@@ -192,6 +216,8 @@ class EventsDriver : public cSimpleModule
             if (genSeqs[seq] != 1 || generationTimes[seq] != SimTime(1 + 5 * i, SIMTIME_MS))
                 throw cRuntimeError("Missing or mistimed generation %d", i);
         }
+        if (selection.eligible != accSeqs)
+            throw cRuntimeError("Expected every selected pair after integration (eligible=%zu accepted=%zu)", selection.eligible.size(), accSeqs.size());
         if (receivedTimes != acceptedTimes)
             throw cRuntimeError("Received and accepted event times differ");
         for (const auto& [key, count] : accSeqs) {

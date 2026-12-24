@@ -60,6 +60,14 @@ Define_ProtocolTestProgram()
     auto restoreOmitId = std::make_shared<long>(-1);
 
     return ProtocolTest("flexray_digital_link_omission")
+        .meanwhile(exactlyTimes(1, on("admitDisablePair.faultLinkA").signal("linkStateChanged").filterValue(0)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(3504, SIMTIME_US); }).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("omitShortenPair.faultLinkA").signal("linkStateChanged").filterValue(0)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(100, SIMTIME_US); }).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("restoreOmitPair.faultLinkA").signal("linkStateChanged").filterValue(0)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(100, SIMTIME_US); }).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("restoreOmitPair.faultLinkA").signal("linkStateChanged").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(3708, SIMTIME_US); }).within(0.004)))
         // Start synchronized controllers on transparency pairs (direct vs faultLinkA) and AB omission pair.
         .act(FlexRayTestSupport::epoch("directPair.node[0].flexray.controller", 0, SimTime(10, SIMTIME_US), true))
         .act(FlexRayTestSupport::epoch("directPair.node[1].flexray.controller", 0, SimTime(10, SIMTIME_US), true))
@@ -122,11 +130,14 @@ Define_ProtocolTestProgram()
         .act(action().at(3.500e-3).run<FlexRayPhy>("admitDisablePair.node[0].flexray.phyA", [admitId](FlexRayPhy& phy) {
             *admitId = FlexRayTestSupport::sendFrame(phy, 2, 0, 0);
         }))
+        .act(action().at(3.506e-3).run<FlexRayPhy>("admitDisablePair.node[0].flexray.phyA", [](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendFrame(phy, 3, 0, 0);
+        }))
         .act(action().at(3.508e-3).run<FlexRayPhy>("admitDisablePair.node[0].flexray.phyA", [admitId](FlexRayPhy& phy) {
             FlexRayTestSupport::shorten(phy, *admitId);
         }))
 
-        // b) Omission + shortening: link disabled at 3.600ms, frame starts 3.605ms, shortened 3.609ms (no kernel error!).
+        // b) Omission + shortening: link disabled at 0.100ms, frame starts 3.605ms, shortened 3.609ms (no kernel error!).
         .act(action().at(3.605e-3).run<FlexRayPhy>("omitShortenPair.node[0].flexray.phyA", [omitId](FlexRayPhy& phy) {
             *omitId = FlexRayTestSupport::sendFrame(phy, 2, 0, 0);
         }))
@@ -134,7 +145,7 @@ Define_ProtocolTestProgram()
             FlexRayTestSupport::shorten(phy, *omitId);
         }))
 
-        // c) Restore during omission + shortening: link disabled 3.700ms, frame starts 3.705ms, enabled 3.708ms, shortened 3.711ms.
+        // c) Restore during omission + shortening: link disabled 0.100ms, frame starts 3.705ms, enabled 3.708ms, shortened 3.711ms.
         .act(action().at(3.705e-3).run<FlexRayPhy>("restoreOmitPair.node[0].flexray.phyA", [restoreOmitId](FlexRayPhy& phy) {
             *restoreOmitId = FlexRayTestSupport::sendFrame(phy, 2, 0, 0);
         }))
@@ -142,9 +153,15 @@ Define_ProtocolTestProgram()
             FlexRayTestSupport::shorten(phy, *restoreOmitId);
         }))
 
+        .act(action().at(3.740e-3).run<FlexRayPhy>("restoreOmitPair.node[0].flexray.phyA", [](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendFrame(phy, 3, 0, 0);
+        }))
+
         // Verify shortening interaction outcomes at 4.0 ms:
         .act(action().at(4.000e-3).run<FlexRayTestHost>("admitDisablePair.node[1].host", [](FlexRayTestHost& h) {
-            if (h.receivedStarts[0].size() != 1 || h.updates[0].size() != 1)
+            if (h.receivedStarts[0] != std::vector<simtime_t>{SimTime(3500125, SIMTIME_NS)} ||
+                    h.updates[0] != std::vector<simtime_t>{SimTime(3508125, SIMTIME_NS)} ||
+                    h.receivedIds[0] != h.updateIds[0])
                 throw cRuntimeError("Admitted frame before disable must forward both start and shortening update");
         }))
         .act(action().at(4.001e-3).run<FlexRayTestHost>("omitShortenPair.node[1].host", [](FlexRayTestHost& h) {
@@ -152,8 +169,8 @@ Define_ProtocolTestProgram()
                 throw cRuntimeError("Omitted frame + shorten must not appear at receiver");
         }))
         .act(action().at(4.002e-3).run<FlexRayTestHost>("restoreOmitPair.node[1].host", [](FlexRayTestHost& h) {
-            if (!h.receivedStarts[0].empty() || !h.updates[0].empty())
-                throw cRuntimeError("Frame omitted before restore + shorten must not appear at receiver");
+            if (h.receivedStarts[0] != std::vector<simtime_t>{SimTime(3740125, SIMTIME_NS)} || !h.updates[0].empty())
+                throw cRuntimeError("Only the fresh frame after restoration may reach the receiver");
         }))
 
         // Compare transparency (directPair vs transPair) after cycle 0 & 1 and dynamic shortening at 10.5 ms,

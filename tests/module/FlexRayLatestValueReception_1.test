@@ -293,8 +293,17 @@ class PersistentCheckDriver : public LatestValueDriver
                 }
             }
         }
+        // The link on the observer branch omits B during the release
+        // at 101 ms. Its two neighbors must still be redundant.
+        if (acceptedA[20] != 1 || suppressedB.count(20) || suppressedB[19] != 1 || suppressedB[21] != 1)
+            throw cRuntimeError("Expected only A for sequence 20 between two redundant deliveries");
+        for (const auto& ev : fullListener.events) {
+            if (ev.streamId == 1 && ev.sequence == 20 &&
+                    (ev.channel == 1 || ev.time < SimTime(101, SIMTIME_MS) || ev.time >= SimTime(106, SIMTIME_MS)))
+                throw cRuntimeError("Sequence 20 must reach A alone before the next release");
+        }
         for (const auto& [sequence, count] : acceptedA)
-            if (count != 1 || suppressedB[sequence] != 1)
+            if (count != 1 || (sequence != 20 && suppressedB[sequence] != 1))
                 throw cRuntimeError("Live sequence %u lacks exactly one A acceptance and B suppression", sequence);
         for (const auto& [sequence, count] : suppressedB)
             if (count != 1 || acceptedA[sequence] != 1)
@@ -321,6 +330,8 @@ import rodas.applications.flexray.FlexRayDemoApp;
 import rodas.linklayer.flexray.FlexRayClusterConfiguration;
 import rodas.node.flexray.FlexRayNode;
 import inet.physicallayer.wired.common.WireJunction;
+import inet.common.scenario.ScenarioManager;
+import rodas.physicallayer.wired.flexray.FlexRayFaultLink;
 import rodas.physicallayer.wired.flexray.FlexRayWire;
 
 simple LatestValueApp extends FlexRayDemoApp
@@ -349,6 +360,11 @@ network LatestValueReceptionNetwork
         }
         tapA[3]: WireJunction;
         tapB[3]: WireJunction;
+        commands: ScenarioManager;
+        linkB: FlexRayFaultLink {
+            gates:
+                port[2];
+        }
         driver: PersistentCheckDriver;
     connections allowunconnected:
         node[0].channelA <--> FlexRayWire <--> tapA[0].port++;
@@ -356,7 +372,8 @@ network LatestValueReceptionNetwork
         observer.channelA <--> FlexRayWire <--> tapA[2].port++;
         node[0].channelB <--> FlexRayWire <--> tapB[0].port++;
         node[1].channelB <--> FlexRayWire <--> tapB[1].port++;
-        observer.channelB <--> FlexRayWire <--> tapB[2].port++;
+        observer.channelB <--> FlexRayWire <--> linkB.port[0];
+        linkB.port[1] <--> FlexRayWire <--> tapB[2].port++;
         tapA[0].port++ <--> FlexRayWire { delay = 125ns; } <--> tapA[1].port++;
         tapA[1].port++ <--> FlexRayWire { delay = 125ns; } <--> tapA[2].port++;
         tapB[0].port++ <--> FlexRayWire { delay = 250ns; } <--> tapB[1].port++;
@@ -370,6 +387,7 @@ ned-path = .;../../../../src
 simtime-resolution = fs
 sim-time-limit = 400ms
 seed-set = 0
+*.commands.script = xml("<scenario><at t='101ms'><set-link-state module='linkB' enabled='false'/></at><at t='106ms'><set-link-state module='linkB' enabled='true'/></at></scenario>")
 *.node[*].host.typename = "FlexRayDemoApp"
 *.observer.host.typename = "LatestValueApp"
 *.node[0].host.coldstarter = true

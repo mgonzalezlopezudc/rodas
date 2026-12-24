@@ -58,6 +58,8 @@ class MobilityManager : public SumoScenarioManager
             auto testCase = par("testCase").stdstringValue();
             ASSERT(testCase == "bounds" || testCase == "speed");
             auto expected = testCase == "bounds" ? "position (100, 21, 0) m is outside" : "speed 10 m/s exceeds";
+            if (testCase == "normal" || std::string(error.what()).find(std::string("SUMO person 'shared' ") + expected) == std::string::npos)
+                throw;
             ASSERT(std::string(error.what()).find(std::string("SUMO person 'shared' ") + expected) != std::string::npos);
             ASSERT(simTime() == 0.2 && getSnapshot().time == 0.1);
             rejected = true;
@@ -90,6 +92,10 @@ class PedestrianMobilityProbe : public cSimpleModule, public cListener
             scheduleAt(SimTime(time, SIMTIME_MS), new cMessage("probe"));
     }
     void checkPose(const Coord& position, const Coord& forward, const Coord& velocity) {
+        if (antenna->getMobility() != pedestrian || pedestrian->getCurrentPosition() != position ||
+                !(pedestrian->getCurrentAngularPosition().rotate(Coord::X_AXIS).distance(forward) < 1e-12) ||
+                !(pedestrian->getCurrentVelocity().distance(velocity) < 1e-12))
+            throw cRuntimeError("Incorrect pedestrian antenna pose");
         ASSERT(antenna->getMobility() == pedestrian);
         ASSERT(pedestrian->getCurrentPosition() == position);
         ASSERT((pedestrian->getCurrentAngularPosition().rotate(Coord::X_AXIS) - forward).length() < 1e-12);
@@ -101,14 +107,15 @@ class PedestrianMobilityProbe : public cSimpleModule, public cListener
     void receiveSignal(cComponent *source, simsignal_t, cObject *, cObject *) override {
         if (simTime() == 0)
             return;
+        int tick = changes / 2 + 1;
+        auto expectedSource = changes % 2 == 0 ? static_cast<cComponent *>(vehicle) : pedestrian;
+        if (tick > 3 || simTime() != SimTime(100 * tick, SIMTIME_MS) || manager->getSnapshot().time != simTime() ||
+                source != expectedSource || vehicle->getCurrentPosition() != Coord(tick, 0, 0))
+            throw cRuntimeError("Unexpected pedestrian or vehicle callback at tick %d", tick);
         ASSERT(manager->getSnapshot().time == simTime());
-        if (simTime() <= 0.2) {
-            ASSERT(source == (changes % 2 == 0 ? static_cast<cComponent *>(vehicle) : pedestrian));
-            ASSERT(vehicle->getCurrentPosition() == Coord(simTime() == 0.1 ? 1 : 2, 0, 0));
-            bool east = simTime() == 0.1;
-            checkPose(east ? Coord(10, 20, 0) : Coord(11, 21, 0), east ? Coord::X_AXIS : Coord::Y_AXIS,
-                east ? Coord(2, 0, 0) : Coord::Y_AXIS);
-        }
+        ASSERT(source == expectedSource && vehicle->getCurrentPosition() == Coord(tick, 0, 0));
+        checkPose(tick == 1 ? Coord(10, 20, 0) : Coord(11, 21, 0), tick == 1 ? Coord::X_AXIS : Coord::Y_AXIS,
+            tick == 1 ? Coord(2, 0, 0) : tick == 2 ? Coord::Y_AXIS : Coord::ZERO);
         ++changes;
     }
     void requireRejected(SumoScenarioManager *target, const char *id, const char *expected) {
@@ -134,12 +141,17 @@ class PedestrianMobilityProbe : public cSimpleModule, public cListener
             ASSERT(manager->getSnapshot().time == 0.1 && vehicle->getCurrentPosition().x == 1);
             checkPose(Coord(10, 20, 0), Coord::X_AXIS, Coord(2, 0, 0));
         }
+        else if (simTime() == 0.2)
+            checkPose(Coord(11, 21, 0), Coord::Y_AXIS, Coord::Y_AXIS);
         else if (simTime() == 0.3)
             checkPose(Coord(11, 21, 0), Coord::Y_AXIS, Coord::ZERO);
         delete message;
     }
     void finish() override {
-        ASSERT(changes == (par("testCase").stdstringValue() == "normal" ? 6 : 2));
+        int expectedChanges = par("testCase").stdstringValue() == "normal" ? 6 : 2;
+        if (changes != expectedChanges)
+            throw cRuntimeError("Missing vehicle and pedestrian notification pair");
+        ASSERT(changes == expectedChanges);
         getParentModule()->unsubscribe(IMobility::mobilityStateChangedSignal, this);
         EV << "SUMO pedestrian mobility checks passed" << endl;
     }
