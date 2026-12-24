@@ -1,5 +1,5 @@
 %description:
-A valid header on A ends B listening before a truncated payload ends.
+A valid header on either A or B ends B listening before a truncated payload ends.
 Invalid header CRC and following BSS controls produce no header result.
 During B wakeup send, compare a collision header on B with activity on A.
 The 400242-tick listen timeout satisfies Constraint 37 for a 200000-tick
@@ -82,7 +82,13 @@ Define_ProtocolTestProgram()
         .act(action().at(57100e-6).run<FlexRayTestHost>("node[0].host", [](FlexRayTestHost& host) {
             if (host.wakeupResults.size() != 5 || host.wakeupResults.back() != std::make_pair(1, static_cast<int>(FLEXRAY_COLLISION_UNKNOWN)))
                 throw cRuntimeError("Expected the unknown collision indication on B");
-        }));
+        }))
+        .act(FlexRayTestSupport::command("node[0].host", SimTime(57200, SIMTIME_US), FLEXRAY_WAKEUP, 0))
+        .act(action().at(57220e-6).run<FlexRayPhy>("node[1].flexray.phyB",
+            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 0, 1, true, true, true, false, false, false, 90, false, 8, 0, false, false); }))
+        .once(on("node[0].flexray.controller").signal("wakeupResult").within(0.00002).assertValue(FLEXRAY_RECEIVED_HEADER)
+            .assertEvent([](const MatchContext& c) { return c.event.time >= SimTime(57226525, SIMTIME_NS) && c.event.time < SimTime(57229, SIMTIME_US); }))
+        .never(on("node[0].host").signal("packetReceivedFromLower").within(0.00002));
 }
 
 %activity:

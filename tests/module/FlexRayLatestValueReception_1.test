@@ -160,13 +160,29 @@ class LatestValueDriver : public cSimpleModule, public LifecycleController
             //   seq 43 unseen older after 44 -> obsoleteSuppressed
             //   malformed seq 99 (lengthMismatch, 8B instead of 10B) -> rejected, MUST NOT advance highestSequence above 44!
             //   seq 45 after malformed 99 -> accepted (proves highestSequence stayed at 44, not 99!)
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 42, 10));
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 42, 10));
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 44, 10));
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 43, 10));
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 99, 8)); // malformed too small for payloadBytes=10
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 43, 10));
-            obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, 45, 10));
+            using Kind = FlexRayApplicationEvent::Kind;
+            auto inject = [&](int sequence, int length, Kind expected) {
+                size_t first = obsListener.events.size();
+                obsApp->deliverInd(5, 1, encodeIdentifiedApplicationPayload(2, sequence, length));
+                int decisions = 0;
+                for (size_t i = first; i < obsListener.events.size(); ++i) {
+                    const auto& ev = obsListener.events[i];
+                    if (ev.kind == Kind::RECEIVED)
+                        continue;
+                    if (ev.streamId != 2 || ev.sequence != sequence || ev.channel != 1 || ev.kind != expected)
+                        throw cRuntimeError("Unexpected decision for stream 2 sequence %d", sequence);
+                    ++decisions;
+                }
+                if (decisions != 1)
+                    throw cRuntimeError("Expected one decision for stream 2 sequence %d", sequence);
+            };
+            inject(42, 10, Kind::ACCEPTED);
+            inject(42, 10, Kind::EQUAL_SEQUENCE_SUPPRESSED);
+            inject(44, 10, Kind::ACCEPTED);
+            inject(43, 10, Kind::OBSOLETE_SUPPRESSED);
+            inject(99, 8, Kind::REJECTED);
+            inject(43, 10, Kind::OBSOLETE_SUPPRESSED);
+            inject(45, 10, Kind::ACCEPTED);
 
             // 1b) Independent streams sharing frame ID (slot 6 ch A = stream 4, slot 6 ch B = stream 5):
             //   advancing stream 5 seq to 50 does NOT suppress stream 4 seq 5!
@@ -181,17 +197,8 @@ class LatestValueDriver : public cSimpleModule, public LifecycleController
             obsApp->deliverInd(4, 0, encodeIdentifiedApplicationPayload(3, 7, 10));
             obsApp->deliverInd(4, 0, encodeIdentifiedApplicationPayload(3, 7, 10));
 
-            int acc2_42 = 0, eq2_42 = 0, acc2_44 = 0, obs2_43 = 0, rej2_99 = 0, acc2_45 = 0;
             int acc5_50 = 0, acc4_5 = 0, acc1_1000_B = 0, eq1_1000_A = 0, acc3_7 = 0;
             for (const auto& ev : obsListener.events) {
-                if (ev.streamId == 2 && (ev.sequence == 43 || ev.sequence == 99) && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED)
-                    throw cRuntimeError("Obsolete or malformed input accepted");
-                if (ev.streamId == 2 && ev.sequence == 42 && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED) acc2_42++;
-                if (ev.streamId == 2 && ev.sequence == 42 && ev.kind == FlexRayApplicationEvent::Kind::EQUAL_SEQUENCE_SUPPRESSED) eq2_42++;
-                if (ev.streamId == 2 && ev.sequence == 44 && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED) acc2_44++;
-                if (ev.streamId == 2 && ev.sequence == 43 && ev.kind == FlexRayApplicationEvent::Kind::OBSOLETE_SUPPRESSED) obs2_43++;
-                if (ev.streamId == 2 && ev.sequence == 99 && ev.kind == FlexRayApplicationEvent::Kind::REJECTED) rej2_99++;
-                if (ev.streamId == 2 && ev.sequence == 45 && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED) acc2_45++;
                 if (ev.streamId == 5 && ev.sequence == 50 && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED) acc5_50++;
                 if (ev.streamId == 4 && ev.sequence == 5 && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED) acc4_5++;
                 if (ev.streamId == 1 && ev.sequence == 1000 && ev.kind != FlexRayApplicationEvent::Kind::RECEIVED &&
@@ -202,9 +209,6 @@ class LatestValueDriver : public cSimpleModule, public LifecycleController
                 if (ev.streamId == 1 && ev.sequence == 1000 && ev.channel == 0 && ev.kind == FlexRayApplicationEvent::Kind::EQUAL_SEQUENCE_SUPPRESSED) eq1_1000_A++;
                 if (ev.streamId == 3 && ev.sequence == 7 && ev.kind == FlexRayApplicationEvent::Kind::ACCEPTED) acc3_7++;
             }
-            if (acc2_42 != 1 || eq2_42 != 1 || acc2_44 != 1 || obs2_43 != 2 || rej2_99 != 1 || acc2_45 != 1)
-                throw cRuntimeError("Unexpected stream 2 latestValue synthetic decisions (%d,%d,%d,%d,%d,%d)",
-                        acc2_42, eq2_42, acc2_44, obs2_43, rej2_99, acc2_45);
             if (acc5_50 != 1 || acc4_5 != 1)
                 throw cRuntimeError("Independent streams sharing slot 6 on A vs B must track highestSequence separately");
             if (acc1_1000_B != 1 || eq1_1000_A != 1)

@@ -28,13 +28,28 @@ class PreClean : public cSimpleModule
 
 Define_Module(PreClean);
 
-class WireRecordingDriver : public cSimpleModule, public LifecycleController
+class WireRecordingDriver : public cSimpleModule, public LifecycleController, public cListener
 {
   protected:
     long pulseId = -1;
+    long receivedId = -1;
+
+    void receiveSignal(cComponent *, simsignal_t, cObject *obj, cObject *) override
+    {
+        auto wire = check_and_cast<FlexRayWireSignal *>(obj);
+        // WireJunction duplicates the pulse and uses the copy ID for this branch.
+        if (pulseId >= 0 && wire->getTreeId() == pulseId) {
+            if (receivedId != -1 || wire->getTransmissionId() != wire->getId())
+                throw cRuntimeError("Invalid controlled wire start");
+            receivedId = wire->getId();
+        }
+    }
+
+    cModule *receiver() { return getParentModule()->getModuleByPath(".node[1].flexray.phyA"); }
 
     void initialize() override
     {
+        receiver()->subscribe("wireReceptionStarted", this);
         scheduleAt(SimTime(1, SIMTIME_MS), new cMessage("checkMissingStatus"));
         scheduleAt(SimTime(43, SIMTIME_MS), new cMessage("pulse"));
         scheduleAt(SimTime(43002, SIMTIME_US), new cMessage("shorten"));
@@ -89,8 +104,12 @@ class WireRecordingDriver : public cSimpleModule, public LifecycleController
             throw cRuntimeError("Expected missing status diagnostic, got '%s'", reason.c_str());
     }
 
+    using cListener::finish;
     void finish() override
     {
+        receiver()->unsubscribe("wireReceptionStarted", this);
+        if (receivedId == -1)
+            throw cRuntimeError("Missing controlled wire start");
         std::ifstream tsv("results/wirerec_test/rec-wire-events.tsv");
         if (!tsv.is_open())
             throw cRuntimeError("Expected results/wirerec_test/rec-wire-events.tsv to exist");
@@ -105,14 +124,20 @@ class WireRecordingDriver : public cSimpleModule, public LifecycleController
 
         // A 4 us symbol starting at 43 ms is cut short on the same transmission at 43.002 ms.
         const std::string source = "\tWireRecordingNetwork.node[1].flexray.phyA\t";
-        auto start = text.find("0.043" + source + "receptionStarted\t");
-        if (start == std::string::npos)
-            throw cRuntimeError("Missing controlled wire symbol");
-        auto idStart = text.find("receptionStarted\t", start) + strlen("receptionStarted\t");
-        auto id = text.substr(idStart, text.find('\t', idStart) - idStart);
-        if (id.empty() || text.find("0.043" + source + "receptionStarted\t" + id + "\t0.000004\t0\n") == std::string::npos ||
-            text.find("0.043002" + source + "receptionUpdated\t" + id + "\t0\t0\n") == std::string::npos)
-            throw cRuntimeError("Missing symbol duration or shortening update for %s", id.c_str());
+        const auto id = std::to_string(receivedId);
+        const auto start = "0.043" + source + "receptionStarted\t" + id + "\t0.000004\t0";
+        const auto update = "0.043002" + source + "receptionUpdated\t" + id + "\t0\t0";
+        std::istringstream rows(text);
+        int matched = 0;
+        for (std::string row; std::getline(rows, row); ) {
+            if (row.find(source) == std::string::npos || row.find("\t" + id + "\t") == std::string::npos)
+                continue;
+            if (matched >= 2 || row != (matched == 0 ? start : update))
+                throw cRuntimeError("Unexpected controlled wire row: %s", row.c_str());
+            ++matched;
+        }
+        if (matched != 2)
+            throw cRuntimeError("Missing controlled wire rows for %s", id.c_str());
 
         EV_INFO << "Verified FlexRay wire event recording\n";
     }
