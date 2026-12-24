@@ -47,6 +47,10 @@ Define_ProtocolTestProgram()
                 return c.event.treeId == explicitTree && h->getCanId() == 0x250 && h->getFrameFormat() == CAN_FBFF && h->getEsi();
             }).within(0.028)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTecChanged").filterValue(8).within(0.028)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x250;
+            }).within(0.028)))
         .meanwhile(never(on("ecuA.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
                 return tTx1 != SIMTIME_ZERO && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x200 &&
@@ -118,6 +122,10 @@ Define_ProtocolTestProgram()
                      sm->send(pkt, "socketOut");
                  })
                  .describe("ecuB submits CAN FD frame with explicit esi=true"))
+        .once(on("ecuB.can[0].mac").signal("canTecChanged").filterValue(8).within(0.001))
+        .once(on("ecuB.can[0].mac").signal("packetSentToLower").assertEvent([](const MatchContext& c) {
+            return c.event.treeId == explicitTree;
+        }).within(0.001))
         .once(on("ecuC.can[0].mac").signal("packetReceivedFromLower")
                   .filterEvent([](const MatchContext& c) {
                       auto h = c.event.packet->peekAtFront<CanFrameHeader>();
@@ -125,6 +133,9 @@ Define_ProtocolTestProgram()
                   })
                   .describe("explicit CanReq::esi=true preserved even while ecuB is ERROR_ACTIVE")
                   .within(0.028))
+        .once(on("ecuB.can[0].mac").signal("canTransmissionConfirmed").assertEvent([](const MatchContext& c) {
+            return c.event.value == explicitTree;
+        }).within(0.001))
         // TX Exception 2 + RX +8 rule at t=30ms
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {

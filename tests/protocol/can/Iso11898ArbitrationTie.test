@@ -41,7 +41,15 @@ Define_ProtocolTestProgram()
             return true;
         };
     };
+    auto sharedFrame = [](const MatchContext& c) {
+        auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+        return h->getCanId() == 0x100 && h->getFrameFormat() == CAN_CBFF && h->getPayloadLength() == 4 &&
+            c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(4))->getBytes() == std::vector<uint8_t>(4, 0x55);
+    };
     return ProtocolTest("iso11898_arbitration_tie")
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").filterEvent(sharedFrame).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower").filterEvent(sharedFrame).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetReceivedFromLower").filterEvent(sharedFrame).within(0.004)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(2).within(0.0049)))
         .meanwhile(exactlyTimes(0, on("ecuA.can[0].phy").signal("observedTxError").within(0.0049)))
         .meanwhile(exactlyTimes(0, on("ecuB.can[0].phy").signal("observedTxError").within(0.0049)))

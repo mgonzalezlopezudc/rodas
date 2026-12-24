@@ -3,12 +3,15 @@ A non-ITS network selects two independent integrated overlays. Only selected
 senders, receivers and packets contribute. Retiring a submission must prevent
 a late copy from being attributed to a different packet with the same name.
 
+%extraargs: -r 0..1
+
 %file: Test.ned
 import rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer;
 
 simple ExchangeNode
 {
     parameters:
+        bool reverse;
         @networkNode;
         @signal[issued](type=inet::Packet);
         @signal[delivered](type=inet::Packet);
@@ -68,18 +71,25 @@ class ExchangeNode : public cSimpleModule
         other->emit(received, &first);
         check("packetExchangeVisualizer[0]", 0);
         check("packetExchangeVisualizer[1]", 0);
+        // Start each receiver with empty layers in a separate run. A second
+        // delivery can update an existing arrow without increasing the count.
+        if (par("reverse").boolValue())
+            std::swap(rx, other);
         emit(sent, &first);
         other->emit(received, &first);
+        const int firstLayer = par("reverse").boolValue() ? 0 : 1;
+        check("packetExchangeVisualizer[0]", 1 - firstLayer);
+        check("packetExchangeVisualizer[1]", firstLayer);
         emit(sent, &second);
         rx->emit(received, &first);
-        check("packetExchangeVisualizer[0]", 0);
-        check("packetExchangeVisualizer[1]", 1);
+        check("packetExchangeVisualizer[0]", 1 - firstLayer);
+        check("packetExchangeVisualizer[1]", firstLayer);
         auto copy = second.dup();
         rx->emit(received, copy);
         delete copy;
         check("packetExchangeVisualizer[0]", 1);
         check("packetExchangeVisualizer[1]", 1);
-        EV_INFO << "Checked filtered exchanges" << endl;
+        EV_INFO << "Checked filtered exchanges starting on layer " << firstLayer << endl;
     }
 };
 
@@ -90,6 +100,7 @@ Define_Module(ExchangeNode);
 %inifile: omnetpp.ini
 [General]
 network = Test
+**.reverse = ${false,true}
 cmdenv-express-mode = false
 cmdenv-fake-gui = true
 *.visualizer.numPacketExchangeVisualizers = 2
@@ -103,4 +114,7 @@ cmdenv-fake-gui = true
 *.visualizer.packetExchangeVisualizer[*].maxSubmissions = 1
 
 %contains: stdout
-Checked filtered exchanges
+Checked filtered exchanges starting on layer 1
+
+%contains: stdout
+Checked filtered exchanges starting on layer 0

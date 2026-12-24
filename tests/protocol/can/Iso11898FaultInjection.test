@@ -78,12 +78,14 @@ Define_ProtocolTestProgram()
 
     static int shortAttempts = 0;
     static std::set<long> shortFrames;
+    static std::set<long> xlRequests, xlFrames;
+    static std::set<long> xlDeliveries;
     return ProtocolTest("iso11898_fault_injection")
         .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower").within(0.35)))
         .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                if (h->getCanId() != 0x300 || h->getPayloadLength() != 0 ||
+                if (h->getCanId() != 0x300 || h->getFrameFormat() != CAN_CBFF || h->getPayloadLength() != 0 ||
                     c.event.time != SimTime(10 + 3 * shortAttempts, SIMTIME_MS))
                     return false;
                 ++shortAttempts;
@@ -114,10 +116,31 @@ Define_ProtocolTestProgram()
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x303;
             }).within(0.405)))
         .meanwhile(never(on("ecuF.can[0].mac").signal("canTecChanged").within(0.405)))
+        // The application releases every 3 ms. Bus recovery can defer the MAC attempt.
+        .meanwhile(exactlyTimes(50, on("ecuD.app[0]").signal("packetSent")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.packet->getByteLength() == 2048 &&
+                    c.event.time == SimTime(170 + 3 * xlRequests.size(), SIMTIME_MS) &&
+                    xlRequests.insert(c.event.treeId).second;
+            }).within(0.45)))
+        .meanwhile(exactlyTimes(50, on("ecuD.can[0].mac").signal("packetSentToLower").within(0.45)))
         .meanwhile(exactlyTimes(50, on("ecuD.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
-                return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x301;
-            }).within(0.35)))
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                return h->getCanId() == 0x301 && h->getFrameFormat() == CAN_XL && h->getPayloadLength() == 2048 &&
+                    xlRequests.count(c.event.treeId) && xlFrames.insert(c.event.treeId).second;
+            }).within(0.45)))
+        // Monitor the whole train and its drain, including any late receipts.
+        .meanwhile(atMostTimes(5, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                if (h->getCanId() != 0x301)
+                    return false;
+                if (h->getFrameFormat() != CAN_XL || h->getPayloadLength() != 2048 ||
+                        !xlFrames.count(c.event.treeId) || !xlDeliveries.insert(c.event.treeId).second)
+                    throw cRuntimeError("Malformed, duplicate or unknown XL delivery");
+                return true;
+            }).within(0.45)))
         .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x555;
@@ -207,6 +230,7 @@ EV << "iso11898_fault_injection compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
@@ -228,6 +252,7 @@ simple FaultWireObserver extends CanBus
 network CanFaultInjectionNet
 {
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: FaultWireObserver { @display("p=300,250"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=200,100"); }
