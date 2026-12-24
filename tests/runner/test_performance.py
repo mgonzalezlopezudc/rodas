@@ -16,9 +16,9 @@ SCRIPT = Path(__file__).resolve().parents[1] / "performance.py"
 class PerformanceTest(unittest.TestCase):
     def setUp(self):
         timing = dict(elapsed_seconds=2, cpu_seconds=1, peak_rss_kib=1024)
-        mode = dict(build=timing, smoke=timing, native=timing, workload="test",
+        mode = dict(build=timing.copy(), smoke=timing.copy(), native=timing.copy(), workload="test",
                     framework="hit", compiler=dict(hits=3, calls=4))
-        self.current = dict(commit="123", debug=mode, release=mode,
+        self.current = dict(commit="123", debug=mode, release=deepcopy(mode),
                             replay=dict(timing, input_sha256="input", output_sha256="output"))
         self.prior = deepcopy(self.current)
 
@@ -37,8 +37,13 @@ class PerformanceTest(unittest.TestCase):
         self.prior["replay"]["input_sha256"] = "new experiment"
         self.assertNotIn("+100.0%", self.report())
         self.prior["debug"]["workload"] = "other"
-        self.assertNotIn("+0.0%", self.report())
-        self.assertIn("3/4 (75.0%)", self.report())
+        self.prior["release"]["native"]["elapsed_seconds"] = 4
+        report = self.report()
+        for step in ("build", "smoke", "native"):
+            self.assertIn(f"| debug {step} | 2.000 | — | 1.000 | 1.0 | — |", report)
+        self.assertIn("| release native | 2.000 | -50.0% |", report)
+        self.assertIn("| debug | hit | 3/4 (75.0%) | — |", report)
+        self.assertIn("| release | hit | 3/4 (75.0%) | 3/4 (75.0%) |", report)
 
     def test_failed_command_cannot_publish_timings(self):
         with tempfile.TemporaryDirectory() as directory:
