@@ -52,3 +52,36 @@ class PerformanceTest(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 measure(path, [sys.executable, "-c", "raise SystemExit(7)"])
             self.assertFalse(path.exists())
+
+    def test_sustained_slowdown_requires_distinct_matching_commits(self):
+        self.prior["commit"] = "previous"
+        self.prior["history"] = [dict(deepcopy(self.current), commit=str(i)) for i in range(3)]
+        self.current["replay"]["elapsed_seconds"] = 2.4
+        self.assertNotIn("Sustained", self.report())
+        self.prior["replay"]["elapsed_seconds"] = 2.5
+        self.assertIn("Sustained slowdown in connected replay", self.report())
+        oldest = self.prior["history"][-1]
+        oldest["replay"]["output_sha256"] = "different results"
+        self.assertNotIn("Sustained", self.report())
+        oldest["replay"]["output_sha256"] = "output"
+        oldest["commit"] = self.current["commit"]
+        self.assertNotIn("Sustained", self.report())
+
+    def test_history_is_bounded_flat_and_newest_first(self):
+        history = runpy.run_path(str(SCRIPT))["previous_commits"]
+        prior = dict(commit="a", history=[dict(commit=str(i)) for i in range(20)])
+        self.assertEqual(history(self.current, prior), [dict(commit="a"), *prior["history"][:11]])
+        self.assertEqual(history(self.current, {}), [])
+
+    def test_sustained_slowdown_matches_each_mode_independently(self):
+        for sample in (self.current, self.prior):
+            sample["release"] = deepcopy(sample["release"])
+            sample["release"]["native"] = dict(sample["release"]["native"], elapsed_seconds=3)
+        self.prior["commit"] = "previous"
+        self.prior["history"] = [dict(deepcopy(self.current), commit=str(i)) for i in range(3)]
+        for sample in self.prior["history"]:
+            sample["release"]["native"]["elapsed_seconds"] = 2
+            sample["debug"]["workload"] = "other"
+        self.assertIn("Sustained slowdown in release native", self.report())
+        self.prior["history"][0]["release"]["workload"] = "different"
+        self.assertNotIn("Sustained", self.report())

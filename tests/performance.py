@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import resource
+from statistics import median
 import subprocess
 import sys
 import time
@@ -32,6 +33,42 @@ def delta(current, previous):
     if not previous:
         return "—"
     return f"{100 * (current / previous - 1):+.1f}%"
+
+
+def previous_commits(current, prior):
+    """Keep the latest sample of each earlier commit, newest first."""
+    if not prior:
+        return []
+    seen = {current["commit"]}
+    history = []
+    for record in [prior, *prior.get("history", [])]:
+        if record["commit"] not in seen:
+            seen.add(record["commit"])
+            history.append({key: value for key, value in record.items() if key != "history"})
+            if len(history) == 12:
+                break
+    return history
+
+
+def sustained_changes(current, history):
+    def compare(label, sample, previous):
+        if len(previous) < 4:
+            return
+        baseline = median(item["elapsed_seconds"] for item in previous[1:])
+        if baseline > 0 and min(sample["elapsed_seconds"], previous[0]["elapsed_seconds"]) >= 1.2 * baseline:
+            print(f"\n**Sustained slowdown in {label}** on the last two matching commits "
+                  f"({previous[0]['elapsed_seconds']:.3f} s and {sample['elapsed_seconds']:.3f} s). "
+                  f"The preceding {len(previous) - 1} had a median of {baseline:.3f} s.")
+
+    replay = current["replay"]
+    compare("connected replay", replay, [item["replay"] for item in history
+                                        if item["replay"]["input_sha256"] == replay["input_sha256"]
+                                        and item["replay"]["output_sha256"] == replay["output_sha256"]])
+    for mode in ("debug", "release"):
+        run = current[mode]
+        matching = [item[mode] for item in history if item[mode]["workload"] == run["workload"]]
+        for step in ("build", "smoke", "native"):
+            compare(f"{mode} {step}", run[step], [item[step] for item in matching])
 
 
 def report(current, prior):
@@ -74,6 +111,10 @@ def report(current, prior):
         print(f"| {mode} | {run['framework']} | {rate(run['compiler'])} | {previous} |")
     print("\nPeak memory is the largest process RSS. Timings exclude framework setup and are advisory.")
 
+    history = previous_commits(current, prior)
+    sustained_changes(current, history)
+    return history
+
 
 def main():
     if sys.argv[1] == "measure":
@@ -85,7 +126,7 @@ def main():
                    debug=simulation(folder / "verification-debug"),
                    release=simulation(folder / "verification-release"))
     prior = json.loads(history.read_text()) if history.exists() else {}
-    report(current, prior)
+    current["history"] = report(current, prior)
     history.parent.mkdir(parents=True, exist_ok=True)
     history.write_text(json.dumps(current, indent=2) + "\n")
 

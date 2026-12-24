@@ -50,11 +50,20 @@ jobs:
         with:
           path: rodas
       - uses: actions/checkout@v6
+        id: tools
+        with:
+          repository: inet-framework/inet
+          ref: &inet_release d32fbda99f64004f9797f40da6626b1b390cf033 # INET v4.8.0
+          path: tools
+          sparse-checkout: |
+            .github/actions/packages
+            _scripts/github
+      - uses: actions/checkout@v6
         id: inet
         if: env.EXTENDED != 'true'
         with:
           repository: inet-framework/inet
-          ref: d32fbda99f64004f9797f40da6626b1b390cf033 # INET v4.8.0
+          ref: *inet_release
           path: inet
       - uses: actions/checkout@v6
         id: omnetpp
@@ -65,7 +74,7 @@ jobs:
       - name: Prepare the extended INET sources
         if: env.EXTENDED == 'true'
         run: rodas/_scripts/prepare-inet --sources-only inet
-      - uses: ./inet/.github/actions/packages
+      - uses: ./tools/.github/actions/packages
       - name: Install SUMO and identify the build environment
         id: cache
         shell: bash
@@ -76,12 +85,18 @@ jobs:
             # The detached HEAD alone does not identify the staged automotive changes.
             inet="extended-$(git -C inet write-tree)"
           fi
-          pair="$ImageOS-$RUNNER_ARCH-$MODE-${{ steps.omnetpp.outputs.commit }}-$inet"
+          base="$ImageOS-$RUNNER_ARCH-$MODE-${{ steps.omnetpp.outputs.commit }}"
+          pair="$base-$inet"
           echo "prefix=ccache-v1-$pair" >> "$GITHUB_OUTPUT"
+          # Only ccache may reuse individual objects across staged revisions.
+          # The dependency and probe directories have different cache versions.
+          if [[ "$EXTENDED" == true ]]; then
+            echo "fallback=ccache-v1-$base-extended-" >> "$GITHUB_OUTPUT"
+          fi
           echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
           # OMNeT++ embeds absolute paths. Other packages on two runners
           # with the same image can differ even when the build inputs match.
-          packages=$(inet/_scripts/github/install-packages.sh list)
+          packages=$(tools/_scripts/github/install-packages.sh list)
           read -r -a dependencies <<< "$packages"
           environment=$({
             echo "$GITHUB_WORKSPACE"
@@ -89,15 +104,18 @@ jobs:
             ld.lld --version
             dpkg-query -W "${dependencies[@]}" sumo libc6-dev libstdc++6
           } | sha256sum | cut -d ' ' -f 1)
-          echo "frameworks=frameworks-v2-$pair-$ImageVersion-$environment" >> "$GITHUB_OUTPUT"
+          # Both suites use the same pinned package list and OMNeT++ build scripts.
+          omnet="$base-${{ steps.tools.outputs.commit }}-$ImageVersion-$environment"
+          echo "omnet=omnet-v1-$omnet" >> "$GITHUB_OUTPUT"
+          echo "inet=inet-v1-$omnet-$inet" >> "$GITHUB_OUTPUT"
       # The checkouts supply source headers, Python tools and NED files. Restore
       # only build products for the same runner image and build dependencies.
-      - name: Restore OMNeT++ and INET
+      - name: Restore OMNeT++
         uses: actions/cache/restore@v5
-        id: frameworks
+        id: simulator
         with:
-          key: ${{ steps.cache.outputs.frameworks }}
-          path: &frameworks |
+          key: ${{ steps.cache.outputs.omnet }}
+          path: &simulator |
             omnetpp/bin
             omnetpp/lib
             omnetpp/configure.user
@@ -105,6 +123,12 @@ jobs:
             omnetpp/include/omnetpp/platdep/config.h
             omnetpp/include/omnetpp/sim_std_m.h
             omnetpp/src/qtenv/ui_mainwindow.h
+      - name: Restore INET and the protocol test library
+        uses: actions/cache/restore@v5
+        id: libraries
+        with:
+          key: ${{ steps.cache.outputs.inet }}
+          path: &libraries |
             inet/.nedexclusions
             inet/.oppfeaturestate
             inet/src/inet/features.h
@@ -116,15 +140,23 @@ jobs:
       # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
       - uses: actions/cache/restore@v5
         id: dependencies
-        if: steps.frameworks.outputs.cache-hit != 'true'
+        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
         with:
           path: /home/runner/work/ccache
           key: ${{ steps.cache.outputs.prefix }}-dependencies-${{ steps.cache.outputs.image }}
-          restore-keys: ${{ steps.cache.outputs.prefix }}-dependencies-
+          restore-keys: |
+            ${{ steps.cache.outputs.prefix }}-dependencies-
+            ${{ steps.cache.outputs.fallback }}
       - name: Build OMNeT++ and INET
-        if: steps.frameworks.outputs.cache-hit != 'true'
+        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
         run: |
-          source "$GITHUB_WORKSPACE/inet/_scripts/github/build-omnetpp.sh"
+          if [[ "${{ steps.simulator.outputs.cache-hit }}" != true ]]; then
+            source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
+          else
+            export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
+            source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
+          fi
+          if [[ "${{ steps.libraries.outputs.cache-hit }}" == true ]]; then exit 0; fi
           cd "$GITHUB_WORKSPACE/inet"
           source ./setenv -q
           opp_featuretool enable -f VisualizationOsg
@@ -135,7 +167,9 @@ jobs:
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.cache.outputs.prefix }}-rodas-${{ steps.cache.outputs.image }}-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
-          restore-keys: ${{ steps.cache.outputs.prefix }}-rodas-
+          restore-keys: |
+            ${{ steps.cache.outputs.prefix }}-rodas-
+            ${{ steps.cache.outputs.fallback }}
       - name: Build RODAS
         working-directory: rodas
         run: |
@@ -166,18 +200,25 @@ jobs:
         run: |
           ccache --show-stats
           ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
-          echo "${{ steps.frameworks.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
+          echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
           {
-            echo "${{ steps.cache.outputs.frameworks }}-$EXTENDED"
+            echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
             cat "$RUNNER_TEMP/framework.txt"
+            git ls-files -s -- .github/workflows/verification.yml
             git ls-files -s -- Makefile tests '*.ini' '*.ned' | LC_ALL=C sort
           } | sha256sum > "$RUNNER_TEMP/workload.txt"
-      - name: Save OMNeT++ and INET
+      - name: Save OMNeT++
         uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.frameworks.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.simulator.outputs.cache-hit != 'true'
         with:
-          path: *frameworks
-          key: ${{ steps.frameworks.outputs.cache-primary-key }}
+          path: *simulator
+          key: ${{ steps.simulator.outputs.cache-primary-key }}
+      - name: Save INET
+        uses: actions/cache/save@v5
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.libraries.outputs.cache-hit != 'true'
+        with:
+          path: *libraries
+          key: ${{ steps.libraries.outputs.cache-primary-key }}
       - uses: actions/cache/save@v5
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true'
         with:

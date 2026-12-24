@@ -8,7 +8,7 @@ From the repository root, load the [build environments](../README.md#build-on-li
 
 Every Monday at 03:17 UTC, the scheduled run checks every tracked native fixture on the default branch. To start the same suite manually, choose **Run workflow** and enable **Use extended INET** or run `gh workflow run verification.yml --ref main -f extended=true`. Both modes use the staged automotive framework in place of stock INET. They run the smoke checks and all 194 current fixtures, with two workers per mode. A failing fixture leaves the job failed and lets the remaining fixtures run. The `native.log` artifact groups diagnostics by fixture.
 
-The jobs restore the built frameworks and INET protocol test library only for matching revisions, mode, runner image, architecture, workspace path, compiler, linker and package versions. Separate compiler caches cover framework rebuilds and RODAS including probes. Successful simulation jobs save caches on pushes to main and extended runs on main. The extended cache key includes the staged Git tree so it cannot reuse a stock library. Bump the framework cache key version when changing build flags or feature selection.
+Both suites use the INET 4.8.0 package installer and OMNeT++ build scripts so they can share the same simulator binaries. The INET libraries have their own cache per source tree. The jobs restore the built frameworks and INET protocol test library only for matching revisions, mode, runner image, architecture, workspace path, compiler, linker and package versions. Separate compiler caches cover framework rebuilds and RODAS including probes. On a new staged revision, ccache can reuse individual objects from the previous extended revision after checking the compiler and inputs. Successful simulation jobs save caches on pushes to main and extended runs on main. The extended cache key includes the staged Git tree so it cannot reuse a stock library. Bump the framework cache key version when changing build flags or feature selection.
 
 Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifact on Linux. It times parsing a synthetic log with 4,000 commands, including serial wrap, and records process CPU time, elapsed time and peak resident memory through parsing. Compare timings only when the input and parsed output hashes match and the machines have comparable load. This measures the replay parser, excluding simulation and HTML generation. See the [script profiles](script-profiles.md) for measurements on saved simulation results.
 
@@ -17,6 +17,8 @@ Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifa
 After all checks pass, the run summary compares elapsed time, CPU time, peak resident memory and compiler cache hits with the last successful main baseline. Download the `performance` artifact for the commit and raw measurements. The build figures cover RODAS compilation. Framework installation and compilation remain separate steps in the job log. Peak memory is the largest process RSS, so parallel workers can use more memory together.
 
 Stock and extended runs keep separate baselines. A dash means no comparable value is available. The comparison skips simulation timings when the framework key, framework cache status or workload fingerprint changes. For the connected replay, identical input must produce identical output before timing comparisons proceed. A mismatch fails the report. Timing changes alone are advisory because runner load varies.
+
+The artifact keeps up to 12 earlier distinct commits, newest first. Reruns replace the sample for that commit. The summary flags a sustained slowdown when the last two matching commits each take at least 20% longer than the median of at least three earlier matching commits. This threshold is a review aid. Check the compiler hit rates and rerun before attributing a change to the code.
 
 ## Native fixtures
 
@@ -32,6 +34,8 @@ MODE=debug tests/run-test tests/unit/BrakeCommand_1.test \
 ```
 
 The runner isolates generated probes for each fixture. It defaults to debug because OMNeT++ removes ASSERT checks in release builds. Use `MODE=release` for a release smoke run.
+
+For a phase breakdown, run `tests/run-test --jobs 2 --profile timings.jsonl FILE.test ...` with Bash 5 and a new output path. Each line identifies one fixture, its exit status and elapsed seconds. The profiler measures generation, probe build, time from launch to the first simulation loop, and time inside completed loops. Missing markers leave phases unknown. Process startup, teardown and verdict checks mean the phases need not sum to elapsed time. The wrapper adds overhead, so compare worker counts with profiling disabled. See the [native fixture study](native-performance.md).
 
 Run the CI selection with `make check-focused MODE=debug JOBS=2` after building the libraries. For a custom selection use `tests/run-test --jobs 2 FILE.test ...`. The runner defaults to one worker. Use `--jobs 2 --keep-going` to finish the full selection. By default, after a failure it stops scheduling fixtures, waits for active tests and prints each fixture’s output together. Each probe builds in a disposable directory with a stable path so ccache can reuse debug objects. If the directory exists, the runner uses a fresh temporary path and leaves the existing one untouched.
 
