@@ -61,7 +61,11 @@ for file in "$@"; do (
         # Wi-Fi declares its tester in the shared OCB network, outside the fixture.
         if [[ $PWD == "$root/tests/protocol/wifi/"* ]] || grep -qw RodasProtocolTester "$file"; then
             args+=(-n "$root/tests/protocol/support")
-            cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
+            if [[ -n ${SHARED_TESTER:-} ]]; then
+                args+=(-l "$SHARED_TESTER")
+            else
+                cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
+            fi
         fi
         if [[ -d ned ]]; then args+=(-n "$PWD/ned"); fi
         if [[ $PWD == "$root/tests/protocol/wifi/"* ]]; then args+=(-n "$root/tests/protocol/wifi/ned"); fi
