@@ -1,0 +1,19 @@
+set -eu
+base=97af954c9d65904ae371d8c15da6e63729278a7b
+export OUT="$RUNNER_TEMP/study"
+mkdir "$OUT"
+git fetch --depth=1 origin "$base"
+for v in HEAD "$base"; do
+    git restore --source="$v" -- src
+    make -j"$(nproc)" MODE="$MODE"
+    mkdir "$RUNNER_TEMP/$v"
+    cp -L src/libRODAS_ext*.so "$RUNNER_TEMP/$v/"
+done
+export label
+for label in warmbase warmnew base1 new1 new2 base2 base3 new3 new4 base4; do
+    v=HEAD
+    if [[ $label == *base* ]]; then v=$base; fi
+    git restore --source="$v" -- src
+    cp "$RUNNER_TEMP/$v/"*.so src/
+    tests/run-test --jobs 4 --profile "$OUT/$label.jsonl" --keep-going tests/protocol/can/Iso11898XlBerSweep.test tests/protocol/can/Iso11898FaultInjection.test tests/module/FlexRayLatestValueReception_1.test tests/misc/sumo/AutomotiveEventChainCanvasVisualizer_1.test
+done
