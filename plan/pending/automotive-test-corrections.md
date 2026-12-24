@@ -1,8 +1,12 @@
 # Automotive test corrections
 
+## Seventh independent review of standalone RODAS
+
+The [seventh review](../../audit/automotive-seventh-review/README.md) keeps the 900 claim IDs from review six. Use the [finding register](../../audit/automotive-seventh-review/findings.csv) to follow the 94 earlier findings individually and distinguish them from new ones. The [reference notes](../../audit/automotive-seventh-review/standards.md) explain the remaining limits on conformance claims.
+
 ## Sixth independent review of standalone RODAS
 
-See the [current review](../../audit/automotive-sixth-review/README.md) for the corrected tests, two production fixes and remaining coverage gaps. The [dispositions](../../audit/automotive-sixth-review/dispositions.csv) trace all 69 earlier findings. The [standards notes](../../audit/automotive-sixth-review/standards.md) distinguish the requirements checked from model choices. Earlier counts below describe the versions reviewed at the time.
+See the [sixth review](../../audit/automotive-sixth-review/README.md) for the corrected tests, two production fixes and remaining coverage gaps. The [dispositions](../../audit/automotive-sixth-review/dispositions.csv) trace all 69 earlier findings. The [standards notes](../../audit/automotive-sixth-review/standards.md) distinguish the requirements checked from model choices. Earlier counts below describe the versions reviewed at the time.
 
 ## Fifth independent review of standalone RODAS
 

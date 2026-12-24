@@ -36,7 +36,11 @@ SUMO seed 42. Each run lasts 3 s except the stop and crash cases, which last
 2 s. The detailed runs use the digital FlexRay PHY and take longer than the
 direct cases. Use `--reuse` to check existing run 0 results. The stale
 predecessor check needs both `Stale.log` and the `camPositionSampled`
-vector. Regenerate older results that lack either record. To inspect only the detailed case, run `rodas --debug -u Cmdenv -c Detailed -r 0`.
+vector. The Detailed case also requires `denmReceived:vector(packetBytes)`
+at `rear.denm`. The multi-event checker matches each of its nine vector files
+to a completed log with the same run ID and gateway forwarding records.
+Regenerate older results that lack this evidence. To inspect only the
+detailed case, run `rodas --debug -u Cmdenv -c Detailed -r 0`.
 
 ### A and B. Delivery and actuation
 

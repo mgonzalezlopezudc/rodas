@@ -17,7 +17,7 @@ MODE=debug tests/run-test tests/unit/BrakeCommand_1.test \
 
 The runner isolates generated probes for each fixture. It defaults to debug because OMNeT++ removes ASSERT checks in release builds. Use `MODE=release` for a release smoke run.
 
-For a fixture with several runs, use `--runs` to select one run or a contiguous range. With no override the fixture keeps its original selection. All output expectations still apply. A subset can fail if the fixture requires messages from the omitted runs.
+For a fixture with several runs, use `--runs` to select one run or a contiguous range. With no override the fixture keeps its original selection. For protocol fixtures with a numeric `-r` range in `%extraargs`, the runner verifies every run number in order and one PASS per prepared run. All output expectations still apply. A subset can fail if the fixture requires messages from the omitted runs.
 
 ```bash
 tests/run-test --runs 0..4 tests/protocol/itsg5/GeoNetworkingShb.test
@@ -66,8 +66,8 @@ git ls-files -z 'tests/*.test' | MODE=release xargs -0 -n1 tests/run-test
 
 The command returns a nonzero status if any fixture fails. It keeps all run selections and expectations intact.
 
-With the [extended framework](../README.md#extended-framework), all 194 fixtures passed in both debug and release with zero skips. Each mode verified 251 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
+With the [extended framework](../README.md#extended-framework), all 194 fixtures passed in both debug and release with zero skips. Each mode verified 256 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
 
-The [sixth independent review](../audit/automotive-sixth-review/README.md) separates observed behavior from standards claims. It includes the [run record](../audit/automotive-sixth-review/runs.csv) and [changes since review five](../audit/automotive-sixth-review/dispositions.csv). With both extended builds available, run `python3 audit/automotive-sixth-review/probes.py` to verify that seven deliberate faults fail for the expected reasons. The fifth review controls target the earlier fixtures.
+The [seventh independent review](../audit/automotive-seventh-review/README.md) separates observed behavior from standards claims. It includes the [run record](../audit/automotive-seventh-review/runs.csv), the [finding register](../audit/automotive-seventh-review/findings.csv) and instructions for running negative controls. Use normal Python for the scenario scripts. Several explicitly reject `-O` because it removes the comparisons.
 
 Before these corrections the stock INET release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical migration test now uses a [reduced feature registry](misc/featurestate/features.xml) in a temporary project.
