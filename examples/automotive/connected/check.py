@@ -9,12 +9,17 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 CASES = "Control Direct Detailed Outage Overlap Timed Cancel Behind Platoon Stale Arbitration StopActuator CrashActuator".split()
 METRICS = "vehicleSpeed activeHazards hazardReceptionDelay hazardResponseDelay brakeCommand brakeApplied gatewayIngressDelay cruiseTarget camPositionSampled".split()
 
 
 def read_vectors(folder, cases=CASES, metrics=METRICS):
     query = "type =~ vector AND (" + " OR ".join(f'name =~ "{name}:vector"' for name in metrics) + ")"
+    if "Detailed" in cases:
+        query += ' OR name =~ "denmReceived:vector(packetBytes)"'
     files = [folder / f"{case}-#0.vec" for case in cases]
     vectors = {}
     with tempfile.TemporaryDirectory() as temp:
@@ -110,16 +115,20 @@ def check(data):
     assert min(speed("Platoon").values()) < 15
     stale = data["Stale", "rear.cruise", "cruiseTarget"][1]
     platoon = data["Platoon", "rear.cruise", "cruiseTarget"][1]
-    arbitration = data["Arbitration", "rear.cruise", "cruiseTarget"][1]
+    cruise_times, arbitration = data["Arbitration", "rear.cruise", "cruiseTarget"]
+    (start, end), counts = data["Arbitration", "rear.response", "activeHazards"]
+    assert counts == [1, 0] and start < 0.9 < end
+    # Compare the direct-braking trajectory above while the cruise request is less restrictive.
+    assert any(start < t < end and target > direct[round(t, 1)]
+               for t, target in zip(cruise_times, arbitration, strict=True))
     assert any(a >= 0 and b == -1 for a, b in zip(stale, stale[1:]))
     assert platoon and all(value >= 0 for value in platoon)
-    assert any(value >= 0 for value in arbitration)
-    received = data["Detailed", "onboard.source.app[0]", "brakeCommand"][0][0]
+    (received,), (length,) = data["Detailed", "rear.denm", "denmReceived"]
+    command, = data["Detailed", "onboard.source.app[0]", "brakeCommand"][0]
     ingress = data["Detailed", "onboard.gateway.host", "gatewayIngressDelay"][0][0]
     applied = data["Detailed", "onboard.peer[1].host", "brakeApplied"][0][0]
-    assert 0.81 < received < ingress < applied < 0.9
+    assert length > 0 and 0.81 < received == command < ingress < applied < 0.9
     print(f"From brake engagement (ms): radio {(received-0.81)*1000:.6f}, gateway {(ingress-0.81)*1000:.6f}, actuator {(applied-0.81)*1000:.6f}")
-    print(f"Verified {len(CASES)} configurations")
 
 
 def plot(data, output):
@@ -141,7 +150,7 @@ def plot(data, output):
         axis.set_xlabel("Simulation time (s)")
         axis.set_xlim(0, 3)
     delays = [(data["Detailed", module, name][0][0] - 0.81) * 1000 for module, name in
-              [("onboard.source.app[0]", "brakeCommand"), ("onboard.gateway.host", "gatewayIngressDelay"),
+              [("rear.denm", "denmReceived"), ("onboard.gateway.host", "gatewayIngressDelay"),
                ("onboard.peer[1].host", "brakeApplied")]]
     a.barh([2, 1, 0], delays, height=0.48, color=[blue, teal, amber])
     a.set_yticks([2, 1, 0], ["Radio receipt", "CAN ingress", "FlexRay actuator"])
@@ -195,6 +204,8 @@ if __name__ == "__main__":
         for case in CASES:
             command = ["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-c", case, "-r", "0",
                        "--result-dir=" + str(args.results)]
+            if case == "Detailed":
+                command.append("--*.rear.denm.denmReceived.result-recording-modes=+vector(packetBytes)")
             if case == "Stale":
                 command += ["--*.middle.cam.camPositionSampled.result-recording-modes=vector",
                             "--cmdenv-express-mode=false", "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
@@ -209,3 +220,4 @@ if __name__ == "__main__":
     check_cancellation(args.results / "cancel-timed", args.reuse)
     if args.plot:
         plot(data, args.plot)
+    print(f"Verified {len(CASES)} configurations")

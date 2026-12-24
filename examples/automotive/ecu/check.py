@@ -8,6 +8,9 @@ import shlex
 import subprocess
 import tempfile
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 
 CASES = (
     "Preemptive", "Nonpreemptive", "EqualPriority", "Repeated", "Starved", "InputFull", "OutputFull", "QueuedOutput",

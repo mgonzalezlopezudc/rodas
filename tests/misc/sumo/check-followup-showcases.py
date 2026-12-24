@@ -75,9 +75,19 @@ def run_showcase(root, output, directory, name, config="General", backend=None, 
     return read_trace(eventlog, radio_positions=name.startswith("sampled-radio-"))
 
 
+def check_marker_packets(trace):
+    starts = [(time, packet) for time, kind, packet, *rest in trace if kind == "Transmission started"]
+    deliveries = [(time, packet) for time, kind, packet, *rest in trace if kind == "Received packet"]
+    require(starts == [(Decimal("0.15"), "sumo-broadcast-0"), (Decimal("20.05"), "sumo-broadcast-1")],
+            "Expected both near and far broadcasts")
+    require(len(deliveries) == 1 and deliveries[0][1] == "sumo-broadcast-0" and
+            starts[0][0] < deliveries[0][0] < starts[1][0], "Expected delivery of only the near broadcast")
+
+
 def check_markers(run):
     enabled = run("mobility/sumo/basic", "markers-on", "BackgroundTraffic", overrides=("--cmdenv-fake-gui=true",))
     disabled = run("mobility/sumo/basic", "markers-off", "NoTrafficMarkers", overrides=("--cmdenv-fake-gui=true",))
+    check_marker_packets(enabled)
     require(enabled == disabled, "The vehicle marker layer changed the traffic or packet trace")
     larger = run("mobility/sumo/basic", "markers-large", "BackgroundTraffic", overrides=(
         "--cmdenv-fake-gui=true", '--*.trafficVisualizer.vehicleIcon="misc/sumocar_l"',
@@ -333,6 +343,12 @@ def check_pedestrian_crossing(run, root, output):
         print(f"{backend}: 430 pedestrian samples matched SUMO and only the matched-channel beacon was delivered")
 
 
+def check_blocked_advisory(trace, start):
+    trees = [record for record in trace if record[1] in ("advisory packet tree", "advisory receipt tree")]
+    require(len(trees) == 1 and trees[0][:3] == (start, "advisory packet tree", "Transmission started")
+            and trees[0][-1] is not None, "Blocked advisory needs a transmitted tree without packet delivery")
+
+
 def check_signal_advisory(run, root, output):
     directory = "mobility/sumo/crossing"
     base = root / "showcases" / directory / "traffic.sumocfg"
@@ -354,6 +370,7 @@ def check_signal_advisory(run, root, output):
             releases = [record for record in trace if record[1:4] == ("traffic", "released", "speed")]
             if variant == "NoDelivery":
                 require(not received, f"{name}: received a broadcast on the wrong channel")
+                check_blocked_advisory(trace, frame[0])
             else:
                 require(len(received) == 1 and frame[0] < received[0][0] < boundary and received[0][4:] == ("crossing", "0.1"),
                         f"{name}: missing timely delivery of the advertised crossing sample")
@@ -435,14 +452,24 @@ def check_passive_detector(run, root, output):
                 not any(record[1:3] == ("traffic", "detector") for record in disabled), f"{backend}: incorrect passive detector sampling")
 
 
+def check_backend(scalar, expected):
+    prefix = "par SumoTrafficLights.sumoManager backend "
+    recorded = [json.loads(json.loads(line.removeprefix(prefix))) for line in scalar.read_text().splitlines()
+                if line.startswith(prefix)]
+    require(recorded == [expected], f"Expected backend {expected}, found {recorded}")
+
+
 def check_lights(run, root, output):
     directory = "mobility/sumo/trafficlights"
-    traci = run(directory, "lights-traci", overrides=("--cmdenv-fake-gui=true",))
+    traci = run(directory, "lights-traci", backend="traci", overrides=("--cmdenv-fake-gui=true",))
     arrows = run(directory, "lights-arrows", overrides=(
         "--cmdenv-fake-gui=true", "--*.lightVisualizer.displaySignalHeads=false",
     ))
     embedded = run(directory, "lights-embedded", backend="embedded")
     without_signals = run(directory, "lights-off", "NoSignalOverlay")
+    for backend in ("traci", "embedded"):
+        scalar = output / f"lights-{backend}" / "General-#0.sca"
+        check_backend(scalar, backend)
     require(traci == embedded, "Traffic-light traces differ between SUMO backends")
     require(traci == arrows, "Switching from signal heads to arrows changed the traffic trace")
     require([record for record in traci if record[2] != "signal"] == without_signals,

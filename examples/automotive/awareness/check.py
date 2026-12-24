@@ -4,7 +4,9 @@
 
 import argparse
 from collections import defaultdict
+import math
 import re
+import struct
 from pathlib import Path
 import subprocess
 import tempfile
@@ -13,13 +15,46 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 
 
+def warning_positions(capture):
+    """Read the event positions sent on air for this example's unsigned profile 1 DENMs."""
+    warnings = []
+    with capture.open("rb") as stream:
+        magic, _, _, _, _, _, network = struct.unpack("<IHHIIII", stream.read(24))
+        if magic != 0xa1b2c3d4 or network != 105:
+            raise ValueError("Expected little-endian IEEE 802.11 pcap")
+        while record := stream.read(16):
+            _, _, length, original = struct.unpack("<IIII", record)
+            frame = stream.read(length)
+            if len(frame) != length or length != original:
+                raise ValueError("Truncated capture")
+            # QoS header (26), LLC/SNAP (8), GeoBroadcast (56) and BTP-B (4).
+            if frame[39:40] != b"\x40" or frame[90:92] != (2002).to_bytes(2, "big"):
+                continue
+            if frame[94:100] != bytes([2, 1, 0, 0, 0, 102]):
+                raise ValueError("Unexpected DENM version, message ID or roadside station")
+            # Active DENM UPER layout: 48 header bits, 9 option bits, 48 ActionId bits
+            # and two 42-bit timestamps precede the constrained 31/32-bit coordinates.
+            bits = "".join(f"{byte:08b}" for byte in frame[94:])
+            sequence = int(bits[89:105], 2)
+            detection = int(bits[105:147], 2)
+            latitude = int(bits[189:220], 2) - 900000000
+            longitude = int(bits[220:252], 2) - 1800000000
+            if (latitude, longitude) != struct.unpack("!ii", frame[74:82]):
+                raise ValueError("GeoBroadcast centre differs from DENM event position")
+            warnings.append((sequence, detection, latitude, longitude))
+    return warnings
+
+
 def run(config, result_dir, debug):
     output = Path(result_dir) / f"{config}.sca"
+    capture = output.with_suffix(".pcap")
     command = ["rodas"] + (["--debug"] if debug else [])
     command.extend(["-u", "Cmdenv", "-f", "omnetpp.ini", "-c", config, "-r", "0",
                     f"--result-dir={result_dir}", f"--output-scalar-file={output}",
                     f"--output-vector-file={result_dir}/{config}.vec", "--cmdenv-express-mode=false",
                     "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
+                    '--**.mac.fcsMode="computed"', "--*.roadside.captureEnabled=true",
+                    '--*.roadside.pcapRecorder.fileFormat="pcap"', f'--*.roadside.pcapRecorder.pcapFile="{capture}"',
                     "--*.roadside.cam.cmdenv-log-level=info",
                     "--*.roadside.denm.cmdenv-log-level=info",
                     "--**.reportAge.result-recording-modes=vector,min,max"])
@@ -37,6 +72,7 @@ def run(config, result_dir, debug):
     values["roadside.cam", "arrivals"] = dict(arrivals)
     values["roadside.denm", "submissions"] = [float(time) for time in re.findall(
         r"(?m)^([0-9.]+)\|TrafficAwareness\.roadside\.denm\|Submitted DENM ", run.stdout)]
+    values["roadside.denm", "positions"] = warning_positions(capture)
     vectors = {}
     for line in output.with_suffix(".vec").read_text().splitlines():
         fields = line.split()
@@ -73,8 +109,9 @@ def check_reports(config, values):
             raise AssertionError(f"{config} unexpected {name} in received CPM samples")
 
 
-def check_warnings(config, arrivals, submissions):
+def check_warnings(config, arrivals, submissions, positions):
     expected = []
+    warnings = []
     if config in ("Stopped", "Queue"):
         # A stop needs two observations at least 3 s apart. In Queue both stations
         # must have qualified before the current CAM sender can trigger a warning.
@@ -87,8 +124,16 @@ def check_warnings(config, arrivals, submissions):
             if t - arrivals[station][0] >= 3:
                 qualified.add(station)
             if len(qualified) == len(arrivals) and station not in warned:
+                # Station 103 is at x=45 m and 104 at x=55 m. The simple geographic
+                # projection uses a 6378137 m radius and a scene origin of 42 N, 8 W.
+                x = {103: 45, 104: 55}[station]
+                latitude = round(1e7 * (42 - math.degrees(100 / 6378137)))
+                longitude = round(1e7 * (-8 + math.degrees(x / (6378137 * math.cos(math.radians(42))))))
+                warnings.append((len(expected), 710000001234 + int(t * 1000), latitude, longitude))
                 expected.append(t)
                 warned.add(station)
+    if warnings != positions:
+        raise AssertionError(f"{config} expected warning identities and locations {warnings}, got {positions}")
     if submissions != expected:
         raise AssertionError(f"{config} expected warnings at {expected}, got {submissions}")
 
@@ -132,7 +177,7 @@ def check(config, values, objects, peak, alerts):
         elif any(gap > 2 for gap in gaps):
             raise AssertionError(f"{config} station {station} has a gap over the 2 s observation timeout")
     check_reports(config, values)
-    check_warnings(config, arrivals, values["roadside.denm", "submissions"])
+    check_warnings(config, arrivals, values["roadside.denm", "submissions"], values["roadside.denm", "positions"])
     for service in ("receiver.vam", "receiver.cpm"):
         if not 0 < values[service, "reportAge:min"] <= values[service, "reportAge:max"] < 1:
             raise AssertionError(f"{config} {service} report age outside packet lifetime")

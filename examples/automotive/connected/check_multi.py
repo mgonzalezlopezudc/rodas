@@ -9,6 +9,9 @@ import subprocess
 
 from check import read_vectors
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 
 # Active IDs at each CAN write, serials consumed by the actuator, release times (s).
 # An explicit release takes effect at the FlexRay slot carrying the cancellation.
@@ -67,6 +70,21 @@ def check_expired_trace(path, sent, forwarded):
     assert float(command["time"]) >= 1.81
 
 
+def check_forwards(folder, case, forwarded, commands):
+    log = (folder / f"{case}.log").read_text()
+    with (folder / f"{case}-#0.vec").open() as stream:
+        run_id = next(line.split()[1] for line in stream if line.startswith("run "))
+    assert run_id.startswith(f"{case}-0-") and log.count("Assigned runID=") == 1
+    assert f"Assigned runID={run_id}\n" in log and "Simulation time limit reached" in log, case
+    marker = f"|ConnectedVehicle.{GATEWAY}|Gateway event=forward "
+    records = [dict(field.split("=", 1) for field in line.split(marker, 1)[1].split())
+               for line in log.splitlines() if marker in line]
+    expected = commands[:-1] if case == "MultiLostCancel" else commands
+    assert [int(r["serial"]) for r in records] == expected, case
+    assert [float(r["time"]) for r in records] == forwarded, case
+    assert all(r["canId"] == "256" and int(r["payload"][:2], 16) == int(r["serial"]) for r in records), case
+
+
 def check(folder):
     data = read_vectors(folder, CASES, METRICS)
     # scavetool may omit empty vectors after rebuilding its index. Confirm the
@@ -89,6 +107,7 @@ def check(folder):
         assert accepted == serials, case
         forwarded, residence = data[case, GATEWAY, "gatewayResidenceTime"]
         assert len(forwarded) == len(counts) - (case == "MultiLostCancel"), case
+        check_forwards(folder, case, forwarded, commands)
         for serial, received in zip(serials, consumed, strict=True):
             assert sent[serial - 1] < forwarded[serial - 1] < received, case
         applied = data[case, ACTUATOR, "brakeApplied"][0]
@@ -121,8 +140,8 @@ if __name__ == "__main__":
         for case in CASES:
             command = ["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-f", "multievent.ini", "-c", case,
                        "-r", "0", "--result-dir=" + str(args.results)]
-            if case in ("MultiEvent", "MultiExpired"):
-                command += ["--cmdenv-express-mode=false", "--cmdenv-event-banners=false"]
+            command += ["--cmdenv-express-mode=false", "--cmdenv-event-banners=false",
+                        "--cmdenv-log-prefix=%t|%M|"]
             with (args.results / f"{case}.log").open("w") as log:
                 subprocess.run(command, stdout=log, check=True)
     check(args.results)

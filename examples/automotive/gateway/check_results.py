@@ -5,6 +5,9 @@ import shlex
 import sys
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 config = sys.argv[1] if len(sys.argv) > 1 else "General"
 if config not in ("General", "Outage", "TimeAware"):
     raise SystemExit("Usage: python3 check_results.py [General|Outage|TimeAware]")

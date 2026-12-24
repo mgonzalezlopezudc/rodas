@@ -6,6 +6,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 
 def simulate(case, results):
     command = ["rodas", "--" + os.environ.get("RODAS_MODE", "debug"), "-u", "Cmdenv", "-f", "sink.ini", "-c", case, "-r", "0",

@@ -30,7 +30,7 @@ def parameters(module, values):
 def simulate(directory, output, debug, settings, config='General', error=None):
     command = ['rodas'] + (['--debug'] if debug else [])
     command += ['-u', 'Cmdenv', '-c', config, '-r', '0',
-                '--cmdenv-express-mode=false', '--cmdenv-log-level=info', '--cmdenv-log-prefix=%t|%J ',
+                '--cmdenv-express-mode=false', '--cmdenv-log-level=info', '--cmdenv-log-prefix=%t|%M|',
                 f'--result-dir={output}']
     command += [f'--{key}={value}' for key, value in {'vector-recording': 'false', **settings}.items()]
     run = subprocess.run(command, cwd=directory, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -73,7 +73,8 @@ def check_can(message, output, debug):
     frames = list(received_frames(output / 'received.pcap'))
     check_values('CAN identifiers', [identifier for identifier, _ in frames], [message.identifier] * 6)
     check_payloads('CAN', message, [data.hex() for _, data in frames], 2)
-    readings = [(key, float(value)) for key, value in re.findall(r'CAN signal (\w+)=(\S+)', log)]
+    readings = [(key, float(value)) for key, value in re.findall(
+        r'(?m)^[0-9.]+\|CanBusExample\.bodyEcu\.app\[0\]\|CAN signal (\w+)=(\S+)', log)]
     check_values('CAN runtime fields', readings, [item for sample in SAMPLES for _ in range(2)
                                                  for item in sample.items()])
     for value, error in [('[]', 'No signal sample at first CAN release'),

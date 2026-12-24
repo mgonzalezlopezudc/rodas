@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 """Check EmergencyBrakeApp repetition through a live ITS-G5 and CAN path."""
 
+from decimal import Decimal
 from pathlib import Path
 import subprocess
 import re
@@ -94,7 +95,7 @@ class EmergencyRepetition(unittest.TestCase):
     def check_submissions(self, expected, **parameters):
         log = self.simulate(**parameters)
         submissions = [line for line in log.splitlines() if "|Submitted DENM" in line]
-        self.assertEqual([round(float(line.split("|")[0]) * 1000) for line in submissions], expected)
+        self.assertEqual([Decimal(line.split("|")[0]) * 1000 for line in submissions], expected)
         self.assertTrue(all("action=10/0 " in line for line in submissions))
         self.assertEqual(log.count("disposition=apply"), 1)
         return log

@@ -8,6 +8,9 @@ import re
 import subprocess
 import tempfile
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 
 HERE = Path(__file__).resolve().parent
 HOST = "AutomotiveGateway.gateway.host"

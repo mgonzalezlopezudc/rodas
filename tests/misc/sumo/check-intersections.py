@@ -3,7 +3,6 @@
 
 import argparse
 import csv
-from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 import re
@@ -22,7 +21,7 @@ def require(condition, message):
 def read_vectors(path):
     """Keep the event number and timestamp so synchronous requests can be tied to receptions."""
     selected = {}
-    samples = defaultdict(list)
+    samples = {}
     with path.open() as stream:
         for line in stream:
             fields = line.split()
@@ -33,7 +32,9 @@ def read_vectors(path):
                 signal = name.split(":")[0]
                 if signal in {"priorityRequested", "mapemReceived", "spatemReceived", "speedAdvice", "movementPhase"}:
                     require(columns == "ETV", f"Missing event numbers for {name}")
+                    require((module, signal) not in samples, f"Duplicate vector for {module}.{signal}")
                     selected[index] = (module, signal)
+                    samples[module, signal] = []
             elif fields[0] in selected:
                 index, event, time, value = fields
                 samples[selected[index]].append((int(event), Decimal(time), Decimal(value)))
@@ -96,7 +97,45 @@ def run(config, output, backend):
             elif match := re.match(r"(\d+)\|([\d.]+)\|ItsG5Priority\.roadside\.cam\|Received CAM treeId=\d+ stationId=(\d+) ", line):
                 cams[int(match[1]), Decimal(match[2])] = int(match[3])
     require(any(record[0] == "step" for record in records), f"No traffic trace in {log}")
+    if config != base:
+        check_sender(directory / f"{base}-#0.sca", corridor)
     return trips, records, read_vectors(vectors), cams
+
+
+def check_sender(scalar, corridor):
+    lines = scalar.read_text().splitlines()
+    if corridor:
+        emergency = [line.split()[1] for line in lines if re.fullmatch(
+            r"par ItsG5Priority\.vehicle\[\d+\]\.cam stationId 501", line)]
+        require(len(emergency) == 1, "Missing or ambiguous emergency CAM sender")
+        expected = [(emergency[0], "camGenerated")]
+    else:
+        expected = [(f"ItsG5Intersection.roadside.{service}", service + "Submitted")
+                    for service in ("mapem", "spatem")]
+    for module, signal in expected:
+        counts = [int(line.split()[3]) for line in lines if line.startswith(f"scalar {module} {signal}:count ")]
+        require(len(counts) == 1 and counts[0] > 0, f"Missing {signal} activity in the blocked run")
+
+
+def check_slowdown(records, commands):
+    # In intersection.net.xml westIn_0 ends at x=144.40, controlled by link index 1.
+    first = next(iter(commands))
+    command = Decimal(commands[first][3])
+    samples = {}
+    signals = {}
+    for fields in records:
+        if fields[0] == "step":
+            step = Decimal(fields[1])
+        elif fields[:2] == ["signal", "crossing"]:
+            signals[step] = fields[2][1]
+        elif fields[:2] == ["sample", "west"]:
+            samples[step] = Decimal(fields[2]), Decimal(fields[5])
+    start = Decimal(first)
+    response = start + Decimal("0.1")
+    x, speed = samples[start]
+    new_x, new_speed = samples[response]
+    require(signals[start] == signals[response] == "r" and x < new_x < Decimal("144.4")
+            and new_speed == command < speed, "No west slowdown on the red approach one step after advice")
 
 
 def check_advice(config, records, vectors):
@@ -124,6 +163,7 @@ def check_advice(config, records, vectors):
         require(requests and releases, f"Missing speed advice or withdrawal in {config}")
         require(all(r[2] == "west" and 0 < float(r[3]) < 6 for r in requests), "Invalid advice target")
         require(all(r[2] == "west" for r in releases), "Wrong release target")
+        check_slowdown(records, commands)
     if config == "IntersectionSpeedAdvice":
         require(maps and states and advice, "Missing west MAPEM, SPATEM or speed observations")
         event, time, speed = advice[0]
@@ -142,7 +182,7 @@ def check_priority(config, records, vectors, cams):
             step = Decimal(record[1])
         elif record[:2] == ["set", "phase"]:
             changes.append((step, *record[2:]))
-    requests = vectors["ItsG5Priority.priority", "priorityRequested"]
+    requests = [] if config == "CorridorFixed" else vectors["ItsG5Priority.priority", "priorityRequested"]
     if config == "CorridorPriorityNoDelivery":
         require(not cams, "Blocked roadside receiver still received CAMs")
     else:
@@ -202,7 +242,7 @@ def main():
             "The clear radio path changed controller commands at SUMO step boundaries")
     for config in ("IntersectionSpeedAdvice", "IntersectionPerfectAdvice"):
         require(results[config]["west"]["waiting_s"] < results["IntersectionNoAdvice"]["west"]["waiting_s"],
-                f"The west vehicle did not slow before the red in {config}")
+                f"Waiting time did not decrease for the west vehicle in {config}")
         require(results[config]["south"] == results["IntersectionNoAdvice"]["south"],
                 f"The green approach changed in {config}")
     require(results["CorridorPriority"]["emergency"]["travel_s"] < results["CorridorFixed"]["emergency"]["travel_s"],

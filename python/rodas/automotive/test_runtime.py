@@ -54,9 +54,12 @@ class RuntimeSignalTest(unittest.TestCase):
         self.assertEqual(cluster.publishers, {'Motion': 'Door', 'State': 'Mirror'})
         tree = ET.fromstring(cluster.schedule_xml())
         self.assertEqual([frame.get('id') for frame in tree.findall('frame')], ['18', '35'])
-        self.assertEqual([slot.get('duration') for slot in tree.findall('schedule/slot')], ['8ms', '12ms', '10ms'])
+        schedules = [(schedule.get('name'), [(slot.get('id'), slot.get('duration')) for slot in schedule])
+                     for schedule in tree.findall('schedule')]
+        self.assertEqual(schedules, [('Display', [('18', '8ms'), ('35', '12ms')]), ('Poll', [('18', '10ms')])])
         self.assertEqual(cluster.publisher_parameters('State')['data'], '[128, 0, 240, 0]')
-        self.assertIn('data: [210, 4]', cluster.publisher_parameters('Motion', [(7, {'Speed': 123.4})])['dataUpdates'])
+        updates = cluster.publisher_parameters('Motion', [(7, {'Speed': 123.4})])['dataUpdates']
+        self.assertEqual(updates, '[{time: 7ms, data: [210, 4]}]')
         # LIN 2.2A §9.2.3.1 and Table 9.2 require at least one subscriber.
         with self.assertRaises(ValueError):
             ldf.parse(VALID_BODY.replace("Speed: 16, 0, Door, Central;", "Speed: 16, 0, Door;"))

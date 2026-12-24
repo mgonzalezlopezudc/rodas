@@ -29,6 +29,8 @@ def check(directory, case, expected):
             vectors.setdefault(names[fields[0]], []).append((float(fields[2]), int(fields[3])))
 
     def verify(name, samples):
+        if list(names.values()).count(("master", name)) != 1:
+            raise AssertionError((case, "Expected one master vector declaration", name))
         if vectors.get(("master", name), []) != samples:
             raise AssertionError((case, name, vectors.get(("master", name)), samples))
 

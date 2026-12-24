@@ -12,6 +12,9 @@ import xml.etree.ElementTree as ET
 import experiments
 from rodas.automotive import campaign
 
+if not __debug__:
+    raise SystemExit("Run this check without Python optimization (-O or -OO)")
+
 HERE = Path(__file__).resolve().parent
 STEPS = (1, 5, 10, 20, 50)
 LOADS = (10, 30, 50, 70, 90)
@@ -104,9 +107,10 @@ def measure(folder, case, run, data):
         assert len(samples) == int(expected), (case, name, samples)
         return samples[0][0] if samples else None
 
-    def trace(pattern):
-        times = re.findall(r"^([0-9.]+)\|[^|]+\|" + pattern, text, re.M)
-        return float(times[0]) if times else None
+    def trace(module, pattern, expected=True):
+        records = re.findall(r"^([0-9.]+)\|VehiclePlatform\." + re.escape(module) + r"\|" + pattern, text, re.M)
+        assert len(records) == int(expected), (case, module, pattern, records)
+        return float(records[0]) if records else None
 
     def delta(start, end):
         return None if start is None or end is None else round((end - start) * 1000, 9)
@@ -118,19 +122,28 @@ def measure(folder, case, run, data):
     release = event(sink, "brakeReleased", not lost)
     has_job = case not in {"NoWarning", "DistributedCut"}
     sent = event(ecu, "ecuLatency", has_job)
-    arrived = trace(r"ECU event=release .*kind=foreground ")
+    # The sole foreground command is serial 1. Its bytes carry the incident
+    # time, lifetime and deceleration in addition to the serial.
+    generation = round(incident * 1000)
+    payload = f"01{generation:08x}{round((ended - incident) * 1000):04x}2d"
+    assert accepted == trace(prefix + "source.app[0]", rf"BrakeCommand .* serial=1 generationMs={generation} ",
+                             case != "NoWarning"), case
+    arrived = trace(ecu, rf"ECU event=release .*kind=foreground .*data={payload} ", has_job)
+    assert sent == trace(ecu, rf"ECU event=send .*kind=foreground .*data={payload} ", has_job), case
     if has_job:
         assert incident < accepted < arrived < sent, case
         assert abs(sent - arrived - data[ecu, "ecuLatency:vector"][0][1]) < 1e-10, case
-        assert re.search(r"ECU event=send .*kind=foreground .*data=01[0-9a-f]{14} ", text), case
-    can_rx = trace("Platform CAN ") if zonal else arrived
-    forwarded = trace("Gateway event=forward ") if domain else sent
+    can_rx = trace("inputStage", f"Platform CAN serial=1 payload={payload} ") if zonal else arrived
+    forwarded = (trace("onboard.gateway.host", f"Gateway event=forward .* canId=256 serial=1 payload={payload} ",
+                       case != "DomainOutage") if domain else sent)
     if has_job:
         if zonal:
             assert accepted <= can_rx <= arrived, case
         if domain and forwarded is not None:
             assert sent <= forwarded, case
-    submitted = trace("SUMO set speed rear ")
+    assert applied == trace(sink, rf"BrakeActuation .* serial=1 generationMs={generation} .*disposition=apply ", not lost)
+    submissions = re.findall(r"^([0-9.]+)\|VehiclePlatform\.sumoManager\|SUMO set speed rear ", text, re.M)
+    submitted = float(submissions[0]) if submissions else None
     speeds = data["rear.response", "vehicleSpeed:vector"]
     response = next((time for time, speed in speeds if speed < 15 - 1e-8), None)
     if lost:
