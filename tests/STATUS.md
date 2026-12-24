@@ -46,11 +46,11 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 307 |
-| Regression | 119 | 648 |
+| Regression | 119 | 649 |
 | Mixed | 76 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **234** | **962** |
+| **Total** | **234** | **963** |
 
 ## Open claims
 
@@ -465,7 +465,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [test_native_runner.py](runner/test_native_runner.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Native dispatch, selection, isolation, failure and profiling |
+| [test_native_runner.py](runner/test_native_runner.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Native dispatch, selection, isolation, failure and profiling |
 | [test_performance.py](runner/test_performance.py) | gpt-6.1-terra | Regression | 0 | 5 | 0 | Gate replay and per-mode timing comparisons and suppress new timing files on failure |
 | [test_quality.py](runner/test_quality.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Test classification catches missing files, incomplete records and stale reports |
 | [test_setenv.py](runner/test_setenv.py) | Baseline | Regression | 0 | 1 | 0 | Build environment selection and validation |

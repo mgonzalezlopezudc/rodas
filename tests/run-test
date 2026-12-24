@@ -56,6 +56,7 @@ for file in "$@"; do (
     opp_test gen -w "$work" "$file"
     args=(-n ".:$root/tests/networks" "${runs[@]}")
     protocol="$INET_ROOT/tests/protocol/lib"
+    probe_flags=()
     if [[ $PWD == "$root/tests/protocol/"* ]]; then
         args+=(-n "$protocol" -l "$protocol/protocoltest")
         # Wi-Fi and FlexRay also declare testers in shared networks.
@@ -65,6 +66,15 @@ for file in "$@"; do (
                 args+=(-l "$RODAS_SHARED_TESTER")
             else
                 cp "$root/tests/protocol/support/RodasProtocolTester.cc" "$work/"
+            fi
+        fi
+        if [[ $PWD == "$root/tests/protocol/flexray" ]]; then
+            if [[ -z ${RODAS_SHARED_TESTER:-} ]]; then
+                cp FlexRayTestSupport.cc "$work/"
+            fi
+            # Only probes naming controller types need the controller layout.
+            if ! grep -Eqw 'FlexRayController|FlexRaySyncMeasurement' "$file"; then
+                probe_flags+=(-DRODAS_FORWARD_DECLARE_FLEXRAY_CONTROLLER)
             fi
         fi
         if [[ -d ned ]]; then args+=(-n "$PWD/ned"); fi
@@ -77,7 +87,7 @@ for file in "$@"; do (
             export CCACHE_STATSLOG="$RODAS_PROBE_STATS/${BASHPID}.log"
         fi
         (cd "$work" && opp_makemake --deep --make-so -o probe -I.. -I"$root/src" -I"$INET_ROOT/src" \
-            -I"$protocol" -I"$root/tests/protocol/wifi" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY &&
+            -I"$protocol" -I"$root/tests/protocol/wifi" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY "${probe_flags[@]}" &&
             make MODE="$mode" O=.build)
         if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
             printf '# build\t%s\t%s\t%s\n' "${PWD#"$root/tests/"}/$file" "$build_start" "$EPOCHREALTIME" >> "$CCACHE_STATSLOG"

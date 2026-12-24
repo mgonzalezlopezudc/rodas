@@ -15,11 +15,17 @@ if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
     export CCACHE_STATSLOG="$RODAS_PROBE_STATS/shared-$BASHPID.log"
 fi
 start=${EPOCHREALTIME:-}
+for fixture in "$@"; do
+    if [[ $fixture == *.test && $fixture -ef "$root/tests/protocol/flexray/${fixture##*/}" ]]; then
+        cp "$root/tests/protocol/flexray/FlexRayTestSupport.cc" "$work/"
+        break
+    fi
+done
 (
     cd "$work"
     cp ../RodasProtocolTester.cc .
-    opp_makemake --deep --make-so -o support -I"$INET_ROOT/src" -I"$INET_ROOT/tests/protocol/lib" \
-        -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY
+    opp_makemake --deep --make-so -o support -I"$root/src" -I"$root/tests/protocol/flexray" \
+        -I"$INET_ROOT/src" -I"$INET_ROOT/tests/protocol/lib" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY
     make MODE="$mode" O=.build
 )
 if [[ -n ${RODAS_PROBE_STATS:-} ]]; then

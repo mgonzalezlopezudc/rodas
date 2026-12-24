@@ -81,28 +81,39 @@ fi
         return subprocess.run([ROOT / "tests/run-test", *args], cwd=self.directory, env=env,
                               text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
 
-    def test_extended_shares_only_the_tester_and_cleans_up_on_failure(self):
+    def test_extended_shares_support_and_cleans_up_on_failure(self):
         tests = self.directory / "tests"
         support = tests / "protocol/support"
         suite = tests / "protocol/flexray"
         support.mkdir(parents=True)
         suite.mkdir()
         (support / "RodasProtocolTester.cc").touch()
+        (suite / "FlexRayTestSupport.cc").touch()
         for name in ("run-extended", "run-test", "parallel-fixtures.py"):
             shutil.copy(ROOT / "tests" / name, tests)
         owned = support / ".rodas-test.release"
         owned.mkdir()
         self.tool("opp_makemake", """if [[ -f RodasProtocolTester.cc ]]; then
+    [[ -f FlexRayTestSupport.cc ]]
     echo "$PWD" >> "$RODAS_ROOT/builds"
+else
+    [[ ! -e FlexRayTestSupport.cc ]]
+    if [[ -f case/pass.test ]]; then
+        [[ " $* " == *" -DRODAS_FORWARD_DECLARE_FLEXRAY_CONTROLLER "* ]]
+    else
+        [[ " $* " != *" -DRODAS_FORWARD_DECLARE_FLEXRAY_CONTROLLER "* ]]
+    fi
+    touch flags-checked
 fi
 echo 'all: ; @true' > Makefile
 """)
         self.tool("opp_test", """
 if [[ $1 == gen ]]; then
     mkdir "$3/case"
-    touch "$3/case/test.cc"
+    touch "$3/case/test.cc" "$3/case/${!#}"
     exit 0
 fi
+[[ -e "$4/flags-checked" ]]
 [[ "$RODAS_MODE" == release && "$*" == *" -l $RODAS_SHARED_TESTER "* ]]
 [[ "$*" == *" -l $PWD/$4/probe "* && ! -e "$4/RodasProtocolTester.cc" ]]
 [[ -e "${RODAS_SHARED_TESTER%/*}/RodasProtocolTester.cc" ]]
@@ -114,8 +125,9 @@ fi
 """)
         env = dict(os.environ, PATH=f"{self.directory}:{os.environ['PATH']}",
                    RODAS_ROOT=str(self.directory), INET_ROOT=str(self.directory), MODE="release")
-        for name in ("pass.test", "fail.test"):
-            (suite / name).touch()
+        include = '#include "FlexRayTestSupport.h"\n'
+        (suite / "pass.test").write_text(include)
+        (suite / "fail.test").write_text(include + "FlexRayController *controller;\n")
         result = subprocess.run([tests / "run-extended", "--jobs", "2", "--keep-going", "pass.test", "fail.test"],
                                 cwd=suite, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
         self.assertNotEqual(result.returncode, 0)

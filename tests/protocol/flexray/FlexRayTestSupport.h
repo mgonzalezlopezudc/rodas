@@ -15,12 +15,17 @@
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/common/packet/printer/PacketPrinter.h"
 #include "rodas/linklayer/flexray/FlexRayBufferEvent.h"
+#include "rodas/linklayer/flexray/FlexRayCommandReq_m.h"
+#ifndef RODAS_FORWARD_DECLARE_FLEXRAY_CONTROLLER
 #include "rodas/linklayer/flexray/FlexRayController.h"
+#endif
 #include "rodas/linklayer/flexray/FlexRayProtocol.h"
 #include "rodas/linklayer/flexray/FlexRayReq_m.h"
 #include "rodas/physicallayer/wired/flexray/FlexRayPhy.h"
 
 namespace inet::flexray {
+
+class FlexRayController;
 
 class FlexRayTestHost : public cSimpleModule, public cListener
 {
@@ -189,29 +194,17 @@ class FlexRayTestHost : public cSimpleModule, public cListener
     }
 };
 
-Define_Module(FlexRayTestHost);
-
 class FlexRayTestSupport
 {
   public:
-    static protocoltest::Action epoch(const char *controller, int cycle, simtime_t time, bool synchronize = false)
-    {
-        return protocoltest::action().at(0).run<FlexRayController>(controller, [cycle, time, synchronize](FlexRayController& cc) {
-            cc.startAtEpoch(cycle, cc.clock->computeClockTimeFromSimTime(time), synchronize);
-        });
-    }
+    static protocoltest::Action epoch(const char *controller, int cycle, simtime_t time, bool synchronize = false);
 
-    static protocoltest::Action epochAt(const char *controller, simtime_t invokeTime, int cycle, simtime_t time, bool synchronize = false)
-    {
-        return protocoltest::action().at(invokeTime.dbl()).run<FlexRayController>(controller, [cycle, time, synchronize](FlexRayController& cc) {
-            cc.startAtEpoch(cycle, cc.clock->computeClockTimeFromSimTime(time), synchronize);
-        });
-    }
+    static protocoltest::Action epochAt(const char *controller, simtime_t invokeTime, int cycle, simtime_t time, bool synchronize = false);
 
-    static int macrotick(const FlexRayController& controller) { return controller.getMacrotick(); }
-    static int state(const FlexRayController& controller) { return controller.state; }
-    static int passiveRecoveryPairs(const FlexRayController& controller) { return controller.passiveRecoveryPairs; }
-    static int missingDoubleCycles(const FlexRayController& controller) { return controller.missingDoubleCycles; }
+    static int macrotick(const FlexRayController& controller);
+    static int state(const FlexRayController& controller);
+    static int passiveRecoveryPairs(const FlexRayController& controller);
+    static int missingDoubleCycles(const FlexRayController& controller);
 
     static protocoltest::Action command(const char *host, simtime_t time, FlexRayHostCommand command, int channel = 0)
     {
@@ -257,14 +250,7 @@ class FlexRayTestSupport
         return filter.matches(packet) && printer.printPacketToString(copy.get()).find("Frame ID " + std::to_string(slot)) != std::string::npos;
     }
 
-    static void markAssembledFrame(FlexRayController& controller, int channel)
-    {
-        auto& frame = controller.slots.at(channel).outgoing;
-        if (frame == nullptr || !inspectFrame(frame.get(), 2) ||
-            controller.staticSlotStart != SimTime(45, SIMTIME_US))
-            throw cRuntimeError("Expected slot 2 frame assembled at 45 us");
-        frame->addTag<DispatchProtocolReq>()->setProtocol(&flexrayProtocol);
-    }
+    static void markAssembledFrame(FlexRayController& controller, int channel);
 
     static void sendLow(FlexRayPhy& phy, simtime_t duration)
     {
