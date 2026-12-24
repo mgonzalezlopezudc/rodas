@@ -83,6 +83,7 @@ for file in "$@"; do (
         tail -n 30 "$work"/*/*.err >&2
         exit 1
     fi
+    wc -c "$work"/*/test.out >> "$BYTES"
     # A single %contains match can hide a missing verdict in another run.
     verdict=$(grep '^PROTOCOLTEST .*: PASS$' "$file" || true)
     if [[ -n $verdict || ${#runs[@]} -gt 0 ]]; then
