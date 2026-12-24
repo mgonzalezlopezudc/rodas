@@ -31,6 +31,8 @@ class AdvisorySession : public SumoSession {
     void close() noexcept override {}
     std::string getTrafficLightState(const std::string&) override { throw cRuntimeError("Advisory receiver queried the controller directly"); }
     void setSpeed(const std::string& id, std::optional<double> speed) override {
+        if (id != "car")
+            throw cRuntimeError("Unexpected advisory target '%s'", id.c_str());
         ASSERT(id == "car");
         commands.emplace_back(simTime(), speed);
     }
@@ -47,16 +49,31 @@ class AdvisorySession : public SumoSession {
 
 class AdvisoryManager : public SumoScenarioManager {
   public:
+    int completedSteps = 0;
     mutable std::vector<std::pair<simtime_t, std::optional<double>>> commands;
 
   protected:
     std::unique_ptr<SumoSession> createSession() const override {
         return std::make_unique<AdvisorySession>(commands);
     }
+    void handleMessage(cMessage *message) override {
+        SumoScenarioManager::handleMessage(message);
+        ++completedSteps;
+        if (getSnapshot().time != SimTime(100 * completedSteps, SIMTIME_MS) || getSnapshot().vehicles.count("car") != 1)
+            throw cRuntimeError("Missing car or incorrect time at advisory step %d", completedSteps);
+    }
 };
 Define_Module(AdvisoryManager);
 
 class TestAdvisoryReceiver : public SumoSignalAdvisoryReceiver {
+  public:
+    int packetsProcessed = 0;
+
+  protected:
+    void processPacket(Packet *packet) override {
+        SumoSignalAdvisoryReceiver::processPacket(packet);
+        ++packetsProcessed;
+    }
     void handleMessageWhenUp(cMessage *message) override {
         if (message->arrivedOn("fixtureIn"))
             socketDataArrived(&socket, check_and_cast<Packet *>(message));
@@ -125,6 +142,10 @@ class AdvisoryProbe : public cSimpleModule, public LifecycleController {
 
     void finish() override {
         auto manager = check_and_cast<AdvisoryManager *>(getParentModule()->getSubmodule("manager"));
+        auto app = check_and_cast<TestAdvisoryReceiver *>(host->getSubmodule("app", 0));
+        if (app->packetsProcessed != (testCase >= STALE ? 1 : 2) || manager->completedSteps != 8)
+            throw cRuntimeError("Advisory case %d processed %d packets and %d steps",
+                testCase, app->packetsProcessed, manager->completedSteps);
         if (testCase >= STALE) {
             if (!manager->commands.empty())
                 throw cRuntimeError("Invalid advisory %d triggered a speed command", testCase);
@@ -132,6 +153,8 @@ class AdvisoryProbe : public cSimpleModule, public LifecycleController {
         else {
             const std::vector<std::pair<simtime_t, std::optional<double>>> expected{
                 {SimTime(200, SIMTIME_MS), 8}, {SimTime(testCase == EXPIRE ? 600 : 300, SIMTIME_MS), std::nullopt}};
+            if (manager->commands != expected)
+                throw cRuntimeError("Incorrect speed override or release in advisory case %d", testCase);
             ASSERT(manager->commands == expected);
         }
         EV << "SUMO signal advisory receiver checks passed" << endl;

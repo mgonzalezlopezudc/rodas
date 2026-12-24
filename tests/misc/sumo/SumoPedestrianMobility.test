@@ -27,7 +27,8 @@ class ScriptedSession : public SumoSession
     SumoObservation advance(bool) override {
         SumoObservation observation{};
         observation.time = ++step / 10.0;
-        observation.vehicles.emplace("shared", SumoVehicleState{{double(step), 0, 0}, 90, 1, 0});
+        // Make partial vehicle updates visible even if only velocity or acceleration changes.
+        observation.vehicles.emplace("shared", SumoVehicleState{{double(step), 0, 0}, step == 1 ? 90.0 : 0.0, double(step), double(step)});
         return observation;
     }
     SumoPedestrianObservation readPedestrianObservation() override {
@@ -47,6 +48,46 @@ class MobilityManager : public SumoScenarioManager
 {
     bool rejected = false;
 
+  public:
+    void checkStep(int tick) const {
+        const auto& snapshot = getSnapshot();
+        if (snapshot.time != SimTime(100 * tick, SIMTIME_MS) || snapshot.vehicles.size() != 1 ||
+                snapshot.pedestrians.samples.size() != (tick == 3 ? 0u : 1u) ||
+                !snapshot.departed.empty() || !snapshot.arrived.empty() ||
+                !snapshot.pedestrians.departed.empty() || !snapshot.pedestrians.arrived.empty())
+            throw cRuntimeError("Unexpected snapshot time or membership at tick %d", tick);
+        const auto& car = snapshot.vehicles.at("shared");
+        if (car.position != Coord(tick, 0, 0) || car.heading != (tick == 1 ? 90 : 0) ||
+                car.speed != tick || car.acceleration != tick || !car.typeId.empty() || car.approach)
+            throw cRuntimeError("Incorrect vehicle sample at tick %d", tick);
+        // The third snapshot has no pedestrian sample. Mobility keeps the last pose at rest.
+        Coord personPosition = tick == 1 ? Coord(10, 20, 0) : Coord(11, 21, 0);
+        double personSpeed = 3 - tick;
+        if (tick != 3) {
+            const auto& person = snapshot.pedestrians.samples.at("shared");
+            if (person.position != personPosition || person.heading != (tick == 1 ? 90 : 0) ||
+                    person.speed != personSpeed || person.edgeId != "sidewalk")
+                throw cRuntimeError("Incorrect pedestrian sample at tick %d", tick);
+        }
+        auto vehicle = check_and_cast<SumoMobility *>(getParentModule()->getSubmodule("vehicle"));
+        auto pedestrian = check_and_cast<inet::SumoPedestrianMobility *>(getParentModule()->getSubmodule("pedestrian"));
+        Coord forward = tick == 1 ? Coord::X_AXIS : Coord::Y_AXIS;
+        auto checkMobility = [&](IMobility *mobility, const Coord& position, double speed, double acceleration) {
+            const auto& orientation = mobility->getCurrentAngularPosition();
+            if (mobility->getCurrentPosition() != position ||
+                    !(orientation.rotate(Coord::X_AXIS).distance(forward) < 1e-12) ||
+                    !(orientation.rotate(Coord::Z_AXIS).distance(Coord::Z_AXIS) < 1e-12) ||
+                    !(mobility->getCurrentVelocity().distance(forward * speed) < 1e-12) ||
+                    !(mobility->getCurrentAcceleration().distance(forward * acceleration) < 1e-12) ||
+                    Quaternion(mobility->getCurrentAngularVelocity()) != Quaternion::IDENTITY ||
+                    Quaternion(mobility->getCurrentAngularAcceleration()) != Quaternion::IDENTITY)
+                throw cRuntimeError("Mobility does not match the expected state at tick %d", tick);
+        };
+        checkMobility(vehicle, car.position, car.speed, car.acceleration);
+        checkMobility(pedestrian, personPosition, personSpeed, 0);
+    }
+
+  protected:
     std::unique_ptr<SumoSession> createSession() const override {
         return std::make_unique<ScriptedSession>(par("testCase").stdstringValue());
     }
@@ -62,10 +103,15 @@ class MobilityManager : public SumoScenarioManager
                 throw;
             ASSERT(std::string(error.what()).find(std::string("SUMO person 'shared' ") + expected) != std::string::npos);
             ASSERT(simTime() == 0.2 && getSnapshot().time == 0.1);
+            if (simTime() != SimTime(200, SIMTIME_MS))
+                throw;
+            checkStep(1);
             rejected = true;
         }
     }
     void finish() override {
+        if (rejected != (par("testCase").stdstringValue() != "normal"))
+            throw cRuntimeError("Unexpected pedestrian validation outcome");
         ASSERT(rejected == (par("testCase").stdstringValue() != "normal"));
         SumoScenarioManager::finish();
     }
@@ -75,7 +121,7 @@ Define_Module(MobilityManager);
 class PedestrianMobilityProbe : public cSimpleModule, public cListener
 {
     using cListener::finish;
-    SumoScenarioManager *manager = nullptr;
+    MobilityManager *manager = nullptr;
     inet::SumoPedestrianMobility *pedestrian = nullptr;
     SumoMobility *vehicle = nullptr;
     IsotropicAntenna *antenna = nullptr;
@@ -83,7 +129,7 @@ class PedestrianMobilityProbe : public cSimpleModule, public cListener
 
     void initialize() override {
         auto parent = getParentModule();
-        manager = check_and_cast<SumoScenarioManager *>(parent->getSubmodule("manager"));
+        manager = check_and_cast<MobilityManager *>(parent->getSubmodule("manager"));
         pedestrian = check_and_cast<inet::SumoPedestrianMobility *>(parent->getSubmodule("pedestrian"));
         vehicle = check_and_cast<SumoMobility *>(parent->getSubmodule("vehicle"));
         antenna = check_and_cast<IsotropicAntenna *>(parent->getSubmodule("antenna"));
@@ -112,6 +158,7 @@ class PedestrianMobilityProbe : public cSimpleModule, public cListener
         if (tick > 3 || simTime() != SimTime(100 * tick, SIMTIME_MS) || manager->getSnapshot().time != simTime() ||
                 source != expectedSource || vehicle->getCurrentPosition() != Coord(tick, 0, 0))
             throw cRuntimeError("Unexpected pedestrian or vehicle callback at tick %d", tick);
+        manager->checkStep(tick);
         ASSERT(manager->getSnapshot().time == simTime());
         ASSERT(source == expectedSource && vehicle->getCurrentPosition() == Coord(tick, 0, 0));
         checkPose(tick == 1 ? Coord(10, 20, 0) : Coord(11, 21, 0), tick == 1 ? Coord::X_AXIS : Coord::Y_AXIS,
@@ -138,6 +185,7 @@ class PedestrianMobilityProbe : public cSimpleModule, public cListener
                 "shared", "requires observePedestrians");
         }
         else if (par("testCase").stdstringValue() != "normal" || simTime() == 0.1 || simTime() == 0.15) {
+            manager->checkStep(1);
             ASSERT(manager->getSnapshot().time == 0.1 && vehicle->getCurrentPosition().x == 1);
             checkPose(Coord(10, 20, 0), Coord::X_AXIS, Coord(2, 0, 0));
         }

@@ -38,11 +38,14 @@ class IntersectionProbe : public cSimpleModule, public cListener
         simtime_t bound = -1;
         int updates = 0;
         int indefiniteUpdates = 0;
+        bool atHour = false;
+        bool belowHour = false;
         std::vector<int> revisions;
         simtime_t mismatch = -1;
         simtime_t unknown = -1;
         double cap = -1;
         int unknownBeforeMap = 0;
+        bool usableBeforeReplay = false;
         bool expired = false;
         bool recovered = false;
         std::vector<simtime_t> retained;
@@ -242,23 +245,36 @@ class IntersectionProbe : public cSimpleModule, public cListener
             ASSERT(observation.phase == expectedPhase);
             if (observation.phase != expectedPhase)
                 throw cRuntimeError("Observed phase does not follow the advertised SUMO link for %s", id.c_str());
-            if (light.nextSwitch && *light.nextSwitch - published >= SimTime(3600)) {
-                ASSERT(observation.bound < SIMTIME_ZERO);
-                ++observation.indefiniteUpdates;
-            }
-            else if (light.nextSwitch)
+            // The model treats a full hour as indefinite to avoid wrapping
+            // the decisecond mark onto the current tick.
+            if (light.nextSwitch && *light.nextSwitch - published < SimTime(3600)) {
                 ASSERT(observation.bound == *light.nextSwitch);
-            else
+                if (observation.bound != *light.nextSwitch)
+                    throw cRuntimeError("Incorrect switch bound for %s at %s", id.c_str(), published.str().c_str());
+                observation.belowHour |= *light.nextSwitch - published == SimTime(3599900, SIMTIME_MS);
+            }
+            else {
                 ASSERT(observation.bound < SIMTIME_ZERO);
+                if (observation.bound >= SIMTIME_ZERO)
+                    throw cRuntimeError("Expected indefinite switch bound for %s", id.c_str());
+                if (light.nextSwitch) {
+                    ++observation.indefiniteUpdates;
+                    observation.atHour |= *light.nextSwitch - published == SimTime(3600);
+                }
+            }
         }
         else {
             ASSERT(observation.phase == (id == "west" ? 6 : 3));
             ASSERT(observation.bound == SimTime(speedAdvice && id == "south" ? 10 : -1));
             ASSERT(simTime() >= SimTime(0.42));
             ASSERT(simTime() - value == (simTime() < SimTime(0.6) ? SimTime(0.30) : SimTime(0.72)));
+            if (simTime() < SimTime(0.42) || observation.phase != (id == "west" ? 6 : 3) ||
+                    observation.bound != SimTime(speedAdvice && id == "south" ? 10 : -1) ||
+                    simTime() - value != (simTime() < SimTime(0.6) ? SimTime(0.30) : SimTime(0.72)))
+                throw cRuntimeError("Incorrect scripted phase, timing bound or publication for %s", id.c_str());
+            if (simTime() < SimTime(0.53))
+                observation.usableBeforeReplay = true;
             if (simTime() < SimTime(0.6)) {
-                if (observation.phase != (id == "west" ? 6 : 3) || simTime() - value != SimTime(0.30))
-                    throw cRuntimeError("Scripted phase or publication changed before expiry");
                 if (simTime() >= SimTime(0.535)) {
                     if (observation.receivedStates.size() != 2)
                         throw cRuntimeError("Expected older SPATEM before probing the retained phase");
@@ -280,6 +296,8 @@ class IntersectionProbe : public cSimpleModule, public cListener
             observation.adviceOutstanding = true;
         }
         else {
+            if (!live && observation.adviceOutstanding && simTime() < SimTime(0.6))
+                throw cRuntimeError("Scripted advice withdrawn before expiry");
             ++observation.withdrawn;
             if (simTime() == SimTime(0.6) && observation.adviceOutstanding)
                 observation.releasedOnExpiry = true;
@@ -306,19 +324,28 @@ class IntersectionProbe : public cSimpleModule, public cListener
                 }
             }
             if (speedAdvice && live) {
-                if (!strcmp(id, "west"))
-                    ASSERT(slowed && observation.advice > 0 && observation.withdrawn > 0 && !observation.adviceOutstanding);
-                else
-                    ASSERT(observation.advice == 0);
+                bool valid = !strcmp(id, "west") ?
+                    slowed && observation.advice > 0 && observation.withdrawn > 0 && !observation.adviceOutstanding :
+                    observation.advice == 0;
+                ASSERT(valid);
+                if (!valid)
+                    throw cRuntimeError("Missing or incorrect live advice for %s", id);
             }
             else if (par("control").boolValue()) {
                 if (!controlSpeedChecked || observation.advice || !observation.updates)
                     throw cRuntimeError("Missing unadvised intersection control");
             }
-            else if (longPhase)
+            else if (longPhase) {
                 ASSERT(observation.indefiniteUpdates >= 12);
-            else if (live)
+                if (observation.indefiniteUpdates < 12 || !observation.atHour || !observation.belowHour)
+                    throw cRuntimeError("Missing hour boundary for %s (indefinite=%d at=%d below=%d)", id,
+                            observation.indefiniteUpdates, observation.atHour, observation.belowHour);
+            }
+            else if (live) {
                 ASSERT(observation.updates >= 12 && observation.phases.size() == 3);
+                if (observation.updates < 12 || observation.phases.size() != 3)
+                    throw cRuntimeError("Missing live phases for %s", id);
+            }
             else {
                 ASSERT(publishedStates.size() == 3 && observation.receivedStates == publishedStates);
                 if (observation.revisions != std::vector<int>{8, 9} || observation.mismatch < SimTime(0.36) ||
@@ -327,11 +354,14 @@ class IntersectionProbe : public cSimpleModule, public cListener
                 const auto& retained = observation.retained;
                 bool validBeforeExpiry = retained.size() == 2 && retained[0] < SimTime(0.56) && retained[1] >= SimTime(0.599);
                 ASSERT(observation.unknownBeforeMap == 2 && validBeforeExpiry && observation.expired && observation.recovered);
-                if (!validBeforeExpiry || !observation.expired || !observation.recovered ||
+                if (observation.unknownBeforeMap != 2 || !observation.usableBeforeReplay || !validBeforeExpiry || !observation.expired || !observation.recovered ||
                         publishedStates.size() != 3 || observation.receivedStates != publishedStates)
                     throw cRuntimeError("Missing retained observations, expiry or recovery for %s", id);
-                if (speedAdvice && !strcmp(id, "south"))
+                if (speedAdvice && !strcmp(id, "south")) {
                     ASSERT(observation.advice && observation.releasedOnExpiry && !observation.adviceOutstanding);
+                    if (!observation.advice || !observation.releasedOnExpiry || observation.adviceOutstanding)
+                        throw cRuntimeError("Expected scripted advice release at expiry");
+                }
             }
         }
         EV << "SUMO ITS-G5 intersection checks passed" << endl;
@@ -385,8 +415,8 @@ network SumoItsG5IntersectionVerification extends ItsG5Intersection
 
 %file: longphase.add.xml
 <additional>
-    <tlLogic id="crossing" type="static" programID="longPhase" offset="0.2">
-        <phase duration="3700" state="Gr"/>
+    <tlLogic id="crossing" type="static" programID="longPhase" offset="0">
+        <phase duration="3603" state="Gr"/>
         <phase duration="0.5" state="yr"/>
         <phase duration="2" state="rG"/>
         <phase duration="0.5" state="ry"/>

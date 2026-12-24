@@ -40,6 +40,8 @@ class ScriptedSession : public SumoSession {
 
     std::string getTrafficLightState(const std::string&) override { throw cRuntimeError("Unexpected traffic light query"); }
     void setSpeed(const std::string& id, std::optional<double> speed) override {
+        if (id != "lead" || simTime() != SimTime(200, SIMTIME_MS) || (testCase != ORDER && testCase != ARBITRATION))
+            throw cRuntimeError("Unexpected speed command for '%s' in case %d at %s", id.c_str(), testCase, simTime().str().c_str());
         ASSERT(id == "lead" && simTime() == 0.2 && (testCase == ORDER || testCase == ARBITRATION));
         commands.push_back(speed);
     }
@@ -63,6 +65,9 @@ class SpeedApplication : public cSimpleModule {
     SumoMobility *mobility = nullptr;
     TestManager *manager = nullptr;
     int testCase = -1;
+    int rejections = 0;
+    int observations = 0;
+    int requests = 0;
 
     void initialize() override {
         auto host = getParentModule();
@@ -83,7 +88,10 @@ class SpeedApplication : public cSimpleModule {
             action();
         }
         catch (const cRuntimeError& error) {
+            if (std::string(error.what()).find(text) == std::string::npos)
+                throw;
             ASSERT(std::string(error.what()).find(text) != std::string::npos);
+            ++rejections;
             return;
         }
         throw cRuntimeError("Expected speed request error containing '%s'", text);
@@ -94,6 +102,9 @@ class SpeedApplication : public cSimpleModule {
             expectError([&] { mobility->requestSpeed(14.7); }, "live sample");
         }
         else if (message->isName("request")) {
+            if (simTime() != SimTime(testCase == BOUNDARY ? 200 : 135, SIMTIME_MS))
+                throw cRuntimeError("Incorrect request time in speed case %d", testCase);
+            ++requests;
             if (testCase == ARBITRATION) {
                 mobility->requestSpeed(14);
                 mobility->requestSpeedLimit(this, 7);
@@ -108,6 +119,8 @@ class SpeedApplication : public cSimpleModule {
             else if (testCase == INVALID) {
                 expectError([&] { mobility->requestSpeed(-1); }, "nonnegative");
                 expectError([&] { mobility->requestSpeed(std::numeric_limits<double>::quiet_NaN()); }, "finite");
+                expectError([&] { mobility->requestSpeed(std::numeric_limits<double>::infinity()); }, "finite");
+                expectError([&] { mobility->requestSpeed(-std::numeric_limits<double>::infinity()); }, "finite");
             }
             else {
                 mobility->requestSpeed(14.7);
@@ -115,29 +128,59 @@ class SpeedApplication : public cSimpleModule {
                     mobility->releaseSpeedControl();
             }
         }
-        else if (testCase < ORDER) {
+        else {
             const auto& snapshot = manager->getSnapshot();
-            const auto& sample = snapshot.vehicles.at("lead");
+            if (simTime() != SimTime(200 + 100 * observations, SIMTIME_MS) || snapshot.time != simTime())
+                throw cRuntimeError("Incorrect time for speed observation %d", observations);
+            ++observations;
             ASSERT(snapshot.time == simTime());
-            bool slowed = (testCase == MID_STEP && simTime() >= 0.3) || (testCase == BOUNDARY && simTime() >= 0.4);
-            ASSERT(std::abs(sample.speed - (slowed ? 14.7 : 15)) < 1e-6);
-            if (!slowed)
-                ASSERT(std::abs(sample.position.x - (20 + 15 * (simTime().dbl() - 0.1))) < 1e-6);
+            if (testCase < ORDER) {
+                const auto& sample = snapshot.vehicles.at("lead");
+                bool slowed = (testCase == MID_STEP && simTime() >= 0.3) || (testCase == BOUNDARY && simTime() >= 0.4);
+                double expectedSpeed = slowed ? 14.7 : 15;
+                if (!(std::abs(sample.speed - expectedSpeed) < 1e-6))
+                    throw cRuntimeError("Expected %g m/s, got %g m/s at %s", expectedSpeed, sample.speed, simTime().str().c_str());
+                ASSERT(std::abs(sample.speed - expectedSpeed) < 1e-6);
+                if (!slowed) {
+                    double expectedX = 20 + 15 * (simTime().dbl() - 0.1);
+                    if (!(std::abs(sample.position.x - expectedX) < 1e-6))
+                        throw cRuntimeError("Expected lead at x=%g m, got %g m", expectedX, sample.position.x);
+                    ASSERT(std::abs(sample.position.x - expectedX) < 1e-6);
+                }
+            }
+            else if (testCase == ARRIVAL) {
+                std::vector<std::string> expectedArrivals;
+                if (observations == 1)
+                    expectedArrivals.push_back("lead");
+                if (snapshot.arrived != expectedArrivals || snapshot.vehicles.count("lead") || mobility->hasLiveSample())
+                    throw cRuntimeError("Expected lead to arrive at 200 ms and remain absent");
+            }
         }
         delete message;
     }
 
     void finish() override {
+        if (observations != 3 || requests != (testCase == CONTROL ? 0 : 1))
+            throw cRuntimeError("Missing or repeated speed request event or observation in case %d", testCase);
+        if (testCase == INVALID && (rejections != 5 || !manager->commands.empty()))
+            throw cRuntimeError("Expected five rejected speed requests and no commands");
         if (testCase == ARBITRATION) {
             const std::vector<std::optional<double>> expected{14, 7, 9, 12, std::nullopt};
+            if (manager->commands != expected)
+                throw cRuntimeError("Incorrect sequence of overlapping speed limits");
             ASSERT(manager->commands == expected);
         }
         else if (testCase == ORDER) {
             const std::vector<std::optional<double>> expected{14.7, std::nullopt};
+            if (manager->commands != expected)
+                throw cRuntimeError("Expected a 14.7 m/s command followed by release");
             ASSERT(manager->commands == expected);
         }
-        else
+        else {
+            if (!manager->commands.empty())
+                throw cRuntimeError("Unexpected speed commands in case %d", testCase);
             ASSERT(manager->commands.empty());
+        }
         EV << "SUMO speed control checks passed" << endl;
     }
 };
