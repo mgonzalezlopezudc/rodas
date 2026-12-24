@@ -106,10 +106,10 @@ Define_ProtocolTestProgram()
     static simtime_t firstEofDelivery = SIMTIME_ZERO;
     static int eofAttempts = 0;
 
-    static int shortAttempts = 0;
+    static std::set<long> shortAttempts;
     static std::set<long> shortFrames;
     static std::set<long> xlRequests, xlFrames;
-    static std::set<long> xlDeliveries, smallTrees, smallDeliveries, cleanTrees, cleanDeliveries;
+    static std::set<long> xlDeliveries, smallTrees, cleanTrees, cleanDeliveries;
     static long eofTree = -1;
     auto oneByte = [](const MatchContext& c) {
         auto h = c.event.packet->peekAtFront<CanFrameHeader>();
@@ -203,18 +203,16 @@ Define_ProtocolTestProgram()
             }).within(0.4999)))
         .meanwhile(atLeastTimes(35, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
-                return smallTrees.count(c.event.treeId) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x304 &&
-                    smallDeliveries.insert(c.event.treeId).second;
+                return smallTrees.count(c.event.treeId) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x304;
             }).within(0.4999)))
         .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower").within(0.35)))
         .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
                 if (h->getCanId() != 0x300 || h->getFrameFormat() != CAN_CBFF || h->getPayloadLength() != 0 ||
-                    c.event.time != SimTime(10 + 3 * shortAttempts, SIMTIME_MS))
+                    c.event.time != SimTime(10 + 3 * shortAttempts.size(), SIMTIME_MS))
                     return false;
-                ++shortAttempts;
-                return shortFrames.insert(c.event.packet->getTreeId()).second;
+                return shortAttempts.insert(c.event.treeId).second && shortFrames.insert(c.event.treeId).second;
             }).within(0.35)))
         .meanwhile(exactlyTimes(1, on("bus").signal("observedFinalEofInjection").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(430, SIMTIME_MS); }).within(0.45)))
@@ -262,26 +260,33 @@ Define_ProtocolTestProgram()
                 // Classify by attempted tree even when the received ID or
                 // header is damaged. An exception here must match never.
                 try {
-                    const bool shortFrame = shortFrames.count(c.event.treeId);
+                    // Retain the identity after delivery so a duplicate with a
+                    // changed identifier cannot evade classification.
+                    const bool shortFrame = shortAttempts.count(c.event.treeId);
                     const bool xl = xlFrames.count(c.event.treeId);
                     auto h = c.event.packet->peekAtFront<CanFrameHeader>();
                     if (shortFrame || h->getCanId() == 0x300)
                         return h->getCanId() != 0x300 || h->getFrameFormat() != CAN_CBFF || h->getPayloadLength() != 0 ||
                             c.event.packet->getDataLength() != h->getChunkLength() || !shortFrames.erase(c.event.treeId);
-                    if (xl || h->getCanId() == 0x301)
-                        return h->getCanId() != 0x301 || h->getFrameFormat() != CAN_XL || h->getPayloadLength() != 2048 ||
-                            c.event.packet->getDataLength() != h->getChunkLength() + B(2048) ||
-                            !xl || !xlDeliveries.insert(c.event.treeId).second;
+                    const bool small = smallTrees.count(c.event.treeId);
+                    if (xl || small || h->getCanId() == 0x301 || h->getCanId() == 0x304) {
+                        const int length = small ? 1 : 2048;
+                        return (!xl && !small) || h->getCanId() != (small ? 0x304 : 0x301) ||
+                            h->getFrameFormat() != CAN_XL || h->getPayloadLength() != length ||
+                            c.event.packet->getDataLength() != h->getChunkLength() + B(length) ||
+                            c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(length))->getBytes() != std::vector<uint8_t>(length, 0xaa) ||
+                            !xlDeliveries.insert(c.event.treeId).second;
+                    }
                     return false;
                 }
                 catch (const std::exception&) {
                     return true;
                 }
-            }).describe("malformed, duplicate or unknown BER delivery").within(0.45)))
+            }).describe("malformed, duplicate or unknown BER delivery").within(0.499999)))
         .meanwhile(atMostTimes(5, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x301;
-            }).within(0.45)))
+            }).within(0.499999)))
         .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x555;
