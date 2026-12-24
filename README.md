@@ -19,7 +19,11 @@ A car ahead brakes. How long does it take for a following vehicle to receive the
 
 Use OMNeT++ 6.5.0 with stock INET 4.8.0 or the [extended framework](#extended-framework) for full ITS-G5 tests. Install Eclipse SUMO with its executable, C++ headers and both libraries (`libtracicpp` and `libsumocpp`). The RODAS build links both backends. Use a single compiler and build mode throughout.
 
-With OMNeT++ installed, start in the directory that will contain the two repositories. If you already built INET, load its environment and skip its build.
+If you already built both frameworks, run `source setenv` from the RODAS root in Bash and then `make -j4 MODE=release`. You can reuse the same framework builds across RODAS and ARDORA checkouts.
+
+RODAS uses the selected `OMNETPP_ROOT` and `INET_ROOT` or the already loaded environments. With neither selected, it looks for `~/omnetpp-6.5.0` and the first INET library under `~/workspace/inet-4.8.0-osg`, `~/workspace/inet-4.8.0` or `../inet`, in that order. To choose another installation, export its root before sourcing `setenv`. For example, use `export INET_ROOT="$HOME/workspace/inet-rodas"` for a prepared extended build. The script checks versions and available Git revisions. The extended build also needs the staged tree left by the preparation script.
+
+For a first build with OMNeT++ installed, start in the directory that will contain the two repositories.
 
 ```bash
 source ~/omnetpp-6.5.0/setenv -q
@@ -34,7 +38,7 @@ source setenv
 make -j4 MODE=release
 ```
 
-In a new shell, source the three environments in the same order. RODAS uses the built tree selected by `INET_ROOT`. The OMNeT++ IDE project references a workspace project named `inet`.
+In a new shell, select the same roots and source the RODAS environment. The OMNeT++ IDE project references a workspace project named `inet`.
 
 ### Extended framework
 

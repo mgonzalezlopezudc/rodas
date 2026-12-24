@@ -29,7 +29,7 @@ The two libraries share framework types. RODAS excludes its fallback NGV definit
 
 ## Moving a configuration
 
-Change automotive NED names to `rodas.*`, for example `rodas.networklayer.geonetworking.GeoNetworking`. Keep framework names such as `inet.mobility.static.StationaryMobility`. C++ registrations retain their existing namespaces. Include RODAS headers under `rodas/` and import Python helpers from `rodas.automotive`. Run the simulation with `rodas` after sourcing the three environments.
+Change automotive NED names to `rodas.*`, for example `rodas.networklayer.geonetworking.GeoNetworking`. Keep framework names such as `inet.mobility.static.StationaryMobility`. C++ registrations retain their existing namespaces. Include RODAS headers under `rodas/` and import Python helpers from `rodas.automotive`. Run the simulation with `rodas` after [activating RODAS](README.md#build-on-linux).
 
 ## Extraction and verification
 
