@@ -166,12 +166,19 @@ def check_advice(config, records, vectors):
         check_slowdown(records, commands)
     if config == "IntersectionSpeedAdvice":
         require(maps and states and advice, "Missing west MAPEM, SPATEM or speed observations")
-        event, time, speed = advice[0]
+        first = next(iter(commands))
+        tick = Decimal(first)
+        # Advice computed in the tick itself is queued for the next step.
+        pending = [row for row in advice if row[1] < tick]
+        require(pending and pending[0][1] >= tick - Decimal("0.1"), "First advice missed its command tick")
+        event, time, speed = pending[-1]
         phases = vectors[west + ".observer", "movementPhase"]
         require(maps[0][1] <= time and states[0][1] <= time and (event, time, 3) in phases and
                 any(row[:2] == (event, time) for row in maps + states) and
-                0 < speed < 6 and time < Decimal(next(iter(commands))),
-                "West advice did not follow a received red phase before the first command")
+                0 < speed < 6, "West advice did not follow a received red phase before the first command")
+        # Cmdenv writes the SUMO request to six significant digits.
+        require(Decimal(commands[first][3]) == Decimal(format(speed, ".6g")),
+                "First west command differs from the pending speed advice")
     return commands
 
 

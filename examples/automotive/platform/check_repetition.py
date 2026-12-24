@@ -132,8 +132,10 @@ class EmergencyRepetition(unittest.TestCase):
     def test_cancellation_stops_repetitions(self):
         log = self.check_submissions([810, 840, 855], repetitionInterval="30ms", repetitionDuration="90ms",
                                      cancelAfter="45ms")
-        self.assertEqual(sum("|Submitted DENM" in line and ", cancellation," in line
-                             for line in log.splitlines()), 1)
+        submissions = re.findall(r"^([0-9.]+)\|VehiclePlatform\.front\.denm\|Submitted DENM treeId=\d+ "
+                                 r"action=10/0 .*? ms, (\w+),", log, re.M)
+        self.assertEqual([(Decimal(time) * 1000, state) for time, state in submissions],
+                         [(810, "active"), (840, "active"), (855, "cancellation")])
         self.assertEqual(log.count("reason=cancel"), 1)
 
     def test_negative_times(self):

@@ -85,6 +85,23 @@ def check_forwards(folder, case, forwarded, commands):
     assert all(r["canId"] == "256" and int(r["payload"][:2], 16) == int(r["serial"]) for r in records), case
 
 
+def check_braking(case, speed):
+    # A request queued at a 100 ms tick changes the next SUMO sample.
+    # Generation at 410, 810 or 1210 ms leaves 90 ms for the first decrement.
+    if case == "MultiSequential":
+        for start in (5, 13):
+            before, first, last, recovering, recovered = (speed[i / 10] for i in range(start, start + 5))
+            assert before == recovered == 15 and last < recovering < recovered, (case, start)
+            assert isclose(before - first, 2 * 0.09) and isclose(first - last, 2 * 0.1), (case, start)
+    elif case == "MultiEvent":
+        assert speed[0.9] == 15 and isclose(speed[0.9] - speed[1.0], 4.5 * 0.09), case
+        # The second warning and the cancellation of the first must neither
+        # interrupt braking nor double its rate. Release at 2.21 s takes effect at 2.4 s.
+        for tick in range(10, 23):
+            assert isclose(speed[tick / 10] - speed[(tick + 1) / 10], 4.5 * 0.1), (case, tick)
+        assert speed[2.4] > speed[2.3], case
+
+
 def check(folder):
     data = read_vectors(folder, CASES, METRICS)
     # scavetool may omit empty vectors after rebuilding its index. Confirm the
@@ -122,10 +139,8 @@ def check(folder):
             assert data[case, GATEWAY, "gatewayOutageDropped"][1] == [1]
         elif case in ("MultiStop", "MultiCrash"):
             assert speed[1.1] < speed[1.2] < speed[2.0] == 15
-        elif case == "MultiSequential":
-            assert isclose(speed[0.6] - speed[0.7], 0.2) and speed[0.9] == 15
-        elif case == "MultiEvent":
-            assert isclose(speed[1.0] - speed[2.3], 4.5 * 1.3)
+        elif case in ("MultiSequential", "MultiEvent"):
+            check_braking(case, speed)
         print(f"{case}: accepted {serials}, released at {released} s, minimum speed {min(speed.values()):.3f} m/s")
     check_trace(folder / "MultiEvent.log")
 

@@ -142,7 +142,12 @@ def measure(folder, case, run, data):
             assert accepted <= can_rx <= arrived, case
         if domain and forwarded is not None:
             assert sent <= forwarded, case
-    assert applied == trace(sink, rf"BrakeActuation .* serial=1 generationMs={generation} .*disposition=apply ", not lost)
+    assert applied == trace(sink, "BrakeActuation ", not lost), case
+    if not lost:
+        channel = "B" if case == "DomainCut" else "A"
+        path = f"FlexRay channel={channel} slot=3" if domain else "Ethernet" if zonal else "CAN"
+        assert applied == trace(sink, rf"BrakeActuation .* serial=1 generationMs={generation} "
+                                      rf".*disposition=apply path={path}$"), case
     submissions = re.findall(rf"^([0-9.]+)\|{network}\.sumoManager\|SUMO set speed rear ", text, re.M)
     submitted = float(submissions[0]) if submissions else None
     speeds = data["rear.response", "vehicleSpeed:vector"]
@@ -209,13 +214,20 @@ def measure(folder, case, run, data):
     if case.startswith("DomainCut"):
         assert data["onboard.starA", "branchStateChanged:vector"] == [(0.805, 4)]
         assert not data["onboard.starB", "branchStateChanged:vector"]
-        assert ("channel=B slot=3" in text) == (case == "DomainCut")
     if case == "DomainOutage":
         assert data["onboard.gateway.host", "gatewayOutageDropped:count"] == 1
     if zonal:
-        assert data["downlink[0].rx.socket", "packetReceived:count"] == int(case not in {"ZonalCut", "ZonalSurvivor"})
-        if case in {"ZonalReplicated", "ZonalSurvivor"}:
-            assert data["downlink[1].rx.socket", "packetReceived:count"] == 1
+        # Only the brake command uses these links. The socket records the
+        # padded Ethernet payload (46 bytes) in the actuator's receive event.
+        replicated = case in {"ZonalReplicated", "ZonalSurvivor"}
+        for port in range(2 if replicated else 1):
+            emitted = trace("outputStage", f"Platform Ethernet serial=1 payload={payload} port={port}$")
+            assert emitted == sent, case
+            socket = f"downlink[{port}].rx.socket"
+            delivered = port == 1 or case not in {"ZonalCut", "ZonalSurvivor"}
+            assert data[socket, "packetReceived:count"] == int(delivered), case
+            expected = [(applied, 46)] if delivered else []
+            assert data[socket, "packetReceived:vector(packetBytes)"] == expected, (case, port)
     return dict(case=case, layout=layout, step_ms=round(speeds[0][0] * 1000), incident_ms=round(incident * 1000),
                 radio_ms=delta(incident, accepted), can_ms=delta(accepted, can_rx), uplink_ms=delta(can_rx, arrived),
                 ecu_ms=delta(arrived, sent), gateway_ms=delta(sent, forwarded), egress_ms=delta(forwarded, applied),

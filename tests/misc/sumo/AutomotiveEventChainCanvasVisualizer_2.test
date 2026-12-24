@@ -70,7 +70,8 @@ class CutProbe : public cSimpleModule, public cListener
         auto card = layer->getFigure("observations");
         auto actuator = check_and_cast<cTextFigure *>(card->getFigure("FlexRay actuator"))->getText();
         auto monitor = check_and_cast<cTextFigure *>(card->getFigure("Ethernet monitor"))->getText();
-        if (!strstr(actuator, "awaiting observation") || !strstr(monitor, "payload verified"))
+        auto status = [](std::string text) { return text.substr(0, text.find("   ·   ")); };
+        if (status(actuator) != "FlexRay actuator   awaiting observation" || status(monitor) != "Ethernet monitor   payload verified")
             throw cRuntimeError("Monitor and actuator must remain independent: %s; %s", monitor, actuator);
         EV_INFO << "Checked isolated actuator and Ethernet monitor" << endl;
     }

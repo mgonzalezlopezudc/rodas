@@ -48,8 +48,13 @@ def measure(config, output, backend):
             vectors[fields[1]] = (fields[2].split(".")[1], fields[3].split(":")[0])
         elif fields and fields[0] in vectors:
             result[vectors[fields[0]]].append((float(fields[-2]), float(fields[-1])))
+    for signal in ("mergeTarget", "mergeCamAge"):
+        require(list(vectors.values()).count(("main", signal)) == 1, f"Missing or duplicate {signal} in {config}")
+    parameters = {}
     for line in name.with_suffix(".sca").read_text().splitlines():
         fields = line.split()
+        if fields[:2] == ["par", "CooperativeMerge.main.advice"]:
+            parameters[fields[2]] = fields[3]
         if fields[:1] == ["scalar"] and fields[2] == "mergeCrossing:last":
             result[fields[1].split(".")[1], "crossing"] = float(fields[3])
         if fields[:1] == ["scalar"] and fields[1:3] == ["CooperativeMerge.main.cam", "camReceived:count"]:
@@ -57,9 +62,37 @@ def measure(config, output, backend):
     for vehicle in ("main", "ramp"):
         require(0 < result[vehicle, "crossing"] <= 21, f"Missing {vehicle} crossing in {config}")
         require(result[vehicle, "mergeApproachSpeed"], f"Missing {vehicle} speed trace in {config}")
+    if config in ("Stale", "WrongPeer"):
+        check_rejection(config, result, parameters)
     print(f"{config:10s}  main {result['main', 'crossing']:.1f} s, ramp {result['ramp', 'crossing']:.1f} s, "
           f"{len(result['main', 'mergeCamAge'])} accepted CAMs, {len(result['main', 'mergeTarget'])} target events")
     return result
+
+
+def check_rejection(config, result, parameters):
+    stale = config == "Stale"
+    peer = int(parameters["peerStationId"])
+    limit = float(parameters["maxCamAge"].removesuffix("s"))
+    require(parameters["cooperate"] == "true" and (peer, limit) == ((11, 1e-6) if stale else (12, 0.5)),
+            f"Wrong rejection settings for {config}")
+    # Once the mainline has crossed it ignores all reports. Only earlier
+    # receptions can exercise the age or station filter.
+    generated = {t for t, _ in result["ramp", "camGenerated"]}
+    sent = {tree: (t, station, mark) for t, tree, station, mark in result["ramp", "GeneratedCamField"]}
+    arrivals = result["main", "ReceivedCamField"]
+    require(len(arrivals) == result["main", "camReceived"], f"{config} CAM count mismatch")
+    approach = [row for row in arrivals if row[0] < result["main", "crossing"]]
+    require(approach, f"No approach CAM in {config}")
+    for received, tree, station, mark in approach:
+        require(tree in sent, f"Unknown CAM in {config}")
+        time, source, timestamp = sent[tree]
+        generation_ms = floor(time * 1000)
+        require(time in generated and time < received and station == source == 11 and
+                mark == timestamp == (64000 + generation_ms) % 65536, f"Unmatched ramp CAM in {config}")
+        expired = generation_ms / 1000 + limit <= received
+        require(expired == stale and (station == peer) == stale, f"Wrong CAM rejection condition in {config}")
+    require(not result["main", "mergeTarget"] and not result["main", "mergeCamAge"],
+            f"{config} accepted a peer report")
 
 
 def plot(results, path):
@@ -143,10 +176,6 @@ def main():
             "Expected a positive target before the ramp crossing and withdrawal afterward")
     for config in ("Stale", "WrongPeer"):
         rejected = results[config]
-        require(rejected["ramp", "camGenerated"] and rejected["main", "camReceived"],
-                f"{config} did not exercise peer CAM delivery")
-        require(not rejected["main", "mergeTarget"] and not rejected["main", "mergeCamAge"],
-                f"{config} accepted a peer report")
         for car in ("main", "ramp"):
             for metric in ("crossing", "mergeApproachSpeed"):
                 require(rejected[car, metric] == base[car, metric], f"{config} changed {car} {metric}")
