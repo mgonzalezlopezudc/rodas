@@ -154,12 +154,12 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("bus").signal("canWireValidationError").filterValue(CAN_ERR_PCRC)
             .filterEvent(atNs(410000000)).within(0.43)))
         .meanwhile(exactlyTimes(1, on("bus").signal("observedSdtCorruption").filterValue(0)
-            .filterEvent(atNs(420000000)).within(0.43)))
+            .filterEvent(atNs(435000000)).within(0.45)))
         .meanwhile(exactlyTimes(1, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                return c.event.time == SimTime(420073400, SIMTIME_NS) && h->getCanId() == 0x555 && h->getSdt() == 128;
-            }).within(0.43)))
+                return c.event.time == SimTime(435073400, SIMTIME_NS) && h->getCanId() == 0x555 && h->getSdt() == 128;
+            }).within(0.45)))
         .meanwhile(exactlyTimes(1, on("ecuEof.app[0]").signal("packetSent")
             .filterEvent([](const MatchContext& c) {
                 eofTree = c.event.treeId;
@@ -290,7 +290,7 @@ Define_ProtocolTestProgram()
         .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x555;
-            }).within(0.419)))
+            }).within(0.43)))
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
                       tTxA = c.event.time;
@@ -552,7 +552,7 @@ seed-set = 1
 *.ecuPcrc.app[1].canId = 0x555
 *.ecuPcrc.app[1].sdt = 128
 *.ecuPcrc.app[1].payloadLength = 1B
-*.ecuPcrc.app[1].startTime = 420ms
+*.ecuPcrc.app[1].startTime = 435ms
 *.ecuPcrc.app[1].sendCount = 1
 *.ecuPcrc.app[0].frameFormat = "xl"
 *.ecuPcrc.app[0].canId = 0x555
