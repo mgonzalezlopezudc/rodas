@@ -217,6 +217,7 @@ void FlexRayController::cancelSchedule()
     slots = {};
     running = false;
     dynamicSegment = false;
+    sharedDynamicTimer = false;
     synchronize = false;
     appliedRate = 0;
     missingDoubleCycles = 0;
@@ -230,8 +231,11 @@ void FlexRayController::handleMessageWhenUp(cMessage *message)
 {
     if (message == boundaryTimer)
         handleBoundary();
-    else if (message == dynamicTimers[0] || message == dynamicTimers[1])
+    else if (message == dynamicTimers[0] || message == dynamicTimers[1]) {
         handleDynamicBoundary(message == dynamicTimers[0] ? 0 : 1);
+        if (sharedDynamicTimer)
+            handleDynamicBoundary(1);
+    }
     else if (message == wakeupTimer)
         handleWakeupTimer();
     else if (message == wakeupNoiseTimer)

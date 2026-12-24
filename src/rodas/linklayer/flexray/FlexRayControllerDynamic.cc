@@ -32,6 +32,10 @@ int FlexRayController::currentMinislot() const
 void FlexRayController::startDynamicSegment()
 {
     dynamicSegment = true;
+    // Without local dynamic transmit buffers, only a PHY indication can separate
+    // two idle channels. Keep both slot counters and both signals active.
+    sharedDynamicTimer = node->channels[0] && node->channels[1] && !channelBusy[0] && !channelBusy[1] &&
+        (buffers.empty() || buffers.rbegin()->first.slotId <= cycle->staticSlots);
     for (int channel = 0; channel < 2; channel++) {
         if (node->channels[channel]) {
             dynamicChannels[channel] = {};
@@ -51,6 +55,7 @@ void FlexRayController::endDynamicSegment()
         slots[channel] = {};
     }
     dynamicSegment = false;
+    sharedDynamicTimer = false;
 }
 
 void FlexRayController::startDynamicSlot(int channel, int index, int id)
@@ -87,6 +92,8 @@ void FlexRayController::scheduleDynamic(int channel, DynamicBoundary boundary, i
     if (timer->isScheduled())
         clock->cancelClockEvent(timer);
     timer->setKind(boundary);
+    if (sharedDynamicTimer && channel == 1)
+        return;
     clock->scheduleClockEventAt(std::max(clock->getClockTime(), timeAtMacrotick(macrotick)), timer);
 }
 
@@ -155,6 +162,12 @@ void FlexRayController::finishDynamicSlot(int channel)
 
 void FlexRayController::handleDynamicEvent(int channel, FlexRayPhyEvent& event)
 {
+    if (sharedDynamicTimer) {
+        // Restore B's pending advance before either channel can cancel or retime it.
+        sharedDynamicTimer = false;
+        if (dynamicTimers[0]->isScheduled())
+            clock->scheduleClockEventAt(dynamicTimers[0]->getArrivalClockTime(), dynamicTimers[1]);
+    }
     auto& dynamic = dynamicChannels[channel];
     auto& slot = slots[channel];
     if (dynamic.id == 0)

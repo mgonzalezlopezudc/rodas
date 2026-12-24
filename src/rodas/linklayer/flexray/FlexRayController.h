@@ -229,6 +229,8 @@ class INET_API FlexRayController : public OperationalBase
     bool running = false;
     /// True while inside the dynamic segment of a cycle.
     bool dynamicSegment = false;
+    /// Channel A also drives B until the first PHY indication in an idle dual-channel segment.
+    bool sharedDynamicTimer = false;
     /// True when clock measurement and correction are active.
     bool synchronize = false;
     /// Current POC state of the controller.
