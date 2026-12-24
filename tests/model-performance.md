@@ -47,3 +47,46 @@ Fault injection improved in every pair. The event-chain improvement was smaller,
 All ten executions per fixture and mode matched on run selection, reported CAN verdicts, sorted scalar and statistic records, and recorded vector event numbers, times and values. The canvas fixture disables vector recording by default. A separate release comparison enabled `**.dynamicSlot*.vector-recording` for all four canvas runs. All 12 populated channel A slot vectors matched. Channel B had no samples in this scenario. The latest-value fixture recorded both channels.
 
 A separate debug build compared the CAN cursor with `std::upper_bound` at each sample and the FlexRay scheduling time input with a fresh `getClockTime()` reading before each dynamic timer scheduling call. All 38 CAN and 69 FlexRay protocol fixtures passed across 121 runs. The comparison code was excluded from the timings and production builds.
+
+## CAN XL encoding
+
+The CAN XL sender now computes the frame CRC over the control bits first, then continues with one table lookup per normalized payload byte. Each entry applies eight steps of the same most-significant-bit-first polynomial. The sender expands the bytes into the wire image after computing the CRC. The receiver still verifies the actual sampled bits with the bitwise algorithm.
+
+Two shared helpers also changed. Classical CAN, FD and XL expand payload bytes into a pre-sized buffer. FD and XL copy complete fixed-stuffing groups and append the complement of the group's last bit. A group that ends exactly at the end of the field still gets its stuff bit.
+
+### Local comparison with 5269472
+
+Both CAN fixtures exceeded the 10% target in each mode. They ran concurrently with default selections on OMNeT++ 6.5.0 and extended INET tree `a89dc9f`. Each mode used one warmup per build followed by four pairs in alternating order. The table compares median simulation times. One debug pair was interrupted by a runner edit and repeated in full. All completed pairs favored the new encoder. Run selections, CAN verdicts, sorted scalar and statistic records, and recorded vector event numbers, times and values matched, including warmups.
+
+| Fixture | Debug seconds | Reduction | Release seconds | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Iso11898XlBerSweep | 12.308 → 6.999 | 43.1% | 2.052 → 1.460 | 28.9% |
+| Iso11898FaultInjection | 11.552 → 8.309 | 28.1% | 1.613 → 1.326 | 17.8% |
+
+The measurements cover the combined encoder changes. The earlier four-fixture comparison used a different concurrent workload, so compare only within each table.
+
+A separate debug build checked every expanded payload, fixed-stuffed bit vector and fixed-stuff count against the previous loops. It also recomputed the XL frame CRC over the full bit sequence. All 38 CAN protocol fixtures passed across 49 runs. The XL sweep covers payload lengths 1 through 2,048. These comparisons were excluded from the timed builds.
+
+## Idle FlexRay minislots
+
+Keep the existing dynamic boundaries. In a separate release comparison of the event-chain canvas fixture, enabling `**.dynamicSlot*.vector-recording` produced 414,348 channel A observations across four runs. All 12 populated vectors matched the baseline in event number, time and slot ID. There were no channel B samples in this scenario.
+
+Even with no local frame to send, a slot advance is observable. `FlexRayStaticDualChannel` checks exactly 219 slot indications per channel. A PHY indication can also separate the channels during a slot, as exercised by `FlexRayDynamicDualChannel`. Skipping ahead to a transmit opportunity would lose observations and could change the slot in which a reception starts. The controller already shares one timer between two eligible idle channels until a PHY indication arrives. The single-channel canvas workload cannot benefit from further pairing.
+
+## Updated debug profiles
+
+Google perftools sampled the simulation process every 10 ms of CPU time with the new encoder, the same extended INET build and each fixture's normal run selection. All nine fixtures passed. Compilation ran concurrently for some profiles, so use the shares to locate work and the paired trials above for timing. Stack shares include callees and overlap.
+
+| Fixture | Samples | Stack observation |
+| --- | ---: | --- |
+| AutomotiveEventChainCanvasVisualizer_1 | 4,554 | Oscillator clock scheduling 67.0%, dynamic boundaries 51.6% |
+| AutomotiveEventChainCanvasVisualizer_2 | 1,332 | Oscillator clock scheduling 58.9% |
+| Iso11898FaultInjection | 1,791 | CAN frame sampling 47.9% |
+| Iso11898XlBerSweep | 1,104 | Received bitstream validation 26.3% |
+| FlexRayLatestValueReception_1 | 766 | Oscillator clock scheduling 48.8% |
+| DenmDissemination | 1,210 | Radio self-message handling 12.1% |
+| GeoNetworkingGbc | 1,225 | Layered protocol message handling 8.4% |
+| GeoNetworkingOrientedGbc | 772 | Layered protocol message handling 4.5% |
+| SumoItsG5Intersection | 812 | SUMO host creation 17.4% |
+
+Received bitstream validation is worth investigating next. It is now the largest CAN routine in the XL sweep profile. Any change must still validate sampled bits independently of the sender.

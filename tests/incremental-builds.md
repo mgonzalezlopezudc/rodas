@@ -4,15 +4,25 @@ The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs
 
 ## Which files trigger rebuilds?
 
-Every FlexRay fixture includes `FlexRayTestSupport.h`. Its inline epoch and observation helpers use the full controller definition, including private state. A change to the controller layout can therefore invalidate all 69 probes. CAN observers inspect the generated `CanSignal` directly or inherit its definition through the bus and MAC headers. The earlier performance series changed both the controller layout and the signal schema, as well as four fixtures. A cache miss alone cannot identify which input triggered it.
+At `5269472`, every FlexRay fixture included the full controller definition through the inline epoch and observation helpers in `FlexRayTestSupport.h`. A change to the controller layout could invalidate all 69 probes. CAN observers inspect the generated `CanSignal` directly or inherit its definition through the bus and MAC headers. The earlier performance series changed both the controller layout and the signal schema, as well as four fixtures. A cache miss alone cannot identify which input triggered it.
 
 The CAN PHY now includes the generated signal definition in its implementation. The FlexRay controller header declares the PHY event type and includes its packet dependency directly. The implementation files include wire events where needed, and the buffer event definition is included by the controller implementation and test support. This narrows dependencies for translation units such as clock synchronization. It leaves the dependencies required by the fixture helpers intact.
 
-Clang dependency lists (`-MM`) for the 38 CAN and 69 FlexRay generated probes show that 30 still depend on `CanSignal_m.h` and 69 still depend on `FlexRayController.h`. The [first run with family reporting](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51645213635) recorded 26 CAN and 69 FlexRay misses per mode after the include changes. These counts describe that particular edit.
+At that revision, Clang dependency lists (`-MM`) for the 38 CAN and 69 FlexRay generated probes show that 30 still depend on `CanSignal_m.h` and 69 still depend on `FlexRayController.h`. The [first run with family reporting](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51645213635) recorded 26 CAN and 69 FlexRay misses per mode after the include changes. These counts describe that particular edit.
 
 The CAN PHY needs the bitstream and stuffing mode in its interface. Only the implementation needs the timing algorithms. Separating those types into `CanFrameBitstream.h` removed `CanBitTiming.h` from all 26 probes that previously included it. Existing users of the timing header still get both types. Changing a bitstream field can still trigger all 26 rebuilds.
 
 A local debug comparison used four workers and a fresh ccache directory per version. After populating each cache with the same 26 probes, I appended a harmless `static_assert(true, "changed timing");` to `CanBitTiming.h` and repeated the batch. All four batches matched the reference fixture names and verified run counts. Before the split, 26 probes missed and only the shared tester hit. After the split, all 27 compiler calls hit. Probe builds fell from 91.41 to 4.91 worker seconds. Elapsed time including simulations fell from 47.76 to 23.52 seconds. This single comparison measures an edit confined to the timing header. It excludes rebuilding the RODAS library.
+
+## FlexRay controller dependencies
+
+A [warm extended run of 5269472](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51655842050) hit all 334 compiler calls per mode, including 195 native calls. Native checks took 72.36 seconds in debug and 43.12 seconds in release. Both modes passed 197 fixtures and verified 272 runs.
+
+The extended runner now compiles `FlexRayTestSupport.cc` once alongside the common tester when the selection includes FlexRay protocol fixtures. That file registers the host and implements the methods that access controller state. Standalone `tests/run-test` builds the same additional source inside the individual probe. Each fixture still runs in a separate process.
+
+Probes naming `FlexRayController` or `FlexRaySyncMeasurement` keep the full header. The others use a forward declaration. The runner scans the fixture text, so a comment naming either type can cause an extra rebuild. Helpers that need a complete type should include the defining header themselves.
+
+A local debug trial populated a fresh cache with all 69 FlexRay fixtures and then appended a harmless compile-time assertion to `FlexRayController.h`. All 72 runs passed in each batch. On the second build exactly the 24 probes naming controller types missed. The remaining 45 probes hit. The shared controller helper also missed, while the common tester hit. This adds one shared compiler call per extended batch and avoids 45 probe recompilations for this edit.
 
 ## Reading the CI summary
 
