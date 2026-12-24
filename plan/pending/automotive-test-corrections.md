@@ -1,5 +1,9 @@
 # Automotive test corrections
 
+## Tenth independent review of standalone RODAS
+
+The [tenth review](../../audit/automotive-tenth-review/README.md) covers 927 claims. The [register](../../audit/automotive-tenth-review/findings.csv) tracks the 16 earlier findings and the [assessments](../../audit/automotive-tenth-review/assessments.csv) identify 24 open claims. Multicast discovery now runs alongside the original directed exchange. The active priorities are controller decisions and frame outcomes on CAN, FlexRay null frames, directed discovery, ACK timeout notifications and independently timed CAM position fixes. Seven [standards questions](../../audit/automotive-tenth-review/standards.md) remain open.
+
 ## Ninth independent review of standalone RODAS
 
 The [ninth review](../../audit/automotive-ninth-review/README.md) traces all 47 earlier findings. The extended framework now includes both [wireless corrections](../../audit/automotive-ninth-review/standards.md). The [register](../../audit/automotive-ninth-review/findings.csv) identifies seven partial fixes, six unresolved reference questions and three new gaps. The remaining work concerns what individual CAN controllers observe, live error rates, multicast discovery, DENM table deletion, NGV error reporting and conflicting or missing references.
