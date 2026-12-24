@@ -34,7 +34,7 @@ Define_ProtocolTest(cam_congestion_feedback)
     const auto local = run == 4 ? "sender.wlan.radioEnvironmentMeasurement" : "sender.wlan.localBusyRatio";
     ProtocolTest test("cam_congestion_feedback");
     if (adaptive)
-        test.meanwhile(exactlyTimes(3, EventPattern(generated).within(3.2)));
+        test.meanwhile(exactlyTimes(4, EventPattern(generated).within(3.2)));
     test.act(reportAfter(0, local, "localChannelBusyRatio", 0.4))
         .once(EventPattern(generated).capture("previous", captureTime).capture("cam", captureIdentity).within(1.11))
         .once(EventPattern(transmitted).assertEvent(sameCam).within(0.01))
@@ -54,6 +54,14 @@ Define_ProtocolTest(cam_congestion_feedback)
     return test.act(reportAfter(0, "sender.router", "globalChannelBusyRatio", noRatio))
         .once(EventPattern(transmitted).assertEvent(sameCam).within(0.01))
         .once(EventPattern(received).assertEvent(sameCam).within(0.01))
+        // With global feedback unavailable the valid local sample must allow
+        // a new motion-triggered CAM at the next 100 ms check.
+        .act(action().after(0.01).run<ItsFacilitiesTestMobility>("sender.mobility", [](ItsFacilitiesTestMobility& mobility) {
+            mobility.setX(12);
+        }))
+        .once(EventPattern(generated).assertEvent([=](const MatchContext& c) {
+            return atInterval(c, SimTime(0.1));
+        }).capture("previous", captureTime).within(0.10))
         .act(reportAfter(0.02, local, "localChannelBusyRatio", noRatio))
         .act(action().after(0.01).run<cModule>("sender.wlan.dcc", [](cModule& module) {
             if (check_and_cast<ieee80211::ItsG5Dcc *>(&module)->isAvailable())

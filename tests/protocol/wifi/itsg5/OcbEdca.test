@@ -85,15 +85,16 @@ Define_ProtocolTest(ocb_edca)
           .describe("first grant at CWmin after the OCB AIFS and the observed backoff").within(0.002))
         .once(ack().assertEvent(atSifs).describe("receiver sends ACK for the first attempt").within(0.002));
 
+    // Extended INET uses 49 us in Ieee80211OfdmMode::getPhyRxStartDelay().
+    // This checks its 94 us ACK timeout after 256 us DATA. IEEE 802.11-2020
+    // 10.3.2.11 and Table 17-21 give 32 + 13 + 40 = 85 us at 10 MHz.
+    const auto atAckTimeout = [](const MatchContext& c) {
+        return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(256 + 32 + 13 + 49, SIMTIME_US).raw();
+    };
     int cw = cwMin;
     for (int attempt = 1; attempt <= 8; ++attempt) {
         cw = std::min(cwMax, 2 * cw + 1);
-        // Extended INET uses 49 us in Ieee80211OfdmMode::getPhyRxStartDelay().
-        // This checks its 94 us ACK timeout after 256 us DATA. IEEE 802.11-2020
-        // 10.3.2.11 and Table 17-21 give 32 + 13 + 40 = 85 us at 10 MHz.
-        test.once(nextDraw().assertEvent([](const MatchContext& c) {
-                return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(256 + 32 + 13 + 49, SIMTIME_US).raw();
-            }).describe("retry backoff draw").within(0.002))
+        test.once(nextDraw().assertEvent(atAckTimeout).describe("retry backoff draw").within(0.002))
             .once(data().capture("attemptTime", rawTime).assertEvent([=](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
                 return afterDraw(c, cw) && verifyAttempt(c, cw, true, 1) &&
@@ -102,13 +103,14 @@ Define_ProtocolTest(ocb_edca)
             }).describe("a retry in a fresh grant with the expected contention window").within(0.018))
             .once(ack().assertEvent(atSifs).describe("receiver sends ACK for this retry").within(0.002));
     }
-    test.once(on((edcafPath + ".recoveryProcedure").c_str()).signal("retryLimitReached").filterEvent(isDataFrame)
+    test.once(on((edcafPath + ".recoveryProcedure").c_str()).signal("retryLimitReached").filterEvent(isDataFrame).assertEvent(atAckTimeout)
         .describe("the first frame reaches the retry limit").within(0.002))
-        .once(on("sender.wlan.mac.hcf").signal("packetDropped").filterEvent(isDataFrame).assertEvent([](const MatchContext& c) {
+        .once(on("sender.wlan.mac.hcf").signal("packetDropped").filterEvent(isDataFrame)
+            .assertEvent(atAckTimeout).assertEvent([](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
             return c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength() + B(8) + IPv4_MIN_HEADER_LENGTH, B(1))->getBytes().at(0) == 1;
         }).describe("the first MSDU is discarded").within(0.001));
-    return test.once(nextDraw().describe("backoff draw for the second MSDU").within(0.002))
+    return test.once(nextDraw().assertEvent(atAckTimeout).describe("backoff draw for the second MSDU").within(0.002))
         .once(data().assertEvent([=](const MatchContext& c) {
             return afterDraw(c, cwMax) && verifyAttempt(c, cwMax, false, 2);
         })

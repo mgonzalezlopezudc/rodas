@@ -3,6 +3,8 @@ IEEE Std 802.11-2024, 32.3.8, 32.3.9.9, 32.4.3 and Table 32-21.
 Observe NGV PPDUs at each mandatory MCS across a midamble boundary. A legacy
 listener defers its queued transmission throughout the NGV signal and does
 not decode its payload. The same listener decodes the legacy control.
+Corrupt the first NGV-SIG CRC only at the NGV receiver. Extended INET exposes
+a packet bit error in place of a separate FormatViolation indication.
 
 %extraargs: -r 0..6
 
@@ -23,16 +25,22 @@ struct NgvPpduCase
     int period;
     int durationUs;
     bool extraSymbol;
+    int psduBytes;
+    int phyPadBits;
 };
 
 // Calculated from the 56-byte headers/FCS, Equations (21-62), (19-38),
 // (19-41), (32-36) and (32-42). Each adjacent length adds a data symbol
 // and a midamble. For MCS 3, 47 and 48 initial symbols both need the LDPC symbol.
+// Extended INET leaves the PSDU at MPDU length and puts the entire
+// remainder of the initial symbols after SERVICE and MPDU in the PHY
+// trailer. With 26, 52 and 104 bits/symbol the longer cases below differ
+// from Eq. (32-43), which gives 469 B + 2 b, 472 B + 4 b and 622 B + 0 b.
 static constexpr NgvPpduCase cases[] = {
-    {410, 0, 4, 1512, false}, {411, 0, 4, 1528, false},
-    {410, 1, 8, 720, false}, {411, 1, 8, 736, false},
-    {553, 3, 16, 480, true}, {554, 3, 16, 496, true},
-    {410, -1, 0, 672, false},
+    {410, 0, 4, 1512, false, 466, 0}, {411, 0, 4, 1528, false, 467, 18},
+    {410, 1, 8, 720, false, 466, 0}, {411, 1, 8, 736, false, 467, 44},
+    {553, 3, 16, 480, true, 609, 0}, {554, 3, 16, 496, true, 610, 96},
+    {410, -1, 0, 672, false, 0, 0},
 };
 
 class NgvPpduRateSelection : public RateSelection
@@ -57,6 +65,7 @@ class NgvPpduAudit : public cSimpleModule, public cListener
     cModule *receiverEndpoint = nullptr;
     simtime_t senderStart = -1;
     simtime_t senderEnd = -1;
+    int senderAttempts = 0;
     int peerAttempts = 0;
     bool peerBusy = false;
     simtime_t peerIdle = -1;
@@ -88,10 +97,13 @@ class NgvPpduAudit : public cSimpleModule, public cListener
                 const auto packet = tx->getPacket();
                 const auto header = Ieee80211Radio::peekIeee80211PhyHeaderAtFront(packet);
                 const auto ngv = dynamicPtrCast<const Ieee80211NgvPhyHeader>(header);
-                if (senderEnd >= SIMTIME_ZERO || signal->getBandwidth() != MHz(10) || signal->getCenterFrequency() != GHz(5.9) ||
+                if (++senderAttempts > (ngv ? 2 : 1) || signal->getBandwidth() != MHz(10) || signal->getCenterFrequency() != GHz(5.9) ||
                     tx->getDuration() != SimTime(input->durationUs, SIMTIME_US) || bool(ngv) != (input->mcs >= 0))
                     throw cRuntimeError("Unexpected PPDU width, duration or format (%s, expected %dus)", tx->getDuration().str().c_str(), input->durationUs);
                 if (ngv) {
+                    if (ngv->getLengthField() != B(input->psduBytes) ||
+                        packet->getDataLength() - B(14) - ngv->getLengthField() != b(input->phyPadBits))
+                        throw cRuntimeError("Unexpected NGV PSDU length or PHY padding");
                     const int legacyLength = (input->durationUs - 40) / 8 * 3 - 3;
                     const int periodCode = input->period == 4 ? 0 : input->period == 8 ? 1 : 2;
                     const auto bytes = packet->peekDataAt<BytesChunk>(b(0), B(14))->getBytes();
@@ -147,7 +159,7 @@ class NgvPpduAudit : public cSimpleModule, public cListener
             const auto packet = check_and_cast<Packet *>(value);
             if (packet->getTag<MacAddressInd>()->getSrcAddress() == senderAddress) {
                 const auto payload = packet->peekDataAt<BytesChunk>(IPv4_MIN_HEADER_LENGTH)->getBytes();
-                if (payload != std::vector<uint8_t>(input->payloadBytes, 1))
+                if (payload != std::vector<uint8_t>(input->payloadBytes, input->mcs < 0 ? 1 : 3))
                     throw cRuntimeError("Unexpected delivered payload");
                 if (source == receiverEndpoint)
                     ++receiverDeliveries;
@@ -182,7 +194,7 @@ class NgvPpduAudit : public cSimpleModule, public cListener
   protected:
     void finish() override
     {
-        if (receiverDeliveries != 1 || peerDeliveries != (input->mcs < 0 ? 1 : 0) || peerAttempts != 1)
+        if (senderAttempts != (input->mcs < 0 ? 1 : 2) || receiverDeliveries != 1 || peerDeliveries != (input->mcs < 0 ? 1 : 0) || peerAttempts != 1)
             throw cRuntimeError("Unexpected PPDU deliveries or legacy access attempts");
         EV_INFO << "NGV PPDU and legacy coexistence verified\n";
     }
@@ -193,13 +205,28 @@ Define_Module(NgvPpduAudit);
 Define_ProtocolTest(ngv_ppdu)
 {
     const auto& input = cases[getEnvir()->getConfigEx()->getActiveRunNumber()];
-    return ProtocolTest("ngv_ppdu")
+    ProtocolTest test("ngv_ppdu");
+    if (input.mcs >= 0)
+        test.intercept(tap("radioMedium").from("sender").to("receiver").nth(1).mutate([](Packet *packet) {
+            // The serializer writes both copies from this one field.
+            auto header = packet->removeAtFront<Ieee80211NgvPhyHeader>();
+            header->setCrc(header->getCrc() ^ 1);
+            packet->insertAtFront(header);
+        }));
+    test
         .meanwhile(exactlyTimes(1, on("peer.wlan.mac").signal("packetSentToLower").filterEvent(isDataFrame).within(0.01)))
         .act(sendPayloadAt(0.001, 1, MacAddress::BROADCAST_ADDRESS, -1, input.payloadBytes))
         .act(action().at(0.00128).run<OcbTestEndpoint>("peer.endpoint", [](OcbTestEndpoint& endpoint) {
             check_and_cast<NgvPpduAudit *>(endpoint.getParentModule()->getParentModule()->getSubmodule("audit"))->checkInjection();
             endpoint.sendPayload(2, MacAddress::BROADCAST_ADDRESS);
         }));
+    if (input.mcs >= 0)
+        test.once(on("receiver.wlan.radio").signal("packetSentToUpper").assertEvent([](const MatchContext& c) {
+                const auto header = c.event.packet->peekAtFront<Ieee80211DataHeader>();
+                return header->getTransmitterAddress() == senderAddress && c.event.packet->hasBitError();
+            }).describe("bad NGV-SIG CRC marked at decapsulation").within(0.002))
+            .act(sendPayloadAt(0.005, 3, MacAddress::BROADCAST_ADDRESS, -1, input.payloadBytes));
+    return test;
 }
 
 } // namespace inet::protocoltest

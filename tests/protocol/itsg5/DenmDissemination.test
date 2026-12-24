@@ -111,6 +111,10 @@ Define_ProtocolTest(denm_dissemination)
         });
     };
     ProtocolTest test("denm_dissemination");
+    // Count every submission independently of the ordered delivery checks:
+    // trigger, one active repeat, update, and one or three cancellations.
+    if (run == 0 || run == 1)
+        test.meanwhile(exactlyTimes(run == 1 ? 6 : 4, EventPattern(submitted).within(0.40)));
     test.act(action().at(0).run<cModule>("first.denm", [](cModule&) {
         const auto bytes = bytesFromHex("020101020304c100810182000894a9e9881a452a7a6209b4e5085e06c94efa0064032384190646000f078e5e020009fe65800418ce00");
         const Packet packet("encoded DENM", makeShared<BytesChunk>(bytes));
@@ -185,7 +189,8 @@ Define_ProtocolTest(denm_dissemination)
         };
         const auto destination = [](const MatchContext& c) {
             const auto& area = c.event.packet->getTag<GeoNetworkingInd>()->getDestination();
-            return area.shape == GEO_NETWORKING_RECTANGLE && area.distanceA == 40 && area.distanceB == 20 && area.angle == 90;
+            return area.latitude == 420000000 && area.longitude == -79981868 &&
+                area.shape == GEO_NETWORKING_RECTANGLE && area.distanceA == 40 && area.distanceB == 20 && area.angle == 90;
         };
         return test.act(action().at(0.060).run<DenmService>("first.denm", [=](DenmService& service) {
                 service.trigger(oriented(0));

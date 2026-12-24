@@ -8,6 +8,7 @@ burst against the rolling airtime budget and time the next initiated attempt.
 
 %file: ItsG5Profile2Congestion.cc
 #include "OcbTestSupport.h"
+#include "rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h"
 #include "rodas/linklayer/ieee80211/itsg5/ItsG5LocalBusyRatio.h"
 #include "rodas/linklayer/ieee80211/itsg5/ItsG5TransmissionReq_m.h"
 #include "inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Transmission.h"
@@ -75,6 +76,19 @@ class Profile2AirtimeObserver : public cSimpleModule, public cListener
             }
         }
     }
+  public:
+    void checkAdmission() const {
+        // The 100-byte follow-up plus 58 bytes at 3 Mb/s occupies
+        // 40 + 8 * ceil((16 + 158 * 8 + 6) / 24) = 472 us.
+        const auto duration = SimTime(472, SIMTIME_US);
+        const DataTransmissionExchange followUp{{{SIMTIME_ZERO, duration}}, duration};
+        const auto dcc = check_and_cast<ItsG5Dcc *>(getModuleByPath("^.sender.wlan.dcc"));
+        const auto hold = SimTime(3744, SIMTIME_US) * (4000 * (0.6217 - 0.62) / 0.6217 - 1);
+        if (intervals.size() != 11 || dcc->getEarliestStart(followUp, simTime()) != intervals.back().second + hold)
+            throw cRuntimeError("Unexpected follow-up eligibility after four 936 us PPDUs");
+    }
+
+  protected:
     void finish() override {
         if (getEnvir()->getConfigEx()->getActiveRunNumber() == 0 &&
             (windowBusy[0] != SimTime(8572, SIMTIME_US) || windowBusy[1] != SimTime(2032, SIMTIME_US)))
@@ -144,6 +158,9 @@ static ProtocolTest checkBurstAdmission()
         }).within(0.001));
     return test.act(action().at(1.130).run<cModule>("sender.wlan.radioEnvironmentMeasurement", [](cModule& measurement) {
             measurement.emit(ItsG5LocalBusyRatio::localChannelBusyRatioSignal, 0.6217);
+        }))
+        .act(action().at(1.1305).run<Profile2AirtimeObserver>("audit", [](Profile2AirtimeObserver& observer) {
+            observer.checkAdmission();
         }))
         .act(sendLegacyAt(1.131, 9, 100))
         .once(EventPattern(deferred).within(0.003))

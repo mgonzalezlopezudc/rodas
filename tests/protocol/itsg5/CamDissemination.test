@@ -6,8 +6,10 @@ ETSI Release 2 constraints and the independent roadside CAM vector.
 
 %file: CamDissemination.cc
 #include <omnetpp/cmemcommbuffer.h>
+#include <optional>
 
 #include "ItsFacilitiesTestSupport.h"
+#include "rodas/applications/its/CamService.h"
 #include "rodas/applications/its/CamPacket_m.h"
 #include "rodas/applications/its/CamTransmissionTag_m.h"
 #include "inet/common/geometry/common/GeographicCoordinateSystem.h"
@@ -17,6 +19,17 @@ ETSI Release 2 constraints and the independent roadside CAM vector.
 #include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
 
 namespace inet::protocoltest {
+
+// The normal check samples and generates synchronously. Exercise the
+// protected generator with a saved provider sample to separate the clocks.
+struct CamGeneratorProbe : CamService
+{
+    static void submit(CamService& service, const ItsPositionSample& sample)
+    {
+        auto generateFromSample = &CamGeneratorProbe::generate;
+        (service.*generateFromSample)(sample);
+    }
+};
 
 static auto camFields(bool roadside, bool low, bool veryLow)
 {
@@ -118,8 +131,22 @@ Define_ProtocolTest(cam_dissemination)
             return btp->getDestinationPort() == 2001 && !btp->getInteractive() && !gn->getGeoBroadcast() &&
                 gn->getTrafficClass() == 2 && cam.generationDeltaTime == static_cast<uint16_t>(64500 + time);
         }).within(0.02));
-    if (run == 7)
-        return test;
+    if (run == 7) {
+        auto saved = std::make_shared<std::optional<ItsPositionSample>>();
+        return test.act(action().at(1.120).run<ItsPosition>("sender.position", [=](ItsPosition& position) {
+                *saved = position.sample();
+            }))
+            .act(moveAfter(0.010, 10))
+            .act(action().at(1.170).run<CamService>("sender.cam", [=](CamService& service) {
+                CamGeneratorProbe::submit(service, saved->value());
+            }))
+            .once(EventPattern(received).assertEvent([=](const MatchContext& c) {
+                const auto cam = its::Cam::decode(c.event.packet->peekDataAsBytes()->getBytes());
+                const auto expected = its::ReferencePosition::fromGeographic(saved->value().geographicPosition);
+                return saved->value().timestamp == 64500 + 1120 && cam.generationDeltaTime == static_cast<uint16_t>(64500 + 1120) &&
+                    cam.position.latitude == expected.latitude && cam.position.longitude == expected.longitude;
+            }).describe("CAM retains the position and timestamp sampled 50 ms earlier").within(0.02));
+    }
     if (run >= 5) {
         test.once(EventPattern(generated).assertEvent([](const MatchContext& c) {
                     return c.event.time - SimTime(c.get("initial").doubleValue()) == SimTime(1);
@@ -164,7 +191,7 @@ Define_ProtocolTest(cam_dissemination)
             .once(EventPattern(generated).assertEvent(camFields(false, false, true))
                 .assertEvent([](const MatchContext& c) {
                     return c.event.time - SimTime(c.get("initial").doubleValue()) == SimTime(0.2);
-                }).within(0.09))
+                }).capture("deferredTree", [](const PacketEvent& e) { return static_cast<intval_t>(e.treeId); }).within(0.09))
             .meanwhile(never(EventPattern(transmitted).within(0.11)))
             .act(moveAfter(0.02, 6))
             .once(EventPattern(generated).assertEvent([](const MatchContext& c) {
@@ -173,9 +200,16 @@ Define_ProtocolTest(cam_dissemination)
             .act(setBusyRatio(0.01, 0.0))
             .once(EventPattern(transmitted).assertEvent([](const MatchContext& c) {
                     const auto motion = c.event.packet->getTag<CamTransmissionTag>();
-                    return std::abs(motion->getPosition().x - 5) < 0.02 &&
+                    return c.event.treeId == c.get("deferredTree").intValue() && std::abs(motion->getPosition().x - 5) < 0.02 &&
                         c.event.time - SimTime(c.get("initial").doubleValue()) >= SimTime(0.31);
-                }).within(0.022));
+                }).within(0.022))
+            .once(EventPattern(received).assertEvent([](const MatchContext& c) {
+                    const auto system = check_and_cast<IGeographicCoordinateSystem *>(c.event.node->getParentModule()->getSubmodule("coordinateSystem"));
+                    const auto expected = its::ReferencePosition::fromGeographic(system->computeGeographicCoordinate(Coord(5, 0, 0)));
+                    const auto cam = its::Cam::decode(c.event.packet->peekDataAsBytes()->getBytes());
+                    return c.event.treeId == c.get("deferredTree").intValue() &&
+                        cam.position.latitude == expected.latitude && cam.position.longitude == expected.longitude;
+                }).describe("released CAM carries the deferred 5 m position").within(0.02));
         return test;
     }
     const double interval = run == 0 ? 0.1 : 0.3;
