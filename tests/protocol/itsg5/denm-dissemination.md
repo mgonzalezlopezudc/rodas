@@ -22,8 +22,15 @@ outside relay does not receive a facilities notification.
 | 230 and 270 ms | Repeat the cancellation when configured |
 | 300 ms | Replay a valid older active PDU with a fresh GeoNetworking sequence number |
 
-The receiver keeps the cancellation through the replay. A separate
-run expires the active action at 1.060 s and checks that submissions stop.
+The receiver keeps the cancellation through the replay. Runs 2 and 11
+exercise the active action through expiry and check that submissions stop.
+A test probe finds action `0x01020304/0` in the receiver table at 1.059 s
+and requires its absence when the receiver signals expiry at 1.060 s.
+Run 2 then replays that action with a longer validity at 1.080 s and
+checks renewed acceptance. ETSI TS 103 831 V2.3.1 §8.4.1.6 permits
+deletion at timeout. RODAS follows the sequence in §8.4.2 Figure 14,
+which deletes the entry before any upper-layer indication.
+
 The origin of ITS time is 710000001234 ms. The test verifies detection
 and reference times with that origin. The [codec experiment](vanetza/codec-experiment.md)
 records the independent encoder and schema revisions. The fixture

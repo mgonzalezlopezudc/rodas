@@ -22,10 +22,15 @@ sequenceDiagram
     S->>R: L-SIG, RL-SIG, NGV-SIG, RNGV-SIG, training and data
     S-->>L: On-channel energy throughout PPDU
     Note over L: A queued frame defers while the signal is present
-    Note over R: Decode one payload
+    Note over R: First copy at this receiver has a corrupt NGV-SIG CRC
+    Note over R: Stay busy through RXTIME and report FormatViolation
     L->>R: Legacy frame after channel access resumes
+    S->>R: Second PPDU with valid CRC
+    Note over R: Deliver payload 3
 ```
 
 [NgvPpdu.test](NgvPpdu.test) checks actual on-air width, frequency, duration and typed and serialized SIGNAL fields, along with delivery, legacy deferral and a legacy decode control. The parent lacks the NGV mode set. The model represents the extra symbol and training in airtime and applies packet-level rate-1/2 convolutional error curves as a proxy for LDPC. These checks cover no PHY sensitivity estimates and no channel-estimation gains from midambles.
 
-With zero propagation delay, the receiver must stay busy until the sender finishes the PPDU. The observer checks every transition back to idle, so a later valid transition cannot hide an early one.
+Runs 0–5 flip one CRC bit in the first PPDU at the NGV receiver only. Both repeated NGV-SIG words use that field. Under §32.3.14 the valid 3 Mb/s legacy SIGNAL words still predict channel occupancy. The test derives RXTIME from the serialized L-SIG LENGTH using Equation (32-41). For example, LENGTH 549 predicts `40 + 8 × ((549 + 3) / 3) = 1512 µs`. From the first reception start, the radio must remain in RECEIVING or BUSY until its first transition to IDLE at that boundary. These states supply physical carrier sense to the MAC. The model exposes no separate PHY-CCA primitive.
+
+The receiver must emit exactly one `ngvSignalCrcFormatViolation` for the corrupted packet tree at reception end. This is a packet-level representation of the PHY-RXEND reason. It does not time the decoding of individual SIGNAL fields. The MAC sees the packet error and only the clean second sender payload reaches the endpoint. Run 6 uses a legacy frame. Run 7 changes the NGV-LTF type from 2x to 1x and recalculates the CRC. This mode mismatch still marks the first packet erroneous, but neither control may report a CRC failure.
