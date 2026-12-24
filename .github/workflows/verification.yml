@@ -1,0 +1,162 @@
+name: RODAS verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: make check-python
+      - name: Measure connected vehicle replay
+        run: python3 tests/benchmark-replay.py > "$RUNNER_TEMP/replay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replay-benchmark
+          path: ${{ runner.temp }}/replay.json
+          if-no-files-found: error
+
+  simulation:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [release, debug]
+    env:
+      MODE: ${{ matrix.mode }}
+      CCACHE_DIR: /home/runner/work/rodas-ccache
+      CCACHE_COMPILERCHECK: content
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: rodas
+      - uses: actions/checkout@v6
+        id: inet
+        with:
+          repository: inet-framework/inet
+          ref: d32fbda99f64004f9797f40da6626b1b390cf033 # INET v4.8.0
+          path: inet
+      - uses: actions/checkout@v6
+        id: omnetpp
+        with:
+          repository: omnetpp/omnetpp
+          ref: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
+          path: omnetpp
+      - uses: ./inet/.github/actions/packages
+      - name: Install SUMO and identify the build environment
+        id: cache
+        shell: bash
+        run: |
+          sudo apt-get install -y sumo
+          pair="$ImageOS-$RUNNER_ARCH-$MODE-${{ steps.omnetpp.outputs.commit }}-${{ steps.inet.outputs.commit }}"
+          echo "prefix=ccache-v1-$pair" >> "$GITHUB_OUTPUT"
+          echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+          # OMNeT++ embeds absolute paths. Other packages on two runners
+          # with the same image can differ even when the build inputs match.
+          packages=$(inet/_scripts/github/install-packages.sh list)
+          read -r -a dependencies <<< "$packages"
+          environment=$({
+            echo "$GITHUB_WORKSPACE"
+            clang++ --version
+            ld.lld --version
+            dpkg-query -W "${dependencies[@]}" sumo libc6-dev libstdc++6
+          } | sha256sum | cut -d ' ' -f 1)
+          echo "frameworks=frameworks-v2-$pair-$ImageVersion-$environment" >> "$GITHUB_OUTPUT"
+      # The checkouts supply source headers, Python tools and NED files. Restore
+      # only build products for the same runner image and build dependencies.
+      - name: Restore OMNeT++ and INET
+        uses: actions/cache/restore@v5
+        id: frameworks
+        with:
+          key: ${{ steps.cache.outputs.frameworks }}
+          path: &frameworks |
+            omnetpp/bin
+            omnetpp/lib
+            omnetpp/configure.user
+            omnetpp/Makefile.inc
+            omnetpp/include/omnetpp/platdep/config.h
+            omnetpp/include/omnetpp/sim_std_m.h
+            omnetpp/src/qtenv/ui_mainwindow.h
+            inet/.nedexclusions
+            inet/.oppfeaturestate
+            inet/src/inet/features.h
+            inet/src/inet/opp_defines.h
+            inet/src/**/*_m.h
+            inet/src/libINET*.so
+            inet/tests/protocol/lib/libprotocoltest*.so
+      # On a new runner image, ccache can still reuse compatible objects.
+      # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
+      - uses: actions/cache/restore@v5
+        id: dependencies
+        if: steps.frameworks.outputs.cache-hit != 'true'
+        with:
+          path: /home/runner/work/ccache
+          key: ${{ steps.cache.outputs.prefix }}-dependencies-${{ steps.cache.outputs.image }}
+          restore-keys: ${{ steps.cache.outputs.prefix }}-dependencies-
+      - name: Build OMNeT++ and INET
+        if: steps.frameworks.outputs.cache-hit != 'true'
+        run: |
+          source "$GITHUB_WORKSPACE/inet/_scripts/github/build-omnetpp.sh"
+          cd "$GITHUB_WORKSPACE/inet"
+          source ./setenv -q
+          opp_featuretool enable -f VisualizationOsg
+          make -j"$(nproc)" MODE="$MODE"
+          make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
+      - uses: actions/cache/restore@v5
+        id: probes
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.cache.outputs.prefix }}-rodas-${{ steps.cache.outputs.image }}-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
+          restore-keys: ${{ steps.cache.outputs.prefix }}-rodas-
+      - name: Build RODAS
+        working-directory: rodas
+        run: |
+          source ../omnetpp/setenv -q
+          source ../inet/setenv -q
+          source ./setenv
+          ccache --zero-stats
+          make -j"$(nproc)" MODE="$MODE"
+      - name: Check feature migration, smoke scenarios and focused fixtures
+        working-directory: rodas
+        shell: bash
+        run: |
+          source ../omnetpp/setenv -q
+          source ../inet/setenv -q
+          source ./setenv
+          python3 -m unittest discover -s tests/misc/featurestate
+          tests/smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"
+          make check-focused JOBS=2 2>&1 | tee "$RUNNER_TEMP/focused.log"
+      - name: Show RODAS and probe compiler cache statistics
+        run: ccache --show-stats
+      - name: Save OMNeT++ and INET
+        uses: actions/cache/save@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.frameworks.outputs.cache-hit != 'true'
+        with:
+          path: *frameworks
+          key: ${{ steps.frameworks.outputs.cache-primary-key }}
+      - uses: actions/cache/save@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true'
+        with:
+          path: /home/runner/work/ccache
+          key: ${{ steps.dependencies.outputs.cache-primary-key }}
+      - uses: actions/cache/save@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.probes.outputs.cache-hit != 'true'
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.probes.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/smoke.log
+            ${{ runner.temp }}/focused.log

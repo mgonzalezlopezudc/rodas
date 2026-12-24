@@ -1,6 +1,14 @@
 # Running RODAS checks
 
-From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs 52 Python tests covering historical feature migration, the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
+From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs Python tests covering the native runner, historical feature migration, the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
+
+## Continuous integration
+
+[GitHub Actions](../.github/workflows/verification.yml) runs on pull requests, pushes to main and manual dispatch. The Python job runs `make check-python` without building the simulator. The debug and release jobs use stock INET 4.8.0 with OpenSceneGraph, OMNeT++ 6.5.0 and Ubuntu’s SUMO package. Each runs the feature migration tests, smoke checks and five focused fixtures covering brake commands, FlexRay recording, CAN filtering, LIN and ITS-G5 profile 1. Download the per-mode logs for simulation diagnostics.
+
+The jobs restore the built frameworks and INET protocol test library only for matching revisions, mode, runner image, architecture, workspace path, compiler, linker and package versions. Separate compiler caches cover framework rebuilds and RODAS including probes. Only successful simulation jobs on pushes to main save caches. Bump the framework cache key version when changing build flags or feature selection.
+
+Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifact on Linux. It times parsing a synthetic log with 4,000 commands, including serial wrap, and records process CPU time, elapsed time and peak resident memory through parsing. Compare timings only when the input and parsed output hashes match and the machines have comparable load. This measures the replay parser, excluding simulation and HTML generation.
 
 ## Native fixtures
 
@@ -16,6 +24,8 @@ MODE=debug tests/run-test tests/unit/BrakeCommand_1.test \
 ```
 
 The runner isolates generated probes for each fixture. It defaults to debug because OMNeT++ removes ASSERT checks in release builds. Use `MODE=release` for a release smoke run.
+
+Run the CI selection with `make check-focused MODE=debug JOBS=2` after building the libraries. For a custom selection use `tests/run-test --jobs 2 FILE.test ...`. The runner defaults to one worker. After a failure it stops scheduling fixtures, waits for active tests and prints each fixture’s output together. Each probe builds in a disposable directory with a stable path so ccache can reuse debug objects. If the directory exists, the runner uses a fresh temporary path and leaves the existing one untouched.
 
 For a fixture with several runs, use `--runs` to select one run or a contiguous range. With no override the fixture keeps its original selection. For protocol fixtures with a numeric `-r` range in `%extraargs`, the runner verifies every run number in order and one PASS per prepared run. All output expectations still apply. A subset can fail if the fixture requires messages from the omitted runs.
 

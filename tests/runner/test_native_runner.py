@@ -1,0 +1,116 @@
+"""Exercise the real native runner with small stand-ins for the OMNeT++ tools."""
+
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class NativeRunnerTest(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.directory = Path(work.name)
+        self.tool("opp_makemake", """cat > Makefile <<'EOF'
+all:
+\tmkdir -p "$(O)"
+\techo "$(MODE)" > "$(O)/mode"
+EOF
+""")
+        self.tool("opp_test", """
+file=${!#}
+if [[ $1 == gen ]]; then
+    work=$3
+    mkdir "$work/case"
+    if [[ $file != plain.test ]]; then touch "$work/case/test.cc"; fi
+    exit 0
+fi
+work=$4
+if [[ $file == range.test ]]; then
+    [[ "$*" == *" -r 2..3 "* ]]
+    for run in 2 3; do
+        echo "Preparing for running configuration General, run #$run..."
+        echo "PROTOCOLTEST sample: PASS"
+    done > "$work/case/test.out"
+fi
+if [[ -d arrivals ]]; then
+    # Neither copy may finish before both workers have entered the run phase.
+    mkdir "arrivals/$work"
+    for attempt in {1..100}; do
+        arrived=(arrivals/.rodas-test.*)
+        if (( ${#arrived[@]} == 2 )); then break; fi
+        sleep 0.05
+    done
+    (( ${#arrived[@]} == 2 ))
+fi
+if [[ $file == plain.test ]]; then
+    [[ ! -e "$work/Makefile" && "$*" != *" -l "* ]]
+else
+    [[ $(cat "$work/.build/mode") == "$RODAS_MODE" && "$*" == *" -l $PWD/$work/probe "* ]]
+fi
+echo "$file $work $RODAS_MODE"
+if [[ $file == fail*.test ]]; then
+    echo "diagnostic for $file" > "$work/case/test.err"
+    exit 1
+fi
+""")
+
+    def tool(self, name, script):
+        path = self.directory / name
+        path.write_text("#!/bin/bash\nset -eu\n" + script)
+        path.chmod(0o755)
+
+    def invoke(self, *args, mode=None):
+        for arg in args:
+            if arg.endswith(".test"):
+                (self.directory / arg).touch()
+        env = dict(os.environ, PATH=f"{self.directory}:{os.environ['PATH']}",
+                   RODAS_ROOT=str(ROOT), INET_ROOT=str(self.directory))
+        env.pop("MODE", None)
+        if mode:
+            env["MODE"] = mode
+        return subprocess.run([ROOT / "tests/run-test", *args], cwd=self.directory, env=env,
+                              text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+
+    def test_serial_work_paths_and_modes(self):
+        result = self.invoke("probe.test", "probe.test", "plain.test")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(result.stdout.count("probe.test ./.rodas-test.debug.probe debug"), 2)
+        self.assertIn("plain.test ./.rodas-test.debug.plain debug", result.stdout)
+        self.assertFalse(list(self.directory.glob(".rodas-test.*")))
+
+    def test_parallel_duplicate_avoids_existing_directory(self):
+        (self.directory / "arrivals").mkdir()
+        owned = self.directory / ".rodas-test.release.probe"
+        owned.mkdir()
+        (owned / "keep").touch()
+        result = self.invoke("--jobs", "2", "probe.test", "probe.test", mode="release")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        paths = {line for line in result.stdout.splitlines() if line.startswith("probe.test ./.rodas-test.")}
+        self.assertEqual(len(paths), 2)
+        self.assertTrue(all(line.endswith(" release") for line in paths))
+        self.assertTrue((owned / "keep").exists())
+        self.assertEqual(list(self.directory.glob(".rodas-test.*")), [owned])
+
+    def test_failure_stops_dispatch_and_keeps_diagnostics(self):
+        for options in ([], ["--jobs", "2"]):
+            with self.subTest(options=options):
+                result = self.invoke(*options, "fail1.test", "fail2.test", "late.test")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("diagnostic for fail", result.stdout)
+                self.assertNotIn("late.test", result.stdout)
+                if not options:
+                    self.assertNotIn("fail2.test", result.stdout)
+                self.assertFalse(list(self.directory.glob(".rodas-test.*")))
+        self.assertEqual(self.invoke("--jobs", "0", "probe.test").returncode, 2)
+
+    def test_run_selection(self):
+        (self.directory / "range.test").write_text("PROTOCOLTEST sample: PASS\n")
+        result = self.invoke("--runs", "2..3", "range.test")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("Verified 2 run(s)", result.stdout)
+        self.assertEqual(self.invoke("--runs", "3..2", "range.test").returncode, 2)

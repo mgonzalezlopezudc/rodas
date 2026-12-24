@@ -18,7 +18,7 @@ OPTIONS += -X rodas/linklayer/common -X rodas/linklayer/ieee80211/mac/contract \
            -X rodas/physicallayer/wireless/ieee80211/mode
 endif
 
-.PHONY: all makefiles clean check
+.PHONY: all makefiles clean check check-python check-focused
 all: makefiles
 	$(MAKE) -C src MODE=$(MODE)
 
@@ -29,11 +29,21 @@ makefiles:
 clean:
 	$(MAKE) -C src MODE=$(MODE) clean
 
-check: all
+check: all check-python
+	python3 -m unittest discover -s tests/misc/featurestate
+	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/smoke
+
+check-python:
 	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s python/rodas/automotive
 	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s examples/automotive/platform
 	python3 -m unittest discover -s showcases/flexray/tests
 	python3 -m unittest discover -s showcases/wireless/itsg5/replay
 	python3 -m unittest discover -s tests/misc/sumo -p test_buildings.py
-	python3 -m unittest discover -s tests/misc/featurestate
-	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/smoke
+	python3 -m unittest discover -s tests/runner
+
+JOBS ?= 1
+check-focused:
+	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/run-test --jobs $(JOBS) \
+	    tests/unit/BrakeCommand_1.test tests/module/FlexRayBufferRecording_1.test \
+	    tests/protocol/can/Iso11898AcceptanceFilter.test tests/protocol/lin/LinUnconditional.test \
+	    tests/protocol/wifi/itsg5/ItsG5Profile1.test
