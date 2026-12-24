@@ -270,10 +270,12 @@ void GeoNetworking::updateForwardingBuffer()
     auto earliestExpiration = SimTime::getMaxTime();
     for (auto it = forwardingBuffer.begin(); it != forwardingBuffer.end();) {
         auto packet = it->packet;
-        const auto remainingLifetime = encodeLifetime(it->expiration - simTime());
+        // ETSI TS 103 836-4-1 V2.2.1, 8.6.3. Keep the exact deadline while
+        // waiting. Encoding a positive remainder below 50 ms gives zero.
+        const auto remaining = it->expiration - simTime();
         const auto common = packet->peekAt<GeoNetworkingCommonHeader>(B(4));
         const auto gbc = packet->peekAt<GeoNetworkingGbcHeader>(B(12));
-        if (remainingLifetime != 0 && selectNextHop(readArea(*common, *gbc), true).isUnspecified()) {
+        if (remaining > SIMTIME_ZERO && selectNextHop(readArea(*common, *gbc), true).isUnspecified()) {
             earliestExpiration = std::min(earliestExpiration, it->expiration);
             ++it;
             continue;
@@ -281,6 +283,7 @@ void GeoNetworking::updateForwardingBuffer()
         bufferedLength -= B(packet->getDataLength());
         const auto sender = it->sender;
         it = forwardingBuffer.erase(it);
+        const auto remainingLifetime = encodeLifetime(remaining);
         if (remainingLifetime == 0)
             dropReceivedPacket(packet, LIFETIME_EXPIRED);
         else {
