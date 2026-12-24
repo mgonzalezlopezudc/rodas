@@ -413,7 +413,11 @@ void FlexRayController::beginStaticSlot()
     emit(staticSlotStartedSignal, static_cast<long>(staticSlot));
     for (int channel = 0; channel < 2; channel++)
         assembleFrame(channel, staticSlot);
-    scheduleBoundary(STATIC_ACTION, (staticSlot - 1) * cycle->staticSlot + cycle->actionPoint);
+    // Slot start fixes both transmit decisions. Null frames still need an action point.
+    if (slots[0].outgoing || slots[1].outgoing)
+        scheduleBoundary(STATIC_ACTION, (staticSlot - 1) * cycle->staticSlot + cycle->actionPoint);
+    else
+        scheduleBoundary(STATIC_END, staticSlot * cycle->staticSlot);
 }
 
 void FlexRayController::endStaticSlot()

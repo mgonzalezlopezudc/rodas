@@ -342,6 +342,7 @@ class INET_API CanBitTiming
      * @param xlDataBitrate CAN XL data-phase bit rate.
      * @param stuffingMode Stuffing estimation mode (defaults to `EXACT`).
      * @param sampleAlignedBrs True to apply sample-aligned BRS timing adjustment.
+     * @param wire Optional output for the fully stuffed frame, even when timing is estimated.
      * @return CanFrameDuration breakdown and total simulation duration.
      */
     static CanFrameDuration computeFrameDuration(
@@ -351,7 +352,8 @@ class INET_API CanBitTiming
         bps fdDataBitrate,
         bps xlDataBitrate,
         CanStuffingMode stuffingMode = CanStuffingMode::EXACT,
-        bool sampleAlignedBrs = false);
+        bool sampleAlignedBrs = false,
+        CanFrameBitstream *wire = nullptr);
 };
 
 } // namespace can
