@@ -115,6 +115,10 @@ Define_ProtocolTest(denm_dissemination)
     // trigger, one active repeat, update, and one or three cancellations.
     if (run == 0 || run == 1)
         test.meanwhile(exactlyTimes(run == 1 ? 6 : 4, EventPattern(submitted).within(0.40)));
+    // Watch beyond the two-second repetition request, including the
+    // interval after the one-second validity window closes.
+    if (run == 11)
+        test.meanwhile(exactlyTimes(17, EventPattern(submitted).within(2.12)));
     test.act(action().at(0).run<cModule>("first.denm", [](cModule&) {
         const auto bytes = bytesFromHex("020101020304c100810182000894a9e9881a452a7a6209b4e5085e06c94efa0064032384190646000f078e5e020009fe65800418ce00");
         const Packet packet("encoded DENM", makeShared<BytesChunk>(bytes));
@@ -353,7 +357,7 @@ Define_ProtocolTest(denm_dissemination)
             .once(on("last.denm").signal("denmExpired").assertEvent([](const MatchContext& c) {
                     return c.event.time == SimTime(1.06);
                 }).within(0.945))
-            .meanwhile(never(EventPattern(submitted).within(0.07)));
+            .meanwhile(never(EventPattern(submitted).within(run == 11 ? 1.06 : 0.07)));
         if (run == 2)
             test.act(action().at(1.08).run<ItsFacilitiesTestTransport>("first.transport", [](ItsFacilitiesTestTransport& transport) {
                 // The same reference time would be a duplicate if the expired entry remained.
@@ -421,7 +425,7 @@ network DenmDisseminationNetwork
 [General]
 simtime-resolution = ps
 network = DenmDisseminationNetwork
-sim-time-limit = 2s
+sim-time-limit = 2.15s
 seed-set = 0
 repeat = 12
 *.tester.testName = "denm_dissemination"

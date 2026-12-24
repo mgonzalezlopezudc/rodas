@@ -4,7 +4,7 @@ report replacement during a hold, normal EDCA retry after a lost ACK, the
 four-millisecond data PPDU bound and the modeled rolling-budget overrun due
 to an ACK. The overrun is an observation, not an assertion of ETSI compliance.
 
-%extraargs: -r 0..6
+%extraargs: -r 0..7
 
 %file: ItsG5DccAirtime.cc
 #include "OcbTestSupport.h"
@@ -43,7 +43,7 @@ class AirtimeObserver : public cSimpleModule, public cListener
         auto header = tx->getPacket()->peekAt<Ieee80211MacHeader>(phy->getChunkLength());
         int run = getEnvir()->getConfigEx()->getActiveRunNumber();
         bool data = dynamicPtrCast<const Ieee80211DataHeader>(header) != nullptr;
-        if (run == 1 && header->getType() == ST_RTS && ++protectedRtsCount == 2) {
+        if ((run == 1 || run == 7) && header->getType() == ST_RTS && ++protectedRtsCount == 2) {
             if (intervals.empty() || tx->getStartTime() < intervals.back().second + SimTime(25, SIMTIME_MS))
                 throw cRuntimeError("Second RTS starts before 25 ms from the actual DATA PPDU end");
         }
@@ -99,9 +99,13 @@ class AirtimeObserver : public cSimpleModule, public cListener
     }
     void finish() override {
         int run = getEnvir()->getConfigEx()->getActiveRunNumber();
-        if (run == 1 && TapObservation::drops(*check_and_cast<TapRadioMedium *>(getModuleByPath("^.radioMedium"))) != 1)
-            throw cRuntimeError("Expected one ACK drop at the medium tap");
-        if ((run == 1 && protectedRtsCount != 2) || (run == 0 && dataCount != 4) || (run == 2 && dataCount != 1) || (run == 4 && (dataCount != 9 || rollingRtsCount != 1 || rollingAckCount != 1 || intervals.size() != 11)) || ((run == 5 || run == 6) && dataCount != 2))
+        if ((run == 1 || run == 7) && TapObservation::drops(*check_and_cast<TapRadioMedium *>(getModuleByPath("^.radioMedium"))) != (run == 1 ? 1 : 0))
+            throw cRuntimeError("Unexpected number of ACK drops at the medium tap");
+        if ((run == 1 && (protectedRtsCount != 2 || dataCount != 2)) ||
+            (run == 7 && (protectedRtsCount != 1 || dataCount != 1)) ||
+            (run == 0 && dataCount != 4) || (run == 2 && dataCount != 1) ||
+            (run == 4 && (dataCount != 9 || rollingRtsCount != 1 || rollingAckCount != 1 || intervals.size() != 11)) ||
+            ((run == 5 || run == 6) && dataCount != 2))
             throw cRuntimeError("Missing or duplicate observed DATA PPDU");
     }
 };
@@ -181,18 +185,19 @@ static ProtocolTest checkReportReplacement(bool enabled)
     return test;
 }
 
-static ProtocolTest checkProtectedRetry()
+static ProtocolTest checkProtectedRetry(bool loseAck)
 {
     auto rts = controlFrame("sender.wlan.mac", "packetSentToLower", ST_RTS);
-    return ProtocolTest("itsg5_dcc_airtime")
-        .meanwhile(exactlyTimes(1, controlFrame("sender.wlan.mac", "packetReceivedFromLower", ST_ACK).within(0.15)))
-        .meanwhile(exactlyTimes(2, controlFrame("receiver.wlan.mac", "packetSentToLower", ST_ACK).within(0.15)))
-        .intercept(tap("radioMedium").from("receiver").to("sender").filterPacket("ieee80211mac.type == 29")
-            .nth(1).drop().describe("lose exactly the first ACK"))
+    ProtocolTest test("itsg5_dcc_airtime");
+    if (loseAck)
+        test.intercept(tap("radioMedium").from("receiver").to("sender").filterPacket("ieee80211mac.type == 29")
+            .nth(1).drop().describe("lose exactly the first ACK"));
+    test.meanwhile(exactlyTimes(1, controlFrame("sender.wlan.mac", "packetReceivedFromLower", ST_ACK).within(0.15)))
+        .meanwhile(exactlyTimes(loseAck ? 2 : 1, controlFrame("receiver.wlan.mac", "packetSentToLower", ST_ACK).within(0.15)))
         .act(sendPayloadAt(0.101, 1, receiverAddress, 3))
         .once(EventPattern(rts).assertEvent([](const MatchContext& c) {
             auto header = c.event.packet->peekAtFront<Ieee80211RtsFrame>();
-            return header->getReceiverAddress() == receiverAddress && header->getTransmitterAddress() == senderAddress &&
+            return !header->getRetry() && header->getReceiverAddress() == receiverAddress && header->getTransmitterAddress() == senderAddress &&
                 c.event.packet->getTag<Ieee80211ModeReq>()->getMode()->getDataMode()->getNetBitrate() == Mbps(3);
         }).describe("opening RTS at the prepared protection rate").within(0.004))
         .once(controlFrame("receiver.wlan.mac", "packetSentToLower", ST_CTS).assertEvent([](const MatchContext& c) {
@@ -200,12 +205,16 @@ static ProtocolTest checkProtectedRetry()
         }).within(0.004))
         .once(dataAttempt().assertEvent([](const MatchContext& c) {
             auto header = c.event.packet->peekAtFront<Ieee80211DataHeader>();
-            return header->getReceiverAddress() == receiverAddress && header->getTransmitterAddress() == senderAddress &&
+            return !header->getRetry() && header->getReceiverAddress() == receiverAddress && header->getTransmitterAddress() == senderAddress &&
                 c.event.packet->getTag<Ieee80211ModeReq>()->getMode()->getDataMode()->getNetBitrate() == Mbps(6);
         }).capture("sequence", [](const PacketEvent& e) { return cValue(e.packet->peekAtFront<Ieee80211DataHeader>()->getSequenceNumber().get()); })
           .capture("firstData", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.004))
-        .once(controlFrame("receiver.wlan.mac", "packetSentToLower", ST_ACK).within(0.004))
-        .once(deferredAttempt().describe("the ACK-driven retry needs fresh admission").within(0.004))
+        .once(controlFrame("receiver.wlan.mac", "packetSentToLower", ST_ACK).within(0.004));
+    if (!loseAck)
+        return test.once(controlFrame("sender.wlan.mac", "packetReceivedFromLower", ST_ACK).assertEvent([](const MatchContext& c) {
+            return c.event.packet->peekAtFront<Ieee80211MacHeader>()->getReceiverAddress() == senderAddress;
+        }).within(0.004));
+    return test.once(deferredAttempt().describe("the ACK-driven retry needs fresh admission").within(0.004))
         .once(on("sender.wlan.mac.hcf.edca.edcaf[1].contention").signal("backoffPeriodGenerated").within(0.03))
         .once(EventPattern(rts).assertEvent([](const MatchContext& c) {
             auto header = c.event.packet->peekAtFront<Ieee80211RtsFrame>();
@@ -319,8 +328,8 @@ static ProtocolTest checkOffTimeCap()
 Define_ProtocolTest(itsg5_dcc_airtime)
 {
     int run = cSimulation::getActiveSimulation()->getEnvir()->getConfigEx()->getActiveRunNumber();
-    if (run == 1)
-        return checkProtectedRetry();
+    if (run == 1 || run == 7)
+        return checkProtectedRetry(run == 1);
     if (run == 2)
         return checkDataLength();
     if (run == 4)
@@ -351,9 +360,9 @@ sim-time-limit = 1300ms
 *.tester.testName = "itsg5_dcc_airtime"
 *.sender.wlan.typename = "ItsG5Interface"
 *.receiver.wlan.typename = "ItsG5Interface"
-*.sender.wlan.bitrate = ${rate=6Mbps,6Mbps,3Mbps,6Mbps,3Mbps,6Mbps,3Mbps}
-*.sender.wlan.dccEnabled = ${true,true,true,false,true,true,true ! rate}
-*.sender.wlan.mac.hcf.rtsPolicy.rtsThreshold = ${3000B,100B,3000B,3000B,100B,3000B,3000B ! rate}
+*.sender.wlan.bitrate = ${rate=6Mbps,6Mbps,3Mbps,6Mbps,3Mbps,6Mbps,3Mbps,6Mbps}
+*.sender.wlan.dccEnabled = ${true,true,true,false,true,true,true,true ! rate}
+*.sender.wlan.mac.hcf.rtsPolicy.rtsThreshold = ${3000B,100B,3000B,3000B,100B,3000B,3000B,100B ! rate}
 *.sender.wlan.mac.hcf.rateSelection.controlFrameBitrate = 3Mbps
 *.sender.wlan.mac.hcf.rateSelection.responseAckFrameBitrate = 6Mbps
 *.sender.wlan.mac.hcf.edca.edcaf[*].msduLifetime = 2s

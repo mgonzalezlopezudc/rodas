@@ -88,15 +88,19 @@ class ReceivedRateProbe : public cSimpleModule, public cListener
     bool recovered = false;
     bool droppedAboveLimit = false;
     bool forwardedBelowLimit = false;
+    int bufferedIngress = 0;
+    bool evicted = false;
 
     void initialize() override {
         run = getEnvir()->getConfigEx()->getActiveRunNumber();
-        if (run == 4 || run == 14) {
+        if (run == 4 || run == 11 || run == 14) {
             auto relay = getParentModule()->getSubmodule("relay");
             relay->getSubmodule("wlan")->getSubmodule("mac")->subscribe("packetSentToUpper", this);
             auto router = relay->getSubmodule("router");
-            router->subscribe("receivedPacketDataRate", this);
             router->subscribe("packetDropped", this);
+            if (run == 11)
+                return;
+            router->subscribe("receivedPacketDataRate", this);
             router->subscribe("geoBroadcastForwarded", this);
         }
     }
@@ -104,6 +108,24 @@ class ReceivedRateProbe : public cSimpleModule, public cListener
         auto packet = dynamic_cast<Packet *>(object);
         if (!packet)
             return;
+        if (run == 11) {
+            if (signal == packetDroppedSignal) {
+                if (packet->getTreeId() == ingressTree) {
+                    if (evicted || bufferedIngress != 2 || simTime() != ingressTime ||
+                        check_and_cast<PacketDropDetails *>(details)->getReason() != QUEUE_OVERFLOW)
+                        throw cRuntimeError("Expected overflow of the first tree at second ingress");
+                    evicted = true;
+                }
+            }
+            else if (packet->isName("testPayload") && simTime() < SimTime(0.13)) {
+                if (++bufferedIngress == 1)
+                    ingressTree = packet->getTreeId();
+                else if (packet->getTreeId() == ingressTree || simTime() < SimTime(0.105))
+                    throw cRuntimeError("Expected a distinct second buffered packet");
+                ingressTime = simTime();
+            }
+            return;
+        }
         if (signal == packetDroppedSignal) {
             if (run == 4) {
                 if (packet->getTreeId() != ingressTree)
@@ -148,6 +170,8 @@ class ReceivedRateProbe : public cSimpleModule, public cListener
         recovered |= simTime() > SimTime(4.5) && value < 1000;
     }
     void finish() override {
+        if (run == 11 && (!evicted || bufferedIngress != 2))
+            throw cRuntimeError("Missing second ingress or matching buffer eviction");
         if (run == 4 && !droppedAboveLimit)
             throw cRuntimeError("Missing congestion drop above 100 B/s");
         if (run == 14 && simTime() > SimTime(4.88) && (pending || checks < 18 || !exceeded || !recovered || !droppedAboveLimit || !forwardedBelowLimit))
