@@ -44,7 +44,10 @@ python3 tests/misc/sumo/check-followup-showcases.py "$(mktemp -d)" --skip-quadtr
 
 The Python checks use the `rodas` launcher. Set `RODAS_MODE=debug` for
 a debug build. The intersection check uses embedded SUMO by default.
-Pass `--backend traci` to run it with TraCI.
+Pass `--backend traci` to run it with TraCI. Two of its eight scenarios
+block delivery. Without speed advice the westbound trip must match the
+unadvised trip. Without the emergency vehicle’s CAMs the corridor must
+match fixed timing.
 
 The follow-up check normally requires identical delivery with and without
 the QuadTree neighbor cache. With stock INET the cached run misses the

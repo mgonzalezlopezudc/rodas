@@ -1,6 +1,6 @@
 # Running RODAS checks
 
-From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs 49 Python tests covering the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
+From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs 52 Python tests covering historical feature migration, the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
 
 ## Native fixtures
 
@@ -66,8 +66,8 @@ git ls-files -z 'tests/*.test' | MODE=release xargs -0 -n1 tests/run-test
 
 The command returns a nonzero status if any fixture fails. It keeps all run selections and expectations intact.
 
-With the [extended framework](../README.md#extended-framework), all 194 fixtures passed in both debug and release with zero skips. Each mode verified 249 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
+With the [extended framework](../README.md#extended-framework), all 194 fixtures passed in both debug and release with zero skips. Each mode verified 251 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
 
-The [fifth independent review](../audit/automotive-fifth-review/README.md) assesses what those results establish. It includes a [per-fixture record](../audit/automotive-fifth-review/runs.csv) and temporary controls for duplicate notifications, missing CAN FD traffic and release assertions.
+The [sixth independent review](../audit/automotive-sixth-review/README.md) separates observed behavior from standards claims. It includes the [run record](../audit/automotive-sixth-review/runs.csv) and [changes since review five](../audit/automotive-sixth-review/dispositions.csv). With both extended builds available, run `python3 audit/automotive-sixth-review/probes.py` to verify that seven deliberate faults fail for the expected reasons. The fifth review controls target the earlier fixtures.
 
-The stock INET release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical feature migration test depends on the integrated branch's feature registry.
+Before these corrections the stock INET release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical migration test now uses a [reduced feature registry](misc/featurestate/features.xml) in a temporary project.

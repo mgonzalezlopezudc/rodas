@@ -34,8 +34,9 @@ python3 check.py --plot response.png
 The check runs each configuration once at run 0, OMNeT++ seed set 0 and
 SUMO seed 42. Each run lasts 3 s except the stop and crash cases, which last
 2 s. The detailed runs use the digital FlexRay PHY and take longer than the
-direct cases. To check existing run 0 vectors again, add `--reuse`. To
-inspect only the detailed case, run `rodas --debug -u Cmdenv -c Detailed -r 0`.
+direct cases. Use `--reuse` to check existing run 0 results. The stale
+predecessor check needs both `Stale.log` and the `camPositionSampled`
+vector. Regenerate older results that lack either record. To inspect only the detailed case, run `rodas --debug -u Cmdenv -c Detailed -r 0`.
 
 ### A and B. Delivery and actuation
 

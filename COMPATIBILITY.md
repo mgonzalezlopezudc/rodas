@@ -25,7 +25,7 @@ The two libraries share framework types. RODAS excludes its fallback NGV definit
 | ITS-G5 profile 2 | Stock INET lacks the NGV radio, PHY serialization and error model integration. Profile 2 and mixed configurations stop at initialization. The extracted NGV mode, header and MAC code remain available for further development. |
 | SUMO | Both TraCI and embedded simulations are supported. Stock radio media do not consult the mobility continuity flag. Disable the neighbor cache for abrupt position changes, as in [connected braking](examples/automotive/connected/omnetpp.ini). Icon rotation is local to SUMO vehicle and pedestrian mobility. |
 | Visualization | RODAS supplies automotive canvas visualizers and two extended integrated canvas types. Stock visualizers do not acquire automotive submodules. OSG code is excluded from compilation when INET has OSG disabled. |
-| Tests and documents | RODAS extends the stock protocol tester locally for named packet signals. The integrated branch's shared serializer fixtures and feature registry remain outside this repository. Historical plans, release fragments, feature migration tools and evidence refer to the integrated project. |
+| Tests and documents | RODAS extends the stock protocol tester locally for named packet signals. The integrated branch's shared serializer fixtures and feature registry remain outside this repository. The [migration test](tests/misc/featurestate/test_itsg5_upgrade.py) uses a reduced copy of the historical registry in a temporary project. Historical plans, release fragments, feature migration tools and evidence refer to the integrated project. |
 
 ## Moving a configuration
 
