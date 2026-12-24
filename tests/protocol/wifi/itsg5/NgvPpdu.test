@@ -32,14 +32,12 @@ struct NgvPpduCase
 // Calculated from the 56-byte headers/FCS, Equations (21-62), (19-38),
 // (19-41), (32-36) and (32-42). Each adjacent length adds a data symbol
 // and a midamble. For MCS 3, 47 and 48 initial symbols both need the LDPC symbol.
-// Extended INET leaves the PSDU at MPDU length and puts the entire
-// remainder of the initial symbols after SERVICE and MPDU in the PHY
-// trailer. With 26, 52 and 104 bits/symbol the longer cases below differ
-// from Eq. (32-43), which gives 469 B + 2 b, 472 B + 4 b and 622 B + 0 b.
+// Eq. (32-43) includes whole padding octets in the PSDU. Only the
+// remaining zero to seven bits belong to the PHY trailer.
 static constexpr NgvPpduCase cases[] = {
-    {410, 0, 4, 1512, false, 466, 0}, {411, 0, 4, 1528, false, 467, 18},
-    {410, 1, 8, 720, false, 466, 0}, {411, 1, 8, 736, false, 467, 44},
-    {553, 3, 16, 480, true, 609, 0}, {554, 3, 16, 496, true, 610, 96},
+    {410, 0, 4, 1512, false, 466, 0}, {411, 0, 4, 1528, false, 469, 2},
+    {410, 1, 8, 720, false, 466, 0}, {411, 1, 8, 736, false, 472, 4},
+    {553, 3, 16, 480, true, 609, 0}, {554, 3, 16, 496, true, 622, 0},
     {410, -1, 0, 672, false, 0, 0},
 };
 
@@ -104,6 +102,11 @@ class NgvPpduAudit : public cSimpleModule, public cListener
                     if (ngv->getLengthField() != B(input->psduBytes) ||
                         packet->getDataLength() - B(14) - ngv->getLengthField() != b(input->phyPadBits))
                         throw cRuntimeError("Unexpected NGV PSDU length or PHY padding");
+                    const int mpduBytes = input->payloadBytes + 56;
+                    const int padding = input->psduBytes - mpduBytes;
+                    if (ngv->getMacPaddingBytes() != padding ||
+                        (padding && packet->peekDataAt<BytesChunk>(B(14 + mpduBytes), B(padding))->getBytes() != std::vector<uint8_t>(padding, 0)))
+                        throw cRuntimeError("Unexpected packet-level padding octets");
                     const int legacyLength = (input->durationUs - 40) / 8 * 3 - 3;
                     const int periodCode = input->period == 4 ? 0 : input->period == 8 ? 1 : 2;
                     const auto bytes = packet->peekDataAt<BytesChunk>(b(0), B(14))->getBytes();
@@ -143,6 +146,7 @@ class NgvPpduAudit : public cSimpleModule, public cListener
                     if (ngv->getLegacyRate() != 0b1011 || ngv->getLegacyLength() != legacyLength ||
                         ngv->getMcs() != input->mcs || ngv->getMidamblePeriodicity() != periodCode ||
                         ngv->getExtraSymbol() != input->extraSymbol || ngv->getShortLtf() || ngv->getTwoSpatialStreams() ||
+                        decoded->getLengthField() != B(input->psduBytes) ||
                         !repeats || decoded->getLegacyLength() != legacyLength || decoded->getMcs() != input->mcs)
                         throw cRuntimeError("Unexpected NGV-SIG or legacy L-SIG fields");
                 }

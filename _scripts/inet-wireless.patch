@@ -1,0 +1,63 @@
+diff --git a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc b/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
+index 3f773d12ec..04c32c02b3 100644
+--- a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
++++ b/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
+@@ -147,8 +147,9 @@ const simtime_t Ieee80211OfdmMode::getPhyRxStartDelay() const
+ {
++    // IEEE 802.11-2020 Table 17-21 and IEEE 802.11-2024 Table 17-24.
+     if (channelSpacing == MHz(20))
+-        return 25E-6;
++        return 20E-6;
+     else if (channelSpacing == MHz(10))
+-        return 49E-6;
++        return 40E-6;
+     else if (channelSpacing == MHz(5))
+-        return 97E-6;
++        return 80E-6;
+     else
+diff --git a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211PhyHeader.msg b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211PhyHeader.msg
+index 91d4374bac..d43d68b754 100644
+--- a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211PhyHeader.msg
++++ b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211PhyHeader.msg
+@@ -154,3 +154,3 @@ class Ieee80211VhtPhyHeader extends Ieee80211PhyHeader
+ // RL-SIG and RNGV-SIG repeat the respective values. The inherited lengthField
+-// carries the MPDU length for the packet-level model and is separate from L-SIG.
++// carries the filled PSDU length and is separate from L-SIG.
+ class Ieee80211NgvPhyHeader extends Ieee80211PhyHeader
+@@ -175,2 +175,4 @@ class Ieee80211NgvPhyHeader extends Ieee80211PhyHeader
+     uint16_t service = 0;
++    // Packet-level metadata only. The SIGNAL fields do not encode this count.
++    int macPaddingBytes = 0;
+ }
+diff --git a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc
+index 12062b1172..a58ad18ee4 100644
+--- a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc
++++ b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc
+@@ -13,2 +13,3 @@
+ #include "inet/common/packet/chunk/BitCountChunk.h"
++#include "inet/common/packet/chunk/BytesChunk.h"
+ #include "inet/common/ProtocolTag_m.h"
+@@ -282,4 +283,14 @@ void Ieee80211Radio::encapsulate(Packet *packet) const
+     }
+-    else if (auto ngvHeader = dynamicPtrCast<Ieee80211NgvPhyHeader>(phyHeader))
+-        check_and_cast<const Ieee80211NgvMode *>(mode)->setSignalFields(*ngvHeader);
++    else if (auto ngvHeader = dynamicPtrCast<Ieee80211NgvPhyHeader>(phyHeader)) {
++        // IEEE 802.11-2024, 32.3.9.1 and 32.4.3. Fill all complete octets
++        // before adding the remaining zero to seven bits of PHY padding.
++        auto ngvMode = check_and_cast<const Ieee80211NgvMode *>(mode);
++        const int octets = ngvMode->getDataMode()->getPaddingLength(packet->getDataLength()).get<b>() / 8;
++        if (octets > 0) {
++            packet->insertAtBack(makeShared<BytesChunk>(std::vector<uint8_t>(octets, 0)));
++            ngvHeader->setMacPaddingBytes(octets);
++            ngvHeader->setLengthField(B(packet->getDataLength()));
++        }
++        ngvMode->setSignalFields(*ngvHeader);
++    }
+     insertFcs(phyHeader);
+@@ -350,2 +361,6 @@ void Ieee80211Radio::decapsulate(Packet *packet) const
+         packet->popAtBack(tailLength + paddingLength, Chunk::PF_ALLOW_INCORRECT);
++    if (auto ngvHeader = dynamicPtrCast<const Ieee80211NgvPhyHeader>(phyHeader)) {
++        if (ngvHeader->getMacPaddingBytes() > 0)
++            packet->popAtBack(B(ngvHeader->getMacPaddingBytes()), Chunk::PF_ALLOW_INCORRECT);
++    }
+     packet->addTagIfAbsent<PacketProtocolTag>()->setProtocol(&Protocol::ieee80211Mac);

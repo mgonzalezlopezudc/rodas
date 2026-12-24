@@ -6,6 +6,11 @@ RODAS builds a separate library for each framework. Use the same built INET tree
 
 The [extended build](README.md#extended-framework) uses INET base `413f502e0d` with 55 modified and eight new framework files selected from `9f3774cc43`. This predates INET 4.8.0. The [preparation script](_scripts/prepare-inet) leaves the automotive modules, visualizers and protocol tests in RODAS. The original framework changes conflict with the newer 4.8 MAC and radio implementation.
 
+After importing those files, the script applies the [wireless patch](_scripts/inet-wireless.patch). The expected staged tree is `a4d46928e6709f4dc2e30bd3272da237d7573dd4`. Stock INET is unaffected.
+
+* OFDM receive-start delays are 20, 40 and 80 µs at 20, 10 and 5 MHz respectively. This changes automatic ACK, Block ACK and CTS deadlines when the response uses that mode.
+* NGV now includes complete padding octets in the physical layer service data unit (PSDU). The simulator tracks their count in packet metadata so the receiver can strip them. SIGNAL bytes alone recover the filled length but cannot distinguish those octets from payload. This packet-level convention does not implement aggregate framing.
+
 * A passive wire junction removes records whose finish time has passed. An update at the exact finish time can still identify the forwarded transmission.
 * Profile 1 selects the OCB station mode and the framework’s 10 MHz descriptors. The MAC filters received frames and applies OCB contention rules. HCF presents each proposed data exchange to DCC before transmission and honors deadlines.
 * Profile 2 selects the `bd` mode and ITS-G5 rate selection. The radio handles NGV headers and legacy transmissions, including legacy RTS protection for a legacy data request.

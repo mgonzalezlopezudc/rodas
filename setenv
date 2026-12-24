@@ -32,7 +32,7 @@ _rodas_activate() {
         version=4.7.0
         revision=413f502e0db5d3bb6f1e8c37e8776fc2a9fea551
         # The automotive split stages its framework changes on a detached base.
-        if [[ ! -e $inet/.git || $(git -C "$inet" write-tree) != 279218fd8869d80c66b37e5c1d9b6b886dfa0930 ]]; then
+        if [[ ! -e $inet/.git || $(git -C "$inet" write-tree) != a4d46928e6709f4dc2e30bd3272da237d7573dd4 ]]; then
             echo "RODAS: expected the extended INET tree prepared by _scripts/prepare-inet at $inet." >&2
             return 1
         fi

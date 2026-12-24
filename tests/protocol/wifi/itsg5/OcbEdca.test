@@ -85,11 +85,10 @@ Define_ProtocolTest(ocb_edca)
           .describe("first grant at CWmin after the OCB AIFS and the observed backoff").within(0.002))
         .once(ack().assertEvent(atSifs).describe("receiver sends ACK for the first attempt").within(0.002));
 
-    // Extended INET uses 49 us in Ieee80211OfdmMode::getPhyRxStartDelay().
-    // This checks its 94 us ACK timeout after 256 us DATA. IEEE 802.11-2020
-    // 10.3.2.11 and Table 17-21 give 32 + 13 + 40 = 85 us at 10 MHz.
+    // IEEE 802.11-2020 10.3.2.11 and Table 17-21 give an ACK timeout
+    // of 32 + 13 + 40 = 85 us after the 256 us DATA transmission at 10 MHz.
     const auto atAckTimeout = [](const MatchContext& c) {
-        return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(256 + 32 + 13 + 49, SIMTIME_US).raw();
+        return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(256 + 32 + 13 + 40, SIMTIME_US).raw();
     };
     int cw = cwMin;
     for (int attempt = 1; attempt <= 8; ++attempt) {
