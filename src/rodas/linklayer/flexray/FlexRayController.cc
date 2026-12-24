@@ -234,9 +234,12 @@ void FlexRayController::handleMessageWhenUp(cMessage *message)
     if (message == boundaryTimer)
         handleBoundary();
     else if (message == dynamicTimers[0] || message == dynamicTimers[1]) {
-        handleDynamicBoundary(message == dynamicTimers[0] ? 0 : 1);
+        // IClock delivers the event at its arrival clock time. Capture it
+        // before channel A reschedules the timer shared with B.
+        auto now = static_cast<ClockEvent *>(message)->getArrivalClockTime();
+        handleDynamicBoundary(message == dynamicTimers[0] ? 0 : 1, now);
         if (sharedDynamicTimer)
-            handleDynamicBoundary(1);
+            handleDynamicBoundary(1, now);
     }
     else if (message == wakeupTimer)
         handleWakeupTimer();

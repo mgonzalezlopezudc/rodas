@@ -502,8 +502,9 @@ class INET_API FlexRayController : public OperationalBase
     /**
      * Returns the 1-based minislot index active at the current local clock time.
      * @return Current minislot index (`1..minislots + 1`).
+     * @param now Local clock time of the triggering event.
      */
-    int currentMinislot() const;
+    int currentMinislot(clocktime_t now) const;
 
     /// Initializes dynamic segment state and opens the first dynamic slot on attached channels.
     void startDynamicSegment();
@@ -516,22 +517,25 @@ class INET_API FlexRayController : public OperationalBase
      * @param channel Zero-based channel index (`0` for A, `1` for B).
      * @param index 1-based minislot index where the slot opens.
      * @param id Dynamic slot identifier (`> staticSlots`).
+     * @param now Local clock time of the triggering event.
      */
-    void startDynamicSlot(int channel, int index, int id);
+    void startDynamicSlot(int channel, int index, int id, clocktime_t now);
 
     /**
      * Schedules the dynamic timer for @p channel at @p macrotick.
      * @param channel Zero-based channel index (`0` for A, `1` for B).
      * @param boundary Dynamic boundary event kind to schedule.
      * @param macrotick Cycle-relative target macrotick.
+     * @param now Local clock time of the triggering event.
      */
-    void scheduleDynamic(int channel, DynamicBoundary boundary, int macrotick);
+    void scheduleDynamic(int channel, DynamicBoundary boundary, int macrotick, clocktime_t now);
 
     /**
      * Processes a dynamic segment timer expiration for @p channel.
      * @param channel Zero-based channel index (`0` for A, `1` for B).
+     * @param now Local clock time of the triggering event.
      */
-    void handleDynamicBoundary(int channel);
+    void handleDynamicBoundary(int channel, clocktime_t now);
 
     /**
      * Delivers any validated incoming frame and commits outgoing transmission state for a dynamic slot.

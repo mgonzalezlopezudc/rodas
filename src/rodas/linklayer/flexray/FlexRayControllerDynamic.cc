@@ -15,11 +15,10 @@ int FlexRayController::minislotStart(int index) const
     return cycle->getDynamicStart() + (index - 1) * cycle->minislot;
 }
 
-int FlexRayController::currentMinislot() const
+int FlexRayController::currentMinislot(clocktime_t now) const
 {
     int lo = 1;
     int hi = cycle->minislots + 1;
-    auto now = clock->getClockTime();
     while (lo < hi) {
         int mid = (lo + hi + 1) / 2;
         if (timeAtMacrotick(minislotStart(mid)) <= now)
@@ -40,7 +39,7 @@ void FlexRayController::startDynamicSegment()
     for (int channel = 0; channel < 2; channel++) {
         if (node->channels[channel]) {
             dynamicChannels[channel] = {};
-            startDynamicSlot(channel, 1, cycle->staticSlots + 1);
+            startDynamicSlot(channel, 1, cycle->staticSlots + 1, boundaryTimer->getArrivalClockTime());
         }
     }
 }
@@ -59,7 +58,7 @@ void FlexRayController::endDynamicSegment()
     sharedDynamicTimer = false;
 }
 
-void FlexRayController::startDynamicSlot(int channel, int index, int id)
+void FlexRayController::startDynamicSlot(int channel, int index, int id, clocktime_t now)
 {
     auto& dynamic = dynamicChannels[channel];
     bool blocked = dynamic.blockNext;
@@ -72,10 +71,10 @@ void FlexRayController::startDynamicSlot(int channel, int index, int id)
     if (dynamic.id == 0)
         return;
     // PS10 §§5.3.3–5.3.5: the minislot counter and the slot ID advance independently.
-    if (!blocked && index <= node->latestTx && index < cycle->minislots - cycle->dynamicIdlePhase)
+    if (!sharedDynamicTimer && !blocked && index <= node->latestTx && index < cycle->minislots - cycle->dynamicIdlePhase)
         assembleFrame(channel, dynamic.id);
     if (slots[channel].outgoing != nullptr)
-        scheduleDynamic(channel, DYNAMIC_ACTION, minislotStart(index) + cycle->minislotActionPoint);
+        scheduleDynamic(channel, DYNAMIC_ACTION, minislotStart(index) + cycle->minislotActionPoint, now);
     else if (channelBusy[channel]) {
         // The channel may have become busy before this dynamic slot opened.
         dynamic.occupied = true;
@@ -84,10 +83,10 @@ void FlexRayController::startDynamicSlot(int channel, int index, int id)
         dynamic.idleIndex = index;
     }
     else
-        scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex));
+        scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex), now);
 }
 
-void FlexRayController::scheduleDynamic(int channel, DynamicBoundary boundary, int macrotick)
+void FlexRayController::scheduleDynamic(int channel, DynamicBoundary boundary, int macrotick, clocktime_t now)
 {
     auto timer = dynamicTimers[channel];
     if (timer->isScheduled())
@@ -95,17 +94,17 @@ void FlexRayController::scheduleDynamic(int channel, DynamicBoundary boundary, i
     timer->setKind(boundary);
     if (sharedDynamicTimer && channel == 1)
         return;
-    clock->scheduleClockEventAt(std::max(clock->getClockTime(), timeAtMacrotick(macrotick)), timer);
+    clock->scheduleClockEventAt(std::max(now, timeAtMacrotick(macrotick)), timer);
 }
 
-void FlexRayController::handleDynamicBoundary(int channel)
+void FlexRayController::handleDynamicBoundary(int channel, clocktime_t now)
 {
     auto& dynamic = dynamicChannels[channel];
     switch (dynamicTimers[channel]->getKind()) {
         case DYNAMIC_ACTION: {
             // Figure 3-21 reports DTS start at the end of its first bit.
             int bitsThroughDtsStart = cycle->tssBits + 1 + 10 * B(slots[channel].outgoing->getDataLength()).get() + 3;
-            auto dtsStart = clock->getClockTime() + ClockTime(100 * bitsThroughDtsStart, SIMTIME_NS);
+            auto dtsStart = now + ClockTime(100 * bitsThroughDtsStart, SIMTIME_NS);
             int cutoff = cycle->minislots - cycle->dynamicIdlePhase;
             int stopIndex = dynamic.index + 1;
             while (stopIndex <= cutoff && timeAtMacrotick(minislotStart(stopIndex) + cycle->minislotActionPoint) < dtsStart)
@@ -115,10 +114,10 @@ void FlexRayController::handleDynamicBoundary(int channel)
             transmitFrame(channel, true, stopTime);
             dynamic.transmitting = true;
             if (stopIndex > cutoff)
-                scheduleDynamic(channel, DYNAMIC_CUTOFF, minislotStart(cutoff) + cycle->minislotActionPoint);
+                scheduleDynamic(channel, DYNAMIC_CUTOFF, minislotStart(cutoff) + cycle->minislotActionPoint, now);
             else {
                 dynamic.nextIndex = stopIndex + cycle->dynamicIdlePhase + 1;
-                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex));
+                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex), now);
             }
             break;
         }
@@ -137,14 +136,14 @@ void FlexRayController::handleDynamicBoundary(int channel)
             emit(dynamicSlotSignals[channel], static_cast<long>(dynamic.id));
             dynamic.elementIndex++;
             if (dynamic.id != 0 && dynamic.nextIndex != 0)
-                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex));
+                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex), now);
             break;
         case DYNAMIC_ADVANCE: {
             int id = dynamic.id + (dynamic.skipSlot ? 2 : 1);
             int index = dynamic.nextIndex;
             finishDynamicSlot(channel);
             if (index <= cycle->minislots)
-                startDynamicSlot(channel, index, id);
+                startDynamicSlot(channel, index, id, now);
             break;
         }
         default:
@@ -180,7 +179,8 @@ void FlexRayController::handleDynamicEvent(int channel, FlexRayPhyEvent& event)
     }
     if (dynamic.transmitting)
         return;
-    int index = currentMinislot();
+    auto now = clock->getClockTime();
+    int index = currentMinislot(now);
     auto timer = dynamicTimers[channel];
     bool resyncPending = timer->isScheduled() && timer->getKind() == DYNAMIC_RESYNC;
     switch (event.event) {
@@ -214,7 +214,7 @@ void FlexRayController::handleDynamicEvent(int channel, FlexRayPhyEvent& event)
                      << " on channel " << "AB"[channel] << " at minislot " << index
                      << ", earliest next slot at minislot " << dynamic.nextIndex << endl;
             if (!resyncPending || dynamic.nextIndex == index + 1)
-                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex));
+                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex), now);
             break;
         case FlexRayPhyEvent::IDLE_START:
             dynamic.idleIndex = index;
@@ -230,10 +230,10 @@ void FlexRayController::handleDynamicEvent(int channel, FlexRayPhyEvent& event)
                     dynamic.blockNext = index <= dynamic.elementIndex + 1;
                     dynamic.skipSlot = index == dynamic.elementIndex + 1;
                 }
-                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex));
+                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex), now);
             }
             else if (resyncPending)
-                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex));
+                scheduleDynamic(channel, DYNAMIC_ADVANCE, minislotStart(dynamic.nextIndex), now);
             break;
         case FlexRayPhyEvent::DECODED:
             receiveFrame(channel, event);
