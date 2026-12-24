@@ -278,6 +278,8 @@ class IntersectionProbe : public cSimpleModule, public cListener
                 if (simTime() >= SimTime(0.535)) {
                     if (observation.receivedStates.size() != 2)
                         throw cRuntimeError("Expected older SPATEM before probing the retained phase");
+                    if (speedAdvice && id == "south" && !observation.adviceOutstanding)
+                        throw cRuntimeError("Expected active south advice before expiry");
                     observation.retained.push_back(simTime());
                 }
             }
@@ -289,8 +291,12 @@ class IntersectionProbe : public cSimpleModule, public cListener
     void receiveSignal(cComponent *source, simsignal_t, double value, cObject *) override {
         const auto id = check_and_cast<cModule *>(source)->getParentModule()->par("vehicleId").stdstringValue();
         auto& observation = vehicles[id];
-        if (value >= 0) {
+        if (!std::isfinite(value) || (value <= 0 && value != -1))
+            throw cRuntimeError("Expected a positive speed cap or -1 for release");
+        if (value > 0) {
             ASSERT(observation.phase == 3);
+            if (observation.phase != 3 || (!live && (id != "south" || simTime() < SimTime(0.42))))
+                throw cRuntimeError("Unexpected speed advice outside the red phase");
             observation.cap = value;
             ++observation.advice;
             observation.adviceOutstanding = true;
