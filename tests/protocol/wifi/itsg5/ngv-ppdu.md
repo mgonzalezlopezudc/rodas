@@ -1,14 +1,16 @@
 # Single-stream 10 MHz NGV PPDUs
 
-> **Kind:** reference · **Status:** snapshot 2026-12-06 · **Seal:** none · **Owns:** — · **Stands on:** [ITS-G5 C6](../../../../plan/pending/its-g5.md#c6--ieee80211-model-10-mhz-ngv-ppdus)
+> **Kind:** reference · **Status:** snapshot 2026-12-24 · **Seal:** none · **Owns:** — · **Stands on:** [ITS-G5 C6](../../../../plan/pending/its-g5.md#c6--ieee80211-model-10-mhz-ngv-ppdus)
 
 IEEE Std 802.11-2024 Tables 32-6 and 32-21 define timing and coded bits per symbol. Equation (21-62) gives the initial symbol count, §19.3.11.7.5 determines whether LDPC needs another symbol, and Equation (32-36) inserts a midamble before the next data symbol after each complete interval. Equation (32-8) encodes the resulting duration in L-SIG. ETSI EN 303 797 V2.1.1 §4.3.1 and Table 6 specify the three mandatory 10 MHz modes and the supported periodicities.
 
-| MCS | Midamble period (symbols) | PSDU lengths (B) | Initial data symbols | LDPC extra symbol | PPDU durations (µs) | L-SIG LENGTH |
-| --- | ---: | --- | --- | --- | --- | --- |
-| 0 | 4 | 466, 467 | 144, 145 | No | 1512, 1528 | 549, 555 |
-| 1 | 8 | 466, 467 | 72, 73 | No | 720, 736 | 252, 258 |
-| 3 | 16 | 609, 610 | 47, 48 | Yes | 480, 496 | 162, 168 |
+| MCS | Midamble period (symbols) | MPDU lengths (B) | Filled PSDU lengths (B) | PHY padding (bits) | Initial data symbols | LDPC extra symbol | PPDU durations (µs) | L-SIG LENGTH |
+| --- | ---: | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 4 | 466, 467 | 466, 469 | 0, 2 | 144, 145 | No | 1512, 1528 | 549, 555 |
+| 1 | 8 | 466, 467 | 466, 472 | 0, 4 | 72, 73 | No | 720, 736 | 252, 258 |
+| 3 | 16 | 609, 610 | 609, 622 | 0, 0 | 47, 48 | Yes | 480, 496 | 162, 168 |
+
+For MCS 1 with a 467-byte MAC frame, 73 symbols carry 3,796 bits. Subtract the 16 SERVICE bits and divide by eight. The physical layer service data unit (PSDU) occupies 472 bytes and the PHY adds four bits (§32.3.9.1 and Equations (32-43) and (32-28)). The extended radio models the five extra bytes with zero octets and tracks their count in packet metadata. The receiver can recover the filled length from the SIGNAL fields alone. It uses the metadata to remove the added octets before MAC delivery.
 
 For MCS 3 with 609 bytes, rounding `(8 × 609 + 16) / 104` up gives 47 symbols. The LDPC rate match adds one, and `(48 − 1) / 16` truncated to an integer gives two midambles. The initial fields occupy 80 µs, so this PPDU occupies `80 + 8 × (48 + 2) = 480 µs`. Its L-SIG LENGTH is `3 × ((480 − 40) / 8) − 3 = 162`.
 

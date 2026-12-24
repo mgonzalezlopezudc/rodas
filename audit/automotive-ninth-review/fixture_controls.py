@@ -41,7 +41,7 @@ CONTROLS = {
     "mixed-070": (
         '// A Find is allowed while unavailable.',
         '''if (run == 1 && bytes.size() == 20 && bytes[11] == 1) {
-                bytes[14] = 0x80;
+                bytes[14] = 0x81;
                 Packet response("discarded reply");
                 response.insertAtBack(makeShared<BytesChunk>(bytes));
                 provider->emit(signal, &response);
