@@ -29,6 +29,9 @@ EXTRA_ACK = (
 CONTROLS = {
     "can-036": EXTRA_ACK,
     "can-148": EXTRA_ACK,
+    "can-149": (
+        "222 * recovery.peerAcks", "222 * (recovery.peerAcks == 1 ? 0 : recovery.peerAcks)",
+        "signal=canAckContributor"),
     "flexray-022": (
         "inject(42, 10, Kind::ACCEPTED);\n            inject(42, 10, Kind::EQUAL_SEQUENCE_SUPPRESSED);",
         "inject(42, 10, Kind::EQUAL_SEQUENCE_SUPPRESSED);\n            inject(42, 10, Kind::ACCEPTED);",

@@ -53,7 +53,10 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) {
                 if (!recovering)
                     return false;
-                if (c.event.value != 2 || c.event.time != recovery.lastOccurrence + SimTime(200, SIMTIME_US))
+                // First group after the 17-bit error phase, then one
+                // 111-bit frame per group. Count one ACK per frame.
+                const auto start = busOff + SimTime(34 + 222 * recovery.peerAcks, SIMTIME_US);
+                if (c.event.value != 2 || recovery.lastOccurrence != start || c.event.time != start + SimTime(200, SIMTIME_US))
                     return false;
                 recovery.lastAck = c.event.time;
                 ++recovery.peerAcks;
@@ -114,7 +117,8 @@ Define_ProtocolTestProgram()
                       recovering = false;
                       return tecReset == c.event.time && recReset == c.event.time && latestRec == 0 &&
                              recovery.restart == busOff && recovery.occurrences == 128 &&
-                             recovery.peerAcks == 127 && recovery.lastOccurrence == c.event.time;
+                             recovery.peerAcks == 127 && recovery.lastOccurrence == c.event.time &&
+                             c.event.time == busOff + SimTime(34 + 127 * 222, SIMTIME_US);
                   })
                   .describe("ecuA recovers on the last of 128 modeled recessive sequences")
                   .within(0.03));
