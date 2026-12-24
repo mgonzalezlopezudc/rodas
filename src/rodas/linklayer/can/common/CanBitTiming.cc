@@ -7,6 +7,7 @@
 #include "rodas/linklayer/can/common/CanBitTiming.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 
@@ -27,8 +28,33 @@ void appendBitsMsb(std::vector<uint8_t>& out, uint32_t value, int numBits)
 
 void appendBytesMsb(std::vector<uint8_t>& out, const std::vector<uint8_t>& bytes)
 {
+    size_t start = out.size();
+    out.resize(start + 8 * bytes.size());
+    auto dest = out.data() + start;
     for (uint8_t byte : bytes)
-        appendBitsMsb(out, byte, 8);
+        for (int i = 7; i >= 0; --i)
+            *dest++ = (byte >> i) & 1U;
+}
+
+constexpr uint32_t XL_FCRC_POLYNOMIAL = 0xF4ACFB13U;
+
+// Continue the MSB-first FCRC from the control fields using the original
+// payload bytes. The receiver still checks the individual sampled bits.
+uint32_t extendFcrc32(uint32_t crc, const std::vector<uint8_t>& payload)
+{
+    static constexpr auto table = [] {
+        std::array<uint32_t, 256> entries{};
+        for (uint32_t i = 0; i < entries.size(); ++i) {
+            uint32_t value = i << 24;
+            for (int bit = 0; bit < 8; ++bit)
+                value = (value << 1) ^ ((value >> 31) ? XL_FCRC_POLYNOMIAL : 0);
+            entries[i] = value;
+        }
+        return entries;
+    }();
+    for (uint8_t byte : payload)
+        crc = (crc << 8) ^ table[(crc >> 24) ^ byte];
+    return crc;
 }
 
 uint32_t computeBitwiseCrc(const std::vector<uint8_t>& bits, int width, uint32_t poly, uint32_t init)
@@ -252,7 +278,7 @@ uint16_t CanBitTiming::computePcrc13(const std::vector<uint8_t>& bits)
 uint32_t CanBitTiming::computeFcrc32(const std::vector<uint8_t>& bits)
 {
     // ISO 11898-1:2024 Clauses 6.6.4.4 and 6.6.12.5 specify the CAN XL frame CRC.
-    return computeBitwiseCrc(bits, 32, 0xF4ACFB13U, 0x00000001U);
+    return computeBitwiseCrc(bits, 32, XL_FCRC_POLYNOMIAL, 0x00000001U);
 }
 
 std::vector<uint8_t> CanBitTiming::applyDynamicStuffing(const std::vector<uint8_t>& raw, std::vector<int> *stuffPositions)
@@ -326,13 +352,20 @@ void appendFixedStuffed(std::vector<uint8_t>& out, const std::vector<uint8_t>& r
         out.push_back(static_cast<uint8_t>(1U - out.back()));
         ++fixedStuffBits;
     }
-    for (size_t i = 0; i < raw.size(); ++i) {
-        out.push_back(raw[i] & 1U);
-        if ((i + 1) % period == 0) {
-            out.push_back(static_cast<uint8_t>(1U - (raw[i] & 1U)));
-            ++fixedStuffBits;
-        }
+    // The encoder supplies one byte per bit. Copy each complete group
+    // and insert the complement of its last bit, even for an exact fit.
+    const size_t groups = raw.size() / period;
+    const size_t start = out.size();
+    out.resize(start + raw.size() + groups);
+    auto dest = out.data() + start;
+    auto src = raw.data();
+    for (size_t i = 0; i < groups; ++i) {
+        dest = std::copy_n(src, period, dest);
+        src += period;
+        *dest++ = 1U - src[-1];
     }
+    std::copy_n(src, raw.size() % period, dest);
+    fixedStuffBits += groups;
 }
 
 } // namespace
@@ -423,6 +456,7 @@ CanFrameBitstream CanBitTiming::buildFrameBitstream(const CanFrameHeader& header
         res.dynamicStuffBits = res.dynamicStuffBitsNominal = static_cast<int>(positions.size());
         res.dataPhaseStart = static_cast<int>(res.bits.size());
         std::vector<uint8_t> data;
+        data.reserve(109 + 8 * dataLen); // DL1 through FCRC
         appendBitsMsb(data, header.getSdt(), 8);
         data.push_back(header.getSec() ? 1 : 0);
         appendBitsMsb(data, header.getDlc() & 0x7FFU, 11);
@@ -434,10 +468,10 @@ CanFrameBitstream CanBitTiming::buildFrameBitstream(const CanFrameHeader& header
         appendBitsMsb(data, res.headerCrc, 13);
         appendBitsMsb(data, header.getVcid(), 8);
         appendBitsMsb(data, header.getAf(), 32);
-        appendBytesMsb(data, normalizedPayload);
         std::vector<uint8_t> fcrcInput(arbitration.begin() + 1, arbitration.begin() + 13);
         fcrcInput.insert(fcrcInput.end(), data.begin(), data.end());
-        res.crc = computeFcrc32(fcrcInput);
+        res.crc = extendFcrc32(computeFcrc32(fcrcInput), normalizedPayload);
+        appendBytesMsb(data, normalizedPayload);
         appendBitsMsb(data, res.crc, 32);
         res.bits.insert(res.bits.end(), { 1, 1 }); // DH1, DH2
         data.insert(data.begin(), 0); // DL1 starts the fixed stuffing count
