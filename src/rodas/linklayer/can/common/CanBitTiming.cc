@@ -605,6 +605,7 @@ class FrameSampler
     const std::vector<simtime_t>& bitStarts;
     std::vector<simtime_t> fallingEdges;
     size_t nextEdge = 0;
+    size_t nextBit = 0;
     simtime_t gridStart = SIMTIME_ZERO;
     simtime_t lastSample = SIMTIME_ZERO;
     uint8_t lastLevel = 0; // SOF already hard-synchronized the receiver
@@ -619,6 +620,8 @@ class FrameSampler
         const std::function<void(int, int, int, simtime_t)>& observer) :
         levels(levels), bitStarts(bitStarts), observer(observer)
     {
+        samples.reserve(levels.size());
+        bitEnds.reserve(levels.size());
         for (size_t i = 1; i < levels.size(); ++i)
             if (levels[i - 1] == 1 && levels[i] == 0)
                 fallingEdges.push_back(bitStarts[i]);
@@ -647,8 +650,13 @@ class FrameSampler
             }
         }
 
-        const auto after = std::upper_bound(bitStarts.begin(), bitStarts.end(), sample);
-        lastLevel = after == bitStarts.end() ? 1 : levels[after - bitStarts.begin() - 1];
+        // Keep the first boundary strictly after the sample. A sample on a
+        // boundary sees the new bit, including recessive idle after the frame.
+        while (nextBit > 0 && bitStarts[nextBit - 1] > sample)
+            --nextBit;
+        while (nextBit < bitStarts.size() && bitStarts[nextBit] <= sample)
+            ++nextBit;
+        lastLevel = nextBit == bitStarts.size() ? 1 : levels[nextBit - 1];
         lastSample = sample;
         if (observer)
             observer(samples.size(), lastLevel, appliedCorrection, sample);
@@ -701,6 +709,7 @@ CanSampledReception CanBitTiming::sampleFrame(const CanFrameHeader& header, cons
         levels.push_back(1); // CRC delimiter
     levels.insert(levels.end(), {1, 1, 1}); // ACK, ACK delimiter and first EOF bit
     std::vector<simtime_t> bitStarts;
+    bitStarts.reserve(levels.size() + 1);
     for (size_t i = 0; i <= levels.size(); ++i)
         bitStarts.push_back(computeBitOffsetTime(bitstream, i, transmitNominalBitrate, transmitDataBitrate,
             fdSwitch, transmitNominalSamplePoint, transmitFdDataSamplePoint));
