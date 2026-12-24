@@ -38,7 +38,15 @@ Define_ProtocolTestProgram()
     static simtime_t tTxFd = SIMTIME_ZERO;
 
     return ProtocolTest("iso11898_classic_form_error")
-        .meanwhile(atLeastTimes(1, on("ecuB.can[0].phy").signal("observedFormError")
+        // Check the bus phase independently of the PHY notification. The
+        // active flag and delimiter occupy 14 nominal bits after the FDF.
+        .meanwhile(exactlyTimes(1, on("bus").signal("canBusErrorTime").within(0.01)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canBusErrorTime")
+            .filterEvent([](const MatchContext& c) {
+                return SimTime(c.event.value) == SimTime(28, SIMTIME_US) &&
+                    c.event.time - SimTime(c.event.value) == tTxFd + SimTime(30, SIMTIME_US);
+            }).within(0.01)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedFormError")
             .filterEvent([](const MatchContext& c) {
                 return tTxFd != SIMTIME_ZERO && c.event.time - tTxFd == SimTime(30, SIMTIME_US);
             }).within(0.01)))

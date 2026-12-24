@@ -1,15 +1,20 @@
 %description:
 
 INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
-1. ecuA (injectedErrorType="crc") aborts at the start of EOF (202 us).
-2. ecuB (injectedErrorType="ack") aborts at the end of the ACK slot (200 us).
+1. On the main bus ecuA (injectedErrorType="crc") aborts at the start of EOF (202 us).
+2. On the main bus ecuB (injectedErrorType="ack") aborts at the end of the ACK slot (200 us).
+   Three separate links check a corrupted Classical CRC, a late ACK,
+   and a clean control with the same stuffed frame.
 3. Under faultModel="ber" (BER = 5e-4), 0 B CBFF frames (44 bits) suffer low loss
    while 2048 B CAN XL frames (~18180 bits) suffer near-100% loss.
+   The same XL sender also sends 50 one-byte frames. A good-state peer
+   sends a clean 2048-byte control.
 4. Under faultModel="burst" (Gilbert-Elliott), 20 attempts cause multiple counter
    changes. A control that cannot leave the good state sends three clean frames.
    These finite observations do not establish the burst error correlation.
-5. A changed XL SDT bit causes a receive-side PCRC error and no delivery.
-6. A dominant final EOF bit permits the first delivery, causes a transmit
+5. Changing the SDT MSB without updating the checksums causes a PCRC
+   error indication from the bus. A recomputed preface succeeds.
+6. The model marker for dominant final EOF permits delivery, causes a transmit
    retry and results in a second delivery of the same frame.
 
 %includes:
@@ -18,7 +23,7 @@ INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "rodas/physicallayer/wired/can/CanPhy.h"
 #include "rodas/physicallayer/wired/can/CanBus.h"
-#include "rodas/linklayer/can/common/CanBitTiming.h"
+#include "../../CanObservedPhy.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
@@ -38,17 +43,40 @@ class FaultWireObserver : public CanBus {
             auto header = packet->peekAtFront<CanFrameHeader>();
             if (header->getCanId() == 0x556)
                 emit(registerSignal("observedFinalEofInjection"), signal->getDominantFinalEofBit() ? 1L : 0L);
-            if (header->getCanId() == 0x555) {
-                auto payload = packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(header->getPayloadLength()));
-                auto expected = CanBitTiming::buildFrameBitstream(*header, payload->getBytes(), true);
-                int differences = 0;
-                int position = -1;
-                if (signal->getWireBitsArraySize() == expected.bits.size()) {
-                    for (size_t i = 0; i < expected.bits.size(); ++i)
-                        if (signal->getWireBits(i) != expected.bits[i]) { ++differences; position = i; }
-                    if (differences == 1 && position == expected.dataPhaseStart + 3)
-                        emit(registerSignal("observedSdtCorruption"), 1L);
-                }
+            if (header->getCanId() == 0x555 && header->getFrameFormat() == CAN_CBFF) {
+                // For 0x555 and eight 0x55 bytes the CRC-15 ends at wire
+                // bit 98 after one stuff bit. Flip its last bit without
+                // setting a fault label. The two other links stay clean.
+                if (signal->getWireBitsArraySize() != 99 || signal->getWireBits(98) != 0)
+                    throw cRuntimeError("Unexpected Classical CRC layout");
+                if (!strcmp(getParentModule()->getName(), "badCrc"))
+                    signal->setWireBits(98, 1);
+            }
+            if (header->getCanId() == 0x555 && header->getFrameFormat() == CAN_XL) {
+                // ISO 11898-1:2024 6.6.12.3 and 6.6.12.5. Priority 0x555,
+                // RRS=0, one 0xaa byte. No dynamic stuff. Eighteen nominal
+                // bits then DH1, DH2 and DL1 put the SDT MSB at index 21.
+                // PCRC/FCRC pairs for SDT 0 and 128 before fixed stuffing
+                // are 0x0f2d/0xc68555c7 and 0x0a49/0xd5494ad5.
+                const bool stale = header->getSdt() == 0;
+                std::string expected = stale ?
+                    "01010101010100110111000000000010000000000100010111101010110100010000000000100000"
+                    "000001000000000010000000101001010110001110100001011010101011010001111100" :
+                    "01010101010100110111010000000010000000000100010101001100100100010000000000100000"
+                    "000001000000000010000000101001010110101101010010011010010101010101011100";
+                if (stale)
+                    expected[21] = '1';
+                if (signal->getWireBitsArraySize() != expected.size())
+                    throw cRuntimeError("Unexpected SDT wire length");
+                for (size_t i = 0; i < expected.size(); ++i)
+                    if (signal->getWireBits(i) != expected[i] - '0')
+                        throw cRuntimeError("Unexpected SDT wire bit %d", int(i));
+                // Remove the injection metadata so only wire contents can
+                // explain the different bus validation outcomes.
+                signal->setErrorType(CAN_ERR_NONE);
+                signal->setBitErrorInjected(false);
+                signal->setErrorBitPosition(-1);
+                emit(registerSignal("observedSdtCorruption"), stale ? 1L : 0L);
             }
         }
         CanBus::handleMessage(msg);
@@ -60,7 +88,9 @@ class FaultReceiverObserver : public CanPhy {
     void handleMessage(cMessage *msg) override {
         if (msg->arrivedOn("phys$i")) {
             auto signal = check_and_cast<CanSignal *>(msg);
-            if (signal->getSignalType() == CAN_SIG_ERROR_FRAME && signal->isErrorDetector() &&
+            if (signal->getSignalType() == CAN_SIG_OVERLOAD_FRAME)
+                emit(registerSignal("observedOverload"), 1L);
+            if (signal->getSignalType() == CAN_SIG_ERROR_FRAME && signal->isErrorDetector() && signal->getActiveErrorFlag() &&
                 signal->getErrorType() == CAN_ERR_PCRC)
                 emit(registerSignal("observedPcrcError"), 1L);
         }
@@ -79,8 +109,103 @@ Define_ProtocolTestProgram()
     static int shortAttempts = 0;
     static std::set<long> shortFrames;
     static std::set<long> xlRequests, xlFrames;
-    static std::set<long> xlDeliveries;
+    static std::set<long> xlDeliveries, smallTrees, smallDeliveries, cleanTrees, cleanDeliveries;
+    static long eofTree = -1;
+    auto oneByte = [](const MatchContext& c) {
+        auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+        return h->getCanId() == 0x556 && h->getFrameFormat() == CAN_XL && h->getPayloadLength() == 1 &&
+            c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(1))->getByte(0) == 0xaa;
+    };
+    auto atNs = [](int ns) {
+        return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
+    };
     return ProtocolTest("iso11898_fault_injection")
+        // The serialized bid stops at FCP. The trailer fault is metadata.
+        // Observe its two different consequences at the end of EOF.
+        .meanwhile(exactlyTimes(1, on("ecuEof.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_BIT)
+            .filterEvent(atNs(430075400)).within(0.45)))
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].phy").signal("observedOverload")
+            .filterEvent(atNs(430075400)).within(0.45)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canBusOverloadTime").filterValue(28e-6)
+            .filterEvent(atNs(430103400)).within(0.45)))
+        // A 99-bit stuffed prefix plus CRC delimiter puts ACK at
+        // 200 us. Check the actual error phase (6 flag + 8 delimiter bits)
+        // independently of the transmitter and receiver indications.
+        .meanwhile(exactlyTimes(1, on("badCrc.bus").signal("canWireValidationError").filterValue(CAN_ERR_CRC).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_CRC)
+            .filterEvent(atNs(1204000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badCrc.receiver.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1)
+            .filterEvent(atNs(1204000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badCrc.bus").signal("canBusErrorTime").filterValue(28e-6)
+            .filterEvent(atNs(1232000)).within(0.003)))
+        .meanwhile(never(on("badCrc.receiver.can[0].mac").signal("packetReceivedFromLower").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("lateAck.bus").signal("canAckSample").filterValue(0)
+            .filterEvent(atNs(1201500)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("lateAck.sender.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ACK_ERROR)
+            .filterEvent(atNs(1202000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("lateAck.sender.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1)
+            .filterEvent(atNs(1202000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("lateAck.bus").signal("canBusErrorTime").filterValue(28e-6)
+            .filterEvent(atNs(1230000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("clean.bus").signal("canAckSample").filterValue(1)
+            .filterEvent(atNs(1201500)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("clean.sender.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent(atNs(1218000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canWireValidationError").filterValue(CAN_ERR_PCRC)
+            .filterEvent(atNs(410000000)).within(0.43)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("observedSdtCorruption").filterValue(0)
+            .filterEvent(atNs(420000000)).within(0.43)))
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                return c.event.time == SimTime(420073400, SIMTIME_NS) && h->getCanId() == 0x555 && h->getSdt() == 128;
+            }).within(0.43)))
+        .meanwhile(exactlyTimes(1, on("ecuEof.app[0]").signal("packetSent")
+            .filterEvent([](const MatchContext& c) {
+                eofTree = c.event.treeId;
+                return c.event.time == SimTime(430, SIMTIME_MS) && c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>{0xaa};
+            }).within(0.45)))
+        .meanwhile(exactlyTimes(2, on("ecuEof.can[0].mac").signal("packetSentToLower")
+            .filterEvent([oneByte](const MatchContext& c) { return eofTree == c.event.treeId && oneByte(c); }).within(0.45)))
+        .meanwhile(exactlyTimes(2, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.treeId == eofTree || c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x556;
+            }).within(0.45)))
+        .meanwhile(exactlyTimes(2, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([oneByte](const MatchContext& c) { return c.event.treeId == eofTree && oneByte(c); }).within(0.45)))
+        .meanwhile(exactlyTimes(1, on("ecuEof.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([](const MatchContext& c) { return c.event.value == eofTree && c.event.time == SimTime(430184800, SIMTIME_NS); }).within(0.45)))
+        .meanwhile(exactlyTimes(3, on("ecuF.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(390 + 3 * cleanTrees.size(), SIMTIME_MS) &&
+                    c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x303 && cleanTrees.insert(c.event.treeId).second;
+            }).within(0.405)))
+        .meanwhile(exactlyTimes(3, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                return h->getCanId() == 0x303 && cleanTrees.count(c.event.treeId) && h->getPayloadLength() == 8 &&
+                    c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(8))->getBytes() == std::vector<uint8_t>(8, 0xaa) &&
+                    cleanDeliveries.insert(c.event.treeId).second;
+            }).within(0.405)))
+        // A full-size control without BER and 50 smaller XL releases
+        // with the same BER on D distinguish length from format.
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                return h->getCanId() == 0x305 && h->getFrameFormat() == CAN_XL && h->getPayloadLength() == 2048 &&
+                    c.event.packet->getDataLength() == h->getChunkLength() + B(2048);
+            }).within(0.45)))
+        .meanwhile(exactlyTimes(50, on("ecuD.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                return h->getCanId() == 0x304 && h->getFrameFormat() == CAN_XL && h->getPayloadLength() == 1 &&
+                    c.event.time == SimTime(450 + smallTrees.size(), SIMTIME_MS) && smallTrees.insert(c.event.treeId).second;
+            }).within(0.4999)))
+        .meanwhile(atLeastTimes(35, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return smallTrees.count(c.event.treeId) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x304 &&
+                    smallDeliveries.insert(c.event.treeId).second;
+            }).within(0.4999)))
         .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower").within(0.35)))
         .meanwhile(exactlyTimes(50, on("ecuC.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
@@ -103,9 +228,9 @@ Define_ProtocolTestProgram()
                 ++eofAttempts;
                 return true;
             }).within(0.45)))
-        .meanwhile(atLeastTimes(1, on("rxSink.can[0].phy").signal("observedPcrcError")
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].phy").signal("observedPcrcError")
             .filterEvent([](const MatchContext& c) {
-                return c.event.time >= SimTime(410, SIMTIME_MS) && c.event.time < SimTime(411, SIMTIME_MS);
+                return c.event.time == SimTime(410040300, SIMTIME_NS);
             }).within(0.42)))
         .meanwhile(exactlyTimes(20, on("ecuE.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
@@ -134,14 +259,24 @@ Define_ProtocolTestProgram()
         // so the never guard rejects them, including during queue drain.
         .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
-                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                if (h->getCanId() == 0x300)
-                    return h->getFrameFormat() != CAN_CBFF || h->getPayloadLength() != 0 ||
-                        !shortFrames.erase(c.event.treeId);
-                if (h->getCanId() == 0x301)
-                    return h->getFrameFormat() != CAN_XL || h->getPayloadLength() != 2048 ||
-                        !xlFrames.count(c.event.treeId) || !xlDeliveries.insert(c.event.treeId).second;
-                return false;
+                // Classify by attempted tree even when the received ID or
+                // header is damaged. An exception here must match never.
+                try {
+                    const bool shortFrame = shortFrames.count(c.event.treeId);
+                    const bool xl = xlFrames.count(c.event.treeId);
+                    auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                    if (shortFrame || h->getCanId() == 0x300)
+                        return h->getCanId() != 0x300 || h->getFrameFormat() != CAN_CBFF || h->getPayloadLength() != 0 ||
+                            c.event.packet->getDataLength() != h->getChunkLength() || !shortFrames.erase(c.event.treeId);
+                    if (xl || h->getCanId() == 0x301)
+                        return h->getCanId() != 0x301 || h->getFrameFormat() != CAN_XL || h->getPayloadLength() != 2048 ||
+                            c.event.packet->getDataLength() != h->getChunkLength() + B(2048) ||
+                            !xl || !xlDeliveries.insert(c.event.treeId).second;
+                    return false;
+                }
+                catch (const std::exception&) {
+                    return true;
+                }
             }).describe("malformed, duplicate or unknown BER delivery").within(0.45)))
         .meanwhile(atMostTimes(5, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
@@ -150,7 +285,7 @@ Define_ProtocolTestProgram()
         .meanwhile(never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x555;
-            }).within(0.43)))
+            }).within(0.419)))
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
                       tTxA = c.event.time;
@@ -162,7 +297,7 @@ Define_ProtocolTestProgram()
                       double dt = (c.event.time - tTxA).dbl();
                       return c.event.value == 8 && std::fabs(dt - 202e-6) < 1e-9;
                   })
-                  .describe("CRC error flag starts at EOF (202 us)")
+                  .describe("CRC injection increments TEC at EOF (202 us)")
                   .within(0.005))
         .once(on("ecuB.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
@@ -175,7 +310,7 @@ Define_ProtocolTestProgram()
                       double dt = (c.event.time - tTxB).dbl();
                       return c.event.value == 8 && std::fabs(dt - 200e-6) < 1e-9;
                   })
-                  .describe("ACK error flag starts after the ACK slot (200 us)")
+                  .describe("ACK injection increments TEC after the ACK slot (200 us)")
                   .within(0.01))
         // 3. BER scaling: 0B CBFF succeeds >= 40/50 times (t=10..160ms), 2048B XL fails >= 45/50 times (t=170..320ms)
         .atLeastTimes(40, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
@@ -196,7 +331,7 @@ Define_ProtocolTestProgram()
                   .within(0.12))
         .once(on("ecuPcrc.can[0].mac").signal("canTecChanged")
                   .filterValue(8)
-                  .describe("receiver PCRC validation aborts the XL frame")
+                  .describe("bus PCRC validation aborts the XL frame")
                   .within(0.42))
         .never(on("rxSink.can[0].mac").signal("packetReceivedFromLower")
                    .filterEvent([](const MatchContext& c) {
@@ -240,6 +375,7 @@ simple FaultReceiverObserver extends CanPhy
 {
     parameters:
         @class(FaultReceiverObserver);
+        @signal[observedOverload](type=long);
         @signal[observedPcrcError](type=long);
 }
 
@@ -251,10 +387,24 @@ simple FaultWireObserver extends CanBus
         @signal[observedSdtCorruption](type=long);
 }
 
+module FaultTimingLink
+{
+    submodules:
+        bus: FaultWireObserver;
+        sender: CanNode;
+        receiver: CanNode;
+    connections:
+        sender.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
 network CanFaultInjectionNet
 {
     submodules:
         protocolTester: RodasProtocolTester;
+        clean: FaultTimingLink;
+        lateAck: FaultTimingLink;
+        badCrc: FaultTimingLink;
         bus: FaultWireObserver { @display("p=300,250"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=200,100"); }
@@ -284,9 +434,24 @@ network = CanFaultInjectionNet
 sim-time-limit = 0.5s
 seed-set = 1
 
+*.*.bus.enableAckTiming = true
+*.lateAck.bus.nodePositions = "0, 151"
+*.*.bus.nodePositions = "0, 0"
+*.*.*.can[0].phy.typename = "CanObservedPhy"
+*.*.sender.can[0].mac.oneShotMode = true
+*.*.sender.numApps = 1
+*.*.sender.app[0].canId = 0x555
+*.*.sender.app[0].payloadLength = 8B
+*.*.sender.app[0].fillByte = 0x55
+*.*.sender.app[0].startTime = 1ms
+*.*.sender.app[0].sendCount = 1
+*.*.receiver.numApps = 1
+*.*.receiver.app[0].sendCount = 0
+
 *.bus.nominalBitrate = 500kbps
 *.ecu*.can[0].bitrate = 500kbps
 *.ecu*.can[0].phy.xlDataBitrate = 10Mbps
+*.ecuEof.can[0].phy.typename = "CanObservedPhy"
 *.ecuEof.can[0].mac.retransmissionLimit = 1
 *.ecuEof.can[0].mac.oneShotMode = false
 *.ecu*.can[0].mac.oneShotMode = true
@@ -329,7 +494,14 @@ seed-set = 1
 *.ecuD.can[0].phy.faultModel = "ber"
 *.ecuD.can[0].phy.nominalBitErrorRate = 5e-4
 *.ecuD.can[0].phy.dataBitErrorRate = 5e-4
-*.ecuD.numApps = 1
+*.ecuD.numApps = 2
+*.ecuD.app[1].receiveEnabled = false
+*.ecuD.app[1].frameFormat = "xl"
+*.ecuD.app[1].canId = 0x304
+*.ecuD.app[1].payloadLength = 1B
+*.ecuD.app[1].startTime = 450ms
+*.ecuD.app[1].sendInterval = 1ms
+*.ecuD.app[1].sendCount = 50
 *.ecuD.app[0].frameFormat = "xl"
 *.ecuD.app[0].canId = 0x301
 *.ecuD.app[0].payloadLength = 2048B
@@ -354,7 +526,13 @@ seed-set = 1
 *.ecuF.can[0].phy.faultModel = "burst"
 *.ecuF.can[0].phy.burstGoodToBadProb = 0
 *.ecuF.can[0].phy.burstBadBitErrorRate = 0.5
-*.ecuF.numApps = 1
+*.ecuF.numApps = 2
+*.ecuF.app[1].receiveEnabled = false
+*.ecuF.app[1].frameFormat = "xl"
+*.ecuF.app[1].canId = 0x305
+*.ecuF.app[1].payloadLength = 2048B
+*.ecuF.app[1].startTime = 440ms
+*.ecuF.app[1].sendCount = 1
 *.ecuF.app[0].canId = 0x303
 *.ecuF.app[0].payloadLength = 8B
 *.ecuF.app[0].startTime = 390ms
@@ -363,7 +541,14 @@ seed-set = 1
 
 *.ecuPcrc.can[0].phy.errorFrameSchedule = "1"
 *.ecuPcrc.can[0].phy.injectedErrorType = "pcrc"
-*.ecuPcrc.numApps = 1
+*.ecuPcrc.numApps = 2
+*.ecuPcrc.app[1].receiveEnabled = false
+*.ecuPcrc.app[1].frameFormat = "xl"
+*.ecuPcrc.app[1].canId = 0x555
+*.ecuPcrc.app[1].sdt = 128
+*.ecuPcrc.app[1].payloadLength = 1B
+*.ecuPcrc.app[1].startTime = 420ms
+*.ecuPcrc.app[1].sendCount = 1
 *.ecuPcrc.app[0].frameFormat = "xl"
 *.ecuPcrc.app[0].canId = 0x555
 *.ecuPcrc.app[0].payloadLength = 1B

@@ -45,6 +45,72 @@ Define_ProtocolTestProgram()
         return on(mac).signal("canPayloadBytesSent").filterValue(length);
     };
     return ProtocolTest("iso11898_data_phase_sampling")
+        .meanwhile(never(on("xlFar.bus").signal("canReceiverSample")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                int i = index++;
+                return i < 18 && (i >= (int)xlWireBits.size() || (int(c.event.value) & 1) != xlWireBits[i]);
+            }).within(0.009)))
+        .meanwhile(never(on("fdFar.bus").signal("canReceiverSample")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                int i = index++;
+                return i < 17 && (i >= (int)fdWireBits.size() || (int(c.event.value) & 1) != fdWireBits[i]);
+            }).within(0.009)))
+        // Selected local samples on the two successful links. Values include
+        // resynchronization and 1 ps rounding per time quantum. Port 1 reports
+        // dominant as 2, recessive as 3. FEFF switches at BRS (36), then
+        // samples the CRC delimiter (133) after 96 data bits.
+        .meanwhile(exactlyTimes(134, on("fdClose.bus").signal("canReceiverSampleTime").within(0.009)))
+        .meanwhile(exactlyTimes(134, on("fdClose.bus").signal("canReceiverSample").within(0.009)))
+        .meanwhile(exactlyTimes(5, on("fdClose.bus").signal("canReceiverSampleTime")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                const int i = index++;
+                if (i == 35) return SimTime(c.event.value) == SimTime(71500000, SIMTIME_PS);
+                if (i == 36) return SimTime(c.event.value) == SimTime(73500000, SIMTIME_PS);
+                if (i == 37) return SimTime(c.event.value) == SimTime(73971105, SIMTIME_PS);
+                if (i == 132) return SimTime(c.event.value) == SimTime(121489896, SIMTIME_PS);
+                if (i == 133) return SimTime(c.event.value) == SimTime(121992408, SIMTIME_PS);
+                return false;
+            }).within(0.009)))
+        .meanwhile(exactlyTimes(5, on("fdClose.bus").signal("canReceiverSample")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                const int i = index++;
+                if (i == 35) return c.event.value == 2;
+                if (i == 36) return c.event.value == 3;
+                if (i == 37) return c.event.value == 2;
+                if (i == 132) return c.event.value == 3;
+                if (i == 133) return c.event.value == 3;
+                return false;
+            }).within(0.009)))
+        // The shifted XL clock sees a single DH before DL1. After FCP0 it
+        // samples DAH, AH1, AL1 and AH2 with nominal quanta.
+        .meanwhile(exactlyTimes(217, on("xlClose.bus").signal("canReceiverSampleTime").within(0.009)))
+        .meanwhile(exactlyTimes(217, on("xlClose.bus").signal("canReceiverSample").within(0.009)))
+        .meanwhile(exactlyTimes(8, on("xlClose.bus").signal("canReceiverSampleTime")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                const int i = index++;
+                if (i == 17) return SimTime(c.event.value) == SimTime(35553750, SIMTIME_PS);
+                if (i == 18) return SimTime(c.event.value) == SimTime(36127006, SIMTIME_PS);
+                if (i == 19) return SimTime(c.event.value) == SimTime(36275518, SIMTIME_PS);
+                if (i == 212) return SimTime(c.event.value) == SimTime(55575890, SIMTIME_PS);
+                if (i == 213) return SimTime(c.event.value) == SimTime(57097642, SIMTIME_PS);
+                if (i == 214) return SimTime(c.event.value) == SimTime(59093642, SIMTIME_PS);
+                if (i == 215) return SimTime(c.event.value) == SimTime(61214392, SIMTIME_PS);
+                if (i == 216) return SimTime(c.event.value) == SimTime(63210392, SIMTIME_PS);
+                return false;
+            }).within(0.009)))
+        .meanwhile(exactlyTimes(8, on("xlClose.bus").signal("canReceiverSample")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                const int i = index++;
+                if (i == 17) return c.event.value == 3;
+                if (i == 18) return c.event.value == 3;
+                if (i == 19) return c.event.value == 2;
+                if (i == 212) return c.event.value == 2;
+                if (i == 213) return c.event.value == 3;
+                if (i == 214) return c.event.value == 3;
+                if (i == 215) return c.event.value == 2;
+                if (i == 216) return c.event.value == 3;
+                return false;
+            }).within(0.009)))
         // Match fdFar in every frame field and vary only the receiver data clock.
         .meanwhile(exactlyTimes(1, reception("fdMatched.receiver.can[0].mac").within(0.009)))
         .meanwhile(exactlyTimes(1, completion("fdMatched.sender.can[0].mac", 8).within(0.009)))
@@ -55,9 +121,7 @@ Define_ProtocolTestProgram()
                 if (i >= (int)fdWireBits.size() || i > 26)
                     return false;
                 bool mismatch = (int(c.event.value) & 1) != fdWireBits[i];
-                if (mismatch && i < 17)
-                    throw cRuntimeError("Mismatched FD bit before the data phase");
-                return mismatch;
+                return mismatch && i >= 17;
             }).within(0.009)))
         .meanwhile(atLeastTimes(1, on("xlFar.bus").signal("canReceiverSample")
             .filterEvent([index = 0](const MatchContext& c) mutable {
@@ -65,9 +129,7 @@ Define_ProtocolTestProgram()
                 if (i >= (int)xlWireBits.size() || i > 18)
                     return false;
                 bool mismatch = (int(c.event.value) & 1) != xlWireBits[i];
-                if (mismatch && i < 18)
-                    throw cRuntimeError("Mismatched XL bit before the data phase");
-                return mismatch;
+                return mismatch && i >= 18;
             }).within(0.009)))
         // Sample callbacks are emitted in bit order during receiver analysis.
         .meanwhile(exactlyTimes(3, on("fdFar.bus").signal("canReceiverSampleTime")

@@ -7,7 +7,10 @@ suppresses a local transmit request. With error signalling disabled
 the error counters, and a later valid XL frame is delivered at the ACK
 boundary. Two FD receivers exercise both configured reactions to XL
 (6.6.11.3 and 6.6.17.2). A bus-off controller (6.6.7.5 and 8.1.4.4)
-stays silent until an explicit restart and 128 idle sequences.
+stays silent until an explicit restart and 128 idle sequences. In run 1 a
+one-shot peer transmission interrupts the fifth sequence.
+
+%extraargs: -r 0..1
 
 %includes:
 #include "../../CanTestChecks.h"
@@ -23,17 +26,69 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 
+class ManualRecoveryPhy : public CanObservedPhy
+{
+    void handleMessage(cMessage *msg) override {
+        using namespace inet::physicallayer;
+        auto signal = dynamic_cast<CanSignal *>(msg);
+        if (signal && msg->arrivedOn("phys$i") && signal->getSignalType() == CAN_SIG_RECESSIVE_SEQ)
+            emit(registerSignal("observedIdleGroup"), long(signal->getRecessiveOccurrences()));
+        CanObservedPhy::handleMessage(msg);
+    }
+};
+Define_Module(ManualRecoveryPhy);
+
 Define_ProtocolTestProgram()
 {
     // At 500 kbit/s / 10 Mbit/s, the one-byte XL frame has 23 nominal
     // bit times and 134 data bit times up to the end of the ACK slot.
     static const simtime_t xlAckOffset = SimTime(59400, SIMTIME_NS);
     // At 500 kbit/s, 128 sequences of 11 recessive bits take 2816 us.
-    static const simtime_t manualRecoveryTime = SimTime(25, SIMTIME_MS) + SimTime(2816, SIMTIME_US);
+    // In the interrupted run there are four whole groups in the first
+    // 100 us. The fifth starts after 200 us to the missing ACK and 12 us
+    // of active error flag. The final 124 groups take another 2728 us.
+    const bool interrupted = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    const auto manualRecoveryTime = SimTime(interrupted ? 28040 : 27816, SIMTIME_US);
 
-    static bool manualBusOff = false;
-    static simtime_t fdExceptionEntry = SIMTIME_ZERO;
+    static bool manualBusOff;
+    manualBusOff = false;
+    static long goodTree;
+    goodTree = -1;
+    static simtime_t fdExceptionEntry;
+    fdExceptionEntry = SIMTIME_ZERO;
     return ProtocolTest("iso11898_controller_modes")
+        .meanwhile(exactlyTimes(128, on("manualRestart.sender.can[0].phy").signal("observedIdleGroup").within(0.032)))
+        .meanwhile(exactlyTimes(128, on("manualRestart.sender.can[0].phy").signal("observedIdleGroup")
+            .filterEvent([interrupted, group = 0](const MatchContext& c) mutable {
+                ++group;
+                int us = interrupted && group > 4 ? 25312 + (group - 4) * 22 : 25000 + group * 22;
+                return c.event.value == 1 && c.event.time == SimTime(us, SIMTIME_US);
+            }).within(0.032)))
+        .meanwhile(exactlyTimes(interrupted ? 1 : 0, on("manualRestart.receiver.can[0].phy").signal("observedTxError")
+            .filterValue(inet::physicallayer::CAN_SIG_ACK_ERROR)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(25300, SIMTIME_US); }).within(0.029)))
+        .meanwhile(exactlyTimes(1, on("xlOnly.sender.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                if (c.event.time != SimTime(7, SIMTIME_MS) || c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() != 0x555)
+                    return false;
+                goodTree = c.event.treeId;
+                return true;
+            }).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("xlOnly.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.009)))
+        .meanwhile(exactlyTimes(1, on("xlOnly.sender.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.value == goodTree && c.event.time == SimTime(7, SIMTIME_MS) + xlAckOffset + SimTime(16, SIMTIME_US);
+            }).within(0.009)))
+        // Integration is reported at bid processing. Count only the post-startup
+        // events. The FD sender drives six dominant error bits before recovery.
+        .meanwhile(exactlyTimes(2, on("xlOnly.bus").signal("canProtocolException")
+            .filterEvent([](const MatchContext& c) { return c.event.time > SimTime(1, SIMTIME_MS); }).within(0.009)))
+        .meanwhile(exactlyTimes(2, on("fdException.bus").signal("canProtocolException")
+            .filterEvent([](const MatchContext& c) { return c.event.time > SimTime(1, SIMTIME_MS); }).within(0.010)))
+        .meanwhile(never(on("fdException.bus").signal("canAckContributor").within(0.010)))
+        .meanwhile(exactlyTimes(1, on("fdException.sender.can[0].phy").signal("observedTxError")
+            .filterValue(inet::physicallayer::CAN_SIG_ACK_ERROR)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(8, SIMTIME_MS) + xlAckOffset; }).within(0.010)))
         .meanwhile(exactlyTimes(1, on("restricted.bus").signal("canAckContributor").filterValue(1).within(0.004)))
         .meanwhile(exactlyTimes(1, on("xlOnly.bus").signal("canWireValidationError").filterValue(CAN_ERR_PCRC)
             .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(5, SIMTIME_MS) && c.event.time < SimTime(7, SIMTIME_MS); }).within(0.009)))
@@ -41,11 +96,11 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(5, SIMTIME_MS) && c.event.time < SimTime(7, SIMTIME_MS); }).within(0.009)))
         // Port 1 enters and then leaves integration following the invalid preface.
         .meanwhile(exactlyTimes(1, on("xlOnly.bus").signal("canProtocolException").filterValue(3)
-            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(5, SIMTIME_MS) && c.event.time < SimTime(7, SIMTIME_MS); }).within(0.009)))
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5, SIMTIME_MS); }).within(0.009)))
         .meanwhile(exactlyTimes(1, on("xlOnly.bus").signal("canProtocolException").filterValue(2)
-            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(5, SIMTIME_MS) && c.event.time < SimTime(7, SIMTIME_MS); }).within(0.009)))
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5, SIMTIME_MS) + xlAckOffset + SimTime(22, SIMTIME_US); }).within(0.009)))
         .meanwhile(exactlyTimes(1, on("xlOnly.bus").signal("canAckContributor").filterValue(1)
-            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(7, SIMTIME_MS) && c.event.time < SimTime(9, SIMTIME_MS); }).within(0.009)))
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(7, SIMTIME_MS) + xlAckOffset; }).within(0.009)))
         .meanwhile(never(on("restricted.receiver.can[0].mac").signal("packetSentToLower").within(0.004)))
         .meanwhile(never(on("restricted.receiver.can[0].mac").signal("canRecChanged").within(0.004)))
         .meanwhile(never(on("xlOnly.sender.can[0].mac").signal("canTecChanged").within(0.009)))
@@ -57,15 +112,16 @@ Define_ProtocolTestProgram()
                             .describe("the bad preface never reaches the receiver")
                             .within(0.009)))
         .meanwhile(exactlyTimes(1, on("xlOnly.sender.can[0].mac").signal("canPayloadBytesSent")
+                                       .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(7075400, SIMTIME_NS); })
                                        .describe("only the uncorrupted XL frame completes")
                                        .within(0.009)))
         .meanwhile(exactlyTimes(1, on("fdException.bus").signal("canProtocolException").filterValue(3)
-            .filterEvent([](const MatchContext& c) { if (c.event.time < SimTime(8, SIMTIME_MS) || c.event.time > SimTime(8032, SIMTIME_US))
+            .filterEvent([](const MatchContext& c) { if (c.event.time != SimTime(8, SIMTIME_MS))
                     return false;
                 fdExceptionEntry = c.event.time;
                 return true; }).within(0.015)))
         .meanwhile(exactlyTimes(1, on("fdException.bus").signal("canProtocolException").filterValue(2)
-            .filterEvent([](const MatchContext& c) { return fdExceptionEntry != SIMTIME_ZERO && c.event.time >= fdExceptionEntry + SimTime(22, SIMTIME_US) && c.event.time < SimTime(11, SIMTIME_MS); }).within(0.015)))
+            .filterEvent([](const MatchContext& c) { return fdExceptionEntry != SIMTIME_ZERO && c.event.time == fdExceptionEntry + xlAckOffset + SimTime(34, SIMTIME_US); }).within(0.015)))
         .meanwhile(exactlyTimes(1, on("fdFormError.receiver.can[0].phy").signal("observedDetectorErrorType")
             .filterValue(CAN_ERR_FORM).filterEvent([](const MatchContext& c) { return c.event.time == SimTime(9032, SIMTIME_US); }).within(0.015)))
         .meanwhile(never(on("fdException.receiver.can[0].mac").signal("canRecChanged").within(0.015)))
@@ -79,17 +135,17 @@ Define_ProtocolTestProgram()
                                        .describe("the injected errors drive the sender bus-off")
                                        .within(0.010)))
         .meanwhile(never(on("manualRestart.sender.can[0].mac").signal("canErrorStateChanged")
-                            .filterEvent([](const MatchContext& c) {
+                            .filterEvent([manualRecoveryTime](const MatchContext& c) {
                                 return c.event.value == CAN_ERROR_ACTIVE && c.event.time < manualRecoveryTime;
                             })
                             .describe("bus-off recovery cannot precede explicit restart and 128 idle sequences")
-                            .within(0.028)))
+                            .within(0.029)))
         .meanwhile(never(on("manualRestart.sender.can[0].mac").signal("packetSentToLower")
-                            .filterEvent([](const MatchContext& c) {
+                            .filterEvent([manualRecoveryTime](const MatchContext& c) {
                                 return manualBusOff && c.event.time < manualRecoveryTime;
                             })
                             .describe("a queued frame cannot transmit while bus-off")
-                            .within(0.028)))
+                            .within(0.029)))
         .once(on("restricted.receiver.can[0].mac").signal("packetReceivedFromLower")
                   .describe("the restricted controller receives the valid frame")
                   .within(0.002))
@@ -151,7 +207,7 @@ Define_ProtocolTestProgram()
                  .describe("the local frame stays queued while the sender is bus-off"))
         .once(on("manualRestart.sender.can[0].mac").signal("canErrorStateChanged")
                   .filterValue(CAN_ERROR_ACTIVE)
-                  .filterEvent([](const MatchContext& c) {
+                  .filterEvent([manualRecoveryTime](const MatchContext& c) {
                       return c.event.time == manualRecoveryTime;
                   })
                   .describe("the explicit restart at 25 ms completes after 128 × 11 recessive bits")
@@ -172,6 +228,8 @@ EV << "iso11898_controller_modes compiled\n";
 import inet.common.scenario.ScenarioManager;
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
+simple ManualRecoveryPhy extends CanObservedPhy { @class(ManualRecoveryPhy); @signal[observedIdleGroup](type=long); }
+
 module CanControllerModeLink
 {
     submodules:
@@ -275,7 +333,14 @@ seed-set = 0
 *.manualRestart.sender.app[*].sendCount = 1
 *.manualRestart.sender.app[*].receiveEnabled = false
 *.manualRestart.receiver.numApps = 1
-*.manualRestart.receiver.app[0].sendCount = 0
+*.manualRestart.sender.can[0].phy.typename = "ManualRecoveryPhy"
+*.manualRestart.receiver.can[0].phy.typename = "CanObservedPhy"
+*.manualRestart.receiver.can[0].mac.oneShotMode = true
+*.manualRestart.receiver.app[0].sendCount = ${0,1}
+*.manualRestart.receiver.app[0].startTime = 25.1ms
+*.manualRestart.receiver.app[0].payloadLength = 8B
+*.manualRestart.receiver.app[0].canId = 0x451
+*.fdException.sender.can[0].phy.typename = "CanObservedPhy"
 *.scenarioManager.script = xml("<scenario><at t='20ms'><shutdown module='manualRestart.sender'/></at><at t='25ms'><startup module='manualRestart.sender'/></at></scenario>")
 
 %contains: stdout

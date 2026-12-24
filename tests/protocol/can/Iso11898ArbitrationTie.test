@@ -6,9 +6,9 @@ ISO 11898-1:2024 arbitration tie handling (PR 2):
    the frame once, and neither co-winner receives it as RX.
 2. At t = 5 ms: ecuA (0x00) and ecuB (0xFF, oneShotMode=true) simultaneously send
    CBFF 0x155 (1 B) with differing payloads. Bit error occurs at exact first
-   differing bit. The error flag begins at 42 us, after the bit and one preceding stuff bit.
+   differing bit. The active error indication arrives at 42 us, after the bit and one preceding stuff bit.
 3. At t = 10 ms: ecuA (BRS=0) and ecuB (BRS=1, oneShotMode=true) simultaneously send
-   FBFF 0x255 (8 B, 0x55). The BRS bit error starts an error flag at 34 us.
+   FBFF 0x255 (8 B, 0x55). The BRS bit error produces an active indication at 34 us.
 
 %includes:
 #include <cmath>
@@ -41,16 +41,52 @@ Define_ProtocolTestProgram()
             return true;
         };
     };
+    static long treeA = -1, treeB = -1;
     auto sharedFrame = [](const MatchContext& c) {
         auto h = c.event.packet->peekAtFront<CanFrameHeader>();
         return h->getCanId() == 0x100 && h->getFrameFormat() == CAN_CBFF && h->getPayloadLength() == 4 &&
             c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(4))->getBytes() == std::vector<uint8_t>(4, 0x55);
     };
     return ProtocolTest("iso11898_arbitration_tie")
-        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").filterEvent(sharedFrame).within(0.004)))
-        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower").filterEvent(sharedFrame).within(0.004)))
+        // A 14-bit error phase ends 28 us after its onset. This observation
+        // is separate from the detector indications and counter changes.
+        .meanwhile(exactlyTimes(2, on("bus").signal("canBusErrorTime").within(0.012)))
+        .meanwhile(exactlyTimes(2, on("bus").signal("canBusErrorTime").filterValue(28e-6)
+            .filterEvent([first = true](const MatchContext& c) mutable {
+                const auto expected = SimTime(first ? 5070 : 10062, SIMTIME_US);
+                first = false;
+                return c.event.time == expected;
+            }).within(0.012)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("canTecChanged").within(0.012)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].phy").signal("observedTxError").within(0.012)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTransmissionConfirmed").within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.value == treeB && treeA != treeB && c.event.time == SimTime(1158, SIMTIME_US);
+            }).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canTransmissionConfirmed").within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.value == treeA && treeA != treeB && c.event.time == SimTime(1158, SIMTIME_US);
+            }).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower")
+            .filterEvent([sharedFrame](const MatchContext& c) {
+                if (!sharedFrame(c))
+                    return false;
+                treeA = c.event.treeId;
+                return true;
+            }).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower")
+            .filterEvent([sharedFrame](const MatchContext& c) {
+                if (!sharedFrame(c))
+                    return false;
+                treeB = c.event.treeId;
+                return true;
+            }).within(0.004)))
         .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetReceivedFromLower").filterEvent(sharedFrame).within(0.004)))
-        .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(2).within(0.0049)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(2)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1142, SIMTIME_US); }).within(0.0049)))
         .meanwhile(exactlyTimes(0, on("ecuA.can[0].phy").signal("observedTxError").within(0.0049)))
         .meanwhile(exactlyTimes(0, on("ecuB.can[0].phy").signal("observedTxError").within(0.0049)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").filterEvent(submitted(0x155, false, 0x00)).within(0.012)))
@@ -61,11 +97,11 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) { return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x100; }).within(0.004)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) { return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x100; }).within(0.004)))
-        // Observe all error flags, including any unexpected earlier flag.
+        // Observe all error indications, including any unexpected earlier flag.
         .meanwhile(exactlyTimes(2, on("ecuB.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ERROR_FRAME).within(0.012)))
-        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedErrorType").filterValue(CAN_ERR_BIT)
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_BIT)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5042, SIMTIME_US); }).within(0.012)))
-        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedErrorType").filterValue(CAN_ERR_BIT)
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_BIT)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10034, SIMTIME_US); }).within(0.012)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ERROR_FRAME)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5042, SIMTIME_US); }).within(0.012)))
@@ -126,7 +162,7 @@ Define_ProtocolTestProgram()
                       double dt = (c.event.time - tCol1).dbl();
                       return c.event.value == 8 && std::fabs(dt - 42e-6) < 1e-9;
                   })
-                  .describe("0x155 payload collision starts an error flag at 42 us")
+                  .describe("0x155 payload collision produces an active indication at 42 us")
                   .within(0.009))
         // Scenario 3: error flag starts after the differing BRS bit.
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
@@ -143,7 +179,7 @@ Define_ProtocolTestProgram()
                       double dt = (c.event.time - tCol2).dbl();
                       return c.event.value == 16 && std::fabs(dt - 34e-6) < 1e-9;
                   })
-                  .describe("0x255 BRS collision starts an error flag at 34 us")
+                  .describe("0x255 BRS collision produces an active indication at 34 us")
                   .within(0.02));
 }
 

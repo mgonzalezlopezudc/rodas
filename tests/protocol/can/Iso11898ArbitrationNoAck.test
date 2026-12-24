@@ -30,6 +30,8 @@ Define_ProtocolTestProgram()
                bytes->getByte(2) == 0x55 && bytes->getByte(3) == 0x55;
     };
     return ProtocolTest("iso11898_arbitration_tie_no_ack")
+        .meanwhile(never(on("bus").signal("canAckContributor").within(0.01)))
+        .meanwhile(never(on("bus").signal("canAckPulseScheduled").within(0.01)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ACK_ERROR).within(0.01)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedTxError").filterValue(CAN_SIG_ACK_ERROR).within(0.01)))
         .meanwhile(never(on("ecuA.can[0].mac").signal("packetReceivedFromLower").within(0.01)))
@@ -73,6 +75,7 @@ network = CanArbitrationTieNoAckNet
 sim-time-limit = 0.05s
 seed-set = 0
 
+*.bus.enableAckTiming = true
 *.bus.nominalBitrate = 500kbps
 *.ecu*.can[0].bitrate = 500kbps
 *.ecu*.can[0].phy.typename = "CanObservedPhy"

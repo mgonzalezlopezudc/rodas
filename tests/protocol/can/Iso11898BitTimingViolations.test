@@ -22,8 +22,11 @@ using namespace inet::protocoltest;
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_bit_timing_violations")
-        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("observedErrorType").filterValue(CAN_ERR_BIT).within(0.010)))
-        .meanwhile(exactlyTimes(1, on("ecuC.can[0].phy").signal("observedErrorType").filterValue(CAN_ERR_FORM).within(0.010)))
+        // A and C receive foreign error indications. B and D detect the faults.
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_BIT).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuD.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_FORM).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("observedDetectorErrorType").filterValue(-CAN_ERR_BIT).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].phy").signal("observedDetectorErrorType").filterValue(-CAN_ERR_FORM).within(0.010)))
         .meanwhile(never(on("ecuD.can[0].mac").signal("packetReceivedFromLower").within(0.010)))
         .once(on("ecuA.can[0].mac").signal("canTecChanged")
                   .filterValue(8)
@@ -73,8 +76,7 @@ network CanBitTimingViolationsNet
 network = CanBitTimingViolationsNet
 sim-time-limit = 0.05s
 seed-set = 0
-*.ecuA.can[0].phy.typename = "CanObservedPhy"
-*.ecuC.can[0].phy.typename = "CanObservedPhy"
+*.ecu*.can[0].phy.typename = "CanObservedPhy"
 
 # Bus 1: 100m cable exceeds 500 kbps propSeg=5 budget
 *.bus1.nominalBitrate = 500kbps

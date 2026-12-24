@@ -47,6 +47,17 @@ Define_ProtocolTestProgram()
     };
     // canAckSample encodes 2 * port plus 1 for dominant (0 for recessive).
     return ProtocolTest("iso11898_co_winner_ack_timing")
+        // Successful Classical transmitters sample the same pulse at 75% and 81.25%.
+        .meanwhile(exactlyTimes(2, on("both.bus").signal("canAckSample").within(0.009)))
+        .meanwhile(exactlyTimes(1, on("both.bus").signal("canAckSample").filterValue(1).filterEvent(at(3231500)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("both.bus").signal("canAckSample").filterValue(3).filterEvent(at(3231625)).within(0.009)))
+        // FD port 1 misses the first ACK sample but sees dominant one bit later.
+        .meanwhile(exactlyTimes(5, on("fd.bus").signal("canAckSample").within(0.009)))
+        .meanwhile(exactlyTimes(1, on("fd.bus").signal("canAckSample").filterValue(1).filterEvent(at(4084000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("fd.bus").signal("canAckSample").filterValue(2).filterEvent(at(4084000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("fd.bus").signal("canAckSample").filterValue(0).filterEvent(at(4086000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("fd.bus").signal("canAckSample").filterValue(3).filterEvent(at(4086000)).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("fd.bus").signal("canAckSample").filterValue(2).filterEvent(at(4088000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("active.bus").signal("canAckSample").filterValue(1).filterEvent(at(5231500)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("active.bus").signal("canAckSample").filterValue(2).filterEvent(at(5231375)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("xl.bus").signal("canAckSample").filterValue(1).filterEvent(at(7065100)).within(0.009)))

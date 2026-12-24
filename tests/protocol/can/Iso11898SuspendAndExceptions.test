@@ -13,7 +13,12 @@ ESI preservation, and synthetic error-signal response (PR 5):
    dominantAfterErrorFlag metadata. This is a regression for the response to
    those markers; it does not establish a physical stuff error or error flag.
 
+   Run 1 clears both markers to check the ordinary increments.
+
+%extraargs: -r 0..1
+
 %includes:
+#include <set>
 #include <cmath>
 #include "ProtocolTest.h"
 #include "inet/common/ProtocolTag_m.h"
@@ -22,7 +27,7 @@ ESI preservation, and synthetic error-signal response (PR 5):
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "rodas/linklayer/can/common/CanProtocol.h"
 #include "rodas/linklayer/can/common/CanTag_m.h"
-#include "rodas/physicallayer/wired/can/CanSignal_m.h"
+#include "../../CanObservedPhy.h"
 
 %global:
 
@@ -31,13 +36,72 @@ using namespace inet::can;
 using namespace inet::physicallayer;
 using namespace inet::protocoltest;
 
+// Follow MAC state advertisements and the synthetic error as received by
+// the PHY. The bid itself need not carry the controller state.
+class SuspendObserver : public CanObservedPhy
+{
+    long state = -1;
+    void handleMessage(cMessage *msg) override {
+        auto signal = dynamic_cast<CanSignal *>(msg);
+        if (signal && msg->arrivedOn("upperLayerIn")) {
+            if (signal->getSignalType() == CAN_SIG_PORT_CONFIG)
+                state = signal->getErrorState();
+            if (signal->getSignalType() == CAN_SIG_ARB_BID)
+                emit(registerSignal("bidState"), state);
+        }
+        if (signal && msg->arrivedOn("phys$i") && signal->getSignalType() == CAN_SIG_ERROR_FRAME &&
+            signal->getErrorType() == CAN_ERR_STUFF)
+            emit(registerSignal("stuffMarkers"), 2L * signal->getDuringArbitration() + signal->getDominantAfterErrorFlag());
+        CanObservedPhy::handleMessage(msg);
+    }
+};
+Define_Module(SuspendObserver);
+
 Define_ProtocolTestProgram()
 {
-    static simtime_t tTx1 = SIMTIME_ZERO;
-    static long explicitTree = -1;
-    static simtime_t rec15 = SIMTIME_ZERO;
+    const bool marked = getSimulation()->getSystemModule()->par("marked").boolValue();
+    static long explicitTree, markerTree;
+    explicitTree = markerTree = -1;
+    static simtime_t tTx1;
+    tTx1 = SIMTIME_ZERO;
+    static long queued[2];
+    queued[0] = queued[1] = -1;
 
     return ProtocolTest("iso11898_suspend_and_exceptions")
+        .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("packetSentToLower").within(0.019)))
+        .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("packetSentToLower")
+            .filterEvent([trees = std::set<long>()](const MatchContext& c) mutable {
+                return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x100 &&
+                    c.event.time == SimTime(1000 + 500 * trees.size(), SIMTIME_US) && trees.insert(c.event.treeId).second;
+            }).within(0.019)))
+        .meanwhile(exactlyTimes(19, on("ecuA.can[0].mac").signal("canTecChanged").within(0.029)))
+        .meanwhile(exactlyTimes(19, on("ecuA.can[0].mac").signal("canTecChanged")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                ++i;
+                const int timeUs = i <= 17 ? 1108 + (i - 1) * 500 : 20216 + (i - 18) * 238;
+                return c.event.time == SimTime(timeUs, SIMTIME_US) && c.event.value == (i <= 17 ? 8 * i : 136 - (i - 17));
+            }).within(0.029)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canErrorStateChanged").within(0.031)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canErrorStateChanged").filterValue(CAN_ERROR_PASSIVE)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(8608, SIMTIME_US); }).within(0.031)))
+        .meanwhile(exactlyTimes(2, on("ecuA.app[1]").signal("packetSent")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                if (i > 1 || c.event.time != SimTime(20000 + 10 * i, SIMTIME_US) || c.event.treeId == queued[0])
+                    return false;
+                queued[i++] = c.event.treeId;
+                return true;
+            }).within(0.025)))
+        .meanwhile(exactlyTimes(19, on("ecuA.can[0].mac").signal("packetSentToLower").within(0.025)))
+        .meanwhile(exactlyTimes(2, on("ecuA.can[0].phy").signal("bidState").filterValue(CAN_ERROR_PASSIVE)
+            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(20, SIMTIME_MS); }).within(0.025)))
+        .meanwhile(exactlyTimes(2, on("ecuA.can[0].mac").signal("canTransmissionConfirmed").within(0.031)))
+        .meanwhile(exactlyTimes(2, on("ecuA.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                return i < 2 && c.event.time == SimTime(20216 + 238 * i, SIMTIME_US) && c.event.value == queued[i++];
+            }).within(0.031)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].phy").signal("bidState").filterValue(CAN_ERROR_ACTIVE).within(0.028)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canTransmissionConfirmed").within(0.028)))
+        .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("canTecChanged").within(0.028)))
         .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("packetSentToLower").within(0.028)))
         .meanwhile(exactlyTimes(2, on("ecuB.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
@@ -51,32 +115,25 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) {
                 return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x250;
             }).within(0.028)))
-        .meanwhile(never(on("ecuA.can[0].mac").signal("packetSentToLower")
+        // A's synthetic frame is abandoned in both cases. Only the
+        // unmarked error changes TEC. No transient counter values may hide.
+        .meanwhile(exactlyTimes(marked ? 19 : 20, on("ecuA.can[0].mac").signal("canTecChanged").within(0.031)))
+        .meanwhile(exactlyTimes(marked ? 0 : 1, on("ecuA.can[0].mac").signal("canTecChanged").filterValue(142)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(30010, SIMTIME_US); }).within(0.031)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("stuffMarkers").filterValue(marked ? 3 : 0)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(30010, SIMTIME_US); }).within(0.031)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetDropped")
             .filterEvent([](const MatchContext& c) {
-                return tTx1 != SIMTIME_ZERO && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x200 &&
-                    c.event.time > tTx1 && c.event.time < tTx1 + SimTime(238, SIMTIME_US);
-            }).within(0.025)))
-        .meanwhile(atLeastTimes(1, on("ecuB.can[0].mac").signal("canRecChanged")
-            .filterEvent([](const MatchContext& c) {
-                if (c.event.value != 15 || c.event.time < SimTime(20, SIMTIME_MS))
-                    return false;
-                rec15 = c.event.time;
-                return true;
-            }).within(0.03001)))
-        .meanwhile(never(on("ecuB.can[0].mac").signal("canRecChanged")
-            .filterEvent([](const MatchContext& c) {
-                return rec15 != SIMTIME_ZERO && c.event.time > rec15 && c.event.time < SimTime(30010, SIMTIME_US);
-            }).within(0.03001)))
-        .meanwhile(never(on("ecuA.can[0].mac").signal("canErrorStateChanged")
-            .filterEvent([](const MatchContext& c) {
-                return c.event.value == CAN_ERROR_ACTIVE && c.event.time >= SimTime(20, SIMTIME_MS) &&
-                    c.event.time <= SimTime(20238, SIMTIME_US);
-            }).within(0.025)))
-        .meanwhile(never(on("ecuA.can[0].mac").signal("canTecChanged")
-            .filterEvent([](const MatchContext& c) {
-                return c.event.time >= SimTime(30010, SIMTIME_US) &&
-                       c.event.time < SimTime(30510, SIMTIME_US);
-            }).within(0.030510)))
+                return c.event.time == SimTime(30010, SIMTIME_US) && c.event.treeId == markerTree;
+            }).within(0.031)))
+        .meanwhile(exactlyTimes(20, on("ecuB.can[0].mac").signal("canRecChanged").within(0.031)))
+        .meanwhile(exactlyTimes(20, on("ecuB.can[0].mac").signal("canRecChanged")
+            .filterEvent([marked, i = 0](const MatchContext& c) mutable {
+                ++i;
+                if (i <= 17) return c.event.value == i;
+                if (i <= 19) return c.event.value == 34 - i;
+                return i == 20 && c.event.time == SimTime(30010, SIMTIME_US) && c.event.value == (marked ? 23 : 16);
+            }).within(0.031)))
         .once(on("ecuA.can[0].mac").signal("canTecChanged")
                   .filterValue(136)
                   .describe("ecuA reaches TEC=136 (ERROR_PASSIVE)")
@@ -85,7 +142,7 @@ Define_ProtocolTestProgram()
                   .filterEvent([](const MatchContext& c) {
                       if (c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x200) {
                           tTx1 = c.event.time;
-                          return true;
+                          return c.event.treeId == queued[0] && tTx1 == SimTime(20, SIMTIME_MS);
                       }
                       return false;
                   })
@@ -101,7 +158,7 @@ Define_ProtocolTestProgram()
                       double dt = (c.event.time - tTx1).dbl();
                       // 216 us (SOF..EOF) + 6 us (3-bit IFS) + 16 us (8-bit Suspend TX) = 238 us
                       return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x200
-                             && std::fabs(dt - 238e-6) < 1e-9;
+                             && c.event.treeId == queued[1] && dt == SimTime(238, SIMTIME_US).dbl();
                   })
                   .describe("Error Passive frame 2 waits 3-bit IFS + 8-bit Suspend Transmission (238 us)")
                   .within(0.025))
@@ -122,6 +179,10 @@ Define_ProtocolTestProgram()
                      sm->send(pkt, "socketOut");
                  })
                  .describe("ecuB submits CAN FD frame with explicit esi=true"))
+        .once(on("ecuB.can[0].mac").signal("packetSentToLower").assertEvent([](const MatchContext& c) {
+            return c.event.time == SimTime(25, SIMTIME_MS) && c.event.treeId == explicitTree;
+        }).within(0.001))
+        .once(on("ecuB.can[0].phy").signal("observedDetectorErrorType").assertValue(CAN_ERR_BIT).within(0.001))
         .once(on("ecuB.can[0].mac").signal("canTecChanged").filterValue(8).within(0.001))
         .once(on("ecuB.can[0].mac").signal("packetSentToLower").assertEvent([](const MatchContext& c) {
             return c.event.treeId == explicitTree;
@@ -139,33 +200,28 @@ Define_ProtocolTestProgram()
         // TX Exception 2 + RX +8 rule at t=30ms
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
+                      markerTree = c.event.treeId;
                       return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x300;
                   })
                   .within(0.032))
         .act(action()
                  .at(0.03001)
-                 .run("ecuC.can[0].phy", [](cModule *m) {
+                 .run("ecuC.can[0].phy", [marked](cModule *m) {
                      auto *err = new CanSignal();
                      err->setSignalType(CAN_SIG_ERROR_FRAME);
                      err->setErrorType(CAN_ERR_STUFF);
                      err->setActiveErrorFlag(true);
-                     err->setDuringArbitration(true);
-                     err->setDominantAfterErrorFlag(true);
+                     err->setDuringArbitration(marked);
+                     err->setDominantAfterErrorFlag(marked);
                      err->setNominalBitrate(bps(500000));
                      cSimpleModule *sm = check_and_cast<cSimpleModule *>(m);
                      cContextSwitcher ctx(sm);
                      sm->send(err, "phys$o");
                  })
-                 .describe("inject stuff error during arbitration with dominant bit after error flag"))
-        .once(on("ecuB.can[0].mac").signal("canRecChanged")
-                  .filterEvent([](const MatchContext& c) {
-                      return c.event.value == 23; // 17 - 2 + 8 = 23 (RX +8 rule)
-                  })
-                  .describe("ecuB REC jumps by +8 on dominantAfterErrorFlag")
-                  .within(0.032))
-        .never(on("ecuA.can[0].mac").signal("canTecChanged")
-                   .describe("ecuA TEC unchanged following the synthetic arbitration error marker")
-                   .within(0.0005));
+                 .describe("inject a stuff error with both markers set or both clear"))
+        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(marked ? 23 : 16)
+                  .describe("the next REC change is +8 with the marker and +1 without")
+                  .within(0.0001));
 }
 
 %activity:
@@ -176,9 +232,22 @@ EV << "iso11898_suspend_and_exceptions compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
+import rodas.protocoltest.RodasProtocolTester;
+
+simple SuspendObserver extends CanObservedPhy
+{
+    parameters:
+        @class(SuspendObserver);
+        @signal[bidState](type=long);
+        @signal[stuffMarkers](type=long);
+}
+
 network CanSuspendAndExceptionsNet
 {
+    parameters:
+        bool marked;
     submodules:
+        protocolTester: RodasProtocolTester;
         bus: CanBus { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }
@@ -196,6 +265,8 @@ network = CanSuspendAndExceptionsNet
 sim-time-limit = 0.05s
 seed-set = 0
 
+*.marked = ${true,false}
+*.ecu*.can[0].phy.typename = "SuspendObserver"
 *.bus.nominalBitrate = 500kbps
 *.ecu*.can[0].bitrate = 500kbps
 *.ecu*.can[0].phy.stuffingMode = "none"

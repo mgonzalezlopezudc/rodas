@@ -19,6 +19,8 @@ using namespace inet::protocoltest;
 
 Define_ProtocolTestProgram()
 {
+    static long retryTree = -1;
+    static simtime_t validation;
     static bool invalidTec = false;
     static bool invalidRec = false;
     static long tecSequence = 0;
@@ -28,6 +30,13 @@ Define_ProtocolTestProgram()
     static simtime_t tec127Time = SIMTIME_ZERO;
 
     return ProtocolTest("iso11898_error_confinement")
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canTransmissionConfirmed").within(0.05)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([](const MatchContext& c) {
+                // Receiver validation precedes sender EOF by one nominal bit.
+                return c.event.value == retryTree && c.event.time == validation + SimTime(2, SIMTIME_US) &&
+                    tec127Time == c.event.time;
+            }).within(0.05)))
         // Count all events too. A sequence filter can hide a trailing change.
         .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("canTecChanged").within(0.05)))
         .meanwhile(exactlyTimes(17, on("ecuB.can[0].mac").signal("canRecChanged").within(0.05)))
@@ -75,6 +84,7 @@ Define_ProtocolTestProgram()
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
                       // 14 error-frame bits, 3 intermission bits and 8 suspend bits.
+                      retryTree = c.event.treeId;
                       return c.event.time - passiveStart == SimTime(50, SIMTIME_US);
                   })
                   .describe("the retry after the failed transmission waits for suspend transmission")
@@ -86,7 +96,8 @@ Define_ProtocolTestProgram()
         .once(on("ecuB.can[0].mac").signal("packetReceivedFromLower")
                   .filterEvent([](const MatchContext& c) {
                       auto h = c.event.packet->peekAtFront<CanFrameHeader>();
-                      return h->getFrameFormat() == CAN_FBFF && h->getEsi();
+                      validation = c.event.time;
+                      return c.event.treeId == retryTree && h->getFrameFormat() == CAN_FBFF && h->getEsi();
                   })
                   .describe("ecuB receives ecuA FD frame with ESI=true while ecuA is Error Passive")
                   .within(0.05))

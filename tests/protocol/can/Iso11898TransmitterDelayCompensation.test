@@ -28,6 +28,21 @@ class LocalFaultObserver : public CanBus
     void handleMessage(cMessage *msg) override
     {
         auto *bid = dynamic_cast<CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID) {
+            // Fixed MSB-first vector for priority 0x555, RRS=0, DLC=7,
+            // eight 0x55 bytes. No dynamic stuff. PCRC=0x0a2a,
+            // FCRC=0x5d8612e8. Fixed complements start at DL1 + 10.
+            static const std::string wire =
+                "010101010101001101"
+                "11000000000010000000011010010101001010101000010000000000100000000001000000000010000000010110101010"
+                "10110101010101101010101011010101010110101010101101010101011010111011000001100001100101110100001100";
+            if (bid->getWireBitsArraySize() != wire.size())
+                throw cRuntimeError("Unexpected XL wire length");
+            for (size_t i = 0; i < wire.size(); ++i)
+                if (bid->getWireBits(i) != wire[i] - '0')
+                    throw cRuntimeError("Unexpected XL wire bit %d", int(i));
+            emit(registerSignal("localReaction"), bid->getTxBitErrorOffset());
+        }
         if (bid && bid->getSignalType() == CAN_SIG_ARB_BID && bid->getLocalFaultOnly() &&
             bid->getBitErrorInjected() && bid->getErrorType() == CAN_ERR_BIT)
             emit(registerSignal("localFaultPosition"), static_cast<long>(bid->getErrorBitPosition()));
@@ -58,8 +73,38 @@ Define_ProtocolTestProgram()
     auto at = [](simtime_t time) {
         return [time](const MatchContext& c) { return c.event.time == time; };
     };
+    static long fdTrees[2] = {-1, -1};
     static long selectedBit = -1;
     return ProtocolTest("iso11898_transmitter_delay_compensation")
+        // At the XL data rate each bit spans 100 ns. The measured SSP
+        // offset of 312.5 ns includes the 187.5 ns local delay. Looking
+        // 125 ns past DH2's start therefore samples DL1 (dominant)
+        // instead of DH2 (recessive). The SSP is at 36.4125 us. The next
+        // ordinary sample is at 36.475 us and reaction follows at 36.5 us.
+        .meanwhile(exactlyTimes(1, on("xlBadOffset.sender.can[0].phy").signal("canTxSampleOffset")
+            .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(312500, SIMTIME_PS); }).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlBadOffset.bus").signal("localReaction")
+            .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(36500, SIMTIME_NS); }).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlCompensated.bus").signal("localReaction").filterValue(-1).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlCompensated.sender.can[0].phy").signal("canTxSampleOffset")
+            .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(262500, SIMTIME_PS); }).within(0.014)))
+        .meanwhile(exactlyTimes(2, on("fdCompensated.sender.can[0].mac").signal("packetSentToLower").within(0.014)))
+        .meanwhile(exactlyTimes(2, on("fdCompensated.sender.can[0].mac").signal("packetSentToLower")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                if (i > 1 || c.event.time != SimTime(3 + i, SIMTIME_MS) || c.event.treeId == fdTrees[0])
+                    return false;
+                fdTrees[i++] = c.event.treeId;
+                return true;
+            }).within(0.014)))
+        .meanwhile(exactlyTimes(2, reception("fdCompensated.receiver.can[0].mac")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                return i < 2 && c.event.time == SimTime(3098500 + i * 1000000, SIMTIME_NS) && c.event.treeId == fdTrees[i++];
+            }).within(0.014)))
+        .meanwhile(exactlyTimes(2, on("fdCompensated.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.014)))
+        .meanwhile(exactlyTimes(2, on("fdCompensated.sender.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                return i < 2 && c.event.time == SimTime(3100500 + i * 1000000, SIMTIME_NS) && c.event.value == fdTrees[i++];
+            }).within(0.014)))
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("canAckPulseScheduled").filterValue(1).within(0.014)))
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("canAckContributor").filterValue(1).within(0.014)))
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("canAckSample").filterValue(1).within(0.014)))
@@ -67,10 +112,10 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.sender.can[0].phy").signal("canInjectedErrorType").filterValue(CAN_ERR_BIT).within(0.014)))
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.sender.can[0].phy").signal("canInjectedErrorBitPos").filterEvent([](const MatchContext& c) {
             selectedBit = c.event.value;
-            return selectedBit >= 0;
+            return selectedBit >= 18 && selectedBit < 214;
         }).within(0.014)))
         .meanwhile(exactlyTimes(1, on("xlNoErrorSignalling.bus").signal("localFaultPosition")
-            .filterEvent([](const MatchContext& c) { return c.event.value == selectedBit && selectedBit >= 0; }).within(0.014)))
+            .filterEvent([](const MatchContext& c) { return c.event.value == selectedBit && selectedBit >= 18 && selectedBit < 214; }).within(0.014)))
         .meanwhile(exactlyTimes(1, on("fdCompensated.sender.can[0].phy").signal("canTxSampleOffset")
             .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(3, SIMTIME_MS) && c.event.time < SimTime(4, SIMTIME_MS) &&
                     std::fabs(c.event.value - 1e-6) < 1e-12; }).within(0.014)))
@@ -119,6 +164,7 @@ simple LocalFaultObserver extends CanBus
 {
     parameters:
         @class(LocalFaultObserver);
+        @signal[localReaction](type=simtime_t);
         @signal[localFaultPosition](type=long);
 }
 
@@ -166,6 +212,8 @@ simtime-resolution = ps
 *.xlNoErrorSignalling.sender.can[0].phy.faultModel = "ber"
 *.xlNoErrorSignalling.sender.can[0].phy.dataBitErrorRate = 1
 *.xlNoErrorSignalling.**.mac.errorSignalling = false
+*.xlBadOffset.bus.typename = "LocalFaultObserver"
+*.xlCompensated.bus.typename = "LocalFaultObserver"
 *.xlNoErrorSignalling.bus.typename = "LocalFaultObserver"
 *.xlNoErrorSignalling.bus.enableAckTiming = true
 *.fdCompensated.sender.can[0].phy.fdSspOffset = 12

@@ -13,6 +13,7 @@ INET CanApp enhancements and bugfixes (PR 8):
 
 %includes:
 #include <cmath>
+#include "inet/common/TimeTag_m.h"
 #include "ProtocolTest.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
@@ -28,6 +29,8 @@ Define_ProtocolTestProgram()
 {
     static simtime_t tRtrRx = SIMTIME_ZERO;
 
+    static long queuedTree = -1;
+    static simtime_t created, released, received;
     auto xlFrame = [](uint8_t sequence) {
         return on("rxSink.can[0].mac").signal("packetReceivedFromLower")
             .assertEvent([sequence](const MatchContext& c) {
@@ -39,6 +42,26 @@ Define_ProtocolTestProgram()
             }).within(0.008);
     };
     return ProtocolTest("iso11898_canapp_features")
+        // Submit the second XL frame while the first occupies the bus.
+        .meanwhile(exactlyTimes(1, on("ecuB.app[0]").signal("packetSent")
+            .filterEvent([](const MatchContext& c) {
+                if (c.event.time != SimTime(5010, SIMTIME_US))
+                    return false;
+                const auto tag = c.event.packet->findTag<CreationTimeTag>();
+                if (!tag || tag->getCreationTime() != c.event.time)
+                    return false;
+                queuedTree = c.event.treeId;
+                created = tag->getCreationTime();
+                return true;
+            }).within(0.008)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                if (c.event.treeId != queuedTree || c.event.time <= created + SimTime(100, SIMTIME_US))
+                    return false;
+                released = c.event.time;
+                return true;
+            }).within(0.008)))
+        .meanwhile(exactlyTimes(2, on("rxSink.app[0]").signal("canDeadlineMissed").within(0.008)))
         .meanwhile(never(on("onTime.app[0]").signal("canDeadlineMissed").within(0.040)))
         .meanwhile(exactlyTimes(2, on("onTime.app[0]").signal("packetReceived")
             .filterEvent([](const MatchContext& c) {
@@ -55,7 +78,13 @@ Define_ProtocolTestProgram()
                   })
                   .describe("rxSink detects deadline miss on frame exceeding 100 us")
                   .within(0.008))
-        .once(xlFrame(1))
+        .once(xlFrame(1).assertEvent([](const MatchContext& c) {
+            received = c.event.time;
+            return c.event.treeId == queuedTree && released > created && received > released;
+        }))
+        .once(on("rxSink.app[0]").signal("canDeadlineMissed").assertEvent([](const MatchContext& c) {
+            return c.event.time == received && SimTime(c.event.value) == received - created;
+        }).within(0.001))
         // 2. Drifted IClock on ecuA: clock-time 10ms fires at 10.1 ms of clock time
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
@@ -183,7 +212,7 @@ seed-set = 0
 *.ecuB.app[0].includeFreshnessCounter = true
 *.ecuB.app[0].startTime = 5ms
 *.ecuB.app[0].sendCount = 2
-*.ecuB.app[0].sendInterval = 2ms
+*.ecuB.app[0].sendInterval = 10us
 
 # ecuC / ecuD test RTR auto-reply with DLC matching and rtrReplyDelay
 *.ecuC.numApps = 1

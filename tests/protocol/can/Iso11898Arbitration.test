@@ -10,6 +10,8 @@ Three CanNode ECUs simultaneously submit frames at t = 1 ms:
 
 Verifies strict on-wire arbitration order (0x100 -> 0x200 -> 0x10000001), zero frame
 drops, and automatic retransmission of arbitration losers after 3-bit Intermission.
+At 6 ms the 29-bit ID 0x04000001 has base prefix 0x100. It beats CBFF
+0x200 despite being numerically larger. SOF and ID10 agree, ID9 differs.
 
 %includes:
 #include "ProtocolTest.h"
@@ -38,6 +40,17 @@ Define_Module(ArbitrationBus);
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_arbitration")
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                return c.event.time == SimTime(6, SIMTIME_MS) && h->getCanId() == 0x04000001 && h->getFrameFormat() == CAN_CEFF;
+            }).within(0.008)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canArbitrationLost")
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(6004, SIMTIME_US); }).within(0.008)))
+        .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(6262, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x200;
+            }).within(0.008)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetSentToLower").within(0.005)))
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("packetSentToLower").within(0.005)))
         .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetSentToLower").within(0.005)))
@@ -137,6 +150,7 @@ network = CanArbitrationNet
 sim-time-limit = 0.05s
 seed-set = 0
 
+*.bus.reportArbitrationLossAtBitTime = true
 *.bus.nominalBitrate = 500kbps
 *.ecu*.can[0].bitrate = 500kbps
 *.ecu*.can[0].phy.stuffingMode = "none"
@@ -148,14 +162,26 @@ seed-set = 0
 *.ecuA.app[0].startTime = 1ms
 *.ecuA.app[0].sendCount = 1
 
-*.ecuB.numApps = 1
+*.ecuB.numApps = 2
+*.ecuB.app[1].receiveEnabled = false
+*.ecuB.app[1].startTime = 6ms
+*.ecuB.app[1].sendCount = 1
+*.ecuB.app[1].payloadLength = 8B
+*.ecuB.app[1].canId = 0x200
+*.ecuB.app[1].frameFormat = "cbff"
 *.ecuB.app[0].frameFormat = "cbff"
 *.ecuB.app[0].canId = 0x200
 *.ecuB.app[0].payloadLength = 8B
 *.ecuB.app[0].startTime = 1ms
 *.ecuB.app[0].sendCount = 1
 
-*.ecuC.numApps = 1
+*.ecuC.numApps = 2
+*.ecuC.app[1].receiveEnabled = false
+*.ecuC.app[1].startTime = 6ms
+*.ecuC.app[1].sendCount = 1
+*.ecuC.app[1].payloadLength = 8B
+*.ecuC.app[1].canId = 0x04000001
+*.ecuC.app[1].frameFormat = "ceff"
 *.ecuC.app[0].frameFormat = "ceff"
 *.ecuC.app[0].canId = 0x10000001
 *.ecuC.app[0].payloadLength = 8B

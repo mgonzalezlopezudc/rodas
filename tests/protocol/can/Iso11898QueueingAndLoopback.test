@@ -51,6 +51,20 @@ Define_ProtocolTestProgram()
     };
     static bool selected100 = false;
     return ProtocolTest("iso11898_queueing_and_loopback")
+        // Receiver validation precedes the final EOF bit by one nominal bit.
+        .meanwhile(exactlyTimes(2, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                auto id = c.event.packet->peekAtFront<CanFrameHeader>()->getCanId();
+                return id == 0x500 || id == 0x501;
+            }).within(0.018)))
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(15214, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x500;
+            }).within(0.018)))
+        .meanwhile(exactlyTimes(1, on("rxSink.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return c.event.time == SimTime(15436, SIMTIME_US) && c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x501;
+            }).within(0.018)))
         .meanwhile(exactlyTimes(1, on("ecuC.app[0]").signal("packetSent").filterEvent(request(5020, 0x11)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("ecuC.app[1]").signal("packetSent").filterEvent(request(5050, 0x22)).within(0.009)))
         .meanwhile(exactlyTimes(2, on("bus").signal("observedBidPort").filterValue(5).within(0.025)))

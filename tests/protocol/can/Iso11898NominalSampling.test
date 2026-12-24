@@ -32,6 +32,10 @@ Define_ProtocolTestProgram()
     };
 
     return ProtocolTest("iso11898_nominal_sampling")
+        .meanwhile(exactlyTimes(1, on("slipped.receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_STUFF)
+            .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
+        .meanwhile(exactlyTimes(1, on("slipped.receiver.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
         .meanwhile(never(on("slipped.bus").signal("canAckContributor").filterValue(1).within(0.007)))
         // These observations are produced by the analytical receiver in calculation order.
         .meanwhile(exactlyTimes(1, on("slipped.bus").signal("canReceiverSample")
@@ -53,7 +57,7 @@ Define_ProtocolTestProgram()
         .meanwhile(never(on("slipped.bus").signal("canReceiverResync")
             .filterEvent([](const MatchContext& c) { return std::fabs(c.event.value) > 1; }).within(0.007)))
         .meanwhile(atLeastTimes(1, on("corrected.bus").signal("canReceiverResync").filterValue(-2).within(0.007)))
-        .meanwhile(exactlyTimes(1, on("slipped.sender.can[0].phy").signal("observedErrorType").filterValue(CAN_ERR_STUFF)
+        .meanwhile(exactlyTimes(1, on("slipped.sender.can[0].phy").signal("observedDetectorErrorType").filterValue(-CAN_ERR_STUFF)
             .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
         .meanwhile(never(on("matched.sender.can[0].mac").signal("canTecChanged").within(0.007)))
         .meanwhile(never(on("corrected.sender.can[0].mac").signal("canTecChanged").within(0.007)))
@@ -105,7 +109,7 @@ network CanNominalSamplingNet
 [General]
 network = CanNominalSamplingNet
 seed-set = 0
-*.slipped.sender.can[0].phy.typename = "CanObservedPhy"
+*.slipped.*.can[0].phy.typename = "CanObservedPhy"
 sim-time-limit = 8ms
 simtime-resolution = ps
 

@@ -39,6 +39,7 @@ Define_ProtocolTestProgram()
     static int increments = 0;
     static bool invalidSequence = false;
     return ProtocolTest("iso11898_lone_node_ack_exception")
+        .meanwhile(never(on("ecuA.can[0].mac").signal("canErrorStateChanged").filterValue(CAN_BUS_OFF).within(0.05)))
         .meanwhile(atLeastTimes(19, on("ecuA.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext&) { ++attempts; return true; }).within(0.05)))
         .meanwhile(exactlyTimes(16, on("ecuA.can[0].mac").signal("canTecChanged")
