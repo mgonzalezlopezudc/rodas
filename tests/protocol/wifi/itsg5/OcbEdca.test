@@ -88,8 +88,9 @@ Define_ProtocolTest(ocb_edca)
     int cw = cwMin;
     for (int attempt = 1; attempt <= 8; ++attempt) {
         cw = std::min(cwMax, 2 * cw + 1);
-        // IEEE 802.11-2020 10.3.2.11. At 10 MHz the ACK timeout from
-        // DATA end is SIFS + slot + PHY-RX-START delay (32 + 13 + 49 us).
+        // Extended INET uses 49 us in Ieee80211OfdmMode::getPhyRxStartDelay().
+        // This checks its 94 us ACK timeout after 256 us DATA. IEEE 802.11-2020
+        // 10.3.2.11 and Table 17-21 give 32 + 13 + 40 = 85 us at 10 MHz.
         test.once(nextDraw().assertEvent([](const MatchContext& c) {
                 return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(256 + 32 + 13 + 49, SIMTIME_US).raw();
             }).describe("retry backoff draw").within(0.002))
