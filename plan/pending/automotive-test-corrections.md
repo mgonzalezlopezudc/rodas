@@ -1,5 +1,9 @@
 # Automotive test corrections
 
+## Eighth independent review of standalone RODAS
+
+The [eighth review](../../audit/automotive-eighth-review/README.md) traces all 48 open findings from review seven and records the new observations and controls in the [finding register](../../audit/automotive-eighth-review/findings.csv). The [framework investigation](../../audit/automotive-eighth-review/standards.md) separates the tested OFDM timing patch from the NGV padding discrepancy. Both need a framework decision before changing the RODAS regression expectations.
+
 ## Seventh independent review of standalone RODAS
 
 The [seventh review](../../audit/automotive-seventh-review/README.md) keeps the 900 claim IDs from review six. Use the [finding register](../../audit/automotive-seventh-review/findings.csv) to follow the 94 earlier findings individually and distinguish them from new ones. The [reference notes](../../audit/automotive-seventh-review/standards.md) explain the remaining limits on conformance claims.
