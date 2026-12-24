@@ -1,8 +1,12 @@
 # Automotive test corrections
 
+## Ninth independent review of standalone RODAS
+
+The [ninth review](../../audit/automotive-ninth-review/README.md) traces all 47 earlier findings. The extended framework now includes both [wireless corrections](../../audit/automotive-ninth-review/standards.md). The [register](../../audit/automotive-ninth-review/findings.csv) identifies seven partial fixes, six unresolved reference questions and three new gaps. The remaining work concerns what individual CAN controllers observe, live error rates, multicast discovery, DENM table deletion, NGV error reporting and conflicting or missing references.
+
 ## Eighth independent review of standalone RODAS
 
-The [eighth review](../../audit/automotive-eighth-review/README.md) traces all 48 open findings from review seven and records the new observations and controls in the [finding register](../../audit/automotive-eighth-review/findings.csv). The [framework investigation](../../audit/automotive-eighth-review/standards.md) separates the tested OFDM timing patch from the NGV padding discrepancy. Both need a framework decision before changing the RODAS regression expectations.
+The [eighth review](../../audit/automotive-eighth-review/README.md) traces all 48 open findings from review seven and records the new observations and controls in the [finding register](../../audit/automotive-eighth-review/findings.csv). The [framework investigation](../../audit/automotive-eighth-review/standards.md) separates the tested OFDM timing patch from the NGV padding discrepancy. The ninth review records their adoption.
 
 ## Seventh independent review of standalone RODAS
 
