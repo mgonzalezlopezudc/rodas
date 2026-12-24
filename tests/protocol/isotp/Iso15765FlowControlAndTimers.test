@@ -108,13 +108,29 @@ Define_ProtocolTestProgram()
         }).within(0.001);
         if (sequence == 2)
             // Receiver delivery and the sender's completion can occur in either order.
-            test.unordered({completion, EventPattern(cts).within(0.001)}).once(EventPattern(grant).within(0.001));
+            test.unordered({completion, EventPattern(cts).within(0.001)})
+                .once(EventPattern(grant).assertEvent([](const MatchContext& c) {
+                    auto wait = c.event.time - SimTime(c.get("previousCompletion").doubleValue());
+                    return wait > SimTime(5, SIMTIME_MS) && wait < SimTime(10, SIMTIME_MS);
+                }).within(0.01));
         else if (sequence == 4)
             test.unordered({completion, EventPattern(delivered).assertEvent([](const MatchContext& c) {
                 return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(30, 0xaa);
             }).within(0.001)});
         else
             test.once(completion);
+        if (sequence == 1) {
+            // After the first grant, delay receiver-to-sender delivery beyond STmin.
+            // The second grant must still arrive inside the configured 10 ms timeout.
+            test.act(action().at(0.015).run<cModule>("ecuA.isotp", [](cModule& iso) {
+                auto input = iso.gate("lowerLayerIn");
+                auto output = input->getPreviousGate();
+                auto delay = cDelayChannel::create("grantDelay");
+                delay->setDelay(0.006);
+                output->disconnect();
+                output->connectTo(input, delay);
+            }));
+        }
     }
     return test;
 }

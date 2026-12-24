@@ -39,7 +39,7 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
         if (signal == registerSignal("packetSent")) {
             // A Find is allowed while unavailable. An RPC requires a fresh Offer.
             if (run == 3 && simTime() >= SimTime(100, SIMTIME_MS) && bytes.at(0) != 0xff &&
-                    (changes != 3 || latestOffer < SimTime(110, SIMTIME_MS)))
+                    ((changes != 3 && changes != 5) || latestOffer < SimTime(110, SIMTIME_MS)))
                 throw cRuntimeError("Restarted client used a stale service endpoint");
             return;
         }
@@ -60,13 +60,16 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
         if (run != 3) {
             if (run == 2)
                 throw cRuntimeError("Unexpected availability change for a different instance");
-            if (changes == 0 && (!available || latestOffer != simTime()))
+            if ((changes == 0 || changes == 2) && (!available || latestOffer != simTime()))
                 throw cRuntimeError("Expected availability on receipt of the initial offer");
             if (changes == 1 && (available || simTime() != latestOffer + SimTime(1)))
                 throw cRuntimeError("Expected withdrawal at the advertised TTL");
             ++changes;
             return;
         }
+        if ((changes == 3 && (available || simTime() != latestOffer + SimTime(1))) ||
+                (changes == 4 && (!available || latestOffer != simTime())))
+            throw cRuntimeError("Restarted client did not withdraw and rediscover at TTL");
         if (changes == 0 && latestOffer != simTime())
             throw cRuntimeError("Initial availability without an offer");
         if (changes == 2 && (latestOffer < SimTime(110, SIMTIME_MS) || latestOffer != simTime()))
@@ -78,7 +81,7 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
 
     virtual void finish() override
     {
-        if (changes != (run == 2 ? 0 : run == 3 ? 3 : 2))
+        if (changes != (run == 2 ? 0 : run == 3 ? 5 : run == 0 ? 2 : 3))
             throw cRuntimeError("Unexpected SOME/IP availability transition count %u", changes);
     }
 };
@@ -103,10 +106,18 @@ Define_ProtocolTest(someip_discovery)
     if (run == 2)
         test.meanwhile(never(on("server.app[0]").signal("packetSent").within(0.15)))
             .meanwhile(never(EventPattern(received).within(0.15)));
-    if (run == 1)
-        test.meanwhile(never(EventPattern(complete).within(0.11)));
-    if (run == 3)
-        test.meanwhile(exactlyTimes(1, on("client.app[0]").signal("rpcTimeout").within(0.17)));
+    if (run == 1 || run == 3 || run == 4) {
+        // The lifetime expires after 1 s. Rediscovery adds another RPC.
+        // Session 1 is cancelled by restart in run 3. In run 4 the second
+        // session's 2 s timer is still pending at the simulation limit.
+        int firstSession = run == 3 ? 2 : 1;
+        int timeouts = run == 4 ? 1 : 2;
+        test.meanwhile(never(EventPattern(complete).within(1.199999)))
+            .meanwhile(exactlyTimes(timeouts, on("client.app[0]").signal("rpcTimeout").within(1.199999)));
+        for (int i = 0; i < timeouts; ++i)
+            test.meanwhile(exactlyTimes(1, on("client.app[0]").signal("rpcTimeout")
+                .filterValue(firstSession + i).within(1.199999)));
+    }
     test.once(EventPattern(sent).assertEvent([=](const MatchContext& c) {
             return c.event.packet->peekDataAsBytes()->getBytes() == find;
         }).within(0.02));

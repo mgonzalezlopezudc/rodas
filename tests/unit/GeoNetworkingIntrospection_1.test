@@ -48,16 +48,17 @@ static void checkPacket(Packet& packet, const std::vector<std::string>& chunks,
         throw cRuntimeError("Unexpected GeoNetworking dissection or packet offsets");
 }
 
-static Packet *makePacket(bool beacon, bool raw)
+static Packet *makePacket(bool beacon, bool raw, int version = 1, int trafficClass = 2)
 {
     auto packet = new Packet(beacon ? "beacon" : "shb");
     auto basic = makeShared<GeoNetworkingBasicHeader>();
+    basic->setVersion(version);
     basic->setLifetime(4);
     packet->insertAtBack(basic);
     auto common = makeShared<GeoNetworkingCommonHeader>();
     common->setHeaderType(beacon ? GEO_NETWORKING_BEACON : GEO_NETWORKING_TOPOLOGICAL_BROADCAST);
     common->setPayloadLength(beacon ? 0 : 3);
-    common->setTrafficClass(2);
+    common->setTrafficClass(trafficClass);
     packet->insertAtBack(common);
     GeoNetworkingLongPositionVector position;
     position.address = MacAddress("02-00-00-00-00-01");
@@ -92,6 +93,10 @@ for (bool raw : {false, true}) {
     filter.setExpression("GeoNetworkingBasicHeader.version == 1 && GeoNetworkingCommonHeader.trafficClass == 2 && has(GeoNetworkingShbHeader)");
     if (!filter.matches(shb.get()))
         throw cRuntimeError("GeoNetworking fields are unavailable to PacketFilter");
+    std::unique_ptr<Packet> otherVersion(makePacket(false, raw, 2));
+    std::unique_ptr<Packet> otherClass(makePacket(false, raw, 1, 3));
+    if (filter.matches(otherVersion.get()) || filter.matches(otherClass.get()) || filter.matches(beacon.get()))
+        throw cRuntimeError("GeoNetworking filter accepted a mismatched field or missing SHB");
 }
 
 Packet truncated("truncated", makeShared<BytesChunk>(std::vector<uint8_t>{0x11, 0, 4}));

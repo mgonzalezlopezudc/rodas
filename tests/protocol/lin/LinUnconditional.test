@@ -16,7 +16,8 @@ Define_ProtocolTest(lin_unconditional)
     ProtocolTest test("lin_unconditional");
     if (run != 0)
         test.meanwhile(never(EventPattern(received).within(0.010)));
-    test.once(on("master").signal("linHeader").assertValue(0x92).within(0.001));
+    test.once(on("master").signal("linHeader").assertValue(0x92)
+        .assertEvent([](const MatchContext& c) { return c.event.time == SIMTIME_ZERO; }).within(0.001));
     if (run == 0) {
         test.once(EventPattern(received).assertEvent([](const MatchContext& c) {
             return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>{0x55, 0x92, 0x10, 0xF5, 0x67} &&

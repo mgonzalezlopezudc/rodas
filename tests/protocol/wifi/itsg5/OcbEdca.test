@@ -51,7 +51,7 @@ Define_ProtocolTest(ocb_edca)
     };
     auto afterDraw = [=](const MatchContext& c, int cw) {
         auto slots = c.get("drawSlots").doubleValue();
-        return slots >= 0 && slots <= cw &&
+        return slots >= 0 && slots <= cw && slots == std::floor(slots) &&
             c.event.time.raw() - c.get("drawTime").intValue() == (aifs + slot * slots).raw();
     };
     ProtocolTest test("ocb_edca");
@@ -88,7 +88,11 @@ Define_ProtocolTest(ocb_edca)
     int cw = cwMin;
     for (int attempt = 1; attempt <= 8; ++attempt) {
         cw = std::min(cwMax, 2 * cw + 1);
-        test.once(nextDraw().describe("retry backoff draw").within(0.002))
+        // IEEE 802.11-2020 10.3.2.11. At 10 MHz the ACK timeout from
+        // DATA end is SIFS + slot + PHY-RX-START delay (32 + 13 + 49 us).
+        test.once(nextDraw().assertEvent([](const MatchContext& c) {
+                return c.event.time.raw() - c.get("attemptTime").intValue() == SimTime(256 + 32 + 13 + 49, SIMTIME_US).raw();
+            }).describe("retry backoff draw").within(0.002))
             .once(data().capture("attemptTime", rawTime).assertEvent([=](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<Ieee80211DataHeader>();
                 return afterDraw(c, cw) && verifyAttempt(c, cw, true, 1) &&

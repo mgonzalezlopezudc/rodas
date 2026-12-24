@@ -24,6 +24,14 @@ if (( !$# )); then echo "Usage: tests/run-test FILE.test ..." >&2; exit 2; fi
 for file in "$@"; do (
     cd "$(dirname "$file")"
     file=$(basename "$file")
+    # Validate a fixture's contiguous default selection as strictly as --runs.
+    if [[ -z $first ]]; then
+        selection=$(awk '/^%extraargs:/ {for (i=2; i<NF; ++i) if ($i=="-r") print $(i+1)}' "$file")
+        if [[ $selection =~ ^[0-9]+(\.\.[0-9]+)?$ ]]; then
+            first=${selection%%..*}
+            last=${selection##*..}
+        fi
+    fi
     # Relative fixture inputs expect <suite>/<work>/<test>.
     suite=.
     # Wi-Fi fixtures live one level below the shared ini/ and ned/ directories.

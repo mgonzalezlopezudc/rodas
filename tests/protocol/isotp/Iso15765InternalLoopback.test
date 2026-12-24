@@ -19,21 +19,33 @@ class LoopbackConfirmationMonitor : public cSimpleModule, public cListener
     using cListener::finish;
     long pendingTree = -1;
     simtime_t submitted;
+    long cfTree = -1;
+    simtime_t cfCompletion = -1;
     int confirmations = 0;
     int busFrames = 0;
 
     virtual void initialize() override {
         auto mac = getModuleByPath("^.ecu.can[0].mac");
         getModuleByPath("^.bus")->subscribe("packetReceived", this);
+        getModuleByPath("^.ecu.isotp")->subscribe("packetSentToLower", this);
         mac->subscribe("packetSentToLower", this);
         mac->subscribe("canTransmissionConfirmed", this);
     }
-    virtual void receiveSignal(cComponent *, simsignal_t signal, cObject *object, cObject *) override {
+    virtual void receiveSignal(cComponent *source, simsignal_t signal, cObject *object, cObject *) override {
         // The bus emits CanSignal, not an INET Packet.
         if (signal == registerSignal("packetReceived")) {
             if (simTime() < SimTime(110, SIMTIME_MS))
                 throw cRuntimeError("Internal transfer escaped onto the bus");
             ++busFrames;
+            return;
+        }
+        if (source == getModuleByPath("^.ecu.isotp")) {
+            auto packet = check_and_cast<Packet *>(object);
+            if (packet->peekAtFront<IsoTpHeader>()->getPciType() == ISOTP_CF) {
+                if (cfTree != -1 || (cfCompletion >= SIMTIME_ZERO && simTime() - cfCompletion < SimTime(5, SIMTIME_MS)))
+                    throw cRuntimeError("Next CF requested before completion plus STmin");
+                cfTree = packet->getTreeId();
+            }
             return;
         }
         if (pendingTree != -1)
@@ -44,6 +56,10 @@ class LoopbackConfirmationMonitor : public cSimpleModule, public cListener
     virtual void receiveSignal(cComponent *, simsignal_t, long treeId, cObject *) override {
         if (treeId != pendingTree || simTime() != submitted)
             throw cRuntimeError("Loopback confirmation does not match immediate frame submission");
+        if (treeId == cfTree) {
+            cfCompletion = simTime();
+            cfTree = -1;
+        }
         pendingTree = -1;
         ++confirmations;
     }
@@ -51,7 +67,7 @@ class LoopbackConfirmationMonitor : public cSimpleModule, public cListener
         int expected = getEnvir()->getConfigEx()->getActiveRunNumber() == 1 ? 9 : 6;
         if (busFrames != 1)
             throw cRuntimeError("Expected one normal bus delivery, saw %d", busFrames);
-        if (pendingTree != -1 || confirmations != expected)
+        if (cfTree != -1 || pendingTree != -1 || confirmations != expected)
             throw cRuntimeError("Missing loopback confirmations");
     }
 };

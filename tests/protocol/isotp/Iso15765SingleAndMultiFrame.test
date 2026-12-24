@@ -7,6 +7,7 @@ and reassembly. The configured 0xCC pad value is a model choice.
 %extraargs: -r 0..1
 
 %includes:
+#include <deque>
 #include "ProtocolTest.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
@@ -36,9 +37,20 @@ Define_ProtocolTestProgram()
             return c.event.packet->peekDataAsBytes()->getBytes() == pattern(size);
         };
     };
+    auto pending = std::make_shared<std::deque<long>>();
     ProtocolTest test("iso15765_single_and_multi_frame");
-    test.meanwhile(exactlyTimes(fd ? 80 : 18, EventPattern(sent).within(0.99)))
+    test.meanwhile(exactlyTimes(fd ? 80 : 18, EventPattern(sent).filterEvent([pending](const MatchContext& c) {
+            pending->push_back(c.event.treeId);
+            return true;
+        }).within(0.99)))
         .meanwhile(exactlyTimes(fd ? 80 : 18, on("ecuB.isotp").signal("packetReceivedFromLower").within(0.99)))
+        .meanwhile(exactlyTimes(fd ? 80 : 18, on("ecuB.isotp").signal("packetReceivedFromLower")
+            .filterEvent([pending](const MatchContext& c) {
+                if (pending->empty() || pending->front() != c.event.treeId)
+                    return false;
+                pending->pop_front();
+                return true;
+            }).within(0.99)))
         .meanwhile(exactlyTimes(1, on("ecuB.isotp").signal("packetSentToLower").within(0.99)))
         .meanwhile(exactlyTimes(1, on("ecuA.isotp").signal("packetReceivedFromLower").within(0.99)))
         .meanwhile(exactlyTimes(fd ? 1 : 2, EventPattern(upper).within(0.99)))
@@ -62,12 +74,15 @@ Define_ProtocolTestProgram()
             return h->getPciType() == ISOTP_FF && h->getDataLength() == size &&
                 bytes.size() == (fd ? 64 : 8) && std::equal(prefix.begin(), prefix.end(), bytes.begin()) &&
                 std::equal(bytes.begin() + prefix.size(), bytes.end(), data.begin());
-        }).within(0.1))
+        }).capture("ffTree", [](const PacketEvent& e) { return e.treeId; }).within(0.1))
         .once(on("ecuA.can[0].mac").signal("packetSentToLower").assertEvent([=](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<CanFrameHeader>();
             return h->getCanId() == 0x7e0 && h->getFrameFormat() == (fd ? CAN_FBFF : CAN_CBFF) &&
                 h->getPayloadLength() == (fd ? 64 : 8);
         }).within(0.001))
+        .once(on("ecuB.isotp").signal("packetReceivedFromLower").assertEvent([](const MatchContext& c) {
+            return c.event.treeId == c.get("ffTree").intValue();
+        }).within(0.005))
         .once(on("ecuB.isotp").signal("packetSentToLower").assertEvent([](const MatchContext& c) {
             auto h = c.event.packet->peekAtFront<IsoTpHeader>();
             const auto bytes = c.event.packet->peekDataAsBytes()->getBytes();

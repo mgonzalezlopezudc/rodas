@@ -110,9 +110,19 @@ class NgvPpduAudit : public cSimpleModule, public cListener
                         return uint32_t(bytes[offset]) | (uint32_t(bytes[offset + 1]) << 8) |
                             (uint32_t(bytes[offset + 2]) << 16);
                     };
-                    // The CRC bit-order oracle is unresolved; independently check
-                    // the data and tail bits without interpreting CRC bits 14-17.
-                    if (packed(0) != legacy || (packed(6) & 0xfc3fff) != ngvBits)
+                    // Table 32-10 and 27.3.11.7.3, polynomial interpretation.
+                    // B0 is the coefficient of D^13. Complement the leading
+                    // eight coefficients, append eight zeros and divide by
+                    // D^8 + D^2 + D + 1. c7 is the constant coefficient.
+                    uint32_t dividend = 0;
+                    for (int bit = 0; bit <= 13; ++bit)
+                        dividend = (dividend << 1) | ((ngvBits >> bit) & 1);
+                    dividend = (dividend ^ (0xffu << 6)) << 8;
+                    for (int power = 21; power >= 8; --power)
+                        if (dividend & (1u << power))
+                            dividend ^= 0x107u << (power - 8);
+                    ngvBits |= ((~dividend) & 15u) << 14;
+                    if (packed(0) != legacy || packed(6) != ngvBits)
                         throw cRuntimeError("Serialized SIGNAL fields differ from independently packed bit vectors");
                     const bool repeats = std::equal(bytes.begin(), bytes.begin() + 3, bytes.begin() + 3) &&
                             std::equal(bytes.begin() + 6, bytes.begin() + 9, bytes.begin() + 9);
