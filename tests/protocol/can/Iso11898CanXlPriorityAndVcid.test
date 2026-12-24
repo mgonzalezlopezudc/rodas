@@ -5,6 +5,7 @@ ISO 11898-1:2024 mixed CBFF / FBFF / CAN XL arbitration on identical 11-bit ID 0
 
 %includes:
 #include "ProtocolTest.h"
+#include "rodas/applications/canapp/CanApp.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 #include "rodas/linklayer/can/common/CanTag_m.h"
 
@@ -14,9 +15,20 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 
+class MaskSource : public CanApp
+{
+    void sendCanFrame(bool rtr, bool value, int length, int dlc, int format) override
+    {
+        af = 0x11223344U ^ (1U << (16 + numSent));
+        CanApp::sendCanFrame(rtr, value, length, dlc, format);
+    }
+};
+Define_Module(MaskSource);
+
 Define_ProtocolTestProgram()
 {
     static int winningFrames = 0;
+    static long secondTree = -1;
     static bool invalidWinner = false;
     return ProtocolTest("iso11898_can_xl_priority_and_vcid")
         .meanwhile(exactlyTimes(3, on("ecuD.can[0].mac").signal("packetReceivedFromLower").within(0.004)))
@@ -32,8 +44,8 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].mac").signal("canArbitrationLost").within(0.004)))
         .meanwhile(exactlyTimes(2, on("ecuC.can[0].mac").signal("canArbitrationLost").within(0.004)))
         // Every upper delivery counts, even one missing its indication tag.
-        .meanwhile(exactlyTimes(1, on("ecuD.can[0].mac").signal("packetSentToUpper").within(0.010)))
-        // Prove both rejected inputs reached the receiver MAC.
+        .meanwhile(exactlyTimes(2, on("ecuD.can[0].mac").signal("packetSentToUpper").within(0.049999)))
+        // Prove the rejected inputs reached the receiver MAC.
         .meanwhile(exactlyTimes(1, on("ecuD.can[0].mac").signal("packetReceivedFromLower")
             .filterEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
@@ -44,6 +56,16 @@ Define_ProtocolTestProgram()
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
                 return h->getFrameFormat() == CAN_XL && h->getVcid() == 0x2A && h->getAf() == 0x33443344;
             }).within(0.010)))
+        // Each masked bit alone must be sufficient to reject a frame.
+        .meanwhile(exactlyTimes(16, on("ecuD.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([bit = 16](const MatchContext& c) mutable {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                if (bit >= 32 || h->getFrameFormat() != CAN_XL || h->getVcid() != 0x2A ||
+                    h->getAf() != (0x11223344U ^ (1U << bit)))
+                    return false;
+                ++bit;
+                return true;
+            }).within(0.049999)))
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
                       return c.event.packet->peekAtFront<CanFrameHeader>()->getFrameFormat() == CAN_CBFF;
@@ -67,14 +89,29 @@ Define_ProtocolTestProgram()
                       return c.event.packet->peekAtFront<CanFrameHeader>()->getFrameFormat() == CAN_XL;
                   })
                   .within(0.01))
-        // ecuD filters strictly on VCID=0x2A, AF prefix 0x11220000/0xFFFF0000 -> only CAN XL passes upward
+        // Both accepted frames have VCID 0x2A and AF prefix 0x1122.
         .once(on("ecuD.can[0].mac").signal("packetSentToUpper")
                   .filterEvent([](const MatchContext& c) {
                       auto ind = c.event.packet->findTag<CanInd>();
                       return ind != nullptr && ind->getFrameFormat() == CAN_XL && ind->getVcid() == 0x2A &&
                              ind->getAf() == 0x11223344 && c.event.time < SimTime(5, SIMTIME_MS);
                   })
-                  .within(0.01));
+                  .within(0.01))
+        // Invert all unmasked AF bits. Exact matching would reject this frame.
+        .once(on("ecuD.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+                if (h->getFrameFormat() != CAN_XL || h->getVcid() != 0x2A || h->getAf() != 0x1122CCBB)
+                    return false;
+                secondTree = c.event.treeId;
+                return c.event.time >= SimTime(9, SIMTIME_MS);
+            }).within(0.010))
+        .once(on("ecuD.can[0].mac").signal("packetSentToUpper")
+            .assertEvent([](const MatchContext& c) {
+                auto ind = c.event.packet->findTag<CanInd>();
+                return c.event.treeId == secondTree && ind && ind->getFrameFormat() == CAN_XL &&
+                       ind->getVcid() == 0x2A && ind->getAf() == 0x1122CCBB;
+            }).within(0.001));
 }
 
 %activity:
@@ -83,7 +120,10 @@ EV << "iso11898_can_xl_priority_and_vcid compiled\n";
 %file: test.ned
 
 import rodas.node.can.CanNode;
+import rodas.applications.canapp.CanApp;
 import rodas.physicallayer.wired.can.CanBus;
+
+simple MaskSource extends CanApp { @class(MaskSource); }
 
 network CanXlMixedNet
 {
@@ -127,7 +167,7 @@ seed-set = 0
 *.ecuB.app[0].startTime = 1ms
 *.ecuB.app[0].sendCount = 1
 
-*.ecuC.numApps = 3
+*.ecuC.numApps = 5
 *.ecuC.app[0].frameFormat = "xl"
 *.ecuC.app[0].canId = 0x100
 *.ecuC.app[0].vcid = 0x2A
@@ -154,6 +194,25 @@ seed-set = 0
 *.ecuC.app[2].payloadLength = 1B
 *.ecuC.app[2].startTime = 7ms
 *.ecuC.app[2].sendCount = 1
+
+*.ecuC.app[3].receiveEnabled = false
+*.ecuC.app[3].frameFormat = "xl"
+*.ecuC.app[3].canId = 0x100
+*.ecuC.app[3].vcid = 0x2A
+*.ecuC.app[3].af = 0x1122CCBB
+*.ecuC.app[3].payloadLength = 1B
+*.ecuC.app[3].startTime = 9ms
+*.ecuC.app[3].sendCount = 1
+
+*.ecuC.app[4].typename = "MaskSource"
+*.ecuC.app[4].receiveEnabled = false
+*.ecuC.app[4].frameFormat = "xl"
+*.ecuC.app[4].canId = 0x100
+*.ecuC.app[4].vcid = 0x2A
+*.ecuC.app[4].payloadLength = 1B
+*.ecuC.app[4].startTime = 11ms
+*.ecuC.app[4].sendInterval = 2ms
+*.ecuC.app[4].sendCount = 16
 
 *.ecuD.can[0].mac.acceptanceFilter = "0x000/0x000@0x2A/0xFF:0x11220000/0xFFFF0000"
 *.ecuD.numApps = 1

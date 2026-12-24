@@ -56,6 +56,8 @@ Define_ProtocolTestProgram()
     requireConfirmation(test, "fd.txB.can[0].mac");
     requireOneShotFailure(test, "active.txA.can[0].mac", SimTime(5232000, SIMTIME_NS));
     requireOneShotFailure(test, "active.txB.can[0].mac", SimTime(5232000, SIMTIME_NS));
+    requireConfirmation(test, "xl.txA.can[0].mac");
+    requireOneShotFailure(test, "xl.txB.can[0].mac", SimTime(7065600, SIMTIME_NS));
     return test
         // Successful Classical transmitters sample the same pulse at 75% and 81.25%.
         .meanwhile(exactlyTimes(2, on("both.bus").signal("canAckSample").within(0.009)))
@@ -94,7 +96,6 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("xl.txB.can[0].mac").signal("packetSentToLower")
             .filterEvent(at(7000000)).within(0.009)))
         .meanwhile(never(reception("active.receiver.can[0].mac").within(0.009)))
-        .meanwhile(never(completion("xl.txB.can[0].mac").within(0.009)))
         .meanwhile(never(reception("xl.txB.can[0].mac").within(0.009)))
         .unordered({
             reception("aggregate.receiver.can[0].mac").within(0.002),

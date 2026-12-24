@@ -13,6 +13,22 @@ Set `CanBus.enableControllerMonitoring = true` on a bus whose ports lead directl
 
 The three comparison signals `canArbitrationSample`, `canCollisionSample` and `canSecondarySample` encode `4 × bit index + 2 × driven level + sampled level`. Start of frame has index zero. For example, 54 means that at bit 13 the transmitter drove recessive (1) and sampled dominant (0). The arbitration fixture checks the entire ordered sequence, including both stuff bits before this loss.
 
+## Which decisions change the bus outcome?
+
+[Controller decisions](Iso11898ControllerDecisions.test) runs seven isolated links twice. Run 0 uses the ordinary controller inputs. In run 1 a test PHY changes one local input per link or withholds a flag after the controller requests it. Both runs use the same bus configuration and initial bids. The fixture checks the resulting bus and MAC events.
+
+| Local change in run 1 | Required effect |
+| --- | --- |
+| A samples dominant on the shared recessive first identifier bit. | A withdraws and receives B's 0x600 frame. In run 0 B withdraws and receives A's 0x500 frame. |
+| B sees its own recessive level during a collision. | Neither controller reports a local mismatch or drives a flag. The bus still aborts both sends because their wire images differ. Each MAC drops both one-shot frames without confirming either. Both the Classical CAN payload and CAN FD BRS collisions exercise this case. |
+| B detects each collision, but the test PHY withholds its flag. | B still reports the request. The 12 µs dominant interval disappears. |
+| B measures 625 ns of round-trip delay instead of 1 µs. | At the local propagation limit B accepts the frame and A confirms transmission. |
+| B measures a 4 Mbit/s data rate matching its own setting. | B accepts the frame despite the unchanged 2 Mbit/s transmitter configuration. |
+| B substitutes a valid preface CRC for the altered service data unit type (SDT). | At 40.275 µs B and a peer have the same damaged input. Only B's local copy is repaired. At 40.300 µs B sees a foreign error and the peer remains a detector. |
+| The slipping receiver detects the stuff error but withholds its flag. | The receiver still reports its request while the bus records zero dominant time. |
+
+These deliberately inconsistent local inputs test the dependency on controller decisions. The medium still schedules the error phase even when the flag is withheld. The fixture does not establish independent physical clocks or full receiver decoding.
+
 ## Error probability and delivery
 
 The [BER fixture](Iso11898FaultInjection.test) tests the independent bit-error model with nominal-phase bit error rate (BER) zero. For data-phase BER p and n data bits including fixed stuff, the expected probability of a faulty frame is 1 − (1 − p)ⁿ.
@@ -22,3 +38,5 @@ The [BER fixture](Iso11898FaultInjection.test) tests the independent bit-error m
 | Data bits | 4631 | 9137 | 13642 | 18148 |
 
 Two seeds each exercise 160 one-shot frames per length at each of 0.00003 and 0.0001 BER. Each cell checks the number of faults within four binomial standard deviations. Packet tree IDs must partition the transmitted frames into clean and corrupt bids. The delivered set must equal the clean set, so a dropped clean frame cannot cancel out a delivered corrupt one. An isolated PHY probe adds 10,000 trials per combination of five lengths and five rates, including zero. These finite checks constrain the model at the tested points.
+
+The [held-out sweep](Iso11898XlBerSweep.test) interleaves all 2,048 payload lengths on a single XL link. BER 0.000073 uses seeds 101 and 103, while 0.000191 uses 107 and 109. The bus uses an independent copy of the sender’s random stream. It computes the probability from the observed length, checks every decision and consumes the bit-position draw on a fault. This check depends on the draw order. For each run, the expected count sums individual fault probabilities and the variance sums pᵢ(1 − pᵢ) over the frames. Four standard deviations bound each consecutive group of 256 lengths and the whole run. Deliveries must match the clean bids by tree and length.

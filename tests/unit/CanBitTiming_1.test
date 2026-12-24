@@ -4,6 +4,7 @@ arbitration ordering, SocketCAN DLT 227 header serialization, and CanIdPacketCom
 
 %includes:
 #include "../../../protocol/can/CanTestChecks.h"
+#include <bitset>
 #include <cmath>
 #include <vector>
 
@@ -205,9 +206,23 @@ EV << "Stuffing and CRC OK\n";
     CAN_CHECK(durNoBrs.dataBits == 0);
     CAN_CHECK(durNoBrs.duration > durBrs.duration);
 
-    // Independently specified DLC table. The EXACT checks below are accounting
-    // identities, not an independent oracle for dynamic stuff bit counts;
-    // CanFrameVectors_1 supplies independently constructed wire vectors.
+    // ISO 11898-1:2024 6.6.13.2. Insert the opposite bit before the next
+    // source bit after five equal bits. At the end of data the fixed CRC
+    // stuff bit takes its place. Keep the run across the BRS boundary.
+    auto countStuff = [](const std::string& raw, size_t boundary) {
+        char last = '-';
+        int run = 0, nominal = 0, data = 0;
+        for (size_t i = 0; i < raw.size(); ++i) {
+            if (run == 5) {
+                last = last == '0' ? '1' : '0';
+                run = 1;
+                ++(i < boundary ? nominal : data);
+            }
+            run = raw[i] == last ? run + 1 : 1;
+            last = raw[i];
+        }
+        return std::make_pair(nominal, data);
+    };
     const uint16_t fdLengths[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64};
     for (uint16_t dlc = 0; dlc < 16; ++dlc) {
         const uint16_t len = fdLengths[dlc];
@@ -231,10 +246,23 @@ EV << "Stuffing and CRC OK\n";
             CAN_CHECK(dNone.fixedStuffBits == fixedStuff);
             CAN_CHECK(dNone.dataBits == 1 + 4 + 8 * len + 4 + crcBits + fixedStuff);
 
-            auto dExact = CanBitTiming::computeFrameDuration(h, std::vector<uint8_t>(len, 0x55),
-                bps(500000), bps(2000000), bps(10000000), CanStuffingMode::EXACT);
-            CAN_CHECK(dExact.nominalBits == nominalBits + dExact.stuffBitsNominal);
-            CAN_CHECK(dExact.dataBits == 1 + 4 + 8 * len + 4 + crcBits + fixedStuff + dExact.stuffBitsData);
+            // SOF through BRS for extended ID 0x12345678 or base ID 0x123.
+            const std::string prefix = extended ? "010010001101110001010110011110000101" : "00010010001100101";
+            for (uint8_t fill : {0x55, 0x00}) {
+                std::string raw = prefix + "0" + std::bitset<4>(dlc).to_string(); // ESI, DLC
+                for (int i = 0; i < len; ++i)
+                    raw += std::bitset<8>(fill).to_string();
+                auto [nominalStuff, dataStuff] = countStuff(raw, prefix.size());
+                int nominal = nominalBits + nominalStuff;
+                int data = 1 + 4 + 8 * len + 4 + crcBits + fixedStuff + dataStuff;
+                auto exact = CanBitTiming::computeFrameDuration(h, std::vector<uint8_t>(len, fill),
+                    bps(500000), bps(2000000), bps(10000000), CanStuffingMode::EXACT);
+                CAN_CHECK(exact.stuffBitsNominal == nominalStuff);
+                CAN_CHECK(exact.stuffBitsData == dataStuff);
+                CAN_CHECK(exact.fixedStuffBits == fixedStuff);
+                CAN_CHECK(exact.nominalBits == nominal && exact.dataBits == data);
+                CAN_CHECK(exact.duration == SimTime(2000 * nominal + 500 * data, SIMTIME_NS));
+            }
         }
     }
 }

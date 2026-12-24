@@ -14,6 +14,7 @@ ISO 11898-1:2024 opt-in analytical propagation-delay and bit-timing model (PR 10
 %includes:
 #include "rodas/physicallayer/wired/can/CanBus.h"
 #include <cmath>
+#include <memory>
 #include "ProtocolTest.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
@@ -55,14 +56,33 @@ Define_ProtocolTestProgram()
         // For ID 0x150 one stuff bit precedes BRS. At 75% of the nominal
         // bit, BRS is sampled at 17 * 2 + 1.5 us. The CRC delimiter is
         // 97 fast bits later. Both other stations sample the first bid.
-        test.meanwhile(exactlyTimes(230, on("bus").signal("canReceiverSampleTime")
-                .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1, SIMTIME_MS); }).within(0.005)))
+        // The bus emits 2 * port + level immediately before each offset.
+        struct ReceiverSamples {
+            int port = -1;
+            int samples[3] = {};
+        };
+        auto state = std::make_shared<ReceiverSamples>();
+        test.meanwhile(exactlyTimes(230, on("bus").signal("canReceiverSample")
+                .filterEvent([state](const MatchContext& c) {
+                    if (c.event.time != SimTime(1, SIMTIME_MS))
+                        return false;
+                    if (state->port != -1 || c.event.value < 2 || c.event.value > 5)
+                        throw cRuntimeError("Invalid receiver sample port");
+                    state->port = int(c.event.value) / 2;
+                    return true;
+                }).within(0.005)))
+            .meanwhile(exactlyTimes(230, on("bus").signal("canReceiverSampleTime")
+                .filterEvent([state](const MatchContext& c) { return c.event.time == SimTime(1, SIMTIME_MS); }).within(0.005)))
             .meanwhile(exactlyTimes(10, on("bus").signal("canReceiverSampleTime")
-                .filterEvent([run, index = 0](const MatchContext& c) mutable {
+                .filterEvent([state, run](const MatchContext& c) {
                     if (c.event.time != SimTime(1, SIMTIME_MS))
                         return false;
                     const auto t = SimTime(c.event.value) - SimTime(run == 2 ? 125 : 0, SIMTIME_NS);
-                    switch (index++ % 115) {
+                    if (state->port == -1 || state->samples[state->port] >= 115)
+                        throw cRuntimeError("Missing or repeated receiver sample port");
+                    int index = state->samples[state->port]++;
+                    state->port = -1;
+                    switch (index) {
                         case 16: return t == SimTime(33500, SIMTIME_NS);
                         case 17: return t == SimTime(35500, SIMTIME_NS);
                         case 18: return t == SimTime(36000, SIMTIME_NS);

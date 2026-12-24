@@ -34,12 +34,12 @@ class INET_API CanPhy : public SimpleModule
         uint8_t driven = 0, received = 0;
     };
     const LoopCheck& getLoopCheck() const { return loopCheck; }
-    bool compareBit(int index, int driven, int sampled, simsignal_t signal);
+    virtual bool compareBit(int index, int driven, int sampled, simsignal_t signal);
     void reactToMismatch(int index);
-    bool dataRateMismatch(bool xl, bps transmitterRate);
-    bool propagationLimitExceeded(double roundTrip, bps transmitterRate);
-    bool detectPcrcError(const can::CanFrameHeader& header, const std::vector<uint8_t>& bits);
-    bool driveActiveFlag(can::CanErrorType error);
+    virtual bool dataRateMismatch(bool xl, bps transmitterRate);
+    virtual bool propagationLimitExceeded(double roundTrip, bps transmitterRate);
+    virtual bool detectPcrcError(const can::CanFrameHeader& header, const std::vector<uint8_t>& bits);
+    virtual bool driveActiveFlag(can::CanErrorType error);
 
   protected:
     LoopCheck loopCheck;

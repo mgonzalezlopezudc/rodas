@@ -1,0 +1,312 @@
+%description:
+ISO 11898-1:2024 6.6.17.4, 6.6.21.2–3 and 7.3.5.
+For each isolated bus run 0 uses normal controller decisions. In run 1 a
+test PHY changes one local observation or withholds one flag request.
+The bus configuration, submitted frames and other controllers are unchanged.
+These artificial inputs test causality in the model. Arbitration and timing
+checks still execute at bid resolution, not on independent clocks.
+
+%extraargs: -r 0..1
+
+%includes:
+#include "../../CanPhaseObserver.h"
+#include "../../CanObservedPhy.h"
+#include "ProtocolTest.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+// Check what the bus supplied before changing it. The comparison itself
+// always runs in the production PHY, including on the disturbed input.
+class DecisionPhy : public CanObservedPhy
+{
+    bool change(const char *kind) {
+        return par("disturb").boolValue() && par("intervention").stdstringValue() == kind;
+    }
+
+    bool compareBit(int index, int driven, int sampled, simsignal_t signal) override {
+        if (index == 1 && change("withdraw")) {
+            if (driven != 1 || sampled != 1 || signal != registerSignal("canArbitrationSample"))
+                throw cRuntimeError("Expected both identifiers to begin recessive");
+            sampled = 0;
+        }
+        if (signal == registerSignal("canCollisionSample") && change("echo")) {
+            if ((index != 20 && index != 16) || driven != 1 || sampled != 0)
+                throw cRuntimeError("Expected recessive versus dominant at the first differing bit");
+            sampled = 1;
+        }
+        return CanPhy::compareBit(index, driven, sampled, signal);
+    }
+
+    bool driveActiveFlag(CanErrorType error) override {
+        bool request = CanPhy::driveActiveFlag(error);
+        return request && !change("withhold");
+    }
+
+    bool propagationLimitExceeded(double roundTrip, bps transmitterRate) override {
+        if (change("delay")) {
+            if (std::abs(roundTrip - 1e-6) > 1e-12)
+                throw cRuntimeError("Expected a 1 us round trip");
+            roundTrip = 625e-9; // exactly 5 of 16 quanta at 500 kbit/s
+        }
+        return CanPhy::propagationLimitExceeded(roundTrip, transmitterRate);
+    }
+
+    bool dataRateMismatch(bool xl, bps transmitterRate) override {
+        if (change("rate")) {
+            if (xl || transmitterRate != bps(2e6))
+                throw cRuntimeError("Expected CAN FD with a 2 Mbit/s data phase");
+            transmitterRate = bps(4e6);
+        }
+        return CanPhy::dataRateMismatch(xl, transmitterRate);
+    }
+
+    bool detectPcrcError(const CanFrameHeader& header, const std::vector<uint8_t>& bits) override {
+        // Priority 0x555, SDT=0, one 0xaa byte. PCRC 0x0f2d still
+        // covers the original SDT. Wire index 21 carries its flipped MSB.
+        const std::string expected = "0101010101010011011101000000001000000000010001011110101011010";
+        if (bits.size() != expected.size() || simTime() != SimTime(1040275, SIMTIME_NS))
+            throw cRuntimeError("Wrong sampled prefix length or time");
+        for (size_t i = 0; i < bits.size(); ++i)
+            if (bits[i] != expected[i] - '0')
+                throw cRuntimeError("Unexpected PCRC input bit %zu", i);
+        auto local = bits;
+        if (change("repair")) {
+            // Leave SDT=128 at odds with the packet metadata. Replace
+            // only the stuffed PCRC field by the code for SDT=128 (0x0a49).
+            const std::string repaired = "0101010101010011011101000000001000000000010001010100110010010";
+            for (size_t i = 0; i < repaired.size(); ++i)
+                local[i] = repaired[i] - '0';
+        }
+        return CanPhy::detectPcrcError(header, local);
+    }
+};
+Define_Module(DecisionPhy);
+
+// Apply the same unlabelled SDT fault to both runs, before bus validation.
+class DecisionBus : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override {
+        auto bid = dynamic_cast<CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID && par("flipSdt").boolValue()) {
+            if (bid->getWireBits(21) != 0 || bid->getBitErrorInjected())
+                throw cRuntimeError("Expected intact SDT");
+            bid->setWireBits(21, 1);
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(DecisionBus);
+
+Define_ProtocolTestProgram()
+{
+    const bool disturbed = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    ProtocolTest test("iso11898_controller_decisions");
+    // The last bids arrive at 2 ms. Observe every link from startup
+    // through 3 ms, including the loser's retry.
+    auto count = [&](const char *source, const char *signal, int n) {
+        test.meanwhile(exactlyTimes(n, on(source).signal(signal).within(0.003)));
+    };
+    auto value = [&](const char *source, const char *signal, double expected, simtime_t time) {
+        test.meanwhile(exactlyTimes(1, on(source).signal(signal).filterValue(expected)
+            .filterEvent([time](const MatchContext& c) { return c.event.time == time; }).within(0.003)));
+    };
+    const auto start = SimTime(1, SIMTIME_MS);
+    // Both IDs begin with a recessive bit. Only A sees a local dominant
+    // bit in run 1 and must immediately become the receiving station.
+    value("arbitration.a.can[0].phy", "canArbitrationSample", disturbed ? 6 : 7, start);
+    value("arbitration.bus", "frameStarter", disturbed ? 1 : 0, start);
+    count("arbitration.a.can[0].mac", "canArbitrationLost", disturbed);
+    count("arbitration.b.can[0].mac", "canArbitrationLost", !disturbed);
+    const char *loser = disturbed ? "arbitration.a.can[0].mac" : "arbitration.b.can[0].mac";
+    test.meanwhile(exactlyTimes(1, on(loser).signal("packetReceivedFromLower")
+        .filterEvent([disturbed](const MatchContext& c) {
+            return c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == (disturbed ? 0x600 : 0x500);
+        }).within(0.003)));
+
+    // The collision on both links is real. Only B's local echo changes
+    // on the first. On the second, B detects it but cannot drive the flag.
+    // At 500 kbit/s the sample precedes the boundary by 0.5 us.
+    // The first difference is at data bit 20 or CAN FD BRS bit 16.
+    // The bus still aborts divergent wire images if both transmitters
+    // see their own levels. Neither then reports itself as detector.
+    for (auto node : {"echo.a.can[0]", "echo.b.can[0]"}) {
+        auto phy = std::string(node) + ".phy";
+        auto mac = std::string(node) + ".mac";
+        count(phy.c_str(), "canCollisionSample", 2);
+        count(phy.c_str(), "observedDetectorErrorType", 2);
+        count(mac.c_str(), "packetDropped", 2);
+        count(mac.c_str(), "canTransmissionConfirmed", 0);
+    }
+    count("echo.a.can[0].phy", "canActiveFlagDrive", 0);
+    count("echo.b.can[0].phy", "canActiveFlagDrive", disturbed ? 0 : 2);
+    count("collision.b.can[0].phy", "canActiveFlagDrive", 2);
+    for (int bit : {20, 16}) {
+        const auto bid = SimTime(bit == 20 ? 1 : 2, SIMTIME_MS);
+        const auto boundary = bid + SimTime((bit + 1) * 2, SIMTIME_US);
+        const auto sample = boundary - SimTime(500, SIMTIME_NS);
+        value("echo.bus", "firstDifference", bit, bid);
+        value("echo.a.can[0].phy", "canCollisionSample", 4 * bit, sample);
+        value("echo.a.can[0].phy", "observedDetectorErrorType", -CAN_ERR_BIT, boundary);
+        value("echo.b.can[0].phy", "canCollisionSample", 4 * bit + 2 + disturbed, sample);
+        value("echo.b.can[0].phy", "observedDetectorErrorType", disturbed ? -CAN_ERR_BIT : CAN_ERR_BIT, boundary);
+        value("echo.bus", "dominantInterval", disturbed ? 0 : 12e-6, boundary);
+        value("collision.bus", "firstDifference", bit, bid);
+        value("collision.b.can[0].phy", "canCollisionSample", 4 * bit + 2, sample);
+        value("collision.b.can[0].phy", "canActiveFlagDrive", CAN_ERR_BIT, boundary);
+        value("collision.b.can[0].phy", "observedDetectorActiveFlag", !disturbed, boundary);
+        value("collision.bus", "dominantInterval", disturbed ? 0 : 12e-6, boundary);
+    }
+
+    // Repair only the measured delay or data rate. Both receivers must
+    // switch from requesting a flag to accepting the previously rejected frame.
+    count("delay.b.can[0].phy", "canExcessPropagationTime", !disturbed);
+    count("rate.b.can[0].phy", "canDataRateMismatch", !disturbed);
+    for (auto link : {"delay", "rate"}) {
+        count((std::string(link) + ".b.can[0].phy").c_str(), "canActiveFlagDrive", !disturbed);
+        count((std::string(link) + ".bus").c_str(), "dominantInterval", !disturbed);
+        count((std::string(link) + ".b.can[0].mac").c_str(), "packetReceivedFromLower", disturbed);
+        count((std::string(link) + ".a.can[0].mac").c_str(), "canTransmissionConfirmed", disturbed);
+    }
+
+    // Both receivers sample the same damaged preface. A local repair on B
+    // removes B alone from the detector set. The shared error remains.
+    const auto pcrc = SimTime(1040300, SIMTIME_NS);
+    value("pcrc.bus", "canWireValidationError", CAN_ERR_PCRC, start);
+    count("pcrc.b.can[0].phy", "canPcrcMismatch", !disturbed);
+    value("pcrc.b.can[0].phy", "observedDetectorErrorType", disturbed ? -CAN_ERR_PCRC : CAN_ERR_PCRC, pcrc);
+    value("pcrc.peer.can[0].phy", "canPcrcMismatch", 60, SimTime(1040275, SIMTIME_NS));
+    value("pcrc.peer.can[0].phy", "observedDetectorErrorType", CAN_ERR_PCRC, pcrc);
+
+    // The same stuff error and request in both runs. Check whether the
+    // bus actually drives dominant, independently of the PHY diagnostic.
+    const auto slip = start + SimTime(212526209, SIMTIME_PS);
+    value("slip.b.can[0].phy", "canActiveFlagDrive", CAN_ERR_STUFF, slip);
+    value("slip.b.can[0].phy", "observedDetectorActiveFlag", !disturbed, slip);
+    value("slip.bus", "dominantInterval", disturbed ? 0 : 12e-6, slip);
+    return test;
+}
+
+%activity:
+EV << "iso11898_controller_decisions compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+
+simple DecisionPhy extends CanObservedPhy {
+    @class(DecisionPhy);
+    bool disturb;
+    string intervention = default("");
+}
+simple DecisionBus extends CanPhaseObserver {
+    @class(DecisionBus);
+    bool flipSdt = default(false);
+}
+module DecisionLink {
+    parameters:
+        bool extraReceiver = default(false);
+    submodules:
+        bus: DecisionBus;
+        a: CanNode;
+        b: CanNode;
+        peer: CanNode if extraReceiver;
+    connections:
+        a.cang[0] <--> bus.port++;
+        b.cang[0] <--> bus.port++;
+        peer.cang[0] <--> bus.port++ if extraReceiver;
+}
+network ControllerDecisions {
+    submodules:
+        arbitration: DecisionLink;
+        echo: DecisionLink;
+        collision: DecisionLink;
+        delay: DecisionLink;
+        rate: DecisionLink;
+        pcrc: DecisionLink;
+        slip: DecisionLink;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = ControllerDecisions
+seed-set = 0
+sim-time-limit = 4ms
+simtime-resolution = ps
+*.*.bus.enableControllerMonitoring = true
+*.*.*.can[0].phy.typename = "DecisionPhy"
+*.*.*.can[0].phy.disturb = ${false,true}
+*.echo.*.numApps = 2
+*.collision.*.numApps = 2
+*.*.*.numApps = 1
+*.*.*.app[0].startTime = 1ms
+*.*.a.app[0].sendCount = 1
+*.arbitration.b.app[0].sendCount = 1
+*.echo.b.app[0].sendCount = 1
+*.collision.b.app[0].sendCount = 1
+*.*.*.app[0].sendCount = 0
+*.arbitration.*.can[0].mac.oneShotMode = false
+*.*.*.can[0].mac.oneShotMode = true
+
+*.arbitration.a.can[0].phy.intervention = "withdraw"
+*.arbitration.a.app[0].canId = 0x500
+*.arbitration.b.app[0].canId = 0x600
+
+*.echo.b.can[0].phy.intervention = "echo"
+*.collision.b.can[0].phy.intervention = "withhold"
+*.echo.*.app[0].canId = 0x155
+*.collision.*.app[0].canId = 0x155
+*.echo.*.app[0].payloadLength = 1B
+*.collision.*.app[0].payloadLength = 1B
+*.*.*.app[1].receiveEnabled = false
+*.*.*.app[1].frameFormat = "fbff"
+*.*.*.app[1].canId = 0x255
+*.*.a.app[1].brs = false
+*.*.b.app[1].brs = true
+*.*.*.app[1].payloadLength = 8B
+*.*.*.app[1].fillByte = 0x55
+*.*.*.app[1].startTime = 2ms
+*.*.*.app[1].sendCount = 1
+*.echo.b.app[0].fillByte = 0xff
+*.collision.b.app[0].fillByte = 0xff
+
+*.delay.b.can[0].phy.intervention = "delay"
+*.delay.bus.enablePropagationDelay = true
+*.delay.bus.busLength = 100m
+*.delay.bus.propagationSpeed = 2e8mps
+*.delay.*.can[0].phy.enableBitTimingCheck = true
+*.delay.a.app[0].canId = 0x100
+
+*.rate.b.can[0].phy.intervention = "rate"
+*.rate.*.can[0].phy.enableBitTimingCheck = true
+*.rate.a.can[0].phy.fdDataBitrate = 2Mbps
+*.rate.b.can[0].phy.fdDataBitrate = 4Mbps
+*.rate.a.app[0].canId = 0x200
+*.rate.a.app[0].frameFormat = "fbff"
+*.rate.a.app[0].brs = true
+
+*.pcrc.extraReceiver = true
+*.pcrc.bus.flipSdt = true
+*.pcrc.b.can[0].phy.intervention = "repair"
+*.pcrc.a.app[0].canId = 0x555
+*.pcrc.a.app[0].frameFormat = "xl"
+*.pcrc.a.app[0].payloadLength = 1B
+*.pcrc.a.app[0].fillByte = 0xaa
+*.pcrc.a.app[0].sdt = 0
+
+*.slip.b.can[0].phy.intervention = "withhold"
+*.slip.bus.enableNominalSampling = true
+*.slip.b.can[0].bitrate = 492kbps
+*.slip.b.can[0].phy.enableBitTimingCheck = true
+*.slip.b.can[0].phy.sjw = 1
+*.slip.a.app[0].canId = 0x10
+
+*.*.*.can[0].bitrate = 500kbps
+*.*.*.app[0].payloadLength = 8B
+*.*.*.app[0].fillByte = 0
+
+%contains: stdout
+PROTOCOLTEST iso11898_controller_decisions: PASS

@@ -4,7 +4,8 @@ ISO 11898-1:2024 Clauses 6.6.13–6.6.15 and 6.6.21.2. A two-node
 bus corrupts a dynamic stuff bit in a Classical frame, the leading fixed
 CRC stuff bit in an FD frame, and the final FCP bit in an XL frame.
 Check the receiver error indication before completion and the sender's
-successful retry. These indications cannot establish the sampled ACK level.
+successful retry. The corrupt XL frame aborts before ACK. Only its retry
+schedules a receiver pulse, contributes ACK and samples dominant.
 Each retry crosses the same bus without corruption and is delivered once.
 
 %includes:
@@ -93,7 +94,21 @@ Define_ProtocolTestProgram()
         return on("receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(type)
             .filterEvent([=](const MatchContext& c) { return c.event.time == time; });
     };
+    // Port 1 supplies the ACK. Port 0 samples dominant (1), then checks
+    // the recessive XL delimiter (0). The damaged first bid aborts before
+    // either sample. Include all XL attempts when counting these events.
+    auto xl = [](const MatchContext&) { return attempts[0] != 0; };
+    auto retry = [](const MatchContext&) { return attempts[0] == 2; };
     return ProtocolTest("iso11898_malformed_frame_ack")
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckPulseScheduled").filterEvent(xl).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckPulseScheduled").filterValue(1).filterEvent(retry).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterEvent(xl).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(1).filterEvent(retry).within(0.009)))
+        .meanwhile(exactlyTimes(2, on("bus").signal("canAckSample").filterEvent(xl).within(0.009)))
+        .meanwhile(exactlyTimes(2, on("bus").signal("canAckSample")
+            .filterEvent([index = 0](const MatchContext& c) mutable {
+                return attempts[0] == 2 && index < 2 && c.event.value == 1 - index++;
+            }).within(0.009)))
         .meanwhile(exactlyTimes(3, on("receiver.can[0].mac").signal("packetReceivedFromLower").within(0.009)))
         .meanwhile(exactlyTimes(1, on("receiver.can[0].mac").signal("canRecChanged").filterValue(1)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1012, SIMTIME_US); }).within(0.009)))
@@ -153,6 +168,7 @@ network CanMalformedFrameAckNet
 [General]
 network = CanMalformedFrameAckNet
 seed-set = 0
+*.bus.enableAckTiming = true
 *.*.can[0].phy.typename = "CanObservedPhy"
 sim-time-limit = 10ms
 

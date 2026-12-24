@@ -44,12 +44,14 @@ Define_ProtocolTestProgram()
 {
     auto samples = [](std::vector<long> expected) {
         return [expected, index = size_t(0)](const MatchContext& c) mutable {
-            if (index >= expected.size() || c.event.value != expected[index++])
-                throw cRuntimeError("Unexpected CAN arbitration comparison");
-            return true;
+            return index < expected.size() && c.event.value == expected[index++];
         };
     };
     return ProtocolTest("iso11898_arbitration")
+        // Filter nonmatches are ignored. Count all comparisons separately.
+        .meanwhile(exactlyTimes(3, on("ecuA.can[0].phy").signal("canArbitrationSample").within(0.010)))
+        .meanwhile(exactlyTimes(22, on("ecuB.can[0].phy").signal("canArbitrationSample").within(0.010)))
+        .meanwhile(exactlyTimes(21, on("ecuC.can[0].phy").signal("canArbitrationSample").within(0.010)))
         // Encoded as 4 * index + 2 * driven + sampled. A mismatch ends
         // that contender's sequence even while the others keep comparing.
         .meanwhile(exactlyTimes(3, on("ecuA.can[0].phy").signal("canArbitrationSample")

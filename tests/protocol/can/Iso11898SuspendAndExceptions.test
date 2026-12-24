@@ -8,7 +8,8 @@ ESI preservation, and synthetic error-signal response (PR 5):
    still ERROR_PASSIVE), frame 2 starts arbitration after 3-bit IFS + 8-bit
    Suspend Transmission = 22 us (exact offset 238 us from frame 1 start).
    Active ecuC starts 222 us apart at 15 ms and 15.222 ms, then transmits
-   at 20.462 ms during A's second suspension. The three extra receptions
+   at 20.462 ms during A's second suspension. A receives this tree at
+   20.676 ms, one nominal bit before EOF ends. The three extra receptions
    reduce ecuB's REC to 12 before the synthetic error.
 3. At t=25ms, ecuB sends an explicit ESI=true CAN FD request. The first
    transmission fails. The retry keeps ESI set at the sender and ecuC.
@@ -65,6 +66,8 @@ Define_ProtocolTestProgram()
 {
     const bool arbitration = getSimulation()->getSystemModule()->par("arbitration").boolValue();
     const bool dominant = getSimulation()->getSystemModule()->par("dominant").boolValue();
+    static long suspendedTree;
+    suspendedTree = -1;
     static long explicitTree, markerTree;
     explicitTree = markerTree = -1;
     static simtime_t tTx1;
@@ -84,6 +87,24 @@ Define_ProtocolTestProgram()
             .filterEvent([i = 0](const MatchContext& c) mutable {
                 return c.event.time >= SimTime(20, SIMTIME_MS) && i < 2 &&
                     c.event.time == SimTime(20000 + 238 * i++, SIMTIME_US);
+            }).within(0.025)))
+        // The third C transmission starts during A's suspension. At 500 kbit/s
+        // the 108-bit frame is valid at the receiver after 107 bits.
+        .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetSentToLower")
+            .filterEvent([](const MatchContext& c) {
+                if (c.event.time != SimTime(20462, SIMTIME_US) || c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() != 0x201)
+                    return false;
+                suspendedTree = c.event.treeId;
+                return true;
+            }).within(0.025)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return suspendedTree >= 0 && c.event.treeId == suspendedTree;
+            }).within(0.031)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                return suspendedTree >= 0 && c.event.treeId == suspendedTree && c.event.time == SimTime(20676, SIMTIME_US) &&
+                    c.event.packet->peekAtFront<CanFrameHeader>()->getCanId() == 0x201;
             }).within(0.025)))
         .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("packetSentToLower").within(0.019)))
         .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("packetSentToLower")
