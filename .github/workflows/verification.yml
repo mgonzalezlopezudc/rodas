@@ -56,7 +56,6 @@ jobs:
           ref: &inet_release d32fbda99f64004f9797f40da6626b1b390cf033 # INET v4.8.0
           path: tools
           sparse-checkout: |
-            .github/actions/packages
             _scripts/github
       - uses: actions/checkout@v6
         id: inet
@@ -74,12 +73,25 @@ jobs:
       - name: Prepare the extended INET sources
         if: env.EXTENDED == 'true'
         run: rodas/_scripts/prepare-inet --sources-only inet
-      - uses: ./tools/.github/actions/packages
-      - name: Install SUMO and identify the build environment
+      - name: Identify the weekly Ubuntu package snapshot
+        id: packages
+        run: echo "key=apt-v1-$ImageOS-$ImageVersion-$RUNNER_ARCH-$(date -u +%G%V)-${{ hashFiles('tools/_scripts/github/install-packages.sh', 'rodas/_scripts/ci-packages') }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v5
+        id: apt
+        with:
+          path: ${{ runner.temp }}/rodas-apt
+          key: ${{ steps.packages.outputs.key }}
+      - name: Install framework dependencies and SUMO
+        run: rodas/_scripts/ci-packages ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
+      - uses: actions/cache/save@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/rodas-apt
+          key: ${{ steps.packages.outputs.key }}
+      - name: Identify the build environment
         id: cache
         shell: bash
         run: |
-          sudo apt-get install -y sumo
           inet="${{ steps.inet.outputs.commit }}"
           if [[ "$EXTENDED" == true ]]; then
             # The detached HEAD alone does not identify the staged automotive changes.

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run from the Actions workspace with the pinned INET tools checkout.
+set -euo pipefail
+installer=tools/_scripts/github/install-packages.sh
+export SNAPSHOT="$RUNNER_TEMP/rodas-apt" COVERAGE=false
+options=(-o "Dir::State::Lists=$SNAPSHOT/lists" -o "Dir::Cache::Archives=$SNAPSHOT/archives")
+if [[ ${1:-} == hit ]]; then
+    read -r -a packages <<< "$("$installer" list)"
+    if sudo apt-get "${options[@]}" --no-download install -y --no-install-recommends "${packages[@]}" &&
+       sudo apt-get "${options[@]}" --no-download install -y sumo; then
+        exit 0
+    fi
+    echo "Cached packages are incomplete. Retrying from the mirror."
+    export HIT=false
+    "$installer" install
+    sudo apt-get -o Acquire::Retries=10 install -y sumo
+else
+    "$installer" snapshot
+    sudo apt-get "${options[@]}" -o Acquire::Retries=10 -o APT::Keep-Downloaded-Packages=true install -y sumo
+    sudo rm -f "$SNAPSHOT/archives/lock"
+    sudo chown -R "$(id -u):$(id -g)" "$SNAPSHOT/archives"
+fi
