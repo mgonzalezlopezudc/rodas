@@ -218,6 +218,8 @@ network XlBerSweep
 [General]
 network = XlBerSweep
 sim-time-limit = 6146ms
+cmdenv-event-banners = false
+**.cmdenv-log-level = warn
 num-rngs = 4
 seed-1-mt = ${seed=101,103,107,109}
 seed-2-mt = ${seed}
