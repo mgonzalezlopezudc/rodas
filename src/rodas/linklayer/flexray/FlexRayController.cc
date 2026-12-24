@@ -413,7 +413,12 @@ void FlexRayController::beginStaticSlot()
     emit(staticSlotStartedSignal, static_cast<long>(staticSlot));
     for (int channel = 0; channel < 2; channel++)
         assembleFrame(channel, staticSlot);
-    scheduleBoundary(STATIC_ACTION, (staticSlot - 1) * cycle->staticSlot + cycle->actionPoint);
+    // Keep all nodes in the same scheduling order at slot end, including receivers.
+    // Only skip the action point when the entire cluster has no assigned transmitter.
+    if (configuration->isStaticSlotAssigned(staticSlot))
+        scheduleBoundary(STATIC_ACTION, (staticSlot - 1) * cycle->staticSlot + cycle->actionPoint);
+    else
+        scheduleBoundary(STATIC_END, staticSlot * cycle->staticSlot);
 }
 
 void FlexRayController::endStaticSlot()

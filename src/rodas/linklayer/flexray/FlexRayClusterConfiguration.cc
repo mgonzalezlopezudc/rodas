@@ -114,6 +114,7 @@ void FlexRayClusterConfiguration::readSchedule(const cXMLElement& cluster)
     requireMode(cluster, "synchronization", "TT-D");
     requireMode(cluster, "clockCorrection", "internal");
     cycle.staticSlots = readInteger(cluster, "gNumberOfStaticSlots", 2, 1023, 85);
+    assignedStaticSlots.assign(cycle.staticSlots + 1, false);
     cycle.staticSlot = readInteger(cluster, "gdStaticSlot", 2, 661, 35);
     cycle.actionPoint = readInteger(cluster, "gdActionPointOffset", 1, (cycle.staticSlot - 1) / 2, 4);
     cycle.staticPayloadWords = readInteger(cluster, "gPayloadLengthStatic", 0, 127, 8);
@@ -208,6 +209,8 @@ void FlexRayClusterConfiguration::readSchedule(const cXMLElement& cluster)
                 readInteger(*entry, "payloadWords", cycle.staticPayloadWords, cycle.staticPayloadWords, cycle.staticPayloadWords) :
                 readInteger(*entry, "payloadWords", 0, 127);
             int headerCrc = readInteger(*entry, "headerCrc", 0, 2047);
+            if (slotId <= cycle.staticSlots)
+                assignedStaticSlots[slotId] = true;
             node.transmit.push_back({{slotId, channel, repetition, offset}, static_cast<uint16_t>(headerCrc), payloadWords, mode == "singleShot"});
         }
     }

@@ -198,6 +198,8 @@ class INET_API FlexRayClusterConfiguration : public SimpleModule
     FlexRayCycleConfiguration cycle;
     /// Per-node configuration records keyed by node name.
     std::map<std::string, FlexRayNodeConfiguration> nodes;
+    /// Static slots assigned on either channel in any cycle, indexed by one-based slot ID.
+    std::vector<bool> assignedStaticSlots;
 
     /**
      * Reads and validates the `schedule` XML parameter during `INITSTAGE_LOCAL`.
@@ -220,6 +222,9 @@ class INET_API FlexRayClusterConfiguration : public SimpleModule
      * @return Const reference to @ref FlexRayCycleConfiguration.
      */
     const FlexRayCycleConfiguration& getCycle() const { return cycle; }
+
+    /// Returns whether any node can transmit in this static slot.
+    bool isStaticSlotAssigned(int slotId) const { return assignedStaticSlots.at(slotId); }
 
     /**
      * Looks up the configuration for a named node.
