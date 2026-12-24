@@ -45,12 +45,16 @@ Define_ProtocolTestProgram()
     return ProtocolTest("iso11898_saturated_bus_off_recovery")
         .meanwhile(exactlyTimes(3, on("ecuA.can[0].mac").signal("canErrorStateChanged").within(0.05)))
         // An unstuffed 8-byte CBFF takes 100 nominal bits through ACK.
+        // A selector exception is a nonmatch. Count all contributions as
+        // well as the valid ones so an extra ACK from A cannot be hidden.
+        .meanwhile(exactlyTimes(127, on("bus").signal("canAckContributor")
+            .filterEvent([](const MatchContext&) { return recovering; }).within(0.05)))
         .meanwhile(exactlyTimes(127, on("bus").signal("canAckContributor")
             .filterEvent([](const MatchContext& c) {
                 if (!recovering)
                     return false;
                 if (c.event.value != 2 || c.event.time != recovery.lastOccurrence + SimTime(200, SIMTIME_US))
-                    throw cRuntimeError("Expected only ECU C to acknowledge the peer frame at its ACK boundary");
+                    return false;
                 recovery.lastAck = c.event.time;
                 ++recovery.peerAcks;
                 return true;
