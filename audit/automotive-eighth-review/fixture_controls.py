@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
-"""Run the FlexRay, LIN and SUMO negative controls against temporary release fixtures.
+"""Run the CAN recovery, FlexRay, LIN and SUMO negative controls against temporary release fixtures.
 
 Pass individual review IDs to select a subset. Run without arguments for all.
 """
@@ -16,7 +16,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Change the stimulus or suppress or distort one observation at the test boundary.
 # The diagnostic distinguishes the intended failure from a compilation or setup error.
+# Inject an extra contribution by A at the first recovery group. Leave
+# every scheduled contribution by C in place.
+EXTRA_ACK = (
+    "const auto idle = SimTime(22, SIMTIME_US);",
+    """if (recovery.occurrences == 0)
+                getSimulation()->getSystemModule()->getSubmodule("bus")->emit(registerSignal("canAckContributor"), 0L);
+            const auto idle = SimTime(22, SIMTIME_US);""",
+    "signal=canAckContributor",
+)
+
 CONTROLS = {
+    "can-036": EXTRA_ACK,
+    "can-148": EXTRA_ACK,
     "flexray-022": (
         "inject(42, 10, Kind::ACCEPTED);\n            inject(42, 10, Kind::EQUAL_SEQUENCE_SUPPRESSED);",
         "inject(42, 10, Kind::EQUAL_SEQUENCE_SUPPRESSED);\n            inject(42, 10, Kind::ACCEPTED);",
@@ -24,8 +36,12 @@ CONTROLS = {
     "sumo-005": (
         'status(monitor)', 'status("Ethernet monitor   payload verified awaiting observation")',
         "Monitor and actuator must remain independent"),
+    "flexray-136": (
+        'c.event.time >= SimTime(10098000', 'SimTime(10104400, SIMTIME_NS) >= SimTime(10098000',
+        "assertion failed"),
     "flexray-167": (
-        'at(57220e-6)', 'at(57230e-6)', "assertion failed"),
+        'c.event.time >= SimTime(57220000', 'SimTime(57226525, SIMTIME_NS) >= SimTime(57220000',
+        "assertion failed"),
     "flexray-038": (
         'std::istringstream rows(text);',
         'text.insert(text.find(start), "1"); std::istringstream rows(text);',
@@ -41,6 +57,8 @@ CONTROLS = {
 def run(key, path):
     old, new, diagnostic = CONTROLS[key]
     source = path.read_text()
+    if key.startswith("can-"):
+        source = source.replace('#include "../../CanRecoveryObserver.h"', (path.parent / "CanRecoveryObserver.h").read_text())
     if source.count(old) != 1:
         raise ValueError(f"{key} requires exactly one match in {path}")
     with tempfile.NamedTemporaryFile(mode="w", prefix="ReviewControl", suffix=".test", dir=path.parent) as tmp:
