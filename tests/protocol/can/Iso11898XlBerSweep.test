@@ -185,6 +185,12 @@ Define_Module(SweepBus);
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_xl_ber_sweep")
+        // Error signalling is disabled, so even faulty frames occupy the whole data phase.
+        .meanwhile(exactlyTimes(2048, on("bus").signal("canBusDataRateTime")
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                int length = 1 + (i++ * 997) % 2048;
+                return std::abs(c.event.value - xlDataBits(length) / 10e6) < 1e-12;
+            }).within(6.145)))
         .meanwhile(exactlyTimes(2048, on("sender.can[0].mac").signal("packetSentToLower")
             .filterEvent([i = 0](const MatchContext& c) mutable {
                 return c.event.time == SimTime(1 + 3 * i++, SIMTIME_MS);
