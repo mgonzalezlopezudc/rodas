@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 
 import experiments
 from rodas.automotive import campaign
+from rodas.automotive.scave import Exporter
 
 if not __debug__:
     raise SystemExit("Run this check without Python optimization (-O or -OO)")
@@ -65,10 +66,9 @@ def export(folder, cases):
     query = " OR ".join(f'name =~ "{name}:*"' for name in names)
     files = [folder / "results" / f"{case}-#0.{ext}" for case in cases for ext in ("sca", "vec")]
     output = folder / "observations.csv"
-    subprocess.run(["opp_scavetool", "export", "-F", "CSV-R", "-f", query, "-o", output, *files], check=True)
     data = {case: {} for case in cases}
     runs = {}
-    with output.open() as stream:
+    with Exporter().open(output, files, query) as stream:
         for record in csv.DictReader(stream):
             kind = record["type"]
             if kind not in ("vector", "scalar"):
@@ -86,6 +86,8 @@ def export(folder, cases):
             if (module, name) in data[case]:
                 raise ValueError(f"{case} has duplicate observations for {module}.{name}")
             data[case][module, name] = value
+        if set(runs) != set(cases):
+            raise ValueError(f"Missing exported results for {sorted(set(cases) - set(runs))}")
     return runs, data
 
 

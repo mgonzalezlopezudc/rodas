@@ -12,6 +12,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 
@@ -19,6 +20,9 @@ from replay_icons import icon_url
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
+sys.path.insert(0, str(ROOT / "python"))
+from rodas.automotive.scave import Exporter
+
 HIGHWAY = ["ReplayHighway", "ReplayControl"]
 GATEWAY = ["ReplayGateway", "ReplayOutage"]
 HIGHWAY_NAMES = ["mapemReceived", "spatemReceived", "hazardReactionTriggered", "hazardReactionCleared"]
@@ -66,14 +70,13 @@ def record(directory):
     (directory / "recording.json").write_text(json.dumps(metadata, indent=2))
 
 
-def vectors(directory, config):
+def vectors(directory, config, exporter):
     names = HIGHWAY_NAMES if config in HIGHWAY else GATEWAY_NAMES
     pattern = "type =~ vector AND (" + " OR ".join(f'name =~ "{name}:vector*"' for name in names) + ")"
     source = directory / f"{config}-#0.vec"
     output = directory / f"{config}.csv"
-    subprocess.run(["opp_scavetool", "export", "-F", "CSV-R", "-f", pattern, "-o", output, source], check=True)
     attributes, settings, series = {}, {}, {}
-    with output.open() as stream:
+    with exporter.open(output, [source], pattern) as stream:
         for row in csv.DictReader(stream):
             if row["type"] == "runattr":
                 attributes[row["attrname"]] = row["attrvalue"]
@@ -87,19 +90,19 @@ def vectors(directory, config):
             require(all(math.isfinite(t) and math.isfinite(v) for t, v in samples)
                     and all(a[0] <= b[0] for a, b in zip(samples, samples[1:])), f"Invalid vector {key}")
             series[key] = samples
-    require(series and attributes["configname"] == config and attributes["runnumber"] == attributes["seedset"] == "0",
-            f"Missing or mismatched run {config}")
-    require(settings.get("warmup-period", "0s") == "0s", "Unexpected warm-up")
-    if config in HIGHWAY:
-        require(settings["*.sumoManager.sumoSeed"] == "42" and settings["sim-time-limit"] == "16s",
-                "Unexpected SUMO configuration")
-    else:
-        require(settings["sim-time-limit"] == "240ms", "Unexpected gateway duration")
+        require(series and attributes["configname"] == config and attributes["runnumber"] == attributes["seedset"] == "0",
+                f"Missing or mismatched run {config}")
+        require(settings.get("warmup-period", "0s") == "0s", "Unexpected warm-up")
+        if config in HIGHWAY:
+            require(settings["*.sumoManager.sumoSeed"] == "42" and settings["sim-time-limit"] == "16s",
+                    "Unexpected SUMO configuration")
+        else:
+            require(settings["sim-time-limit"] == "240ms", "Unexpected gateway duration")
     return series
 
 
-def highway(directory, config):
-    series = vectors(directory, config)
+def highway(directory, config, exporter):
+    series = vectors(directory, config, exporter)
     names, tracks, equipped = {}, defaultdict(list), []
     events, generated, cams, meter = [], {}, defaultdict(list), []
     warnings = {}
@@ -111,6 +114,9 @@ def highway(directory, config):
             t, path, message = fields
             t = float(t)
             node = path.split(".")[1]
+            # Pose, lane and detector records do not contribute to this replay.
+            if message.startswith(("SUMO pose ", "SUMO lane ", "SUMO detector ", "Started CAM ")):
+                continue
             who = names.get(node, node)
             words = message.split()
             if message.startswith("SUMO sample "):
@@ -160,8 +166,8 @@ def highway(directory, config):
                 infrastructure=infrastructure, generated=len(generated), warnings=list(warnings.values()))
 
 
-def gateway(directory, config):
-    data = vectors(directory, config)
+def gateway(directory, config, exporter):
+    data = vectors(directory, config, exporter)
     traces = {
         "CAN source": [t for t, v in data["source.app[0]", "packetSent"]],
         "Gateway admission": [t for t, v in data["gateway.host", "gatewayIngressDelay"]],
@@ -230,8 +236,9 @@ def main():
         require(not (directory / "recording.json").exists(), "Choose a new directory or use --reuse")
         record(directory)
     metadata = json.loads((directory / "recording.json").read_text())
-    enabled, control = [highway(directory, config) for config in HIGHWAY]
-    buses = [gateway(directory, config) for config in GATEWAY]
+    exporter = Exporter()
+    enabled, control = [highway(directory, config, exporter) for config in HIGHWAY]
+    buses = [gateway(directory, config, exporter) for config in GATEWAY]
     require(buses[0]["CAN source"] == buses[1]["CAN source"], "Unmatched CAN source times")
     report(directory, metadata, enabled, control, buses)
     lanes = [[list(map(float, point.split(",")[:2])) for point in lane.get("shape").split()]

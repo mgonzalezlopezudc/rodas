@@ -348,6 +348,10 @@ The output folder contains
 a log per case, SUMO configurations for the step sweep,
 `results/*.sca`, `results/*.vec`, the filtered `observations.csv` and
 the compact `summary.csv` reproduced here as [measurements.csv](measurements.csv).
+The checker saves an export receipt in `observations.csv.json`. It reuses the CSV
+only when the ordered result files, vector indexes and timestamps, filter,
+exporter build and CSV still match. Remove the receipt to force a fresh export.
+The campaign still checks the raw evidence first and repeats the measurements.
 Keep the log prefix and module levels in [omnetpp.ini](omnetpp.ini).
 The [four lifecycle checks](../connected/multi-event.md#what-survives-a-restart)
 also stop the CAN application or actuator with traffic in flight.

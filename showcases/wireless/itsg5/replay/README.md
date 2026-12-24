@@ -107,6 +107,10 @@ data, drawing code and controls. No server or network connection is required.
 revision and library digest. The directory also retains the input copies,
 Cmdenv logs, vectors, CSV exports and recording metadata. To regenerate only
 the page and report, run `python3 replay.py /tmp/inet-motorway --reuse`.
+Each configuration has a separate `.csv.json` receipt. The replay verifies
+the vector, its index and timestamp, the filter, the exporter build and the CSV
+before reusing an export. Remove a receipt to regenerate that CSV. The replay
+still reads each highway log once and checks the matched observations.
 The inherited embedded configuration disables packet capture. Cmdenv may
 report two unused PCAP filenames. The replay uses the logs and vectors.
 
