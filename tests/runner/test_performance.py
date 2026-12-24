@@ -100,6 +100,7 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(changed("tests/smoke"), {"smoke"})
         self.assertEqual(changed("tests/protocol/fault.test"), {"native"})
         self.assertEqual(changed("tests/parallel-fixtures.py"), {"native"})
+        self.assertEqual(changed("tests/run-extended"), {"native"})
         self.assertEqual(changed("examples/config.ini"), {"smoke", "native"})
         baseline = fingerprint("native", [], ["cmd", "4"], "")
         self.assertNotEqual(baseline, fingerprint("native", [], ["cmd", "2"], ""))
@@ -117,3 +118,43 @@ class PerformanceTest(unittest.TestCase):
         self.assertIn("| debug smoke | 2.000 | +0.0% |", report)
         self.assertIn("| release native | 2.000 | +0.0% |", report)
         self.assertIn("| debug | hit | 3/4 (75.0%) | — |", report)
+
+    def test_native_cache_log_counts_final_results(self):
+        simulation = runpy.run_path(str(SCRIPT))["simulation"]
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            for phase in ("build", "native", "smoke"):
+                (folder / f"{phase}.json").write_text("{}")
+            for name in ("framework", "workload", "cpu"):
+                (folder / f"{name}.txt").write_text("sample")
+            (folder / "ccache.txt").write_text("direct_cache_hit 8\npreprocessed_cache_hit 1\ncache_miss 1\n")
+            self.assertNotIn("compiler", simulation(folder)["native"])
+            (folder / "native-compiler.log").write_text(
+                "# file.cc\ndirect_cache_miss\npreprocessed_cache_hit\n"
+                "# probe.cc\ndirect_cache_hit\n# other.cc\ndirect_cache_miss\ncache_miss\n")
+            result = simulation(folder)
+            self.assertEqual(result["native"]["compiler"], dict(hits=2, calls=3))
+            self.assertEqual(result["compiler"], dict(hits=9, calls=10))
+
+    def test_native_warm_alert_requires_comparable_runs_and_material_delay(self):
+        current = self.current["debug"]["native"]
+        prior = self.prior["debug"]["native"]
+        current.update(elapsed_seconds=30, compiler=dict(hits=95, calls=100))
+        prior.update(elapsed_seconds=25)
+        self.assertNotIn("Warm native", self.report())
+        prior["compiler"] = dict(hits=95, calls=100)
+        self.assertIn("Warm native slowdown in debug", self.report())
+        current["elapsed_seconds"] = 29.99
+        self.assertNotIn("Warm native", self.report())
+        current["elapsed_seconds"], prior["elapsed_seconds"] = 6, 2
+        self.assertNotIn("Warm native", self.report())
+        current["elapsed_seconds"] = 10
+        prior["compiler"]["hits"] = 94
+        self.assertNotIn("Warm native", self.report())
+        prior["compiler"]["hits"] = 100
+        prior["inputs"] = "other"
+        self.assertNotIn("Warm native", self.report())
+        current["compiler"]["hits"] = 90
+        self.assertIn("Review `native-compiler.log`", self.report())
+        current["compiler"] = dict(hits=0, calls=0)
+        self.assertNotIn("Review `native-compiler.log`", self.report())

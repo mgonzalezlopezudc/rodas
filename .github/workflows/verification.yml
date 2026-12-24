@@ -178,7 +178,7 @@ jobs:
         id: probes
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ${{ steps.cache.outputs.prefix }}-rodas-${{ steps.cache.outputs.image }}-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
+          key: ${{ steps.cache.outputs.prefix }}-rodas-${{ steps.cache.outputs.image }}-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/run-extended', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
           restore-keys: |
             ${{ steps.cache.outputs.prefix }}-rodas-
             ${{ steps.cache.outputs.fallback }}
@@ -208,6 +208,7 @@ jobs:
           else
             native=(make check-focused JOBS=2)
           fi
+          export CCACHE_STATSLOG="$RUNNER_TEMP/native-compiler.log"
           python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log"
       - name: Record compiler cache statistics and comparison inputs
         working-directory: rodas
@@ -256,6 +257,7 @@ jobs:
             ${{ runner.temp }}/native.json
             ${{ runner.temp }}/smoke.json
             ${{ runner.temp }}/ccache.txt
+            ${{ runner.temp }}/native-compiler.log
             ${{ runner.temp }}/framework.txt
             ${{ runner.temp }}/workload.txt
             ${{ runner.temp }}/cpu.txt

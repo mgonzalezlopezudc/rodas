@@ -1,4 +1,5 @@
 """Measure checked commands and compare successful CI runs on matching workloads."""
+from collections import Counter
 import hashlib
 import json
 import os
@@ -36,7 +37,7 @@ def fingerprint(phase, entries, command, exclusions):
             return name.endswith((".ned", ".ini", ".xml", ".sumocfg"))
         if phase == "smoke":
             return name == "tests/smoke"
-        return name in ("Makefile", "tests/run-test", "tests/parallel-fixtures.py") or (
+        return name in ("Makefile", "tests/run-test", "tests/run-extended", "tests/parallel-fixtures.py") or (
             name.startswith("tests/") and name.endswith((".test", ".cc", ".cpp", ".h", ".ned",
                                                         ".ini", ".xml", ".sumocfg", ".bin", ".uper")))
 
@@ -57,6 +58,12 @@ def simulation(folder):
     hits = int(stats["direct_cache_hit"]) + int(stats["preprocessed_cache_hit"])
     total = hits + int(stats["cache_miss"])
     result["compiler"] = dict(hits=hits, calls=total)
+    # ccache logs one result per line. A direct miss may still hit after preprocessing.
+    log = folder / "native-compiler.log"
+    if log.exists():
+        counts = Counter(log.read_text().splitlines())
+        hits = counts["direct_cache_hit"] + counts["preprocessed_cache_hit"]
+        result["native"]["compiler"] = dict(hits=hits, calls=hits + counts["cache_miss"])
     result["framework"] = (folder / "framework.txt").read_text().strip()
     result["workload"] = (folder / "workload.txt").read_text().strip()
     result["cpu"] = (folder / "cpu.txt").read_text().strip()
@@ -105,6 +112,28 @@ def sustained_changes(current, history):
             compare(f"{mode} {step}", run[step], [item[step] for item in matching if same_phase(run, item, step)])
 
 
+def native_diagnostics(mode, run, old):
+    sample = run["native"]
+    stats = sample.get("compiler")
+    if not stats or not stats["calls"]:
+        return
+    misses = stats["calls"] - stats["hits"]
+    print(f"\n{mode.capitalize()} native compilation had {misses} misses in {stats['calls']} cacheable calls.")
+    if misses >= 10 and misses >= 0.1 * stats["calls"]:
+        print("Review `native-compiler.log` for repeated misses before interpreting elapsed time.")
+    if old.get("workload") != run["workload"] or not same_phase(run, old, "native"):
+        return
+    previous = old["native"]
+    for row in (sample, previous):
+        cache = row.get("compiler")
+        if not cache or not cache["calls"] or cache["hits"] < 0.95 * cache["calls"]:
+            return
+    baseline = previous["elapsed_seconds"]
+    if baseline > 0 and sample["elapsed_seconds"] >= max(baseline * 1.2, baseline + 5):
+        print(f"\n**Warm native slowdown in {mode}** against the previous matching run. "
+              "Repeat this commit to check for runner variation.")
+
+
 def report(current, prior):
     print("### Performance")
     print(f"Commit `{current['commit'][:12]}`")
@@ -149,6 +178,7 @@ def report(current, prior):
     print("\nPeak memory is the largest process RSS. Timings exclude framework setup and are advisory.")
 
     for mode in ("debug", "release"):
+        native_diagnostics(mode, current[mode], prior.get(mode, {}))
         cpu = current[mode].get("cpu")
         previous_cpu = prior.get(mode, {}).get("cpu")
         if cpu:
