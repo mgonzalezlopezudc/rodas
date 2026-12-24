@@ -91,6 +91,7 @@ def export(folder, cases):
 
 def measure(folder, case, run, data):
     text = (folder / (case + ".log")).read_text()
+    network = "VisualizedVehiclePlatform" if case.endswith("Visualized") else "VehiclePlatform"
     case = case.removesuffix("Visualized")
     assert f"Assigned runID={run}\n" in text and "Simulation time limit reached" in text, case
     domain = ("onboard.gateway.ecu", "ecuBusy:timeavg") in data
@@ -108,7 +109,7 @@ def measure(folder, case, run, data):
         return samples[0][0] if samples else None
 
     def trace(module, pattern, expected=True):
-        records = re.findall(r"^([0-9.]+)\|VehiclePlatform\." + re.escape(module) + r"\|" + pattern, text, re.M)
+        records = re.findall(rf"^([0-9.]+)\|{network}\." + re.escape(module) + r"\|" + pattern, text, re.M)
         assert len(records) == int(expected), (case, module, pattern, records)
         return float(records[0]) if records else None
 
@@ -142,7 +143,7 @@ def measure(folder, case, run, data):
         if domain and forwarded is not None:
             assert sent <= forwarded, case
     assert applied == trace(sink, rf"BrakeActuation .* serial=1 generationMs={generation} .*disposition=apply ", not lost)
-    submissions = re.findall(r"^([0-9.]+)\|VehiclePlatform\.sumoManager\|SUMO set speed rear ", text, re.M)
+    submissions = re.findall(rf"^([0-9.]+)\|{network}\.sumoManager\|SUMO set speed rear ", text, re.M)
     submitted = float(submissions[0]) if submissions else None
     speeds = data["rear.response", "vehicleSpeed:vector"]
     response = next((time for time, speed in speeds if speed < 15 - 1e-8), None)
