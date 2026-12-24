@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Time Cmdenv phases without adding timestamps to fixture output."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+start = time.monotonic()
+running = None
+first = None
+runs = []
+with subprocess.Popen([Path(os.environ["RODAS_ROOT"]) / "bin/rodas", *sys.argv[1:]],
+                      stdout=subprocess.PIPE) as simulator:
+    for line in simulator.stdout:
+        sys.stdout.buffer.write(line)
+        if line.rstrip() == b"Running simulation...":
+            running = time.monotonic()
+            if first is None:
+                first = running
+        elif running is not None and line.startswith(b"Calling finish() at end of Run #"):
+            runs.append(time.monotonic() - running)
+            running = None
+
+with open(os.environ["RODAS_TIMING"], "a") as out:
+    print(json.dumps(dict(startup_s=None if first is None else first - start,
+                          simulation_s=sum(runs) if runs and running is None else None,
+                          finished_runs=len(runs))), file=out)
+sys.exit(simulator.returncode)
