@@ -22,6 +22,15 @@ namespace inet::protocoltest {
 constexpr int64_t epoch = 710000001234;
 constexpr its::DenmActionId actionId = {0x01020304, 0};
 
+// Inspect the live receiver without changing the service API.
+struct DenmTableProbe : DenmService
+{
+    static bool containsAction(const DenmService& service)
+    {
+        return (service.*&DenmTableProbe::received).count(actionId) != 0;
+    }
+};
+
 static DenmService::Event event(int version = 0)
 {
     DenmService::Event result;
@@ -354,9 +363,16 @@ Define_ProtocolTest(denm_dissemination)
                         c.event.packet->peekDataAsBytes()->getBytes() == *repeatBytes;
                 }).within(0.061));
         test.meanwhile(never(EventPattern(submitted).within(0.04)))
+            .act(action().at(1.059).run<DenmService>("last.denm", [](DenmService& service) {
+                if (!DenmTableProbe::containsAction(service))
+                    throw cRuntimeError("DENM action missing before expiry");
+            }))
             .once(on("last.denm").signal("denmExpired").assertEvent([](const MatchContext& c) {
-                    return c.event.time == SimTime(1.06);
-                }).within(0.945))
+                    const auto service = check_and_cast<DenmService *>(c.event.module);
+                    if (DenmTableProbe::containsAction(*service))
+                        throw cRuntimeError("Expired DENM action still in receiver table");
+                    return c.event.time == SimTime(1.06) && c.event.hasValue && c.event.value == 0;
+                }).within(0.002))
             .meanwhile(never(EventPattern(submitted).within(run == 11 ? 1.06 : 0.07)));
         if (run == 2)
             test.act(action().at(1.08).run<ItsFacilitiesTestTransport>("first.transport", [](ItsFacilitiesTestTransport& transport) {

@@ -1,12 +1,13 @@
 %description:
-IEEE Std 802.11-2024, 32.3.8, 32.3.9.9, 32.4.3 and Table 32-21.
+IEEE Std 802.11-2024, 32.3.8, 32.3.9.9, 32.3.14, 32.4.3 and Table 32-21.
 Observe NGV PPDUs at each mandatory MCS across a midamble boundary. A legacy
 listener defers its queued transmission throughout the NGV signal and does
 not decode its payload. The same listener decodes the legacy control.
-Corrupt the first NGV-SIG CRC only at the NGV receiver. Extended INET exposes
-a packet bit error in place of a separate FormatViolation indication.
+Corrupt the first NGV-SIG CRC only at the NGV receiver. Check its busy
+interval and CRC-specific FormatViolation. A mode mismatch with a valid
+CRC must mark the packet erroneous without this indication.
 
-%extraargs: -r 0..6
+%extraargs: -r 0..7
 
 %file: NgvPpdu.cc
 #include "OcbTestSupport.h"
@@ -27,6 +28,7 @@ struct NgvPpduCase
     bool extraSymbol;
     int psduBytes;
     int phyPadBits;
+    bool validCrcMismatch = false;
 };
 
 // Calculated from the 56-byte headers/FCS, Equations (21-62), (19-38),
@@ -39,6 +41,7 @@ static constexpr NgvPpduCase cases[] = {
     {410, 1, 8, 720, false, 466, 0}, {411, 1, 8, 736, false, 472, 4},
     {553, 3, 16, 480, true, 609, 0}, {554, 3, 16, 496, true, 622, 0},
     {410, -1, 0, 672, false, 0, 0},
+    {410, 0, 4, 1512, false, 466, 0, true},
 };
 
 class NgvPpduRateSelection : public RateSelection
@@ -60,6 +63,14 @@ class NgvPpduAudit : public cSimpleModule, public cListener
     const NgvPpduCase *input = nullptr;
     cModule *senderRadio = nullptr;
     cModule *peerRadio = nullptr;
+    cModule *receiverRadio = nullptr;
+    simsignal_t crcViolation = SIMSIGNAL_NULL;
+    long firstTree = -1;
+    simtime_t rxTime = -1;
+    simtime_t receiverStart = -1;
+    simtime_t receiverBusySince = -1;
+    simtime_t receiverIdle = -1;
+    int violations = 0;
     cModule *receiverEndpoint = nullptr;
     simtime_t senderStart = -1;
     simtime_t senderEnd = -1;
@@ -78,6 +89,11 @@ class NgvPpduAudit : public cSimpleModule, public cListener
         input = &cases[getEnvir()->getConfigEx()->getActiveRunNumber()];
         senderRadio = getModuleByPath("^.sender.wlan.radio");
         peerRadio = getModuleByPath("^.peer.wlan.radio");
+        receiverRadio = getModuleByPath("^.receiver.wlan.radio");
+        crcViolation = registerSignal("ngvSignalCrcFormatViolation");
+        receiverRadio->subscribe(crcViolation, this);
+        receiverRadio->subscribe(receptionStartedSignal, this);
+        receiverRadio->subscribe(IRadio::receptionStateChangedSignal, this);
         receiverEndpoint = getModuleByPath("^.receiver.endpoint");
         senderRadio->subscribe(transmissionStartedSignal, this);
         peerRadio->subscribe(transmissionStartedSignal, this);
@@ -88,6 +104,19 @@ class NgvPpduAudit : public cSimpleModule, public cListener
 
     void receiveSignal(cComponent *source, simsignal_t signalID, cObject *value, cObject *) override
     {
+        if (signalID == receptionStartedSignal) {
+            const auto reception = check_and_cast<const IReception *>(value);
+            if (reception->getTransmission()->getPacket()->getTreeId() == firstTree)
+                receiverStart = simTime();
+            return;
+        }
+        if (signalID == crcViolation) {
+            const auto packet = check_and_cast<const Packet *>(value);
+            if (++violations != 1 || input->validCrcMismatch || packet->getTreeId() != firstTree ||
+                !packet->hasBitError() || receiverStart < SIMTIME_ZERO || simTime() != receiverStart + rxTime)
+                throw cRuntimeError("Unexpected NGV-SIG CRC FormatViolation");
+            return;
+        }
         if (signalID == transmissionStartedSignal) {
             const auto tx = check_and_cast<const Ieee80211Transmission *>(value);
             if (source == senderRadio) {
@@ -149,6 +178,11 @@ class NgvPpduAudit : public cSimpleModule, public cListener
                         decoded->getLengthField() != B(input->psduBytes) ||
                         !repeats || decoded->getLegacyLength() != legacyLength || decoded->getMcs() != input->mcs)
                         throw cRuntimeError("Unexpected NGV-SIG or legacy L-SIG fields");
+                    if (senderAttempts == 1) {
+                        firstTree = packet->getTreeId();
+                        // Equation (32-41), with L_LENGTH + 3 divisible by three.
+                        rxTime = SimTime(40 + 8 * ((decoded->getLegacyLength() + 3) / 3), SIMTIME_US);
+                    }
                 }
                 senderStart = tx->getStartTime();
                 senderEnd = tx->getEndTime();
@@ -175,6 +209,17 @@ class NgvPpduAudit : public cSimpleModule, public cListener
 
     void receiveSignal(cComponent *source, simsignal_t signalID, intval_t state, cObject *) override
     {
+        if (source == receiverRadio && firstTree >= 0 && receiverIdle < SIMTIME_ZERO) {
+            if (state == IRadio::RECEPTION_STATE_RECEIVING || state == IRadio::RECEPTION_STATE_BUSY) {
+                if (receiverBusySince < SIMTIME_ZERO)
+                    receiverBusySince = simTime();
+            }
+            else if (receiverBusySince >= SIMTIME_ZERO) {
+                if (state != IRadio::RECEPTION_STATE_IDLE || simTime() != receiverStart + rxTime)
+                    throw cRuntimeError("NGV receiver left busy state outside predicted RXTIME boundary");
+                receiverIdle = simTime();
+            }
+        }
         if (source == peerRadio && signalID == IRadio::receptionStateChangedSignal) {
             if (state == IRadio::RECEPTION_STATE_RECEIVING || state == IRadio::RECEPTION_STATE_BUSY)
                 peerBusy = true;
@@ -198,6 +243,10 @@ class NgvPpduAudit : public cSimpleModule, public cListener
   protected:
     void finish() override
     {
+        if (violations != (input->mcs >= 0 && !input->validCrcMismatch ? 1 : 0))
+            throw cRuntimeError("Missing NGV-SIG CRC FormatViolation");
+        if (input->mcs >= 0 && (receiverStart < SIMTIME_ZERO || receiverBusySince != receiverStart || receiverIdle != receiverStart + rxTime))
+            throw cRuntimeError("Incomplete NGV receiver busy interval");
         if (senderAttempts != (input->mcs < 0 ? 1 : 2) || receiverDeliveries != 1 || peerDeliveries != (input->mcs < 0 ? 1 : 0) || peerAttempts != 1)
             throw cRuntimeError("Unexpected PPDU deliveries or legacy access attempts");
         EV_INFO << "NGV PPDU and legacy coexistence verified\n";
@@ -211,10 +260,15 @@ Define_ProtocolTest(ngv_ppdu)
     const auto& input = cases[getEnvir()->getConfigEx()->getActiveRunNumber()];
     ProtocolTest test("ngv_ppdu");
     if (input.mcs >= 0)
-        test.intercept(tap("radioMedium").from("sender").to("receiver").nth(1).mutate([](Packet *packet) {
+        test.intercept(tap("radioMedium").from("sender").to("receiver").nth(1).mutate([input](Packet *packet) {
             // The serializer writes both copies from this one field.
             auto header = packet->removeAtFront<Ieee80211NgvPhyHeader>();
-            header->setCrc(header->getCrc() ^ 1);
+            if (input.validCrcMismatch) {
+                header->setShortLtf(true);
+                header->setCrc(Ieee80211NgvMode::computeSignalCrc(Ieee80211NgvMode::packSignal(*header)));
+            }
+            else
+                header->setCrc(header->getCrc() ^ 1);
             packet->insertAtFront(header);
         }));
     test
@@ -228,7 +282,7 @@ Define_ProtocolTest(ngv_ppdu)
         test.once(on("receiver.wlan.radio").signal("packetSentToUpper").assertEvent([](const MatchContext& c) {
                 const auto header = c.event.packet->peekAtFront<Ieee80211DataHeader>();
                 return header->getTransmitterAddress() == senderAddress && c.event.packet->hasBitError();
-            }).describe("bad NGV-SIG CRC marked at decapsulation").within(0.002))
+            }).describe("invalid NGV-SIG marked at decapsulation").within(0.002))
             .act(sendPayloadAt(0.005, 3, MacAddress::BROADCAST_ADDRESS, -1, input.payloadBytes));
     return test;
 }
@@ -260,7 +314,7 @@ network NgvPpduNetwork extends OcbTestNetwork
 [General]
 network = NgvPpduNetwork
 *.tester.testName = "ngv_ppdu"
-*.sender.wlan.opMode = ${"bd","bd","bd","bd","bd","bd","p"}
+*.sender.wlan.opMode = ${"bd","bd","bd","bd","bd","bd","p","bd"}
 *.receiver.wlan.opMode = "bd"
 *.peer.wlan.radio.channelNumber = 4
 *.sender.wlan.mac.dcf.rateSelection.typename = "NgvPpduRateSelection"
