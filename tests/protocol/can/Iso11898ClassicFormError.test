@@ -7,6 +7,7 @@ error flag at 30 us. This aborts the frame, increments ecuB REC to 1, and
 increments ecuA TEC to 8.
 
 %includes:
+#include "../../CanPhaseObserver.h"
 #include <cmath>
 #include "ProtocolTest.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
@@ -38,6 +39,10 @@ Define_ProtocolTestProgram()
     static simtime_t tTxFd = SIMTIME_ZERO;
 
     return ProtocolTest("iso11898_classic_form_error")
+        .meanwhile(exactlyTimes(1, on("bus").signal("scheduledDetector").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1030, SIMTIME_US); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("dominantInterval").filterValue(12e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1030, SIMTIME_US); }).within(0.012)))
         // Check the bus phase independently of the PHY notification. The
         // active flag and delimiter occupy 14 nominal bits after the FDF.
         .meanwhile(exactlyTimes(1, on("bus").signal("canBusErrorTime").within(0.01)))
@@ -92,7 +97,7 @@ simple ClassicFormObserver extends CanPhy
 network CanClassicFormErrorNet
 {
     submodules:
-        bus: CanBus { @display("p=300,200"); }
+        bus: CanPhaseObserver { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }
     connections:

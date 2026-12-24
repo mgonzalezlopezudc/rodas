@@ -21,6 +21,20 @@ using namespace inet::physicallayer;
 using namespace inet::can;
 using namespace inet::protocoltest;
 
+class XlValidationBus : public CanObservedBus
+{
+    void handleMessage(cMessage *msg) override
+    {
+        const bool sampling = msg == ackSampleTimer;
+        CanBus::handleMessage(msg);
+        if (sampling)
+            for (const auto& ack : ackObservations)
+                if (ack.result)
+                    emit(registerSignal("ackDecision"), long(*ack.result));
+    }
+};
+Define_Module(XlValidationBus);
+
 Define_ProtocolTestProgram()
 {
     auto reception = [](const char *mac) { return on(mac).signal("packetReceivedFromLower"); };
@@ -34,6 +48,16 @@ Define_ProtocolTestProgram()
     };
     // Port zero's sample is encoded as 1 for dominant and 0 for recessive.
     return ProtocolTest("iso11898_xl_ack_timing")
+        // A separate link samples the receiver trailer. The local ACK
+        // sample is calculated at SOF. The pulse ends 745 ns later at
+        // the receiver than the sender's ACK slot boundary.
+        .meanwhile(exactlyTimes(1, on("local.bus").signal("canReceiverXlAckSample").filterValue(3).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("local.bus").signal("ackDecision").filterValue(CAN_ERR_NONE)
+            .filterEvent(at(SimTime(1065100, SIMTIME_NS))).within(0.009)))
+        .meanwhile(exactlyTimes(1, reception("local.receiver[0].can[0].mac")
+            .filterEvent(at(SimTime(1066345, SIMTIME_NS))).within(0.009)))
+        .meanwhile(exactlyTimes(1, on("local.sender.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent(at(SimTime(1081600, SIMTIME_NS))).within(0.009)))
         // 18 nominal + 196 data bits put DAH at 55.6 us. With 75%
         // nominal sampling the four local DAS samples fall 1.5 us into
         // each bit. Their offsets exclude propagation to the receiver.
@@ -105,12 +129,14 @@ EV << "iso11898_xl_ack_timing compiled\n";
 
 import rodas.node.can.CanNode;
 
+simple XlValidationBus extends CanObservedBus { @class(XlValidationBus); @signal[ackDecision](type=long); }
+
 module CanXlAckTestLink
 {
     parameters:
         int receivers = default(1);
     submodules:
-        bus: CanObservedBus;
+        bus: XlValidationBus;
         sender: CanNode;
         receiver[receivers]: CanNode;
     connections:
@@ -124,6 +150,7 @@ network CanXlAckTimingNet
 {
     submodules:
         onTime: CanXlAckTestLink;
+        local: CanXlAckTestLink;
         late: CanXlAckTestLink;
         laterSample: CanXlAckTestLink;
         reject: CanXlAckTestLink;
@@ -139,6 +166,10 @@ sim-time-limit = 10ms
 simtime-resolution = ps
 
 *.*.bus.enableAckTiming = true
+*.local.bus.enableReceiverTrailerSampling = true
+*.local.bus.nodePositions = "0, 149"
+*.local.**.mac.errorSignalling = false
+*.local.sender.app[0].startTime = 1ms
 *.onTime.bus.nodePositions = "0, 149"
 *.laterSample.bus.nodePositions = "0, 151"
 *.late.bus.nodePositions = "0, 151"

@@ -8,6 +8,7 @@ widths. Two time quanta suffice for this frame, while one time quantum
 allows a sample slip and the malformed reception cannot be acknowledged.
 
 %includes:
+#include "../../CanPhaseObserver.h"
 #include <cmath>
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
@@ -32,6 +33,10 @@ Define_ProtocolTestProgram()
     };
 
     return ProtocolTest("iso11898_nominal_sampling")
+        .meanwhile(exactlyTimes(1, on("slipped.bus").signal("scheduledDetector").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
+        .meanwhile(exactlyTimes(1, on("slipped.bus").signal("dominantInterval").filterValue(12e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
         .meanwhile(exactlyTimes(1, on("slipped.receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_STUFF)
             .filterEvent([](const MatchContext& c) { return c.event.time == errorTime; }).within(0.007)))
         .meanwhile(exactlyTimes(1, on("slipped.receiver.can[0].phy").signal("observedDetectorActiveFlag").filterValue(1)
@@ -88,7 +93,7 @@ import rodas.physicallayer.wired.can.CanBus;
 module CanNominalSamplingLink
 {
     submodules:
-        bus: CanBus;
+        bus: CanPhaseObserver;
         sender: CanNode;
         receiver: CanNode;
     connections:

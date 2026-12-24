@@ -12,6 +12,7 @@ INET CanApp enhancements and bugfixes (PR 8):
 5. rxSink (deadline=0.1ms) detects canDeadlineMissed via CreationTimeTag.
 
 %includes:
+#include "rodas/applications/canapp/CanApp.h"
 #include <cmath>
 #include "inet/common/TimeTag_m.h"
 #include "ProtocolTest.h"
@@ -24,6 +25,22 @@ INET CanApp enhancements and bugfixes (PR 8):
 using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
+
+// Change only the packet tag at the receiving application. The chunk
+// retains its original timestamp and the queue and wire times are unchanged.
+class RetaggedSink : public CanApp
+{
+    void handleMessageWhenUp(cMessage *msg) override
+    {
+        if (auto *packet = dynamic_cast<Packet *>(msg)) {
+            const auto tag = packet->findTag<CreationTimeTag>();
+            if (tag && tag->getCreationTime() == SimTime(5010, SIMTIME_US))
+                packet->getTagForUpdate<CreationTimeTag>()->setCreationTime(SimTime(4973, SIMTIME_US));
+        }
+        CanApp::handleMessageWhenUp(msg);
+    }
+};
+Define_Module(RetaggedSink);
 
 Define_ProtocolTestProgram()
 {
@@ -83,7 +100,7 @@ Define_ProtocolTestProgram()
             return c.event.treeId == queuedTree && released > created && received > released;
         }))
         .once(on("rxSink.app[0]").signal("canDeadlineMissed").assertEvent([](const MatchContext& c) {
-            return c.event.time == received && SimTime(c.event.value) == received - created;
+            return c.event.time == received && SimTime(c.event.value) == received - created + SimTime(37, SIMTIME_US);
         }).within(0.001))
         // 2. Drifted IClock on ecuA: clock-time 10ms fires at 10.1 ms of clock time
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
@@ -147,6 +164,10 @@ EV << "iso11898_canapp_features compiled\n";
 import rodas.node.can.CanNode;
 import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
+
+import rodas.applications.canapp.CanApp;
+
+simple RetaggedSink extends CanApp { @class(RetaggedSink); }
 
 network CanAppFeaturesNet
 {
@@ -241,6 +262,7 @@ seed-set = 0
 
 # rxSink tests deadline miss detection
 *.rxSink.numApps = 1
+*.rxSink.app[0].typename = "RetaggedSink"
 *.rxSink.app[0].sendCount = 0
 *.rxSink.app[0].receiveEnabled = true
 *.rxSink.app[0].deadline = 0.1ms

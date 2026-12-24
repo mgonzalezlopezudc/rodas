@@ -7,6 +7,9 @@ ESI preservation, and synthetic error-signal response (PR 5):
    stuffingMode="none", txTime=216us). After frame 1's TX_ACKED (TEC 136->135,
    still ERROR_PASSIVE), frame 2 starts arbitration after 3-bit IFS + 8-bit
    Suspend Transmission = 22 us (exact offset 238 us from frame 1 start).
+   Active ecuC starts 222 us apart at 15 ms and 15.222 ms, then transmits
+   at 20.462 ms during A's second suspension. The three extra receptions
+   reduce ecuB's REC to 12 before the synthetic error.
 3. At t=25ms, ecuB sends an explicit ESI=true CAN FD request. The first
    transmission fails. The retry keeps ESI set at the sender and ecuC.
 4. At t=30ms, ecuC injects an error signal with duringArbitration and
@@ -18,6 +21,7 @@ ESI preservation, and synthetic error-signal response (PR 5):
 %extraargs: -r 0..3
 
 %includes:
+#include "../../CanPhaseObserver.h"
 #include <set>
 #include <cmath>
 #include "ProtocolTest.h"
@@ -69,6 +73,18 @@ Define_ProtocolTestProgram()
     queued[0] = queued[1] = -1;
 
     return ProtocolTest("iso11898_suspend_and_exceptions")
+        // Active C needs only intermission. Passive A needs eight further
+        // bits. A peer can start one bit into A's second suspension.
+        .meanwhile(exactlyTimes(3, on("bus").signal("frameStarter").filterValue(2)
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                const int starts[] = {15000, 15222, 20462};
+                return i < 3 && c.event.time == SimTime(starts[i++], SIMTIME_US);
+            }).within(0.025)))
+        .meanwhile(exactlyTimes(2, on("bus").signal("frameStarter").filterValue(0)
+            .filterEvent([i = 0](const MatchContext& c) mutable {
+                return c.event.time >= SimTime(20, SIMTIME_MS) && i < 2 &&
+                    c.event.time == SimTime(20000 + 238 * i++, SIMTIME_US);
+            }).within(0.025)))
         .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("packetSentToLower").within(0.019)))
         .meanwhile(exactlyTimes(17, on("ecuA.can[0].mac").signal("packetSentToLower")
             .filterEvent([trees = std::set<long>()](const MatchContext& c) mutable {
@@ -127,13 +143,14 @@ Define_ProtocolTestProgram()
             .filterEvent([](const MatchContext& c) {
                 return c.event.time == SimTime(30010, SIMTIME_US) && c.event.treeId == markerTree;
             }).within(0.031)))
-        .meanwhile(exactlyTimes(20, on("ecuB.can[0].mac").signal("canRecChanged").within(0.031)))
-        .meanwhile(exactlyTimes(20, on("ecuB.can[0].mac").signal("canRecChanged")
+        .meanwhile(exactlyTimes(23, on("ecuB.can[0].mac").signal("canRecChanged").within(0.031)))
+        .meanwhile(exactlyTimes(23, on("ecuB.can[0].mac").signal("canRecChanged")
             .filterEvent([dominant, i = 0](const MatchContext& c) mutable {
                 ++i;
                 if (i <= 17) return c.event.value == i;
-                if (i <= 19) return c.event.value == 34 - i;
-                return i == 20 && c.event.time == SimTime(30010, SIMTIME_US) && c.event.value == (dominant ? 23 : 16);
+                // B receives the three C controls and the two A transmissions.
+                if (i <= 22) return c.event.value == 34 - i;
+                return i == 23 && c.event.time == SimTime(30010, SIMTIME_US) && c.event.value == (dominant ? 20 : 13);
             }).within(0.031)))
         .once(on("ecuA.can[0].mac").signal("canTecChanged")
                   .filterValue(136)
@@ -220,7 +237,7 @@ Define_ProtocolTestProgram()
                      sm->send(err, "phys$o");
                  })
                  .describe("inject a stuff error with independent transmitter and receiver markers"))
-        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(dominant ? 23 : 16)
+        .once(on("ecuB.can[0].mac").signal("canRecChanged").assertValue(dominant ? 20 : 13)
                   .describe("the next REC change is +8 with the marker and +1 without")
                   .within(0.0001));
 }
@@ -250,7 +267,7 @@ network CanSuspendAndExceptionsNet
         bool dominant;
     submodules:
         protocolTester: RodasProtocolTester;
-        bus: CanBus { @display("p=300,250"); }
+        bus: CanPhaseObserver { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }
         ecuC: CanNode { @display("p=450,100"); }
@@ -302,8 +319,15 @@ seed-set = 0
 *.ecuB.app[0].sendCount = 0
 *.ecuB.app[0].receiveEnabled = true
 
-*.ecuC.numApps = 1
-*.ecuC.app[0].sendCount = 0
+*.ecuC.numApps = 2
+*.ecuC.app[*].canId = 0x201
+*.ecuC.app[*].payloadLength = 8B
+*.ecuC.app[0].startTime = 15ms
+*.ecuC.app[0].sendInterval = 10us
+*.ecuC.app[0].sendCount = 2
+*.ecuC.app[1].receiveEnabled = false
+*.ecuC.app[1].startTime = 20462us
+*.ecuC.app[1].sendCount = 1
 *.ecuC.app[0].receiveEnabled = true
 
 %contains: stdout

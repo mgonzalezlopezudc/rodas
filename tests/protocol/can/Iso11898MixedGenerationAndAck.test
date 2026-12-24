@@ -42,10 +42,10 @@ Define_ProtocolTestProgram()
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_ACK)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1059400, SIMTIME_NS); }).within(0.016)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canProtocolException").filterValue(5)
-            .filterEvent([](const MatchContext& c) { return c.event.time >= SimTime(1, SIMTIME_MS) && c.event.time < SimTime(2, SIMTIME_MS); }).within(0.016)))
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1, SIMTIME_MS); }).within(0.016)))
         .meanwhile(exactlyTimes(1, on("bus").signal("canProtocolException").filterValue(4)
             .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1093400, SIMTIME_NS); }).within(0.016)))
-        // This unstuffed, untimed model reports incompatible D at SOF and
+        // This unstuffed, untimed model reports incompatible C and D at SOF and
         // checks its reintegration timestamp, not its sampled bit sequence.
         // D integrates once per incompatible frame. The FD ACK ends at
         // 5.0845 ms, followed by 11 nominal recessive bits (22 us).

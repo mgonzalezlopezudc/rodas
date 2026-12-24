@@ -8,6 +8,7 @@ the shared frame. An XL pair with error signalling disabled continues on
 the transmitter that sampled dominant.
 
 %includes:
+#include "../../CanConfirmation.h"
 #include "ProtocolTest.h"
 #include "rodas/physicallayer/wired/can/CanPhy.h"
 #include "rodas/physicallayer/wired/can/CanSignal_m.h"
@@ -46,7 +47,14 @@ Define_ProtocolTestProgram()
         return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
     };
     // canAckSample encodes 2 * port plus 1 for dominant (0 for recessive).
-    return ProtocolTest("iso11898_co_winner_ack_timing")
+    ProtocolTest test("iso11898_co_winner_ack_timing");
+    requireConfirmation(test, "aggregate.txA.can[0].mac");
+    requireConfirmation(test, "aggregate.txB.can[0].mac");
+    requireConfirmation(test, "both.txA.can[0].mac");
+    requireConfirmation(test, "both.txB.can[0].mac");
+    requireConfirmation(test, "fd.txA.can[0].mac");
+    requireConfirmation(test, "fd.txB.can[0].mac");
+    return test
         // Successful Classical transmitters sample the same pulse at 75% and 81.25%.
         .meanwhile(exactlyTimes(2, on("both.bus").signal("canAckSample").within(0.009)))
         .meanwhile(exactlyTimes(1, on("both.bus").signal("canAckSample").filterValue(1).filterEvent(at(3231500)).within(0.009)))

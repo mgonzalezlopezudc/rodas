@@ -17,6 +17,8 @@ INET CAN fault injection, BER scaling, burst errors, and error positions (PR 6):
 6. The model marker for dominant final EOF permits delivery, causes a transmit
    retry and results in a second delivery of the same frame.
 
+%extraargs: -r 0..1
+
 %includes:
 #include <cmath>
 #include "ProtocolTest.h"
@@ -33,6 +35,44 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 using namespace inet::physicallayer;
+
+// Probe the same PHY's stochastic decision separately from the end-to-end
+// deliveries. Isolate its random stream so other senders keep their seeds.
+class BerProbePhy : public CanPhy
+{
+    bool tested = false;
+    void handleMessage(cMessage *msg) override
+    {
+        auto *bid = dynamic_cast<CanSignal *>(msg);
+        if (!tested && bid && bid->getSignalType() == CAN_SIG_ARB_BID) {
+            tested = true;
+            const auto nominal = nominalBitErrorRate;
+            const auto data = dataBitErrorRate;
+            nominalBitErrorRate = 0;
+            // XL data bits for 1, 512 and 2048 bytes, including fixed stuff.
+            for (int bits : {134, 4631, 18148}) {
+                for (double rate : {0.0, 0.00005, 0.0005}) {
+                    dataBitErrorRate = rate;
+                    constexpr int trials = 10000;
+                    int hits = 0;
+                    for (int i = 0; i < trials; ++i) {
+                        int position;
+                        if (evaluateFault(31, bits, position, true))
+                            ++hits;
+                    }
+                    // Six binomial standard deviations, exact at zero BER.
+                    const double p = -std::expm1(bits * std::log1p(-rate));
+                    const double tolerance = 6 * std::sqrt(trials * p * (1 - p));
+                    emit(registerSignal("berWithinBounds"), long(std::abs(hits - trials * p) <= tolerance));
+                }
+            }
+            nominalBitErrorRate = nominal;
+            dataBitErrorRate = data;
+        }
+        CanPhy::handleMessage(msg);
+    }
+};
+Define_Module(BerProbePhy);
 
 // Inspect the bid after the PHY has encoded and injected its fault.
 class FaultWireObserver : public CanBus {
@@ -77,6 +117,10 @@ class FaultWireObserver : public CanBus {
                 signal->setBitErrorInjected(false);
                 signal->setErrorBitPosition(-1);
                 emit(registerSignal("observedSdtCorruption"), stale ? 1L : 0L);
+                // Both isolated links start with the validated SDT=128 wire
+                // image above. Invert PCRC(0) alone, leaving FCRC intact.
+                if (!strcmp(getParentModule()->getName(), "badPcrc"))
+                    signal->setWireBits(59, 1 - signal->getWireBits(59));
             }
         }
         CanBus::handleMessage(msg);
@@ -111,6 +155,18 @@ Define_ProtocolTestProgram()
     static std::set<long> xlRequests, xlFrames;
     static std::set<long> xlDeliveries, smallTrees, cleanTrees, cleanDeliveries;
     static long eofTree = -1;
+    // Cmdenv runs both seeds in one process. Reinitialize every capture.
+    tTxA = tTxB = firstEofDelivery = SIMTIME_ZERO;
+    eofAttempts = 0;
+    eofTree = -1;
+    shortAttempts.clear();
+    shortFrames.clear();
+    xlRequests.clear();
+    xlFrames.clear();
+    xlDeliveries.clear();
+    smallTrees.clear();
+    cleanTrees.clear();
+    cleanDeliveries.clear();
     auto oneByte = [](const MatchContext& c) {
         auto h = c.event.packet->peekAtFront<CanFrameHeader>();
         return h->getCanId() == 0x556 && h->getFrameFormat() == CAN_XL && h->getPayloadLength() == 1 &&
@@ -120,6 +176,26 @@ Define_ProtocolTestProgram()
         return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
     };
     return ProtocolTest("iso11898_fault_injection")
+        .meanwhile(exactlyTimes(9, on("ecuD.can[0].phy").signal("berWithinBounds").filterValue(1).within(0.35)))
+        // Validation is calculated at arbitration. The bus schedules the
+        // flag after PCRC(0) and one further bit, 18 nominal + 43 fast.
+        .meanwhile(exactlyTimes(1, on("badPcrc.bus").signal("canWireValidationError").filterValue(CAN_ERR_PCRC)
+            .filterEvent(atNs(1000000)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badPcrc.receiver.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_PCRC)
+            .filterEvent(atNs(1040300)).within(0.003)))
+        .meanwhile(never(on("badPcrc.receiver.can[0].mac").signal("packetReceivedFromLower").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("goodPcrc.receiver.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent(atNs(1073400)).within(0.003)))
+        // Separate sampled links use the same XL frame with and without
+        // the dominant final bit. The main link retries once.
+        .meanwhile(exactlyTimes(1, on("badEof.bus").signal("canReceiverEofFault").filterValue(3).within(0.003)))
+        .meanwhile(never(on("goodEof.bus").signal("canReceiverEofFault").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("badEof.receiver.can[0].mac").signal("packetReceivedFromLower")
+            .filterEvent(atNs(1073400)).within(0.003)))
+        .meanwhile(never(on("badEof.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.003)))
+        .meanwhile(exactlyTimes(1, on("goodEof.sender.can[0].mac").signal("canTransmissionConfirmed")
+            .filterEvent(atNs(1075400)).within(0.003)))
+        .meanwhile(exactlyTimes(1, on("ecuEof.can[0].mac").signal("canTransmissionConfirmed").within(0.45)))
         // The serialized bid stops at FCP. The trailer fault is metadata.
         // Observe its two different consequences at the end of EOF.
         .meanwhile(exactlyTimes(1, on("ecuEof.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_BIT)
@@ -376,6 +452,8 @@ import rodas.protocoltest.RodasProtocolTester;
 import rodas.physicallayer.wired.can.CanBus;
 import rodas.physicallayer.wired.can.CanPhy;
 
+simple BerProbePhy extends CanPhy { @class(BerProbePhy); @signal[berWithinBounds](type=long); }
+
 simple FaultReceiverObserver extends CanPhy
 {
     parameters:
@@ -407,6 +485,10 @@ network CanFaultInjectionNet
 {
     submodules:
         protocolTester: RodasProtocolTester;
+        goodPcrc: FaultTimingLink;
+        badPcrc: FaultTimingLink;
+        goodEof: FaultTimingLink;
+        badEof: FaultTimingLink;
         clean: FaultTimingLink;
         lateAck: FaultTimingLink;
         badCrc: FaultTimingLink;
@@ -438,6 +520,22 @@ network CanFaultInjectionNet
 network = CanFaultInjectionNet
 sim-time-limit = 0.5s
 seed-set = 1
+num-rngs = 2
+seed-1-mt = ${17,29}
+*.ecuD.can[0].phy.rng-0 = 1
+*.ecuD.can[0].phy.typename = "BerProbePhy"
+
+*.*Pcrc.sender.app[0].frameFormat = "xl"
+*.*Pcrc.sender.app[0].sdt = 128
+*.*Pcrc.sender.app[0].payloadLength = 1B
+*.*Pcrc.sender.app[0].fillByte = 0xaa
+*.*Eof.bus.enableReceiverTrailerSampling = true
+*.badEof.sender.can[0].phy.errorFrameSchedule = "1"
+*.badEof.sender.can[0].phy.injectedErrorType = "eof"
+*.*Eof.sender.app[0].frameFormat = "xl"
+*.*Eof.sender.app[0].canId = 0x556
+*.*Eof.sender.app[0].payloadLength = 1B
+*.*Eof.sender.app[0].fillByte = 0xaa
 
 *.*.bus.enableAckTiming = true
 *.lateAck.bus.nodePositions = "0, 151"
@@ -575,3 +673,6 @@ seed-set = 1
 
 %contains: stdout
 PROTOCOLTEST iso11898_fault_injection: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_fault_injection: FAIL

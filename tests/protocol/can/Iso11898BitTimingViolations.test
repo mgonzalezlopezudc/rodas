@@ -8,6 +8,7 @@ ISO 11898-1:2024 analytical bit-timing constraint violations (PR 10):
    fdDataBitrate (2Mbps vs 4Mbps) triggers Form Error on BRS=1 CAN FD frame.
 
 %includes:
+#include "../../CanPhaseObserver.h"
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
@@ -22,7 +23,18 @@ using namespace inet::protocoltest;
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_bit_timing_violations")
-        // A and C receive foreign error indications. B and D detect the faults.
+        // These are analytical checks. The bus schedules the flag after
+        // SOF for a propagation violation and after BRS for a rate mismatch.
+        .meanwhile(exactlyTimes(1, on("bus1").signal("scheduledDetector").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1002, SIMTIME_US); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus1").signal("dominantInterval").filterValue(12e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1002, SIMTIME_US); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus2").signal("scheduledDetector").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5037625, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus2").signal("dominantInterval").filterValue(12e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5037625, SIMTIME_NS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("ecuD.can[0].mac").signal("canRecChanged").filterValue(1).within(0.010)))
+        // A and C receive foreign error indications. The bus attributes the faults to B and D.
         .meanwhile(exactlyTimes(1, on("ecuB.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_BIT).within(0.010)))
         .meanwhile(exactlyTimes(1, on("ecuD.can[0].phy").signal("observedDetectorErrorType").filterValue(CAN_ERR_FORM).within(0.010)))
         .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("observedDetectorErrorType").filterValue(-CAN_ERR_BIT).within(0.010)))
@@ -56,11 +68,11 @@ import rodas.physicallayer.wired.can.CanBus;
 network CanBitTimingViolationsNet
 {
     submodules:
-        bus1: CanBus { @display("p=200,200"); }
+        bus1: CanPhaseObserver { @display("p=200,200"); }
         ecuA: CanNode { @display("p=100,100"); }
         ecuB: CanNode { @display("p=300,100"); }
 
-        bus2: CanBus { @display("p=550,200"); }
+        bus2: CanPhaseObserver { @display("p=550,200"); }
         ecuC: CanNode { @display("p=450,100"); }
         ecuD: CanNode { @display("p=650,100"); }
     connections:

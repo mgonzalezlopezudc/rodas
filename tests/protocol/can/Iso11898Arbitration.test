@@ -15,7 +15,7 @@ At 6 ms the 29-bit ID 0x04000001 has base prefix 0x100. It beats CBFF
 
 %includes:
 #include "ProtocolTest.h"
-#include "rodas/physicallayer/wired/can/CanBus.h"
+#include "../../CanPhaseObserver.h"
 #include "rodas/physicallayer/wired/can/CanSignal_m.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
 
@@ -26,13 +26,13 @@ using namespace inet::can;
 using namespace inet::protocoltest;
 
 // packetSentToLower reports winners only. Observe every arbitration bid at the bus.
-class ArbitrationBus : public inet::physicallayer::CanBus
+class ArbitrationBus : public CanPhaseObserver
 {
     void handleMessage(cMessage *msg) override {
         auto bid = dynamic_cast<inet::physicallayer::CanSignal *>(msg);
         if (bid && bid->getSignalType() == inet::physicallayer::CAN_SIG_ARB_BID)
             emit(registerSignal("bidPort"), long(msg->getArrivalGate()->getIndex()));
-        CanBus::handleMessage(msg);
+        CanPhaseObserver::handleMessage(msg);
     }
 };
 Define_Module(ArbitrationBus);
@@ -40,6 +40,12 @@ Define_Module(ArbitrationBus);
 Define_ProtocolTestProgram()
 {
     return ProtocolTest("iso11898_arbitration")
+        // C drives dominant at index 2. Arbitration is resolved from the
+        // bid headers at SOF, with a delayed loss notice to B.
+        .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(-2)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(6, SIMTIME_MS); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("frameStarter").filterValue(2)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(6, SIMTIME_MS); }).within(0.010)))
         .meanwhile(exactlyTimes(1, on("ecuC.can[0].mac").signal("packetSentToLower")
             .filterEvent([](const MatchContext& c) {
                 auto h = c.event.packet->peekAtFront<CanFrameHeader>();
@@ -128,7 +134,7 @@ EV << "iso11898_arbitration compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
-simple ArbitrationBus extends CanBus { @class(ArbitrationBus); @signal[bidPort](type=long); }
+simple ArbitrationBus extends CanPhaseObserver { @class(ArbitrationBus); @signal[bidPort](type=long); }
 
 network CanArbitrationNet
 {

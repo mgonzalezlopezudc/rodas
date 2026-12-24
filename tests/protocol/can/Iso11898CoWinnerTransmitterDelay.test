@@ -8,6 +8,8 @@ withdraws while the other completes. A compensated XL pair with an excessive
 secondary-sample offset provides a failure control.
 
 %includes:
+#include "../../CanPhaseObserver.h"
+#include "../../CanConfirmation.h"
 #include <cmath>
 #include "ProtocolTest.h"
 #include "rodas/linklayer/can/mac/CanMac.h"
@@ -60,7 +62,15 @@ Define_ProtocolTestProgram()
     auto at = [](int64_t ns) {
         return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
     };
-    return ProtocolTest("iso11898_co_winner_transmitter_delay")
+    ProtocolTest test("iso11898_co_winner_transmitter_delay");
+    requireConfirmation(test, "good.txA.can[0].mac");
+    requireConfirmation(test, "good.txB.can[0].mac");
+    requireConfirmation(test, "passive.txA.can[0].mac");
+    test.meanwhile(never(on("passive.txB.can[0].mac").signal("canTransmissionConfirmed").within(0.009)))
+        .meanwhile(exactlyTimes(1, on("passive.bus").signal("continuingTransmitter").within(0.009)))
+        .meanwhile(exactlyTimes(1, on("passive.bus").signal("continuingTransmitter").filterValue(0)
+            .filterEvent(at(5036300)).within(0.009)));
+    return test
         .meanwhile(exactlyTimes(1, on("good.txA.can[0].mac").signal("packetSentToLower").filterEvent(at(1000000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("good.txB.can[0].mac").signal("packetSentToLower").filterEvent(at(1000000)).within(0.009)))
         .meanwhile(exactlyTimes(1, on("active.txA.can[0].mac").signal("packetSentToLower").filterEvent(at(3000000)).within(0.009)))
@@ -132,7 +142,7 @@ simple CanCoWinnerDelayPassiveTestMac extends CanMac
 module CanCoWinnerDelayTestLink
 {
     submodules:
-        bus: CanBus;
+        bus: CanPhaseObserver;
         txA: CanNode;
         txB: CanNode;
         receiver: CanNode;

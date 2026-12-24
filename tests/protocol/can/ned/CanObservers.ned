@@ -20,3 +20,15 @@ simple CanObservedBus extends CanBus
         @signal[observedAckStart*](type=double);
         @signal[observedAckEnd*](type=double);
 }
+
+simple CanPhaseObserver extends CanBus
+{
+    parameters:
+        @class(::CanPhaseObserver);
+        @signal[firstDifference](type=long);
+        @signal[scheduledDetector](type=long);
+        @signal[frameStarter](type=long);
+        @signal[driveRequest](type=long);
+        @signal[continuingTransmitter](type=long);
+        @signal[dominantInterval](type=double);
+}

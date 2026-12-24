@@ -9,6 +9,7 @@ uncorrupted retry is delivered on each bus.
 %includes:
 #include "../../CanTestChecks.h"
 #include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
 #include "../../CanObservedPhy.h"
 #include "rodas/physicallayer/wired/can/CanBus.h"
 
@@ -35,7 +36,10 @@ class CanResXlFaultBus : public CanBus
             CAN_CHECK(signal->getFrameFormat() == CAN_XL && signal->getCanId() == 0x555);
             constexpr size_t resXlIndex = 16; // SOF and 15 arbitration bits, with no dynamic stuffing
             CAN_CHECK(signal->getWireBits(resXlIndex) == 0);
-            if (++attempts == 1)
+            // Stamp each encapsulated copy before the bus can duplicate it for delivery.
+            auto *packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
+            packet->setName(++attempts == 1 ? "corrupt" : "clean");
+            if (attempts == 1)
                 signal->setWireBits(resXlIndex, 1);
             else {
                 CAN_CHECK(attempts == 2);
@@ -51,7 +55,12 @@ Define_Module(CanResXlFaultBus);
 Define_ProtocolTestProgram()
 {
     auto reception = [](const char *mac) {
-        return on(mac).signal("packetReceivedFromLower");
+        return on(mac).signal("packetReceivedFromLower").filterEvent([](const MatchContext& c) {
+            const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+            return c.event.packet->isName("clean") && header->getCanId() == 0x555 &&
+                header->getPayloadLength() == 1 &&
+                c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(1))->getByte(0) == 0xaa;
+        });
     };
     auto txErrorAt = [](const char *mac, simtime_t time) {
         return on(mac).signal("canTecChanged").filterValue(8)
@@ -73,10 +82,10 @@ Define_ProtocolTestProgram()
             .filterValue(CAN_ERR_FORM).filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5034, SIMTIME_US); }).within(0.007)))
         .meanwhile(never(on("silent.receiver[0].can[0].mac").signal("canRecChanged").within(0.007)))
         .meanwhile(never(on("mixed.receiver[0].can[0].mac").signal("canRecChanged").within(0.007)))
-        .meanwhile(exactlyTimes(1, reception("silent.receiver[0].can[0].mac").within(0.007)))
-        .meanwhile(exactlyTimes(1, reception("formError.receiver[0].can[0].mac").within(0.007)))
-        .meanwhile(exactlyTimes(1, reception("mixed.receiver[0].can[0].mac").within(0.007)))
-        .meanwhile(exactlyTimes(1, reception("mixed.receiver[1].can[0].mac").within(0.007)))
+        .meanwhile(exactlyTimes(1, on("silent.receiver[0].can[0].mac").signal("packetReceivedFromLower").within(0.007)))
+        .meanwhile(exactlyTimes(1, on("formError.receiver[0].can[0].mac").signal("packetReceivedFromLower").within(0.007)))
+        .meanwhile(exactlyTimes(1, on("mixed.receiver[0].can[0].mac").signal("packetReceivedFromLower").within(0.007)))
+        .meanwhile(exactlyTimes(1, on("mixed.receiver[1].can[0].mac").signal("packetReceivedFromLower").within(0.007)))
         .act(action()
                  .at(0.001040)
                  .run("silent.bus", [](cModule *bus) {

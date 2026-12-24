@@ -76,6 +76,15 @@ Define_ProtocolTestProgram()
     static long fdTrees[2] = {-1, -1};
     static long selectedBit = -1;
     return ProtocolTest("iso11898_transmitter_delay_compensation")
+        // A 16-quantum offset samples exactly the DL1 edge for DH2.
+        // Straddle the ordinary sample at 36.375 us by one quantum.
+        // The PHY exposes the resulting reaction, not separate sample events.
+        .meanwhile(exactlyTimes(1, on("xlBeforeSp.sender.can[0].phy").signal("canTxSampleOffset")
+            .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(268750, SIMTIME_PS); }).within(0.014)))
+        .meanwhile(exactlyTimes(1, on("xlAtSp.sender.can[0].phy").signal("canTxSampleOffset")
+            .filterEvent([](const MatchContext& c) { return SimTime(c.event.value) == SimTime(275000, SIMTIME_PS); }).within(0.014)))
+        .meanwhile(exactlyTimes(1, error("xlBeforeSp.sender.can[0].mac").filterEvent(at(SimTime(9036400, SIMTIME_NS))).within(0.014)))
+        .meanwhile(exactlyTimes(1, error("xlAtSp.sender.can[0].mac").filterEvent(at(SimTime(9036500, SIMTIME_NS))).within(0.014)))
         // At the XL data rate each bit spans 100 ns. The measured SSP
         // offset of 312.5 ns includes the 187.5 ns local delay. Looking
         // 125 ns past DH2's start therefore samples DL1 (dominant)
@@ -189,6 +198,8 @@ network CanTransmitterDelayCompensationNet
         xlUncompensated: CanTransmitterDelayTestLink;
         xlCompensated: CanTransmitterDelayTestLink;
         xlBadOffset: CanTransmitterDelayTestLink;
+        xlBeforeSp: CanTransmitterDelayTestLink;
+        xlAtSp: CanTransmitterDelayTestLink;
         fdNoBrs: CanTransmitterDelayTestLink;
         xlNoErrorSignalling: CanTransmitterDelayTestLink;
 }
@@ -202,6 +213,14 @@ sim-time-limit = 15ms
 simtime-resolution = ps
 
 *.fd*.sender.can[0].phy.transceiverLoopDelay = 625ns
+*.xlBeforeSp.sender.can[0].phy.transceiverLoopDelay = 168.75ns
+*.xlAtSp.sender.can[0].phy.transceiverLoopDelay = 175ns
+*.xlBeforeSp.sender.can[0].phy.xlSspOffset = 16
+*.xlAtSp.sender.can[0].phy.xlSspOffset = 16
+*.xlBeforeSp.bus.typename = "LocalFaultObserver"
+*.xlAtSp.bus.typename = "LocalFaultObserver"
+*.xlBeforeSp.sender.app[0].startTime = 9ms
+*.xlAtSp.sender.app[0].startTime = 9ms
 *.xl*.sender.can[0].phy.transceiverLoopDelay = 187.5ns
 *.fdUncompensated.sender.can[0].phy.enableTransmitterDelayCompensation = false
 *.xlUncompensated.sender.can[0].phy.enableTransmitterDelayCompensation = false

@@ -11,6 +11,7 @@ ISO 11898-1:2024 arbitration tie handling (PR 2):
    FBFF 0x255 (8 B, 0x55). The BRS bit error produces an active indication at 34 us.
 
 %includes:
+#include "../../CanPhaseObserver.h"
 #include <cmath>
 #include "ProtocolTest.h"
 #include "../../CanObservedPhy.h"
@@ -48,6 +49,20 @@ Define_ProtocolTestProgram()
             c.event.packet->peekDataAt<BytesChunk>(h->getChunkLength(), B(4))->getBytes() == std::vector<uint8_t>(4, 0x55);
     };
     return ProtocolTest("iso11898_arbitration_tie")
+        .meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").within(0.0049)))
+        // Compare both submitted wire images before the bus resolves the tie.
+        .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(20)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5, SIMTIME_MS); }).within(0.010)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(16)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10, SIMTIME_MS); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("scheduledDetector").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5042, SIMTIME_US); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("dominantInterval").filterValue(12e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(5042, SIMTIME_US); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("scheduledDetector").filterValue(1)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10034, SIMTIME_US); }).within(0.012)))
+        .meanwhile(exactlyTimes(1, on("bus").signal("dominantInterval").filterValue(12e-6)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(10034, SIMTIME_US); }).within(0.012)))
         // A 14-bit error phase ends 28 us after its onset. This observation
         // is separate from the detector indications and counter changes.
         .meanwhile(exactlyTimes(2, on("bus").signal("canBusErrorTime").within(0.012)))
@@ -194,7 +209,7 @@ import rodas.physicallayer.wired.can.CanBus;
 network CanArbitrationTieNet
 {
     submodules:
-        bus: CanBus { @display("p=300,250"); }
+        bus: CanPhaseObserver { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }
         ecuC: CanNode { @display("p=450,100"); }

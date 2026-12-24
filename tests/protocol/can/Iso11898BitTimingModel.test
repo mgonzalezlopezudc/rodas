@@ -9,9 +9,10 @@ ISO 11898-1:2024 opt-in analytical propagation-delay and bit-timing model (PR 10
    point; the receiver validates at 98.5 us in the duration model. The exact-stuffing run also samples both
    transitions. One nominal stuff bit moves receiver validation to 100.5 us.
 
-%extraargs: -r 0..1
+%extraargs: -r 0..2
 
 %includes:
+#include "rodas/physicallayer/wired/can/CanBus.h"
 #include <cmath>
 #include "ProtocolTest.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
@@ -22,23 +23,45 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 
+// Sample-aligned switching is encoded in the transmitter bid. There
+// is no separate BRS transition event on the aggregate medium.
+class BrsBus : public inet::physicallayer::CanBus
+{
+    void handleMessage(cMessage *msg) override
+    {
+        auto *bid = dynamic_cast<inet::physicallayer::CanSignal *>(msg);
+        if (bid && bid->getSignalType() == inet::physicallayer::CAN_SIG_ARB_BID &&
+            bid->getCanId() == 0x150 && bid->getSampleAlignedBrs() && bid->getWireBits(17) == 1) {
+            emit(registerSignal("nominalSamplePoint"), bid->getNominalSamplePoint());
+            emit(registerSignal("dataSamplePoint"), bid->getFdDataSamplePoint());
+        }
+        CanBus::handleMessage(msg);
+    }
+};
+Define_Module(BrsBus);
+
 Define_ProtocolTestProgram()
 {
     static simtime_t tArbStart = SIMTIME_ZERO;
 
-    const bool exact = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const bool exact = run != 0;
     ProtocolTest test("iso11898_bit_timing_model");
     if (exact) {
+        // Run 2 moves the nominal sample one quantum later while
+        // keeping the fast-phase sample at 75%.
+        test.meanwhile(exactlyTimes(1, on("bus").signal("nominalSamplePoint").filterValue(run == 2 ? 0.8125 : 0.75).within(0.005)))
+            .meanwhile(exactlyTimes(1, on("bus").signal("dataSamplePoint").filterValue(0.75).within(0.005)));
         // For ID 0x150 one stuff bit precedes BRS. At 75% of the nominal
         // bit, BRS is sampled at 17 * 2 + 1.5 us. The CRC delimiter is
         // 97 fast bits later. Both other stations sample the first bid.
         test.meanwhile(exactlyTimes(230, on("bus").signal("canReceiverSampleTime")
                 .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1, SIMTIME_MS); }).within(0.005)))
             .meanwhile(exactlyTimes(10, on("bus").signal("canReceiverSampleTime")
-                .filterEvent([index = 0](const MatchContext& c) mutable {
+                .filterEvent([run, index = 0](const MatchContext& c) mutable {
                     if (c.event.time != SimTime(1, SIMTIME_MS))
                         return false;
-                    const auto t = SimTime(c.event.value);
+                    const auto t = SimTime(c.event.value) - SimTime(run == 2 ? 125 : 0, SIMTIME_NS);
                     switch (index++ % 115) {
                         case 16: return t == SimTime(33500, SIMTIME_NS);
                         case 17: return t == SimTime(35500, SIMTIME_NS);
@@ -98,10 +121,17 @@ EV << "iso11898_bit_timing_model compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
+simple BrsBus extends CanBus
+{
+    @class(BrsBus);
+    @signal[nominalSamplePoint](type=double);
+    @signal[dataSamplePoint](type=double);
+}
+
 network CanBitTimingModelNet
 {
     submodules:
-        bus: CanBus { @display("p=300,250"); }
+        bus: BrsBus { @display("p=300,250"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=300,100"); }
         ecuC: CanNode { @display("p=450,100"); }
@@ -126,8 +156,10 @@ seed-set = 0
 
 *.ecu*.can[0].bitrate = 500kbps
 *.ecu*.can[0].phy.fdDataBitrate = 2Mbps
-*.bus.enableNominalSampling = ${sample=false,true}
-*.ecu*.can[0].phy.stuffingMode = ${"none","exact" ! sample}
+*.bus.enableNominalSampling = ${sample=false,true,true}
+*.ecu*.can[0].phy.phaseSeg1 = ${6,6,7 ! sample}
+*.ecu*.can[0].phy.phaseSeg2 = ${4,4,3 ! sample}
+*.ecu*.can[0].phy.stuffingMode = ${"none","exact","exact" ! sample}
 *.ecu*.can[0].phy.enableBitTimingCheck = true
 *.ecu*.can[0].phy.timeQuanta = 16
 *.ecu*.can[0].phy.propSeg = 5

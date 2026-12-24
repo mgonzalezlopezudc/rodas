@@ -9,6 +9,7 @@ data-phase duration at 500 kbps nominal / 10 Mbps XL data (stuffingMode = "none"
   - Total RX offset = 1874.8 us.
 
 %includes:
+#include "rodas/physicallayer/wired/can/CanBus.h"
 #include <cmath>
 #include "ProtocolTest.h"
 #include "rodas/linklayer/can/common/CanFrameHeader_m.h"
@@ -20,11 +21,32 @@ using namespace inet;
 using namespace inet::can;
 using namespace inet::protocoltest;
 
+class XlStuffObserver : public inet::physicallayer::CanBus
+{
+    void handleMessage(cMessage *msg) override
+    {
+        auto *bid = dynamic_cast<inet::physicallayer::CanSignal *>(msg);
+        if (bid && bid->getSignalType() == inet::physicallayer::CAN_SIG_ARB_BID) {
+            // 0x150 ends in four zeros. RRS adds a fifth, forcing one stuff bit.
+            // DH1 and DH2 precede DL1 at index 21.
+            long inversions = 0;
+            if (bid->getWireBitsArraySize() == 19 + 18148 && bid->getWireBits(21) == 0)
+                for (int bit = 31; bit < 19 + 18148 - 4; bit += 11)
+                    inversions += bid->getWireBits(bit) != bid->getWireBits(bit - 1);
+            emit(registerSignal("fixedInversions"), inversions);
+        }
+        CanBus::handleMessage(msg);
+    }
+};
+Define_Module(XlStuffObserver);
+
 Define_ProtocolTestProgram()
 {
     static simtime_t txStartXl = SIMTIME_ZERO;
 
     return ProtocolTest("iso11898_can_xl_payload")
+        .meanwhile(exactlyTimes(1, on("bus").signal("fixedInversions").filterValue(1649).within(0.01)))
+        .meanwhile(exactlyTimes(1, on("ecuA.can[0].phy").signal("canFixedStuffBits").filterValue(1649).within(0.01)))
         .once(on("ecuA.can[0].mac").signal("packetSentToLower")
                   .filterEvent([](const MatchContext& c) {
                       auto h = c.event.packet->peekAtFront<CanFrameHeader>();
@@ -63,10 +85,12 @@ EV << "iso11898_can_xl_payload compiled\n";
 import rodas.node.can.CanNode;
 import rodas.physicallayer.wired.can.CanBus;
 
+simple XlStuffObserver extends CanBus { @class(XlStuffObserver); @signal[fixedInversions](type=long); }
+
 network CanXlPayloadNet
 {
     submodules:
-        bus: CanBus { @display("p=300,200"); }
+        bus: XlStuffObserver { @display("p=300,200"); }
         ecuA: CanNode { @display("p=150,100"); }
         ecuB: CanNode { @display("p=450,100"); }
     connections:
