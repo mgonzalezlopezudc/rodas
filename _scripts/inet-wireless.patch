@@ -1,3 +1,15 @@
+diff --git a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h b/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h
+index b9f261ba67..537dd731c1 100644
+--- a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h
++++ b/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h
+@@ -161,2 +161,3 @@ class INET_API Ieee80211NgvMode : public Ieee80211ModeBase
+
++  public:
+     /**
+@@ -169,3 +170,2 @@ class INET_API Ieee80211NgvMode : public Ieee80211ModeBase
+
+-  public:
+     /**
 diff --git a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc b/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
 index 3f773d12ec..04c32c02b3 100644
 --- a/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211OfdmMode.cc
@@ -30,7 +42,7 @@ index 91d4374bac..d43d68b754 100644
 +    int macPaddingBytes = 0;
  }
 diff --git a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc
-index 12062b1172..a58ad18ee4 100644
+index 12062b1172..dbb54856be 100644
 --- a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc
 +++ b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc
 @@ -13,2 +13,3 @@
@@ -54,10 +66,36 @@ index 12062b1172..a58ad18ee4 100644
 +        ngvMode->setSignalFields(*ngvHeader);
 +    }
      insertFcs(phyHeader);
-@@ -350,2 +361,6 @@ void Ieee80211Radio::decapsulate(Packet *packet) const
+@@ -343,4 +354,16 @@ void Ieee80211Radio::decapsulate(Packet *packet) const
+         auto ngvMode = dynamic_cast<const Ieee80211NgvMode *>(mode);
+-        if (!ngvMode || !ngvMode->matchesSignalFields(*ngvHeader))
++        if (!ngvMode || !ngvMode->matchesSignalFields(*ngvHeader)) {
+             packet->setBitError(true);
++            // IEEE 802.11-2024, 32.3.14. A valid 3 Mb/s L-SIG followed by
++            // a bad NGV-SIG CRC is a format violation. A mode mismatch
++            // alone does not establish a CRC failure.
++            if (ngvHeader->isCorrect() && !ngvHeader->isIncomplete() && !ngvHeader->isImproperlyRepresented() &&
++                ngvHeader->getLegacyRate() == 0b1011 &&
++                ngvHeader->getLegacyParity() == computeIeee80211OfdmSignalParity(ngvHeader->getLegacyRate(),
++                        ngvHeader->getLegacyReserved(), ngvHeader->getLegacyLength()) &&
++                ngvHeader->getCrc() != Ieee80211NgvMode::computeSignalCrc(Ieee80211NgvMode::packSignal(*ngvHeader))) {
++                static const simsignal_t formatViolation = registerSignal("ngvSignalCrcFormatViolation");
++                const_cast<Ieee80211Radio *>(this)->emit(formatViolation, packet);
++            }
++        }
+     }
+@@ -350,2 +373,6 @@ void Ieee80211Radio::decapsulate(Packet *packet) const
          packet->popAtBack(tailLength + paddingLength, Chunk::PF_ALLOW_INCORRECT);
 +    if (auto ngvHeader = dynamicPtrCast<const Ieee80211NgvPhyHeader>(phyHeader)) {
 +        if (ngvHeader->getMacPaddingBytes() > 0)
 +            packet->popAtBack(B(ngvHeader->getMacPaddingBytes()), Chunk::PF_ALLOW_INCORRECT);
 +    }
      packet->addTagIfAbsent<PacketProtocolTag>()->setProtocol(&Protocol::ieee80211Mac);
+diff --git a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.ned b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.ned
+index 4f71bb3f83..e9666c62f4 100644
+--- a/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.ned
++++ b/src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.ned
+@@ -49,2 +49,3 @@ module Ieee80211Radio extends FlatRadioBase
+         @class(Ieee80211Radio);
++        @signal[ngvSignalCrcFormatViolation](type=cPacket); // CRC failure reported at packet-level RXEND
+         @signal[radioChannelChanged](type=long); // Band-local index; Ieee80211RadioChannelChangedDetails carries the band
