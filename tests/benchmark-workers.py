@@ -66,12 +66,10 @@ def main():
         raise ValueError("No fixtures selected")
     print(os.environ["MODE"], os.cpu_count(), flush=True)
     reference = measure(output, files, None, "warmup", 2)
-    measure(output, files, reference, "normal", 2, profile=True)
-    measure(output, files, reference, "exclude", 2, exclude=True, profile=True)
-    for repeat, order in enumerate(((2, 4, 8), (4, 8, 2), (8, 2, 4)), 1):
+    for repeat, order in enumerate(((2, 4, 0), (4, 0, 2), (0, 2, 4)), 1):
         for jobs in order:
-            measure(output, files, reference, f"round{repeat}-{jobs}", jobs)
-        measure(output, files, reference, f"limited{repeat}", 2, exclude=True)
+            label = f"round{repeat}-{jobs}" if jobs else f"limited{repeat}"
+            measure(output, files, reference, label, jobs or 4, exclude=not jobs)
 
 
 if __name__ == "__main__":
