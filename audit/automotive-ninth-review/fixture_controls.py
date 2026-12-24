@@ -17,13 +17,17 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 
 CONTROLS = {
+    "sumo-039": (
+        'snapshot.time != time || changes.size()',
+        'snapshot.time != time || changes.size() - 1',
+        'SUMO published before committing tick 1'),
     "sumo-040": (
         '~MobilitySession() override { close(); }',
         '~MobilitySession() override {}',
         'Rejected SUMO step left the test session open'),
     "sumo-041": (
-        'requirePose(first, Coord(23, 10, 0), -Coord::Y_AXIS);',
-        'requirePose(first, Coord(23, 10, 0), -Coord::Y_AXIS, 5);',
+        'requirePose(first, Coord(20, 10, 0), Coord::X_AXIS, 5, -2);',
+        'requirePose(first, Coord(20, 10, 0), Coord::X_AXIS, 0, -2);',
         'Unexpected SUMO pose of first'),
     "can-101": (
         '*.ber[0].sender.can[0].phy.dataBitErrorRate = 3e-5',

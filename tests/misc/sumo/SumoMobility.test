@@ -134,9 +134,24 @@ class MobilityProbe : public cSimpleModule, public cListener {
         for (auto time : {0.05, 0.15, 0.55})
             scheduleAt(time, new cMessage("probe"));
     }
-    void receiveSignal(cComponent *, simsignal_t, const SimTime& time, cObject *) override {
+    void receiveSignal(cComponent *source, simsignal_t, const SimTime& time, cObject *) override {
         if (time != simTime())
             throw cRuntimeError("Step publication time differs from the current tick");
+        // Observe the state inside the callback. A later update at the same
+        // simulation time must not conceal premature publication.
+        const auto& snapshot = check_and_cast<SumoScenarioManager *>(source)->getSnapshot();
+        int tick = published.size() + 1;
+        if (snapshot.time != time || changes.size() != 2U * std::min(tick, 5))
+            throw cRuntimeError("SUMO published before committing tick %d", tick);
+        if (tick <= 4) {
+            const Coord headings[] = {Coord::X_AXIS, Coord::Y_AXIS, -Coord::X_AXIS, -Coord::Y_AXIS};
+            requirePose(first, Coord(19 + tick, 10, 0), headings[tick - 1], 5, -2);
+            requirePose(second, Coord(10 + tick, 10, 0), Coord::X_AXIS, 2, 1);
+        }
+        else {
+            requirePose(first, Coord(23, 10, 0), -Coord::Y_AXIS);
+            requirePose(second, Coord(14, 10, 0), Coord::X_AXIS);
+        }
         published.push_back(time);
     }
     void receiveSignal(cComponent *source, simsignal_t, cObject *, cObject *) override {
