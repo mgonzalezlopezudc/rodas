@@ -10,17 +10,51 @@ run() (
     echo "Running $1 / $2"
     rodas "--${MODE:-release}" -u Cmdenv -c "$2" -r 0 --result-dir="$output/$2" --cmdenv-express-mode=true
 )
-run examples/can ClassicalCanArbitration
-run showcases/can/isotp IsoTpClassicalCan
-run examples/flexray PassiveBus
-run examples/flexray ActiveStar
-run examples/automotive/lin Nominal
-run examples/automotive/ecu Preemptive
-run examples/automotive/someip EchoVisualized
-run examples/automotive/gateway Outage
-run showcases/mobility/sumo/basic General
-run showcases/wireless/itsg5 CamStationary
-run examples/automotive/connected Direct
+jobs=1
+if (( $# )); then
+    if [[ $# != 2 || $1 != --jobs || ! $2 =~ ^[1-9][0-9]*$ ]]; then
+        echo "Usage: tests/smoke [--jobs N]" >&2
+        exit 2
+    fi
+    jobs=$2
+fi
+
+# Each configuration has its own results and log. Drain outstanding workers
+# before removing their directory, including when a simulation fails.
+pids=()
+logs=()
+failed=0
+collect() {
+    wait "${pids[0]}" || failed=1
+    cat "${logs[0]}"
+    pids=("${pids[@]:1}")
+    logs=("${logs[@]:1}")
+}
+queue() {
+    if (( jobs == 1 )); then
+        run "$@"
+        return
+    fi
+    if (( ${#pids[@]} >= jobs )); then collect; fi
+    if (( failed )); then return; fi
+    run "$@" >"$output/$2.log" 2>&1 &
+    pids+=("$!")
+    logs+=("$output/$2.log")
+}
+queue examples/can ClassicalCanArbitration
+queue showcases/can/isotp IsoTpClassicalCan
+queue examples/flexray PassiveBus
+queue examples/flexray ActiveStar
+queue examples/automotive/lin Nominal
+queue examples/automotive/ecu Preemptive
+queue examples/automotive/someip EchoVisualized
+queue examples/automotive/gateway Outage
+queue showcases/mobility/sumo/basic General
+queue showcases/wireless/itsg5 CamStationary
+queue examples/automotive/connected Direct
+
+while (( ${#pids[@]} )); do collect; done
+if (( failed )); then exit 1; fi
 
 # A run can reach its time limit even when no frames arrive.
 expect_scalar() {
