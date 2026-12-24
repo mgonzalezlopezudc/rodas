@@ -139,6 +139,11 @@ class SweepBus : public CanBus, public cListener
                 throw cRuntimeError("Unexpected or repeated XL BER bid");
 
             int bits = xlDataBits(length);
+            if (bid->getDataPhaseBits() != bits)
+                throw cRuntimeError("Wrong fast-rate bit count for %d-byte XL bid", length);
+            // Exercise the bus fallback for custom bids without PHY timing metadata.
+            if (length == 1 || length == 2048)
+                bid->setDataPhaseBits(-1);
             double probability = -std::expm1(bits * std::log1p(-rate));
             bool fault = bid->getBitErrorInjected();
             // The observer and sender have separate, equally seeded streams.
