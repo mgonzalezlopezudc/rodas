@@ -1,0 +1,50 @@
+# CI turnaround on hosted Ubuntu runners
+
+**Cache the weekly Ubuntu downloads and keep the existing fixture order and simulation settings.** The package cache avoided mirror downloads on a hit. Runner performance varied enough to obscure small differences in total CI time. The [runner instructions](README.md) cover the timing artifacts and optional scheduling flags.
+
+## Decisions and controls
+
+The [paired study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51579306283) starts from `d8aad15`. It keeps OMNeT++ 6.5.0, extended INET, four workers and the same NED exclusions as CI. One runner per mode profiles the 194 fixtures to predict their duration. Three pairs of subsequent unprofiled passes alternate which order goes first. Compare median wall time for longest-first dispatch against Git order. Keep automatic ordering only if it saves at least 5% in both modes. Each pass must preserve the tracked paths, exits, zero skips and per-fixture run counts.
+
+On the same runners, compare three pairs of profiled passes of the canvas and CAN tests. Suppress unused recordings and canvas simulation logging while preserving the probe's final message. Keep the four canvas configurations, fake GUI, both CAN seeds, time limits, and all assertions. Require a repeatable reduction of at least 5% in the fixture's elapsed time without slowing the other mode. These short trials screen for useful changes on a given host. They cannot establish a fleet-wide speedup.
+
+Measure setup from package cache lookup through SUMO installation. Compare mirror and cached runs on the same runner image, checking installed dependency versions through the framework cache keys. Cache misses must still build successfully. The one-minute stock and three-minute extended goals include queue and report overhead.
+
+## Package setup pilot
+
+The [first snapshot](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51579451073) cached both Ubuntu lists and archives. Both jobs spent 39 s from lookup through the save step. The [repeat](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51579634879) restored 206 MiB and spent 27 s in each mode. The jobs reused the existing simulator and INET libraries. Unpacking and configuring packages still took time. The repeat ran the smoke checks more slowly and total workflow time increased from 106 to 114 s. This prompted a second experiment installing SUMO, SUMO tools and the framework dependencies together to avoid duplicate package processing.
+
+## Interpreting a slow run
+
+The [original extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51576054256) spent 139.22 s of wall time and 542.19 CPU seconds on native debug checks. The [controlled study](native-performance.md) had medians of 78.09 s and 305.69 CPU seconds at the same worker count. Both consumed about 3.9 CPU seconds per second of elapsed time. The difference therefore came with increased CPU time. Waiting for scarce workers alone would have reduced that ratio. The original run had two compiler cache misses across build and test. The original logs lack the CPU model and individual fixture durations, so they cannot isolate the cause.
+
+The [repeat on the same commit](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51579909092) completed in 2 min 56 s. Debug used 78.85 wall seconds and 306.76 CPU seconds with three compiler misses. Release fell from 55.77 to 38.59 s with no misses in either run. Both framework caches hit throughout. Runner differences are plausible. The cache miss count and worker count do not explain the gap. Future summaries show the CPU model, and the extended verification artifacts include per-fixture elapsed times without the profiling wrapper.
+
+## One package transaction
+
+The [cold trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51580114736) and [warm trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51580291889) used the same workflow and runner image. Both restored OMNeT++ and INET. The warm jobs installed from the snapshot with downloads disabled. The debug installation logs showed the same packages and versions as the two-transaction pilot. The cold release job includes the time to save the snapshot.
+
+| Package setup | Debug | Release | Whole workflow |
+| --- | ---: | ---: | ---: |
+| Cold | 46 s | 35 s | 134 s |
+| Warm | 42 s | 25 s | 113 s |
+
+Runner CPUs differed between trials. The snapshot eliminates the 177 MB mirror download on a hit but still transfers a compressed cache with package lists and archives. It also leaves package unpacking and configuration on the critical path. Keep one transaction for simplicity. These measurements do not show a consistent win over two transactions or establish a one-minute stock workflow.
+
+## Dispatch order and fixture costs
+
+Keep Git order for extended CI. All 12 timed full-suite passes completed the same 194 fixtures with zero skips, 264 verified runs apiece and no compiler misses. Longest-first scheduling was slightly slower in both modes. The slow canvas test is already among the first fixtures in Git order. The optional `--longest-first` flag is useful for testing other selections with a different mix of durations.
+
+| Mode | Git order, wall s | Longest first, wall s | Median change |
+| --- | --- | --- | ---: |
+| Debug | 78.10, 78.41, 78.12 | 78.90, 78.58, 79.20 | +1.0% |
+| Release | 56.26, 57.22, 56.20 | 56.68, 57.12, 55.69 | +0.7% |
+
+Keep the original recording and logging settings in both fixtures. The table gives median elapsed seconds across three paired trials per mode with two workers. All four canvas runs and both CAN runs finished in each trial. The largest apparent improvement was about 2%, below the 5% threshold. For example, the debug canvas fixture spent about 17.7 of its 19.1 seconds in the simulation loops even with recording enabled. Removing more observations or shortening the simulation could change the test coverage.
+
+| Fixture | Debug original | Debug reduced | Release original | Release reduced |
+| --- | ---: | ---: | ---: | ---: |
+| AutomotiveEventChainCanvasVisualizer_1 | 19.07 | 18.98 | 3.44 | 3.48 |
+| Iso11898FaultInjection | 12.93 | 12.94 | 4.91 | 4.81 |
+
+The [experiment driver](https://github.com/mgonzalezlopezudc/rodas/blob/ca7933a/tests/order-study.py) records the trial order and temporary fixture changes. Run it in a disposable checkout of that revision. The subsequent eleventh review expanded the suite to 196 fixtures. Its verification checks correctness on the newer sources separately from these comparisons.
