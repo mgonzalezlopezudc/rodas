@@ -1,5 +1,7 @@
 # Running RODAS checks
 
+See [test status and quality](STATUS.md) for the latest recorded results, the classification of every test file and the open standards questions. For every new or changed test, [classify its claims and record one independent review](quality/README.md#review-a-change). Use Terra 6.1 High for routine checks and Sol 6.2 Medium for complex ones. [Enable the pre-push hook](quality/README.md#before-pushing) once per clone and run `make check-python` before pushing. GitHub Actions checks the same records on pull requests and pushes to main.
+
 From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs Python tests covering the native runner, historical feature migration, the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
 
 ## Continuous integration
@@ -61,7 +63,7 @@ The [RODAS protocol tester](protocol/support/RodasProtocolTester.cc) extends the
 
 Use `RodasProtocolTester` for programs with timed `meanwhile` checks. Declare one tester in the top-level network, including when several instances of the same cluster participate. The tester rejects a simulation that finishes with a guard timer still pending. For example, seeing one transmission by 2 ms cannot establish that exactly one occurs within 3 ms. A second transmission could still arrive.
 
-The duration in `.within()` starts when the program reaches the guard. For a window measured from simulation start, put the guard before the first ordered event. Allow enough simulation time for the last window to close. See the [regression checks](../audit/automotive-guard-followup/README.md).
+The duration in `.within()` starts when the program reaches the guard. For a window measured from simulation start, put the guard before the first ordered event. Allow enough simulation time for the last window to close. The [controller test](protocol/can/Iso11898ControllerDecisions.test) illustrates this boundary. Stopping at 2,999 µs leaves the window open. At 3,000 µs the guard timers run before the time-limit event.
 
 ## Framework regression checks
 
@@ -100,8 +102,6 @@ git ls-files -z 'tests/*.test' | MODE=release xargs -0 -n1 tests/run-test
 
 The command returns a nonzero status if any fixture fails. It keeps all run selections and expectations intact.
 
-At the CAN follow-up with the [extended framework](../README.md#extended-framework), all [197 fixtures](../audit/automotive-can-followup/runs.csv) passed in both debug and release with zero skips. Each mode verified 271 positive protocol verdicts and the expected diagnostic for invalid DENM coordinates. The [standards follow-up](../audit/automotive-standards-followup/README.md) adds one more ISO-TP run per mode. The SUMO follow-up passed with `--with-osg` and the QuadTree comparison enabled.
+Use the [extended framework](../README.md#extended-framework) for full coverage. The [NGV receiver test](protocol/wifi/itsg5/ngv-ppdu.md) needs the CRC failure signal. Prepare a fresh tree if your previous build predates this signal. The SUMO follow-up additionally needs `--with-osg` and the QuadTree comparison enabled. Use normal Python for the scenario scripts. Several explicitly reject `-O` because it removes the comparisons.
 
-The [eleventh independent review](../audit/automotive-eleventh-review/README.md) includes the [run record](../audit/automotive-eleventh-review/runs.csv), [finding register](../audit/automotive-eleventh-review/findings.csv) and commands for negative controls. The [NGV receiver test](protocol/wifi/itsg5/ngv-ppdu.md) needs the CRC failure signal in the latest extended INET build. Prepare a fresh tree if your previous build predates this signal. Use normal Python for the scenario scripts. Several explicitly reject `-O` because it removes the comparisons.
-
-Before these corrections the stock INET release run passed 177 of 194 native fixtures. The 17 failures cover 12 radio and congestion fixtures, one wire junction check and four fixtures that require an OSG build. All 40 selected debug fixtures passed. See the [automotive test record](../plan/pending/automotive-test-corrections.md) for the selection, failures and limits. The historical migration test now uses a [reduced feature registry](misc/featurestate/features.xml) in a temporary project.
+The [historical migration test](misc/featurestate/test_itsg5_upgrade.py) uses a [reduced feature registry](misc/featurestate/features.xml) in a temporary project.

@@ -29,7 +29,7 @@ The [paired trials](https://github.com/mgonzalezlopezudc/rodas/actions/runs/5163
 
 The warm differences were about 1%. These results do not support a 20% warm workflow speedup. The benefit is avoiding repeated compilation after changes. On the [12-fixture trial](https://github.com/mgonzalezlopezudc/rodas/blob/441d98e/tests/batches), misses fell from twelve to one in each mode. The separate builds ran first, so runner variation and filesystem warming may affect the size of the time savings. Do not extrapolate these percentages to the entire suite.
 
-The local [deadline control](../audit/automotive-guard-followup/controls.py) invoked through the shared runner rejected both 100 and 2,999 µs stops for unfinished observation windows. It passed at 3,000 and 3,001 µs in debug and release.
+The local deadline control invoked through the shared runner rejected both 100 and 2,999 µs stops for unfinished observation windows. It passed at 3,000 and 3,001 µs in debug and release.
 
 ## Reading the performance summary
 

@@ -34,6 +34,7 @@ check: all check-python
 	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/smoke
 
 check-python:
+	python3 tests/quality/report.py
 	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s python/rodas/automotive
 	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s examples/automotive/platform
 	python3 -m unittest discover -s showcases/flexray/tests

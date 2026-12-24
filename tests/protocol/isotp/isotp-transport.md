@@ -45,7 +45,7 @@ The 30-byte receiver first asks the sender to wait. It then permits two blocks o
 
 The extended-address fixture follows each ISO-TP submission by packet tree ID through both CAN MACs. The forward data field starts with `55 00 14` on CAN ID `0x7E0`, the reverse with `33 00 14` on `0x7E8`. Each contains twenty `AA` bytes followed by a single filler byte. Both MACs must report CAN FD with bit rate switching and DLC 12 (24 bytes). The receiver must deliver just the twenty application bytes with the correct target indication.
 
-Run 0 exercises the RODAS default filler `CC` in both directions. Run 1 overrides only ECU A with `A5`. ECU B must keep `CC`. This checks the scope of the model parameter. The [available text](../../../audit/automotive-standards-followup/README.md) leaves the requirements for address position and filler selection unresolved.
+Run 0 exercises the RODAS default filler `CC` in both directions. Run 1 overrides only ECU A with `A5`. ECU B must keep `CC`. This checks the scope of the model parameter. The [available text](../../STATUS.md#open-claims) leaves the requirements for address position and filler selection unresolved.
 
 The segmentation fixture checks the default filler before reassembly at ECU B. The five-byte Classical CAN Single Frame has two filler bytes. The last Consecutive Frame of the 112-byte transfer carries sequence number 0, one data byte and six filler bytes. The 5,000-byte CAN FD transfer ends with sequence number 15, 28 data bytes and three filler bytes.
 

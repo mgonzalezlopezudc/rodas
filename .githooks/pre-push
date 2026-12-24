@@ -1,0 +1,18 @@
+#!/bin/sh
+# SPDX-License-Identifier: LGPL-3.0-or-later
+set -eu
+
+while read -r local_ref local_oid remote_ref remote_oid
+do
+    case "$remote_ref" in
+        refs/heads/*) ;;
+        *) continue ;;
+    esac
+    [ "$local_ref" != "(delete)" ] || continue
+    echo "Checking RODAS test reviews for $remote_ref ($local_oid)" >&2
+    if ! python3 -I tests/quality/report.py --revision "$local_oid" </dev/null
+    then
+        echo "Push blocked. See tests/quality/README.md and commit the reviewed test, claims, review and report together." >&2
+        exit 1
+    fi
+done
