@@ -580,11 +580,16 @@ CanFrameValidation CanBitTiming::validateFrameBitstream(const CanFrameHeader& he
 
     const int prefaceBits = 1 + 8 + 1 + 11 + 3; // DL1 through SBC
     const int fixedRegionBits = prefaceBits + 13 + 8 + 32 + payloadBits + crcWidth;
-    std::vector<uint8_t> field;
+    // Store one byte per decoded bit. Bound the allocation by the remaining
+    // samples, but check for truncation in wire order so earlier errors win.
+    const size_t sampleCount = bits.size();
+    std::vector<uint8_t> field(std::min<size_t>(fixedRegionBits, sampleCount - cursor));
+    const auto samples = bits.data();
+    auto dest = field.data();
     for (int i = 1; i <= fixedRegionBits; ++i) {
-        if (cursor >= bits.size() || bits[cursor] > 1)
+        if (cursor >= sampleCount || samples[cursor] > 1)
             return failure(CAN_ERR_FORM);
-        field.push_back(bits[cursor++]);
+        *dest++ = samples[cursor++];
         if (i % 10 == 0 && !readFixedStuff())
             return failure(CAN_ERR_FORM);
         if (i == prefaceBits + 13) {

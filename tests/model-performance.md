@@ -89,4 +89,19 @@ Google perftools sampled the simulation process every 10 ms of CPU time with the
 | GeoNetworkingOrientedGbc | 772 | Layered protocol message handling 4.5% |
 | SumoItsG5Intersection | 812 | SUMO host creation 17.4% |
 
-Received bitstream validation is worth investigating next. It is now the largest CAN routine in the XL sweep profile. Any change must still validate sampled bits independently of the sender.
+## CAN XL receiver validation
+
+The receiver now allocates space once for the fixed-stuffed region and writes each decoded bit directly into that buffer. Its size is bounded by both the expected field length and the remaining samples. The receiver still checks for truncation as it reads. For example, a bad preface CRC followed by a truncated payload still reports the preface failure at its original wire position. Frame CRC verification remains bitwise and uses only received bits.
+
+The local baseline was `ba3a06f` with OMNeT++ 6.5.0 and extended INET tree `a89dc9f`. Both fixtures ran concurrently with default run selections. After one warmup per build, four pairs alternated which build ran first. The table compares median simulation times, excluding compilation and startup.
+
+| Fixture | Debug seconds | Reduction | Release seconds | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Iso11898XlBerSweep | 6.667 → 5.662 | 15.1% | 1.392 → 1.226 | 11.9% |
+| Iso11898FaultInjection | 7.856 → 7.286 | 7.3% | 1.179 → 1.071 | 9.1% |
+
+All pairs favored the new loop. Only the XL sweep cleared 10% in both modes. A trial decoding groups of ten improved the sweep by 14.0% in debug and 12.7% in release. The simpler per-bit loop kept the original check order without a separate path for the preface ending inside a group. Four pairs on one machine cannot establish which loop is faster across hosts.
+
+Run selections, verdicts, sorted scalar and statistic records, and recorded vector event numbers, times and values matched across all ten executions per fixture and mode. A separate local comparison matched error type, bit index and the recessive reserved-bit flag against the baseline for 117,152 inputs. It covered all payload lengths from 1 through 2,048 bytes, varied the number of recessive bits before DL1, and included truncated, extended, flipped, nonbinary and multiple-error inputs. The same cases passed with AddressSanitizer and UndefinedBehaviorSanitizer enabled for the validator and comparison driver.
+
+In separate debug profiles, validation accounted for 17.0% of 725 XL sweep samples and 7.6% of 876 fault-injection samples. Frame sampling remained the largest CAN timing cost in fault injection at 49.7%. These shares include callees.
