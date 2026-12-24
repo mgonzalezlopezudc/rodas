@@ -24,6 +24,9 @@ class StudyPlanTest(unittest.TestCase):
         self.assertEqual(len(experiments.STUDIES), 12)
         for script in experiments.STUDIES.values():
             self.assertTrue((experiments.HERE / script).is_file(), script)
+        self.assertEqual(set(experiments.TABLES), set(experiments.STUDIES) | {"deadline-audit"})
+        for study, names in experiments.TABLES.items():
+            self.assertTrue(names, study)
         tables = [name for group in experiments.TABLES.values() for name in group]
         self.assertEqual(len(tables), len(set(tables)))
         for name in tables:

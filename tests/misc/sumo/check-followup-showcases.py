@@ -72,6 +72,8 @@ def run_showcase(root, output, directory, name, config="General", backend=None, 
         require(result.returncode and error in logfile.read_text(), f"Missing error {error!r} in {logfile}")
         return None
     require(result.returncode == 0, f"Simulation failed. See {logfile}")
+    if name.startswith("sampled-radio-") and name.endswith("-stale"):
+        check_receiver_ready(output / name / "General-#0.vec")
     return read_trace(eventlog, radio_positions=name.startswith("sampled-radio-"))
 
 
@@ -100,6 +102,18 @@ def check_markers(run):
     print("Background vehicle entered and left with identical traffic and packets in both runs")
 
 
+def check_receiver_ready(path):
+    # IRadio::RADIO_MODE_RECEIVER and RECEPTION_STATE_IDLE at the send boundary.
+    lines = path.read_text().splitlines()
+    for signal, expected in (("radioMode", 2), ("receptionState", 1)):
+        indices = [line.split()[1] for line in lines if line.startswith("vector ") and
+                   f" SumoVehicles.follow.wlan[0].radio {signal}:vector ETV" in line]
+        require(len(indices) == 1, f"Missing or duplicate stationary {signal}")
+        states = [int(f[3]) for line in lines if (f := line.split()) and f[0] == indices[0]
+                  and Decimal(f[2]) <= Decimal("0.2")]
+        require(states and states[-1] == expected, f"Stationary receiver has unexpected {signal}")
+
+
 def check_sampled_radio_positions(run, backend, check_quadtree):
     def sample(name, overrides, error=None):
         return run("mobility/sumo/basic", f"sampled-radio-{backend}-{name}", backend=backend,
@@ -116,7 +130,6 @@ def check_sampled_radio_positions(run, backend, check_quadtree):
         "--*.radioMedium.neighborCache.refillPeriod=3ms",
     )
     radio = (
-        '--*.radioMedium.rangeFilter="communicationRange"',
         "--*.radioMedium.mediumLimitCache.centerFrequency=2417MHz",
         "--*.radioMedium.mediumLimitCache.minReceptionPower=-61.19dBm",
         "--*.radioMedium.mediumLimitCache.maxCommunicationRange=11.36m",
@@ -125,7 +138,8 @@ def check_sampled_radio_positions(run, backend, check_quadtree):
         "--*.*.mobility.constraintAreaMaxX=40.2m",
         "--sim-time-limit=204ms",
     )
-    control = sample("control", overrides=bounds + radio)
+    filtered = ('--*.radioMedium.rangeFilter="communicationRange"',) + radio
+    control = sample("control", overrides=bounds + filtered)
     boundary = Decimal("0.2")
     for vehicle, x in (("lead", "21.5"), ("follow", "10.2")):
         pose = (boundary, "traffic", "pose", vehicle, x, "10", "0", "0")
@@ -135,10 +149,18 @@ def check_sampled_radio_positions(run, backend, check_quadtree):
     require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in control and
             any(record[1:] == ("radio position", "Reception started", "10.2", "10", "0") for record in control),
             "Radio did not use both updated vehicle positions")
-    stale = sample("stale", overrides=bounds + radio + (
+    stationary = (
         '--*.follow.mobility.typename="StationaryMobility"',
         "--*.follow.mobility.initFromDisplayString=false", "--*.follow.mobility.initialZ=0m",
-    ))
+    )
+    stale = sample("stale", overrides=bounds + filtered + stationary)
+    # The range filter suppresses even the reception-start observation outside
+    # 11.36 m. Repeat without that filter to observe the stationary antenna.
+    probe = sample("probe", overrides=bounds + radio + stationary + ('--*.radioMedium.rangeFilter=""',))
+    require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in probe and
+            any(record[1:] == ("radio position", "Reception started", "10", "10", "0") for record in probe) and
+            not any(record[1:] == ("Received packet", "sumo-broadcast-0") for record in probe),
+            "Missing near-threshold loss at the stationary antenna")
     require((boundary, "radio position", "Transmission started", "21.5", "10", "0") in stale and
             not any(record[1:] == ("Received packet", "sumo-broadcast-0") for record in stale),
             "A receiver left at the previous 10 m position should miss the broadcast")
@@ -149,7 +171,7 @@ def check_sampled_radio_positions(run, backend, check_quadtree):
     ), error="SUMO step at t=0.3 failed: SUMO vehicle 'lead' position (23, 10, 0) m is outside its mobility bounds")
     print("The updated receiver got the broadcast once. The stale receiver missed it and the invalid pose was rejected")
     if check_quadtree:
-        cached = sample("quadtree", overrides=bounds + radio + cache)
+        cached = sample("quadtree", overrides=bounds + filtered + cache)
         require(control == cached, "QuadTree changed the packet or traffic trace across the SUMO step")
         print(f"QuadTree preserved the {backend} traffic and packet trace")
 
@@ -447,7 +469,8 @@ def check_passive_detector(run, root, output):
         disabled = run(directory, f"detector-{backend}-disabled", backend=backend, overrides=common)
         enabled = run(directory, f"detector-{backend}-enabled", backend=backend,
                       overrides=(*common, '--*.sumoManager.laneAreaDetectorIds="west"'))
-        require(traffic_motion(enabled) == traffic_motion(disabled) and
+        speeds = [Decimal(r[7]) for r in enabled if r[:4] == (Decimal("4.4"), "traffic", "sample", "eastCar")]
+        require(speeds == [0] and traffic_motion(enabled) == traffic_motion(disabled) and
                 (Decimal("4.4"), "traffic", "detector", "west", "1", "1") in enabled and
                 not any(record[1:3] == ("traffic", "detector") for record in disabled), f"{backend}: incorrect passive detector sampling")
 

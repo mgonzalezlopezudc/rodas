@@ -22,6 +22,7 @@ def read_vectors(folder, cases=CASES, metrics=METRICS):
         query += ' OR name =~ "denmReceived:vector(packetBytes)"'
     files = [folder / f"{case}-#0.vec" for case in cases]
     vectors = {}
+    runs = {}
     with tempfile.TemporaryDirectory() as temp:
         output = Path(temp) / "samples.csv"
         subprocess.run(["opp_scavetool", "export", "-F", "CSV-R", "-f", query, "-o", output, *files], check=True)
@@ -30,6 +31,8 @@ def read_vectors(folder, cases=CASES, metrics=METRICS):
                 if row["type"] != "vector":
                     continue
                 case = row["run"].split("-")[0]
+                if runs.setdefault(case, row["run"]) != row["run"]:
+                    raise ValueError(f"Mixed runs for {case}")
                 key = (case, row["module"].removeprefix("ConnectedVehicle."), row["name"].split(":")[0])
                 if key in vectors:
                     raise ValueError(f"Duplicate series {key}")
@@ -37,11 +40,20 @@ def read_vectors(folder, cases=CASES, metrics=METRICS):
     if "Behind" in cases:
         # Reception is recorded as a scalar even when the response rejects the geometry.
         scalar = folder / "Behind-#0.sca"
-        matches = [line.split() for line in scalar.read_text().splitlines()
+        lines = scalar.read_text().splitlines()
+        if [line[4:] for line in lines if line.startswith("run ")] != [runs["Behind"]]:
+            raise ValueError("Behind scalar and vectors belong to different runs")
+        matches = [line.split() for line in lines
                    if line.startswith("scalar ConnectedVehicle.middle.denm denmReceived:count ")]
         if len(matches) != 1:
             raise ValueError("Missing or duplicate Behind DENM reception count")
         vectors["Behind", "middle.denm", "denmReceived"] = float(matches[0][3])
+    if "Arbitration" in cases:
+        trace = (folder / "Arbitration.log").read_text()
+        assert f"Assigned runID={runs['Arbitration']}\n" in trace and "Simulation time limit reached" in trace
+        pattern = r"^([0-9.]+)\|ConnectedVehicle\.sumoManager\|SUMO ((?:set|released) speed rear(?: \S+)?)$"
+        vectors["Arbitration", "sumoManager", "commands"] = [
+            (float(t), command) for t, command in re.findall(pattern, trace, re.M)]
     return vectors
 
 
@@ -83,7 +95,8 @@ def check_stale(data, folder):
 def check(data):
     def speed(case):
         times, values = data[case, "rear.response", "vehicleSpeed"]
-        assert len(values) >= 20 and times[0] == 0.1
+        ticks = 20 if case in ("StopActuator", "CrashActuator") else 30
+        assert times == [i / 10 for i in range(1, ticks + 1)], (case, times)
         return dict(zip(times, values, strict=True))
 
     control = speed("Control")
@@ -118,9 +131,17 @@ def check(data):
     cruise_times, arbitration = data["Arbitration", "rear.cruise", "cruiseTarget"]
     (start, end), counts = data["Arbitration", "rear.response", "activeHazards"]
     assert counts == [1, 0] and start < 0.9 < end
-    # Compare the direct-braking trajectory above while the cruise request is less restrictive.
-    assert any(start < t < end and target > direct[round(t, 1)]
-               for t, target in zip(cruise_times, arbitration, strict=True))
+    # SUMO retains the last command between updates. The emergency limit
+    # survives each intervening cruise target until the tick after release.
+    assert 1.8 < end < 1.9
+    commands = data["Arbitration", "sumoManager", "commands"]
+    assert commands[:2] == [(0.9, "set speed rear 0"), (1.9, "set speed rear 15")]
+    requests = [(t, target) for t, target in zip(cruise_times, arbitration, strict=True) if start < t < end]
+    assert requests and requests[-1][1] == 15
+    for t, target in requests:
+        held = max(tick for tick in direct if tick <= t)
+        following = min(tick for tick in direct if tick > t)
+        assert 0.9 <= held < following <= 1.8 and target > direct[held] > direct[following], (t, target)
     assert any(a >= 0 and b == -1 for a, b in zip(stale, stale[1:]))
     assert platoon and all(value >= 0 for value in platoon)
     (received,), (length,) = data["Detailed", "rear.denm", "denmReceived"]
@@ -206,11 +227,14 @@ if __name__ == "__main__":
                        "--result-dir=" + str(args.results)]
             if case == "Detailed":
                 command.append("--*.rear.denm.denmReceived.result-recording-modes=+vector(packetBytes)")
-            if case == "Stale":
-                command += ["--*.middle.cam.camPositionSampled.result-recording-modes=vector",
-                            "--cmdenv-express-mode=false", "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
-                            "--**.cam.cmdenv-log-level=info", "--**.cmdenv-log-level=warn"]
-                with (args.results / "Stale.log").open("w") as log:
+            if case in ("Stale", "Arbitration"):
+                if case == "Stale":
+                    command.append("--*.middle.cam.camPositionSampled.result-recording-modes=vector")
+                command += ["--cmdenv-express-mode=false", "--cmdenv-event-banners=false", "--cmdenv-log-prefix=%t|%M|",
+                            "--**.cam.cmdenv-log-level=info", "--*.sumoManager.cmdenv-log-level=detail"]
+                if case == "Stale":
+                    command.append("--**.cmdenv-log-level=warn")
+                with (args.results / f"{case}.log").open("w") as log:
                     subprocess.run(command, check=True, stdout=log)
             else:
                 subprocess.run(command, check=True)

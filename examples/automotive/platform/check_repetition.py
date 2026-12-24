@@ -16,8 +16,9 @@ from check import HERE
 def check_warning_transmissions(folder):
     """Match every submitted warning to the sender radio event and airtime."""
     log = (folder / "trial.log").read_text()
-    submitted = re.findall(r"front\.denm\|Submitted DENM treeId=(\d+) action=10/0 ", log)
-    if len(submitted) != 3 or len(set(submitted)) != 3:
+    warnings = re.findall(r"^([\d.]+)\|[^|]*\.front\.denm\|Submitted DENM treeId=(\d+) action=10/0 ", log, re.M)
+    submitted = {tree: Decimal(time) for time, tree in warnings}
+    if len(warnings) != 3 or len(submitted) != 3:
         raise AssertionError("Expected three distinct submitted warnings")
     eventlog = (folder / "trial.elog").read_text()
     scalar_run = (folder / "Study-#0.sca").read_text().splitlines()[1].removeprefix("run ")
@@ -48,21 +49,28 @@ def check_warning_transmissions(folder):
                "AdaptiveBraking.front.wlan.radio transmissionState:vector ETV" in line]
     if len(headers) != 1:
         raise AssertionError("Expected one sender transmission-state vector")
-    states = [(float(f[2]), int(float(f[3]))) for line in vectors
+    states = [(Decimal(f[2]), int(float(f[3]))) for line in vectors
               if (f := line.split()) and f[0] == headers[0]]
     spans = [(start, stop) for (start, state), (stop, _) in zip(states, states[1:]) if state == 2]
     found = {tree: [] for tree in submitted}
     for block in re.split(r"(?=^E # )", eventlog, flags=re.M):
-        event = re.match(r"E # \d+ t ([\d.]+) m (\d+) .*? msg (\d+)\n", block)
-        if not event or int(event[2]) != radio or f"CMB sm {radio} tm {medium} m transmitPacket\n" not in block:
+        event = re.match(r"E # (?P<number>\d+) t ([\d.]+) m (\d+) .*? msg (\d+)\n", block)
+        if not event or int(event[3]) != radio or f"CMB sm {radio} tm {medium} m transmitPacket\n" not in block:
             continue
-        for tree in set(re.findall(rf"^CL id \d+ tid (\d+) .*? m {radio} .*? cid {event[3]}$", block, re.M)):
+        for tree in set(re.findall(rf"^CL id \d+ tid (\d+) .*? m {radio} .*? cid {event[4]}$", block, re.M)):
             if tree in found:
-                found[tree].append(float(event[1]))
-    for tree, starts in found.items():
-        if len(starts) != 1 or not any(abs(start - starts[0]) < 1e-12 and
-                                       abs(stop - start - .000248) < 1e-12 for start, stop in spans):
-            raise AssertionError(f"Warning {tree} lacks its own 248 us sender transmission")
+                found[tree].append((event["number"], Decimal(event[2])))
+    events = set()
+    previous_stop = Decimal(0)
+    duration = Decimal("0.000248")
+    for tree, transmissions in found.items():
+        if len(transmissions) != 1:
+            raise AssertionError(f"Expected one radio transmission for warning {tree}")
+        number, start = transmissions[0]
+        if number in events or start < max(previous_stop, submitted[tree]) or (start, start + duration) not in spans:
+            raise AssertionError(f"Warning {tree} lacks its own 248 us sender transmission after submission")
+        events.add(number)
+        previous_stop = start + duration
 
 
 class EmergencyRepetition(unittest.TestCase):

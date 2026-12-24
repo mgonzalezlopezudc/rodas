@@ -72,22 +72,20 @@ def run(config, output, backend):
         command.extend(["--*.vehicle[*].mapem.mapemReceived.result-recording-modes=vector(packetBytes)",
                         "--*.vehicle[*].spatem.spatemReceived.result-recording-modes=vector(packetBytes)"])
     if config != base:
+        # Put the specific eventlog rule ahead of the catchall in an INI.
+        # OMNeT++ sorts command-line wildcard keys before matching them.
+        recording = directory / "radio.ini"
+        recording.write_text("[General]\n**.wlan.radio.module-eventlog-recording = true\n"
+                             "**.module-eventlog-recording = false\n")
+        command.extend(["-f", str(recording), "--record-eventlog=true", f"--eventlog-file={directory / 'radio.elog'}",
+                        "--**.cam.cmdenv-log-level=info", "--**.wlan.radio.cmdenv-log-level=info"])
         receiver = "roadside" if corridor else "vehicle[*]"
         command.append(f"--*.{receiver}.wlan.radio.receiver.sensitivity=-1dBm")
     log = directory / "simulation.log"
     with log.open("w") as stream:
         result = subprocess.run(command, cwd=SCENE, stdout=stream, stderr=subprocess.STDOUT, timeout=90)
     require(result.returncode == 0, f"{config} failed. See {log}")
-    trips = {}
-    for trip in ET.parse(directory / "trips.xml").findall("tripinfo"):
-        trips[trip.attrib["id"]] = {
-            "travel_s": float(trip.attrib["duration"]),
-            "stops": int(trip.attrib["waitingCount"]),
-            "waiting_s": float(trip.attrib["waitingTime"]),
-            "fuel_mg": float(trip.find("emissions").attrib["fuel_abs"]),
-        }
-    expected = {"emergency", "ordinary1", "ordinary2"} if corridor else {"west", "south"}
-    require(trips.keys() == expected, f"Incomplete trips in {config}")
+    trips = read_trips(directory, config, corridor)
     records = []
     cams = {}
     with log.open() as stream:
@@ -100,6 +98,22 @@ def run(config, output, backend):
     if config != base:
         check_sender(directory / f"{base}-#0.sca", corridor)
     return trips, records, read_vectors(vectors), cams
+
+
+def read_trips(directory, config, corridor):
+    trips = {}
+    for trip in ET.parse(directory / "trips.xml").findall("tripinfo"):
+        vehicle = trip.attrib["id"]
+        require(vehicle not in trips, f"Duplicate trip for {vehicle} in {config}")
+        trips[vehicle] = {
+            "travel_s": float(trip.attrib["duration"]),
+            "stops": int(trip.attrib["waitingCount"]),
+            "waiting_s": float(trip.attrib["waitingTime"]),
+            "fuel_mg": float(trip.find("emissions").attrib["fuel_abs"]),
+        }
+    expected = {"emergency", "ordinary1", "ordinary2"} if corridor else {"west", "south"}
+    require(trips.keys() == expected, f"Incomplete trips in {config}")
+    return trips
 
 
 def check_sender(scalar, corridor):
@@ -115,6 +129,51 @@ def check_sender(scalar, corridor):
     for module, signal in expected:
         counts = [int(line.split()[3]) for line in lines if line.startswith(f"scalar {module} {signal}:count ")]
         require(len(counts) == 1 and counts[0] > 0, f"Missing {signal} activity in the blocked run")
+
+
+    directory = scalar.parent
+    log = (directory / "simulation.log").read_text()
+    events = (directory / "radio.elog").read_text()
+    run = lines[1].removeprefix("run ")
+    with (directory / "observations.vec").open() as stream:
+        vector_run = next(line.strip()[4:] for line in stream if line.startswith("run "))
+    require(events.startswith("SB ") and events.partition("\n")[0].endswith(" rid " + run)
+            and f"Assigned runID={run}\n" in log and vector_run == run, "Mixed blocked-run evidence")
+    if corridor:
+        sender = emergency[0].removesuffix(".cam")
+        receiver = "ItsG5Priority.roadside"
+        packets = {"CAM": r"Generated CAM treeId=(\d+) stationId=501 "}
+    else:
+        sender = "ItsG5Intersection.roadside"
+        hosts = re.findall(r"SUMO created host (\w+) ", log)
+        receiver = f"ItsG5Intersection.vehicle[{hosts.index('west')}]"
+        packets = {name: rf"Submitted {name} treeId=(\d+) to MAC " for name in ("MAPEM", "SPATEM")}
+    # Each reception event names its causing transmission event. A radio
+    # clone on that event preserves the application packet's tree ID.
+    transmissions = {}
+    seen = {kind: set() for kind in packets}
+    for block in re.split(r"(?=^E # )", events, flags=re.M):
+        event = re.match(r"E # (\d+) t \S+ m (\d+) ce (-?\d+) msg (-?\d+)", block)
+        if not event:
+            continue
+        number, radio, cause, message = event.groups()
+        for kind in packets:
+            signal = f"(inet::physicallayer::WirelessSignal){kind} "
+            if f"|{sender}.wlan.radio|Transmission started: {signal}" in block:
+                trees = set(re.findall(rf"^CL id \d+ tid (\d+) .* m {radio} .* cid {message}$", block, re.M))
+                if trees:
+                    require(len(trees) == 1, f"Ambiguous {kind} transmission")
+                    transmissions[number] = kind, trees.pop()
+            if f"|{receiver}.wlan.radio|Reception started: not attempting {signal}" in block and cause in transmissions:
+                sent_kind, tree = transmissions[cause]
+                require(sent_kind == kind and tree not in seen[kind], f"Unexpected blocked {kind} signal")
+                seen[kind].add(tree)
+    # The roadside sender continues broadcasting after west leaves.
+    active = log if corridor else log.split("SUMO removed host west")[0]
+    for kind, pattern in packets.items():
+        submitted = re.findall(pattern, active)
+        require(submitted and len(submitted) == len(seen[kind]) and set(submitted) == seen[kind],
+                f"Missing {kind} radio transmission or blocked reception")
 
 
 def check_slowdown(records, commands):
@@ -200,7 +259,7 @@ def check_priority(config, records, vectors, cams):
         for (event, time, _), (step, light, _) in zip(requests, changes):
             require(cams.get((event, time)) == 501 and step - Decimal("0.1") <= time < step,
                     f"{light} phase change at {step} did not follow an emergency CAM in the previous step")
-        for light in ("first", "second"):
+        for command, light, _ in changes:
             samples = []
             step = None
             for record in records:
@@ -212,6 +271,9 @@ def check_priority(config, records, vectors, cams):
             states = [state for _, state in samples]
             first_yellow = states.index("yr")
             first_green = states.index("rG")
+            require(samples[:first_yellow] == [(Decimal(i) / 10, "Gr") for i in range(1, int(command * 10) + 1)]
+                    and samples[first_yellow][0] == command + Decimal("0.1"),
+                    f"{light} did not change from main-road red on the step following the command")
             yellow = samples[first_yellow:first_green]
             require(samples[first_green][0] < Decimal(10) and len(yellow) == 20 and
                     all(state == "yr" and time == yellow[0][0] + Decimal(i) / 10

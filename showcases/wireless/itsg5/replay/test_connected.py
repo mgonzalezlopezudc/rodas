@@ -52,7 +52,12 @@ class ReplayTest(unittest.TestCase):
         run = self.read(example("Domain", WARNING + FORWARD, 14.55))
         trace, = run["warnings"]
         self.assertEqual((trace["applied"], trace["submitted"]), (812, 900))
-        self.assertEqual(trace["events"][-1]["t"], 1000)
+        self.assertEqual([(e["stage"], e["t"]) for e in trace["events"]], [
+            ("ITS-G5", 810), ("ITS-G5", 810.248), ("CAN", 810.248), ("Gateway", 810.5),
+            ("ECU", 810.5), ("ECU", 810.5), ("ECU", 811), ("Gateway", 811),
+            ("Ethernet", 811.1), ("FlexRay", 812), ("Actuator", 812), ("Actuator", 812),
+            ("SUMO", 900), ("Motion", 1000),
+        ])
         self.assertIn("14.55", trace["events"][-1]["label"])
         self.assertEqual([e["stage"] for e in trace["events"] if e["monitor"]], ["Ethernet"])
         self.assertEqual(run["observations"]["front"], [[803, 802, 80]])

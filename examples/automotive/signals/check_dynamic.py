@@ -139,8 +139,21 @@ def check_gateway(message, output, debug):
     slots = [t for t, slot in series['AutomotiveGateway.peer[0].host', 'receivedOnA:vector'] if slot == 3]
     check_values('FlexRay slot 3 times', slots, [float(t) for t, _ in frames])
     starts = series['AutomotiveGateway.peer[0].flexray.controller', 'cycleStarted:vector']
-    cycles = [max((start, cycle) for start, cycle in starts if start <= t)[1] for t in slots]
-    check_values('FlexRay cycles', cycles, [(cycles[0] + i) % 64 for i in range(12)])
+    check_cycles(starts, slots)
+
+
+def check_cycles(starts, slots):
+    # The first sample is sent at 60 ms. Its twelve slot observations occupy
+    # the next twelve 5 ms cycles of this fixed gateway schedule.
+    period = 0.005
+    if any(abs(b - a - period) > 1e-12 for (a, _), (b, _) in zip(starts, starts[1:])):
+        raise AssertionError('Irregular FlexRay cycle starts')
+    active = [(t, cycle) for t, cycle in starts if t >= 0.060]
+    check_values('FlexRay cycles', [cycle for _, cycle in active], list(range(8, 20)))
+    for (start, cycle), slot in zip(active, slots, strict=True):
+        if not start <= slot < start + period:
+            raise AssertionError(f'FlexRay slot at {slot} outside cycle {cycle} starting at {start}')
+
 
 
 if __name__ == '__main__':

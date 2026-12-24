@@ -129,6 +129,9 @@ def measure(folder, case, run, data):
     payload = f"01{generation:08x}{round((ended - incident) * 1000):04x}2d"
     assert accepted == trace(prefix + "source.app[0]", rf"BrakeCommand .* serial=1 generationMs={generation} ",
                              case != "NoWarning"), case
+    # Count foreground jobs before filtering their bytes, including in cut runs.
+    for stage in ("release", "send"):
+        trace(ecu, rf"ECU event={stage} .*kind=foreground ", has_job)
     arrived = trace(ecu, rf"ECU event=release .*kind=foreground .*data={payload} ", has_job)
     assert sent == trace(ecu, rf"ECU event=send .*kind=foreground .*data={payload} ", has_job), case
     if has_job:
