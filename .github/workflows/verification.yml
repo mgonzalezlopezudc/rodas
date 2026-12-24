@@ -84,7 +84,7 @@ jobs:
       - name: Install framework dependencies and SUMO
         run: rodas/_scripts/ci-packages ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/experiment/apt-combined' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
         with:
           path: ${{ runner.temp }}/rodas-apt
           key: ${{ steps.packages.outputs.key }}
