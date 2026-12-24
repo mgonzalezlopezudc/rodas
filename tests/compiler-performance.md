@@ -46,4 +46,4 @@ Google perftools 2.18.1 sampled local debug simulator stacks every 10 ms of CPU 
 | FlexRayLatestValueReception_1 | 799 | `OscillatorBasedClock::scheduleClockEventAt` 57.2%, `FlexRayController::handleDynamicBoundary` 52.1% |
 | AutomotiveEventChainCanvasVisualizer_1 | 2,699 | `OscillatorBasedClock::scheduleClockEventAt` 68.6%, `FlexRayController::handleDynamicBoundary` 54.3% |
 
-Investigate CAN bus occupancy accounting and FlexRay dynamic boundaries next. Any timing change needs independent checks for corrupted frames, resynchronization and simultaneous host deliveries.
+The [CAN occupancy and FlexRay scheduling study](occupancy-scheduling.md) measures the subsequent changes and checks timing and delivery behavior.
