@@ -202,12 +202,14 @@ void CanBus::emitOccupancySplit(simtime_t dataPhaseDuration)
     }
     const auto& hdr = pkt->peekAtFront<CanFrameHeader>();
     if (hdr->getXlf() || (hdr->getFdf() && hdr->getBrs())) {
-        bps nomRate = activeFrame->getNominalBitrate() > bps(0) ? activeFrame->getNominalBitrate() : nominalBitrate;
         bps dataRate = getDataPhaseBitrate(activeFrame, *hdr);
-        auto payload = extractPayloadBytes(pkt, *hdr);
-        auto dur = CanBitTiming::computeFrameDuration(
-            *hdr, payload, nomRate, activeFrame->getFdDataBitrate(), activeFrame->getXlDataBitrate(), CanStuffingMode::EXACT);
-        simtime_t fastTime = dataRate > bps(0) ? SimTime(static_cast<double>(dur.dataBits) / dataRate.get()) : SIMTIME_ZERO;
+        int dataBits = activeFrame->getDataPhaseBits();
+        if (dataBits < 0) {
+            bps nomRate = activeFrame->getNominalBitrate() > bps(0) ? activeFrame->getNominalBitrate() : nominalBitrate;
+            dataBits = CanBitTiming::computeFrameDuration(*hdr, extractPayloadBytes(pkt, *hdr), nomRate,
+                activeFrame->getFdDataBitrate(), activeFrame->getXlDataBitrate()).dataBits;
+        }
+        simtime_t fastTime = dataRate > bps(0) ? SimTime(static_cast<double>(dataBits) / dataRate.get()) : SIMTIME_ZERO;
         if (fastTime > dataPhaseDuration)
             fastTime = dataPhaseDuration;
         simtime_t nomTime = dataPhaseDuration - fastTime;

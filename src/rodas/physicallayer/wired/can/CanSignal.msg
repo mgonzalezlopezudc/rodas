@@ -81,6 +81,7 @@ packet CanSignal
     int errorBitPosition = -1; // zero-based on-wire bit position of an injected error (-1 if unpositioned)
     bool hasRxFaultSchedule = false; // true if the port PHY requires CAN_SIG_FRAME_START notifications for RX faults
     bool localFaultOnly = false; // true when injected faults apply only locally rather than across the bus
+    int dataPhaseBits = -1; // exact fast-rate bit count before fault injection, or -1 for bids without PHY timing metadata
     uint8_t wireBits[]; // encoded on-wire bitstream (0 = dominant, 1 = recessive) used for collision and sampling checks
     bool bitTimingCheckEnabled = false; // true if the port advertised bit-timing parameters for CanBus compatibility checks
     int timeQuanta = 16; // nominal bit time duration in Time Quanta (TQ)

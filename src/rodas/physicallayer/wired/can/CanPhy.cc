@@ -398,6 +398,8 @@ void CanPhy::handleMessage(cMessage *msg)
                 auto timing = CanBitTiming::computeFrameDuration(
                     *hdr, payloadBytes, nominalBitrate, fdDataBitrate, xlDataBitrate, stuffingMode, sampleAlignedBrs, &wire);
                 sig->setFrameDuration(timing.duration);
+                // Occupancy uses the encoded length even when frame timing uses a stuffing estimate.
+                sig->setDataPhaseBits(static_cast<int>(wire.bits.size()) - wire.dataPhaseStart);
                 sig->setIfsDuration(SimTime(3.0 / nominalBitrate.get()));
                 if (sampleAlignedBrs && hdr->getBrs()) {
                     sig->setSampleAlignedBrs(true);
