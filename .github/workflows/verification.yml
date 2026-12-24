@@ -204,7 +204,7 @@ jobs:
             # These INET packages are unused by the native suite. Keep smoke
             # scenarios and the general-purpose launcher on the full NED path.
             export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
-            native=(tests/run-test --jobs 4 --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
+            native=(tests/run-extended --jobs 4 --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
           else
             native=(make check-focused JOBS=2)
           fi

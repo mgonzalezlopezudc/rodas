@@ -1,6 +1,6 @@
 # Scaling RODAS verification
 
-**Run smoke checks with four workers and suppress verbose packet traces in two CAN fixtures.** Keep one runner per mode and the existing per-fixture probe builds. The smoke checks took roughly half as long in paired measurements. The full workflow also includes setup, compilation, native fixtures and reporting.
+**Run smoke checks with four workers and suppress verbose packet traces in two CAN fixtures.** Keep one runner per mode and isolated fixture probes. Extended CI now [builds the common tester once](compiler-performance.md). The smoke checks took roughly half as long in paired measurements. The full workflow also includes setup, compilation, native fixtures and reporting.
 
 ## Study design
 
@@ -80,6 +80,6 @@ The sweep still completed all four runs and fault injection both runs in every t
 
 ## Shared probe compilation
 
-Keep compiling the protocol tester with each isolated probe. The first experiment rebuilt the shared library in a different directory each time, causing a cache miss. The [repeat with a stable path](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51591057729) warmed both strategies before the three pairs of timed runs. Each run checked the same 34 fixtures and matched their baseline verdict counts. All timed compiler calls hit the cache.
+This earlier study covered 34 fixtures. The [follow-up with 137 tester builds](compiler-performance.md) supersedes its recommendation for extended CI. The first experiment rebuilt the shared library in a different directory each time, causing a cache miss. The [repeat with a stable path](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51591057729) warmed both strategies before the three pairs of timed runs. Each run checked the same 34 fixtures and matched their baseline verdict counts. All timed compiler calls hit the cache.
 
-A shared library reduced compiler calls from 68 to 35, but median wall time changed from 35.47 to 35.38 s in debug and 12.24 to 12.05 s in release. Neither saving justifies maintaining a separate library and its build lifecycle.
+A shared library reduced compiler calls from 68 to 35, but median wall time changed from 35.47 to 35.38 s in debug and 12.24 to 12.05 s in release. These warm timings alone gave little reason to share the library.
