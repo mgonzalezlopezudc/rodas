@@ -8,9 +8,9 @@ import inet.common.SimpleModule;
 import inet.applications.contract.IApp;
 
 //
-// One SOME/IP 1.0 service instance, unicast discovery and a 32-bit echo method
-// over IPv4 UDP. A client finds its configured provider, calls the advertised
-// endpoint once per offer and repeats discovery after expiration. Only one
+// One SOME/IP 1.0 service instance, directed or multicast discovery and a 32-bit echo method
+// over IPv4 UDP. A client selects the first matching provider, calls the advertised
+// endpoint once per availability period and repeats discovery after expiration. Only one
 // call can be outstanding. The provider can suppress replies to model failure.
 //
 simple SomeIpApp extends SimpleModule like IApp
@@ -20,7 +20,8 @@ simple SomeIpApp extends SimpleModule like IApp
         @display("i=block/app");
         @lifecycleSupport;
         bool provider = default(false); // True for a server.
-        string discoveryAddress = default(""); // Client-side unicast SD peer address or module name.
+        string discoveryAddress = default(""); // Client's unicast peer or a literal IPv4 multicast group on both sides.
+        string multicastInterface = default("eth0"); // Interface for group membership and advertised endpoint.
         int discoveryPort = default(30490); // Local and remote UDP port for discovery.
         int localPort = default(30500); // Local method port. Servers advertise this port.
         int serviceId = default(0x1234); // Concrete service ID.
@@ -29,8 +30,11 @@ simple SomeIpApp extends SimpleModule like IApp
         int clientId = default(1); // Client part of the RPC request ID.
         int argument = default(42); // Unsigned 32-bit echo argument.
         int ttlSeconds = default(1); // Finite lifetime of a discovery entry in seconds.
-        double startDelay @unit(s) = default(10ms); // Time from start until the first FindService.
-        double findInterval @unit(s) = default(100ms); // Delay between unsuccessful discoveries.
+        volatile double startDelay @unit(s) = default(10ms); // Initial wait before first Find or multicast Offer. May be uniform(min, max).
+        double findInterval @unit(s) = default(100ms); // Directed retry interval or multicast repetition base delay.
+        int repetitionsMax = default(2); // Additional multicast transmissions. Zero skips the repetition phase.
+        double cyclicOfferDelay @unit(s) = default(0s); // Provider multicast interval after repetitions. Zero disables it.
+        volatile double responseDelay @unit(s) = default(uniform(1ms, 5ms)); // Unicast Offer delay after multicast Find.
         double rpcTimeout @unit(s) = default(50ms); // Maximum wait for a matching echo response.
         bool suppressResponse = default(false); // Drop RPC replies while still advertising the service.
         double stopOperationTimeout @unit(s) = default(2s); // Time allowed to close both sockets.

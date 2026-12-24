@@ -1,10 +1,10 @@
 %description:
 Check the one-entry Find and Offer, request and response bytes, timeout,
 instance mismatch, and withdrawal at the advertised TTL followed by bounded rediscovery.
-The Find is directed to one host; multicast delivery and discovery phases are
-not exercised.
+Runs 5..8 check multicast delivery, initial wait, repetitions, cyclic Offers,
+late matching and delayed unicast responses.
 
-%extraargs: -r 0..4
+%extraargs: -r 0..8
 
 %file: SomeIpDiscovery.cc
 #include "ProtocolTest.h"
@@ -13,6 +13,16 @@ not exercised.
 #include "inet/transportlayer/common/L4PortTag_m.h"
 
 namespace inet::protocoltest {
+
+static const std::vector<uint8_t> initialFind = {
+    0xFF, 0xFF, 0x81, 0, 0, 0, 0, 36, 0, 0, 0, 1, 1, 1, 2, 0,
+    0xC0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0x12, 0x34, 0, 1,
+    1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0
+};
+
+static const std::vector<uint8_t> initialRequest = {
+    0x12, 0x34, 0, 1, 0, 0, 0, 12, 0, 1, 0, 1, 1, 1, 0, 0, 0x12, 0x34, 0x56, 0x78
+};
 
 // ProtocolTester accepts numeric and packet signals. Observe the Boolean
 // service state separately so a stale offer on shutdown fails this case.
@@ -26,11 +36,97 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
     std::vector<uint8_t> initialOffer;
     simtime_t latestOffer = -1;
 
+    std::vector<simtime_t> finds, offers;
+    size_t sentFinds = 0, sentOffers = 0, receivedFinds = 0, receivedOffers = 0;
+    unsigned requests = 0;
+
+    void checkMulticast(cComponent *source, bool sent, Packet *packet)
+    {
+        const auto bytes = packet->peekDataAsBytes()->getBytes();
+        bool fromServer = sent ? source == provider : source != provider;
+        auto host = L3AddressResolver().resolve(fromServer ? "server" : "client");
+        auto remote = L3AddressResolver().resolve(fromServer ? "client" : "server");
+        if (bytes.size() == 20) {
+            auto expected = initialRequest;
+            if (fromServer)
+                expected[14] = 0x80;
+            if (bytes != expected || changes != 1)
+                throw cRuntimeError("Unexpected RPC payload or service unavailable");
+            if (sent)
+                ++(fromServer ? responses : requests);
+            else if (packet->getTag<L3AddressInd>()->getSrcAddress() != host ||
+                    packet->getTag<L3AddressInd>()->getDestAddress() != remote ||
+                    packet->getTag<L4PortInd>()->getDestPort() != (fromServer ? 30500 : 30501))
+                throw cRuntimeError("Expected unicast RPC at advertised method endpoint");
+            return;
+        }
+        bool offer = fromServer;
+        auto& times = offer ? offers : finds;
+        auto& index = offer ? (sent ? sentOffers : receivedOffers) : (sent ? sentFinds : receivedFinds);
+        if (index >= times.size())
+            throw cRuntimeError("Extra discovery transmission or delivery");
+        if (sent && simTime() != times[index])
+            throw cRuntimeError("Unexpected discovery phase time at index %zu", index);
+        bool direct = run == 8 && offer && index == 1;
+        if (!sent) {
+            auto addresses = packet->getTag<L3AddressInd>();
+            auto ports = packet->getTag<L4PortInd>();
+            auto destination = direct ? remote : L3Address("239.255.0.1");
+            if (addresses->getSrcAddress() != host || addresses->getDestAddress() != destination ||
+                    ports->getSrcPort() != 30490 || ports->getDestPort() != 30490 ||
+                    simTime() <= times[index] || simTime() > times[index] + SimTime(1, SIMTIME_MS))
+                throw cRuntimeError("Wrong SD delivery address, port or time");
+            if (offer)
+                latestOffer = simTime();
+            else if (run == 8) {
+                for (int i = 0; i < 4; ++i)
+                    offers.push_back(simTime() + SimTime(5 + 200 * i, SIMTIME_MS));
+            }
+        }
+        auto expected = initialFind;
+        expected[11] = index + 1;
+        if (offer) {
+            if (run == 8 && index > 0)
+                expected[11] = index; // Unicast starts at one, then multicast continues at two.
+            expected[7] = 48;
+            expected[24] = 1;
+            expected[27] = 0x10;
+            expected[31] = run == 5 ? 2 : 1;
+            expected[43] = 12;
+            auto ip = host.toIpv4().getInt();
+            expected.insert(expected.end(), {0, 9, 4, 0, uint8_t(ip >> 24), uint8_t(ip >> 16),
+                    uint8_t(ip >> 8), uint8_t(ip), 0, 17, 0x77, 0x25});
+        }
+        if (bytes != expected)
+            throw cRuntimeError("Wrong discovery bytes or session at index %zu", index);
+        ++index;
+    }
+
     virtual void initialize() override
     {
         run = getEnvir()->getConfigEx()->getActiveRunNumber();
         provider = getModuleByPath("^.server.app[0]");
         provider->subscribe("packetSent", this);
+        if (run >= 5) {
+            provider->subscribe("packetReceived", this);
+            auto ms = [](int t) { return SimTime(t, SIMTIME_MS); };
+            finds = {ms(10)};
+            if (run == 5) {
+                finds = {ms(10), ms(110), ms(310)};
+                offers = {ms(20), ms(120), ms(320)};
+            }
+            if (run == 6) {
+                finds = {ms(10), ms(110)};
+                offers = {ms(150), ms(250), ms(450), ms(610), ms(770), ms(930), ms(1090)};
+            }
+            if (run == 7)
+                offers = {ms(150)};
+            if (run == 8) {
+                finds = {ms(140)};
+                offers = {ms(50)};
+                receivedOffers = 1; // Skip delivery of the Offer during shutdown.
+            }
+        }
         auto client = getModuleByPath("^.client.app[0]");
         client->subscribe("serviceAvailable", this);
         client->subscribe("packetReceived", this);
@@ -39,6 +135,8 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
 
     virtual void receiveSignal(cComponent *source, simsignal_t signal, cObject *object, cObject *) override
     {
+        if (run >= 5)
+            return checkMulticast(source, signal == registerSignal("packetSent"), check_and_cast<Packet *>(object));
         auto bytes = check_and_cast<Packet *>(object)->peekDataAsBytes()->getBytes();
         if (source == provider) {
             // The provider sends only Offers and RPC replies. Count all other
@@ -70,6 +168,11 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
 
     virtual void receiveSignal(cComponent *, simsignal_t, bool available, cObject *) override
     {
+        if (run >= 5) {
+            if (run == 5 || changes++ || !available || latestOffer != simTime())
+                throw cRuntimeError("Unexpected multicast availability transition");
+            return;
+        }
         if (run != 3) {
             if (run == 2)
                 throw cRuntimeError("Unexpected availability change for a different instance");
@@ -94,6 +197,13 @@ class AvailabilityMonitor : public cSimpleModule, public cListener
 
     virtual void finish() override
     {
+        if (run >= 5) {
+            if (sentFinds != finds.size() || receivedFinds != finds.size() ||
+                    sentOffers != offers.size() || receivedOffers != offers.size() ||
+                    changes != (run == 5 ? 0 : 1) || requests != changes || responses != changes)
+                throw cRuntimeError("Incomplete multicast exchange in run %d", run);
+            return;
+        }
         // Run 0 ends at the next Find, before the second Offer.
         if (responses != (run == 0 ? 1 : 0))
             throw cRuntimeError("Unexpected provider RPC response count %u", responses);
@@ -111,12 +221,13 @@ Define_ProtocolTest(someip_discovery)
     const auto sent = on("client.app[0]").signal("packetSent");
     const auto received = on("client.app[0]").signal("packetReceived");
     const auto complete = on("client.app[0]").signal("rpcRoundTripTime");
-    const std::vector<uint8_t> find = {
-        0xFF, 0xFF, 0x81, 0, 0, 0, 0, 36, 0, 0, 0, 1, 1, 1, 2, 0,
-        0xC0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0x12, 0x34, 0, 1,
-        1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0
-    };
+    const auto find = initialFind;
     ProtocolTest test("someip_discovery");
+    if (run >= 5) {
+        double window = run == 6 ? 1.199999 : 0.8;
+        return test.meanwhile(never(on("client.app[0]").signal("rpcTimeout").within(window)))
+            .meanwhile(exactlyTimes(run == 5 ? 0 : 1, EventPattern(complete).within(window)));
+    }
     // This provider sends offers only in response to Find; it has no cyclic offers.
     // Arm at startup to include traffic before the provider receipt callback.
     if (run == 2)
@@ -150,9 +261,7 @@ Define_ProtocolTest(someip_discovery)
                 return c.event.time == SimTime(110, SIMTIME_MS) && c.event.packet->peekDataAsBytes()->getBytes() == retry;
             }).within(0.11));
     }
-    const std::vector<uint8_t> request = {
-        0x12, 0x34, 0, 1, 0, 0, 0, 12, 0, 1, 0, 1, 1, 1, 0, 0, 0x12, 0x34, 0x56, 0x78
-    };
+    const auto request = initialRequest;
     test.once(EventPattern(received).assertEvent([=](const MatchContext& c) {
             auto offer = find;
             offer[7] = 48;
@@ -257,15 +366,21 @@ seed-set = 0
 *.client.numApps = 1
 *.server.numApps = 1
 **.app[0].typename = "SomeIpApp"
-*.client.app[0].discoveryAddress = "server"
+*.client.app[0].discoveryAddress = ${"server","server","server","server","server","239.255.0.1","239.255.0.1","239.255.0.1","239.255.0.1" ! silent}
+*.server.app[0].discoveryAddress = ${"","","","","","239.255.0.1","239.255.0.1","239.255.0.1","239.255.0.1" ! silent}
+*.client.app[0].startDelay = ${10ms,10ms,10ms,10ms,10ms,10ms,10ms,10ms,40ms ! silent}
+*.server.app[0].startDelay = ${10ms,10ms,10ms,10ms,10ms,20ms,150ms,150ms,50ms ! silent}
+*.server.app[0].cyclicOfferDelay = ${0s,0s,0s,0s,0s,0s,160ms,0s,200ms ! silent}
+*.server.app[0].responseDelay = 5ms
+**.app[0].repetitionsMax = ${2,2,2,2,2,2,2,0,0 ! silent}
 *.client.app[0].findInterval = 100ms
 *.client.app[0].argument = 0x12345678
 *.server.app[0].provider = true
-*.server.app[0].localPort = ${30501,30511,30501,30501,30501 ! silent}
-*.server.app[0].suppressResponse = ${silent=false,true,false,true,true}
-*.server.app[0].instanceId = ${1,1,2,1,1 ! silent}
-*.client.app[0].rpcTimeout = ${50ms,50ms,50ms,50ms,2s ! silent}
-*.restartClient = ${false,false,false,true,false ! silent}
+*.server.app[0].localPort = ${30501,30511,30501,30501,30501,30501,30501,30501,30501 ! silent}
+*.server.app[0].suppressResponse = ${silent=false,true,false,true,true,false,false,false,false}
+*.server.app[0].instanceId = ${1,1,2,1,1,2,1,1,1 ! silent}
+*.client.app[0].rpcTimeout = ${50ms,50ms,50ms,50ms,2s,50ms,50ms,50ms,50ms ! silent}
+*.restartClient = ${false,false,false,true,false,false,false,false,true ! silent}
 
 %contains: stdout
 PROTOCOLTEST someip_discovery: PASS

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
 
+#include <map>
 #include <memory>
 
 #include "inet/applications/base/ApplicationBase.h"
@@ -11,6 +12,8 @@
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/networklayer/common/L3AddressResolver.h"
+#include "inet/networklayer/common/NetworkInterface.h"
+#include "inet/networklayer/contract/IInterfaceTable.h"
 #include "inet/networklayer/common/L3AddressTag_m.h"
 #include "inet/transportlayer/common/L4PortTag_m.h"
 #include "inet/transportlayer/contract/udp/UdpSocket.h"
@@ -29,11 +32,18 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
     L3Address peer;
     int methodPort = 0;
     SomeIpMessage settings;
-    uint16_t discoverySession = 0;
+    struct DiscoverySession {
+        uint16_t sequence = 0;
+        bool reboot = true;
+    };
+    std::map<L3Address, DiscoverySession> discoverySessions;
+    L3Address group;
+    Ipv4Address endpoint;
+    int repetitions = -1; // Initial wait precedes transmission zero.
+    std::map<cMessage *, L3Address> pendingOffers;
     uint16_t rpcSession = 0;
-    bool reboot = true;
     simtime_t requestedAt;
-    cMessage *findTimer = nullptr;
+    cMessage *discoveryTimer = nullptr;
     cMessage *expireTimer = nullptr;
     cMessage *timeoutTimer = nullptr;
     const simsignal_t availableSignal = registerSignal("serviceAvailable");
@@ -58,14 +68,16 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
 
     void sendDiscovery(const L3Address& address, Ipv4Address endpoint = Ipv4Address())
     {
-        if (++discoverySession == 0) {
-            discoverySession = 1;
-            reboot = false;
+        // Keep separate SD histories for multicast and each unicast peer.
+        auto& session = discoverySessions[group.isUnspecified() ? L3Address(Ipv4Address()) : address];
+        if (++session.sequence == 0) {
+            session.sequence = 1;
+            session.reboot = false;
         }
         auto message = settings;
         message.kind = provider ? SomeIpMessage::OFFER : SomeIpMessage::FIND;
-        message.session = discoverySession;
-        message.reboot = reboot;
+        message.session = session.sequence;
+        message.reboot = session.reboot;
         message.endpoint = endpoint;
         message.port = localPort;
         transmit(discoverySocket, provider ? "OfferService" : "FindService", message, address, discoveryPort);
@@ -84,16 +96,60 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
         scheduleAfter(par("rpcTimeout"), timeoutTimer);
     }
 
+    void startDiscovery()
+    {
+        repetitions = -1;
+        peer = L3Address();
+        simtime_t delay = par("startDelay");
+        if (delay < SIMTIME_ZERO)
+            throw cRuntimeError("Expected nonnegative start delay");
+        scheduleAfter(delay, discoveryTimer);
+    }
+
+    void scheduleNextMulticast()
+    {
+        cancelEvent(discoveryTimer);
+        if (repetitions < par("repetitionsMax").intValue())
+            scheduleAfter(SimTime(par("findInterval")) * (int64_t(1) << repetitions), discoveryTimer);
+        else if (provider && SimTime(par("cyclicOfferDelay")) > SIMTIME_ZERO)
+            scheduleAfter(par("cyclicOfferDelay"), discoveryTimer);
+    }
+
     void processDiscovery(const SomeIpMessage& message, const L3Address& source, const L3Address& destination)
     {
-        if (message.instance != settings.instance)
+        bool multicastMode = !group.isUnspecified();
+        if (message.instance != settings.instance || source.isUnspecified() || source.isMulticast() || source.isBroadcast() ||
+                (destination.isMulticast() && destination != group) || (multicastMode && !message.unicast))
             return;
-        if (provider && message.kind == SomeIpMessage::FIND)
-            sendDiscovery(source, destination.toIpv4());
-        else if (!provider && message.kind == SomeIpMessage::OFFER && source == peer &&
-                 source.toIpv4() == message.endpoint && findTimer->isScheduled())
-        {
-            cancelEvent(findTimer);
+        if (provider && message.kind == SomeIpMessage::FIND) {
+            if (multicastMode && repetitions < 0)
+                return;
+            if (destination.isMulticast()) {
+                simtime_t delay = par("responseDelay");
+                if (delay < SIMTIME_ZERO)
+                    throw cRuntimeError("Expected nonnegative multicast response delay");
+                auto timer = new cMessage("unicastOffer");
+                pendingOffers.emplace(timer, source);
+                scheduleAfter(delay, timer);
+            }
+            else {
+                sendDiscovery(source, destination.toIpv4());
+                if (multicastMode)
+                    scheduleNextMulticast();
+            }
+        }
+        else if (!provider && message.kind == SomeIpMessage::OFFER && source.toIpv4() == message.endpoint) {
+            if (!multicastMode && (source != peer || !discoveryTimer->isScheduled()))
+                return;
+            // A matching Offer can arrive even after the last multicast Find.
+            // Refresh only the selected endpoint without issuing another RPC.
+            if (expireTimer->isScheduled()) {
+                if (source == peer && message.port == methodPort)
+                    rescheduleAfter(SimTime(message.ttl, SIMTIME_S), expireTimer);
+                return;
+            }
+            peer = source;
+            cancelEvent(discoveryTimer);
             scheduleAfter(SimTime(message.ttl, SIMTIME_S), expireTimer);
             emit(availableSignal, true);
             callMethod(message.port);
@@ -117,9 +173,17 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
         }
     }
 
+    void clearPendingOffers()
+    {
+        for (auto& offer : pendingOffers)
+            cancelAndDelete(offer.first);
+        pendingOffers.clear();
+    }
+
     void cancelTimers()
     {
-        cancelEvent(findTimer);
+        clearPendingOffers();
+        cancelEvent(discoveryTimer);
         cancelEvent(timeoutTimer);
         if (expireTimer->isScheduled()) {
             cancelEvent(expireTimer);
@@ -144,10 +208,16 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
             if (argument < 0 || argument > UINT32_MAX || localPort == discoveryPort)
                 throw cRuntimeError("SOME/IP requires a uint32 argument and distinct discovery and method ports");
             settings.argument = argument;
-            if (par("startDelay").doubleValue() < 0 || SimTime(par("findInterval")) <= SIMTIME_ZERO ||
-                SimTime(par("rpcTimeout")) <= SIMTIME_ZERO)
-                throw cRuntimeError("Expected nonnegative start delay and positive discovery and RPC timer intervals");
-            findTimer = new cMessage("findService");
+            if (SimTime(par("findInterval")) <= SIMTIME_ZERO || SimTime(par("rpcTimeout")) <= SIMTIME_ZERO)
+                throw cRuntimeError("Expected positive discovery and RPC timer intervals");
+            L3Address address;
+            if (address.tryParse(par("discoveryAddress").stringValue()) && address.getType() == L3Address::IPv4 && address.isMulticast()) {
+                group = address;
+                auto max = par("repetitionsMax").intValue();
+                if (max < 0 || max > 31 || SimTime(par("cyclicOfferDelay")) < SIMTIME_ZERO)
+                    throw cRuntimeError("Expected 0..31 repetitions and nonnegative cyclic Offer delay");
+            }
+            discoveryTimer = new cMessage("discovery");
             expireTimer = new cMessage("offerExpiry");
             timeoutTimer = new cMessage("rpcTimeout");
         }
@@ -162,15 +232,30 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
         }
         // Keep the RPC counter across restarts so an in-flight reply to
         // the previous call cannot complete the first call after startup.
-        discoverySession = 0;
-        reboot = true;
-        if (!provider)
-            scheduleAfter(par("startDelay"), findTimer);
+        discoverySessions.clear();
+        if (!group.isUnspecified()) {
+            auto node = getContainingNode(this);
+            auto name = par("multicastInterface").stringValue();
+            L3AddressResolver resolver;
+            auto interface = resolver.interfaceTableOf(node)->findInterfaceByName(name);
+            if (!interface)
+                throw cRuntimeError("Unknown multicast interface %s", name);
+            endpoint = resolver.addressOf(node, name, L3AddressResolver::ADDR_IPv4).toIpv4();
+            discoverySocket.setMulticastOutputInterface(interface->getInterfaceId());
+            discoverySocket.setMulticastLoop(false);
+            discoverySocket.joinMulticastGroup(group, interface->getInterfaceId());
+        }
+        if (!provider || !group.isUnspecified())
+            startDiscovery();
     }
 
     virtual void handleStopOperation(LifecycleOperation *operation) override
     {
         cancelTimers();
+        // UDP socket destruction releases the socket's filter but does not
+        // remove the multicast membership from the network interface.
+        if (!group.isUnspecified())
+            discoverySocket.leaveMulticastGroup(group);
         closingSockets = 2;
         discoverySocket.close();
         methodSocket.close();
@@ -180,6 +265,8 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
     virtual void handleCrashOperation(LifecycleOperation *operation) override
     {
         cancelTimers();
+        if (!group.isUnspecified() && operation->getRootModule() != getContainingNode(this))
+            discoverySocket.leaveMulticastGroup(group);
         for (auto socket : {&discoverySocket, &methodSocket}) {
             if (operation->getRootModule() != getContainingNode(this))
                 socket->destroy();
@@ -189,12 +276,24 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
 
     virtual void handleMessageWhenUp(cMessage *message) override
     {
-        if (message == findTimer) {
+        if (message == discoveryTimer && !group.isUnspecified()) {
+            sendDiscovery(group, endpoint);
+            if (repetitions < par("repetitionsMax").intValue())
+                ++repetitions;
+            scheduleNextMulticast();
+        }
+        else if (auto it = pendingOffers.find(message); it != pendingOffers.end()) {
+            sendDiscovery(it->second, endpoint);
+            pendingOffers.erase(it);
+            delete message;
+            scheduleNextMulticast();
+        }
+        else if (message == discoveryTimer) {
             peer = L3AddressResolver().resolve(par("discoveryAddress"), L3AddressResolver::ADDR_IPv4);
             if (peer.isUnspecified() || peer.isMulticast() || peer.isBroadcast())
                 throw cRuntimeError("SOME/IP discovery requires an IPv4 unicast peer");
             sendDiscovery(peer);
-            scheduleAfter(par("findInterval"), findTimer);
+            scheduleAfter(par("findInterval"), discoveryTimer);
         }
         else if (message == expireTimer) {
             emit(availableSignal, false);
@@ -202,7 +301,10 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
                 cancelEvent(timeoutTimer);
                 emit(timeoutSignal, static_cast<long>(rpcSession));
             }
-            scheduleAt(simTime(), findTimer);
+            if (group.isUnspecified())
+                scheduleAt(simTime(), discoveryTimer);
+            else
+                startDiscovery();
         }
         else if (message == timeoutTimer)
             emit(timeoutSignal, static_cast<long>(rpcSession));
@@ -248,7 +350,8 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
   public:
     virtual ~SomeIpApp()
     {
-        cancelAndDelete(findTimer);
+        clearPendingOffers();
+        cancelAndDelete(discoveryTimer);
         cancelAndDelete(expireTimer);
         cancelAndDelete(timeoutTimer);
     }

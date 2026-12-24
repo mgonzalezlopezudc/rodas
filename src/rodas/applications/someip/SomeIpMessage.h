@@ -29,6 +29,7 @@ struct SomeIpMessage
     Ipv4Address endpoint;
     uint16_t port = 0;
     bool reboot = true;
+    bool unicast = true;
 
     std::vector<uint8_t> encode() const
     {
@@ -50,7 +51,7 @@ struct SomeIpMessage
         else {
             // AUTOSAR FO R21-11 SOME/IP-SD 4.1.2.2–5. One exact service
             // entry, version 1.0, with one endpoint option on offers only.
-            out.writeUint8(reboot ? 0xC0 : 0x40);
+            out.writeUint8((reboot ? 0x80 : 0) | (unicast ? 0x40 : 0));
             out.writeUint24Be(0);
             out.writeUint32Be(16);
             out.writeUint8(offer ? 1 : 0);
@@ -103,7 +104,9 @@ struct SomeIpMessage
             return false;
         bool offer = bytes.size() == 56;
         kind = offer ? OFFER : FIND;
-        reboot = (in.readUint8() & 0x80) != 0;
+        auto flags = in.readUint8();
+        reboot = (flags & 0x80) != 0;
+        unicast = (flags & 0x40) != 0;
         if (in.readUint24Be() != 0 || in.readUint32Be() != 16 || in.readUint8() != (offer ? 1 : 0) ||
             in.readUint16Be() != 0 || in.readUint8() != (offer ? 0x10 : 0))
             return false;
