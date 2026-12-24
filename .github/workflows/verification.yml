@@ -208,8 +208,15 @@ jobs:
           else
             native=(make check-focused JOBS=2)
           fi
-          export CCACHE_STATSLOG="$RUNNER_TEMP/native-compiler.log"
+          export RODAS_PROBE_STATS="$RUNNER_TEMP/probes"
+          mkdir "$RODAS_PROBE_STATS"
           python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log"
+      - name: Collect native compiler records
+        if: always()
+        run: |
+          if compgen -G "$RUNNER_TEMP/probes/*.log" >/dev/null; then
+            cat "$RUNNER_TEMP"/probes/*.log > "$RUNNER_TEMP/native-compiler.log"
+          fi
       - name: Record compiler cache statistics and comparison inputs
         working-directory: rodas
         shell: bash

@@ -11,6 +11,10 @@ if ! mkdir -m 700 -- "$work" 2>/dev/null; then
     work=$(mktemp -d "$root/tests/protocol/support/.rodas-test.XXXXXX")
 fi
 trap 'rm -rf "$work"' EXIT
+if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
+    export CCACHE_STATSLOG="$RODAS_PROBE_STATS/shared-$BASHPID.log"
+fi
+start=${EPOCHREALTIME:-}
 (
     cd "$work"
     cp ../RodasProtocolTester.cc .
@@ -18,4 +22,7 @@ trap 'rm -rf "$work"' EXIT
         -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY
     make MODE="$mode" O=.build
 )
+if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
+    printf '# build\tshared\t%s\t%s\n' "$start" "$EPOCHREALTIME" >> "$CCACHE_STATSLOG"
+fi
 RODAS_SHARED_TESTER="$work/support" "$root/tests/run-test" "$@"

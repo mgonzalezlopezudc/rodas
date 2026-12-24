@@ -52,6 +52,25 @@ def same_phase(current, previous, phase):
     return current[phase].get("inputs") == previous[phase].get("inputs")
 
 
+def probe_groups(lines):
+    """Each worker writes one build marker after its own ccache records."""
+    groups = {}
+    counts = Counter()
+    for line in lines:
+        if not line.startswith("# build\t"):
+            counts[line] += 1
+            continue
+        _, path, start, end = line.split("\t")
+        family = path.removeprefix("protocol/").split("/")[0]
+        group = groups.setdefault(family, dict(builds=0, seconds=0, hits=0, misses=0))
+        group["builds"] += 1
+        group["seconds"] += float(end) - float(start)
+        group["hits"] += counts["direct_cache_hit"] + counts["preprocessed_cache_hit"]
+        group["misses"] += counts["cache_miss"]
+        counts.clear()
+    return groups
+
+
 def simulation(folder):
     result = {name: json.loads((folder / f"{name}.json").read_text()) for name in ("build", "smoke", "native")}
     stats = dict(line.split() for line in (folder / "ccache.txt").read_text().splitlines())
@@ -61,7 +80,9 @@ def simulation(folder):
     # ccache logs one result per line. A direct miss may still hit after preprocessing.
     log = folder / "native-compiler.log"
     if log.exists():
-        counts = Counter(log.read_text().splitlines())
+        lines = log.read_text().splitlines()
+        result["native"]["probe_groups"] = probe_groups(lines)
+        counts = Counter(lines)
         hits = counts["direct_cache_hit"] + counts["preprocessed_cache_hit"]
         result["native"]["compiler"] = dict(hits=hits, calls=hits + counts["cache_miss"])
     result["framework"] = (folder / "framework.txt").read_text().strip()
@@ -114,6 +135,14 @@ def sustained_changes(current, history):
 
 def native_diagnostics(mode, run, old):
     sample = run["native"]
+    groups = sample.get("probe_groups")
+    if groups:
+        print(f"\n#### {mode.capitalize()} probe builds")
+        print("\n| Family | Builds | Hits | Misses | Worker seconds |")
+        print("|---|---:|---:|---:|---:|")
+        for family, group in sorted(groups.items(), key=lambda item: -item[1]["seconds"]):
+            print(f"| {family} | {group['builds']} | {group['hits']} | {group['misses']} | {group['seconds']:.2f} |")
+        print("\nWorker seconds sum overlapping Makefile generation, compilation and linking.")
     stats = sample.get("compiler")
     if not stats or not stats["calls"]:
         return

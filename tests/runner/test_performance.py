@@ -158,3 +158,22 @@ class PerformanceTest(unittest.TestCase):
         self.assertIn("Review `native-compiler.log`", self.report())
         current["compiler"] = dict(hits=0, calls=0)
         self.assertNotIn("Review `native-compiler.log`", self.report())
+
+    def test_probe_groups_use_worker_time_and_final_cache_outcomes(self):
+        lines = [
+            "# support.cc", "cache_miss", "# build\tshared\t0\t1",
+            "# can.cc", "direct_cache_miss", "preprocessed_cache_hit",
+            "# build\tprotocol/can/a.test\t1\t4",
+            "# flex.cc", "cache_miss", "# build\tprotocol/flexray/a.test\t2\t6",
+            "# can.cc", "direct_cache_hit", "# extra.cc", "cache_miss",
+            "# build\tprotocol/can/a.test\t2\t5",
+            "# build\tunit/b.test\t7\t7.5",
+        ]
+        groups = runpy.run_path(str(SCRIPT))["probe_groups"]
+        self.assertEqual(groups(lines), {
+            "shared": dict(builds=1, seconds=1, hits=0, misses=1),
+            "can": dict(builds=2, seconds=6, hits=2, misses=1),
+            "flexray": dict(builds=1, seconds=4, hits=0, misses=1),
+            "unit": dict(builds=1, seconds=0.5, hits=0, misses=0),
+        })
+        self.assertEqual(groups(["# old.cc", "cache_miss"]), {})
