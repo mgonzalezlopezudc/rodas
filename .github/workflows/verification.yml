@@ -196,7 +196,7 @@ jobs:
           export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
           source ./setenv
           python3 -m unittest discover -s tests/misc/featurestate
-          python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"
+          python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke --jobs 4 2>&1 | tee "$RUNNER_TEMP/smoke.log"
           if [[ "$EXTENDED" == true ]]; then
             git ls-files -z 'tests/*.test' > "$RUNNER_TEMP/fixtures"
             mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
