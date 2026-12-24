@@ -5,6 +5,7 @@
 #include "rodas/linklayer/flexray/FlexRayController.h"
 
 #include "inet/clock/common/ClockEvent_m.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 
 namespace inet::flexray {
 

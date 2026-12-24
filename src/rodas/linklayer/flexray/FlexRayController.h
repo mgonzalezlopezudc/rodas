@@ -10,14 +10,14 @@
 #include "inet/clock/contract/IClock.h"
 #include "inet/common/ModuleRefByPar.h"
 #include "inet/common/lifecycle/OperationalBase.h"
-#include "rodas/linklayer/flexray/FlexRayBufferEvent.h"
+#include "inet/common/packet/Packet.h"
 #include "rodas/linklayer/flexray/FlexRayClockCorrection.h"
 #include "rodas/linklayer/flexray/FlexRayClusterConfiguration.h"
 #include "rodas/linklayer/flexray/FlexRayCommandReq_m.h"
-#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 
 namespace inet::flexray {
 
+class FlexRayPhyEvent;
 class FlexRayTestSupport;
 
 /** Identity of a sync measurement emitted as details of the syncMeasured signal. */

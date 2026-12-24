@@ -14,6 +14,7 @@
 #include "inet/common/packet/PacketFilter.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/common/packet/printer/PacketPrinter.h"
+#include "rodas/linklayer/flexray/FlexRayBufferEvent.h"
 #include "rodas/linklayer/flexray/FlexRayController.h"
 #include "rodas/linklayer/flexray/FlexRayProtocol.h"
 #include "rodas/linklayer/flexray/FlexRayReq_m.h"

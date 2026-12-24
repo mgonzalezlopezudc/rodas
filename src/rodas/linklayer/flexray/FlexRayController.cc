@@ -14,8 +14,10 @@
 #include "inet/common/lifecycle/ModuleOperations.h"
 #include "inet/common/packet/Message.h"
 #include "inet/common/packet/chunk/ByteCountChunk.h"
+#include "rodas/linklayer/flexray/FlexRayBufferEvent.h"
 #include "rodas/linklayer/flexray/FlexRayProtocol.h"
 #include "rodas/linklayer/flexray/FlexRayReq_m.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 
 namespace inet::flexray {
 

@@ -11,7 +11,6 @@
 
 #include "inet/common/SimpleModule.h"
 #include "rodas/linklayer/can/common/CanBitTiming.h"
-#include "rodas/physicallayer/wired/can/CanSignal_m.h"
 
 namespace inet {
 namespace physicallayer {

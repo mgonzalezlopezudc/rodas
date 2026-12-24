@@ -8,6 +8,7 @@
 #include "inet/common/ProtocolTag_m.h"
 #include "inet/common/packet/Message.h"
 #include "rodas/linklayer/flexray/FlexRayProtocol.h"
+#include "rodas/physicallayer/wired/flexray/FlexRayWireSignal.h"
 
 namespace inet::flexray {
 
