@@ -132,3 +132,18 @@ Across both workloads, run selections, protocol verdicts, sorted scalar and stat
 A separate local driver compared 22,400 frame cases with the baseline at 1 ps and 1 ns resolution. It covered Classical CAN and CAN FD with both identifier widths, FD with and without bit rate switching, and CAN XL. The receiver-to-transmitter rate ratios were 0.4, 0.87, 0.999, 1, 1.001, 1.13 and 2.1. The extreme ratios stress boundary handling. They do not represent expected hardware drift.
 
 The driver compared the index, level, correction and timestamp for each of 4,421,509 samples. It also checked the error type, bit index, reserved-bit flag, error flag time and ACK start time for every frame. All records matched. The comparison also passed with AddressSanitizer and UndefinedBehaviorSanitizer enabled for the sampling code and driver.
+
+## CAN transmit offsets during reception
+
+The receiver now validates transmit rates and computes the nominal and data bit periods once per frame. Each bit start still rounds its absolute time from the start of frame. Adding rounded durations instead could accumulate an error over a long frame. The public single-offset calculation uses the same formula.
+
+The [sampling comparison](#timing-and-equivalence) was repeated against `1ae8236` on one local host. The table shows median simulation seconds across four alternating pairs after a warmup per build. Each fixture ran alone. A release fault-injection series was interrupted and repeated from its warmup.
+
+| Fixture | Debug before → after | Release before → after |
+| --- | ---: | ---: |
+| Iso11898FaultInjection | 5.346 → 4.894 | 0.840 → 0.820 |
+| Iso11898XlBerSweep | 5.720 → 5.664 | 1.269 → 1.222 |
+
+Fault injection improved in all eight isolated pairs. The median fell by 8.5% in debug and 2.5% in release. When the two fixtures ran concurrently, fault injection improved by 3.7% and 4.8% but the XL sweep took 2.0% and 0.5% longer. The small XL differences changed direction between experiments. Treat the gain as specific to fault injection.
+
+The completed comparisons matched run selections, verdicts, scalar and statistic records and recorded vector events, times and values. The same 22,400 frame cases at 1 ps and 1 ns produced identical validation results and 4,421,509 identical sample records, including under AddressSanitizer and UndefinedBehaviorSanitizer.

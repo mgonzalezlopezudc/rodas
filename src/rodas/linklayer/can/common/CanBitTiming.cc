@@ -637,6 +637,40 @@ struct SamplingClock
     }
 };
 
+// Cache the transmit periods once per frame. Round each absolute offset
+// separately because adding rounded bit durations would accumulate error.
+static auto makeBitOffsetFunction(const CanFrameBitstream& bitstream, int firstBitIndex, bps nominalBitrate, bps dataBitrate,
+    bool sampleAlignedBrs, double nominalSamplePoint, double fdDataSamplePoint)
+{
+    if (nominalBitrate <= bps(0))
+        throw cRuntimeError("CAN nominalBitrate must be > 0");
+    if (firstBitIndex < 0)
+        throw cRuntimeError("CAN bitIndex must be >= 0 (got %d)", firstBitIndex);
+    const int size = static_cast<int>(bitstream.bits.size());
+    const int dps = std::min(bitstream.dataPhaseStart, size);
+    if (dps < size && dataBitrate <= bps(0))
+        throw cRuntimeError("CAN dataBitrate must be > 0");
+    const double tNom = 1.0 / nominalBitrate.get();
+    const double tData = dps < size ? 1.0 / dataBitrate.get() : tNom;
+    const bool aligned = bitstream.fdRateSwitch && sampleAlignedBrs;
+    return [=](int bitIndex) {
+        double t = 0;
+        if (bitIndex <= dps)
+            t = bitIndex * tNom;
+        else if (bitIndex <= size)
+            t = dps * tNom + (bitIndex - dps) * tData;
+        else
+            t = dps * tNom + (size - dps) * tData + (bitIndex - size) * tNom;
+        if (aligned && bitIndex >= dps) {
+            if (bitIndex > size)
+                t += tData - tNom; // both BRS and the CRC delimiter have elapsed
+            else
+                t += (1.0 - fdDataSamplePoint) * tData - (1.0 - nominalSamplePoint) * tNom;
+        }
+        return SimTime(t);
+    };
+}
+
 enum class EdgeSynchronization { NONE, RESYNC, HARD };
 
 // The transmitted waveform is known from SOF. The receiver advances on
@@ -761,9 +795,10 @@ CanSampledReception CanBitTiming::sampleFrame(const CanFrameHeader& header, cons
     levels.insert(levels.end(), {1, 1, 1}); // ACK, ACK delimiter and first EOF bit
     std::vector<simtime_t> bitStarts;
     bitStarts.reserve(levels.size() + 1);
+    const auto offset = makeBitOffsetFunction(bitstream, 0, transmitNominalBitrate, transmitDataBitrate,
+        fdSwitch, transmitNominalSamplePoint, transmitFdDataSamplePoint);
     for (size_t i = 0; i <= levels.size(); ++i)
-        bitStarts.push_back(computeBitOffsetTime(bitstream, i, transmitNominalBitrate, transmitDataBitrate,
-            fdSwitch, transmitNominalSamplePoint, transmitFdDataSamplePoint));
+        bitStarts.push_back(offset(i));
 
     FrameSampler sampler(levels, bitStarts, observer);
     const SamplingClock *clock = &nominal;
@@ -860,30 +895,9 @@ std::vector<uint8_t> CanBitTiming::makeWorstCaseStuffingPayload(const CanFrameHe
 simtime_t CanBitTiming::computeBitOffsetTime(const CanFrameBitstream& bitstream, int bitIndex, bps nominalBitrate, bps dataBitrate,
     bool sampleAlignedBrs, double nominalSamplePoint, double fdDataSamplePoint)
 {
-    if (nominalBitrate <= bps(0))
-        throw cRuntimeError("CAN nominalBitrate must be > 0");
-    if (bitIndex < 0)
-        throw cRuntimeError("CAN bitIndex must be >= 0 (got %d)", bitIndex);
-    const int size = static_cast<int>(bitstream.bits.size());
-    const int dps = std::min(bitstream.dataPhaseStart, size);
-    if (dps < size && dataBitrate <= bps(0))
-        throw cRuntimeError("CAN dataBitrate must be > 0");
-    const double tNom = 1.0 / nominalBitrate.get();
-    const double tData = dps < size ? 1.0 / dataBitrate.get() : tNom;
-    double t = 0;
-    if (bitIndex <= dps)
-        t = bitIndex * tNom;
-    else if (bitIndex <= size)
-        t = dps * tNom + (bitIndex - dps) * tData;
-    else
-        t = dps * tNom + (size - dps) * tData + (bitIndex - size) * tNom;
-    if (bitstream.fdRateSwitch && sampleAlignedBrs && bitIndex >= dps) {
-        if (bitIndex > size)
-            t += tData - tNom; // both BRS and the CRC delimiter have elapsed
-        else
-            t += (1.0 - fdDataSamplePoint) * tData - (1.0 - nominalSamplePoint) * tNom;
-    }
-    return SimTime(t);
+    const auto offset = makeBitOffsetFunction(bitstream, bitIndex, nominalBitrate, dataBitrate,
+        sampleAlignedBrs, nominalSamplePoint, fdDataSamplePoint);
+    return offset(bitIndex);
 }
 
 CanStuffingMode CanBitTiming::parseStuffingMode(const char *modeStr)
