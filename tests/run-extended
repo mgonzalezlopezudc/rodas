@@ -49,9 +49,12 @@ if [[ ${1:-} == --wired-ned ]]; then
             [[ -d $dir ]] || continue
             package=$2${dir##*/}
             case $package in
-                clock|common|mobility|queueing|*.contract|linklayer.base|networklayer.common|node.base|physicallayer.wired)
+                # CAN needs PacketQueue. Loading its package also loads
+                # RedMarkerQueue, which imports a filter from queueing.filter.
+                mobility.base|mobility.static|queueing.base|queueing.queue|queueing.filter|\
+                clock|common|*.contract|linklayer.base|networklayer.common|node.base|physicallayer.wired)
                     continue ;;
-                applications|linklayer|networklayer|node|physicallayer|power|protocolelement|transportlayer)
+                applications|linklayer|mobility|networklayer|node|physicallayer|power|protocolelement|queueing|transportlayer)
                     exclude_unused_packages "$dir" "$package." ;;
                 *) exclusions+=("inet.$package") ;;
             esac
