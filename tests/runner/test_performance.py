@@ -86,6 +86,28 @@ class PerformanceTest(unittest.TestCase):
         self.prior["history"][0]["release"]["workload"] = "different"
         self.assertNotIn("Sustained", self.report())
 
+    def test_setup_alert_requires_matching_cache_states(self):
+        self.current["debug"]["setup"] = dict(elapsed_seconds=24, packages="hit", compiler="exact")
+        self.prior = dict(deepcopy(self.current), commit="previous")
+        self.prior["history"] = [dict(deepcopy(self.current), commit=str(i)) for i in range(3)]
+        for sample in self.prior["history"]:
+            sample["debug"]["setup"]["elapsed_seconds"] = 20
+        alert = "Sustained slowdown in debug setup"
+        self.assertIn(alert, self.report())
+        oldest = self.prior["history"][-1]["debug"]
+        setup = oldest.pop("setup")
+        self.assertNotIn(alert, self.report())
+        for change in (dict(packages="miss"), dict(packages="fallback"), dict(compiler="fallback"),
+                       dict(compiler="miss")):
+            with self.subTest(change=change):
+                oldest["setup"] = dict(setup, **change)
+                self.assertNotIn(alert, self.report())
+        oldest["setup"] = setup
+        oldest["workload"] = "other"
+        self.assertNotIn(alert, self.report())
+        self.current["debug"]["setup"]["packages"] = "fallback"
+        self.assertIn("debug | 24 | fallback | exact", self.report())
+
     def test_phase_fingerprints(self):
         fingerprint = runpy.run_path(str(SCRIPT))["fingerprint"]
 

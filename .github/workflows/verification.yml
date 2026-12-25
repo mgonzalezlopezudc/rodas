@@ -32,7 +32,7 @@ jobs:
           # Send the exact reporting script with the replay measurements so
           # the dependent job can run without another repository checkout.
           git show HEAD:tests/performance.py > "$RUNNER_TEMP/performance.py"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: replay-benchmark
           path: |
@@ -80,9 +80,12 @@ jobs:
           path: ${{ runner.temp }}/rodas-apt
           key: ${{ steps.packages.outputs.key }}
       - name: Install framework dependencies and SUMO alongside source checkouts
+        id: setup
         env:
           INET_REVISION: *inet_release
-        run: rodas/_scripts/ci-setup ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
+        run: |
+          echo "start=$EPOCHSECONDS" >> "$GITHUB_OUTPUT"
+          rodas/_scripts/ci-setup ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
       - name: Identify the source trees
         id: sources
         run: |
@@ -125,7 +128,14 @@ jobs:
             ${{ steps.sources.outputs.prefix }}-rodas-
             ${{ steps.sources.outputs.fallback }}
       - name: Wait for Ubuntu packages
-        run: rodas/_scripts/ci-setup --wait
+        run: |
+          rodas/_scripts/ci-setup --wait
+          # Measure the overlapping setup steps once, before any framework builds.
+          elapsed=$((EPOCHSECONDS - ${{ steps.setup.outputs.start }}))
+          packages=$(cat "$RUNNER_TEMP/apt.source")
+          compiler=${{ steps.probes.outputs.cache-hit == 'true' && 'exact' || steps.probes.outputs.cache-matched-key && 'fallback' || 'miss' }}
+          printf '{"elapsed_seconds":%d,"packages":"%s","compiler":"%s"}\n' \
+            "$elapsed" "$packages" "$compiler" > "$RUNNER_TEMP/setup.json"
       - uses: actions/cache/save@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
         with:
@@ -316,7 +326,7 @@ jobs:
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: verification-${{ matrix.mode }}
@@ -324,6 +334,7 @@ jobs:
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log
             ${{ runner.temp }}/durations.jsonl
+            ${{ runner.temp }}/setup.json
             ${{ runner.temp }}/build.json
             ${{ runner.temp }}/native.json
             ${{ runner.temp }}/smoke.json
@@ -338,7 +349,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: measurements
       - uses: actions/cache/restore@v5
@@ -349,7 +360,7 @@ jobs:
           restore-keys: performance-v1-${{ env.EXTENDED }}-
       - name: Compare validated results
         run: python3 -I measurements/replay-benchmark/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: performance
           path: history/performance.json

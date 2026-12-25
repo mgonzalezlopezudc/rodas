@@ -16,6 +16,24 @@ Total measures elapsed time from workflow creation to its final update. Runner s
 
 With several runs, the report shows medians and ranges. The workflow row separates time to the last successful check, the wait for the reporting runner and the reporting job itself. The Python job includes the reporting script from the checked-out commit in the replay artifact. That removes a checkout from the reporting job while keeping the comparison dependent on all successful checks.
 
+### Warm reference runs
+
+At `9358fa8`, five first attempts per suite used the cached packages, simulator and INET libraries. Each mode recorded all eight native compiler calls as hits in stock and all 196 in extended. The table gives medians and the range of complete workflow times. The final reporting job and its queue time explain why the workflow ends after verification.
+
+| Suite | Verified s | Workflow s | Workflow range s | Runner seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 78 | 91 | 74–101 | 128 |
+| Extended | 100 | 117 | 99–130 | 184 |
+
+Recalculate each row separately.
+
+```sh
+_scripts/ci-turnaround 51841760717 51841795341 51841848936 51841898609 51841953187
+_scripts/ci-turnaround 51841759595 51841800001 51841853040 51841902796 51841958127
+```
+
+These ranges describe ten runs on shared runners. Use the [performance summary](README.md#reading-the-performance-summary) to check for repeated changes under comparable conditions before investigating an individual run.
+
 ### Recovering stalled framework fetches
 
 The hosted simulation jobs fetch the pinned OMNeT++ and INET commits in parallel while Ubuntu installs packages. In the 12 workflows at `4366c99` (two initial runs and five warm pairs), 47 of 48 source fetches reported their revisions within 4.8 s of the setup step starting. In the [remaining stock run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51837545516), INET reported after 1.6 s and OMNeT++ after 326.5 s. The workflow took 378 s. This identifies the slow operation but does not establish why the transfer stalled.
@@ -55,6 +73,27 @@ The [package trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/5182
 Keep upgrades. The middle variant preserved the dependency versions used in the framework cache key. The last variant changed them. The jobs used different processors, so the median difference includes runner variation. Both changes in the middle row were measured together.
 
 Only GitHub-hosted runners use the middle variant. A crash during unpacking can leave files incomplete, but a failed job discards its machine. Long-lived hosts keep the normal disk synchronization and service restart checks.
+
+### Choosing a package list
+
+Keep the full INET build dependencies. A [comparison of five fresh runners per list](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51844538660) installed from the same cached snapshot after download. Each job upgraded eight packages.
+
+| List | Newly installed | Median s | Range s |
+| --- | ---: | ---: | ---: |
+| Full | 150 | 21.99 | 19.92–23.37 |
+| Reduced | 130 | 19.56 | 17.64–24.82 |
+
+The reduced list omitted GDB, Doxygen, Graphviz, Bison, Flex and Python venv and replaced FFmpeg development packages with runtime libraries. Both [stock](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51844220848) and [extended](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51844216612) passed with previously built OMNeT++ and INET libraries. The trial selected those known archives explicitly. It did not exercise rebuilding the frameworks from that list.
+
+The 2.43 s median difference is small relative to the variation between runners. The full list supplies build tools on a library cache miss and lets one installed package set identify the framework binaries. A separate warm path would need to decide which archives to restore before all those package versions were known.
+
+### Cache and fetch failures
+
+In a [stock recovery trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51844088026), debug truncated the local copy of the ccache package to 1 KiB and release removed it. Both offline installs failed. Both jobs recovered from the mirror, built OMNeT++ and RODAS, and passed smoke and five focused fixtures. All 152 compiler calls measured from the start of each RODAS build were misses. INET was restored. The trial covers these two incomplete downloads and leaves the shared snapshot intact.
+
+A [second trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51844821394) repeated the package faults and requested a compiler key that could only match by prefix. Both verification artifacts and the combined report recorded `fallback` for both caches. Setup took 59 s in debug and 30 s in release. All eight native compiler calls hit in each mode. A prefix match describes how the archive was located. Individual object reuse still depends on ccache.
+
+The extended profiling run also recovered from an unplanned INET fetch timeout in release. The second fetch took 4 s. In a separate local check a Git stand-in left a lock and slept through both the 15 s and 60 s limits. The helper exited with status 124 and removed both temporary repositories without publishing a checkout.
 
 ### Compiler cache retention
 
@@ -120,6 +159,19 @@ Keep the original recording and logging settings in both fixtures. The table giv
 | Iso11898FaultInjection | 12.93 | 12.94 | 4.91 | 4.81 |
 
 The [experiment driver](https://github.com/mgonzalezlopezudc/rodas/blob/ca7933a/tests/order-study.py) records the trial order and temporary fixture changes. Run it in a disposable checkout of that revision. The subsequent eleventh review expanded the suite to 196 fixtures. Its verification checks correctness on the newer sources separately from these comparisons.
+
+## Where the extended fixtures spend time
+
+In the [four-worker profile](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51844216612), each mode passed 197 fixtures with zero skips and 196 native compiler hits in 196 calls. The runner explicitly checked 272 run selections or protocol verdicts in each mode. The profiler counted 422 completed simulation loops, including fixtures without those additional checks.
+
+| Mode | Native wall s | Sum of fixture times s | Probe builds s | Launch to first loop s | Completed loops s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Debug | 35.95 | 136.21 | 24.19 | 45.40 | 21.93 |
+| Release | 41.75 | 164.00 | 27.65 | 62.95 | 16.78 |
+
+Only the first numeric column measures the whole suite on a clock. The other columns sum time across overlapping workers. The profiler measures startup once per fixture, ending at the first `Running simulation...` marker. It does not isolate initialization between successive runs, teardown or verdict checking. The expected error in `DenmEventSourceCoordinates` left its loop time unknown, so the loop sums cover 196 fixtures. Profiling adds a wrapper and the two jobs ran on different CPU models.
+
+Launch time exceeded the measured loop time in both jobs. Combining fixtures into a single process would require a separate check that they cannot share state and that expected errors still terminate the right run. Keep process isolation and use [unprofiled timings](README.md#reading-the-performance-summary) for the trend.
 
 ## Runner variation on the same revision
 

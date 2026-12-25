@@ -93,6 +93,9 @@ def fixture_groups(path):
 
 def simulation(folder):
     result = {name: json.loads((folder / f"{name}.json").read_text()) for name in ("build", "smoke", "native")}
+    setup = folder / "setup.json"
+    if setup.exists():
+        result["setup"] = json.loads(setup.read_text())
     stats = dict(line.split() for line in (folder / "ccache.txt").read_text().splitlines())
     hits = int(stats["direct_cache_hit"]) + int(stats["preprocessed_cache_hit"])
     total = hits + int(stats["cache_miss"])
@@ -152,6 +155,11 @@ def sustained_changes(current, history):
     for mode in ("debug", "release"):
         run = current[mode]
         matching = [item[mode] for item in history if item[mode]["workload"] == run["workload"]]
+        if "setup" in run:
+            setup = run["setup"]
+            compare(f"{mode} setup", setup, [item["setup"] for item in matching if "setup" in item
+                                            and item["setup"]["packages"] == setup["packages"]
+                                            and item["setup"]["compiler"] == setup["compiler"]])
         for step in ("build", "smoke", "native"):
             compare(f"{mode} {step}", run[step], [item[step] for item in matching if same_phase(run, item, step)])
 
@@ -271,7 +279,17 @@ def report(current, prior):
             same_phase(run, old, step) for step in ("build", "native"))
         previous = rate(old["compiler"]) if comparable else "—"
         print(f"| {mode} | {run['framework']} | {rate(run['compiler'])} | {previous} |")
-    print("\nPeak memory is the largest process RSS. Timings exclude framework setup and are advisory.")
+    print("\nPeak memory is the largest process RSS. Timings are advisory.")
+    if any("setup" in current[mode] for mode in ("debug", "release")):
+        print("\n| Mode | Setup s | Ubuntu packages | RODAS compiler cache |")
+        print("|---|---:|---|---|")
+        for mode in ("debug", "release"):
+            setup = current[mode].get("setup")
+            if setup:
+                print(f"| {mode} | {setup['elapsed_seconds']} | {setup['packages']} | {setup['compiler']} |")
+        print("\nSetup covers package installation, concurrent "
+              "source checkouts and compiler cache restore. A package fallback means the mirror was needed "
+              "after a cache hit.")
 
     history = previous_commits(current, prior)
     for mode in ("debug", "release"):

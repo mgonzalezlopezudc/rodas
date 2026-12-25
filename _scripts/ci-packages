@@ -14,14 +14,17 @@ install=(install -y --no-install-recommends "${dependencies[@]}" sumo sumo-tools
 options=(-o "Dir::State::Lists=$snapshot/lists" -o "Dir::Cache::Archives=$snapshot/archives")
 if [[ ${1:-} == hit ]]; then
     if "${apt[@]}" "${options[@]}" --no-download "${install[@]}"; then
+        echo hit > "$RUNNER_TEMP/apt.source"
         exit 0
     fi
     echo "Cached packages are incomplete. Retrying from the mirror."
     sudo apt-get -o Acquire::Retries=10 update
     "${apt[@]}" -o Acquire::Retries=10 "${install[@]}"
+    echo fallback > "$RUNNER_TEMP/apt.source"
 else
     mkdir -p "$snapshot"/{lists,archives}/partial
     sudo apt-get "${options[@]}" -o Acquire::Retries=10 update
     "${apt[@]}" "${options[@]}" -o Acquire::Retries=10 -o APT::Keep-Downloaded-Packages=true "${install[@]}"
     sudo chown -R "$(id -u):$(id -g)" "$snapshot"
+    echo miss > "$RUNNER_TEMP/apt.source"
 fi
