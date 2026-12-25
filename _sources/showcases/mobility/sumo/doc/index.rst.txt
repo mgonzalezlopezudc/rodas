@@ -1,36 +1,43 @@
 Road Traffic and Wireless Communication with SUMO
 =================================================
 
-These showcases use Eclipse SUMO to advance road traffic while INET simulates
-Wi-Fi communication and displays the traffic on the OMNeT++ canvas. Start
-with the roadside receiver, then add a building or move to a signalized
-intersection.
+A car may receive a message in microseconds, yet change speed only
+hundreds of milliseconds later. Follow the same event in two simulators.
+Eclipse SUMO moves the road users in steps. Between steps, OMNeT++ and
+INET simulate the packets. RODAS connects the two.
+
+Start with **roadside telemetry** to measure radio coverage. Use the
+**signal advisory** to distinguish receiving a message, acting on it and
+seeing a change in traffic. These examples use ordinary Wi-Fi and UDP.
+For geographic warnings, continue to :doc:`/showcases/wireless/itsg5/doc/index`.
 
 Running the showcases
 ---------------------
 
-For standalone RODAS, follow the :doc:`build instructions </README>`. Both
-TraCI and embedded runs require a build with ``libtracicpp`` and ``libsumocpp``.
-The reference runs used SUMO 1.25.0, OMNeT++ seed set 0 and SUMO seed 42.
-See :ref:`ug:cha:sumo` for the co-simulation model.
+Use the :doc:`extended release build </README>` for these comparisons.
+The Traffic Control Interface (TraCI) connects to a separate SUMO
+process. Embedded SUMO runs in the simulator process. RODAS links
+both C++ libraries. See :ref:`ug:cha:sumo` for the timing model.
 
-With debug builds of OMNeT++ and INET loaded, build RODAS from its root.
-
-.. code-block:: sh
-
-   make MODE=debug -j4
-
-Run the commands below from ``showcases/mobility/sumo`` with the debug
-library available. Use ``-u Qtenv`` to watch the simulation or
-``-u Cmdenv`` to record the results without opening a window.
+The runs used SUMO 1.25.0, OMNeT++ seed set 0 and SUMO seed 42. Start
+in ``showcases/mobility/sumo``. Use ``-u Qtenv`` to watch a simulation
+or ``-u Cmdenv`` to record results without opening a window.
 
 Roadside telemetry
 ------------------
 
+Can the roadside unit hear each car for the entire trip? Compare the
+application's receive count with the total number sent. A blue arrow
+only confirms a link-layer reception.
+
+:ned:`SumoScenarioManager` advances traffic and publishes a snapshot of
+the vehicles at each step. A snapshot holds positions and speeds at
+one instant. The network uses those positions until the next step.
+
 .. code-block:: sh
 
-   (cd roadside && rodas --debug -u Qtenv -c General)
-   (cd roadside && rodas --debug -u Cmdenv -c Embedded)
+   (cd roadside && rodas --release -u Qtenv -c General)
+   (cd roadside && rodas --release -u Cmdenv -c Embedded)
 
 :ned:`SumoNodeManager` creates a Wi-Fi host for each car as it enters and removes
 the host when the car arrives. Its antenna follows the pose read by
@@ -39,11 +46,12 @@ fixed roadside unit listens on the telemetry port. The blue arrows show
 recent successful link-layer receptions as the cars pass the receiver.
 Pause around 6.5 s to see both links.
 
-The two vehicles send 40 broadcasts in 14 s. The roadside application
+Together the two vehicles send 40 broadcasts in 14 s. The roadside application
 receives 22, with 11 from each vehicle. Delivery starts at a vehicle position
 of 45 m and ends at 95 m in these runs. Compare ``General`` with ``Embedded``
 to get the same vehicle entries, exits, transmission times, and deliveries
 with either backend.
+
 The receive count is recorded in ``roadsideUnit.app[0]`` under
 ``packetReceived:count``.
 
@@ -52,8 +60,8 @@ Building shadow
 
 .. code-block:: sh
 
-   (cd shadowing && rodas --debug -u Qtenv -c General)
-   (cd shadowing && rodas --debug -u Qtenv -c BuildingShadow)
+   (cd shadowing && rodas --release -u Qtenv -c General)
+   (cd shadowing && rodas --release -u Qtenv -c BuildingShadow)
 
 The two configurations use the same routes, hosts, and packet schedule as
 the roadside showcase. ``BuildingShadow`` loads the warehouse footprint as
@@ -70,8 +78,8 @@ Signalized intersection
 
 .. code-block:: sh
 
-   (cd crossing && rodas --debug -u Qtenv -c General)
-   (cd crossing && rodas --debug -u Qtenv -c NoSignalOverlay)
+   (cd crossing && rodas --release -u Qtenv -c General)
+   (cd crossing && rodas --release -u Qtenv -c NoSignalOverlay)
 
 Two cars approach a four-way junction from perpendicular roads.
 :ned:`SumoTrafficCanvasVisualizer` draws a top-down icon for each car, and
@@ -94,9 +102,9 @@ Pedestrian markers and beacons
 
 .. code-block:: sh
 
-   (cd crossing && rodas --debug -u Qtenv -c PedestrianMarkers)
-   (cd crossing && rodas --debug -u Qtenv -c PedestrianBeacon)
-   (cd crossing && rodas --debug -u Cmdenv -c PedestrianBeaconNoDelivery)
+   (cd crossing && rodas --release -u Qtenv -c PedestrianMarkers)
+   (cd crossing && rodas --release -u Qtenv -c PedestrianBeacon)
+   (cd crossing && rodas --release -u Cmdenv -c PedestrianBeaconNoDelivery)
 
 In ``PedestrianMarkers``, an orange pedestrian icon appears for ``walker`` at 1.1 s.
 At 20 s the marker is stopped in the waiting area. At 26.1 s it enters the
@@ -119,18 +127,29 @@ the next SUMO tick at 1.2 s. In ``PedestrianBeaconNoDelivery``, the roadside uni
 on channel 6. The pedestrian still transmits, and the roadside unit
 receives no beacon. The pedestrian, vehicle, and signal traces are the
 same in the three configurations. To use the in-process backend, append
-``'--*.sumoManager.backend="embedded"'`` with ``SumoEmbedded`` enabled.
+``'--*.sumoManager.backend="embedded"'``.
 
 Signal advisory
 ---------------
 
 .. code-block:: sh
 
-   (cd crossing && rodas --debug -u Qtenv -c SignalAdvisory)
-   (cd crossing && rodas --debug -u Cmdenv -c SignalAdvisoryNoResponse)
-   (cd crossing && rodas --debug -u Cmdenv -c SignalAdvisoryNoDelivery)
+   (cd crossing && rodas --release -u Qtenv -c SignalAdvisory)
+   (cd crossing && rodas --release -u Cmdenv -c SignalAdvisoryNoResponse)
+   (cd crossing && rodas --release -u Cmdenv -c SignalAdvisoryNoDelivery)
 
-The roadside unit broadcasts one signal advisory at 135 ms. The equipment
+Compare three stages. ``SumoSignalAdvisorySender`` broadcasts the
+current signal state at 135 ms. ``SumoSignalAdvisoryReceiver`` decides
+whether to request a speed change. ``SumoScenarioManager`` submits the
+request after a later traffic step.
+
+.. figure:: advisory.svg
+   :alt: Advisory sent at 135 ms, speed request submitted after the 200 ms step, first changed speed at 300 ms.
+
+   Follow the top row from left to right, then the lower row back to
+   the left. The two events at 200 ms occur in order at the same time.
+
+The equipment
 selection gives ``northCar`` a radio and leaves ``eastCar`` in background
 traffic. ``northCar`` uses its upcoming movement to interpret the received
 signal state. If the advisory is fresh and the movement is green with time
@@ -150,14 +169,13 @@ Viewing the crossing in 3D
 --------------------------
 
 Build OMNeT++ with Qtenv and OpenSceneGraph support (``WITH_QTENV=yes`` and
-``WITH_OSG=yes``). From the RODAS root, enable ``SumoOsgShowcases`` and rebuild.
+``WITH_OSG=yes``). Use an INET build with OSG and rebuild RODAS against it.
 Use the ``3D scene`` button on the network inspector's toolbar to open the
 3D view and the ``Module`` button to return to the canvas.
 
 .. code-block:: sh
 
-   opp_featuretool enable SumoOsgShowcases
-   make -j"$(nproc)"
+   make -j4 MODE=release
    cd showcases/mobility/sumo/osg/crossing
    rodas -u Qtenv -c PedestrianBeacon3D -r 0
 
@@ -172,9 +190,10 @@ The road surface is flat. The 3D and 2D renderers use the same SUMO positions
 and signals. The 3D renderers read the snapshots and leave traffic and
 wireless communication unchanged.
 
-For a build without SUMO libraries, leave ``SumoTraCI`` disabled and enable
-``VisualizationOsgShowcases``. Rebuild RODAS, then run ``rodas -u Qtenv`` from
-``showcases/visualizer/osg/sumoroads`` to view the network XML.
+To inspect only the road geometry, run ``rodas --release -u Qtenv`` from
+``showcases/visualizer/osg/sumoroads``. The visualizer reads the network
+XML without starting a traffic session. The standalone library still
+links both SUMO backends.
 
 Regenerating the inputs
 -----------------------
@@ -198,14 +217,46 @@ Edit the node, edge, and connection inputs to modify the SUMO network.
 The generated files contain the lane geometry and signal link indices
 used by the RODAS visualizers.
 
-Related configurations
-----------------------
+Does receiving a warning change the speed?
+------------------------------------------
 
-- ``roads`` opens a SUMO road map in Qtenv without starting SUMO.
-- ``basic`` binds two predefined Wi-Fi hosts to SUMO vehicles.
-  ``BackgroundTraffic`` adds a smaller car without Wi-Fi. Icon size
-  distinguishes the hosts from background traffic and does not indicate
-  vehicle length.
-- ``dynamic`` has SUMO create a transmitting host and a receiving host as
-  vehicles enter.
-- ``hazardwarning`` shows an INET UDP warning triggering a SUMO speed change.
+In ``hazardwarning`` the following car sends a UDP warning to the car
+ahead at 135 ms. The two runs differ only in how the receiver responds.
+From ``showcases/mobility/sumo``, run both and inspect the manager log.
+
+.. code-block:: sh
+
+   cd hazardwarning
+   for c in General NoResponse; do
+       rodas --release -u Cmdenv -c "$c" -r 0 --cmdenv-express-mode=false \
+           --cmdenv-log-level=detail '--cmdenv-log-prefix=%t|%M|' > "$c.log"
+       grep -E 'SUMO (sample|requested speed|set speed) lead ' "$c.log"
+   done
+
+In both runs the receiving application counts one packet at 135.082 ms.
+Only in ``General`` does ``SumoHazardWarningApp`` ask for a limit of
+14.7 m/s. At 200 ms the manager reads 15 m/s and **then** submits
+the request. At 300 ms it reads 14.7 m/s. The same sample in
+``NoResponse`` still reads 15 m/s. Look for the speed just after the
+heading in each ``SUMO sample`` line.
+
+Explore the other traffic configurations
+----------------------------------------
+
+Run ``rodas --release -u Qtenv -c General`` in each directory, then try
+the named controls.
+
+* **roads** — ``SumoRoadNetworkCanvasVisualizer`` draws the XML road
+  geometry. Use this view to check coordinates before adding vehicles.
+* **basic** — Two fixed hosts follow SUMO vehicles through ``SumoMobility``.
+  Compare two broadcasts from ``lead`` with one reception at ``follow``.
+  ``BackgroundTraffic`` adds a car without a radio. ``NoTrafficMarkers``
+  hides the markers. Icon size distinguishes roles.
+* **dynamic** — ``SumoNodeManager`` creates hosts as vehicles enter and
+  removes them when they leave. Check the lifetime of each host around
+  the single successful UDP exchange.
+* **trafficlights** — A signal applies to a movement, a permitted turn
+  or path through a junction. Watch two movements from the west share
+  signal index 1 while the south approach uses index 0. At 1.8 s the
+  west movements have permissive green and must yield to conflicting
+  traffic. ``NoSignalOverlay`` turns off signal collection and display.

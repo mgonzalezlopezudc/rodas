@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanInterface.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,8 +72,7 @@
       <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>CAN network interface composing optional traffic conditioners, a CAN-ID
-priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
+<p>Connects a node's applications to one CAN bus.</p>
 </td>
    </tr>
 </table>
@@ -95,16 +94,18 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">queueing</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">contract</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ITrafficConditioner</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// CAN network interface composing optional traffic conditioners, a CAN-ID
-// priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.
+// Connects a node's applications to one CAN bus.
 //
-// Outgoing packets arriving on `upperLayerIn` pass through an optional
-// `egressTC` traffic conditioner into `queue` (defaulting to ~PacketQueue
-// ordered by `CanIdPacketComparator` so lower CAN IDs preempt queued frames,
-// or replaceable with ~CanLatestValueQueue for latest-value mailbox overwrite
-// semantics). The `mac` submodule pulls frames from `queue` and exchanges
-// bus signals through `phy`. Accepted incoming frames are delivered to
-// `upperLayerOut` via an optional `ingressTC` traffic conditioner.
+// Outgoing packets enter at `upperLayerIn`, pass through the optional
+// `egressTC` traffic conditioner and wait in `queue`. By default ~PacketQueue
+// uses `CanIdPacketComparator` to select by arbitration priority. A
+// higher-priority arrival can move ahead of waiting frames. It cannot interrupt
+// a frame already on the bus. Choose ~CanLatestValueQueue to replace an older
+// waiting sample with its newest value.
+//
+// The `mac` controller competes for access through the `phy` transceiver. In
+// the reverse direction, accepted frames pass through the optional `ingressTC`
+// conditioner to `upperLayerOut`.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ICanInterface, ~CanMac, ~CanPhy, ~CanLatestValueQueue, ~CanNode
 //
@@ -117,28 +118,29 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        *.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; ">));
         </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nominalBitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=790,340,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// input gate for outgoing packets from upper layers or dispatchers
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// output gate delivering accepted incoming CAN frames to upper layers
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// bidirectional physical connection to the shared CAN bus (ICanBus)
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">egressTC</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ITrafficConditioner</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=300,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,90&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">ingressTC</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ITrafficConditioner</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=700,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=730,160&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">queue</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;PacketQueue&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketQueue</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
                 </span><span style="color: #1a1a1a; ">comparatorClass</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;inet::can::CanIdPacketComparator&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
                 </span><span style="color: #1a1a1a; ">packetCapacity</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">1000</span><span style="color: #1a1a1a; font-style: italic; ">);
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=300,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,175&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanMac&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanMac</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,350&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=570,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanPhy&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanPhy</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,500&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=730,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;m=n&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); } </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">egressTC</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">egressTC</span><span style="color: #1a1a1a; font-style: italic; ">);
@@ -148,7 +150,7 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
         </span><span style="color: #1a1a1a; ">queue</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;m=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;m=e&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">;
 
         </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ingressTC</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">ingressTC</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; ">ingressTC</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;m=n&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); } </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">ingressTC</span><span style="color: #1a1a1a; font-style: italic; ">);
@@ -156,14 +158,14 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

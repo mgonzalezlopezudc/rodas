@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>IFlexRayHost</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -73,13 +73,13 @@
 <a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a> buffer writes, <a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a> control requests, <a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>
 payload indications, and <a title="inet::flexray::FlexRayStatusInd" href="inet-flexray-FlexRayStatusInd.html">FlexRayStatusInd</a> status notifications.</p>
 <p><b>See also:</b> <a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a>, <a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a>, <a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a>, <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a></p>
-<img src="rodas.linklayer.flexray.contract.IFlexRayHost-type.png" width="205" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.flexray.contract.IFlexRayHost-type.png" width="205" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" title="" alt="" coords="0,35,205,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.flexray.contract.IFlexRayHost-inheritance.png" width="149" height="114" usemap="#rodas.linklayer.flexray.contract.IFlexRayHost-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.flexray.contract.IFlexRayHost-inheritance.png" width="149" height="114" usemap="#rodas.linklayer.flexray.contract.IFlexRayHost-inheritance"/>
 <map id="rodas.linklayer.flexray.contract.IFlexRayHost-inheritance" name="rodas.linklayer.flexray.contract.IFlexRayHost-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" target="_parent" title="Module Interface IFlexRayHost" alt="" coords="21,6,129,33"/>
 <area shape="rect" id="node2" href="rodas.applications.flexray.FlexRayDemoApp.html" target="_parent" title="Simple Module FlexRayDemoApp" alt="" coords="6,81,144,109"/>
@@ -117,7 +117,7 @@ before any output is written. An outage drops only new arrivals.</p>
       <td><a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Host application for FlexRay passive bus and active star simulations.</p>
+<p>Drives one FlexRay controller from a host application.</p>
 </td>
    </tr>
    <tr>
@@ -140,7 +140,7 @@ in a configured FlexRay static slot, retaining repeated samples.</p>
       <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message dispatcher, host application, and FlexRay interface.</p>
+<p>Models one electronic control unit (ECU) on a FlexRay network.</p>
 </td>
    </tr>
 </table>
@@ -164,14 +164,14 @@ in a configured FlexRay static slot, retaining repeated samples.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-flexray-contract-IFlexRayHost.ned.html">src/rodas/linklayer/flexray/contract/IFlexRayHost.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanApp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,25 +67,26 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Configurable CAN and ISO-TP traffic generator and sink application supporting
-periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-and end-to-end deadline monitoring.</p>
-<p>Generates Classical CAN (<tt>cbff</tt>, <tt>ceff</tt>), CAN FD (<tt>fbff</tt>, <tt>feff</tt>), or CAN XL
-(<tt>xl</tt>) frames directly over <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> (<tt>useIsoTp = false</tt>), or sends and receives
-segmented SDUs through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a> (<tt>useIsoTp = true</tt>). Supports multiple payload
-patterns (<tt>constant</tt>, <tt>alternating</tt>, <tt>worstCaseStuffing</tt>, <tt>counter</tt>, <tt>prbs</tt>),
-optional trailing freshness counters, explicit DLC overrides, and latency
-deadline checks against <tt>CreationTimeTag</tt>. When <tt>autoReplyRtr</tt> is enabled,
-incoming Classical CAN RTR frames matching <tt>canId</tt> trigger an automatic data
-frame response after <tt>rtrReplyDelay</tt>.</p>
+<p>Generates and receives CAN traffic. Use periodic sends to model a sensor or
+schedule individual frames for a specific event.</p>
+<p>With <tt>useIsoTp = false</tt>, each send produces a Classical CAN (<tt>cbff</tt>, <tt>ceff</tt>),
+CAN FD (<tt>fbff</tt>, <tt>feff</tt>) or CAN XL (<tt>xl</tt>) frame. With <tt>useIsoTp = true</tt>,
+<a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a> can divide one application message across several frames and
+reassemble it at the receiver.</p>
+<p>To study bit stuffing, keep the payload length fixed and change its pattern
+(<tt>constant</tt>, <tt>alternating</tt>, <tt>worstCaseStuffing</tt>, <tt>counter</tt> or <tt>prbs</tt>). You
+can also add a freshness counter or override the data length code. The
+receiver uses <tt>CreationTimeTag</tt> to check the end-to-end deadline.</p>
+<p>For Classical CAN polling, enable <tt>autoReplyRtr</tt>. A matching remote request
+for <tt>canId</tt> triggers a data frame after <tt>rtrReplyDelay</tt>.</p>
 <p><b>See also:</b> <a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">CanNode</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>, <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>, <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a>, <a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a>, <a title="inet::isotp::IsoTpReq" href="inet-isotp-IsoTpReq.html">IsoTpReq</a>, <a title="inet::isotp::IsoTpInd" href="inet-isotp-IsoTpInd.html">IsoTpInd</a></p>
-<img src="rodas.applications.canapp.CanApp-type.png" width="97" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.applications.canapp.CanApp-type.png" width="97" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.canapp.CanApp.html" title="" alt="" coords="0,35,97,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.canapp.CanApp-inheritance.png" width="488" height="190" usemap="#rodas.applications.canapp.CanApp-inheritance"/>
+<img src="../_static/ned/rodas.applications.canapp.CanApp-inheritance.png" width="488" height="190" usemap="#rodas.applications.canapp.CanApp-inheritance"/>
 <map id="rodas.applications.canapp.CanApp-inheritance" name="rodas.applications.canapp.CanApp-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.canapp.CanApp.html" target="_parent" title="Simple Module CanApp" alt="" coords="218,81,290,109"/>
 <area shape="rect" id="node3" href="rodas.applications.automotive.vehicle.BrakeCanApp.html" target="_parent" title="Simple Module BrakeCanApp" alt="" coords="6,157,114,185"/>
@@ -133,8 +134,7 @@ The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
       <td><a title="rodas.applications.canapp.J1939App" href="rodas.applications.canapp.J1939App.html">J1939App</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Single-frame Classical CAN traffic with a J1939 identifier. PDU1 PGNs
-require a zero low byte and use destinationAddress; PDU2 PGNs are global.</p>
+<p>Sends one Classical CAN frame per J1939 message using a 29-bit identifier.</p>
 </td>
    </tr>
 </table>
@@ -519,18 +519,21 @@ require a zero low byte and use destinationAddress; PDU2 PGNs are global.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Configurable CAN and ISO-TP traffic generator and sink application supporting
-// periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-// and end-to-end deadline monitoring.
+// Generates and receives CAN traffic. Use periodic sends to model a sensor or
+// schedule individual frames for a specific event.
 //
-// Generates Classical CAN (`cbff`, `ceff`), CAN FD (`fbff`, `feff`), or CAN XL
-// (`xl`) frames directly over ~CanMac (`useIsoTp = false`), or sends and receives
-// segmented SDUs through ~IsoTp (`useIsoTp = true`). Supports multiple payload
-// patterns (`constant`, `alternating`, `worstCaseStuffing`, `counter`, `prbs`),
-// optional trailing freshness counters, explicit DLC overrides, and latency
-// deadline checks against `CreationTimeTag`. When `autoReplyRtr` is enabled,
-// incoming Classical CAN RTR frames matching `canId` trigger an automatic data
-// frame response after `rtrReplyDelay`.
+// With `useIsoTp = false`, each send produces a Classical CAN (`cbff`, `ceff`),
+// CAN FD (`fbff`, `feff`) or CAN XL (`xl`) frame. With `useIsoTp = true`,
+// ~IsoTp can divide one application message across several frames and
+// reassemble it at the receiver.
+//
+// To study bit stuffing, keep the payload length fixed and change its pattern
+// (`constant`, `alternating`, `worstCaseStuffing`, `counter` or `prbs`). You
+// can also add a freshness counter or override the data length code. The
+// receiver uses `CreationTimeTag` to check the end-to-end deadline.
+//
+// For Classical CAN polling, enable `autoReplyRtr`. A matching remote request
+// for `canId` triggers a data frame after `rtrReplyDelay`.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanNode, ~CanMac, ~IsoTp, ~CanReq, ~CanInd, ~IsoTpReq, ~IsoTpInd
 //
@@ -582,14 +585,14 @@ require a zero low byte and use destinationAddress; PDU2 PGNs are global.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-applications-canapp-CanApp.ned.html">src/rodas/applications/canapp/CanApp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

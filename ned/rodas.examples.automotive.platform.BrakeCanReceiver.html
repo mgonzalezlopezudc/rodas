@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>BrakeCanReceiver</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.examples.automotive.platform.BrakeCanReceiver-type.png" width="560" height="544" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.platform.BrakeCanReceiver-type.png" width="397" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
 [from inet] ↗
 
@@ -84,7 +84,7 @@ Keeps track of the status of the network node (up, down, etc.) for other modules
 Source:
 status: NodeStatus if hasStatus {
     @display(&quot;p=125,80;is=s&quot;);
-}" coords="37,63,78,112">
+}" coords="106,107,147,156">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.contract.IClock.html" title="clock : like IClock
 
 IClock [from inet] ↗: Interface for clock models.
@@ -99,7 +99,7 @@ IClock [from inet] ↗: Interface for clock models.
 Source:
 clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
     @display(&quot;p=125,320;is=s&quot;);
-}" coords="40,169,75,218">
+}" coords="109,347,144,396">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyStorage.html" title="energyStorage : like IEnergyStorage
 
 IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
@@ -114,7 +114,7 @@ IEnergyStorage [from inet] ↗: The energy storage models describe devices that 
 Source:
 energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
     @display(&quot;p=125,400;is=s&quot;);
-}" coords="7,205,107,254">
+}" coords="76,427,176,476">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyManagement.html" title="energyManagement : like IEnergyManagement
 
 IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
@@ -129,7 +129,7 @@ IEnergyManagement [from inet] ↗: The energy management models monitor an energ
 Source:
 energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
     @display(&quot;p=125,480;is=s&quot;);
-}" coords="-12,240,126,289">
+}" coords="57,507,195,556">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyGenerator.html" title="energyGenerator : like IEnergyGenerator
 
 IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
@@ -144,7 +144,7 @@ IEnergyGenerator [from inet] ↗: The energy generator models describe the energ
 Source:
 energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
     @display(&quot;p=125,560;is=s&quot;);
-}" coords="-1,276,116,325">
+}" coords="68,587,185,636">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" title="mobility : like IMobility
 
 IMobility [from inet] ↗: The module interface for mobility models.
@@ -159,7 +159,7 @@ IMobility [from inet] ↗: The module interface for mobility models.
 Source:
 mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
     @display(&quot;p=125,160;is=s&quot;);
-}" coords="29,98,85,147">
+}" coords="98,187,154,236">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.IMeasurer.html" title="measurer : like IMeasurer
 
 IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
@@ -174,7 +174,7 @@ IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
 Source:
 measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
     @display(&quot;p=125,640;is=s&quot;);
-}" coords="24,311,90,360">
+}" coords="93,667,159,716">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html" title="environment : ExternalEnvironment
 [from inet] ↗
 
@@ -191,51 +191,57 @@ Executes a setup command on the host OS during initialization and another teardo
 Source:
 environment: ExternalEnvironment if hasEnvironment {
     @display(&quot;p=125,800;is=s&quot;);
-}" coords="13,382,101,431">
+}" coords="82,827,170,876">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
 Keeps the table of network interfaces.
 
 Source:
-interfaceTable: InterfaceTable;" alt="interfaceTable : InterfaceTable
+interfaceTable: InterfaceTable {
+    @display(&quot;p=125,240;is=s&quot;);
+}" alt="interfaceTable : InterfaceTable
 [from inet] ↗
 
 Keeps the table of network interfaces.
 
 Source:
-interfaceTable: InterfaceTable;" coords="210,288,306,349">
+interfaceTable: InterfaceTable {
+    @display(&quot;p=125,240;is=s&quot;);
+}" coords="78,267,174,316">
 <area shape="rect" href="rodas.linklayer.can.CanInterface.html" title="can : CanInterface
 
-CAN network interface composing optional traffic conditioners, a CAN-ID priority transmit queue, a...
+Connects a node's applications to one CAN bus.
 
 Source:
 can: CanInterface {
     mac.acceptanceFilter = default(&quot;0x100/0x7FF&quot;);
+    @display(&quot;p=315,320&quot;);
 }" alt="can : CanInterface
 
-CAN network interface composing optional traffic conditioners, a CAN-ID priority transmit queue, a...
+Connects a node's applications to one CAN bus.
 
 Source:
 can: CanInterface {
     mac.acceptanceFilter = default(&quot;0x100/0x7FF&quot;);
-}" coords="111,59,151,120">
+    @display(&quot;p=315,320&quot;);
+}" coords="296,339,340,404">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.platform.BrakeCanReceiver-usage.png" width="382" height="190" usemap="#rodas.examples.automotive.platform.BrakeCanReceiver-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.BrakeCanReceiver-usage.png" width="382" height="190" usemap="#rodas.examples.automotive.platform.BrakeCanReceiver-usage"/>
 <map id="rodas.examples.automotive.platform.BrakeCanReceiver-usage" name="rodas.examples.automotive.platform.BrakeCanReceiver-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="125,81,266,109"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="6,157,119,185"/>
-<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="142,157,249,185"/>
-<area shape="rect" id="node4" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="273,157,377,185"/>
-<area shape="rect" id="node5" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="133,6,258,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="117,81,257,109"/>
+<area shape="rect" id="node2" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="6,157,110,185"/>
+<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="134,157,240,185"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="264,157,377,185"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="125,6,249,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.platform.BrakeCanReceiver-inheritance.png" width="151" height="114" usemap="#rodas.examples.automotive.platform.BrakeCanReceiver-inheritance"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.BrakeCanReceiver-inheritance.png" width="151" height="114" usemap="#rodas.examples.automotive.platform.BrakeCanReceiver-inheritance"/>
 <map id="rodas.examples.automotive.platform.BrakeCanReceiver-inheritance" name="rodas.examples.automotive.platform.BrakeCanReceiver-inheritance">
 <area shape="rect" id="node1" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="6,81,146,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html" target="_parent" title="Compound Module NodeBase [from inet] ↗" alt="" coords="32,6,119,33"/>
@@ -354,7 +360,7 @@ aspects of network nodes.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=1256,1125</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -594,13 +600,17 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         *.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">));
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canBus</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">;
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=125,240;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">acceptanceFilter</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;0x100/0x7FF&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">canBus</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -609,14 +619,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 
 </span></pre>
 File: <a href="examples-automotive-platform-VehiclePlatform.ned.html">examples/automotive/platform/VehiclePlatform.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

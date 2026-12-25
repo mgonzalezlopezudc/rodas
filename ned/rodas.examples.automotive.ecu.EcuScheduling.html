@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>EcuScheduling</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -69,20 +69,24 @@
 
 <p>A foreground control input interrupts computation on the same ECU.
 The optional background source substitutes a packet for the periodic timer.</p>
-<img src="rodas.examples.automotive.ecu.EcuScheduling-type.png" width="280" height="199" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.ecu.EcuScheduling-type.png" width="622" height="404" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager;" alt="scenarioManager : ScenarioManager
+scenarioManager: ScenarioManager {
+    @display(&quot;p=120,55&quot;);
+}" alt="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager;" coords="-27,121,92,182">
+scenarioManager: ScenarioManager {
+    @display(&quot;p=120,55&quot;);
+}" coords="62,74,181,139">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.source.ActivePacketSource.html" title="source : ActivePacketSource
 [from inet] ↗
 
@@ -93,6 +97,7 @@ source: ActivePacketSource {
     packetRepresentation = &quot;bytes&quot;;
     packetLength = 8B;
     packetData = 170;
+    @display(&quot;p=120,165&quot;);
 }" alt="source : ActivePacketSource
 [from inet] ↗
 
@@ -103,7 +108,8 @@ source: ActivePacketSource {
     packetRepresentation = &quot;bytes&quot;;
     packetLength = 8B;
     packetData = 170;
-}" coords="132,123,178,184">
+    @display(&quot;p=120,165&quot;);
+}" coords="98,184,145,249">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.source.ActivePacketSource.html" title="background : ActivePacketSource
 [from inet] ↗
 
@@ -114,6 +120,7 @@ background: ActivePacketSource if packetBackground {
     packetLength = 2B;
     initialProductionOffset = 1ms;
     productionInterval = 100ms;
+    @display(&quot;p=120,275&quot;);
 }" alt="background : ActivePacketSource
 [from inet] ↗
 
@@ -124,47 +131,52 @@ background: ActivePacketSource if packetBackground {
     packetLength = 2B;
     initialProductionOffset = 1ms;
     productionInterval = 100ms;
-}" coords="195,126,278,187">
+    @display(&quot;p=120,275&quot;);
+}" coords="80,294,163,359">
 <area shape="rect" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" title="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
 
 Source:
 ecu: AutomotiveEcu {
-    @display(&quot;i=automotive/realistic/ecu&quot;);
+    @display(&quot;p=320,165;i=automotive/realistic/ecu&quot;);
 }" alt="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
 
 Source:
 ecu: AutomotiveEcu {
-    @display(&quot;i=automotive/realistic/ecu&quot;);
-}" coords="175,106,219,158">
+    @display(&quot;p=320,165;i=automotive/realistic/ecu&quot;);
+}" coords="299,189,347,245">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.sink.PassivePacketSink.html" title="sink : PassivePacketSink
 [from inet] ↗
 
 A passive packet sink which is pushed with packets by the connected packet producer.
 
 Source:
-sink: PassivePacketSink;" alt="sink : PassivePacketSink
+sink: PassivePacketSink {
+    @display(&quot;p=520,165&quot;);
+}" alt="sink : PassivePacketSink
 [from inet] ↗
 
 A passive packet sink which is pushed with packets by the connected packet producer.
 
 Source:
-sink: PassivePacketSink;" coords="179,54,219,115">
+sink: PassivePacketSink {
+    @display(&quot;p=520,165&quot;);
+}" coords="501,184,545,249">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.ecu.EcuScheduling-usage.png" width="758" height="114" usemap="#rodas.examples.automotive.ecu.EcuScheduling-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.ecu.EcuScheduling-usage.png" width="758" height="114" usemap="#rodas.examples.automotive.ecu.EcuScheduling-usage"/>
 <map id="rodas.examples.automotive.ecu.EcuScheduling-usage" name="rodas.examples.automotive.ecu.EcuScheduling-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.ecu.EcuScheduling.html" target="_parent" title="Network EcuScheduling" alt="" coords="324,6,440,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="6,81,140,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.sink.PassivePacketSink.html" target="_parent" title="Simple Module PassivePacketSink [from inet] ↗" alt="" coords="164,81,304,109"/>
-<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="329,81,435,109"/>
-<area shape="rect" id="node5" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" target="_parent" title="Simple Module AutomotiveEcu" alt="" coords="459,81,580,109"/>
-<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.source.ActivePacketSource.html" target="_parent" title="Simple Module ActivePacketSource [from inet] ↗" alt="" coords="604,81,752,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.ecu.EcuScheduling.html" target="_parent" title="Network EcuScheduling" alt="" coords="333,6,448,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.source.ActivePacketSource.html" target="_parent" title="Simple Module ActivePacketSource [from inet] ↗" alt="" coords="6,81,154,109"/>
+<area shape="rect" id="node3" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" target="_parent" title="Simple Module AutomotiveEcu" alt="" coords="178,81,299,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="323,81,458,109"/>
+<area shape="rect" id="node5" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="481,81,588,109"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.sink.PassivePacketSink.html" target="_parent" title="Simple Module PassivePacketSink [from inet] ↗" alt="" coords="612,81,753,109"/>
 </map>
 <h3 class="subtitle">Parameters</h3>
 <table class="paramstable">
@@ -191,6 +203,11 @@ Unresolved types are missing from the diagram.</p>
    <tr>
       <td>isNetwork</td>
       <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=620,360,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -510,22 +527,29 @@ Unresolved types are missing from the diagram.</p>
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">packetBackground</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=620,360,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=120,55&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ActivePacketSource</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">packetRepresentation</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;bytes&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">packetLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">8</span><span style="color: #1a1a1a; ">B</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">packetData</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">170</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=120,165&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">background</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ActivePacketSource</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">packetBackground</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">packetLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; ">B</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">initialProductionOffset</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">productionInterval</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=120,275&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">ecu</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AutomotiveEcu</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/ecu&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=320,165;i=automotive/realistic/ecu&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">sink</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PassivePacketSink</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">sink</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PassivePacketSink</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=520,165&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ecu</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">background</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ecu</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">backgroundIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">packetBackground</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -533,14 +557,14 @@ Unresolved types are missing from the diagram.</p>
 }
 </span></pre>
 File: <a href="examples-automotive-ecu-EcuScheduling.ned.html">examples/automotive/ecu/EcuScheduling.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

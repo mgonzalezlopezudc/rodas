@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoCoverage</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -68,64 +68,80 @@
 </span><div style="clear: both;"/>
 
 <p>Probe the loss models directly, without generating interfering radio traffic.</p>
-<img src="rodas.showcases.wireless.itsg5.coverage.SumoCoverage-type.png" width="580" height="333" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.coverage.SumoCoverage-type.png" width="797" height="249" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
-sumoManager: SumoScenarioManager;" alt="sumoManager : SumoScenarioManager
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=100,85&quot;);
+}" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
-sumoManager: SumoScenarioManager;" coords="158,212,258,273">
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=100,85&quot;);
+}" coords="51,104,151,169">
 <area shape="rect" href="rodas.environment.sumo.SumoPhysicalEnvironment.html" title="physicalEnvironment : SumoPhysicalEnvironment
 
-Extends ~PhysicalEnvironment with dynamic vehicle obstacles from the active SUMO snapshot.
+Makes moving vehicles available to radio propagation models as obstacles.
 
 Source:
-physicalEnvironment: SumoPhysicalEnvironment;" alt="physicalEnvironment : SumoPhysicalEnvironment
+physicalEnvironment: SumoPhysicalEnvironment {
+    @display(&quot;p=300,85&quot;);
+}" alt="physicalEnvironment : SumoPhysicalEnvironment
 
-Extends ~PhysicalEnvironment with dynamic vehicle obstacles from the active SUMO snapshot.
+Makes moving vehicles available to radio propagation models as obstacles.
 
 Source:
-physicalEnvironment: SumoPhysicalEnvironment;" coords="-39,57,104,112">
+physicalEnvironment: SumoPhysicalEnvironment {
+    @display(&quot;p=300,85&quot;);
+}" coords="230,107,373,166">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" alt="radioMedium : Ieee80211ScalarRadioMedium
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=500,85&quot;);
+}" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" coords="323,264,416,318">
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=500,85&quot;);
+}" coords="455,108,548,166">
 <area shape="rect" href="rodas.environment.sumo.SumoCoverageProbe.html" title="probe : SumoCoverageProbe
 
 Sample an isotropic point source through the radio medium's distance and obstacle loss models.
 
 Source:
-probe: SumoCoverageProbe;" alt="probe : SumoCoverageProbe
+probe: SumoCoverageProbe {
+    @display(&quot;p=700,85&quot;);
+}" alt="probe : SumoCoverageProbe
 
 Sample an isotropic point source through the radio medium's distance and obstacle loss models.
 
 Source:
-probe: SumoCoverageProbe;" coords="537,163,578,224">
+probe: SumoCoverageProbe {
+    @display(&quot;p=700,85&quot;);
+}" coords="681,104,725,169">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.coverage.SumoCoverage-usage.png" width="827" height="114" usemap="#rodas.showcases.wireless.itsg5.coverage.SumoCoverage-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.coverage.SumoCoverage-usage.png" width="826" height="114" usemap="#rodas.showcases.wireless.itsg5.coverage.SumoCoverage-usage"/>
 <map id="rodas.showcases.wireless.itsg5.coverage.SumoCoverage-usage" name="rodas.showcases.wireless.itsg5.coverage.SumoCoverage-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.coverage.SumoCoverage.html" target="_parent" title="Network SumoCoverage" alt="" coords="328,6,448,33"/>
-<area shape="rect" id="node2" href="rodas.environment.sumo.SumoCoverageProbe.html" target="_parent" title="Simple Module SumoCoverageProbe" alt="" coords="6,81,163,109"/>
-<area shape="rect" id="node3" href="rodas.environment.sumo.SumoPhysicalEnvironment.html" target="_parent" title="Compound Module SumoPhysicalEnvironment" alt="" coords="187,81,382,109"/>
-<area shape="rect" id="node4" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="407,81,578,109"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="603,81,822,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.coverage.SumoCoverage.html" target="_parent" title="Network SumoCoverage" alt="" coords="387,6,507,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
+<area shape="rect" id="node3" href="rodas.environment.sumo.SumoPhysicalEnvironment.html" target="_parent" title="Compound Module SumoPhysicalEnvironment" alt="" coords="250,81,445,109"/>
+<area shape="rect" id="node4" href="rodas.environment.sumo.SumoCoverageProbe.html" target="_parent" title="Simple Module SumoCoverageProbe" alt="" coords="469,81,626,109"/>
+<area shape="rect" id="node5" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="650,81,821,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">
@@ -137,6 +153,11 @@ Unresolved types are missing from the diagram.</p>
    <tr>
       <td>isNetwork</td>
       <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=795,205,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -161,7 +182,7 @@ Unresolved types are missing from the diagram.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -362,22 +383,32 @@ Unresolved types are missing from the diagram.</p>
 <span style="color: #a9a9a9; font-style: italic; ">// Probe the loss models directly, without generating interfering radio traffic.
 </span><span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoCoverage</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=795,205,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">sumoManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">physicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoPhysicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">probe</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoCoverageProbe</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">sumoManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,85&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">physicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoPhysicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=300,85&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,85&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">probe</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoCoverageProbe</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=700,85&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
 }
 </span></pre>
 File: <a href="showcases-wireless-itsg5-coverage-SumoCoverage.ned.html">showcases/wireless/itsg5/coverage/SumoCoverage.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

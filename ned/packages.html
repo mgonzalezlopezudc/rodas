@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>Packages</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -206,9 +206,8 @@ each outgoing path. Replication happens at the application layer.</p>
       <td><a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Configurable CAN and ISO-TP traffic generator and sink application supporting
-periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-and end-to-end deadline monitoring.</p>
+<p>Generates and receives CAN traffic. Use periodic sends to model a sensor or
+schedule individual frames for a specific event.</p>
 </td>
    </tr>
    <tr>
@@ -234,16 +233,14 @@ The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
       <td><a title="rodas.applications.canapp.J1939App" href="rodas.applications.canapp.J1939App.html">J1939App</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Single-frame Classical CAN traffic with a J1939 identifier. PDU1 PGNs
-require a zero low byte and use destinationAddress; PDU2 PGNs are global.</p>
+<p>Sends one Classical CAN frame per J1939 message using a 29-bit identifier.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.applications.canapp.UdsReadDataApp" href="rodas.applications.canapp.UdsReadDataApp.html">UdsReadDataApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>One ReadDataByIdentifier request or a fixed-value responder over ISO-TP.
-Use one application per node; rxCanId and txCanId describe opposite directions.</p>
+<p>Models one Unified Diagnostic Services (UDS) read over ISO-TP.</p>
 </td>
    </tr>
 </table>
@@ -259,7 +256,7 @@ Use one application per node; rxCanId and txCanId describe opposite directions.<
       <td><a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Host application for FlexRay passive bus and active star simulations.</p>
+<p>Drives one FlexRay controller from a host application.</p>
 </td>
    </tr>
 </table>
@@ -275,7 +272,8 @@ Use one application per node; rxCanId and txCanId describe opposite directions.<
       <td><a title="rodas.applications.flexray.measurement.FlexRayEventRecorder" href="rodas.applications.flexray.measurement.FlexRayEventRecorder.html">FlexRayEventRecorder</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Experiment-side recorder that captures FlexRay application, buffer, wire, and rejection events to TSV traces and a JSON manifest.</p>
+<p>Records the events needed to follow a FlexRay update from its application
+buffer to the wire and the receiving host.</p>
 </td>
    </tr>
 </table>
@@ -291,7 +289,8 @@ Use one application per node; rxCanId and txCanId describe opposite directions.<
       <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).</p>
+<p>Shares a station's position and motion in Cooperative Awareness Messages
+(CAMs) under ETSI TS 103 900 Release 2.</p>
 </td>
    </tr>
    <tr>
@@ -315,21 +314,26 @@ nearby stopped stations. This heuristic does not determine lane or cause.</p>
       <td><a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.</p>
+<p>Distributes warnings using Decentralized Environmental Notification Messages
+(DENMs) under ETSI TS 103 831 Release 2.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.applications.its.ItsG5ReplayEndpoint" href="rodas.applications.its.ItsG5ReplayEndpoint.html">ItsG5ReplayEndpoint</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Generates a fixed broadcast offered load over an ITS-G5 interface and records delivery.</p>
+<p>Replays a fixed stream of broadcasts directly above <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>. Use this
+endpoint to examine channel access and congestion control without
+GeoNetworking or BTP headers.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ETSI ITS facilities service for publishing and receiving MAPEM lane topologies.</p>
+<p>Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
+The map tells a vehicle which signal group controls a movement from an
+incoming lane to an outgoing lane.</p>
 </td>
    </tr>
    <tr>
@@ -346,7 +350,9 @@ layout, incompatible with ETSI VAM and CPM encodings.</p>
       <td><a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ETSI ITS facilities service for publishing and receiving SPATEM signal states.</p>
+<p>Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended
+Message (SPATEM). A vehicle uses the lane connections in a matching map from
+<a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a> to find the signal group for its turn.</p>
 </td>
    </tr>
 </table>
@@ -392,7 +398,8 @@ can be cut short. The existing program supplies all clearance times.</p>
       <td><a title="rodas.applications.its.sumo.DenmHazardResponseApp" href="rodas.applications.its.sumo.DenmHazardResponseApp.html">DenmHazardResponseApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Vehicle-side closed-loop responder connecting <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a> hazards to <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a>.</p>
+<p>Requests a lower speed in SUMO when a vehicle receives a hazard warning from
+<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>.</p>
 </td>
    </tr>
    <tr>
@@ -411,7 +418,7 @@ CAMs. Missing or stale reports leave the ordinary congestion rule in place.</p>
       <td><a title="rodas.applications.its.sumo.IntersectionObservationApp" href="rodas.applications.its.sumo.IntersectionObservationApp.html">IntersectionObservationApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Vehicle-side observer correlating received MAPEM topologies and SPATEM states.</p>
+<p>Looks up the traffic signal that controls a vehicle's intended movement.</p>
 </td>
    </tr>
    <tr>
@@ -434,10 +441,7 @@ CAMs. Missing or stale reports leave the ordinary congestion rule in place.</p>
       <td><a title="rodas.applications.someip.SomeIpApp" href="rodas.applications.someip.SomeIpApp.html">SomeIpApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>One SOME/IP 1.0 service instance, directed or multicast discovery and a 32-bit echo method
-over IPv4 UDP. A client selects the first matching provider, calls the advertised
-endpoint once per availability period and repeats discovery after expiration. Only one
-call can be outstanding. The provider can suppress replies to model failure.</p>
+<p>Discovers a SOME/IP service and calls a 32-bit echo method over UDP and IPv4.</p>
 </td>
    </tr>
 </table>
@@ -460,14 +464,17 @@ call can be outstanding. The provider can suppress replies to model failure.</p>
       <td><a title="rodas.applications.sumo.SumoSignalAdvisoryReceiver" href="rodas.applications.sumo.SumoSignalAdvisoryReceiver.html">SumoSignalAdvisoryReceiver</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Vehicle UDP sink application that acts on <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for an upcoming green phase.</p>
+<p>Checks whether a vehicle could reach the stop line before the current green
+phase ends. Enable <tt>observeVehicleLanes</tt> and <tt>observeTrafficLightTiming</tt> on
+<a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.applications.sumo.SumoSignalAdvisorySender" href="rodas.applications.sumo.SumoSignalAdvisorySender.html">SumoSignalAdvisorySender</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Roadside UDP application that periodically broadcasts <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for one traffic light.</p>
+<p>Broadcasts the state and next scheduled change of one SUMO traffic light over
+UDP.</p>
 </td>
    </tr>
 </table>
@@ -492,7 +499,9 @@ obstacle loss models. Use a deterministic distance model such as
       <td><a title="rodas.environment.sumo.SumoPhysicalEnvironment" href="rodas.environment.sumo.SumoPhysicalEnvironment.html">SumoPhysicalEnvironment</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Extends <a class="externaltype" title="inet.environment.common.PhysicalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.environment.common.PhysicalEnvironment.html">PhysicalEnvironment</a> with dynamic vehicle obstacles from the active SUMO snapshot.</p>
+<p>Makes moving vehicles available to radio propagation models as obstacles. A
+vehicle can obstruct a path even when it carries no radio and the simulation
+runs without a graphical display.</p>
 </td>
    </tr>
 </table>
@@ -741,8 +750,7 @@ CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
       <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>CAN network interface composing optional traffic conditioners, a CAN-ID
-priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
+<p>Connects a node's applications to one CAN bus.</p>
 </td>
    </tr>
 </table>
@@ -758,7 +766,7 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
       <td><a title="rodas.linklayer.can.common.CanLatestValueQueue" href="rodas.linklayer.can.common.CanLatestValueQueue.html">CanLatestValueQueue</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Latest-value overwrite CAN transmit queue modeling bounded ECU mailbox slots.</p>
+<p>Keeps the newest waiting CAN frame for each arbitration key.</p>
 </td>
    </tr>
 </table>
@@ -797,8 +805,8 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
       <td><a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>CAN MAC controller implementing ISO 11898-1:2024 CSMA/CR arbitration,
-retransmission, hardware acceptance filtering, and fault confinement.</p>
+<p>Controls when one CAN interface can transmit and which frames reach its
+applications.</p>
 </td>
    </tr>
 </table>
@@ -814,14 +822,15 @@ retransmission, hardware acceptance filtering, and fault confinement.</p>
       <td><a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and per-channel transmit schedule.</p>
+<p>Reads the XML schedule shared by a group of FlexRay nodes.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.</p>
+<p>Runs the FlexRay schedule for one node and controls one or two <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>
+modules.</p>
 </td>
    </tr>
    <tr>
@@ -860,7 +869,10 @@ retransmission, hardware acceptance filtering, and fault confinement.</p>
       <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.</p>
+<p>Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band
+(ETSI EN 303 797 V2.1.1). Stations exchange frames directly without
+associating with an access point. Use a scalar medium such as
+<a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html">Ieee80211ScalarRadioMedium</a>.</p>
 </td>
    </tr>
 </table>
@@ -876,7 +888,8 @@ retransmission, hardware acceptance filtering, and fault confinement.</p>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.</p>
+<p>Decides when the station can start another exchange under decentralized
+congestion control (DCC).</p>
 </td>
    </tr>
    <tr>
@@ -891,42 +904,45 @@ Stock HCF does not expose a complete exchange for airtime reservation.</p>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Llc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html">ItsG5Llc</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.</p>
+<p>Chooses the link header for an ITS-G5 profile 2 packet.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">ItsG5LocalBusyRatio</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.</p>
+<p>Measures the fraction of each 100 ms window occupied by qualifying incoming
+signals for ITS-G5 profile 1 (ETSI EN 303 797).</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Mac" href="rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html">ItsG5Mac</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.</p>
+<p>Delivers one copy of a repeated legacy frame on ITS-G5 profile 2.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">ItsG5RadioEnvironmentMeasurement</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.</p>
+<p>Measures channel use for an ITS-G5 profile 2 station (IEEE 802.11-2024,
+6.5.27 and 31.6).</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection" href="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html">ItsG5RateSelection</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Rate selection module for ITS-G5 profile 2 supporting legacy 10 MHz and NGV modes.</p>
+<p>Chooses a transmission mode for ITS-G5 profile 2.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Tx" href="rodas.linklayer.ieee80211.itsg5.ItsG5Tx.html">ItsG5Tx</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ITS-G5 profile-2 frame transmitter with non-NGV duration signaling and repetitions.</p>
+<p>Sends profile 2 data and optional repetitions for legacy receivers (IEEE
+802.11-2024, 31.2 and 32.2.5.2).</p>
 </td>
    </tr>
 </table>
@@ -941,7 +957,10 @@ Stock HCF does not expose a complete exchange for airtime reservation.</p>
    <tr>
       <td><a title="rodas.linklayer.ieee80211.mac.contract.IQosRateSelection" href="rodas.linklayer.ieee80211.mac.contract.IQosRateSelection.html">IQosRateSelection</a></td>
       <td><i>module&nbsp;interface</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Names the quality-of-service (QoS) rate selection interface in the
+RODAS NED package. This declaration has no parameters or gates.</p>
+</td>
    </tr>
 </table>
 <span id="rodas_linklayer_ieee80211_mgmt"> </span>
@@ -956,7 +975,8 @@ Stock HCF does not expose a complete exchange for airtime reservation.</p>
       <td><a title="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb" href="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb.html">Ieee80211MgmtOcb</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>IEEE 802.11 management module for operation outside the context of a BSS (OCB).</p>
+<p>Allows direct data exchange on a common channel without scanning for an
+access point or associating with one.</p>
 </td>
    </tr>
 </table>
@@ -972,19 +992,15 @@ Stock HCF does not expose a complete exchange for airtime reservation.</p>
       <td><a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Single-master LIN bus with cyclic schedules. Without a schedule XML
-document it uses frameIds and dataLengths with equal slot durations.
-Connect each port directly to a <a title="rodas.linklayer.lin.LinNode" href="rodas.linklayer.lin.LinNode.html">LinNode</a>. The bus owns wire timing. It
-delivers each header to every node and broadcasts the completed frame
-after its response bytes have occupied the wire.</p>
+<p>Polls the nodes on a Local Interconnect Network (LIN) and controls timing on
+the shared wire.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.linklayer.lin.LinNode" href="rodas.linklayer.lin.LinNode.html">LinNode</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>LIN responder with one optional unconditional frame, an optional
-event identifier and a subscription to all valid frames on its <a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a>.</p>
+<p>Publishes a value or monitors traffic on a <a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a>.</p>
 </td>
    </tr>
 </table>
@@ -1000,21 +1016,22 @@ event identifier and a subscription to all valid frames on its <a title="rodas.l
       <td><a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Mobility model that tracks the pose and kinematics of a bound SUMO vehicle.</p>
+<p>Tracks one named SUMO vehicle in OMNeT++.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.mobility.sumo.SumoPedestrianMobility" href="rodas.mobility.sumo.SumoPedestrianMobility.html">SumoPedestrianMobility</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Mobility model that tracks the pose and velocity of a bound SUMO pedestrian.</p>
+<p>Tracks one named pedestrian in SUMO. Enable <tt>observePedestrians</tt> on
+<a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.</p>
+<p>Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.</p>
 </td>
    </tr>
 </table>
@@ -1030,14 +1047,15 @@ event identifier and a subscription to all valid frames on its <a title="rodas.l
       <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.</p>
+<p>Routes unsigned packets by geographic position on a single ITS-G5 interface
+(ETSI TS 103 836-4-1).</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Shares the node's geographic position, kinematics, and ITS time origin.</p>
+<p>Gives the router and message services a common position and time reference.</p>
 </td>
    </tr>
 </table>
@@ -1053,8 +1071,7 @@ event identifier and a subscription to all valid frames on its <a title="rodas.l
       <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">CanNode</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Lightweight CAN ECU network node combining applications, optional ISO-TP
-transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
+<p>Models an electronic control unit (ECU) with one or more CAN interfaces.</p>
 </td>
    </tr>
 </table>
@@ -1070,7 +1087,7 @@ transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
       <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message dispatcher, host application, and FlexRay interface.</p>
+<p>Models one electronic control unit (ECU) on a FlexRay network.</p>
 </td>
    </tr>
 </table>
@@ -1086,7 +1103,9 @@ transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
       <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+<p>Models an ITS-G5 station on one radio channel. Use the default passenger car
+(station type 5) or set <tt>roadsideUnit = true</tt> for a stationary roadside unit
+(type 15). These stations exchange unsigned messages.</p>
 </td>
    </tr>
 </table>
@@ -1102,7 +1121,7 @@ transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
       <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">SumoNodeManager</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.</p>
+<p>Adds and removes network hosts as road users enter and leave SUMO.</p>
 </td>
    </tr>
 </table>
@@ -1118,16 +1137,15 @@ transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
       <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR
-priority arbitration, wired-AND ACK aggregation, and Error/Overload frame
-superposition without per-bit simulation events.</p>
+<p>Arbitrates simultaneous transmissions and delivers frames to the CAN
+transceivers on a shared bus.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>CAN physical-layer transceiver bridging <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+<p>Converts between <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> requests and signals on the shared <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
 </td>
    </tr>
    <tr>
@@ -1157,21 +1175,22 @@ superposition without per-bit simulation events.</p>
       <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">FlexRayActiveStar</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.</p>
+<p>Connects the branches of one FlexRay channel. Unlike a passive wire, the star
+selects incoming activity and can isolate a branch.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.physicallayer.wired.flexray.FlexRayFaultLink" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html">FlexRayFaultLink</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Two-port wired FlexRay link fault injector extending <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a> with scripted outages and single-bit frame corruption.</p>
+<p>Injects an outage or a single corrupted bit on a FlexRay path.</p>
 </td>
    </tr>
    <tr>
       <td><a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Digital 10 Mbit/s physical layer for one FlexRay channel driven by the node's local oscillator.</p>
+<p>Sends and receives digital signals on one 10 Mbit/s FlexRay channel.</p>
 </td>
    </tr>
    <tr>
@@ -1193,7 +1212,12 @@ superposition without per-bit simulation events.</p>
    <tr>
       <td><a title="rodas.physicallayer.wireless.ieee80211.ItsG5ScalarTransmitterAnalogModel" href="rodas.physicallayer.wireless.ieee80211.ItsG5ScalarTransmitterAnalogModel.html">ItsG5ScalarTransmitterAnalogModel</a></td>
       <td><i>compound&nbsp;module</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Gives every ITS-G5 transmission a bandwidth of 10 MHz in the scalar
+radio model. Stock INET 4.8 can report 20 MHz for an OFDM mode with
+10 MHz spacing. This module keeps the simulated signal on the channel
+width used by <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>.</p>
+</td>
    </tr>
 </table>
 <span id="rodas_showcases_can_arbitration"> </span>
@@ -1703,7 +1727,7 @@ right angles and follow SUMO's regular traffic-light model.</p>
       <td><a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ETSI Basic Transport Protocol (BTP-A and BTP-B) over one <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> router.</p>
+<p>Routes messages between ITS services and <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> by destination port.</p>
 </td>
    </tr>
 </table>
@@ -1719,8 +1743,8 @@ right angles and follow SUMO's regular traffic-light model.</p>
       <td><a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
-reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.</p>
+<p>Carries application messages across one or more CAN frames using ISO
+15765-2:2024 (ISO-TP).</p>
 </td>
    </tr>
 </table>
@@ -1771,7 +1795,7 @@ each tree. A newly constructed packet at a gateway starts a different tree.</p>
       <td><a title="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html">AutomotiveBusCanvasVisualizer</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Passive display of bus events emitted by the selected part of the network.</p>
+<p>Displays activity on a CAN, LIN or FlexRay bus in Qtenv.</p>
 </td>
    </tr>
    <tr>
@@ -1821,12 +1845,20 @@ per directed pair is drawn. Counters include all matched deliveries.</p>
    <tr>
       <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">AutomotiveIntegratedCanvasVisualizer</a></td>
       <td><i>compound&nbsp;module</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Adds optional automotive displays to the INET canvas. Set the <tt>typename</tt>
+of a submodule to display packet deliveries, bus activity or the stages
+of a brake command. An empty type leaves that display out of the network.</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html">AutomotiveIntegratedMultiCanvasVisualizer</a></td>
       <td><i>compound&nbsp;module</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Combines several automotive displays on the INET canvas. For example,
+set <tt>numAutomotiveBusVisualizers</tt> to two and select a different bus
+and module filter on each instance to follow a gateway transfer.</p>
+</td>
    </tr>
 </table>
 <span id="rodas_visualizer_canvas_sumo"> </span>
@@ -1864,7 +1896,7 @@ per directed pair is drawn. Counters include all matched deliveries.</p>
       <td><a title="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html">SumoTrafficLightCanvasVisualizer</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.</p>
+<p>Shows which movements a traffic signal permits in the current SUMO step.</p>
 </td>
    </tr>
 </table>
@@ -1880,7 +1912,9 @@ per directed pair is drawn. Counters include all matched deliveries.</p>
       <td><a title="rodas.visualizer.common.PacketExchangeVisualizer" href="rodas.visualizer.common.PacketExchangeVisualizer.html">PacketExchangeVisualizer</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Canvas-only exchange display, usable when the canvas feature is optional.</p>
+<p>Places a packet exchange display on the canvas when a compatible
+visualizer is available. The subject selects the modules to observe.
+The target selects the canvas on which to draw the exchanges.</p>
 </td>
    </tr>
 </table>
@@ -1909,7 +1943,11 @@ per directed pair is drawn. Counters include all matched deliveries.</p>
    <tr>
       <td><a title="rodas.visualizer.contract.IPacketExchangeVisualizer" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html">IPacketExchangeVisualizer</a></td>
       <td><i>module&nbsp;interface</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Interface for displays that connect a sending module to the modules
+that received its packet. The selected signals determine which protocol
+layer the display observes.</p>
+</td>
    </tr>
 </table>
 <span id="rodas_visualizer_osg_sumo"> </span>
@@ -1952,14 +1990,14 @@ per directed pair is drawn. Counters include all matched deliveries.</p>
    </tr>
 </table>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

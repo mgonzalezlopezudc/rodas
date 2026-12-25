@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>UdsReadDataApp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,15 +67,21 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>One ReadDataByIdentifier request or a fixed-value responder over ISO-TP.
-Use one application per node; rxCanId and txCanId describe opposite directions.</p>
-<img src="rodas.applications.canapp.UdsReadDataApp-type.png" width="164" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Models one Unified Diagnostic Services (UDS) read over ISO-TP.</p>
+<p>The client sends a ReadDataByIdentifier request (service 0x22) at
+<tt>requestTime</tt>. A server with the same <tt>dataIdentifier</tt> replies with
+one configured byte. An unknown identifier produces a negative response.
+For example, <tt>22 12 34</tt> requests identifier 0x1234.</p>
+<p>Use one instance per node. Set the client's <tt>txCanId</tt> to the server's
+<tt>rxCanId</tt> and reverse the pairing for the reply.</p>
+<p><b>See also:</b> <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>, <a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">CanNode</a></p>
+<img src="../_static/ned/rodas.applications.canapp.UdsReadDataApp-type.png" width="164" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.canapp.UdsReadDataApp.html" title="" alt="" coords="0,35,164,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.canapp.UdsReadDataApp-inheritance.png" width="146" height="114" usemap="#rodas.applications.canapp.UdsReadDataApp-inheritance"/>
+<img src="../_static/ned/rodas.applications.canapp.UdsReadDataApp-inheritance.png" width="146" height="114" usemap="#rodas.applications.canapp.UdsReadDataApp-inheritance"/>
 <map id="rodas.applications.canapp.UdsReadDataApp-inheritance" name="rodas.applications.canapp.UdsReadDataApp-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.canapp.UdsReadDataApp.html" target="_parent" title="Simple Module UdsReadDataApp" alt="" coords="6,81,141,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="37,6,109,33"/>
@@ -187,8 +193,19 @@ Unresolved types are missing from the diagram.</p>
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
-<span style="color: #a9a9a9; font-style: italic; ">// One ReadDataByIdentifier request or a fixed-value responder over ISO-TP.
-// Use one application per node; rxCanId and txCanId describe opposite directions.
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Models one Unified Diagnostic Services (UDS) read over ISO-TP.
+//
+// The client sends a ReadDataByIdentifier request (service 0x22) at
+// `requestTime`. A server with the same `dataIdentifier` replies with
+// one configured byte. An unknown identifier produces a negative response.
+// For example, `22 12 34` requests identifier 0x1234.
+//
+// Use one instance per node. Set the client's `txCanId` to the server's
+// `rxCanId` and reverse the pairing for the reply.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~IsoTp, ~CanNode
+//
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">UdsReadDataApp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IApp</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
@@ -208,14 +225,14 @@ Unresolved types are missing from the diagram.</p>
 }
 </span></pre>
 File: <a href="src-rodas-applications-canapp-UdsReadDataApp.ned.html">src/rodas/applications/canapp/UdsReadDataApp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

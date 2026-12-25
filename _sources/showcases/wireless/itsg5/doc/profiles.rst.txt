@@ -1,14 +1,17 @@
 Access profiles on a shared channel
 ===================================
 
-The same four-station road scenario runs with live CAMs, a roadside
-DENM, and GeoNetworking congestion reporting. The access layer can send
-legacy 10 MHz OFDM or 10 MHz NGV (next-generation vehicular) frames.
-The mixed run compares a profile 2 station using the backward-compatible
-``NON_NGV_10`` format with one using native NGV. Profile 2 selects the
-format when each GeoNetworking packet enters the LLC, including relay
-output. All stations use the same channel and operate outside the context
-of a basic service set (OCB).
+Start with ``Mixed`` and ``MixedNgv``. The last receiver uses an older
+radio in both cases. Change only the format the other stations use for
+GeoNetworking packets and check whether that receiver can still decode
+position reports (CAMs) and road warnings (DENMs).
+
+Profile 1 uses legacy 10 MHz OFDM. Profile 2 also supports next-generation
+vehicular (NGV) frames. On a profile 2 station, ``ItsG5Llc`` chooses how
+to identify the enclosed protocol and ``ItsG5RateSelection`` selects the
+radio mode. The compatibility setting ``legacyGeoNetworking`` pairs the
+older LLC/SNAP header with ``NON_NGV_10``. Native NGV uses an EtherType
+directly (EPD). The choice also applies to forwarded packets.
 
 .. figure:: figures/road-topology.png
    :align: center
@@ -20,10 +23,10 @@ of a basic service set (OCB).
 .. code-block:: sh
 
    for config in Profile1 Profile2 Mixed MixedNgv; do
-       rodas --debug -u Cmdenv -c "$config" -r 0
+       rodas --release -u Cmdenv -c "$config" -r 0
    done
 
-The table gives facilities-layer notifications at the final ``receiver``
+The table counts application deliveries at the final ``receiver``
 for the four-second runs at seed set 0.
 
 .. figure:: media/profile-delivery.png
@@ -67,7 +70,10 @@ for the four-second runs at seed set 0.
      - 0
      - 0
 
-Run the following command to compare the decoded deliveries. The
+Both uniform networks deliver three CAMs and one warning to the final
+station. In the mixed network, compatibility mode restores those counts.
+Sharing the channel alone is insufficient. Verify this at the receiver
+with the command below. The
 ``datarateSelected:vector`` result under ``vehicle.wlan.mac.hcf`` also
 shows the selected data rates. Legacy and ``NON_NGV_10`` transmissions
 use 6 Mb/s here, while native NGV uses 6.5 Mb/s.

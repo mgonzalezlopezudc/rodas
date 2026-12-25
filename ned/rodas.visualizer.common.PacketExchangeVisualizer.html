@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>PacketExchangeVisualizer</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,24 +67,31 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 
-<p>Canvas-only exchange display, usable when the canvas feature is optional.</p>
-<img src="rodas.visualizer.common.PacketExchangeVisualizer-type.png" width="220" height="127" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Places a packet exchange display on the canvas when a compatible
+visualizer is available. The subject selects the modules to observe.
+The target selects the canvas on which to draw the exchanges.</p>
+<p><b>See also:</b> <a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">PacketExchangeCanvasVisualizer</a></p>
+<img src="../_static/ned/rodas.visualizer.common.PacketExchangeVisualizer-type.png" width="302" height="244" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" title="canvasVisualizer : like IPacketExchangeVisualizer
+
+IPacketExchangeVisualizer: Interface for displays that connect a sending module to the modules that received its packet.
 
 Source:
 canvasVisualizer: &lt;default(firstAvailableOrEmpty(&quot;PacketExchangeCanvasVisualizer&quot;))&gt; like IPacketExchangeVisualizer if typename != &quot;&quot; {
     visualizationTargetModule = default(absPath(parent.visualizationTargetModule));
     visualizationSubjectModule = default(absPath(parent.visualizationSubjectM..." alt="canvasVisualizer : like IPacketExchangeVisualizer
 
+IPacketExchangeVisualizer: Interface for displays that connect a sending module to the modules that received its packet.
+
 Source:
 canvasVisualizer: &lt;default(firstAvailableOrEmpty(&quot;PacketExchangeCanvasVisualizer&quot;))&gt; like IPacketExchangeVisualizer if typename != &quot;&quot; {
     visualizationTargetModule = default(absPath(parent.visualizationTargetModule));
-    visualizationSubjectModule = default(absPath(parent.visualizationSubjectM..." coords="-24,54,88,115">
+    visualizationSubjectModule = default(absPath(parent.visualizationSubjectM..." coords="95,104,207,169">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.visualizer.common.PacketExchangeVisualizer-usage.png" width="205" height="114" usemap="#rodas.visualizer.common.PacketExchangeVisualizer-usage"/>
+<img src="../_static/ned/rodas.visualizer.common.PacketExchangeVisualizer-usage.png" width="205" height="114" usemap="#rodas.visualizer.common.PacketExchangeVisualizer-usage"/>
 <map id="rodas.visualizer.common.PacketExchangeVisualizer-usage" name="rodas.visualizer.common.PacketExchangeVisualizer-usage">
 <area shape="rect" id="node1" href="rodas.visualizer.common.PacketExchangeVisualizer.html" target="_parent" title="Compound Module PacketExchangeVisualizer" alt="" coords="8,6,198,33"/>
 <area shape="rect" id="node2" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="6,81,200,109"/>
@@ -92,7 +99,7 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.visualizer.common.PacketExchangeVisualizer-inheritance.png" width="205" height="114" usemap="#rodas.visualizer.common.PacketExchangeVisualizer-inheritance"/>
+<img src="../_static/ned/rodas.visualizer.common.PacketExchangeVisualizer-inheritance.png" width="205" height="114" usemap="#rodas.visualizer.common.PacketExchangeVisualizer-inheritance"/>
 <map id="rodas.visualizer.common.PacketExchangeVisualizer-inheritance" name="rodas.visualizer.common.PacketExchangeVisualizer-inheritance">
 <area shape="rect" id="node1" href="rodas.visualizer.common.PacketExchangeVisualizer.html" target="_parent" title="Compound Module PacketExchangeVisualizer" alt="" coords="8,81,198,109"/>
 <area shape="rect" id="node2" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="6,6,200,33"/>
@@ -127,7 +134,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=block/app</td>
+      <td>bgb=300,200,#f4f7fa,#b8c5d0,1;i=block/app</td>
       <td></td>
    </tr>
 </table>
@@ -154,29 +161,36 @@ Unresolved types are missing from the diagram.</p>
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
-<span style="color: #a9a9a9; font-style: italic; ">// Canvas-only exchange display, usable when the canvas feature is optional.
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Places a packet exchange display on the canvas when a compatible
+// visualizer is available. The subject selects the modules to observe.
+// The target selects the canvas on which to draw the exchanges.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~PacketExchangeCanvasVisualizer
+//
 </span><span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">PacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=300,200,#f4f7fa,#b8c5d0,1;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">canvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">firstAvailableOrEmpty</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;PacketExchangeCanvasVisualizer&quot;</span><span style="color: #1a1a1a; font-style: italic; ">))&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; ">));
             </span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; ">));
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=150,85&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="src-rodas-visualizer-common-PacketExchangeVisualizer.ned.html">src/rodas/visualizer/common/PacketExchangeVisualizer.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

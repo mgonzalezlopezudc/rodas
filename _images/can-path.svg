@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 238" role="img" aria-labelledby="title">
+<title id="title">CAN arbitration and receiver filtering</title>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435a73"/></marker>
+</defs>
+<style>
+  text { font: 16px "DejaVu Sans", sans-serif; text-anchor: middle; fill: #223b55 }
+  .name { font-weight: bold; font-size: 17px }
+  .note { font-size: 15px }
+  .wire { fill: none; stroke: #435a73; stroke-width: 2; marker-end: url(#arrow) }
+</style>
+<rect width="840" height="238" rx="14" fill="#f7fafc"/>
+<path class="wire" d="M226 59H265V105H304"/>
+<path class="wire" d="M226 179H265V133H304"/>
+<path class="wire" d="M519 105H558V59H596"/>
+<path class="wire" d="M519 133H558V179H596"/>
+<rect x="17" y="23" width="208" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="121" y="54">Brake queue</text>
+<text x="121" y="78">0x080 ready</text>
+<rect x="17" y="143" width="208" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="121" y="174">Powertrain queue</text>
+<text x="121" y="198">0x100 ready</text>
+<rect x="306" y="83" width="212" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="412" y="114">CanBus</text>
+<text x="412" y="138">0x080 wins</text>
+<rect x="598" y="23" width="222" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="709" y="54">Monitor</text>
+<text x="709" y="78">Accepts 0x080</text>
+<rect x="598" y="143" width="222" height="72" rx="9" stroke="#b44b20" stroke-width="1.5" fill="#ffebdb"/>
+<text class="name" x="709" y="174">Other controller</text>
+<text x="709" y="198">Filters out 0x080</text>
+<text class="note" x="410" y="190">0x100 waits for the</text>
+<text class="note" x="410" y="210">next round</text>
+</svg>

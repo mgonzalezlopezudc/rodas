@@ -49,7 +49,7 @@ plt.rcParams.update({
 def get_scalar(cfg, module, name):
     df = results.read_result_files(str(RESULTS / f"{cfg}-#0.sca"))
     sc = df[(df["type"] == "scalar") & (df["module"] == module) & (df["name"] == name)]
-    return float(sc["value"].iloc[0]) if len(sc) else 0.0
+    return float(sc["value"].item())
 
 
 def plot_rtr_oneshot():
@@ -61,18 +61,17 @@ def plot_rtr_oneshot():
     rtr_data = get_scalar("RtrOnDemandPolling", "CanRtrOneShotShowcase.sensorEcu.can[0].mac", "packetSentToLower:count")
     rtr_req = rtr_bus - rtr_data
 
-    x1 = np.arange(2)
-    b_req = ax1.bar(0, rtr_req, width=0.45, color="#386cb0", label="RTR request frames (0 B)")
-    b_dat = ax1.bar(0, rtr_data, bottom=rtr_req, width=0.45, color="#1b9e77", label="Data reply / stream frames (8 B)")
-    b_per = ax1.bar(1, per_bus, width=0.45, color="#1b9e77")
+    ax1.bar(0, rtr_req, width=0.45, color="#386cb0", label="RTR request frames (0 B)")
+    ax1.bar(0, rtr_data, bottom=rtr_req, width=0.45, color="#1b9e77", label="Data reply / stream frames (8 B)")
+    ax1.bar(1, per_bus, width=0.45, color="#1b9e77")
 
-    ax1.set_xticks(x1)
+    ax1.set_xticks([0, 1])
     ax1.set_xticklabels(["RTR On-Demand Polling\n(every 10 ms)", "Periodic Streaming\n(every 1 ms)"])
-    ax1.set_ylabel("Total Bus Frames (in 0.1 s)")
+    ax1.set_ylabel("Completed frames in 0.1 s")
     ax1.set_title("On-Demand RTR Polling vs. Periodic Streaming")
     ax1.set_ylim(0, 118)
     ax1.legend(loc="upper left")
-    ax1.annotate(f"{int(rtr_bus)} frames\n(9 RTR + 9 Data)\n−81.8% load", xy=(0, rtr_bus),
+    ax1.annotate(f"{int(rtr_bus)} frames\n({int(rtr_req)} requests + {int(rtr_data)} replies)", xy=(0, rtr_bus),
                  xytext=(0, 4), textcoords="offset points", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
     ax1.annotate(f"{int(per_bus)} frames", xy=(1, per_bus),
                  xytext=(0, 4), textcoords="offset points", ha="center", va="bottom", fontsize=8.5, fontweight="bold")

@@ -31,38 +31,38 @@ network ItsG5Road
         coordinateSystem: SimpleGeographicCoordinateSystem {
             sceneLatitude = 42deg;
             sceneLongitude = -8deg;
-            @display("p=692,338;is=vs");
+            @display("p=705,335;is=vs");
         }
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=508,338;is=vs");
+            @display("p=515,335;is=vs");
         }
         roadside: ItsStation {
             stationId = 100;
             roadsideUnit = true;
-            @display("i=automotive/realistic/roadside");
+            @display("p=83,230;i=automotive/realistic/roadside");
         }
         relay: ItsStation {
             stationId = 200;
-            @display("i=automotive/realistic/vehicle,#20807e,46");
+            @display("p=293,230;i=automotive/realistic/vehicle,#20807e,46");
         }
         vehicle: ItsStation {
             stationId = 300;
-            @display("i=automotive/realistic/vehicle,#e53935,65");
+            @display("p=503,230;i=automotive/realistic/vehicle,#e53935,65");
         }
         receiver: ItsStation {
             stationId = 400;
-            @display("i=automotive/realistic/vehicle");
+            @display("p=713,230;i=automotive/realistic/vehicle");
         }
         sceneVisualizer: SceneCanvasVisualizer {
             viewScale = "3.5 3.5";
             viewTranslation = "83 -110";
             animationSpeed = default(0.25);
-            @display("p=508,385;is=vs");
+            @display("p=515,389;is=vs");
         }
         exchangeVisualizer: ItsPacketExchangeCanvasVisualizer {
             panelPosition = "20 329";
             displayDelays = default(true);
-            @display("p=692,385;is=vs");
+            @display("p=705,389;is=vs");
         }
 }
 
@@ -70,6 +70,6 @@ network ItsG5CamLoad extends ItsG5Road
 {
     submodules:
         background: ItsG5LoadStation {
-            @display("i=automotive/realistic/vehicle,#20807e,65;is=vs");
+            @display("p=625,230;i=automotive/realistic/vehicle,#20807e,65;is=vs");
         }
 }

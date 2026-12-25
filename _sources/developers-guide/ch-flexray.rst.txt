@@ -3,129 +3,100 @@
 FlexRay Architecture
 ====================
 
-This chapter documents the C++ design of RODAS's FlexRay v3.0.1 digital model:
-module decomposition, the Protocol Operation Control (POC) state machine,
-clock synchronization, event priority ordering, message/tag contracts, and
-extension points. For theoretical foundations (hybrid TDMA/FTDMA cycles,
-active-star fault containment, and Fault-Tolerant Midpoint clock
-synchronization) and user-level cluster setup, see
-:doc:`/users-guide/ch-flexray`.
+.. figure:: figures/openings/dev-slot-boundary.svg
+   :alt: At slot start the controller selects sample 41. The host writes 42 before transmission starts, but the outgoing frame still carries 41.
+   :align: center
+   :width: 100%
+
+Why can a host write a value before the first bit goes out and still
+miss the slot? The controller takes the value from its buffer **at the
+start of the static slot**. Transmission begins later, at the action
+point. Follow those events separately when debugging a delay.
+:doc:`/users-guide/ch-flexray` introduces the schedule and cluster setup.
 
 .. _dg:sec:flexray:design-rationale:
 
-Design Rationale: Clock Grids, ``txUpdate``, and Scheduling Priorities
-----------------------------------------------------------------------
+Three timing decisions
+----------------------
 
-Implementing FlexRay faithfully in a discrete-event simulator poses three
-classic modeling hazards that directly shaped RODAS's architecture:
-
-1. **Drifting local clocks vs. global macroticks**: Each :ned:`FlexRayNode`
-   runs on its own :ned:`OscillatorBasedClock` (``25ns`` nominal microtick,
-   optional ppm drift). :cpp:`FlexRayClockCorrection` cannot wait until the
-   very end of a cycle to dump a large rate correction without distorting
-   mid-cycle slot lengths — so it spreads the integer rate correction smoothly
-   across every macrotick of the cycle using **Bresenham accumulation**
-   (:fun:`elapsedMicroticks()`), while applying odd-cycle offset correction
-   linearly inside the NIT.
-2. **Dynamic transmission shortening (DTS) on the wire**: FlexRay dynamic
-   frames end with a variable-length Dynamic Trailing Sequence, and collisions
-   or active-star cutoffs can truncate an in-flight signal. :cpp:`FlexRayPhy`,
-   :cpp:`FlexRayActiveStar`, and :cpp:`FlexRayFaultLink` therefore enable
-   OMNeT++'s ``cDatarateChannel::MULTI`` with ``setTxUpdateSupport(true)``,
-   propagating mid-frame truncation updates cleanly across multi-hop taps and
-   stars.
-3. **Zero-time event tie-breaking**: When a frame finishes arriving at the
-   *exact same* nanosecond as a static slot boundary timer, processing the slot
-   boundary first would falsely treat a valid frame as missing! Assigning
-   strictly ordered OMNeT++ scheduling priorities (``-20`` for wire signals up
-   to ``+10`` for MAC boundaries) guarantees physical causality at every
-   simultaneous timestamp.
+* **Local clocks.** A microtick is one tick of a node's oscillator.
+  The schedule uses larger units called macroticks. Two clocks with
+  different drift can reach the same macrotick at different simulation
+  times. :fun:`elapsedMicroticks()` distributes the rate correction
+  across the cycle using integer arithmetic.
+* **Changing a transmission in progress.** A dynamic frame can end
+  with a variable-length Dynamic Trailing Sequence (DTS). A collision
+  or a disconnected branch can also cut a signal short. The PHY, star
+  and fault link propagate transmission updates (``txUpdate``) so the
+  receiver can revise the end of a signal already in flight.
+* **Tied events.** An arrival and the receiver's slot boundary can fall
+  at the same simulation time. OMNeT++ scheduling priorities let the
+  controller see the arrival before it evaluates the slot.
 
 .. _dg:sec:flexray:overview:
 
-Class and Module Architecture
------------------------------
+Find the component that owns the state
+--------------------------------------
 
-All FlexRay C++ classes live in ``namespace inet::flexray`` across
-``src/rodas/linklayer/flexray/``, ``src/rodas/physicallayer/wired/flexray/``,
-and ``src/rodas/applications/flexray/``.
+Start in ``src/rodas/linklayer/flexray/`` for the schedule and controller,
+``src/rodas/physicallayer/wired/flexray/`` for the wire, and
+``src/rodas/applications/flexray/`` for host behavior.
 
 .. figure:: figures/dev_flexray_architecture.svg
    :align: center
    :width: 100%
+   :alt: One local clock serves a FlexRay controller and separate physical layers for channels A and B.
 
-   C++ components, clock bindings, dual-channel PHYs, active stars, and
-   strictly ordered scheduling priorities (−20 wire → +10 MAC) in RODAS's
-   FlexRay model.
+   A controller uses a local clock and separate physical interfaces for
+   channels A and B. A star can isolate a branch of one channel.
 
-Key classes and responsibilities:
-
-- :cpp:`FlexRayClusterConfiguration`: parses and validates the shared XML
-  ``<cluster>`` schedule at ``INITSTAGE_LOCAL``, exposing immutable cluster
-  globals, per-node parameters, and transmit slot descriptors.
-- :cpp:`FlexRayController` (deriving from :cpp:`OperationalBase`): split
-  across five implementation units covering lifecycle/static scheduling
-  (``FlexRayController.cc``), dynamic minislots
-  (``FlexRayControllerDynamic.cc``), wakeup (``FlexRayControllerWakeup.cc``),
-  TT-D startup (``FlexRayControllerStartup.cc``), and clock sync
-  (``FlexRayControllerSync.cc``). Owns per-slot transmit buffers, per-channel
-  dynamic state, :cpp:`FlexRayClockCorrection`, and :cpp:`ClockEvent` timers.
-- :cpp:`FlexRayClockCorrection`: maintains the even/odd double-cycle sync
-  sample table, computes fault-tolerant midpoint (FTM) offset and rate
-  corrections, and maps macroticks to microticks via Bresenham accumulation
-  (:fun:`elapsedMicroticks()`).
-- :cpp:`FlexRayPhy` (deriving from :cpp:`OperationalBase`): uses
-  ``cDatarateChannel::MULTI`` with ``setTxUpdateSupport(true)`` to support
-  dynamic transmission shortening (DTS). Encodes/decodes bitstreams (TSS, FSS,
-  10-bit BSS-framed bytes, FES, optional DTS), performs reference-strobe
-  sampling, detects CAS/collisions, and delegates wakeup qualification to
-  :cpp:`FlexRayWakeupDetector`.
-- :cpp:`FlexRayActiveStar` and :cpp:`FlexRayFaultLink`: implement
-  :cpp:`IScriptable` for runtime branch control and omission/bit-flip fault
-  injection while preserving ``txUpdate`` propagation.
-- Protocol tooling: :cpp:`FlexRayHeaderSerializer`,
-  :cpp:`FlexRayTrailerSerializer`, :cpp:`FlexRayProtocolDissector`,
-  :cpp:`FlexRayProtocolPrinter`, plus 11-bit header CRC and 24-bit per-channel
-  frame CRC helpers.
+* :cpp:`FlexRayClusterConfiguration` validates the cluster XML and
+  supplies per-node parameters and transmit slot descriptions.
+* :cpp:`FlexRayController` owns the buffers, timers and per-channel
+  state. Start with ``FlexRayController.cc` for lifecycle and static
+  slots. The files ending in ``Dynamic.cc``, ``Wakeup.cc``,
+  ``Startup.cc`` and ``Sync.cc`` handle the corresponding phases.
+* :cpp:`FlexRayClockCorrection` pairs timing samples from even and odd
+  cycles. Its fault-tolerant midpoint calculation limits the influence
+  of extreme measurements when estimating offset and rate corrections.
+* :cpp:`FlexRayPhy` encodes the frame and samples incoming bits. It
+  detects collisions and delegates wakeup detection to
+  :cpp:`FlexRayWakeupDetector`. Follow :cpp:`FlexRayActiveStar` or
+  :cpp:`FlexRayFaultLink` for branch changes and injected faults.
 
 .. _dg:sec:flexray:poc:
 
-Protocol Operation Control (POC) State Machine
-----------------------------------------------
+Follow the controller from startup to a slot write
+--------------------------------------------------
 
-:cpp:`FlexRayController::State` models 17 POC states spanning configuration,
-wakeup, coldstart leadership, follower integration, steady-state operation,
-and fault degradation:
+Protocol Operation Control (POC) governs when the controller may
+transmit. From ``READY``, a node can wake a sleeping channel, help
+establish a new schedule (coldstart), or join an existing one. Check
+for ``NORMAL_ACTIVE`` before looking for a periodic transmission.
+A node in ``NORMAL_PASSIVE`` can still receive.
 
 .. figure:: figures/dev_flexray_poc_states.png
    :align: center
    :width: 100%
+   :alt: The controller moves from configuration through wakeup and startup to operation. A fault can lead to passive operation or halt.
 
-   17-state Protocol Operation Control (POC) state machine in
-   :cpp:`FlexRayController`, grouped into configuration, wakeup, TT-D startup,
-   and steady-state / fault degradation phases.
+   The 17 states of :cpp:`FlexRayController::State`. Follow the
+   coldstart path for a leader or the integration path for a late joiner.
 
-.. admonition:: Concrete C++ Walkthrough: How a Slot 3 Write Reaches a Drifting Peer
+For a static slot 3 configured on both channels, follow these events.
 
-   1. A host app (:cpp:`FlexRayDemoApp` or :cpp:`CanGateway`) sends a
-      :cpp:`Packet` tagged with :msg:`FlexRayReq` (``slotId = 3``,
-      ``channel = AB``) to :cpp:`FlexRayController`, which overwrites its Slot
-      3 transmit buffer (latest-value state semantics).
-   2. When ``boundaryTimer`` (priority ``+10``) fires at Slot 3's action point
-      via :fun:`timeAtMacrotick()` (incorporating the active Bresenham rate
-      correction from :cpp:`FlexRayClockCorrection`), :cpp:`FlexRayController`
-      calls :fun:`assembleFrame()`, sets the 5-byte :msg:`FlexRayHeader` and
-      per-channel 24-bit CRC, and hands a :cpp:`FlexRayPhyCommand` to both
-      ``phyA`` and ``phyB``.
-   3. Each :cpp:`FlexRayPhy` encodes the 10-bit BSS bitstream using its local
-      :ned:`OscillatorBasedClock` (4 µT/bit) and transmits a
-      :cpp:`FlexRayWireSignal` (priority ``−20``) over :ned:`FlexRayWire` and
-      :ned:`FlexRayActiveStar` (preserving ``txUpdate``).
-   4. On the receiving ECU, the wire signal (``−20``), PHY reference strobe
-      (``−10``), and ``DECODED`` :cpp:`FlexRayPhyEvent` (``−5``) all finish
-      *strictly before* the receiver's own Slot 3 boundary timer (``+10``) —
-      guaranteeing zero race conditions even when local clocks align to the
-      exact nanosecond!
+1. :cpp:`FlexRayDemoApp` sends **one request per channel**. The
+   :msg:`FlexRayReq` identifies slot 3, channel 0 (A) or 1 (B), and
+   the cycle repetition and offset. A newer write can replace the value
+   waiting in the same buffer.
+2. At the slot boundary the controller calls :fun:`assembleFrame()`.
+   Each channel gets a five-byte header and a three-byte frame CRC.
+   A write after assembly can affect a later eligible cycle.
+3. At the action point, the PHY sends the encoded
+   :cpp:`FlexRayWireSignal`. Each receiving node samples on its own
+   clock and reports the decoded frame to its controller.
+4. Compare the receiver's channel and cycle in :msg:`FlexRayInd`.
+   Two channel arrivals can carry the same application update.
 
 .. _dg:sec:flexray:timing:
 
@@ -141,9 +112,9 @@ slot boundaries through :fun:`timeAtMacrotick()`, applying the active rate
 correction across the cycle and the odd-cycle offset correction linearly from
 ``pOffsetCorrectionStart`` to cycle end.
 
-To guarantee that wire arrivals and PHY indications are processed before MAC
-slot boundaries at identical simulation timestamps, FlexRay assigns explicit
-OMNeT++ scheduling priorities:
+At the same timestamp OMNeT++ processes smaller priority numbers
+first. A PHY indication at priority −5 therefore precedes a static
+boundary at +10. This ordering only resolves ties.
 
 .. list-table:: Scheduling priorities in the FlexRay model
    :header-rows: 1
@@ -176,27 +147,24 @@ OMNeT++ scheduling priorities:
 Headers, Tags, and Internal Signals
 -----------------------------------
 
-- **Wire and framing chunks**: :msg:`FlexRayHeader` (5 B: flags, ``frameId``,
-  ``payloadWords``, ``headerCrc``, ``cycleCount`), :msg:`FlexRayTrailer` (3 B:
-  ``frameCrc``), and :cpp:`FlexRayWireSignal` (carrying the encoded bit vector,
-  timing offsets, and optional encapsulated :cpp:`Packet`).
-- **Host ↔ Controller tags**: :msg:`FlexRayReq` (``slotId``, ``channel``,
-  ``cycleRepetition``, ``cycleOffset``, ``invalidate``), :msg:`FlexRayInd`
-  (``slotId``, ``channel``, ``cycleCount``), :msg:`FlexRayCommandReq`
-  (``FLEXRAY_CONFIG_COMPLETE``, ``FLEXRAY_ENABLE_DRIVER``,
-  ``FLEXRAY_SELECT_WAKEUP_CHANNEL``, ``FLEXRAY_WAKEUP``,
-  ``FLEXRAY_ALLOW_COLDSTART``, ``FLEXRAY_RUN``, ``FLEXRAY_HALT``), and
-  :msg:`FlexRayStatusInd`.
-- **Controller ↔ PHY**: :cpp:`FlexRayPhyCommand` and :cpp:`FlexRayPhyEvent`.
+* :msg:`FlexRayHeader` identifies the frame, payload size in two-byte
+  words and cycle. It includes an 11-bit header CRC. The separate
+  :msg:`FlexRayTrailer` carries a 24-bit frame CRC.
+* :msg:`FlexRayCommandReq` controls configuration, the driver, wakeup,
+  permission to coldstart, run and halt. :msg:`FlexRayStatusInd` reports
+  state changes to the host. A :msg:`FlexRayReq` updates a data buffer.
+* :cpp:`FlexRayPhyCommand` and :cpp:`FlexRayPhyEvent` carry instructions
+  and indications between the controller and the PHY.
 
 .. _dg:sec:flexray:extending:
 
 Writing Custom Host Applications and Extending the Controller
 -------------------------------------------------------------
 
-A custom host application implements :ned:`IFlexRayHost` (gates
-:gate:`flexrayIn` and :gate:`flexrayOut`), subclasses :cpp:`ApplicationBase`,
-and registers ``flexrayProtocol`` for indications:
+Implement :ned:`IFlexRayHost` with :gate:`flexrayIn` and
+:gate:`flexrayOut` gates. In the C++ application, derive from
+:cpp:`ApplicationBase` and register ``flexrayProtocol`` to receive
+indications from the controller.
 
 .. code-block:: c++
 
@@ -207,35 +175,38 @@ and registers ``flexrayProtocol`` for indications:
            registerProtocol(flexrayProtocol, gate("flexrayIn"), SP_INDICATION);
    }
 
-   void MyFlexRayHost::sendCommand(FlexRayHostCommand cmd, FlexRayChannel ch)
+   void MyFlexRayHost::sendCommand(FlexRayHostCommand cmd, int ch)
    {
        auto *msg = new Message("FlexRayCmd");
        auto req = msg->addTag<FlexRayCommandReq>();
        req->setCommand(cmd);
        req->setChannel(ch);
-       msg->addTag<DispatchProtocolReq>()->setProtocol(&flexrayProtocol);
-       msg->addTag<DispatchProtocolReq>()->setServicePrimitive(SP_REQUEST);
+       auto dispatch = msg->addTag<DispatchProtocolReq>();
+       dispatch->setProtocol(&flexrayProtocol);
+       dispatch->setServicePrimitive(SP_REQUEST);
        send(msg, "flexrayOut");
    }
 
-   void MyFlexRayHost::writeSlot(int slotId, FlexRayChannel ch, const std::vector<uint8_t>& evenBytes)
+   void MyFlexRayHost::writeSlot(int slotId, int ch, const std::vector<uint8_t>& evenBytes)
    {
        auto *pkt = new Packet("FlexRayData", makeShared<BytesChunk>(evenBytes));
        auto req = pkt->addTag<FlexRayReq>();
        req->setSlotId(slotId);
        req->setChannel(ch);
-       pkt->addTag<DispatchProtocolReq>()->setProtocol(&flexrayProtocol);
-       pkt->addTag<DispatchProtocolReq>()->setServicePrimitive(SP_REQUEST);
+       auto dispatch = pkt->addTag<DispatchProtocolReq>();
+       dispatch->setProtocol(&flexrayProtocol);
+       dispatch->setServicePrimitive(SP_REQUEST);
        send(pkt, "flexrayOut");
    }
 
-Payloads must have an even byte length (and exact ``2 * payloadWords`` bytes
-for dynamic slots); send an empty packet with ``invalidate = true`` to mark a
-buffer invalid. Incoming frames arrive as :cpp:`Packet` instances tagged with
-:msg:`FlexRayInd`, while controller state changes arrive as :cpp:`Message`
-instances tagged with :msg:`FlexRayStatusInd`.
+The example assumes a buffer configured for every cycle (repetition
+one, offset zero). Set both fields for a multiplexed buffer. Use an
+even number of bytes and exactly ``2 * payloadWords`` for a dynamic
+slot. To invalidate a buffer, send an empty packet with
+``invalidate = true``.
 
-To customize controller behavior, subclass :cpp:`FlexRayController` and
-override protected hooks such as :fun:`handleHostCommand()`,
-:fun:`assembleFrame()`, :fun:`receiveFrame()`, :fun:`deliverFrame()`, or
-:fun:`calculateClockCorrection()`.
+When changing controller behavior, trace the command through
+:fun:`handleHostCommand()` and data through :fun:`assembleFrame()`,
+:fun:`receiveFrame()` and :fun:`deliverFrame()`. These internal methods
+describe where the work happens. The host interface above is the
+extension point for a new application.

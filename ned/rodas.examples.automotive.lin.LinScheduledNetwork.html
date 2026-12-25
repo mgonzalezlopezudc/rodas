@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>LinScheduledNetwork</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,124 +67,128 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.examples.automotive.lin.LinScheduledNetwork-type.png" width="195" height="292" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.lin.LinScheduledNetwork-type.png" width="652" height="334" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager;" alt="scenarioManager : ScenarioManager
+scenarioManager: ScenarioManager {
+    @display(&quot;p=105,65&quot;);
+}" alt="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager;" coords="30,221,149,282">
+scenarioManager: ScenarioManager {
+    @display(&quot;p=105,65&quot;);
+}" coords="47,84,166,149">
 <area shape="rect" href="rodas.linklayer.lin.LinBus.html" title="master : LinBus
 
-Single-master LIN bus with cyclic schedules.
+Polls the nodes on a Local Interconnect Network (LIN) and controls timing on the shared wire.
 
 Source:
 master: LinBus {
-    @display(&quot;i=automotive/realistic/controller&quot;);
+    @display(&quot;p=325,65;i=automotive/realistic/controller&quot;);
 }" alt="master : LinBus
 
-Single-master LIN bus with cyclic schedules.
+Polls the nodes on a Local Interconnect Network (LIN) and controls timing on the shared wire.
 
 Source:
 master: LinBus {
-    @display(&quot;i=automotive/realistic/controller&quot;);
-}" coords="43,95,91,145">
+    @display(&quot;p=325,65;i=automotive/realistic/controller&quot;);
+}" coords="302,90,352,144">
 <area shape="rect" href="rodas.linklayer.lin.LinNode.html" title="leftDoor : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 leftDoor: LinNode {
-    @display(&quot;i=automotive/realistic/door&quot;);
+    @display(&quot;p=100,205;i=automotive/realistic/door&quot;);
     frameId = 0x12;
     eventId = 0x20;
     data = [0, 0x10];
 }" alt="leftDoor : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 leftDoor: LinNode {
-    @display(&quot;i=automotive/realistic/door&quot;);
+    @display(&quot;p=100,205;i=automotive/realistic/door&quot;);
     frameId = 0x12;
     eventId = 0x20;
     data = [0, 0x10];
-}" coords="4,54,61,119">
+}" coords="73,222,130,291">
 <area shape="rect" href="rodas.linklayer.lin.LinNode.html" title="rightDoor : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 rightDoor: LinNode {
-    @display(&quot;i=automotive/realistic/door&quot;);
+    @display(&quot;p=250,205;i=automotive/realistic/door&quot;);
     frameId = 0x23;
     eventId = 0x20;
     data = [0, 0x20];
 }" alt="rightDoor : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 rightDoor: LinNode {
-    @display(&quot;i=automotive/realistic/door&quot;);
+    @display(&quot;p=250,205;i=automotive/realistic/door&quot;);
     frameId = 0x23;
     eventId = 0x20;
     data = [0, 0x20];
-}" coords="66,52,134,117">
+}" coords="217,222,285,291">
 <area shape="rect" href="rodas.linklayer.lin.LinNode.html" title="lamp : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 lamp: LinNode {
-    @display(&quot;i=automotive/realistic/lamp&quot;);
+    @display(&quot;p=400,205;i=automotive/realistic/lamp&quot;);
     frameId = 7;
     data = [1];
     classicChecksum = true;
 }" alt="lamp : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 lamp: LinNode {
-    @display(&quot;i=automotive/realistic/lamp&quot;);
+    @display(&quot;p=400,205;i=automotive/realistic/lamp&quot;);
     frameId = 7;
     data = [1];
     classicChecksum = true;
-}" coords="12,130,56,179">
+}" coords="379,230,427,283">
 <area shape="rect" href="rodas.linklayer.lin.LinNode.html" title="monitor : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 monitor: LinNode {
-    @display(&quot;i=automotive/realistic/monitor&quot;);
+    @display(&quot;p=550,205;i=automotive/realistic/monitor&quot;);
 }" alt="monitor : LinNode
 
-LIN responder with one optional unconditional frame, an optional event identifier and a...
+Publishes a value or monitors traffic on a ~LinBus.
 
 Source:
 monitor: LinNode {
-    @display(&quot;i=automotive/realistic/monitor&quot;);
-}" coords="74,120,130,185">
+    @display(&quot;p=550,205;i=automotive/realistic/monitor&quot;);
+}" coords="523,222,579,291">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.lin.LinScheduledNetwork-usage.png" width="470" height="114" usemap="#rodas.examples.automotive.lin.LinScheduledNetwork-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.lin.LinScheduledNetwork-usage.png" width="469" height="114" usemap="#rodas.examples.automotive.lin.LinScheduledNetwork-usage"/>
 <map id="rodas.examples.automotive.lin.LinScheduledNetwork-usage" name="rodas.examples.automotive.lin.LinScheduledNetwork-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.lin.LinScheduledNetwork.html" target="_parent" title="Network LinScheduledNetwork" alt="" coords="177,6,339,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="6,81,140,109"/>
-<area shape="rect" id="node3" href="rodas.linklayer.lin.LinNode.html" target="_parent" title="Simple Module LinNode" alt="" coords="164,81,238,109"/>
-<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="262,81,369,109"/>
-<area shape="rect" id="node5" href="rodas.linklayer.lin.LinBus.html" target="_parent" title="Simple Module LinBus" alt="" coords="393,81,465,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.lin.LinScheduledNetwork.html" target="_parent" title="Network LinScheduledNetwork" alt="" coords="122,6,284,33"/>
+<area shape="rect" id="node2" href="rodas.linklayer.lin.LinNode.html" target="_parent" title="Simple Module LinNode" alt="" coords="6,81,80,109"/>
+<area shape="rect" id="node3" href="rodas.linklayer.lin.LinBus.html" target="_parent" title="Simple Module LinBus" alt="" coords="104,81,176,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="200,81,334,109"/>
+<area shape="rect" id="node5" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="358,81,464,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">
@@ -196,6 +200,11 @@ Unresolved types are missing from the diagram.</p>
    <tr>
       <td>isNetwork</td>
       <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=650,290,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -595,31 +604,35 @@ Unresolved types are missing from the diagram.</p>
 <pre class="src">
 <span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">LinScheduledNetwork</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=650,290,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=105,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">master</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">LinBus</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/controller&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=325,65;i=automotive/realistic/controller&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">leftDoor</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">LinNode</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/door&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,205;i=automotive/realistic/door&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">frameId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x12</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">eventId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x20</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">data</span><span style="color: #1a1a1a; font-style: italic; "> = [</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x10</span><span style="color: #1a1a1a; font-style: italic; ">];
         }
         </span><span style="color: #1a1a1a; ">rightDoor</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">LinNode</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/door&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=250,205;i=automotive/realistic/door&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">frameId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x23</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">eventId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x20</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">data</span><span style="color: #1a1a1a; font-style: italic; "> = [</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x20</span><span style="color: #1a1a1a; font-style: italic; ">];
         }
         </span><span style="color: #1a1a1a; ">lamp</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">LinNode</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/lamp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=400,205;i=automotive/realistic/lamp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">frameId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">7</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">data</span><span style="color: #1a1a1a; font-style: italic; "> = [</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">];
             </span><span style="color: #1a1a1a; ">classicChecksum</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
         </span><span style="color: #1a1a1a; ">monitor</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">LinNode</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/monitor&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=550,205;i=automotive/realistic/monitor&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">master</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">leftDoor</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -629,14 +642,14 @@ Unresolved types are missing from the diagram.</p>
 }
 </span></pre>
 File: <a href="examples-automotive-lin-LinScheduledNetwork.ned.html">examples/automotive/lin/LinScheduledNetwork.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>TrafficAwareness</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -69,7 +69,7 @@
 
 <p>A pedestrian transmits self-reports while an independent roadside sensor
 samples both the pedestrian and the vehicle advertising via CAM.</p>
-<img src="rodas.examples.automotive.awareness.TrafficAwareness-type.png" width="728" height="383" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.awareness.TrafficAwareness-type.png" width="682" height="314" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.SimpleGeographicCoordinateSystem.html" title="coordinateSystem : SimpleGeographicCoordinateSystem
 [from inet] ↗
 
@@ -79,6 +79,7 @@ Source:
 coordinateSystem: SimpleGeographicCoordinateSystem {
     sceneLatitude = 42deg;
     sceneLongitude = -8deg;
+    @display(&quot;p=200,60&quot;);
 }" alt="coordinateSystem : SimpleGeographicCoordinateSystem
 [from inet] ↗
 
@@ -88,20 +89,25 @@ Source:
 coordinateSystem: SimpleGeographicCoordinateSystem {
     sceneLatitude = 42deg;
     sceneLongitude = -8deg;
-}" coords="282,212,405,273">
+    @display(&quot;p=200,60&quot;);
+}" coords="140,79,263,144">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" alt="radioMedium : Ieee80211ScalarRadioMedium
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=480,60&quot;);
+}" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" coords="121,58,214,112">
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=480,60&quot;);
+}" coords="435,83,528,141">
 <area shape="rect" href="rodas.examples.automotive.awareness.PerceptionStation.html" title="pedestrian : PerceptionStation
 
 Keep the first two inherited BTP gate pairs for CAM and DENM.
@@ -109,7 +115,7 @@ Keep the first two inherited BTP gate pairs for CAM and DENM.
 Source:
 pedestrian: PerceptionStation {
     stationId = 101;
-    @display(&quot;i=automotive/realistic/pedestrian&quot;);
+    @display(&quot;p=100,180;i=automotive/realistic/pedestrian&quot;);
 }" alt="pedestrian : PerceptionStation
 
 Keep the first two inherited BTP gate pairs for CAM and DENM.
@@ -117,8 +123,8 @@ Keep the first two inherited BTP gate pairs for CAM and DENM.
 Source:
 pedestrian: PerceptionStation {
     stationId = 101;
-    @display(&quot;i=automotive/realistic/pedestrian&quot;);
-}" coords="469,258,542,323">
+    @display(&quot;p=100,180;i=automotive/realistic/pedestrian&quot;);
+}" coords="65,197,138,266">
 <area shape="rect" href="rodas.examples.automotive.awareness.PerceptionStation.html" title="roadside : PerceptionStation
 
 Keep the first two inherited BTP gate pairs for CAM and DENM.
@@ -127,7 +133,7 @@ Source:
 roadside: PerceptionStation {
     stationId = 102;
     roadsideUnit = true;
-    @display(&quot;i=automotive/realistic/roadside&quot;);
+    @display(&quot;p=260,180;i=automotive/realistic/roadside&quot;);
 }" alt="roadside : PerceptionStation
 
 Keep the first two inherited BTP gate pairs for CAM and DENM.
@@ -136,32 +142,32 @@ Source:
 roadside: PerceptionStation {
     stationId = 102;
     roadsideUnit = true;
-    @display(&quot;i=automotive/realistic/roadside&quot;);
-}" coords="663,161,723,226">
+    @display(&quot;p=260,180;i=automotive/realistic/roadside&quot;);
+}" coords="231,197,291,266">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="vehicle : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 vehicle: ItsStation {
-    @display(&quot;i=automotive/realistic/vehicle&quot;);
+    @display(&quot;p=420,180;i=automotive/realistic/vehicle&quot;);
     stationId = 103;
 }" alt="vehicle : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 vehicle: ItsStation {
-    @display(&quot;i=automotive/realistic/vehicle&quot;);
+    @display(&quot;p=420,180;i=automotive/realistic/vehicle&quot;);
     stationId = 103;
-}" coords="361,315,415,367">
+}" coords="394,204,452,260">
 <area shape="rect" href="rodas.examples.automotive.awareness.PerceptionStation.html" title="receiver : PerceptionStation
 
 Keep the first two inherited BTP gate pairs for CAM and DENM.
 
 Source:
 receiver: PerceptionStation {
-    @display(&quot;i=automotive/realistic/vehicle&quot;);
+    @display(&quot;p=580,180;i=automotive/realistic/vehicle&quot;);
     stationId = 104;
 }" alt="receiver : PerceptionStation
 
@@ -169,20 +175,20 @@ Keep the first two inherited BTP gate pairs for CAM and DENM.
 
 Source:
 receiver: PerceptionStation {
-    @display(&quot;i=automotive/realistic/vehicle&quot;);
+    @display(&quot;p=580,180;i=automotive/realistic/vehicle&quot;);
     stationId = 104;
-}" coords="5,61,59,113">
+}" coords="554,204,612,260">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.awareness.TrafficAwareness-usage.png" width="783" height="114" usemap="#rodas.examples.automotive.awareness.TrafficAwareness-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.awareness.TrafficAwareness-usage.png" width="782" height="114" usemap="#rodas.examples.automotive.awareness.TrafficAwareness-usage"/>
 <map id="rodas.examples.automotive.awareness.TrafficAwareness-usage" name="rodas.examples.automotive.awareness.TrafficAwareness-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="229,6,361,33"/>
-<area shape="rect" id="node2" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="6,81,142,109"/>
-<area shape="rect" id="node3" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="165,81,249,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="273,81,493,109"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.SimpleGeographicCoordinateSystem.html" target="_parent" title="Simple Module SimpleGeographicCoordinateSystem [from inet] ↗" alt="" coords="517,81,777,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="424,6,556,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.SimpleGeographicCoordinateSystem.html" target="_parent" title="Simple Module SimpleGeographicCoordinateSystem [from inet] ↗" alt="" coords="249,81,509,109"/>
+<area shape="rect" id="node4" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="534,81,670,109"/>
+<area shape="rect" id="node5" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="694,81,777,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">
@@ -194,6 +200,11 @@ Unresolved types are missing from the diagram.</p>
    <tr>
       <td>isNetwork</td>
       <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=680,270,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -3232,40 +3243,45 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 // samples both the pedestrian and the vehicle advertising via CAM.
 </span><span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">TrafficAwareness</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=680,270,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">coordinateSystem</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SimpleGeographicCoordinateSystem</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">sceneLatitude</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">42</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">sceneLongitude</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">8</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=200,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=480,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">pedestrian</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PerceptionStation</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">101</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/pedestrian&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,180;i=automotive/realistic/pedestrian&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">roadside</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PerceptionStation</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">102</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/roadside&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=260,180;i=automotive/realistic/roadside&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">vehicle</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsStation</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/vehicle&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=420,180;i=automotive/realistic/vehicle&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">103</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
         </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PerceptionStation</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/vehicle&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=580,180;i=automotive/realistic/vehicle&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">104</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
 }
 </span></pre>
 File: <a href="examples-automotive-awareness-TrafficAwareness.ned.html">examples/automotive/awareness/TrafficAwareness.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

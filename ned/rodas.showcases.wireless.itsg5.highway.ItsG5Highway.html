@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Highway</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -70,7 +70,7 @@
 <p>3D OSG + SUMO European motorway interchange showcasing ETSI ITS-G5 V2X,
 multi-hop rectangular GeoBroadcast DENMs, closed-loop SUMO speed adaptation,
 MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control.</p>
-<img src="rodas.showcases.wireless.itsg5.highway.ItsG5Highway-type.png" width="801" height="499" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.highway.ItsG5Highway-type.png" width="758" height="543" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" title="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -82,7 +82,7 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 11.5820deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
-    @display(&quot;p=86,535;is=vs&quot;);
+    @display(&quot;p=115,535;is=vs&quot;);
 }" alt="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -94,23 +94,23 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 11.5820deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
-    @display(&quot;p=86,535;is=vs&quot;);
-}" coords="0,399,123,440">
+    @display(&quot;p=115,535;is=vs&quot;);
+}" coords="15,379,138,420">
 <area shape="rect" href="rodas.environment.sumo.SumoPhysicalEnvironment.html" title="physicalEnvironment : SumoPhysicalEnvironment
 
-Extends ~PhysicalEnvironment with dynamic vehicle obstacles from the active SUMO snapshot.
+Makes moving vehicles available to radio propagation models as obstacles.
 
 Source:
 physicalEnvironment: SumoPhysicalEnvironment {
-    @display(&quot;p=245,535;is=vs&quot;);
+    @display(&quot;p=338,535;is=vs&quot;);
 }" alt="physicalEnvironment : SumoPhysicalEnvironment
 
-Extends ~PhysicalEnvironment with dynamic vehicle obstacles from the active SUMO snapshot.
+Makes moving vehicles available to radio propagation models as obstacles.
 
 Source:
 physicalEnvironment: SumoPhysicalEnvironment {
-    @display(&quot;p=245,535;is=vs&quot;);
-}" coords="99,400,242,439">
+    @display(&quot;p=338,535;is=vs&quot;);
+}" coords="150,380,293,419">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -118,7 +118,7 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=395,535;is=vs&quot;);
+    @display(&quot;p=535,535;is=vs&quot;);
 }" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -126,89 +126,89 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=395,535;is=vs&quot;);
-}" coords="227,400,320,439">
+    @display(&quot;p=535,535;is=vs&quot;);
+}" coords="303,380,396,419">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=530,535;is=vs&quot;);
+    @display(&quot;p=710,535;is=vs&quot;);
 }" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=530,535;is=vs&quot;);
-}" coords="316,399,416,440">
+    @display(&quot;p=710,535;is=vs&quot;);
+}" coords="413,379,513,420">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
-    @display(&quot;p=662,535;is=vs&quot;);
+    @display(&quot;p=880,535;is=vs&quot;);
     hostType = default(&quot;rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle&quot;);
 }" alt="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
-    @display(&quot;p=662,535;is=vs&quot;);
+    @display(&quot;p=880,535;is=vs&quot;);
     hostType = default(&quot;rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle&quot;);
-}" coords="408,399,504,440">
+}" coords="526,379,622,420">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="rampRsu : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 rampRsu: ItsStation {
-    @display(&quot;i=automotive/realistic/roadside;is=s&quot;);
+    @display(&quot;p=256,159;i=automotive/realistic/roadside;is=s&quot;);
     stationId = 101;
     roadsideUnit = true;
     mapemEnabled = true;
     spatemEnabled = true;
 }" alt="rampRsu : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 rampRsu: ItsStation {
-    @display(&quot;i=automotive/realistic/roadside;is=s&quot;);
+    @display(&quot;p=256,159;i=automotive/realistic/roadside;is=s&quot;);
     stationId = 101;
     roadsideUnit = true;
     mapemEnabled = true;
     spatemEnabled = true;
-}" coords="338,268,400,319">
+}" coords="137,128,199,183">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="hazardRsu : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 hazardRsu: ItsStation {
-    @display(&quot;i=automotive/realistic/roadside;is=s&quot;);
+    @display(&quot;p=813,231;i=automotive/realistic/roadside;is=s&quot;);
     stationId = 102;
     roadsideUnit = true;
 }" alt="hazardRsu : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 hazardRsu: ItsStation {
-    @display(&quot;i=automotive/realistic/roadside;is=s&quot;);
+    @display(&quot;p=813,231;i=automotive/realistic/roadside;is=s&quot;);
     stationId = 102;
     roadsideUnit = true;
-}" coords="152,68,224,119">
+}" coords="494,175,566,230">
 <area shape="rect" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" title="rampProvider : SumoIntersectionStateProvider
 
 Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publications.
 
 Source:
 rampProvider: SumoIntersectionStateProvider {
-    @display(&quot;p=797,535;is=vs&quot;);
+    @display(&quot;p=1050,535;is=vs&quot;);
     mapemModule = &quot;^.rampRsu.mapem&quot;;
     spatemModule = &quot;^.rampRsu.spatem&quot;;
     utcOriginMilliseconds = parent.utcOriginMilliseconds;
@@ -218,18 +218,22 @@ Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publication
 
 Source:
 rampProvider: SumoIntersectionStateProvider {
-    @display(&quot;p=797,535;is=vs&quot;);
+    @display(&quot;p=1050,535;is=vs&quot;);
     mapemModule = &quot;^.rampRsu.mapem&quot;;
     spatemModule = &quot;^.rampRsu.spatem&quot;;
     utcOriginMilliseconds = parent.utcOriginMilliseconds;
-}" coords="502,399,597,440">
+}" coords="637,379,732,420">
 <area shape="rect" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" title="backgroundLoad : ItsG5LoadStation
 
 Source:
-backgroundLoad: ItsG5LoadStation if backgroundLoadEnabled;" alt="backgroundLoad : ItsG5LoadStation
+backgroundLoad: ItsG5LoadStation if backgroundLoadEnabled {
+    @display(&quot;p=430,185&quot;);
+}" alt="backgroundLoad : ItsG5LoadStation
 
 Source:
-backgroundLoad: ItsG5LoadStation if backgroundLoadEnabled;" coords="477,334,594,376">
+backgroundLoad: ItsG5LoadStation if backgroundLoadEnabled {
+    @display(&quot;p=430,185&quot;);
+}" coords="223,150,340,196">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -237,7 +241,7 @@ Visualizes the scene on a 2D canvas.
 
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
-    @display(&quot;p=935,535;is=vs&quot;);
+    @display(&quot;p=110,610;is=vs&quot;);
 }" alt="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -245,8 +249,8 @@ Visualizes the scene on a 2D canvas.
 
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
-    @display(&quot;p=935,535;is=vs&quot;);
-}" coords="592,399,697,440">
+    @display(&quot;p=110,610;is=vs&quot;);
+}" coords="21,428,126,469">
 <area shape="rect" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" title="exchangeVisualizer : ItsPacketExchangeCanvasVisualizer
 
 Facilities-layer deliveries.
@@ -256,7 +260,7 @@ exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualiz
     displayIntersectionMessages = true;
     panelPosition = &quot;185 410&quot;;
     fadeOutTime = default(200ms);
-    @display(&quot;p=1075,375;is=vs&quot;);
+    @display(&quot;p=1020,400;is=vs&quot;);
 }" alt="exchangeVisualizer : ItsPacketExchangeCanvasVisualizer
 
 Facilities-layer deliveries.
@@ -266,8 +270,8 @@ exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualiz
     displayIntersectionMessages = true;
     panelPosition = &quot;185 410&quot;;
     fadeOutTime = default(200ms);
-    @display(&quot;p=1075,375;is=vs&quot;);
-}" coords="675,289,806,330">
+    @display(&quot;p=1020,400;is=vs&quot;);
+}" coords="600,292,731,333">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
@@ -275,7 +279,7 @@ Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
     displayRoadSurfaces = default(true);
-    @display(&quot;p=1075,535;is=vs&quot;);
+    @display(&quot;p=315,610;is=vs&quot;);
 }" alt="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
@@ -283,8 +287,8 @@ Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
     displayRoadSurfaces = default(true);
-    @display(&quot;p=1075,535;is=vs&quot;);
-}" coords="691,399,789,440">
+    @display(&quot;p=315,610;is=vs&quot;);
+}" coords="157,428,255,469">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html" title="trafficVisualizer : SumoTrafficCanvasVisualizer
 
 Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
@@ -292,7 +296,7 @@ Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
 Source:
 trafficVisualizer: SumoTrafficCanvasVisualizer {
     vehicleIcon = default(&quot;automotive/realistic/vehicle_s&quot;);
-    @display(&quot;p=80,601;is=vs&quot;);
+    @display(&quot;p=520,610;is=vs&quot;);
 }" alt="trafficVisualizer : SumoTrafficCanvasVisualizer
 
 Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
@@ -300,68 +304,68 @@ Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
 Source:
 trafficVisualizer: SumoTrafficCanvasVisualizer {
     vehicleIcon = default(&quot;automotive/realistic/vehicle_s&quot;);
-    @display(&quot;p=80,601;is=vs&quot;);
-}" coords="3,445,109,486">
+    @display(&quot;p=520,610;is=vs&quot;);
+}" coords="287,428,393,469">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" title="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=208,601;is=vs&quot;);
+    @display(&quot;p=725,610;is=vs&quot;);
 }" alt="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=208,601;is=vs&quot;);
-}" coords="96,445,193,486">
+    @display(&quot;p=725,610;is=vs&quot;);
+}" coords="425,428,522,469">
 <area shape="rect" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" title="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
 
 Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
 
 Source:
 roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
-    @display(&quot;p=339,601;is=vs&quot;);
+    @display(&quot;p=115,685;is=vs&quot;);
 }" alt="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
 
 Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
 
 Source:
 roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
-    @display(&quot;p=339,601;is=vs&quot;);
-}" coords="172,445,297,486">
+    @display(&quot;p=115,685;is=vs&quot;);
+}" coords="14,477,139,518">
 <area shape="rect" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html" title="trafficOsgVisualizer : SumoTrafficOsgVisualizer
 
 Draws 3D OSG models for unbound SUMO vehicles and pedestrians.
 
 Source:
 trafficOsgVisualizer: SumoTrafficOsgVisualizer {
-    @display(&quot;p=476,601;is=vs&quot;);
+    @display(&quot;p=335,685;is=vs&quot;);
 }" alt="trafficOsgVisualizer : SumoTrafficOsgVisualizer
 
 Draws 3D OSG models for unbound SUMO vehicles and pedestrians.
 
 Source:
 trafficOsgVisualizer: SumoTrafficOsgVisualizer {
-    @display(&quot;p=476,601;is=vs&quot;);
-}" coords="263,445,396,486">
+    @display(&quot;p=335,685;is=vs&quot;);
+}" coords="153,477,286,518">
 <area shape="rect" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html" title="lightOsgVisualizer : SumoTrafficLightOsgVisualizer
 
 Draws 3D OSG traffic signal heads and movement arrows from SUMO traffic light states.
 
 Source:
 lightOsgVisualizer: SumoTrafficLightOsgVisualizer {
-    @display(&quot;p=619,601;is=vs&quot;);
+    @display(&quot;p=555,685;is=vs&quot;);
 }" alt="lightOsgVisualizer : SumoTrafficLightOsgVisualizer
 
 Draws 3D OSG traffic signal heads and movement arrows from SUMO traffic light states.
 
 Source:
 lightOsgVisualizer: SumoTrafficLightOsgVisualizer {
-    @display(&quot;p=619,601;is=vs&quot;);
-}" coords="365,445,489,486">
+    @display(&quot;p=555,685;is=vs&quot;);
+}" coords="300,477,424,518">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" title="networkNodeVisualizer : NetworkNodeOsgVisualizer
 [from inet] ↗
 
@@ -369,7 +373,7 @@ Visualizes multiple network nodes on a 3D osg scene.
 
 Source:
 networkNodeVisualizer: NetworkNodeOsgVisualizer {
-    @display(&quot;p=777,601;is=vs&quot;);
+    @display(&quot;p=990,610;is=vs&quot;);
 }" alt="networkNodeVisualizer : NetworkNodeOsgVisualizer
 [from inet] ↗
 
@@ -377,8 +381,8 @@ Visualizes multiple network nodes on a 3D osg scene.
 
 Source:
 networkNodeVisualizer: NetworkNodeOsgVisualizer {
-    @display(&quot;p=777,601;is=vs&quot;);
-}" coords="456,445,616,486">
+    @display(&quot;p=990,610;is=vs&quot;);
+}" coords="565,428,725,469">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.physicallayer.MediumOsgVisualizer.html" title="mediumOsgVisualizer : MediumOsgVisualizer
 [from inet] ↗
 
@@ -386,7 +390,7 @@ Visualizes a medium using a 3D osg scene.
 
 Source:
 mediumOsgVisualizer: MediumOsgVisualizer {
-    @display(&quot;p=924,601;is=vs&quot;);
+    @display(&quot;p=785,685;is=vs&quot;);
 }" alt="mediumOsgVisualizer : MediumOsgVisualizer
 [from inet] ↗
 
@@ -394,8 +398,8 @@ Visualizes a medium using a 3D osg scene.
 
 Source:
 mediumOsgVisualizer: MediumOsgVisualizer {
-    @display(&quot;p=924,601;is=vs&quot;);
-}" coords="562,445,713,486">
+    @display(&quot;p=785,685;is=vs&quot;);
+}" coords="437,477,588,518">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.physicallayer.TracingObstacleLossOsgVisualizer.html" title="obstacleLossVisualizer : TracingObstacleLossOsgVisualizer
 [from inet] ↗
 
@@ -403,7 +407,7 @@ Visualizes obstacle loss on a 3D osg scene.
 
 Source:
 obstacleLossVisualizer: TracingObstacleLossOsgVisualizer {
-    @display(&quot;p=1071,601;is=vs&quot;);
+    @display(&quot;p=1035,685;is=vs&quot;);
 }" alt="obstacleLossVisualizer : TracingObstacleLossOsgVisualizer
 [from inet] ↗
 
@@ -411,34 +415,34 @@ Visualizes obstacle loss on a 3D osg scene.
 
 Source:
 obstacleLossVisualizer: TracingObstacleLossOsgVisualizer {
-    @display(&quot;p=1071,601;is=vs&quot;);
-}" coords="661,445,815,486">
+    @display(&quot;p=1035,685;is=vs&quot;);
+}" coords="597,477,751,518">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.highway.ItsG5Highway-usage.png" width="4321" height="114" usemap="#rodas.showcases.wireless.itsg5.highway.ItsG5Highway-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.highway.ItsG5Highway-usage.png" width="4319" height="114" usemap="#rodas.showcases.wireless.itsg5.highway.ItsG5Highway-usage"/>
 <map id="rodas.showcases.wireless.itsg5.highway.ItsG5Highway-usage" name="rodas.showcases.wireless.itsg5.highway.ItsG5Highway-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="2018,6,2130,33"/>
-<area shape="rect" id="node2" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="6,81,260,109"/>
-<area shape="rect" id="node3" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightCanvasVisualizer" alt="" coords="284,81,525,109"/>
-<area shape="rect" id="node4" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightOsgVisualizer" alt="" coords="549,81,767,109"/>
-<area shape="rect" id="node5" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficOsgVisualizer" alt="" coords="792,81,978,109"/>
-<area shape="rect" id="node6" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="1002,81,1085,109"/>
-<area shape="rect" id="node7" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="1109,81,1242,109"/>
-<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="1265,81,1464,109"/>
-<area shape="rect" id="node9" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="1488,81,1708,109"/>
-<area shape="rect" id="node10" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="1732,81,1968,109"/>
-<area shape="rect" id="node11" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.physicallayer.MediumOsgVisualizer.html" target="_parent" title="Simple Module MediumOsgVisualizer [from inet] ↗" alt="" coords="1992,81,2156,109"/>
-<area shape="rect" id="node12" href="rodas.environment.sumo.SumoPhysicalEnvironment.html" target="_parent" title="Compound Module SumoPhysicalEnvironment" alt="" coords="2180,81,2376,109"/>
-<area shape="rect" id="node13" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="2400,81,2572,109"/>
-<area shape="rect" id="node14" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.physicallayer.TracingObstacleLossOsgVisualizer.html" target="_parent" title="Simple Module TracingObstacleLossOsgVisualizer [from inet] ↗" alt="" coords="2597,81,2839,109"/>
-<area shape="rect" id="node15" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" target="_parent" title="Simple Module SumoIntersectionStateProvider" alt="" coords="2864,81,3087,109"/>
-<area shape="rect" id="node16" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="3111,81,3282,109"/>
-<area shape="rect" id="node17" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="3306,81,3626,109"/>
-<area shape="rect" id="node18" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="3650,81,3909,109"/>
-<area shape="rect" id="node19" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="3933,81,4082,109"/>
-<area shape="rect" id="node20" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficCanvasVisualizer" alt="" coords="4107,81,4316,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="2228,6,2340,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="6,81,178,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="202,81,421,109"/>
+<area shape="rect" id="node4" href="rodas.environment.sumo.SumoPhysicalEnvironment.html" target="_parent" title="Compound Module SumoPhysicalEnvironment" alt="" coords="446,81,641,109"/>
+<area shape="rect" id="node5" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="666,81,901,109"/>
+<area shape="rect" id="node6" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="925,81,1184,109"/>
+<area shape="rect" id="node7" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="1207,81,1462,109"/>
+<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.physicallayer.MediumOsgVisualizer.html" target="_parent" title="Simple Module MediumOsgVisualizer [from inet] ↗" alt="" coords="1486,81,1649,109"/>
+<area shape="rect" id="node9" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" target="_parent" title="Simple Module SumoIntersectionStateProvider" alt="" coords="1673,81,1897,109"/>
+<area shape="rect" id="node10" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightOsgVisualizer" alt="" coords="1921,81,2140,109"/>
+<area shape="rect" id="node11" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightCanvasVisualizer" alt="" coords="2163,81,2404,109"/>
+<area shape="rect" id="node12" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.physicallayer.TracingObstacleLossOsgVisualizer.html" target="_parent" title="Simple Module TracingObstacleLossOsgVisualizer [from inet] ↗" alt="" coords="2428,81,2670,109"/>
+<area shape="rect" id="node13" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="2694,81,3015,109"/>
+<area shape="rect" id="node14" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="3038,81,3188,109"/>
+<area shape="rect" id="node15" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficOsgVisualizer" alt="" coords="3212,81,3398,109"/>
+<area shape="rect" id="node16" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficCanvasVisualizer" alt="" coords="3422,81,3631,109"/>
+<area shape="rect" id="node17" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="3655,81,3854,109"/>
+<area shape="rect" id="node18" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="3878,81,3961,109"/>
+<area shape="rect" id="node19" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="3986,81,4157,109"/>
+<area shape="rect" id="node20" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="4182,81,4314,109"/>
 </map>
 <h3 class="subtitle">Parameters</h3>
 <table class="paramstable">
@@ -483,7 +487,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=1160,660,#edf4f4</td>
+      <td>bgb=1160,765,#edf4f4</td>
       <td></td>
    </tr>
 </table>
@@ -538,7 +542,7 @@ Unresolved types are missing from the diagram.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -4391,11 +4395,11 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">includeExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Preserve generated station IDs in existing runs
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=1160,660,#edf4f4&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=1160,765,#edf4f4&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">header</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">rectangle</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">size</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">1160</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">59</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">fillColor</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #006400; ">17344</span><span style="color: #1a1a1a; ">a</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">lineOpacity</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">22</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">16</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;ITS-G5   /   Motorway interchange&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">font</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">Sans</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">15</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">bold</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">color</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #1a1a1a; ">ffffff</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">key</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">577</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">22</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;Ring   Submission       Arrow   Accepted message       Lateral scale exaggerated&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">font</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">Sans</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">10</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">color</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #1a1a1a; ">bce9e5</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">supportPanel</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">rectangle</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">15</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">508</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">size</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">1130</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">136</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">cornerRadius</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">8</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">fillColor</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #1a1a1a; ">e2ebef</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">lineOpacity</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">supportPanel</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">rectangle</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">15</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">508</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">size</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">1130</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">235</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">cornerRadius</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">8</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">fillColor</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #1a1a1a; ">e2ebef</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">lineOpacity</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">];
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">backgroundLoadEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">utcOriginMilliseconds</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">3599500</span><span style="color: #1a1a1a; font-style: italic; ">);
@@ -4405,89 +4409,91 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; ">sceneLongitude</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">11</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">5820</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">sceneHeading</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">90</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">sceneBank</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">180</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=86,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=115,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">physicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoPhysicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=245,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=338,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=395,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=535,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">sumoManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=530,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=710,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">nodeManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoNodeManager</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=662,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=880,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">hostType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">rampRsu</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsStation</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/roadside;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=256,159;i=automotive/realistic/roadside;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">101</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">mapemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">spatemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
         </span><span style="color: #1a1a1a; ">hazardRsu</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsStation</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/roadside;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=813,231;i=automotive/realistic/roadside;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">102</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
         </span><span style="color: #1a1a1a; ">rampProvider</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoIntersectionStateProvider</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=797,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1050,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">mapemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.rampRsu.mapem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">spatemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.rampRsu.spatem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">utcOriginMilliseconds</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">utcOriginMilliseconds</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
-        </span><span style="color: #1a1a1a; ">backgroundLoad</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5LoadStation</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">backgroundLoadEnabled</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">backgroundLoad</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5LoadStation</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">backgroundLoadEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=430,185&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">sceneVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SceneCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=935,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=110,610;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">exchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsPacketExchangeCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">includeExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">displayIntersectionMessages</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">panelPosition</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;185 410&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">fadeOutTime</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">200</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">);
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1075,375;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1020,400;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">roadVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoRoadNetworkCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">displayRoadSurfaces</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">);
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1075,535;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,610;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">trafficVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">vehicleIcon</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;automotive/realistic/vehicle_s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=80,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=520,610;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">lightVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficLightCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=208,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=725,610;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">roadOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoRoadNetworkOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=339,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=115,685;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">trafficOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=476,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=335,685;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">lightOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficLightOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=619,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=555,685;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">networkNodeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">NetworkNodeOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=777,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=990,610;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">mediumOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MediumOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=924,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=785,685;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">obstacleLossVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">TracingObstacleLossOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1071,601;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1035,685;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="showcases-wireless-itsg5-highway-ItsG5Highway.ned.html">showcases/wireless/itsg5/highway/ItsG5Highway.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

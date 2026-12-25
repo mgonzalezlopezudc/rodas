@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Mac</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,14 +67,14 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 
-<p>Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.</p>
-<p>Extends <a class="externaltype" title="inet.linklayer.ieee80211.mac.Ieee80211Mac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.Ieee80211Mac.html">Ieee80211Mac</a> for IEEE 802.11bd / ITS-G5 profile 2 operation and uses
-<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Tx" href="rodas.linklayer.ieee80211.itsg5.ItsG5Tx.html">ItsG5Tx</a> as its frame transmitter. Tracks received SIFS-spaced repetitions of
-group-addressed <tt>ITS_G5_NON_NGV_10</tt> frames (keyed by transmitter, receiver,
-sequence number, fragment number, and TID) and suppresses redundant copies before
-passing frames to the upper layer.</p>
+<p>Delivers one copy of a repeated legacy frame on ITS-G5 profile 2.</p>
+<p><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Tx" href="rodas.linklayer.ieee80211.itsg5.ItsG5Tx.html">ItsG5Tx</a> can send a group-addressed legacy frame several times in one
+exchange. A receiver may decode more than one copy. The MAC recognizes
+repetitions separated by a short interframe space (SIFS) using the
+transmitter, receiver, sequence number, fragment number and traffic
+identifier. It suppresses later copies before delivery to the upper layer.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Tx" href="rodas.linklayer.ieee80211.itsg5.ItsG5Tx.html">ItsG5Tx</a>, <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection" href="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html">ItsG5RateSelection</a>, <a class="externaltype" title="inet.linklayer.ieee80211.mac.Ieee80211Mac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.Ieee80211Mac.html">Ieee80211Mac</a></p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Mac-type.png" width="508" height="363" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5Mac-type.png" width="508" height="363" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.coordinationfunction.Dcf.html" title="dcf : like IDcf
 
 Dcf [from inet] ↗: Implements the DCF (Distributed Coordination Function) for IEEE 802.11.
@@ -184,7 +184,7 @@ tx: &lt;default(&quot;Tx&quot;)&gt; like ITx {
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Mac-inheritance.png" width="127" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Mac-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5Mac-inheritance.png" width="127" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Mac-inheritance"/>
 <map id="rodas.linklayer.ieee80211.itsg5.ItsG5Mac-inheritance" name="rodas.linklayer.ieee80211.itsg5.ItsG5Mac-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html" target="_parent" title="Compound Module ItsG5Mac" alt="" coords="23,81,105,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.Ieee80211Mac.html" target="_parent" title="Compound Module Ieee80211Mac [from inet] ↗" alt="" coords="6,6,122,33"/>
@@ -548,13 +548,13 @@ layer.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.
+// Delivers one copy of a repeated legacy frame on ITS-G5 profile 2.
 //
-// Extends ~Ieee80211Mac for IEEE 802.11bd / ITS-G5 profile 2 operation and uses
-// ~ItsG5Tx as its frame transmitter. Tracks received SIFS-spaced repetitions of
-// group-addressed `ITS_G5_NON_NGV_10` frames (keyed by transmitter, receiver,
-// sequence number, fragment number, and TID) and suppresses redundant copies before
-// passing frames to the upper layer.
+// ~ItsG5Tx can send a group-addressed legacy frame several times in one
+// exchange. A receiver may decode more than one copy. The MAC recognizes
+// repetitions separated by a short interframe space (SIFS) using the
+// transmitter, receiver, sequence number, fragment number and traffic
+// identifier. It suppresses later copies before delivery to the upper layer.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Tx, ~ItsG5Interface, ~ItsG5RateSelection, ~Ieee80211Mac
 //
@@ -566,14 +566,14 @@ layer.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-ieee80211-itsg5-ItsG5Mac.ned.html">src/rodas/linklayer/ieee80211/itsg5/ItsG5Mac.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

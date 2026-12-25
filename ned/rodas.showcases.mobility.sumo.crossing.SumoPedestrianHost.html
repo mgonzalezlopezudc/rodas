@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoPedestrianHost</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-type.png" width="560" height="544" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-type.png" width="1262" height="1136" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
 [from inet] ↗
 
@@ -84,7 +84,7 @@ Keeps track of the status of the network node (up, down, etc.) for other modules
 Source:
 status: NodeStatus if hasStatus {
     @display(&quot;p=125,80;is=s&quot;);
-}" coords="37,63,78,112">
+}" coords="106,107,147,156">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.contract.IClock.html" title="clock : like IClock
 
 IClock [from inet] ↗: Interface for clock models.
@@ -99,7 +99,7 @@ IClock [from inet] ↗: Interface for clock models.
 Source:
 clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
     @display(&quot;p=125,320;is=s&quot;);
-}" coords="40,169,75,218">
+}" coords="109,347,144,396">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyStorage.html" title="energyStorage : like IEnergyStorage
 
 IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
@@ -114,7 +114,7 @@ IEnergyStorage [from inet] ↗: The energy storage models describe devices that 
 Source:
 energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
     @display(&quot;p=125,400;is=s&quot;);
-}" coords="7,205,107,254">
+}" coords="76,427,176,476">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyManagement.html" title="energyManagement : like IEnergyManagement
 
 IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
@@ -129,7 +129,7 @@ IEnergyManagement [from inet] ↗: The energy management models monitor an energ
 Source:
 energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
     @display(&quot;p=125,480;is=s&quot;);
-}" coords="-12,240,126,289">
+}" coords="57,507,195,556">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyGenerator.html" title="energyGenerator : like IEnergyGenerator
 
 IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
@@ -144,7 +144,7 @@ IEnergyGenerator [from inet] ↗: The energy generator models describe the energ
 Source:
 energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
     @display(&quot;p=125,560;is=s&quot;);
-}" coords="-1,276,116,325">
+}" coords="68,587,185,636">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" title="mobility : like IMobility
 
 IMobility [from inet] ↗: The module interface for mobility models.
@@ -159,7 +159,7 @@ IMobility [from inet] ↗: The module interface for mobility models.
 Source:
 mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
     @display(&quot;p=125,160;is=s&quot;);
-}" coords="29,98,85,147">
+}" coords="98,187,154,236">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.IMeasurer.html" title="measurer : like IMeasurer
 
 IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
@@ -174,7 +174,7 @@ IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
 Source:
 measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
     @display(&quot;p=125,640;is=s&quot;);
-}" coords="24,311,90,360">
+}" coords="93,667,159,716">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html" title="environment : ExternalEnvironment
 [from inet] ↗
 
@@ -191,7 +191,7 @@ Executes a setup command on the host OS during initialization and another teardo
 Source:
 environment: ExternalEnvironment if hasEnvironment {
     @display(&quot;p=125,800;is=s&quot;);
-}" coords="13,382,101,431">
+}" coords="82,827,170,876">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder[numPcapRecorders] : PcapRecorder
 [from inet] ↗
 
@@ -208,7 +208,7 @@ Records PCAP traces of frames sent/received by other modules within the same hos
 Source:
 pcapRecorder[numPcapRecorders]: PcapRecorder {
     @display(&quot;p=125,720;is=s&quot;);
-}" coords="-62,346,177,395">
+}" coords="7,747,246,796">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -225,7 +225,7 @@ Keeps the table of network interfaces.
 Source:
 interfaceTable: InterfaceTable {
     @display(&quot;p=125,240;is=s&quot;);
-}" coords="9,134,105,183">
+}" coords="78,267,174,316">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IIeee8022Llc.html" title="llc : like IIeee8022Llc
 
 IIeee8022Llc [from inet] ↗
@@ -240,7 +240,7 @@ IIeee8022Llc [from inet] ↗
 Source:
 llc: &lt;default(&quot;&quot;)&gt; like IIeee8022Llc if typename != &quot;&quot; {
     @display(&quot;p=375,525&quot;);
-}" coords="148,252,192,317">
+}" coords="356,544,400,609">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="cb : MessageDispatcher
 [from inet] ↗
 
@@ -257,7 +257,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 cb: MessageDispatcher {
     @display(&quot;p=750,600;b=1000,5&quot;);
-}" coords="113,304,559,331">
+}" coords="251,637,1255,667">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" title="bridging : like IProtocolLayer
 
 IProtocolLayer [from inet] ↗: Interface for all protocol layer modules that connect to a higher and to a lower protocol layer,...
@@ -272,7 +272,7 @@ IProtocolLayer [from inet] ↗: Interface for all protocol layer modules that co
 Source:
 bridging: &lt;default(&quot;&quot;)&gt; like IProtocolLayer if typename != &quot;&quot; {
     @display(&quot;p=750,675&quot;);
-}" coords="305,318,364,383">
+}" coords="722,694,781,759">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="bl : MessageDispatcher
 [from inet] ↗
 
@@ -289,7 +289,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 bl: MessageDispatcher {
     @display(&quot;p=750,750;b=1000,5&quot;);
-}" coords="113,371,559,398">
+}" coords="251,787,1255,817">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEthernetLayer.html" title="ethernet : like IEthernetLayer
 
 IEthernetLayer [from inet] ↗: Module interface for Ethernet protocol layer implementations.
@@ -304,7 +304,7 @@ IEthernetLayer [from inet] ↗: Module interface for Ethernet protocol layer imp
 Source:
 ethernet: &lt;default(sizeof(ethg) &gt; 0 ? &quot;EthernetEncapsulation&quot; : &quot;&quot;)&gt; like IEthernetLayer if typename != &quot;&quot; {
     @display(&quot;p=375,825&quot;);
-}" coords="139,385,197,450">
+}" coords="347,844,405,909">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IIeee8021qLayer.html" title="ieee8021q : like IIeee8021qLayer
 
 IIeee8021qLayer [from inet] ↗
@@ -319,7 +319,7 @@ IIeee8021qLayer [from inet] ↗
 Source:
 ieee8021q: &lt;default(&quot;&quot;)&gt; like IIeee8021qLayer if typename != &quot;&quot; {
     @display(&quot;p=525,825&quot;);
-}" coords="200,385,269,450">
+}" coords="492,844,561,909">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IIeee8021rLayer.html" title="ieee8021r : like IIeee8021rLayer
 
 IIeee8021rLayer [from inet] ↗
@@ -334,7 +334,7 @@ IIeee8021rLayer [from inet] ↗
 Source:
 ieee8021r: &lt;default(&quot;&quot;)&gt; like IIeee8021rLayer if typename != &quot;&quot; {
     @display(&quot;p=675,825&quot;);
-}" coords="267,385,333,450">
+}" coords="643,844,709,909">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="li : MessageDispatcher
 [from inet] ↗
 
@@ -351,7 +351,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 li: MessageDispatcher {
     @display(&quot;p=750,900;b=1000,5,,,,1&quot;);
-}" coords="113,437,559,464">
+}" coords="251,937,1255,967">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.loopback.LoopbackInterface.html" title="lo[numLoInterfaces] : like ILoopbackInterface
 
 LoopbackInterface [from inet] ↗: Implements a loopback network interface.
@@ -360,7 +360,7 @@ ILoopbackInterface [from inet] ↗: Interface for loopback network interfaces.
 
 Source:
 lo[numLoInterfaces]: &lt;default(&quot;LoopbackInterface&quot;)&gt; like ILoopbackInterface {
-    @display(&quot;p=750,975,row,150&quot;);
+    @display(&quot;p=670,1000,row,150&quot;);
 }" alt="lo[numLoInterfaces] : like ILoopbackInterface
 
 LoopbackInterface [from inet] ↗: Implements a loopback network interface.
@@ -369,8 +369,8 @@ ILoopbackInterface [from inet] ↗: Interface for loopback network interfaces.
 
 Source:
 lo[numLoInterfaces]: &lt;default(&quot;LoopbackInterface&quot;)&gt; like ILoopbackInterface {
-    @display(&quot;p=750,975,row,150&quot;);
-}" coords="264,451,404,516">
+    @display(&quot;p=670,1000,row,150&quot;);
+}" coords="601,1019,741,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.Ieee80211Interface.html" title="wlan[numWlanInterfaces] : like IWirelessInterface
 
 Ieee80211Interface [from inet] ↗: Implements an IEEE 802.11 network interface.
@@ -379,7 +379,7 @@ IWirelessInterface [from inet] ↗: Interface for wireless network interfaces.
 
 Source:
 wlan[numWlanInterfaces]: &lt;default(&quot;Ieee80211Interface&quot;)&gt; like IWirelessInterface {
-    @display(&quot;p=375,1000,row,150;q=queue&quot;);
+    @display(&quot;p=495,1000,row,150;q=queue&quot;);
 }" alt="wlan[numWlanInterfaces] : like IWirelessInterface
 
 Ieee80211Interface [from inet] ↗: Implements an IEEE 802.11 network interface.
@@ -388,8 +388,8 @@ IWirelessInterface [from inet] ↗: Interface for wireless network interfaces.
 
 Source:
 wlan[numWlanInterfaces]: &lt;default(&quot;Ieee80211Interface&quot;)&gt; like IWirelessInterface {
-    @display(&quot;p=375,1000,row,150;q=queue&quot;);
-}" coords="79,462,257,527">
+    @display(&quot;p=495,1000,row,150;q=queue&quot;);
+}" coords="407,1019,585,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ppp.PppInterface.html" title="ppp[sizeof(pppg)] : like IPppInterface
 
 PppInterface [from inet] ↗: Implements a PPP network interface.
@@ -398,7 +398,7 @@ IPppInterface [from inet] ↗: Interface for PPP network interfaces.
 
 Source:
 ppp[sizeof(pppg)]: &lt;default(&quot;PppInterface&quot;)&gt; like IPppInterface {
-    @display(&quot;p=300,975,row,150;q=txQueue&quot;);
+    @display(&quot;p=325,1000,row,150;q=txQueue&quot;);
 }" alt="ppp[sizeof(pppg)] : like IPppInterface
 
 PppInterface [from inet] ↗: Implements a PPP network interface.
@@ -407,8 +407,8 @@ IPppInterface [from inet] ↗: Interface for PPP network interfaces.
 
 Source:
 ppp[sizeof(pppg)]: &lt;default(&quot;PppInterface&quot;)&gt; like IPppInterface {
-    @display(&quot;p=300,975,row,150;q=txQueue&quot;);
-}" coords="74,451,195,516">
+    @display(&quot;p=325,1000,row,150;q=txQueue&quot;);
+}" coords="266,1019,387,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html" title="eth[sizeof(ethg)] : like IEthernetInterface
 
 EthernetInterface [from inet] ↗: Represents an Ethernet network interface.
@@ -417,7 +417,7 @@ IEthernetInterface [from inet] ↗: Interface for Ethernet network interfaces.
 
 Source:
 eth[sizeof(ethg)]: &lt;default(&quot;EthernetInterface&quot;)&gt; like IEthernetInterface {
-    @display(&quot;p=900,975,row,150;q=txQueue&quot;);
+    @display(&quot;p=815,1000,row,150;q=txQueue&quot;);
 }" alt="eth[sizeof(ethg)] : like IEthernetInterface
 
 EthernetInterface [from inet] ↗: Represents an Ethernet network interface.
@@ -426,8 +426,8 @@ IEthernetInterface [from inet] ↗: Interface for Ethernet network interfaces.
 
 Source:
 eth[sizeof(ethg)]: &lt;default(&quot;EthernetInterface&quot;)&gt; like IEthernetInterface {
-    @display(&quot;p=900,975,row,150;q=txQueue&quot;);
-}" coords="345,451,456,516">
+    @display(&quot;p=815,1000,row,150;q=txQueue&quot;);
+}" coords="761,1019,872,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.tun.TunInterface.html" title="tun[numTunInterfaces] : like ITunnelInterface
 
 TunInterface [from inet] ↗: Implements a (simulated) TUN network interface.
@@ -436,7 +436,7 @@ ITunnelInterface [from inet] ↗: Interface for tunnel network interfaces.
 
 Source:
 tun[numTunInterfaces]: &lt;default(&quot;TunInterface&quot;)&gt; like ITunnelInterface {
-    @display(&quot;p=975,1000,row,150;q=txQueue&quot;);
+    @display(&quot;p=965,1000,row,150;q=txQueue&quot;);
 }" alt="tun[numTunInterfaces] : like ITunnelInterface
 
 TunInterface [from inet] ↗: Implements a (simulated) TUN network interface.
@@ -445,8 +445,8 @@ ITunnelInterface [from inet] ↗: Interface for tunnel network interfaces.
 
 Source:
 tun[numTunInterfaces]: &lt;default(&quot;TunInterface&quot;)&gt; like ITunnelInterface {
-    @display(&quot;p=975,1000,row,150;q=txQueue&quot;);
-}" coords="354,462,512,527">
+    @display(&quot;p=965,1000,row,150;q=txQueue&quot;);
+}" coords="887,1019,1045,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.virtual.VirtualInterface.html" title="virt[numVirtInterfaces] : like IVirtualInterface
 
 VirtualInterface [from inet] ↗: Implements a virtual network interface.
@@ -455,7 +455,7 @@ IVirtualInterface [from inet] ↗: Interface for virtual network interfaces.
 
 Source:
 virt[numVirtInterfaces]: &lt;default(&quot;VirtualInterface&quot;)&gt; like IVirtualInterface {
-    @display(&quot;p=975,1000,row,150;q=txQueue&quot;);
+    @display(&quot;p=1140,1000,row,150;q=txQueue&quot;);
 }" alt="virt[numVirtInterfaces] : like IVirtualInterface
 
 VirtualInterface [from inet] ↗: Implements a virtual network interface.
@@ -464,8 +464,8 @@ IVirtualInterface [from inet] ↗: Interface for virtual network interfaces.
 
 Source:
 virt[numVirtInterfaces]: &lt;default(&quot;VirtualInterface&quot;)&gt; like IVirtualInterface {
-    @display(&quot;p=975,1000,row,150;q=txQueue&quot;);
-}" coords="355,462,511,527">
+    @display(&quot;p=1140,1000,row,150;q=txQueue&quot;);
+}" coords="1063,1019,1219,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.ipv4.Ipv4NetworkLayer.html" title="ipv4 : like INetworkLayer
 
 Ipv4NetworkLayer [from inet] ↗: Network layer of an IPv4 node.
@@ -484,7 +484,7 @@ INetworkLayer [from inet] ↗
 Source:
 ipv4: &lt;default(&quot;Ipv4NetworkLayer&quot;)&gt; like INetworkLayer if hasIpv4 {
     @display(&quot;p=375,375;q=queue&quot;);
-}" coords="148,186,197,251">
+}" coords="356,394,405,459">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.ipv6.Ipv6NetworkLayer.html" title="ipv6 : like INetworkLayer
 
 Ipv6NetworkLayer [from inet] ↗: Represents a complete IPv6 network layer (L3), to be used within hosts and routers.
@@ -503,7 +503,7 @@ INetworkLayer [from inet] ↗
 Source:
 ipv6: &lt;default(&quot;Ipv6NetworkLayer&quot;)&gt; like INetworkLayer if hasIpv6 {
     @display(&quot;p=525,375;q=queue&quot;);
-}" coords="214,186,263,251">
+}" coords="506,394,555,459">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.contract.INetworkLayer.html" title="generic : like INetworkLayer
 
 INetworkLayer [from inet] ↗
@@ -518,7 +518,7 @@ INetworkLayer [from inet] ↗
 Source:
 generic: &lt;default(&quot;&quot;)&gt; like INetworkLayer if hasGn {
     @display(&quot;p=675,375;q=queue&quot;);
-}" coords="275,186,329,251">
+}" coords="651,394,705,459">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="nl : MessageDispatcher
 [from inet] ↗
 
@@ -535,7 +535,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 nl: MessageDispatcher {
     @display(&quot;p=750,450;b=1000,5,,,,1&quot;);
-}" coords="113,238,559,265">
+}" coords="251,487,1255,517">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.transportlayer.contract.IUdp.html" title="udp : like IUdp
 
 IUdp [from inet] ↗: UDP protocol interface.
@@ -550,7 +550,7 @@ IUdp [from inet] ↗: UDP protocol interface.
 Source:
 udp: &lt;default(firstAvailableOrEmpty(&quot;Udp&quot;))&gt; like IUdp if hasUdp {
     @display(&quot;p=375,225&quot;);
-}" coords="148,119,192,184">
+}" coords="356,244,400,309">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.transportlayer.contract.ITcp.html" title="tcp : like ITcp
 
 ITcp [from inet] ↗: Interface for TCP protocol implementations.
@@ -565,7 +565,7 @@ ITcp [from inet] ↗: Interface for TCP protocol implementations.
 Source:
 tcp: &lt;default(firstAvailableOrEmpty(&quot;Tcp&quot;, &quot;TcpLwip&quot;, &quot;TcpNsc&quot;))&gt; like ITcp if hasTcp {
     @display(&quot;p=525,225&quot;);
-}" coords="214,119,258,184">
+}" coords="506,244,550,309">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.transportlayer.contract.ISctp.html" title="sctp : like ISctp
 
 ISctp [from inet] ↗: Interface for SCTP protocol.
@@ -580,7 +580,7 @@ ISctp [from inet] ↗: Interface for SCTP protocol.
 Source:
 sctp: &lt;default(firstAvailableOrEmpty(&quot;Sctp&quot;))&gt; like ISctp if hasSctp {
     @display(&quot;p=675,225&quot;);
-}" coords="280,119,324,184">
+}" coords="656,244,700,309">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.transportlayer.contract.IQuic.html" title="quic : like IQuic
 
 IQuic [from inet] ↗: QUIC protocol interface.
@@ -595,7 +595,7 @@ IQuic [from inet] ↗: QUIC protocol interface.
 Source:
 quic: &lt;default(firstAvailableOrEmpty(&quot;Quic&quot;))&gt; like IQuic if hasQuic {
     @display(&quot;p=825,226&quot;);
-}" coords="347,120,391,185">
+}" coords="806,245,850,310">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="tn : MessageDispatcher
 [from inet] ↗
 
@@ -612,7 +612,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 tn: MessageDispatcher {
     @display(&quot;p=750,300;b=1000,5,,,,1&quot;);
-}" coords="113,171,559,198">
+}" coords="251,337,1255,367">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" title="app[numApps] : like IApp
 
 IApp [from inet] ↗: Generic application interface.
@@ -627,7 +627,7 @@ IApp [from inet] ↗: Generic application interface.
 Source:
 app[numApps]: &lt;&gt; like IApp {
     @display(&quot;p=375,75,row,150&quot;);
-}" coords="117,53,219,118">
+}" coords="325,94,427,159">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="at : MessageDispatcher
 [from inet] ↗
 
@@ -644,12 +644,12 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 at: MessageDispatcher {
     @display(&quot;p=750,150;b=1000,5,,,,1&quot;);
-}" coords="113,105,559,132">
+}" coords="251,187,1255,217">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-inheritance.png" width="168" height="114" usemap="#rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-inheritance"/>
+<img src="../_static/ned/rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-inheritance.png" width="168" height="114" usemap="#rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-inheritance"/>
 <map id="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-inheritance" name="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost.html" target="_parent" title="Compound Module SumoPedestrianHost" alt="" coords="6,81,163,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" target="_parent" title="Compound Module AdhocHost [from inet] ↗" alt="" coords="39,6,130,33"/>
@@ -886,7 +886,7 @@ for ad hoc mode operation and enabling packet forwarding.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=automotive/realistic/pedestrian,#287ed1,45</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1;i=automotive/realistic/pedestrian,#287ed1,45</td>
       <td></td>
    </tr>
 </table>
@@ -1469,18 +1469,18 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #1a1a1a; ">ipv4</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">configurator</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">netmask</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;255.255.0.0&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">ipv4</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ip</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">limitedBroadcast</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">wlan</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">address</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;auto&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/pedestrian,#287ed1,45&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1;i=automotive/realistic/pedestrian,#287ed1,45&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
 }
 </span></pre>
 File: <a href="showcases-mobility-sumo-crossing-SumoPedestrianHost.ned.html">showcases/mobility/sumo/crossing/SumoPedestrianHost.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

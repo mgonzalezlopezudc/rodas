@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanLatestValueQueue</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,21 +67,23 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Latest-value overwrite CAN transmit queue modeling bounded ECU mailbox slots.</p>
-<p>Extends <a class="externaltype" title="inet.queueing.queue.PacketQueue [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.queue.PacketQueue.html">PacketQueue</a> with key-based frame replacement: when a new packet
-arrives with the same CAN arbitration key (frame format, CAN ID, and RTR
-flag, extracted from its <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a> tag or leading <a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a>) as one or
-more already-queued packets, those older queued entries are evicted and
-deleted before the new frame is enqueued. Capacity checks account for the
-entries about to be superseded so fresh updates are not blocked by stale data.</p>
-<p><b>See also:</b> <a class="externaltype" title="inet.queueing.queue.PacketQueue [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.queue.PacketQueue.html">PacketQueue</a>, <a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>, <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a>, <a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a></p>
-<img src="rodas.linklayer.can.common.CanLatestValueQueue-type.png" width="194" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Keeps the newest waiting CAN frame for each arbitration key.</p>
+<p>An electronic control unit (ECU) can have a mailbox for the latest sensor
+value. If two updates arrive before the first leaves the queue, the second
+replaces the first. A frame already removed from the queue is unaffected.</p>
+<p>The key combines the frame format, CAN identifier and remote transmission
+request (RTR) flag. The queue reads it from <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a> or <a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a>.
+A replacement can reuse the space occupied by the older value even when
+the queue is full. Use a regular <a class="externaltype" title="inet.queueing.queue.PacketQueue [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.queue.PacketQueue.html">PacketQueue</a> if every sample must wait
+for its own turn.</p>
+<p><b>See also:</b> <a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a></p>
+<img src="../_static/ned/rodas.linklayer.can.common.CanLatestValueQueue-type.png" width="194" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.can.common.CanLatestValueQueue.html" title="" alt="" coords="0,35,194,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.can.common.CanLatestValueQueue-inheritance.png" width="175" height="114" usemap="#rodas.linklayer.can.common.CanLatestValueQueue-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.can.common.CanLatestValueQueue-inheritance.png" width="175" height="114" usemap="#rodas.linklayer.can.common.CanLatestValueQueue-inheritance"/>
 <map id="rodas.linklayer.can.common.CanLatestValueQueue-inheritance" name="rodas.linklayer.can.common.CanLatestValueQueue-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.can.common.CanLatestValueQueue.html" target="_parent" title="Simple Module CanLatestValueQueue" alt="" coords="6,81,170,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.queue.PacketQueue.html" target="_parent" title="Simple Module PacketQueue [from inet] ↗" alt="" coords="35,6,140,33"/>
@@ -416,16 +418,19 @@ which can act as a packet queue with more complex behavior.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Latest-value overwrite CAN transmit queue modeling bounded ECU mailbox slots.
+// Keeps the newest waiting CAN frame for each arbitration key.
 //
-// Extends ~PacketQueue with key-based frame replacement: when a new packet
-// arrives with the same CAN arbitration key (frame format, CAN ID, and RTR
-// flag, extracted from its ~CanReq tag or leading ~CanFrameHeader) as one or
-// more already-queued packets, those older queued entries are evicted and
-// deleted before the new frame is enqueued. Capacity checks account for the
-// entries about to be superseded so fresh updates are not blocked by stale data.
+// An electronic control unit (ECU) can have a mailbox for the latest sensor
+// value. If two updates arrive before the first leaves the queue, the second
+// replaces the first. A frame already removed from the queue is unaffected.
 //
-// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~PacketQueue, ~CanInterface, ~CanMac, ~CanReq, ~CanFrameHeader
+// The key combines the frame format, CAN identifier and remote transmission
+// request (RTR) flag. The queue reads it from ~CanReq or ~CanFrameHeader.
+// A replacement can reuse the space occupied by the older value even when
+// the queue is full. Use a regular ~PacketQueue if every sample must wait
+// for its own turn.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanInterface, ~CanMac
 //
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanLatestValueQueue</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">PacketQueue</span><span style="color: #1a1a1a; font-style: italic; ">
 {
@@ -434,14 +439,14 @@ which can act as a packet queue with more complex behavior.</p>
 }
 </span></pre>
 File: <a href="src-rodas-linklayer-can-common-CanLatestValueQueue.ned.html">src/rodas/linklayer/can/common/CanLatestValueQueue.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

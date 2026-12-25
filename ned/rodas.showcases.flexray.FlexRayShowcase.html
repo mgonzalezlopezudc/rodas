@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayShowcase</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -68,17 +68,17 @@
 </span><div style="clear: both;"/>
 
 <p>Shared three-ECU cluster for the controlled FlexRay showcase configurations.</p>
-<img src="rodas.showcases.flexray.FlexRayShowcase-type.png" width="644" height="346" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.flexray.FlexRayShowcase-type.png" width="644" height="346" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" title="configuration : FlexRayClusterConfiguration
 
-Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+Reads the XML schedule shared by a group of FlexRay nodes.
 
 Source:
 configuration: FlexRayClusterConfiguration {
     @display(&quot;p=75,45&quot;);
 }" alt="configuration : FlexRayClusterConfiguration
 
-Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+Reads the XML schedule shared by a group of FlexRay nodes.
 
 Source:
 configuration: FlexRayClusterConfiguration {
@@ -86,7 +86,7 @@ configuration: FlexRayClusterConfiguration {
 }" coords="31,65,124,130">
 <area shape="rect" href="rodas.node.flexray.FlexRayNode.html" title="node[3] : FlexRayNode
 
-FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+Models one electronic control unit (ECU) on a FlexRay network.
 
 Source:
 node[3]: FlexRayNode {
@@ -96,7 +96,7 @@ node[3]: FlexRayNode {
     @display(&quot;p=135,130,row,170;i=automotive/realistic/ecu&quot;);
 }" alt="node[3] : FlexRayNode
 
-FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+Models one electronic control unit (ECU) on a FlexRay network.
 
 Source:
 node[3]: FlexRayNode {
@@ -124,7 +124,7 @@ tap[3]: WireJunction if !starOnA {
 }" coords="117,222,157,263">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starA : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
 starA: FlexRayActiveStar if starOnA {
@@ -132,7 +132,7 @@ starA: FlexRayActiveStar if starOnA {
     @display(&quot;p=305,215&quot;);
 }" alt="starA : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
 starA: FlexRayActiveStar if starOnA {
@@ -141,7 +141,7 @@ starA: FlexRayActiveStar if starOnA {
 }" coords="287,235,331,300">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starB : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
 starB: FlexRayActiveStar if dualChannel {
@@ -149,7 +149,7 @@ starB: FlexRayActiveStar if dualChannel {
     @display(&quot;p=305,65&quot;);
 }" alt="starB : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
 starB: FlexRayActiveStar if dualChannel {
@@ -161,39 +161,47 @@ starB: FlexRayActiveStar if dualChannel {
 IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
 
 Source:
-busVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot;;" alt="busVisualizer : like IAutomotiveBusVisualizer
+busVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot; {
+    @display(&quot;p=525,45;is=vs&quot;);
+}" alt="busVisualizer : like IAutomotiveBusVisualizer
 
 IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
 
 Source:
-busVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot;;" coords="229,169,320,230">
+busVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot; {
+    @display(&quot;p=525,45;is=vs&quot;);
+}" coords="482,77,573,118">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager if hasScenarioManager;" alt="scenarioManager : ScenarioManager
+scenarioManager: ScenarioManager if hasScenarioManager {
+    @display(&quot;p=525,230;is=s&quot;);
+}" alt="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager if hasScenarioManager;" coords="118,56,237,117">
+scenarioManager: ScenarioManager if hasScenarioManager {
+    @display(&quot;p=525,230;is=s&quot;);
+}" coords="468,258,587,307">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.flexray.FlexRayShowcase-usage.png" width="358" height="114" usemap="#rodas.showcases.flexray.FlexRayShowcase-usage"/>
+<img src="../_static/ned/rodas.showcases.flexray.FlexRayShowcase-usage.png" width="358" height="114" usemap="#rodas.showcases.flexray.FlexRayShowcase-usage"/>
 <map id="rodas.showcases.flexray.FlexRayShowcase-usage" name="rodas.showcases.flexray.FlexRayShowcase-usage">
-<area shape="rect" id="node1" href="rodas.showcases.flexray.FlexRayShowcase.html" target="_parent" title="Network FlexRayShowcase" alt="" coords="95,6,234,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="6,81,140,109"/>
-<area shape="rect" id="node3" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" target="_parent" title="Module Interface IAutomotiveBusVisualizer" alt="" coords="163,81,353,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.flexray.FlexRayShowcase.html" target="_parent" title="Network FlexRayShowcase" alt="" coords="123,6,262,33"/>
+<area shape="rect" id="node2" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" target="_parent" title="Module Interface IAutomotiveBusVisualizer" alt="" coords="6,81,195,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="218,81,353,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.flexray.FlexRayShowcase-inheritance.png" width="150" height="114" usemap="#rodas.showcases.flexray.FlexRayShowcase-inheritance"/>
+<img src="../_static/ned/rodas.showcases.flexray.FlexRayShowcase-inheritance.png" width="150" height="114" usemap="#rodas.showcases.flexray.FlexRayShowcase-inheritance"/>
 <map id="rodas.showcases.flexray.FlexRayShowcase-inheritance" name="rodas.showcases.flexray.FlexRayShowcase-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.flexray.FlexRayShowcase.html" target="_parent" title="Network FlexRayShowcase" alt="" coords="6,81,145,109"/>
 <area shape="rect" id="node2" href="rodas.examples.flexray.FlexRayCluster.html" target="_parent" title="Network FlexRayCluster" alt="" coords="15,6,135,33"/>
@@ -552,19 +560,23 @@ Unresolved types are missing from the diagram.</p>
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">busVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasScenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">busVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=525,45;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=525,230;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
 }
 </span></pre>
 File: <a href="showcases-flexray-FlexRayShowcase.ned.html">showcases/flexray/FlexRayShowcase.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

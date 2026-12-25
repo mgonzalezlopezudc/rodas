@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>Ieee80211MgmtOcb</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,19 +67,20 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>IEEE 802.11 management module for operation outside the context of a BSS (OCB).</p>
-<p>Extends <a class="externaltype" title="inet.linklayer.ieee80211.mgmt.Ieee80211MgmtAdhoc [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.Ieee80211MgmtAdhoc.html">Ieee80211MgmtAdhoc</a> by configuring the station MIB to OCB mode during
-initialization per IEEE Std 802.11 clause 11.18, allowing immediate data frame
-exchange without scanning, authentication, association, or BSS synchronization.
-Optional OCB management frames and services are not modeled.</p>
+<p>Allows direct data exchange on a common channel without scanning for an
+access point or associating with one.</p>
+<p>The extended INET build selects operation outside a basic service set (OCB)
+at initialization. Stock INET 4.8 uses its independent data path with a
+wildcard BSSID, so frame filtering can differ from native OCB. The model
+omits optional OCB management services.</p>
 <p><b>See also:</b> <a class="externaltype" title="inet.linklayer.ieee80211.mgmt.Ieee80211MgmtAdhoc [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.Ieee80211MgmtAdhoc.html">Ieee80211MgmtAdhoc</a>, <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a></p>
-<img src="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-type.png" width="181" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-type.png" width="181" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb.html" title="" alt="" coords="0,35,181,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-inheritance.png" width="178" height="114" usemap="#rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-inheritance.png" width="178" height="114" usemap="#rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-inheritance"/>
 <map id="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-inheritance" name="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb.html" target="_parent" title="Simple Module Ieee80211MgmtOcb" alt="" coords="13,81,165,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.Ieee80211MgmtAdhoc.html" target="_parent" title="Simple Module Ieee80211MgmtAdhoc [from inet] ↗" alt="" coords="6,6,173,33"/>
@@ -221,12 +222,13 @@ the IBSS. TSF synchronization, beacon suppression, and power saving are not mode
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// IEEE 802.11 management module for operation outside the context of a BSS (OCB).
+// Allows direct data exchange on a common channel without scanning for an
+// access point or associating with one.
 //
-// Extends ~Ieee80211MgmtAdhoc by configuring the station MIB to OCB mode during
-// initialization per IEEE Std 802.11 clause 11.18, allowing immediate data frame
-// exchange without scanning, authentication, association, or BSS synchronization.
-// Optional OCB management frames and services are not modeled.
+// The extended INET build selects operation outside a basic service set (OCB)
+// at initialization. Stock INET 4.8 uses its independent data path with a
+// wildcard BSSID, so frame filtering can differ from native OCB. The model
+// omits optional OCB management services.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~Ieee80211MgmtAdhoc, ~ItsG5Interface
 //
@@ -237,14 +239,14 @@ the IBSS. TSF synchronization, beacon suppression, and power saving are not mode
 }
 </span></pre>
 File: <a href="src-rodas-linklayer-ieee80211-mgmt-Ieee80211MgmtOcb.ned.html">src/rodas/linklayer/ieee80211/mgmt/Ieee80211MgmtOcb.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

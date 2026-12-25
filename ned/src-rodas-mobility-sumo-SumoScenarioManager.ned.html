@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoScenarioManager.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.</p>
+<p>Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.</p>
 </td>
    </tr>
 </table>
@@ -87,23 +87,26 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+// Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 //
-// Opens one SUMO session per process (using either an out-of-process TraCI
-// connection or the optional in-process embedded backend), checks that SUMO
-// starts at t=0 with a positive whole-millisecond step length, and advances
-// SUMO at every step boundary. On each step, it validates incoming states,
-// collects any enabled pedestrian, vehicle type, traffic light, and detector
-// observations, commits an immutable snapshot, updates bound ~SumoMobility and
-// ~SumoPedestrianMobility modules, emits `stepCompleted`, and submits queued
-// vehicle speed, reroute, and traffic light phase commands.
+// Use TraCI to run SUMO as a separate process or the embedded backend to run it
+// in this process. The manager opens one session per process. SUMO must start
+// at zero and use a positive step length in whole milliseconds.
+//
+// At each boundary the manager advances SUMO, checks the observations and saves
+// one snapshot. It updates ~SumoMobility and ~SumoPedestrianMobility, emits
+// `stepCompleted` and then submits queued speed, route and signal commands. A
+// speed request submitted at this boundary can first affect a later snapshot.
+//
+// Enable the observations needed by your application, such as pedestrians,
+// vehicle types, lanes, traffic lights or detectors.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SumoMobility, ~SumoPedestrianMobility, ~SumoNodeManager, ~SumoPhysicalEnvironment
 //
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">backend</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;traci&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;embedded&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;traci&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// SUMO session backend: &quot;traci&quot; launches SUMO over TraCI, &quot;embedded&quot; uses the SumoEmbedded feature
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">backend</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;traci&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;embedded&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;traci&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// &quot;traci&quot; starts a separate SUMO process. &quot;embedded&quot; runs SUMO in the simulator process via libsumo.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sumoExecutable</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;sumo&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Headless SUMO executable path or name for the TraCI backend (resolved via PATH if no directory is given)
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sumoConfiguration</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Path to the SUMO .sumocfg file, resolved relative to the simulation working directory
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sumoSeed</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">42</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Random seed passed to SUMO
@@ -119,14 +122,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

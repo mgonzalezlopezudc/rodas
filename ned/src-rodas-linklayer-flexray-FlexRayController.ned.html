@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayController.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,8 @@
       <td><a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.</p>
+<p>Runs the FlexRay schedule for one node and controls one or two <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>
+modules.</p>
 </td>
    </tr>
 </table>
@@ -87,16 +88,23 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.
+// Runs the FlexRay schedule for one node and controls one or two ~FlexRayPhy
+// modules.
 //
-// Connects a host endpoint (~IFlexRayHost) to up to two ~FlexRayPhy channel
-// modules using an ~OscillatorBasedClock driven by a 25 ns
-// ~ConstantDriftOscillator. Executes the 17-state Protocol Operation Control
-// (POC) state machine covering host configuration (~FlexRayCommandReq),
-// channel wakeup, TT-D coldstart and follower integration startup, static TDMA
-// and independent per-channel dynamic FTDMA scheduling, fault-tolerant midpoint
-// (FTM) offset and rate clock correction in the Network Idle Time (NIT), and
-// transmit buffer snapshotting (~FlexRayReq) and payload delivery (~FlexRayInd).
+// The host issues ~FlexRayCommandReq commands for configuration, wakeup and
+// startup. The controller can initiate a schedule with other startup nodes or
+// join one already running. Its protocol operation control (POC) state machine
+// manages these transitions.
+//
+// The host writes a value with ~FlexRayReq. At slot assembly the controller
+// takes a snapshot of the buffer. A later write must wait for another
+// opportunity. Static slots have fixed times. Dynamic slots advance separately
+// on each channel according to the traffic there. A received frame reaches the
+// host with a ~FlexRayInd tag.
+//
+// The controller uses an ~OscillatorBasedClock with a nominal 25 ns tick. It
+// compares synchronization frame arrivals with the schedule and combines the
+// measurements using a fault-tolerant midpoint to correct offset and rate.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayInterface, ~FlexRayClusterConfiguration, ~FlexRayPhy, ~IFlexRayHost, ~FlexRayReq, ~FlexRayInd, ~FlexRayCommandReq, ~FlexRayStatusInd
 //
@@ -153,14 +161,14 @@
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

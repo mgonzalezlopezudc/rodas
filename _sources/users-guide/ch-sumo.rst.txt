@@ -3,176 +3,124 @@
 Traffic Co-Simulation with Eclipse SUMO
 =======================================
 
-If you simulate a highway V2X network by moving cars along straight mathematical
-lines (such as :ned:`LinearMobility`) or replaying a static prerecorded GPS
-trace file, your simulation misses two defining realities of vehicular
-communications:
-
-1. **Realistic microscopic road behavior**: Real vehicles obey **microscopic
-   car-following models** (such as SUMO's default **Krauss** model or the
-   **Intelligent Driver Model, IDM**) and lane-changing rules — accelerating
-   smoothly from red lights with bounded traction, maintaining safe headway
-   gaps proportional to speed and reaction time, queuing behind slower trucks,
-   yielding to pedestrians at crosswalks, and entering or leaving the road
-   network dynamically. Because of physical inertia and finite braking
-   deceleration, even an instant wireless brake command takes seconds and tens
-   of meters to stop a highway car.
-2. **Bidirectional (closed-loop) feedback**: When a car receives an ITS-G5
-   emergency brake warning or a roadside green-light speed advisory, the car
-   *actually slows down or changes routes*! That physical reaction alters the
-   inter-vehicle spacing, changes whether a tall truck blocks the 5.9 GHz radio
-   line-of-sight, and changes traffic density (and therefore Channel Busy Ratio)
-   for every other car on the road.
-
-**Eclipse SUMO** (*Simulation of Urban MObility*) is the de facto open-source
-microscopic road traffic simulator. RODAS integrates natively with Eclipse SUMO
-to drive vehicle and pedestrian mobility, dynamic host lifecycles, live
-traffic-light observations, dynamic 3D vehicle radio obstructions, closed-loop
-speed/route/signal control, and synchronized 2D/3D Qtenv visualizations. This
-chapter explains the co-simulation theory behind coupling two fundamentally
-different simulation engines, and shows how to configure and analyze SUMO
-scenarios in RODAS. For C++ internals, session backends, and extending
-observations, see :doc:`/developers-guide/ch-sumo`.
-
-.. figure:: figures/sumo_cosim_scenario.svg
-   :alt: On a European city street with a yellow taxi, a city bus, a traffic light, and a crossing pedestrian, Eclipse SUMO advances traffic in discrete steps and feeds positions, speeds, and signal states upward to RODAS, which returns speed and signal commands.
+.. figure:: figures/openings/traffic-steps.svg
+   :alt: A warning arrives at 135 ms. The manager submits the speed request at 200 ms. The first chance to observe its effect is at 300 ms.
    :align: center
    :width: 100%
 
-   Closed-loop co-simulation between Eclipse SUMO microscopic road traffic
-   and RODAS discrete-event network simulation.
+A warning reaches a car at 135 ms. The car asks to slow down.
+Why might the first speed change appear at 300 ms?
+
+Eclipse SUMO (Simulation of Urban MObility) advances vehicles,
+pedestrians and traffic lights. OMNeT++ schedules network events.
+**Co-simulation** means that the two simulations exchange information
+while they run. RODAS supplies SUMO positions to the radios and passes
+requests from network applications back to SUMO.
 
 .. _ug:sec:sumo:theory:
 
-Theoretical Foundations of Network–Traffic Co-Simulation
---------------------------------------------------------
+Follow a request across two traffic steps
+-----------------------------------------
 
-Coupling a Discrete-Event Simulator with a Time-Stepped Simulator
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+OMNeT++ handles each event at its own timestamp. SUMO advances traffic
+in fixed steps. With a 100 ms step, the network uses one set of positions
+and speeds, called a **snapshot**, from 100 ms until the 200 ms update.
 
-OMNeT++/INET and Eclipse SUMO advance simulated time in two fundamentally
-different ways:
+1. At 135 ms the application receives the warning. It queues a speed
+   request using the 100 ms snapshot.
+2. At 200 ms :ned:`SumoScenarioManager` advances traffic, publishes
+   the new snapshot and submits requests made **before** 200 ms.
+3. At 300 ms the new snapshot can show the effect. SUMO's car-following
+   rules may also influence the speed.
 
-- **OMNeT++/INET is discrete-event**: Events occur at arbitrary continuous
-  timestamps down to picosecond precision — a 5.9 GHz radio frame might start
-  at ``810.248334 ms``, trigger a CAN arbitration at ``810.484334 ms``, and
-  finish a FlexRay slot at ``812.146075 ms``.
-- **Eclipse SUMO is time-stepped**: All vehicles, pedestrians, and traffic
-  lights advance together in fixed discrete steps :math:`\Delta t` (commonly
-  ``100 ms``, configurable down to ``1 ms``).
-
-Synchronizing these two worlds cleanly requires solving four subtle engineering
-problems — all of which RODAS handles explicitly:
-
-1. **Deterministic event ordering at step boundaries** (Priority ``−1``):
-   Suppose a SUMO step and a periodic application broadcast are both scheduled
-   at exactly ``t = 200.0 ms``. Which one should run first? RODAS's
-   :ned:`SumoScenarioManager` assigns its internal step timer OMNeT++
-   scheduling priority ``−1``, strictly ahead of ordinary priority-``0``
-   network events. Consequently, a packet transmitted at ``200.0 ms`` *always*
-   uses the fresh ``200.0 ms`` vehicle pose, never the stale ``100.0 ms`` pose.
-2. **Zero-Order Hold (ZOH) poses and discontinuous motion**: Between SUMO steps
-   (for example, at ``t = 150 ms`` with a 100 ms step), vehicles hold their
-   last sampled pose and then *jump* discretely to their new coordinates at
-   ``200 ms``. In standard wireless simulators, a sudden position jump across a
-   spatial grid boundary can fool a radio medium's spatial **neighbor cache**
-   into missing a newly in-range receiver. RODAS's :ned:`SumoMobility` and
-   :ned:`SumoPedestrianMobility` explicitly declare
-   ``isPositionContinuous() == false``, instructing :ned:`RadioMedium` to
-   bypass stale neighbor-cache cells automatically.
-3. **Closed-loop command causality**: When an application reacts to a received
-   packet at ``t = 135 ms`` by requesting a slower speed from SUMO, that
-   command is queued and submitted to SUMO at the end of the ``200 ms`` step
-   (strictly requiring ``requestedAt < snapshot.time``), so SUMO's physics
-   engine integrates the deceleration during ``[200 ms, 300 ms]`` and the
-   slower speed first appears in the ``300 ms`` snapshot. (If an
-   application instead submits a request *inside* a ``stepCompleted`` listener
-   at ``200 ms``, ``200 < 200`` is false, so it waits cleanly for the ``300 ms``
-   step — preventing zero-time feedback loops.)
-4. **Step-boundary quantization**: Because discrete traffic steps act like a
-   periodic sampler, a tiny 2 ms communication delay can have **zero effect**
-   at one incident time — yet shift observed vehicle braking by a full
-   **100 ms** if that 2 ms pushes actuation across a SUMO step boundary!
+At a shared timestamp the manager runs at priority −1, before ordinary
+network events at priority 0. A request at exactly 200 ms misses that
+submission. It is eligible at 300 ms and can first affect the 400 ms
+sample. See the :doc:`signal advisory </showcases/mobility/sumo/doc/index>`
+for a runnable comparison.
 
 .. figure:: figures/sumo_step_quantization.png
    :align: center
    :width: 100%
+   :alt: A request that misses the current update waits until the next SUMO step.
 
-   How discrete 100 ms SUMO steps quantize continuous INET communication
-   latencies: an incident at 810 ms produces identical 1.000 s braking across
-   Distributed, Domain, and Zonal layouts, whereas an incident at 898 ms
-   exposes the Domain/FlexRay extra delay as a full 100 ms reaction penalty!
+   A small change in network delay can move a command across a traffic
+   step. Compare warnings at 810 and 898 ms in
+   :doc:`ch-automotive-platform`.
 
-Coordinate Mapping and Dynamic 3D Vehicle Obstructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Where is the antenna?
+~~~~~~~~~~~~~~~~~~~~~
 
-SUMO and INET also use slightly different geometric conventions:
+SUMO locates a vehicle at the center of the front bumper on the
+ground plane. Its Cartesian coordinates already include the road
+network's offset. A heading of 0° points north and 90° points east.
+INET measures yaw counterclockwise from east. RODAS converts the angle
+when updating the vehicle. For example, eastbound traffic has zero yaw.
 
-- **Position**: SUMO's Cartesian ``(x, y)`` coordinate marks the **center of
-  the vehicle's front bumper** on the ground plane (``z = 0``), already
-  including any network offset stored in ``.net.xml``.
-- **Orientation**: SUMO measures compass heading **clockwise from north**
-  (``0° = North, 90° = East``), whereas INET uses standard mathematical yaw
-  **counter-clockwise from east**. RODAS converts automatically via:
+.. math::
 
-  .. math::
+   \text{yaw}_{\text{INET}} = 90^\circ - \text{heading}_{\text{SUMO}}
 
-     \text{yaw}_{\text{INET}} = 90^\circ - \text{heading}_{\text{SUMO}}
+For a roof antenna, offset its position from the bumper. Otherwise
+a path that appears to pass above a car may cross its body in the
+radio model. :ned:`SumoPhysicalEnvironment` updates the body and cabin
+volumes at each step. An obstacle-loss model then determines how much
+a particular path is attenuated.
 
-Furthermore, vehicles are not just radio antennas — their steel bodies and
-cabins physically **shadow and attenuate** 5.9 GHz radio waves! A tall freight
-truck sitting between two passenger cars can easily add 10–20 dB of obstruction
-loss (or completely block line-of-sight). RODAS's :ned:`SumoPhysicalEnvironment`
-automatically updates dynamic 3D vehicle body and cabin cuboids at every SUMO
-step so INET's wireless obstacle-loss models account for moving traffic
-shadowing alongside static buildings.
+.. important::
+
+   Positions jump at step boundaries. With stock INET disable the radio
+   medium's neighbor cache (``*.radioMedium.neighborCache.typename = ""``)
+   so that an old list of nearby radios cannot hide a new neighbor.
+   The extended framework checks for discontinuous motion automatically.
 
 .. figure:: figures/sumo_coords_and_carfollowing.svg
    :align: center
    :width: 100%
+   :alt: The position and heading define a vehicle’s pose. A following vehicle adjusts its speed to the vehicle ahead.
 
-   SUMO-to-INET front-bumper origin and compass-to-yaw transform (A), dynamic
-   3D metallic truck shadowing vs. elevated RSU line-of-sight (B), and the
-   exact causal timeline showing why a radio warning accepted at ``135 ms``
-   first slows the vehicle at ``300 ms`` under a 100 ms traffic step (C).
+   A shows how to convert a vehicle's position and heading. B shows
+   how antenna height changes which paths cross a truck. In C, follow
+   the request made between steps to the first later speed sample.
 
 .. _ug:sec:sumo:architecture:
 
-RODAS's SUMO Co-Simulation Architecture
----------------------------------------
+How RODAS connects the two simulations
+--------------------------------------
 
 .. figure:: figures/sumo_architecture.svg
    :align: center
    :width: 100%
+   :alt: SUMO supplies road user positions through the manager. Network applications return commands through the same manager.
 
-   Dataflow and control loop between Eclipse SUMO, :ned:`SumoScenarioManager`,
-   predefined and dynamic road-user hosts, discontinuous :ned:`RadioMedium`,
-   3D :ned:`SumoPhysicalEnvironment`, and 2D/3D Qtenv visualizers.
+   Follow a vehicle position from SUMO to the mobility model, radio
+   and display. Follow a speed request back through the manager to
+   SUMO. The two directions have different timing.
 
-Operating Modes and Build Prerequisites
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Choose how to run SUMO
+~~~~~~~~~~~~~~~~~~~~~~
 
-RODAS supports three operating modes depending on whether you need live traffic
-or just static road maps:
+To inspect a road map, open the ``.net.xml`` file through
+:ned:`SumoRoadNetworkCanvasVisualizer` (2D) or
+:ned:`SumoRoadNetworkOsgVisualizer` (3D). Both can draw the roads in
+Qtenv without running SUMO.
 
-1. **Static road viewer**:
-   :ned:`SumoRoadNetworkCanvasVisualizer` (2D) and
-   :ned:`SumoRoadNetworkOsgVisualizer` (3D) render a SUMO ``.net.xml`` road
-   network directly in Qtenv without starting a traffic simulation.
-2. **Live TraCI backend** (``backend = "traci"``):
-   :ned:`SumoScenarioManager` launches one headless ``sumo`` child process per
-   OMNeT++ process and communicates over IPv4 loopback. On Linux, this requires
-   the ``sumo`` executable, matching C++ headers, ``libtracicpp``, and kernel
-   support for ``pidfd_open`` / ``pidfd_getfd`` to verify the child's TraCI
-   listener securely before connecting.
-3. **Embedded libsumo backend** (``backend = "embedded"``):
-   RODAS runs the traffic simulation in the OMNeT++ process through
-   ``libsumocpp``. This avoids launching a child process for each run.
+For moving traffic, choose where SUMO runs. The RODAS build links both
+libraries. Each OMNeT++ process can have one active SUMO session.
 
-Only **one active SUMO session** is permitted per OMNeT++ process across both
-live backends. The standalone RODAS build links both SUMO backends.
-Load OMNeT++, INET and RODAS in that order as described in the repository
-README. Start a live run from the RODAS root.
+* With ``backend = "traci"``, :ned:`SumoScenarioManager` starts a
+  separate ``sumo`` process without a graphical interface. The Traffic
+  Control Interface (TraCI) carries commands and observations over a
+  local IPv4 connection. On Linux you need the executable, matching
+  headers, ``libtracicpp`` and kernel support for ``pidfd_open`` and
+  ``pidfd_getfd``. The manager uses these calls to verify which process
+  opened the port before connecting.
+* With ``backend = "embedded"``, the manager calls ``libsumocpp``
+  directly in the OMNeT++ process. There is no separate traffic
+  process to launch.
+
+Follow :doc:`/README` to load OMNeT++, INET and RODAS. Start this
+live traffic example at the RODAS root.
 
 .. code-block:: sh
 
@@ -181,110 +129,115 @@ README. Start a live run from the RODAS root.
 
 .. _ug:sec:sumo:hosts:
 
-Predefined vs. Dynamic Road-User Hosts
---------------------------------------
+Which road users need network hosts?
+------------------------------------
 
-You can bind SUMO vehicles and pedestrians to INET network hosts in two
-complementary ways:
+If you know which car or pedestrian you want to follow, declare a
+**fixed host** in NED. Use :ned:`SumoMobility` with :par:`vehicleId`
+or :ned:`SumoPedestrianMobility` with :par:`personId`. Set
+:par:`sumoManagerModule` and :par:`maxSpeed` on the mobility module.
+The host stays at its initial position until the first sample.
+After arrival, or during a gap in pedestrian observations, it stays
+at the last position with zero velocity.
 
-- **Predefined hosts**: Declare fixed hosts in your NED network equipped with
-  :ned:`SumoMobility` (setting :par:`vehicleId`, :par:`sumoManagerModule`, and
-  :par:`maxSpeed`) or :ned:`SumoPedestrianMobility` (setting :par:`personId`,
-  :par:`sumoManagerModule`, and :par:`maxSpeed`). Each host stays at its
-  configured initial pose until the first live sample and holds its last pose
-  with zero velocity after arrival or during pedestrian gaps.
-- **Dynamic hosts (mixed market penetration)**: Add :ned:`SumoNodeManager` with
-  :par:`hostType` (e.g. ``"ItsStation"`` or ``"AdhocHost"``) and/or
-  :par:`pedestrianHostType`. Whenever a selected road user enters the SUMO
-  network, :ned:`SumoNodeManager` dynamically instantiates a host inside the
-  parent network's ``vehicle[]`` or ``pedestrian[]`` vector, initializes its
-  radio at the exact entry pose, and deletes it cleanly on arrival.
+For traffic that comes and goes, let :ned:`SumoNodeManager` **create
+and remove hosts**. Set :par:`hostType` to a vehicle model such as
+``"ItsStation"`` or ``"AdhocHost"``, or set :par:`pedestrianHostType`
+for people on foot. When a selected road user enters, the manager
+creates a host in ``vehicle[]`` or ``pedestrian[]`` and positions its
+radio at the entry point. The manager deletes the host at the end of
+the trip.
 
-To study partial V2X market penetration (e.g., 30% of cars equipped with
-ITS-G5), filter eligibility by :par:`vehicleIds` or :par:`vehicleTypeIds`, or
-set :par:`equipmentRate` in ``[0, 1]`` with a fixed :par:`equipmentSeed`.
-Selection is deterministic per vehicle ID and independent of entry order!
-Unequipped vehicles and pedestrians remain active in SUMO traffic (affecting
-congestion and shadowing) and can be rendered as background markers in Qtenv.
+To equip only some vehicles, select eligible IDs or types with
+``vehicleIds`` or ``vehicleTypeIds``. The manager then applies the
+probability ``equipmentRate`` to each eligible vehicle. With a fixed
+``equipmentSeed`` the choice for each ID is repeatable. A rate of 0.5
+does not guarantee exactly half the cars in a small run.
+
+The following excerpt comes from ``SignalAdvisory`` in
+``showcases/mobility/sumo/crossing``. The network supplies the host type.
+The unequipped car still participates in traffic.
 
 .. code-block:: ini
 
-   *.sumoManager.configFile = "crossing.sumocfg"
-   *.sumoManager.backend = "embedded"
-   *.sumoManager.observePedestrians = true
+   *.sumoManager.sumoConfiguration = absFilePath("traffic.sumocfg")
+   *.sumoManager.trafficLightIds = "crossing"
    *.sumoManager.observeVehicleLanes = true
-   *.sumoManager.trafficLightIds = "J0"
    *.sumoManager.observeTrafficLightTiming = true
-
-   *.nodeManager.hostType = "rodas.node.its.ItsStation"
    *.nodeManager.equipmentRate = 0.5
    *.nodeManager.equipmentSeed = 42
 
 .. _ug:sec:sumo:observations-control:
 
-Observations, Closed-Loop Control, and Speed Arbitration
---------------------------------------------------------
+What can an application observe and change?
+-------------------------------------------
 
-Optional observation switches on :ned:`SumoScenarioManager` expose rich traffic
-context to INET applications and visualizers:
+Choose the observations your application needs on
+:ned:`SumoScenarioManager`.
 
-- :par:`observePedestrians`: Samples walking and waiting pedestrians along with
-  departure and arrival lifecycle events.
-- :par:`observeVehicleLanes`: Samples each vehicle's current road edge, lane,
-  longitudinal lane position, and nearest upcoming traffic signal.
-- :par:`trafficLightIds` and :par:`observeTrafficLightTiming`: Samples live
-  red/yellow/green signal strings, active program IDs, phase indices, and
-  predicted next-switch timestamps.
-- :par:`laneAreaDetectorIds`: Samples last-step vehicle and halting counts for
-  E2 induction/camera detectors defined in a SUMO additional file.
+- Enable :par:`observePedestrians` to track walking and waiting
+  pedestrians and learn when each starts and finishes a trip.
+- Enable :par:`observeVehicleLanes` to find the current road segment,
+  lane, distance along that lane and next traffic light.
+- List the signal controllers in :par:`trafficLightIds` to read the
+  light for each permitted movement. Enable :par:`observeTrafficLightTiming`
+  for the active program, phase number and predicted next change.
+- List SUMO lane area detectors (E2) in :par:`laneAreaDetectorIds`
+  to count vehicles and those at a halt over the last step. Define
+  their locations in a SUMO additional file.
 
-Applications close the loop with SUMO by issuing **speed**, **route**, or
-**traffic-light phase** requests — for example, :ned:`SumoHazardWarningApp`,
-:ned:`SumoSignalAdvisorySender` / :ned:`SumoSignalAdvisoryReceiver`, or the
-ITS-G5 cooperative apps described in :doc:`ch-its-g5`.
+A network application can request a new speed, route or traffic light
+phase. For example, :ned:`SumoSignalAdvisorySender` sends a roadside
+observation to :ned:`SumoSignalAdvisoryReceiver`. For a fresh advisory about
+the next signal, the receiver checks that the car has priority green
+and can reach the signal at the proposed speed before the phase changes.
+It can then request that speed for a limited time. The next steps in
+SUMO determine how the car moves.
 
-When multiple safety apps or overlapping DENM warnings request competing speed
-caps on the same car simultaneously, :ned:`SumoMobility`'s built-in **speed
-arbiter** cleanly selects the lowest active target and restores lower-priority
-targets (or releases control back to SUMO's car-following model) as individual
-warnings expire or cancel. Before applying a route change or signal phase
-request, :ned:`SumoScenarioManager` validates that the car is still on the
-route's starting edge or that the traffic controller still matches the expected
-program and phase — preventing stale packets from corrupting traffic state.
+If two applications request speed limits of 12 and 8 m/s on the same
+vehicle, the speed arbiter selects 8 m/s. When that request expires,
+the 12 m/s limit still applies. With no remaining requests, SUMO resumes
+normal car-following. Before changing a route or signal, the manager
+checks that the vehicle's current road or the signal program and phase
+still match the request.
 
 .. _ug:sec:sumo:visualization:
 
-Synchronized 2D and 3D Qtenv Visualization
-------------------------------------------
+Read the same crossing in 2D and 3D
+-----------------------------------
 
-RODAS provides matching 2D canvas and 3D OpenSceneGraph (OSG) visualizers driven
-by the exact same live SUMO snapshot:
+Qtenv draws both views from the same SUMO snapshot. In the 2D view,
+inspect three layers.
 
-- **2D Canvas**: :ned:`SumoRoadNetworkCanvasVisualizer` (centerlines or
-  width-aware asphalt lanes, sidewalks, and zebra crosswalks via
-  :par:`displayRoadSurfaces`), :ned:`SumoTrafficCanvasVisualizer` (rotating
-  icons for unequipped cars and pedestrians), and
-  :ned:`SumoTrafficLightCanvasVisualizer` (movement arrows or compact 3-lamp /
-  ``WALK``–``WAIT`` signal heads via :par:`displaySignalHeads`).
-- **3D OSG** (requires ``VisualizationOsg`` and ``SumoOsgVisualization``):
-  :ned:`SumoRoadNetworkOsgVisualizer`, :ned:`SumoTrafficOsgVisualizer`, and
-  :ned:`SumoTrafficLightOsgVisualizer`.
+* :ned:`SumoRoadNetworkCanvasVisualizer` draws road centerlines.
+  Enable :par:`displayRoadSurfaces` to see lane widths, sidewalks
+  and pedestrian crossings.
+* :ned:`SumoTrafficCanvasVisualizer` draws markers for road users
+  such as cars without radios.
+* :ned:`SumoTrafficLightCanvasVisualizer` draws an arrow for each
+  permitted movement. Enable :par:`displaySignalHeads` for three
+  lamps or a pedestrian WALK or WAIT indication.
+
+For a 3D view, build OMNeT++ and INET with OpenSceneGraph (OSG).
+The corresponding modules are :ned:`SumoRoadNetworkOsgVisualizer`,
+:ned:`SumoTrafficOsgVisualizer` and :ned:`SumoTrafficLightOsgVisualizer`.
 
 .. figure:: figures/sumo_qtenv_crossing_2d.png
    :align: center
    :width: 84%
+   :alt: Overhead view of an intersection with vehicles, a pedestrian, a roadside unit and crossing signals.
 
-   Qtenv 2D canvas view of a signalized SUMO crossing showing width-aware
-   asphalt lanes, zebra crosswalks, unequipped vehicle markers, a dynamic
-   pedestrian host, a roadside unit, and ``WALK``/``WAIT`` signal heads.
+   Find the pedestrian and the roadside unit in the overhead view.
+   The WALK and WAIT indications apply to the crossing. Cars without
+   network hosts can appear as traffic markers.
 
 .. figure:: figures/sumo_qtenv_crossing_3d.png
    :align: center
    :width: 84%
+   :alt: Street view of the same intersection showing signal poles and a pedestrian on the sidewalk.
 
-   Qtenv 3D OSG scene of the exact same signalized crossing at the exact same
-   simulation timestamp, with 3D vehicle models, signal poles, and the
-   pedestrian on the sidewalk.
+   In the 3D view of the same crossing, locate the pedestrian on the
+   sidewalk and the signal poles alongside the road.
 
 .. _ug:sec:sumo:licensing:
 
@@ -300,24 +253,10 @@ additional dependencies and distribution terms.
 
 .. _ug:sec:sumo:next:
 
-Where to Go Next
-----------------
+Compare traffic and network observations
+----------------------------------------
 
-.. admonition:: Chapter Check — Make Sure You Can Explain
-
-   1. Why does :ned:`SumoScenarioManager` run its step timer at OMNeT++
-      scheduling priority ``−1``, and why must :ned:`SumoMobility` declare
-      ``isPositionContinuous() == false``?
-   2. If a car receives an emergency warning at ``t = 135 ms`` with a 100 ms
-      SUMO step, why does its first slower speed appear at ``300 ms`` rather
-      than ``200 ms``?
-   3. How can a 2 ms FlexRay slot delay shift observed vehicle braking by a
-      full **100 ms** at one incident phase yet have **0 ms** effect at another?
-
-Now that you understand both in-vehicle networks (LIN, CAN, FlexRay,
-10BASE-T1S, Automotive Ethernet/TSN, SOME/IP, Gateways/ECUs) and external V2X
-co-simulation (ETSI ITS-G5 + Eclipse SUMO), proceed to the capstone chapter
-:doc:`ch-cooperative-driving` to see how all of these pieces combine in
-Emergency Electronic Brake Lights, Smart Intersections (GLOSA and corridor
-priority), Cooperative Platooning and Merging, and rigorous experimental study
-design.
+Try :doc:`/showcases/mobility/sumo/doc/index` for Wi-Fi telemetry and
+:doc:`/showcases/wireless/itsg5/highway/doc/index` for a geographic
+warning. In both, compare the receive time with the first affected
+traffic sample. See :doc:`/developers-guide/ch-sumo` for the event order.

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanSignal.msg</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -80,7 +80,8 @@ relayed to <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.m
       <td><a title="inet::physicallayer::CanSignal" href="inet-physicallayer-CanSignal.html">CanSignal</a></td>
       <td><i>packet</i></td>
       <td>
-<p>Physical-layer control and data signal exchanged between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+<p>Represents one exchange between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>. Check <tt>signalType</tt>
+before interpreting the other fields.</p>
 </td>
    </tr>
 </table>
@@ -132,18 +133,24 @@ relayed to <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.m
 </span><span style="color: #1a1a1a; font-style: italic; ">};
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Physical-layer control and data signal exchanged between ~CanPhy and ~CanBus.
+// Represents one exchange between ~CanPhy and ~CanBus. Check `signalType`
+// before interpreting the other fields.
 //
-// Carries arbitration bids (encapsulating the CAN frame packet), bus control
-// notifications, fault-injection attributes, and per-port bit-timing and
-// capability parameters.
+// For example, an arbitration bid carries a frame. A notification of a lost bid
+// tells the controller to wait. A configuration signal instead describes a
+// port's capabilities and bit timing. Several signals can refer to one
+// transmission.
+//
+// Use `frameDuration` for time through the end of the frame and `ifsDuration`
+// for the gap that follows it. The C++ helpers `assignWireBits()` and
+// `copyWireBits()` transfer the encoded bits as a group.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanSignalType, ~CanPhy, ~CanBus, ~CanMac
 //
 </span><span style="color: #8b0000; font-weight: bold; ">packet</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanSignal</span><span style="color: #1a1a1a; font-style: italic; ">
 {
-    </span><span style="color: #1a1a1a; ">CanSignalType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">signalType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">CAN_SIG_DATA_FRAME</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// signal kind identifying the bus control or frame event
-</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanFrameFormat</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">frameFormat</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_CBFF</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CAN frame format of the associated frame or bid
+    </span><span style="color: #1a1a1a; ">CanSignalType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">signalType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@editable</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #1a1a1a; ">CAN_SIG_DATA_FRAME</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// signal kind identifying the bus control or frame event
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanFrameFormat</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">frameFormat</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@editable</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_CBFF</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CAN frame format of the associated frame or bid
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CAN identifier associated with the bid or frame
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rtr</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Remote Transmission Request flag of the bid or frame
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nominalBitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">500000</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// nominal (arbitration) bit rate configured on the sending PHY
@@ -156,7 +163,7 @@ relayed to <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.m
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bitErrorInjected</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true when CanPhy injected a fault onto this bid or frame
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dominantFinalEofBit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the final EOF bit is driven dominant (triggers overload)
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dominantPenultimateEofBit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the penultimate EOF bit is driven dominant (triggers form error)
-</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanErrorType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_ERR_NONE</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// specific CAN error type associated with an error or fault signal
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanErrorType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@editable</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_ERR_NONE</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// specific CAN error type associated with an error or fault signal
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">isErrorDetector</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the receiving node is the detector of the error (+8 TX / passive flag rules)
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dominantAfterErrorFlag</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// aggregate indication of dominant after a receiver flag, or during a transmitter passive ACK flag
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">duringArbitration</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the error occurred during the arbitration field
@@ -166,7 +173,7 @@ relayed to <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.m
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">restrictedOperation</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port is in restricted operation mode
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorSignalling</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if error signalling is enabled on the port (false only in CAN XL)
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">protocolExceptionHandling</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port enters protocol exception on recessive FD res or XL resXL
-</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanErrorState</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorState</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_ERROR_ACTIVE</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// current fault confinement state of the port
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanErrorState</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorState</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@editable</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_ERROR_ACTIVE</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// current fault confinement state of the port
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">busOffRestartRequested</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true when the bus-off node requests 128x11-bit recessive recovery monitoring
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">recessiveOccurrences</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// count of consecutive 11-bit recessive sequences carried in CAN_SIG_RECESSIVE_SEQ
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">busBusy</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// current bus busy status
@@ -196,14 +203,14 @@ relayed to <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.m
 }}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

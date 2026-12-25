@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoTrafficLightCanvasVisualizer.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html">SumoTrafficLightCanvasVisualizer</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.</p>
+<p>Shows which movements a traffic signal permits in the current SUMO step.</p>
 </td>
    </tr>
 </table>
@@ -87,17 +87,21 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">visualizer</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">base</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">VisualizerBase</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+// Shows which movements a traffic signal permits in the current SUMO step.
 //
-// Reads signalized `&lt;connection&gt;` elements from `roadNetwork` for traffic
-// light controllers listed in `trafficLightIds` on ~SumoScenarioManager, and
-// updates their visual aspects from the live `trafficLights` snapshot on each
-// display refresh. By default, renders colored stop-line-to-exit movement
-// arrows. When `displaySignalHeads` is true, approaches with a single common
-// signal state render as compact three-lamp vehicle signal heads or `WALK`/`WAIT`
-// pedestrian indicators, while multi-signal approaches remain arrows.
+// A movement connects an incoming lane to an outgoing lane. The `linkIndex`
+// of its `&lt;connection&gt;` in `roadNetwork` selects a character in the
+// controller's state string. Include that controller in `trafficLightIds`
+// on ~SumoScenarioManager. The display reads the latest snapshot on refresh.
 //
-// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SumoTrafficLightOsgVisualizer, ~SumoRoadNetworkCanvasVisualizer, ~SumoTrafficCanvasVisualizer, ~SumoScenarioManager
+// By default, an arrow shows each movement from the stop line to its exit.
+// With `displaySignalHeads`, movements sharing one state on an approach
+// can use a three-lamp signal or a pedestrian `WALK`/`WAIT` indicator.
+// Separate arrows remain visible when different turns have different states.
+// The display reads the controller directly. A vehicle relying on radio
+// messages may have older information.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SumoTrafficLightOsgVisualizer, ~SumoRoadNetworkCanvasVisualizer, ~SumoTrafficCanvasVisualizer
 //
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoTrafficLightCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">VisualizerBase</span><span style="color: #1a1a1a; font-style: italic; ">
 {
@@ -111,14 +115,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

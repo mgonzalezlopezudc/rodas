@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Load</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.wireless.itsg5.ItsG5Load-type.png" width="295" height="481" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5Load-type.png" width="295" height="481" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -89,34 +89,38 @@ radioMedium: Ieee80211ScalarRadioMedium {
 
 Source:
 sender: ItsG5LoadStation {
-    @display(&quot;i=automotive/realistic/vehicle,#e53935,65&quot;);
+    @display(&quot;p=25,100;i=automotive/realistic/vehicle,#e53935,65&quot;);
 }" alt="sender : ItsG5LoadStation
 
 Source:
 sender: ItsG5LoadStation {
-    @display(&quot;i=automotive/realistic/vehicle,#e53935,65&quot;);
-}" coords="177,376,224,418">
+    @display(&quot;p=25,100;i=automotive/realistic/vehicle,#e53935,65&quot;);
+}" coords="56,341,103,387">
 <area shape="rect" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" title="receiver : ItsG5LoadStation
 
 Source:
-receiver: ItsG5LoadStation;" alt="receiver : ItsG5LoadStation
+receiver: ItsG5LoadStation {
+    @display(&quot;p=80,100&quot;);
+}" alt="receiver : ItsG5LoadStation
 
 Source:
-receiver: ItsG5LoadStation;" coords="67,126,121,168">
+receiver: ItsG5LoadStation {
+    @display(&quot;p=80,100&quot;);
+}" coords="224,341,278,387">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.ItsG5Load-usage.png" width="387" height="114" usemap="#rodas.showcases.wireless.itsg5.ItsG5Load-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5Load-usage.png" width="387" height="114" usemap="#rodas.showcases.wireless.itsg5.ItsG5Load-usage"/>
 <map id="rodas.showcases.wireless.itsg5.ItsG5Load-usage" name="rodas.showcases.wireless.itsg5.ItsG5Load-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.ItsG5Load.html" target="_parent" title="Network ItsG5Load" alt="" coords="129,6,215,33"/>
-<area shape="rect" id="node2" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="6,81,138,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="162,81,381,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.ItsG5Load.html" target="_parent" title="Network ItsG5Load" alt="" coords="172,6,258,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
+<area shape="rect" id="node3" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="249,81,381,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.ItsG5Load-inheritance.png" width="122" height="114" usemap="#rodas.showcases.wireless.itsg5.ItsG5Load-inheritance"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5Load-inheritance.png" width="122" height="114" usemap="#rodas.showcases.wireless.itsg5.ItsG5Load-inheritance"/>
 <map id="rodas.showcases.wireless.itsg5.ItsG5Load-inheritance" name="rodas.showcases.wireless.itsg5.ItsG5Load-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.ItsG5Load.html" target="_parent" title="Network ItsG5Load" alt="" coords="18,6,104,33"/>
 <area shape="rect" id="node2" href="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html" target="_parent" title="Network ItsG5LoadOsg" alt="" coords="6,81,117,109"/>
@@ -992,20 +996,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=44,46;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">sender</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5LoadStation</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/vehicle,#e53935,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=25,100;i=automotive/realistic/vehicle,#e53935,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5LoadStation</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5LoadStation</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=80,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
 }
 </span></pre>
 File: <a href="showcases-wireless-itsg5-ItsG5Load.ned.html">showcases/wireless/itsg5/ItsG5Load.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

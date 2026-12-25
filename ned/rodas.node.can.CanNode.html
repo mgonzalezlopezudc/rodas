@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanNode</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,18 +67,18 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 
-<p>Lightweight CAN ECU network node combining applications, optional ISO-TP
-transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
-<p>Extends <a class="externaltype" title="inet.node.base.NodeBase [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html">NodeBase</a> with an <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a>, optional <a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">PcapRecorder</a> instances
-(writing SocketCAN DLT 227 PCAP traces via <tt>CanSocketCanPcapRecorderHelper</tt>),
-<tt>numApps</tt> generic <a class="externaltype" title="inet.applications.contract.IApp [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html">IApp</a> slots (defaulting to <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a>), <a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">MessageDispatcher</a>
-layers (<tt>at</tt> and <tt>li</tt>), an optional <a class="externaltype" title="inet.protocolelement.contract.IProtocolLayer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html">IProtocolLayer</a> <tt>isotp</tt> submodule (such
-as <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>), and <tt>numCanInterfaces</tt> <a title="rodas.linklayer.can.contract.ICanInterface" href="rodas.linklayer.can.contract.ICanInterface.html">ICanInterface</a> submodules (defaulting to
-<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>). When <tt>isotp</tt> is instantiated (<tt>typename != ""</tt>), traffic
-between <tt>at</tt> and <tt>li</tt> flows through <tt>isotp</tt>; otherwise <tt>at</tt> connects
-directly to <tt>li</tt>.</p>
+<p>Models an electronic control unit (ECU) with one or more CAN interfaces.</p>
+<p>Set <tt>numApps</tt> to choose the number of applications (default type <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a>) and
+<tt>numCanInterfaces</tt> to choose the number of interfaces (default type
+<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>). Each interface appears in the node's <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a>.</p>
+<p>Follow a message from the application dispatcher <tt>at</tt> to the interface
+dispatcher <tt>li</tt>. They connect directly unless you set <tt>isotp.typename</tt> to a
+transport such as <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>. The transport can split a long message into frames
+for the bus.</p>
+<p>Optional <a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">PcapRecorder</a> modules use <tt>CanSocketCanPcapRecorderHelper</tt> to record
+frames as SocketCAN captures (link type 227).</p>
 <p><b>See also:</b> <a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>, <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a>, <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>, <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a></p>
-<img src="rodas.node.can.CanNode-type.png" width="560" height="544" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.node.can.CanNode-type.png" width="826" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
 [from inet] ↗
 
@@ -95,7 +95,7 @@ Keeps track of the status of the network node (up, down, etc.) for other modules
 Source:
 status: NodeStatus if hasStatus {
     @display(&quot;p=125,80;is=s&quot;);
-}" coords="37,63,78,112">
+}" coords="106,107,147,156">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.contract.IClock.html" title="clock : like IClock
 
 IClock [from inet] ↗: Interface for clock models.
@@ -110,7 +110,7 @@ IClock [from inet] ↗: Interface for clock models.
 Source:
 clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
     @display(&quot;p=125,320;is=s&quot;);
-}" coords="40,169,75,218">
+}" coords="109,347,144,396">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyStorage.html" title="energyStorage : like IEnergyStorage
 
 IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
@@ -125,7 +125,7 @@ IEnergyStorage [from inet] ↗: The energy storage models describe devices that 
 Source:
 energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
     @display(&quot;p=125,400;is=s&quot;);
-}" coords="7,205,107,254">
+}" coords="76,427,176,476">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyManagement.html" title="energyManagement : like IEnergyManagement
 
 IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
@@ -140,7 +140,7 @@ IEnergyManagement [from inet] ↗: The energy management models monitor an energ
 Source:
 energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
     @display(&quot;p=125,480;is=s&quot;);
-}" coords="-12,240,126,289">
+}" coords="57,507,195,556">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyGenerator.html" title="energyGenerator : like IEnergyGenerator
 
 IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
@@ -155,7 +155,7 @@ IEnergyGenerator [from inet] ↗: The energy generator models describe the energ
 Source:
 energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
     @display(&quot;p=125,560;is=s&quot;);
-}" coords="-1,276,116,325">
+}" coords="68,587,185,636">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" title="mobility : like IMobility
 
 IMobility [from inet] ↗: The module interface for mobility models.
@@ -170,7 +170,7 @@ IMobility [from inet] ↗: The module interface for mobility models.
 Source:
 mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
     @display(&quot;p=125,160;is=s&quot;);
-}" coords="29,98,85,147">
+}" coords="98,187,154,236">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.IMeasurer.html" title="measurer : like IMeasurer
 
 IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
@@ -185,7 +185,7 @@ IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
 Source:
 measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
     @display(&quot;p=125,640;is=s&quot;);
-}" coords="24,311,90,360">
+}" coords="93,667,159,716">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html" title="environment : ExternalEnvironment
 [from inet] ↗
 
@@ -202,7 +202,7 @@ Executes a setup command on the host OS during initialization and another teardo
 Source:
 environment: ExternalEnvironment if hasEnvironment {
     @display(&quot;p=125,800;is=s&quot;);
-}" coords="13,382,101,431">
+}" coords="82,827,170,876">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -210,7 +210,7 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=125,200;is=s&quot;);
+    @display(&quot;p=125,240;is=s&quot;);
 }" alt="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -218,8 +218,8 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=125,200;is=s&quot;);
-}" coords="9,116,105,165">
+    @display(&quot;p=125,240;is=s&quot;);
+}" coords="78,267,174,316">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder[numPcapRecorders] : PcapRecorder
 [from inet] ↗
 
@@ -227,7 +227,7 @@ Records PCAP traces of frames sent/received by other modules within the same hos
 
 Source:
 pcapRecorder[numPcapRecorders]: PcapRecorder {
-    @display(&quot;p=125,350;is=s&quot;);
+    @display(&quot;p=135,720;is=s&quot;);
 }" alt="pcapRecorder[numPcapRecorders] : PcapRecorder
 [from inet] ↗
 
@@ -235,27 +235,27 @@ Records PCAP traces of frames sent/received by other modules within the same hos
 
 Source:
 pcapRecorder[numPcapRecorders]: PcapRecorder {
-    @display(&quot;p=125,350;is=s&quot;);
-}" coords="-62,183,177,232">
+    @display(&quot;p=135,720;is=s&quot;);
+}" coords="17,747,256,796">
 <area shape="rect" href="rodas.applications.canapp.CanApp.html" title="app[numApps] : like IApp
 
-CanApp: Configurable CAN and ISO-TP traffic generator and sink application supporting periodic and sporadic...
+CanApp: Generates and receives CAN traffic.
 
 IApp [from inet] ↗: Generic application interface.
 
 Source:
 app[numApps]: &lt;default(&quot;CanApp&quot;)&gt; like IApp {
-    @display(&quot;p=450,100,row,150&quot;);
+    @display(&quot;p=290,230,column,100&quot;);
 }" alt="app[numApps] : like IApp
 
-CanApp: Configurable CAN and ISO-TP traffic generator and sink application supporting periodic and sporadic...
+CanApp: Generates and receives CAN traffic.
 
 IApp [from inet] ↗: Generic application interface.
 
 Source:
 app[numApps]: &lt;default(&quot;CanApp&quot;)&gt; like IApp {
-    @display(&quot;p=450,100,row,150&quot;);
-}" coords="150,64,252,129">
+    @display(&quot;p=290,230,column,100&quot;);
+}" coords="240,249,342,314">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="at : MessageDispatcher
 [from inet] ↗
 
@@ -263,7 +263,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 at: MessageDispatcher {
-    @display(&quot;p=450,220;b=600,5&quot;);
+    @display(&quot;p=405,330;b=6,300&quot;);
 }" alt="at : MessageDispatcher
 [from inet] ↗
 
@@ -271,23 +271,23 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 at: MessageDispatcher {
-    @display(&quot;p=450,220;b=600,5&quot;);
-}" coords="69,136,338,163">
+    @display(&quot;p=405,330;b=6,300&quot;);
+}" coords="400,219,413,544">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" title="isotp : like IProtocolLayer
 
 IProtocolLayer [from inet] ↗: Interface for all protocol layer modules that connect to a higher and to a lower protocol layer,...
 
 Source:
 isotp: &lt;default(&quot;&quot;)&gt; like IProtocolLayer if typename != &quot;&quot; {
-    @display(&quot;p=450,290&quot;);
+    @display(&quot;p=520,230&quot;);
 }" alt="isotp : like IProtocolLayer
 
 IProtocolLayer [from inet] ↗: Interface for all protocol layer modules that connect to a higher and to a lower protocol layer,...
 
 Source:
 isotp: &lt;default(&quot;&quot;)&gt; like IProtocolLayer if typename != &quot;&quot; {
-    @display(&quot;p=450,290&quot;);
-}" coords="181,148,225,213">
+    @display(&quot;p=520,230&quot;);
+}" coords="501,249,545,314">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="li : MessageDispatcher
 [from inet] ↗
 
@@ -295,7 +295,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 li: MessageDispatcher {
-    @display(&quot;p=450,360;b=600,5&quot;);
+    @display(&quot;p=635,330;b=6,300&quot;);
 }" alt="li : MessageDispatcher
 [from inet] ↗
 
@@ -303,41 +303,41 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 li: MessageDispatcher {
-    @display(&quot;p=450,360;b=600,5&quot;);
-}" coords="69,198,338,225">
+    @display(&quot;p=635,330;b=6,300&quot;);
+}" coords="632,219,643,544">
 <area shape="rect" href="rodas.linklayer.can.CanInterface.html" title="can[sizeof(cang)] : like ICanInterface
 
-CanInterface: CAN network interface composing optional traffic conditioners, a CAN-ID priority transmit queue, a...
+CanInterface: Connects a node's applications to one CAN bus.
 
 ICanInterface: Module interface for Controller Area Network (CAN) network interfaces.
 
 Source:
 can[sizeof(cang)]: &lt;default(&quot;CanInterface&quot;)&gt; like ICanInterface {
-    @display(&quot;p=450,480,row,150&quot;);
+    @display(&quot;p=750,230,column,100&quot;);
 }" alt="can[sizeof(cang)] : like ICanInterface
 
-CanInterface: CAN network interface composing optional traffic conditioners, a CAN-ID priority transmit queue, a...
+CanInterface: Connects a node's applications to one CAN bus.
 
 ICanInterface: Module interface for Controller Area Network (CAN) network interfaces.
 
 Source:
 can[sizeof(cang)]: &lt;default(&quot;CanInterface&quot;)&gt; like ICanInterface {
-    @display(&quot;p=450,480,row,150&quot;);
-}" coords="144,232,259,297">
+    @display(&quot;p=750,230,column,100&quot;);
+}" coords="694,249,809,314">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.node.can.CanNode-usage.png" width="1886" height="190" usemap="#rodas.node.can.CanNode-usage"/>
+<img src="../_static/ned/rodas.node.can.CanNode-usage.png" width="1886" height="190" usemap="#rodas.node.can.CanNode-usage"/>
 <map id="rodas.node.can.CanNode-usage" name="rodas.node.can.CanNode-usage">
 <area shape="rect" id="node1" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="962,81,1043,109"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="524,157,638,185"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="662,157,812,185"/>
-<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="836,157,942,185"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="966,157,1038,185"/>
-<area shape="rect" id="node6" href="rodas.linklayer.can.contract.ICanInterface.html" target="_parent" title="Module Interface ICanInterface" alt="" coords="1063,157,1171,185"/>
-<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" target="_parent" title="Module Interface IProtocolLayer [from inet] ↗" alt="" coords="1196,157,1310,185"/>
-<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="1334,157,1444,185"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="585,157,657,185"/>
+<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="681,157,788,185"/>
+<area shape="rect" id="node4" href="rodas.linklayer.can.contract.ICanInterface.html" target="_parent" title="Module Interface ICanInterface" alt="" coords="812,157,921,185"/>
+<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" target="_parent" title="Module Interface IProtocolLayer [from inet] ↗" alt="" coords="945,157,1060,185"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="1083,157,1194,185"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="1217,157,1366,185"/>
+<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="1391,157,1504,185"/>
 <area shape="rect" id="node9" href="rodas.showcases.can.arbitration.CanArbitrationShowcase.html" target="_parent" title="Network CanArbitrationShowcase" alt="" coords="6,6,186,33"/>
 <area shape="rect" id="node10" href="rodas.showcases.can.bitstuffing.CanBitStuffingShowcase.html" target="_parent" title="Network CanBitStuffingShowcase" alt="" coords="210,6,389,33"/>
 <area shape="rect" id="node11" href="rodas.examples.can.CanBusExample.html" target="_parent" title="Network CanBusExample" alt="" coords="413,6,541,33"/>
@@ -352,7 +352,7 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.node.can.CanNode-inheritance.png" width="98" height="114" usemap="#rodas.node.can.CanNode-inheritance"/>
+<img src="../_static/ned/rodas.node.can.CanNode-inheritance.png" width="98" height="114" usemap="#rodas.node.can.CanNode-inheritance"/>
 <map id="rodas.node.can.CanNode-inheritance" name="rodas.node.can.CanNode-inheritance">
 <area shape="rect" id="node1" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="9,81,89,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html" target="_parent" title="Compound Module NodeBase [from inet] ↗" alt="" coords="6,6,93,33"/>
@@ -559,7 +559,7 @@ aspects of network nodes.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=device/card</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1;i=device/card</td>
       <td></td>
    </tr>
 </table>
@@ -904,17 +904,19 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Lightweight CAN ECU network node combining applications, optional ISO-TP
-// transport, CAN interfaces, and optional SocketCAN PCAP recording.
+// Models an electronic control unit (ECU) with one or more CAN interfaces.
 //
-// Extends ~NodeBase with an ~InterfaceTable, optional ~PcapRecorder instances
-// (writing SocketCAN DLT 227 PCAP traces via `CanSocketCanPcapRecorderHelper`),
-// `numApps` generic ~IApp slots (defaulting to ~CanApp), ~MessageDispatcher
-// layers (`at` and `li`), an optional ~IProtocolLayer `isotp` submodule (such
-// as ~IsoTp), and `numCanInterfaces` ~ICanInterface submodules (defaulting to
-// ~CanInterface). When `isotp` is instantiated (`typename != &quot;&quot;`), traffic
-// between `at` and `li` flows through `isotp`; otherwise `at` connects
-// directly to `li`.
+// Set `numApps` to choose the number of applications (default type ~CanApp) and
+// `numCanInterfaces` to choose the number of interfaces (default type
+// ~CanInterface). Each interface appears in the node's ~InterfaceTable.
+//
+// Follow a message from the application dispatcher `at` to the interface
+// dispatcher `li`. They connect directly unless you set `isotp.typename` to a
+// transport such as ~IsoTp. The transport can split a long message into frames
+// for the bus.
+//
+// Optional ~PcapRecorder modules use `CanSocketCanPcapRecorderHelper` to record
+// frames as SocketCAN captures (link type 227).
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanInterface, ~CanApp, ~IsoTp, ~CanBus
 //
@@ -933,30 +935,30 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #1a1a1a; ">pcapRecorder</span><span style="color: #1a1a1a; font-style: italic; ">[*].</span><span style="color: #1a1a1a; ">dumpProtocols</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;can&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; ">pcapRecorder</span><span style="color: #1a1a1a; font-style: italic; ">[*].</span><span style="color: #1a1a1a; ">helpers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;inet::can::CanSocketCanPcapRecorderHelper&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         *.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">));
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=device/card&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1;i=device/card&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numCanInterfaces</span><span style="color: #1a1a1a; font-style: italic; ">] </span><span style="color: #1a1a1a; font-weight: bold; ">@allowUnconnected</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// bidirectional physical CAN bus gates wired to each can[] interface
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=125,200;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=125,240;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">pcapRecorder</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numPcapRecorders</span><span style="color: #1a1a1a; font-style: italic; ">]: </span><span style="color: #1a1a1a; ">PcapRecorder</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=125,350;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=135,720;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">app</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numApps</span><span style="color: #1a1a1a; font-style: italic; ">]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanApp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IApp</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,100,row,150&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=290,230,column,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">at</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,220;b=600,5&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=405,330;b=6,300&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">isotp</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IProtocolLayer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,290&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=520,230&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">li</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,360;b=600,5&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,330;b=6,300&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #8b0000; font-weight: bold; ">sizeof</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">)]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanInterface&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,480,row,150&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,230,column,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #8b0000; font-weight: bold; ">for</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">..</span><span style="color: #1a1a1a; ">numApps</span><span style="color: #1a1a1a; font-style: italic; ">-</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; "> {
@@ -977,14 +979,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 }
 </span></pre>
 File: <a href="src-rodas-node-can-CanNode.ned.html">src/rodas/node/can/CanNode.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

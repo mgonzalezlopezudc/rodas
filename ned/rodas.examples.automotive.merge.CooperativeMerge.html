@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CooperativeMerge</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.examples.automotive.merge.CooperativeMerge-type.png" width="577" height="378" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.merge.CooperativeMerge-type.png" width="602" height="319" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" title="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -79,6 +79,7 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 0deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
+    @display(&quot;p=110,65&quot;);
 }" alt="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -90,68 +91,81 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 0deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
-}" coords="147,212,270,273">
+    @display(&quot;p=110,65&quot;);
+}" coords="50,84,173,149">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" alt="radioMedium : Ieee80211ScalarRadioMedium
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=300,65&quot;);
+}" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" coords="-14,58,79,112">
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=300,65&quot;);
+}" coords="255,88,348,146">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
-sumoManager: SumoScenarioManager;" alt="sumoManager : SumoScenarioManager
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=490,65&quot;);
+}" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
-sumoManager: SumoScenarioManager;" coords="319,260,419,321">
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=490,65&quot;);
+}" coords="441,84,541,149">
 <area shape="rect" href="rodas.examples.automotive.merge.MergeVehicle.html" title="main : MergeVehicle
 
 Source:
 main: MergeVehicle {
     stationId = 10;
     vehicleId = &quot;main&quot;;
+    @display(&quot;p=395,185&quot;);
 }" alt="main : MergeVehicle
 
 Source:
 main: MergeVehicle {
     stationId = 10;
     vehicleId = &quot;main&quot;;
-}" coords="539,173,575,215">
+    @display(&quot;p=395,185&quot;);
+}" coords="378,214,418,260">
 <area shape="rect" href="rodas.examples.automotive.merge.MergeVehicle.html" title="ramp : MergeVehicle
 
 Source:
 ramp: MergeVehicle {
     stationId = 11;
     vehicleId = &quot;ramp&quot;;
+    @display(&quot;p=205,185&quot;);
 }" alt="ramp : MergeVehicle
 
 Source:
 ramp: MergeVehicle {
     stationId = 11;
     vehicleId = &quot;ramp&quot;;
-}" coords="234,320,271,362">
+    @display(&quot;p=205,185&quot;);
+}" coords="188,214,228,260">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.merge.CooperativeMerge-usage.png" width="902" height="114" usemap="#rodas.examples.automotive.merge.CooperativeMerge-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.merge.CooperativeMerge-usage.png" width="902" height="114" usemap="#rodas.examples.automotive.merge.CooperativeMerge-usage"/>
 <map id="rodas.examples.automotive.merge.CooperativeMerge-usage" name="rodas.examples.automotive.merge.CooperativeMerge-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.merge.CooperativeMerge.html" target="_parent" title="Network CooperativeMerge" alt="" coords="437,6,578,33"/>
-<area shape="rect" id="node2" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="6,81,177,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="200,81,521,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="544,81,764,109"/>
-<area shape="rect" id="node5" href="rodas.examples.automotive.merge.MergeVehicle.html" target="_parent" title="Compound Module MergeVehicle" alt="" coords="787,81,897,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.merge.CooperativeMerge.html" target="_parent" title="Network CooperativeMerge" alt="" coords="457,6,598,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="248,81,569,109"/>
+<area shape="rect" id="node4" href="rodas.examples.automotive.merge.MergeVehicle.html" target="_parent" title="Compound Module MergeVehicle" alt="" coords="593,81,702,109"/>
+<area shape="rect" id="node5" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="726,81,897,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">
@@ -163,6 +177,11 @@ Unresolved types are missing from the diagram.</p>
    <tr>
       <td>isNetwork</td>
       <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=600,275,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -217,7 +236,7 @@ Unresolved types are missing from the diagram.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -1651,34 +1670,43 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <pre class="src">
 <span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CooperativeMerge</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=600,275,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">coordinateSystem</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Wgs84AnchoredGeographicCoordinateSystem</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">sceneLatitude</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">sceneLongitude</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">sceneHeading</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">90</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">sceneBank</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">180</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=110,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">sumoManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=300,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">sumoManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=490,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">main</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MergeVehicle</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">10</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">vehicleId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;main&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=395,185&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">ramp</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MergeVehicle</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">11</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">vehicleId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;ramp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=205,185&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="examples-automotive-merge-CooperativeMerge.ned.html">examples/automotive/merge/CooperativeMerge.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

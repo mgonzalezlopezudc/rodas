@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanBusExample</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -69,17 +69,17 @@
 
 <p>Three-ECU automotive CAN bus example supporting Classical CAN, CAN FD,
 CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
-<img src="rodas.examples.can.CanBusExample-type.png" width="681" height="393" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.can.CanBusExample-type.png" width="681" height="393" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
 bus: CanBus {
     @display(&quot;p=350,240&quot;);
 }" alt="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
 bus: CanBus {
@@ -87,14 +87,14 @@ bus: CanBus {
 }" coords="340,272,365,313">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="powertrainEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 powertrainEcu: CanNode {
     @display(&quot;p=150,100&quot;);
 }" alt="powertrainEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 powertrainEcu: CanNode {
@@ -102,14 +102,14 @@ powertrainEcu: CanNode {
 }" coords="102,122,202,183">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="bodyEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 bodyEcu: CanNode {
     @display(&quot;p=350,100&quot;);
 }" alt="bodyEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 bodyEcu: CanNode {
@@ -117,14 +117,14 @@ bodyEcu: CanNode {
 }" coords="323,122,381,183">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="diagEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 diagEcu: CanNode {
     @display(&quot;p=550,100&quot;);
 }" alt="diagEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 diagEcu: CanNode {
@@ -134,7 +134,7 @@ diagEcu: CanNode {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.can.CanBusExample-usage.png" width="318" height="114" usemap="#rodas.examples.can.CanBusExample-usage"/>
+<img src="../_static/ned/rodas.examples.can.CanBusExample-usage.png" width="318" height="114" usemap="#rodas.examples.can.CanBusExample-usage"/>
 <map id="rodas.examples.can.CanBusExample-usage" name="rodas.examples.can.CanBusExample-usage">
 <area shape="rect" id="node1" href="rodas.examples.can.CanBusExample.html" target="_parent" title="Network CanBusExample" alt="" coords="99,6,227,33"/>
 <area shape="rect" id="node2" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="6,81,86,109"/>
@@ -1224,14 +1224,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 }
 </span></pre>
 File: <a href="examples-can-CanBusExample.ned.html">examples/can/CanBusExample.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

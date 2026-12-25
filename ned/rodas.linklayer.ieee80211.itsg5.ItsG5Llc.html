@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Llc</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,21 +67,21 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.</p>
-<p>Inspects the outgoing packet's <a title="inet::ieee80211::ItsG5TransmissionReq" href="inet-ieee80211-ItsG5TransmissionReq.html">ItsG5TransmissionReq</a> tag (adding one if absent)
-to select between IEEE 802 EtherType Protocol Discrimination (EPD, <a class="externaltype" title="inet::Ieee802EpdHeader [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/msg-inet--Ieee802EpdHeader.html">Ieee802EpdHeader</a>)
-for <tt>ITS_G5_NGV</tt> frames and IEEE 802.2 LLC/SNAP LPD for <tt>ITS_G5_NON_NGV_10</tt>
-legacy frames. Normalizes repetition counts to 0 unless the frame uses
-<tt>ITS_G5_NON_NGV_10</tt> with a multicast destination, and decapsulates incoming
-packets according to the received PHY mode (<a class="externaltype" title="inet::physicallayer::Ieee80211ModeInd [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/msg-inet--physicallayer--Ieee80211ModeInd.html">Ieee80211ModeInd</a>).</p>
+<p>Chooses the link header for an ITS-G5 profile 2 packet.</p>
+<p>The logical link control layer reads <a title="inet::ieee80211::ItsG5TransmissionReq" href="inet-ieee80211-ItsG5TransmissionReq.html">ItsG5TransmissionReq</a> or adds the tag
+when absent. An NGV frame uses the EtherType in <a class="externaltype" title="inet::Ieee802EpdHeader [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/msg-inet--Ieee802EpdHeader.html">Ieee802EpdHeader</a>. A legacy
+10 MHz frame uses the IEEE 802.2 LLC/SNAP header. Only a group-addressed
+legacy frame can request repetitions.</p>
+<p>At the receiver <a class="externaltype" title="inet::physicallayer::Ieee80211ModeInd [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/msg-inet--physicallayer--Ieee80211ModeInd.html">Ieee80211ModeInd</a> identifies the radio format so the module
+can remove the corresponding header.</p>
 <p><b>See also:</b> <a title="inet::ieee80211::ItsG5TransmissionReq" href="inet-ieee80211-ItsG5TransmissionReq.html">ItsG5TransmissionReq</a>, <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection" href="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html">ItsG5RateSelection</a>, <a class="externaltype" title="inet.linklayer.ieee80211.llc.Ieee80211LlcLpd [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.llc.Ieee80211LlcLpd.html">Ieee80211LlcLpd</a></p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Llc-type.png" width="99" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5Llc-type.png" width="99" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html" title="" alt="" coords="0,35,99,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Llc-inheritance.png" width="141" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Llc-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5Llc-inheritance.png" width="141" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Llc-inheritance"/>
 <map id="rodas.linklayer.ieee80211.itsg5.ItsG5Llc-inheritance" name="rodas.linklayer.ieee80211.itsg5.ItsG5Llc-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html" target="_parent" title="Simple Module ItsG5Llc" alt="" coords="34,81,107,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.llc.Ieee80211LlcLpd.html" target="_parent" title="Simple Module Ieee80211LlcLpd [from inet] ↗" alt="" coords="6,6,136,33"/>
@@ -208,14 +208,15 @@ using IEEE 802 LPD-style encoding.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.
+// Chooses the link header for an ITS-G5 profile 2 packet.
 //
-// Inspects the outgoing packet's ~ItsG5TransmissionReq tag (adding one if absent)
-// to select between IEEE 802 EtherType Protocol Discrimination (EPD, ~Ieee802EpdHeader)
-// for `ITS_G5_NGV` frames and IEEE 802.2 LLC/SNAP LPD for `ITS_G5_NON_NGV_10`
-// legacy frames. Normalizes repetition counts to 0 unless the frame uses
-// `ITS_G5_NON_NGV_10` with a multicast destination, and decapsulates incoming
-// packets according to the received PHY mode (~Ieee80211ModeInd).
+// The logical link control layer reads ~ItsG5TransmissionReq or adds the tag
+// when absent. An NGV frame uses the EtherType in ~Ieee802EpdHeader. A legacy
+// 10 MHz frame uses the IEEE 802.2 LLC/SNAP header. Only a group-addressed
+// legacy frame can request repetitions.
+//
+// At the receiver ~Ieee80211ModeInd identifies the radio format so the module
+// can remove the corresponding header.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5TransmissionReq, ~ItsG5Interface, ~ItsG5RateSelection, ~Ieee80211LlcLpd
 //
@@ -227,14 +228,14 @@ using IEEE 802 LPD-style encoding.</p>
 }
 </span></pre>
 File: <a href="src-rodas-linklayer-ieee80211-itsg5-ItsG5Llc.ned.html">src/rodas/linklayer/ieee80211/itsg5/ItsG5Llc.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

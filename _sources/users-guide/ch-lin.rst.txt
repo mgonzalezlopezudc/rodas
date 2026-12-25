@@ -3,134 +3,91 @@
 Local Interconnect Network (LIN)
 ================================
 
-Imagine designing the electronics inside a car's four doors, two heated side
-mirrors, rain sensor, sunroof, and interior lighting. None of these devices
-need megabits per second or sub-millisecond braking determinism — a window
-switch pressed by a human finger is perfectly happy with a 10–20 ms response
-time and a 2-byte payload. Putting a differential CAN transceiver and an
-accurate quartz crystal oscillator inside every door lock and mirror motor
-would add unnecessary dollars and copper weight to every car rolled off the
-assembly line.
-
-The **Local Interconnect Network (LIN)** — standardized in the LIN 2.2A
-specification and ISO 17987 — solves exactly this problem. It is a single-wire,
-19.2 kbit/s, master-slave sub-bus engineered for maximum simplicity and minimum
-cost in body electronics. This chapter explains the communication theory that
-makes LIN so inexpensive yet predictable, and shows how to model LIN clusters
-and schedules in RODAS. For C++ internals, see
-:doc:`/developers-guide/ch-automotive-extensions`.
-
-.. figure:: figures/lin_body_scenario.svg
-   :alt: Inside a family SUV along a rainy evening street, a body master ECU polls the door window, heated side mirror, sunroof, and windshield rain sensor over a single shared LIN wire.
+.. figure:: figures/openings/polling.svg
+   :alt: A switch press just misses the door poll. The master polls the mirror before the door can report the change.
    :align: center
    :width: 100%
 
-   A body master polling low-cost door, mirror, sunroof, and rain-sensor
-   slaves over a single shared LIN wire.
+When you press a window switch, how long until the door controller
+can report it? On a Local Interconnect Network (LIN), one controller
+(the **master**) sends a sequence of questions called **headers**.
+Each device knows which questions to answer. A change just after a
+poll usually waits until the next one.
+
+The example uses a single signal wire at 19.2 kbit/s. A group of nodes
+on that wire is a **cluster**. RODAS models the schedule, frame timing
+and responses. The electrical details below explain the frame design.
 
 .. _ug:sec:lin:theory:
 
-Theoretical Foundations of LIN
+How a node learns the bit time
 ------------------------------
 
-Single-Wire Physical Layer and Crystal-Free Slaves
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A LIN transmitter pulls the wire low to send a dominant zero. When all
+transmitters release the line, it rises to a recessive one. The low bit
+rate and gradual voltage transitions help limit radiated noise.
 
-Unlike CAN or Ethernet, which use differential twisted-pair cables, LIN runs
-over a **single open-drain wire** pulled up to the vehicle's 12 V battery
-voltage (recessive logic ``1`` near ``Vbat``) and pulled toward ground by any
-transmitting node (dominant logic ``0`` near ``0 V``). Notice two immediate
-physical consequences:
+A door module can use a relatively imprecise local clock because the
+master sends a timing reference with each header.
 
-- **Slew-rate limiting and 20 kbit/s cap**: Because an unshielded single wire
-  acts like a loop antenna, sharp high-frequency square-wave edges would
-  radiate electromagnetic noise into the car's radio receivers. LIN
-  transceivers deliberately round their voltage edges (typically 1–3 V/µs) and
-  cap the bitrate at **20 kbit/s** (typically **19.2 kbit/s**) to stay cleanly
-  within automotive EMC limits.
-- **Physical wired-AND behavior**: Just like CAN, any node pulling the line low
-  overrides nodes leaving it high — which is how the Master reliably detects
-  bit-level corruption when two slaves answer an event-triggered header at the
-  same time!
-
-Even more clever is how LIN eliminates the costliest timing component on a
-microcontroller board: the **quartz crystal**. A cheap internal RC oscillator
-drifts by up to ±14% with temperature and supply voltage — far too inaccurate
-for standard UART serial communication, which fails beyond ~2% clock mismatch.
-LIN overcomes this by having a single **Master** node (which already has a
-precise quartz crystal because it sits on a CAN or Ethernet backbone) begin
-every single frame with two synchronization fields:
-
-1. **Sync Break** (at least 13 consecutive dominant bits followed by a 1-bit
-   recessive delimiter): Because normal 8N1 UART bytes can never produce more
-   than 9 consecutive ``0`` bits (1 start bit + 8 zero data bits), every slave
-   unambiguously recognizes the start of a new frame even with a badly drifted
-   local clock.
-2. **Sync Byte** (``0x55`` = ``01010101`` in LSB-first UART framing): Produces
-   five crisp falling edges separated by exactly 2 bit-times each (spanning
-   **8 exact bit-times** from the first falling edge to the fifth). Each slave
-   captures that interval with its internal timer, divides by 8, and
-   immediately re-tunes its UART baud rate to within ±2% for the rest of the
-   frame!
+1. The **break** holds the line low for at least 13 bit times and then
+   releases it. A normal serial byte can have at most nine consecutive
+   low bits including the start bit. The longer pulse marks a new frame.
+2. The **sync byte** ``0x55`` alternates zeros and ones. Its first and
+   fifth falling edges span eight bit times. Divide that interval by
+   eight to estimate the bit time for this frame.
 
 .. figure:: figures/lin_sync_and_voltage.png
    :align: center
    :width: 100%
+   :alt: The sync byte creates alternating signal levels that a receiver can use to measure the duration of a bit.
 
-   LIN 12 V single-wire physical signaling (A): EMC slew-rate-limited edges,
-   Sync Break, and the five falling edges of Sync Byte ``0x55`` enabling
-   crystal-free RC-oscillator slaves to match the Master's quartz bitrate (B).
+   Panel A shows the voltage levels. In panel B count the falling
+   edges of the sync byte after the break.
 
-Master-Slave Frame Anatomy and Timing
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+How long does a poll take?
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In LIN, **slaves never speak unless spoken to**. Every frame is split into two
-halves across the shared wire:
-
-- **Header** (transmitted exclusively by the Master): Sync Break (14 nominal
-  bits including delimiter) + Sync Byte (10 UART bits: start + 8 data + stop)
-  + **Protected Identifier (PID)** (10 UART bits) = **34 nominal bits**.
-- **Response** (transmitted by whichever Slave — or Master — owns that ID):
-  ``n`` data bytes (``1 ≤ n ≤ 8``, 10 UART bits each) + 1 Checksum byte
-  (10 UART bits) = **10 × (n + 1) nominal bits**.
+The master sends the break with delimiter (14 nominal bits), sync byte
+(10 bits) and protected identifier (10 bits). A serial byte on this
+wire includes a start and a stop bit. The **publisher**, the node
+responsible for this identifier, sends one to eight data bytes and a
+checksum. The master can also be the publisher.
 
 .. figure:: figures/lin_topology_and_frame.png
    :align: center
    :width: 100%
+   :alt: The master sends a header, a publisher answers and the schedule moves on to the next slot.
 
-   LIN 2.2A single-wire body cluster topology (A), wire-level header/response
-   frame format (B), and cyclic schedule execution with automatic collision
-   resolution for event-triggered frames (C).
+   Find the master in A. In B, notice where it finishes the header
+   and the publisher starts the response. In C, follow the individual
+   polls that resolve two simultaneous responses.
 
-Why is the identifier called a *Protected* ID (PID)? A LIN frame ID is 6 bits
-wide (``0..63``, where ``0..59`` carry ordinary signals, ``60`` is the master
-diagnostic/go-to-sleep request, and ``61`` is the slave diagnostic response).
-The remaining two upper bits of the PID byte carry **two parity bits** (``P0``
-and ``P1``) computed as XOR combinations of the 6 ID bits:
+A frame identifier occupies the low six bits of the **protected
+identifier (PID)**. IDs 0–59 carry ordinary signals. The master uses
+60 for diagnostic requests or a sleep command. A slave uses 61 for
+a diagnostic response. The two high bits protect the identifier.
+Number the bits from zero at the least significant end and compute
+the two parity bits as follows.
 
 .. math::
 
    P_0 = \text{ID}_0 \oplus \text{ID}_1 \oplus \text{ID}_2 \oplus \text{ID}_4, \qquad
    P_1 = \neg(\text{ID}_1 \oplus \text{ID}_3 \oplus \text{ID}_4 \oplus \text{ID}_5)
 
-If noise flips a bit in the ID, slaves reject the corrupted header instead of
-responding in the wrong slot and colliding on the wire.
+The parity bits let a receiver reject a damaged identifier. The response
+has a separate checksum. Add the bytes, fold each carry back into the low
+byte and invert the result. The **classic** checksum covers only the data.
+The **enhanced** checksum also includes the protected identifier. Diagnostic
+identifiers 60 and 61 use the classic checksum.
 
-Similarly, the trailing 8-bit **Checksum** is the bitwise-inverted carry-added
-sum (modulo 255 — whenever an addition overflows 8 bits, the carry is folded
-back into bit 0) over the data bytes alone (**classic checksum**, mandatory for
-diagnostic IDs 60–61 and LIN 1.x compatibility) or over **both the PID and the
-data bytes** (**enhanced checksum**, default in LIN 2.x). Including the PID in
-the enhanced checksum catches any single-bit corruption in the header that
-might somehow slip past parity.
+.. admonition:: A two-byte door response
 
-.. admonition:: Worked Wire Example: Computing PID Parity, Enhanced Checksum, and Slot Time
+   A door module sends ``0x11`` and ``0x22`` on frame ID ``0x12``
+   at 19,200 bit/s.
 
-   Suppose a door module publishes 2 bytes ``[0x11, 0x22]`` on frame ID
-   ``0x12`` (binary ``010010``, so ``ID0=0, ID1=1, ID2=0, ID3=0, ID4=1, ID5=0``)
-   at ``19,200 bit/s``:
-
-   1. **Protected ID (PID)**:
+   1. **Protect the identifier.** In the six-bit value ``010010``,
+      bits 1 and 4 are set.
 
       .. math::
 
@@ -139,12 +96,13 @@ might somehow slip past parity.
 
       Placing ``P0`` in bit 6 and ``P1`` in bit 7 gives
       ``PID = 0b1001_0010 = 0x92``.
-   2. **Enhanced Checksum**:
-      Add ``0x92 + 0x11 = 0xA3`` (no carry), then ``0xA3 + 0x22 = 0xC5``
-      (no carry). Bitwise inverting ``0xC5`` yields ``0x3A`` on the wire.
-      (If an intermediate sum ever reaches ``≥ 0x100``, subtract ``0xFF`` —
-      i.e., fold the carry back into the LSB — before adding the next byte.)
-   3. **Wire Duration & 1.4× Schedule Margin**:
+   2. **Check the response.** With the enhanced checksum, add
+      ``0x92 + 0x11 + 0x22 = 0xC5``. Inverting all eight bits
+      gives ``0x3A``. If a sum reaches ``0x100``, subtract ``0xFF``
+      before continuing.
+   3. **Choose the slot duration.** The header takes 34 bit times.
+      Each data byte and the checksum take ten bit times, including
+      start and stop bits.
 
       .. math::
 
@@ -152,73 +110,58 @@ might somehow slip past parity.
                             = \frac{64\text{ bits}}{19{,}200\text{ bit/s}}
                             \approx 3.333\text{ ms}
 
-      The header alone finishes after :math:`34 / 19{,}200 \approx 1.771\text{ ms}`.
-      To absorb slave response-space delays, inter-byte gaps, and residual ±2%
-      clock jitter, LIN 2.2A requires every scheduled slot to be at least
-      :math:`1.4 \times T_{\text{nominal}} \approx 4.67\text{ ms}`, so a 5 ms or
-      10 ms schedule slot accommodates the frame with deterministic margin.
+      The header ends after 1.771 ms. A named schedule in RODAS
+      needs a slot longer than :math:`1.4 \times T_{\text{nominal}}`,
+      about 4.67 ms here. A 5 ms slot works if the configured response
+      delay also leaves time to finish before the next header.
 
-Schedule Tables and the Four Frame Types
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What happens when two doors change at once?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Because the Master controls every header, LIN's medium access is completely
-**time-triggered and collision-free** in normal operation. The Master loops
-through a **schedule table** specifying which header to send in each time slot.
-To balance determinism with bandwidth efficiency, LIN defines four slot/frame
-behaviors:
+Each entry in the schedule reserves a **slot**, the interval until
+the next entry. The master can use it in different ways.
 
-1. **Unconditional frames**: The workhorse of LIN. In its assigned slot, the
-   Master sends the header and exactly one designated publisher always supplies
-   the response. Every other node listening for that ID receives it.
-2. **Event-triggered frames**: Polling four doors unconditionally every cycle
-   wastes slots when nobody is touching a button. An event-triggered slot lets
-   the Master send one shared event header; *only* slaves whose data actually
-   changed since their last transmission respond (placing their own
-   unconditional PID in data byte 0 so receivers know who answered). If zero
-   slaves changed, the slot stays validly silent. If **two or more slaves
-   respond simultaneously**, their responses collide — the Master detects the
-   collision and automatically switches to a **collision-resolution schedule**
-   that polls each member individually before returning to the main table (see
-   Panel C of the figure above).
-3. **Sporadic frames**: Owned exclusively by the Master (typically for rare
-   master-to-slave commands). The Master checks a prioritized list of candidate
-   IDs and transmits the first one that has a pending update; if none changed,
-   the Master stays silent for the entire slot.
-4. **Go-to-sleep and Wakeup**: To avoid draining the parked car's 12 V battery,
-   the Master can transmit a **go-to-sleep** command (ID ``60``, classic
-   checksum) — or the cluster automatically enters sleep after **4 to 10
-   seconds** of bus inactivity. Any node can later wake the sleeping cluster by
-   pulling the wire dominant for **250 µs to 5 ms**, after which the Master
-   resumes its schedule once slaves become ready.
+* An **unconditional poll** expects a response from one named publisher.
+  Silence here means a missing response.
+* An **event-triggered poll** asks several publishers whether their data
+  changed. Silence is normal. One responder puts its own protected
+  identifier in byte zero. If two answer, their responses collide and
+  the master runs a short schedule polling them individually.
+* A **sporadic slot** lets the master send the first pending update in a
+  priority list. With no pending update the slot stays silent.
+
+A sleep command suspends the schedule. A node can wake the cluster with
+a dominant pulse. The timing settings below determine when polling resumes.
 
 .. _ug:sec:lin:inet-model:
 
 LIN Modeling in RODAS
 ---------------------
 
-RODAS's LIN implementation is enabled by the ``Lin`` build feature and lives
-under ``inet.linklayer.lin``. It models LIN 2.2A parity, classic/enhanced
-checksums, exact bit-count wire durations, multi-table XML schedules, event
-collision recovery, sporadic priority groups, sleep/inactivity timeouts, and
-wakeup pulses:
+The two modules are in ``rodas.linklayer.lin``. Open
+``examples/automotive/lin`` for a runnable network.
 
-- :ned:`LinBus`: Combines the single-wire shared bus and the LIN Master
-  scheduler. It owns all wire timing, broadcasts each header to every
-  connected node, detects missing responses, invalid checksums, or event
-  collisions, and broadcasts completed valid frames via its ``linFrame`` signal
-  and to all connected :ned:`LinNode` modules.
-- :ned:`LinNode`: Models a LIN slave (publisher, event responder, or passive
-  monitor when :par:`frameId` is ``-1``). Connects directly to a port of
-  :ned:`LinBus` via its :gate:`bus` gate and optionally accepts live fixed-size
-  payload replacements via its loose :gate:`dataIn` gate.
+The :ned:`LinBus` module models the shared wire and the master.
+It sends each header to every :ned:`LinNode` and checks the response.
+If a publisher replies with a valid frame, the bus delivers it to the
+nodes and emits ``linFrame``. A missing reply, a bad checksum and
+simultaneous replies produce different counters.
 
-Building a LIN Body Cluster
+Use a :ned:`LinNode` for each slave. Give a publisher a :par:`frameId`
+or leave it at ``-1`` for a passive monitor. A publisher can replace
+its data through the optional :gate:`dataIn` gate. The new payload
+must have the same size.
+
+Building a LIN body network
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Connect any number of :ned:`LinNode` instances directly to the vector gate
-:gate:`port` of a :ned:`LinBus` module:
+Connect each node's :gate:`bus` gate to a separate :gate:`port` on
+the master. The ``++`` in the connections selects the next free port.
 
 .. code-block:: ned
+
+   import rodas.linklayer.lin.LinBus;
+   import rodas.linklayer.lin.LinNode;
 
    network BodyLinCluster
    {
@@ -241,8 +184,10 @@ Connect any number of :ned:`LinNode` instances directly to the vector gate
            monitor.bus <--> master.port++;
    }
 
-For a simple uniform schedule, configure :par:`frameIds`, :par:`dataLengths`,
-and :par:`slotDuration` directly in ``omnetpp.ini``:
+For equal slots, put the frame IDs and data lengths in matching order
+in ``omnetpp.ini``. This array form checks that the nominal frame time
+plus the response delay fits with idle time to spare. Named XML tables
+also enforce the 1.4 factor above.
 
 .. code-block:: ini
 
@@ -260,102 +205,96 @@ and :par:`slotDuration` directly in ``omnetpp.ini``:
 XML Schedule Tables, Event Collisions, and Sleep/Wake
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For realistic body clusters with variable slot durations, event-triggered
-polling, sporadic master updates, and sleep transitions, pass an XML document
-to :par:`schedule` on :ned:`LinBus`:
+Use ``*.master.schedule = xmldoc("body.xml")`` for slots of different
+lengths. The following table comes from the ``Scheduled`` example.
+Follow event ``0x20`` to the ``doors`` schedule when both members reply.
+Return to ``normal`` after the two individual polls.
 
 .. code-block:: xml
 
    <lin>
-     <frame id="18" length="2"/>
-     <frame id="19" length="2"/>
-     <frame id="21" length="3"/>
-     <frame id="32" length="2"/>
-     <frame id="8"  length="2"/>
+       <frame id="0x12" length="2"/>
+       <frame id="0x23" length="2"/>
+       <frame id="1" length="1"/>
+       <frame id="2" length="1"/>
+       <frame id="7" length="1" checksum="classic"/>
 
-     <schedule name="normal">
-       <event id="32" duration="6ms" resolve="doorResolve"/>
-       <sporadic duration="6ms" frames="8"/>
-       <slot id="21" duration="8ms"/>
-     </schedule>
-
-     <schedule name="doorResolve">
-       <slot id="18" duration="5ms"/>
-       <slot id="19" duration="7ms"/>
-     </schedule>
-
-     <schedule name="park">
-       <sleep duration="10ms"/>
-     </schedule>
+       <schedule name="normal">
+           <event id="0x20" members="0x12 0x23" resolve="doors" duration="6ms"/>
+           <sporadic members="1 2" duration="6ms"/>
+           <slot id="7" duration="8ms"/>
+       </schedule>
+       <schedule name="doors">
+           <slot id="0x12" duration="5ms"/>
+           <slot id="0x23" duration="7ms"/>
+       </schedule>
+       <schedule name="park">
+           <sleep duration="10ms"/>
+       </schedule>
+       <schedule name="quiet">
+           <sporadic members="1 2" duration="6ms"/>
+       </schedule>
    </lin>
 
-Key schedule behaviors to keep in mind:
+When editing the schedule, check these conditions.
 
-- **Validation**: :ned:`LinBus` enforces that every XML slot exceeds both the
-  modeled frame duration (including :par:`responseDelay`) and the LIN 2.2A
-  :math:`1.4 \times T_{\text{nominal}}` bound, and verifies that every event
-  member appears in its ``resolve`` table.
-- **Event publishers**: Configure :par:`eventId` (and optionally
-  :par:`initiallyUpdated = true`) on each participating :ned:`LinNode`. The
-  node automatically populates byte 0 with its own unconditional PID.
-- **Timestamped signal updates**: Use :par:`dataUpdates` on :ned:`LinNode` (or
-  :par:`masterUpdates` on :ned:`LinBus` for sporadic frames) to inject
-  time-varying payloads, e.g. ``[{time: 5ms, data: [1, 2]}]``.
-- **Runtime schedule switching**: :par:`activeSchedule` is mutable and can be
-  changed via :ned:`ScenarioManager` at runtime; switches take effect cleanly
-  at the next slot boundary.
-- **Sleep and wakeup**: Either schedule a ``<sleep/>`` slot or allow
-  :par:`inactivityTimeout` (4–10 s) to elapse without bus activity. Any node
-  can wake the cluster at :par:`wakeTime` with a dominant pulse of
-  :par:`wakeDuration` (250 µs – 5 ms), followed by :par:`wakeDelay` readiness
-  time before the Master restarts its schedule.
+* Leave idle time after the longest response in each slot. A named
+  slot must exceed both the nominal frame duration plus the response
+  delay and :math:`1.4 \times T_{\text{nominal}}`. Include every member
+  of an event in its collision resolution table.
+* Set :par:`eventId` on each participating :ned:`LinNode`. Use
+  :par:`initiallyUpdated` if the node should respond to the first
+  event header. Byte zero identifies the publisher by its protected ID.
+* To change a payload at 5 ms, set :par:`dataUpdates` to
+  ``[{time: 5ms, data: [1, 2]}]``. For a sporadic frame, use
+  :par:`masterUpdates` on :ned:`LinBus`.
+* Change :par:`activeSchedule` through :ned:`ScenarioManager`.
+  The master switches at a slot boundary.
+* A ``<sleep/>`` slot or inactivity for :par:`inactivityTimeout`
+  (4–10 s) puts the cluster to sleep. A node can wake it at
+  :par:`wakeTime` by driving the wire dominant for :par:`wakeDuration`
+  (250 µs to 5 ms). The master waits :par:`wakeDelay` before polling again.
 
 .. _ug:sec:lin:faults-and-ldf:
 
 Fault Injection, Signal Packing (LDF), and Diagnostics
 ------------------------------------------------------
 
-To test receiver resilience and master fault counters, :ned:`LinNode` provides
-two built-in fault controls:
+Use :ned:`LinNode` to compare two failures that both leave a subscriber
+without fresh data.
 
-- :par:`suppressResponse = true`: Simulates an unplugged or powered-off slave.
-  :ned:`LinBus` records ``linMissingResponse`` at the end of the unanswered
-  slot while all other slots remain undisturbed.
-- :par:`corruptChecksum = true`: Flips the least-significant bit of every
-  transmitted checksum. :ned:`LinBus` rejects the frame and emits
-  ``linInvalidResponse`` without delivering corrupt bytes to subscribers.
+- Set :par:`suppressResponse` to ``true`` to silence the publisher.
+  :ned:`LinBus` records ``linMissingResponse`` when the slot ends.
+  The master continues with the next slot.
+- Set :par:`corruptChecksum` to ``true`` to flip the low bit of each
+  checksum. The bus receives a reply, rejects it and emits
+  ``linInvalidResponse``. Subscribers never see the corrupt bytes.
 
-For physical signal encoding from industry **LIN Description Files (LDF)**,
-RODAS ships ``python/rodas/automotive/ldf.py``, which translates physical units
-into LIN byte layouts (filling unused bits with ``1`` per LIN 2.2A convention).
-See :doc:`ch-automotive-platform` for signal database workflows and how LIN
-body clusters also generate background CPU load on automotive gateways.
+A **LIN Description File (LDF)** describes how signals occupy the bytes
+of a frame. Use ``python/rodas/automotive/ldf.py`` to encode values in
+physical units. It fills unused bits with ones. See
+:doc:`ch-automotive-platform` for an example in which processing LIN
+traffic competes with other work at the gateway.
 
 Key statistics on :ned:`LinBus` include ``linHeader``, ``linFrame``,
 ``linMissingResponse``, ``linInvalidResponse``, ``linCollision``, and
-``linSleeping``; each :ned:`LinNode` records ``linFrameReceived``. In Qtenv,
+``linSleeping``. Each :ned:`LinNode` records ``linFrameReceived``. In Qtenv,
 enabling :ned:`AutomotiveBusCanvasVisualizer` with ``busType = "LIN"`` displays
 live header/response status and highlights the active header source.
 
 .. _ug:sec:lin:next:
 
-Where to Go Next
-----------------
+Compare valid silence with a fault
+----------------------------------
 
-.. admonition:: Chapter Check — Make Sure You Can Explain
+Run ``Nominal``, ``Missing``, ``Corrupt`` and ``Scheduled`` in
+``examples/automotive/lin``. In the 41 ms nominal run, the master
+starts five headers but only four frames finish. The final header
+starts at 40 ms. In both fault runs the monitor receives two frames.
+Only ``Missing`` counts two absent replies. Only ``Corrupt`` counts
+two invalid ones.
 
-   1. How do the **Sync Break** (≥ 13 dominant bits) and **Sync Byte**
-      (``0x55``) let a slave ECU operate reliably with a ±14% drifting RC
-      oscillator and zero quartz crystal?
-   2. Why does LIN cap its bitrate at 20 kbit/s and require every schedule slot
-      to be at least :math:`1.4 \times T_{\text{nominal}}`?
-   3. What happens on the wire when two door ECUs reply to the same
-      **event-triggered** header simultaneously, and how does the Master
-      recover without dropping either button press?
-
-LIN achieves extraordinary simplicity and low cost by giving one Master total
-control over a 19.2 kbit/s wire. However, when a brake-pedal sensor or engine
-knock detector needs to announce an urgent event *immediately* — without
-waiting for a slow polling table — and at bitrates 25× to 1,000× faster than
-LIN, vehicles turn to **Controller Area Network (CAN)**. Continue to
-:doc:`ch-can`.
+In the 100 ms scheduled run look for one ``linCollision`` followed by
+two individual polls. The monitor receives nine valid frames. An empty
+event slot can also mean that no publisher had an update. For a network
+where the senders themselves compete for access, continue to :doc:`ch-can`.

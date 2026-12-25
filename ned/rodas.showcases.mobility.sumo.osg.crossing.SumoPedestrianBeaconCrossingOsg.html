@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoPedestrianBeaconCrossingOsg</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,37 +67,37 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-type.png" width="409" height="501" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-type.png" width="739" height="501" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=35,20;is=s&quot;);
+    @display(&quot;p=475,40;is=s&quot;);
 }" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=35,20;is=s&quot;);
-}" coords="-13,48,87,97">
+    @display(&quot;p=475,40;is=s&quot;);
+}" coords="427,68,527,117">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-    @display(&quot;p=95,20;is=s&quot;);
+    @display(&quot;p=475,110;is=s&quot;);
 }" alt="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-    @display(&quot;p=95,20;is=s&quot;);
-}" coords="48,48,146,97">
+    @display(&quot;p=475,110;is=s&quot;);
+}" coords="428,138,526,187">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html" title="trafficVisualizer : SumoTrafficCanvasVisualizer
 
 Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
@@ -105,7 +105,7 @@ Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
 Source:
 trafficVisualizer: SumoTrafficCanvasVisualizer {
     vehicleIcon = default(&quot;automotive/realistic/vehicle_s&quot;);
-    @display(&quot;p=225,20;is=s&quot;);
+    @display(&quot;p=475,180;is=s&quot;);
 }" alt="trafficVisualizer : SumoTrafficCanvasVisualizer
 
 Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
@@ -113,23 +113,23 @@ Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
 Source:
 trafficVisualizer: SumoTrafficCanvasVisualizer {
     vehicleIcon = default(&quot;automotive/realistic/vehicle_s&quot;);
-    @display(&quot;p=225,20;is=s&quot;);
-}" coords="174,48,280,97">
+    @display(&quot;p=475,180;is=s&quot;);
+}" coords="424,208,530,257">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" title="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=270,20;is=s&quot;);
+    @display(&quot;p=475,250;is=s&quot;);
 }" alt="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=270,20;is=s&quot;);
-}" coords="224,48,321,97">
+    @display(&quot;p=475,250;is=s&quot;);
+}" coords="429,278,526,327">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -137,7 +137,7 @@ Visualizes the scene on a 2D canvas.
 
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
-    @display(&quot;p=335,20;is=s&quot;);
+    @display(&quot;p=475,320;is=s&quot;);
 }" alt="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -145,8 +145,8 @@ Visualizes the scene on a 2D canvas.
 
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
-    @display(&quot;p=335,20;is=s&quot;);
-}" coords="285,48,390,97">
+    @display(&quot;p=475,320;is=s&quot;);
+}" coords="425,348,530,397">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" title="configurator : Ipv4NetworkConfigurator
 [from inet] ↗
 
@@ -154,7 +154,7 @@ Assigns IPv4 addresses and sets up static routing for an IPv4 network.
 
 Source:
 configurator: Ipv4NetworkConfigurator {
-    @display(&quot;p=35,55;is=s&quot;);
+    @display(&quot;p=635,40;is=s&quot;);
 }" alt="configurator : Ipv4NetworkConfigurator
 [from inet] ↗
 
@@ -162,8 +162,8 @@ Assigns IPv4 addresses and sets up static routing for an IPv4 network.
 
 Source:
 configurator: Ipv4NetworkConfigurator {
-    @display(&quot;p=35,55;is=s&quot;);
-}" coords="-6,83,80,132">
+    @display(&quot;p=635,40;is=s&quot;);
+}" coords="594,68,680,117">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -171,7 +171,7 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=95,55;is=s&quot;);
+    @display(&quot;p=635,110;is=s&quot;);
 }" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -179,25 +179,25 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=95,55;is=s&quot;);
-}" coords="51,85,144,130">
+    @display(&quot;p=635,110;is=s&quot;);
+}" coords="591,140,684,185">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
     pedestrianHostType = default(&quot;rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost&quot;);
-    @display(&quot;p=185,55;is=s&quot;);
+    @display(&quot;p=635,180;is=s&quot;);
 }" alt="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
     pedestrianHostType = default(&quot;rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost&quot;);
-    @display(&quot;p=185,55;is=s&quot;);
-}" coords="139,83,235,132">
+    @display(&quot;p=635,180;is=s&quot;);
+}" coords="589,208,685,257">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" title="roadsideUnit : AdhocHost
 [from inet] ↗
 
@@ -205,7 +205,7 @@ A mobile wireless node that participates in ad hoc networks without centralized 
 
 Source:
 roadsideUnit: AdhocHost {
-    @display(&quot;i=automotive/realistic/roadside&quot;);
+    @display(&quot;p=195,315;i=automotive/realistic/roadside&quot;);
 }" alt="roadsideUnit : AdhocHost
 [from inet] ↗
 
@@ -213,53 +213,53 @@ A mobile wireless node that participates in ad hoc networks without centralized 
 
 Source:
 roadsideUnit: AdhocHost {
-    @display(&quot;i=automotive/realistic/roadside&quot;);
-}" coords="146,262,235,327">
+    @display(&quot;p=195,315;i=automotive/realistic/roadside&quot;);
+}" coords="153,333,242,402">
 <area shape="rect" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" title="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
 
 Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
 
 Source:
 roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
-    @display(&quot;p=75,95;is=s&quot;);
+    @display(&quot;p=635,250;is=s&quot;);
 }" alt="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
 
 Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
 
 Source:
 roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
-    @display(&quot;p=75,95;is=s&quot;);
-}" coords="15,123,140,172">
+    @display(&quot;p=635,250;is=s&quot;);
+}" coords="575,278,700,327">
 <area shape="rect" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html" title="trafficOsgVisualizer : SumoTrafficOsgVisualizer
 
 Draws 3D OSG models for unbound SUMO vehicles and pedestrians.
 
 Source:
 trafficOsgVisualizer: SumoTrafficOsgVisualizer {
-    @display(&quot;p=75,135;is=s&quot;);
+    @display(&quot;p=635,320;is=s&quot;);
 }" alt="trafficOsgVisualizer : SumoTrafficOsgVisualizer
 
 Draws 3D OSG models for unbound SUMO vehicles and pedestrians.
 
 Source:
 trafficOsgVisualizer: SumoTrafficOsgVisualizer {
-    @display(&quot;p=75,135;is=s&quot;);
-}" coords="11,163,144,212">
+    @display(&quot;p=635,320;is=s&quot;);
+}" coords="571,348,704,397">
 <area shape="rect" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html" title="lightOsgVisualizer : SumoTrafficLightOsgVisualizer
 
 Draws 3D OSG traffic signal heads and movement arrows from SUMO traffic light states.
 
 Source:
 lightOsgVisualizer: SumoTrafficLightOsgVisualizer {
-    @display(&quot;p=330,95;is=s&quot;);
+    @display(&quot;p=635,390;is=s&quot;);
 }" alt="lightOsgVisualizer : SumoTrafficLightOsgVisualizer
 
 Draws 3D OSG traffic signal heads and movement arrows from SUMO traffic light states.
 
 Source:
 lightOsgVisualizer: SumoTrafficLightOsgVisualizer {
-    @display(&quot;p=330,95;is=s&quot;);
-}" coords="270,123,394,172">
+    @display(&quot;p=635,390;is=s&quot;);
+}" coords="575,418,699,467">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" title="networkNodeVisualizer : NetworkNodeOsgVisualizer
 [from inet] ↗
 
@@ -267,7 +267,7 @@ Visualizes multiple network nodes on a 3D osg scene.
 
 Source:
 networkNodeVisualizer: NetworkNodeOsgVisualizer {
-    @display(&quot;p=330,135;is=s&quot;);
+    @display(&quot;p=475,390;is=s&quot;);
 }" alt="networkNodeVisualizer : NetworkNodeOsgVisualizer
 [from inet] ↗
 
@@ -275,24 +275,24 @@ Visualizes multiple network nodes on a 3D osg scene.
 
 Source:
 networkNodeVisualizer: NetworkNodeOsgVisualizer {
-    @display(&quot;p=330,135;is=s&quot;);
-}" coords="252,163,412,212">
+    @display(&quot;p=475,390;is=s&quot;);
+}" coords="397,418,557,467">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-usage.png" width="923" height="114" usemap="#rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-usage"/>
+<img src="../_static/ned/rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-usage.png" width="923" height="114" usemap="#rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-usage"/>
 <map id="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-usage" name="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-usage">
-<area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html" target="_parent" title="Network SumoPedestrianBeaconCrossingOsg" alt="" coords="321,6,578,33"/>
-<area shape="rect" id="node2" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightOsgVisualizer" alt="" coords="6,81,224,109"/>
-<area shape="rect" id="node3" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficOsgVisualizer" alt="" coords="248,81,435,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="459,81,658,109"/>
-<area shape="rect" id="node5" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="682,81,918,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html" target="_parent" title="Network SumoPedestrianBeaconCrossingOsg" alt="" coords="338,6,594,33"/>
+<area shape="rect" id="node2" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="6,81,241,109"/>
+<area shape="rect" id="node3" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficOsgVisualizer" alt="" coords="265,81,451,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="476,81,675,109"/>
+<area shape="rect" id="node5" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightOsgVisualizer" alt="" coords="699,81,918,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-inheritance.png" width="267" height="114" usemap="#rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-inheritance"/>
+<img src="../_static/ned/rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-inheritance.png" width="267" height="114" usemap="#rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-inheritance"/>
 <map id="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-inheritance" name="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html" target="_parent" title="Network SumoPedestrianBeaconCrossingOsg" alt="" coords="6,81,262,109"/>
 <area shape="rect" id="node2" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing.html" target="_parent" title="Network SumoPedestrianBeaconCrossing" alt="" coords="18,6,249,33"/>
@@ -324,7 +324,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=405,455,#edf2eb,#aab6ab</td>
+      <td>bgb=735,455,#edf2eb,#aab6ab</td>
       <td></td>
    </tr>
 </table>
@@ -349,7 +349,7 @@ Unresolved types are missing from the diagram.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -1813,30 +1813,32 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <pre class="src">
 <span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoPedestrianBeaconCrossingOsg</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoPedestrianBeaconCrossing</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=735,455,#edf2eb,#aab6ab&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">roadOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoRoadNetworkOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,95;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,250;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">trafficOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,135;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,320;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">lightOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficLightOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=330,95;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,390;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">networkNodeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">NetworkNodeOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=330,135;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=475,390;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="showcases-mobility-sumo-osg-crossing-SumoPedestrianBeaconCrossingOsg.ned.html">showcases/mobility/sumo/osg/crossing/SumoPedestrianBeaconCrossingOsg.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

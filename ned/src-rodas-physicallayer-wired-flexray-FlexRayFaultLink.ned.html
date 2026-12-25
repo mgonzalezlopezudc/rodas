@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayFaultLink.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.physicallayer.wired.flexray.FlexRayFaultLink" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html">FlexRayFaultLink</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Two-port wired FlexRay link fault injector extending <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a> with scripted outages and single-bit frame corruption.</p>
+<p>Injects an outage or a single corrupted bit on a FlexRay path.</p>
 </td>
    </tr>
 </table>
@@ -87,15 +87,16 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">physicallayer</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">wired</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">WireJunction</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Two-port wired FlexRay link fault injector extending ~WireJunction with scripted outages and single-bit frame corruption.
+// Injects an outage or a single corrupted bit on a FlexRay path.
 //
-// Inserts transparently between two ~FlexRayWire segments (requiring both
-// `port[0]` and `port[1]` to be connected) while preserving ~WireJunction
-// transmission tracking and `txUpdate` shortening propagation. Implements
-// ~ScenarioManager `IScriptable` commands `&lt;set-link-state module=&quot;...&quot; enabled=&quot;true|false&quot;/&gt;`
-// to drop or restore new transmissions, and
-// `&lt;corrupt-next-frame module=&quot;...&quot; ingressPort=&quot;0|1&quot; bitIndex=&quot;...&quot;/&gt;` to flip
-// a single encoded wire bit on the next frame arriving at the armed port.
+// Connect `port[0]` and `port[1]` between two ~FlexRayWire segments. The link
+// tracks transmissions like ~WireJunction and forwards `txUpdate` messages when
+// a transmission ends early.
+//
+// Use `set-link-state` in ~ScenarioManager to block or restore new
+// transmissions. To corrupt just one frame, use `corrupt-next-frame` with the
+// module path, `ingressPort` (0 or 1) and `bitIndex`. The link flips that bit
+// in the next encoded frame arriving at the selected port.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~WireJunction, ~FlexRayWire, ~FlexRayActiveStar, ~FlexRayPhy, ~ScenarioManager
 //
@@ -111,14 +112,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

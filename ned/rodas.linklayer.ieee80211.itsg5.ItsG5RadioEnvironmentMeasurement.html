@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5RadioEnvironmentMeasurement</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,19 +67,20 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.</p>
-<p>Implements IEEE Std 802.11-2024 clauses 6.5.27 and 31.6 channel measurement for
-ITS-G5 profile 2 by accumulating time spent in active radio transmission or
-reception states over each 100 ms observation period. Emits both the integer
-percentage (0 to 100) and the normalized ratio in [0, 1].</p>
+<p>Measures channel use for an ITS-G5 profile 2 station (IEEE 802.11-2024,
+6.5.27 and 31.6).</p>
+<p>Over each 100 ms window, count time when the radio is transmitting, receiving
+or sensing a busy channel. The result is an integer percentage and the same
+value divided by 100. For instance, 35 ms gives 35 and 0.35. This measure
+includes the station's own transmissions.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">ItsG5LocalBusyRatio</a></p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-type.png" width="302" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-type.png" width="302" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html" title="" alt="" coords="0,35,302,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-inheritance.png" width="276" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-inheritance.png" width="276" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-inheritance"/>
 <map id="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-inheritance" name="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html" target="_parent" title="Simple Module ItsG5RadioEnvironmentMeasurement" alt="" coords="6,81,271,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="81,6,195,33"/>
@@ -95,7 +96,10 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.</p>
+<p>Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band
+(ETSI EN 303 797 V2.1.1). Stations exchange frames directly without
+associating with an access point. Use a scalar medium such as
+<a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html">Ieee80211ScalarRadioMedium</a>.</p>
 </td>
    </tr>
 </table>
@@ -219,12 +223,13 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.
+// Measures channel use for an ITS-G5 profile 2 station (IEEE 802.11-2024,
+// 6.5.27 and 31.6).
 //
-// Implements IEEE Std 802.11-2024 clauses 6.5.27 and 31.6 channel measurement for
-// ITS-G5 profile 2 by accumulating time spent in active radio transmission or
-// reception states over each 100 ms observation period. Emits both the integer
-// percentage (0 to 100) and the normalized ratio in [0, 1].
+// Over each 100 ms window, count time when the radio is transmitting, receiving
+// or sensing a busy channel. The result is an integer percentage and the same
+// value divided by 100. For instance, 35 ms gives 35 and 0.35. This measure
+// includes the station's own transmissions.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Interface, ~ItsG5Dcc, ~ItsG5LocalBusyRatio
 //
@@ -241,14 +246,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-ieee80211-itsg5-ItsG5RadioEnvironmentMeasurement.ned.html">src/rodas/linklayer/ieee80211/itsg5/ItsG5RadioEnvironmentMeasurement.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

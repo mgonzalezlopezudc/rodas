@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>IsoTp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,25 +67,30 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
-reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.</p>
-<p>Segments upper-layer SDUs exceeding a single CAN frame (<tt>txDl</tt>) into First
-Frame (FF) and Consecutive Frame (CF) sequences governed by receiver Flow
-Control (FC) frames (<tt>CTS</tt>, <tt>WAIT</tt>, <tt>OVFLW</tt>, <tt>BS</tt>, <tt>STmin</tt>), enforcing
-<tt>N_Bs</tt> and <tt>N_Cr</tt> protocol timeouts and <tt>nWftMax</tt> wait limits. Supports
-Classical CAN (8 B), CAN FD (up to 64 B with SF/FF escape lengths and optional
-<tt>brs</tt>), experimental CAN XL (<tt>txDl</tt> up to 2048 B), Normal and Extended
-addressing (<tt>extendedAddressing</tt>, <tt>targetAddress</tt>), and DLC padding.
-Non-ISO-TP CAN packets carrying <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a> or <a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a> pass through
-transparently between upper and lower layers.</p>
+<p>Carries application messages across one or more CAN frames using ISO
+15765-2:2024 (ISO-TP).</p>
+<p>If the message fits, it travels in a Single Frame. Otherwise the sender
+announces the length in a First Frame. The receiver answers with a Flow
+Control frame. It can allow transmission, ask the sender to wait or report
+overflow. The sender then sends Consecutive Frames according to the allowed
+block size and minimum separation time.</p>
+<p><tt>N_Bs</tt> limits the wait for Flow Control. <tt>N_Cr</tt> limits the receiver's wait
+for the next Consecutive Frame. <tt>nWftMax</tt> limits repeated wait requests.</p>
+<p>Set <tt>txDl</tt> to the frame data length. Classical CAN carries up to 8 bytes and
+CAN FD up to 64, including transport headers. The experimental CAN XL
+extension supports up to 2048. Options include CAN FD rate switching (<tt>brs</tt>),
+length escape fields, padding and extended addressing (<tt>extendedAddressing</tt>,
+<tt>targetAddress</tt>).</p>
+<p>Ordinary CAN traffic tagged with <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a> or <a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a> passes through without
+segmentation.</p>
 <p><b>See also:</b> <a title="rodas.transportlayer.isotp.contract.IIsoTp" href="rodas.transportlayer.isotp.contract.IIsoTp.html">IIsoTp</a>, <a title="inet::isotp::IsoTpHeader" href="inet-isotp-IsoTpHeader.html">IsoTpHeader</a>, <a title="inet::isotp::IsoTpReq" href="inet-isotp-IsoTpReq.html">IsoTpReq</a>, <a title="inet::isotp::IsoTpInd" href="inet-isotp-IsoTpInd.html">IsoTpInd</a>, <a title="inet::isotp::IsoTpErrorInd" href="inet-isotp-IsoTpErrorInd.html">IsoTpErrorInd</a>, <a title="inet::isotp::IsoTpResult" href="inet-isotp-IsoTpResult.html">IsoTpResult</a>, <a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">CanNode</a>, <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></p>
-<img src="rodas.transportlayer.isotp.IsoTp-type.png" width="81" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.transportlayer.isotp.IsoTp-type.png" width="81" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.transportlayer.isotp.IsoTp.html" title="" alt="" coords="0,35,81,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.transportlayer.isotp.IsoTp-inheritance.png" width="221" height="114" usemap="#rodas.transportlayer.isotp.IsoTp-inheritance"/>
+<img src="../_static/ned/rodas.transportlayer.isotp.IsoTp-inheritance.png" width="221" height="114" usemap="#rodas.transportlayer.isotp.IsoTp-inheritance"/>
 <map id="rodas.transportlayer.isotp.IsoTp-inheritance" name="rodas.transportlayer.isotp.IsoTp-inheritance">
 <area shape="rect" id="node1" href="rodas.transportlayer.isotp.IsoTp.html" target="_parent" title="Simple Module IsoTp" alt="" coords="85,81,157,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -455,18 +460,26 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
-// reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.
+// Carries application messages across one or more CAN frames using ISO
+// 15765-2:2024 (ISO-TP).
 //
-// Segments upper-layer SDUs exceeding a single CAN frame (`txDl`) into First
-// Frame (FF) and Consecutive Frame (CF) sequences governed by receiver Flow
-// Control (FC) frames (`CTS`, `WAIT`, `OVFLW`, `BS`, `STmin`), enforcing
-// `N_Bs` and `N_Cr` protocol timeouts and `nWftMax` wait limits. Supports
-// Classical CAN (8 B), CAN FD (up to 64 B with SF/FF escape lengths and optional
-// `brs`), experimental CAN XL (`txDl` up to 2048 B), Normal and Extended
-// addressing (`extendedAddressing`, `targetAddress`), and DLC padding.
-// Non-ISO-TP CAN packets carrying ~CanReq or ~CanInd pass through
-// transparently between upper and lower layers.
+// If the message fits, it travels in a Single Frame. Otherwise the sender
+// announces the length in a First Frame. The receiver answers with a Flow
+// Control frame. It can allow transmission, ask the sender to wait or report
+// overflow. The sender then sends Consecutive Frames according to the allowed
+// block size and minimum separation time.
+//
+// `N_Bs` limits the wait for Flow Control. `N_Cr` limits the receiver's wait
+// for the next Consecutive Frame. `nWftMax` limits repeated wait requests.
+//
+// Set `txDl` to the frame data length. Classical CAN carries up to 8 bytes and
+// CAN FD up to 64, including transport headers. The experimental CAN XL
+// extension supports up to 2048. Options include CAN FD rate switching (`brs`),
+// length escape fields, padding and extended addressing (`extendedAddressing`,
+// `targetAddress`).
+//
+// Ordinary CAN traffic tagged with ~CanReq or ~CanInd passes through without
+// segmentation.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~IIsoTp, ~IsoTpHeader, ~IsoTpReq, ~IsoTpInd, ~IsoTpErrorInd, ~IsoTpResult, ~CanNode, ~CanApp
 //
@@ -513,14 +526,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-transportlayer-isotp-IsoTp.ned.html">src/rodas/transportlayer/isotp/IsoTp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

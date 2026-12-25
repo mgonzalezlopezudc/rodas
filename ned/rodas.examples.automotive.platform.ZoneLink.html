@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ZoneLink</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.examples.automotive.platform.ZoneLink-type.png" width="107" height="156" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.platform.ZoneLink-type.png" width="402" height="244" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.examples.automotive.platform.ZonePort.html" title="tx : ZonePort
 
 Each direction has its own interface, queue and physical transmission.
@@ -75,6 +75,7 @@ Each direction has its own interface, queue and physical transmission.
 Source:
 tx: ZonePort {
     transmit = true;
+    @display(&quot;p=70,90&quot;);
 }" alt="tx : ZonePort
 
 Each direction has its own interface, queue and physical transmission.
@@ -82,7 +83,8 @@ Each direction has its own interface, queue and physical transmission.
 Source:
 tx: ZonePort {
     transmit = true;
-}" coords="12,54,52,115">
+    @display(&quot;p=70,90&quot;);
+}" coords="51,109,95,174">
 <area shape="rect" href="rodas.examples.automotive.platform.ZonePort.html" title="rx : ZonePort
 
 Each direction has its own interface, queue and physical transmission.
@@ -90,6 +92,7 @@ Each direction has its own interface, queue and physical transmission.
 Source:
 rx: ZonePort {
     transmit = false;
+    @display(&quot;p=330,90&quot;);
 }" alt="rx : ZonePort
 
 Each direction has its own interface, queue and physical transmission.
@@ -97,18 +100,19 @@ Each direction has its own interface, queue and physical transmission.
 Source:
 rx: ZonePort {
     transmit = false;
-}" coords="44,83,84,144">
+    @display(&quot;p=330,90&quot;);
+}" coords="311,109,355,174">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.platform.ZoneLink-usage.png" width="377" height="190" usemap="#rodas.examples.automotive.platform.ZoneLink-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.ZoneLink-usage.png" width="376" height="190" usemap="#rodas.examples.automotive.platform.ZoneLink-usage"/>
 <map id="rodas.examples.automotive.platform.ZoneLink-usage" name="rodas.examples.automotive.platform.ZoneLink-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="122,81,204,109"/>
-<area shape="rect" id="node2" href="rodas.examples.automotive.platform.ZonePort.html" target="_parent" title="Compound Module ZonePort" alt="" coords="6,157,86,185"/>
-<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="110,157,216,185"/>
-<area shape="rect" id="node4" href="ned.DatarateChannel.html" target="_parent" title="Channel DatarateChannel" alt="" coords="240,157,371,185"/>
-<area shape="rect" id="node5" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="101,6,225,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="161,81,242,109"/>
+<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,157,112,185"/>
+<area shape="rect" id="node3" href="ned.DatarateChannel.html" target="_parent" title="Channel DatarateChannel" alt="" coords="136,157,267,185"/>
+<area shape="rect" id="node4" href="rodas.examples.automotive.platform.ZonePort.html" target="_parent" title="Compound Module ZonePort" alt="" coords="291,157,371,185"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="139,6,264,33"/>
 </map>
 <h3 class="subtitle">Used in</h3>
 <table class="typestable">
@@ -135,6 +139,19 @@ Unresolved types are missing from the diagram.</p>
       <td>failed</td>
       <td>bool</td>
       <td>false</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=400,200,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -864,15 +881,18 @@ ones with matching destination MAC address</p>
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">failed</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=400,200,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">;
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">tx</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ZonePort</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">transmit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=70,90&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">rx</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ZonePort</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">transmit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=330,90&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">tx</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -882,14 +902,14 @@ ones with matching destination MAC address</p>
 
 </span></pre>
 File: <a href="examples-automotive-platform-VehiclePlatform.ned.html">examples/automotive/platform/VehiclePlatform.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

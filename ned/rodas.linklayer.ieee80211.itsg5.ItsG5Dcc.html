@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Dcc</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,22 +67,23 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.</p>
-<p>Implements ETSI EN 303 797 channel-occupancy limits and adaptive post-transmission
-off-time spacing for independently initiated data frame exchanges. Tracks completed
-radio transmissions in a 1 s sliding window against a 30 ms airtime budget and
-provides a 4 ms exchange limit for callers that supply projected intervals.
-The RODAS adapter for stock INET enforces only the off-time. When <tt>globalBusyRatioModule</tt> is
-configured and emits a finite value, that global ratio takes precedence over the
-local channel busy ratio; otherwise the local measurement drives the off-time.</p>
+<p>Decides when the station can start another exchange under decentralized
+congestion control (DCC).</p>
+<p>A busy channel can increase the pause after a transmission. If
+<tt>globalBusyRatioModule</tt> supplies a finite value, it takes precedence over the
+local busy ratio. Otherwise the controller uses the local measurement.</p>
+<p>The controller also tracks completed radio transmissions over the last
+second. A caller that supplies the expected exchange intervals can check the
+4 ms limit per exchange and the 30 ms airtime budget in that window. The
+stock INET adapter can enforce only the pause.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">ItsG5LocalBusyRatio</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">ItsG5RadioEnvironmentMeasurement</a>, <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a></p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-type.png" width="105" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-type.png" width="105" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html" title="" alt="" coords="0,35,105,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-inheritance.png" width="125" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-inheritance.png" width="125" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-inheritance"/>
 <map id="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-inheritance" name="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html" target="_parent" title="Simple Module ItsG5Dcc" alt="" coords="23,81,102,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -98,7 +99,10 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.</p>
+<p>Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band
+(ETSI EN 303 797 V2.1.1). Stations exchange frames directly without
+associating with an access point. Use a scalar medium such as
+<a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html">Ieee80211ScalarRadioMedium</a>.</p>
 </td>
    </tr>
 </table>
@@ -246,15 +250,17 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.
+// Decides when the station can start another exchange under decentralized
+// congestion control (DCC).
 //
-// Implements ETSI EN 303 797 channel-occupancy limits and adaptive post-transmission
-// off-time spacing for independently initiated data frame exchanges. Tracks completed
-// radio transmissions in a 1 s sliding window against a 30 ms airtime budget and
-// provides a 4 ms exchange limit for callers that supply projected intervals.
-// The RODAS adapter for stock INET enforces only the off-time. When `globalBusyRatioModule` is
-// configured and emits a finite value, that global ratio takes precedence over the
-// local channel busy ratio; otherwise the local measurement drives the off-time.
+// A busy channel can increase the pause after a transmission. If
+// `globalBusyRatioModule` supplies a finite value, it takes precedence over the
+// local busy ratio. Otherwise the controller uses the local measurement.
+//
+// The controller also tracks completed radio transmissions over the last
+// second. A caller that supplies the expected exchange intervals can check the
+// 4 ms limit per exchange and the 30 ms airtime budget in that window. The
+// stock INET adapter can enforce only the pause.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Interface, ~ItsG5LocalBusyRatio, ~ItsG5RadioEnvironmentMeasurement, ~GeoNetworking
 //
@@ -274,14 +280,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-ieee80211-itsg5-ItsG5Dcc.ned.html">src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

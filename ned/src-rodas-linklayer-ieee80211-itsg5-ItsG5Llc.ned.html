@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Llc.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Llc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html">ItsG5Llc</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.</p>
+<p>Chooses the link header for an ITS-G5 profile 2 packet.</p>
 </td>
    </tr>
 </table>
@@ -87,14 +87,15 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">linklayer</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ieee80211</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">llc</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">Ieee80211LlcLpd</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.
+// Chooses the link header for an ITS-G5 profile 2 packet.
 //
-// Inspects the outgoing packet's ~ItsG5TransmissionReq tag (adding one if absent)
-// to select between IEEE 802 EtherType Protocol Discrimination (EPD, ~Ieee802EpdHeader)
-// for `ITS_G5_NGV` frames and IEEE 802.2 LLC/SNAP LPD for `ITS_G5_NON_NGV_10`
-// legacy frames. Normalizes repetition counts to 0 unless the frame uses
-// `ITS_G5_NON_NGV_10` with a multicast destination, and decapsulates incoming
-// packets according to the received PHY mode (~Ieee80211ModeInd).
+// The logical link control layer reads ~ItsG5TransmissionReq or adds the tag
+// when absent. An NGV frame uses the EtherType in ~Ieee802EpdHeader. A legacy
+// 10 MHz frame uses the IEEE 802.2 LLC/SNAP header. Only a group-addressed
+// legacy frame can request repetitions.
+//
+// At the receiver ~Ieee80211ModeInd identifies the radio format so the module
+// can remove the corresponding header.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5TransmissionReq, ~ItsG5Interface, ~ItsG5RateSelection, ~Ieee80211LlcLpd
 //
@@ -106,14 +107,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

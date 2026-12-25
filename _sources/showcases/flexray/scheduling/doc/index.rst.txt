@@ -1,8 +1,9 @@
 Static Slots and Independent Dynamic Channels
 =============================================
 
-A static FlexRay frame starts at its configured action point. The time of a
-dynamic frame depends on whether earlier slots on its channel are used.
+A static slot has a fixed transmission time within the cycle. In the
+dynamic part, ``FlexRayController`` spends one short interval (a **minislot**)
+on an empty slot. A transmission keeps that channel busy for longer.
 This showcase changes a single transmit buffer and follows the effect on
 both channels through delivery to the application.
 
@@ -25,6 +26,9 @@ every eighth cycle. ``EarlierSlotEmpty`` leaves that buffer empty.
 
 Results
 -------
+
+Read across the table to follow a frame from ``FlexRayPhy`` at ECU 1
+to ``FlexRayDemoApp`` at ECU 2. Compare the two B rows as a control.
 
 Both copies of slot 87 start together when slot 86 is empty on A and B.
 When A carries slot 86, the earlier transmission occupies multiple
@@ -76,7 +80,7 @@ Run from ``showcases/flexray/scheduling``.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -c EarlierSlotEmpty -r 0
-   rodas --debug -u Cmdenv -c EarlierSlotOccupied -r 0
+   rodas --release -u Cmdenv -c EarlierSlotEmpty -r 0
+   rodas --release -u Cmdenv -c EarlierSlotOccupied -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

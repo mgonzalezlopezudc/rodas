@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SomeIpApp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,17 +67,21 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>One SOME/IP 1.0 service instance, directed or multicast discovery and a 32-bit echo method
-over IPv4 UDP. A client selects the first matching provider, calls the advertised
-endpoint once per availability period and repeats discovery after expiration. Only one
-call can be outstanding. The provider can suppress replies to model failure.</p>
-<img src="rodas.applications.someip.SomeIpApp-type.png" width="124" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Discovers a SOME/IP service and calls a 32-bit echo method over UDP and IPv4.</p>
+<p>Use one instance as a provider and another as a client. Discovery can use a
+directed request or multicast. The client selects the first matching offer,
+calls its advertised endpoint once per period of availability and resumes
+discovery when the offer expires. It can wait for only one reply at a time.</p>
+<p>Compare <tt>serviceAvailable</tt> with <tt>rpcRoundTripTime</tt> and <tt>rpcTimeout</tt>. A
+provider with <tt>suppressResponse</tt> enabled still advertises its service but
+leaves calls unanswered.</p>
+<img src="../_static/ned/rodas.applications.someip.SomeIpApp-type.png" width="124" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.someip.SomeIpApp.html" title="" alt="" coords="0,35,124,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.someip.SomeIpApp-inheritance.png" width="221" height="114" usemap="#rodas.applications.someip.SomeIpApp-inheritance"/>
+<img src="../_static/ned/rodas.applications.someip.SomeIpApp-inheritance.png" width="221" height="114" usemap="#rodas.applications.someip.SomeIpApp-inheritance"/>
 <map id="rodas.applications.someip.SomeIpApp-inheritance" name="rodas.applications.someip.SomeIpApp-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.someip.SomeIpApp.html" target="_parent" title="Simple Module SomeIpApp" alt="" coords="74,81,169,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -424,10 +428,16 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// One SOME/IP 1.0 service instance, directed or multicast discovery and a 32-bit echo method
-// over IPv4 UDP. A client selects the first matching provider, calls the advertised
-// endpoint once per availability period and repeats discovery after expiration. Only one
-// call can be outstanding. The provider can suppress replies to model failure.
+// Discovers a SOME/IP service and calls a 32-bit echo method over UDP and IPv4.
+//
+// Use one instance as a provider and another as a client. Discovery can use a
+// directed request or multicast. The client selects the first matching offer,
+// calls its advertised endpoint once per period of availability and resumes
+// discovery when the offer expires. It can wait for only one reply at a time.
+//
+// Compare `serviceAvailable` with `rpcRoundTripTime` and `rpcTimeout`. A
+// provider with `suppressResponse` enabled still advertises its service but
+// leaves calls unanswered.
 //
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SomeIpApp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IApp</span><span style="color: #1a1a1a; font-style: italic; ">
 {
@@ -471,14 +481,14 @@ Unresolved types are missing from the diagram.</p>
 }
 </span></pre>
 File: <a href="src-rodas-applications-someip-SomeIpApp.ned.html">src/rodas/applications/someip/SomeIpApp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

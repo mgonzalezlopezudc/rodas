@@ -9,6 +9,12 @@ consistent schedule before it can receive application data.
 Setup
 -----
 
+Coldstart establishes a shared cycle on a quiet bus. A **coldstarter**
+is allowed to initiate that process. Its **key slot** is the reserved
+transmission opportunity for its startup frames. In each ``FlexRayNode``,
+``FlexRayDemoApp`` issues ``RUN`` and ``FlexRayController`` decides when
+the node may join. A double cycle is an even cycle followed by an odd one.
+
 In ``ClusterStartup``, ECU 0 issues ``RUN`` at 12 ms and initiates coldstart.
 ECU 1 starts listening at 13 ms and follows the leader. ECU 2 starts
 listening at 13.5 ms. The two coldstarters exchange key-slot frames. ECU 2
@@ -31,6 +37,10 @@ check.
 
 Results
 -------
+
+Read each row from left to right. The first three times mark controller
+readiness. Only the last column confirms that the receiving application
+got the slot 3 data. A dash means the event never occurred within 140 ms.
 
 With both coldstarters available, ECU 0 and ECU 1 enter normal active at the
 same times in the first two runs. When ECU 2 starts late, it enters normal
@@ -82,8 +92,8 @@ Run from ``showcases/flexray/startup``.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -c ClusterStartup -r 0
-   rodas --debug -u Cmdenv -c LateIntegration -r 0
-   rodas --debug -u Cmdenv -c SingleColdstarter -r 0
+   rodas --release -u Cmdenv -c ClusterStartup -r 0
+   rodas --release -u Cmdenv -c LateIntegration -r 0
+   rodas --release -u Cmdenv -c SingleColdstarter -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

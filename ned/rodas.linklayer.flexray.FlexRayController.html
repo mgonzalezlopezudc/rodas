@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayController</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,23 +67,28 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.</p>
-<p>Connects a host endpoint (<a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>) to up to two <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a> channel
-modules using an <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a> driven by a 25 ns
-<a class="externaltype" title="inet.clock.oscillator.ConstantDriftOscillator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.oscillator.ConstantDriftOscillator.html">ConstantDriftOscillator</a>. Executes the 17-state Protocol Operation Control
-(POC) state machine covering host configuration (<a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a>),
-channel wakeup, TT-D coldstart and follower integration startup, static TDMA
-and independent per-channel dynamic FTDMA scheduling, fault-tolerant midpoint
-(FTM) offset and rate clock correction in the Network Idle Time (NIT), and
-transmit buffer snapshotting (<a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>) and payload delivery (<a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>).</p>
+<p>Runs the FlexRay schedule for one node and controls one or two <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>
+modules.</p>
+<p>The host issues <a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a> commands for configuration, wakeup and
+startup. The controller can initiate a schedule with other startup nodes or
+join one already running. Its protocol operation control (POC) state machine
+manages these transitions.</p>
+<p>The host writes a value with <a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>. At slot assembly the controller
+takes a snapshot of the buffer. A later write must wait for another
+opportunity. Static slots have fixed times. Dynamic slots advance separately
+on each channel according to the traffic there. A received frame reaches the
+host with a <a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a> tag.</p>
+<p>The controller uses an <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a> with a nominal 25 ns tick. It
+compares synchronization frame arrivals with the schedule and combines the
+measurements using a fault-tolerant midpoint to correct offset and rate.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a>, <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>, <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>, <a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>, <a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>, <a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a>, <a title="inet::flexray::FlexRayStatusInd" href="inet-flexray-FlexRayStatusInd.html">FlexRayStatusInd</a></p>
-<img src="rodas.linklayer.flexray.FlexRayController-type.png" width="165" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.flexray.FlexRayController-type.png" width="165" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.flexray.FlexRayController.html" title="" alt="" coords="0,35,165,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.flexray.FlexRayController-inheritance.png" width="149" height="114" usemap="#rodas.linklayer.flexray.FlexRayController-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.flexray.FlexRayController-inheritance.png" width="149" height="114" usemap="#rodas.linklayer.flexray.FlexRayController-inheritance"/>
 <map id="rodas.linklayer.flexray.FlexRayController-inheritance" name="rodas.linklayer.flexray.FlexRayController-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.flexray.FlexRayController.html" target="_parent" title="Simple Module FlexRayController" alt="" coords="6,81,144,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="18,6,132,33"/>
@@ -499,16 +504,23 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.
+// Runs the FlexRay schedule for one node and controls one or two ~FlexRayPhy
+// modules.
 //
-// Connects a host endpoint (~IFlexRayHost) to up to two ~FlexRayPhy channel
-// modules using an ~OscillatorBasedClock driven by a 25 ns
-// ~ConstantDriftOscillator. Executes the 17-state Protocol Operation Control
-// (POC) state machine covering host configuration (~FlexRayCommandReq),
-// channel wakeup, TT-D coldstart and follower integration startup, static TDMA
-// and independent per-channel dynamic FTDMA scheduling, fault-tolerant midpoint
-// (FTM) offset and rate clock correction in the Network Idle Time (NIT), and
-// transmit buffer snapshotting (~FlexRayReq) and payload delivery (~FlexRayInd).
+// The host issues ~FlexRayCommandReq commands for configuration, wakeup and
+// startup. The controller can initiate a schedule with other startup nodes or
+// join one already running. Its protocol operation control (POC) state machine
+// manages these transitions.
+//
+// The host writes a value with ~FlexRayReq. At slot assembly the controller
+// takes a snapshot of the buffer. A later write must wait for another
+// opportunity. Static slots have fixed times. Dynamic slots advance separately
+// on each channel according to the traffic there. A received frame reaches the
+// host with a ~FlexRayInd tag.
+//
+// The controller uses an ~OscillatorBasedClock with a nominal 25 ns tick. It
+// compares synchronization frame arrivals with the schedule and combines the
+// measurements using a fault-tolerant midpoint to correct offset and rate.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayInterface, ~FlexRayClusterConfiguration, ~FlexRayPhy, ~IFlexRayHost, ~FlexRayReq, ~FlexRayInd, ~FlexRayCommandReq, ~FlexRayStatusInd
 //
@@ -565,14 +577,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-flexray-FlexRayController.ned.html">src/rodas/linklayer/flexray/FlexRayController.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

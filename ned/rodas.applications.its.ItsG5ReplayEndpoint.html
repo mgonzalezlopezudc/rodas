@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5ReplayEndpoint</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,20 +67,22 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Generates a fixed broadcast offered load over an ITS-G5 interface and records delivery.</p>
-<p>Designed for MAC and DCC benchmarking directly above <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a> without
-GeoNetworking or BTP overhead. Emits <tt>packetCount</tt> fixed-size broadcast packets
-tagged with EDCA user priorities mapped from <tt>trafficClass</tt> (0..3 -&gt; UP 7, 5, 3, 1),
-monitors radio transmissions and DCC deferrals, and records <tt>submitted</tt>,
-<tt>transmitted</tt>, <tt>received</tt>, <tt>deferred</tt>, <tt>airtime</tt>, and <tt>meanDeliveryDelay</tt> scalars.</p>
+<p>Replays a fixed stream of broadcasts directly above <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>. Use this
+endpoint to examine channel access and congestion control without
+GeoNetworking or BTP headers.</p>
+<p>The application submits <tt>packetCount</tt> packets of fixed size. Traffic classes
+0, 1, 2 and 3 select user priorities 7, 5, 3 and 1 respectively. Compare
+<tt>submitted</tt>, <tt>transmitted</tt> and <tt>received</tt> before interpreting
+<tt>meanDeliveryDelay</tt>. The <tt>deferred</tt> and <tt>airtime</tt> results describe access
+delays and time on the channel.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a></p>
-<img src="rodas.applications.its.ItsG5ReplayEndpoint-type.png" width="187" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.applications.its.ItsG5ReplayEndpoint-type.png" width="187" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.its.ItsG5ReplayEndpoint.html" title="" alt="" coords="0,35,187,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.its.ItsG5ReplayEndpoint-inheritance.png" width="168" height="114" usemap="#rodas.applications.its.ItsG5ReplayEndpoint-inheritance"/>
+<img src="../_static/ned/rodas.applications.its.ItsG5ReplayEndpoint-inheritance.png" width="168" height="114" usemap="#rodas.applications.its.ItsG5ReplayEndpoint-inheritance"/>
 <map id="rodas.applications.its.ItsG5ReplayEndpoint-inheritance" name="rodas.applications.its.ItsG5ReplayEndpoint-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.its.ItsG5ReplayEndpoint.html" target="_parent" title="Simple Module ItsG5ReplayEndpoint" alt="" coords="6,81,163,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="27,6,141,33"/>
@@ -232,13 +234,15 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Generates a fixed broadcast offered load over an ITS-G5 interface and records delivery.
+// Replays a fixed stream of broadcasts directly above ~ItsG5Interface. Use this
+// endpoint to examine channel access and congestion control without
+// GeoNetworking or BTP headers.
 //
-// Designed for MAC and DCC benchmarking directly above ~ItsG5Interface without
-// GeoNetworking or BTP overhead. Emits `packetCount` fixed-size broadcast packets
-// tagged with EDCA user priorities mapped from `trafficClass` (0..3 -&gt; UP 7, 5, 3, 1),
-// monitors radio transmissions and DCC deferrals, and records `submitted`,
-// `transmitted`, `received`, `deferred`, `airtime`, and `meanDeliveryDelay` scalars.
+// The application submits `packetCount` packets of fixed size. Traffic classes
+// 0, 1, 2 and 3 select user priorities 7, 5, 3 and 1 respectively. Compare
+// `submitted`, `transmitted` and `received` before interpreting
+// `meanDeliveryDelay`. The `deferred` and `airtime` results describe access
+// delays and time on the channel.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Interface, ~ItsG5Dcc
 //
@@ -260,14 +264,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-applications-its-ItsG5ReplayEndpoint.ned.html">src/rodas/applications/its/ItsG5ReplayEndpoint.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

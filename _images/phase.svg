@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 228" role="img" aria-labelledby="title">
+<title id="title">Three microseconds decide which cycle carries the sample</title>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435a73"/></marker>
+</defs>
+<style>
+  text { font: 16px "DejaVu Sans", sans-serif; text-anchor: middle; fill: #223b55 }
+  .name { font-weight: bold; font-size: 17px }
+  .note { font-size: 15px }
+  .wire { fill: none; stroke: #435a73; stroke-width: 2; marker-end: url(#arrow) }
+</style>
+<rect width="840" height="228" rx="14" fill="#f7fafc"/>
+<path class="wire" d="M243 56H301"/>
+<path class="wire" d="M526 56H592"/>
+<path class="wire" d="M243 171H301"/>
+<path class="wire" d="M526 171H592"/>
+<rect x="18" y="20" width="224" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="130" y="51">Release sample 20</text>
+<text x="130" y="75">100.207 ms</text>
+<rect x="303" y="20" width="222" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="414" y="51">Slot 3 takes it</text>
+<text x="414" y="75">100.208 ms</text>
+<rect x="594" y="20" width="224" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="706" y="51">ECU 2 accepts it</text>
+<text x="706" y="75">100.243 ms</text>
+<rect x="18" y="135" width="224" height="72" rx="9" stroke="#b44b20" stroke-width="1.5" fill="#ffebdb"/>
+<text class="name" x="130" y="166">Slot 3 takes 19</text>
+<text x="130" y="190">100.208 ms</text>
+<rect x="303" y="135" width="222" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="414" y="166">Release sample 20</text>
+<text x="414" y="190">100.210 ms</text>
+<rect x="594" y="135" width="224" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="706" y="166">ECU 2 accepts 20</text>
+<text x="706" y="190">105.243 ms</text>
+<text class="note" x="420" y="119">A later write waits for the next cycle, even if the frame has yet to go on the wire.</text>
+</svg>

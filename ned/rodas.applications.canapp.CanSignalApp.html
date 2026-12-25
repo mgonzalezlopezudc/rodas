@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanSignalApp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -73,13 +73,13 @@ most significant raw bit. The physical value is raw * factor + offset.
 The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
 <p>A nonempty signalValues map overrides the timed samples until cleared.
 Set sendCount to zero to use the module only as a receiver.</p>
-<img src="rodas.applications.canapp.CanSignalApp-type.png" width="139" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.applications.canapp.CanSignalApp-type.png" width="139" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.canapp.CanSignalApp.html" title="" alt="" coords="0,35,139,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.canapp.CanSignalApp-inheritance.png" width="122" height="114" usemap="#rodas.applications.canapp.CanSignalApp-inheritance"/>
+<img src="../_static/ned/rodas.applications.canapp.CanSignalApp-inheritance.png" width="122" height="114" usemap="#rodas.applications.canapp.CanSignalApp-inheritance"/>
 <map id="rodas.applications.canapp.CanSignalApp-inheritance" name="rodas.applications.canapp.CanSignalApp-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.canapp.CanSignalApp.html" target="_parent" title="Simple Module CanSignalApp" alt="" coords="6,81,117,109"/>
 <area shape="rect" id="node2" href="rodas.applications.canapp.CanApp.html" target="_parent" title="Simple Module CanApp" alt="" coords="25,6,97,33"/>
@@ -95,9 +95,8 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Configurable CAN and ISO-TP traffic generator and sink application supporting
-periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-and end-to-end deadline monitoring.</p>
+<p>Generates and receives CAN traffic. Use periodic sends to model a sensor or
+schedule individual frames for a specific event.</p>
 </td>
    </tr>
 </table>
@@ -539,14 +538,14 @@ and end-to-end deadline monitoring.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-applications-canapp-CanSignalApp.ned.html">src/rodas/applications/canapp/CanSignalApp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

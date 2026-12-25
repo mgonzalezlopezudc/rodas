@@ -1,6 +1,22 @@
 # Choosing an INET build for RODAS
 
-RODAS builds a separate library for each framework. Use the same built INET tree for compilation and simulation. The launcher loads INET via its own runner and adds the RODAS library, images and NED folders. The [build instructions](README.md#build-on-linux) assume Linux, OMNeT++ 6.5.0 and INET 4.8.0. The SUMO build requires both C++ client libraries even for a run that uses no live traffic.
+Choose the INET build that supports the behavior you want to measure. Keep
+that same checkout for compiling and running RODAS. Each build has its own
+RODAS library. The launcher loads it through INET's runner and adds the
+RODAS images and NED folders.
+
+The [build instructions](README.md#build-on-linux) use Linux, OMNeT++ 6.5.0
+and INET 4.8.0. Install both SUMO C++ client libraries even if your first
+simulation uses no live traffic.
+
+## Which build do I need?
+
+| What you want to measure | Framework to use |
+| --- | --- |
+| In-vehicle message timing, the first CAN example or SUMO traffic | Start with stock INET 4.8.0. For a live traffic simulation, check the mobility caveat below. |
+| Basic ITS-G5 position reports or warnings on profile 1 | Either build can run profile 1. Use the extended build to compare radio timing with the reference figures. |
+| Operation outside a Wi-Fi basic service set (OCB), airtime limits or mixed radio profiles | Use the extended build. Profile 2 adds the next-generation vehicular (NGV) radio format. |
+| 3D scenes | Choose an OpenSceneGraph (OSG) build of OMNeT++ and INET. The extended setup enables the INET feature. |
 
 ## Extended framework
 
@@ -8,17 +24,23 @@ The [extended build](README.md#extended-framework) uses INET base `413f502e0d` w
 
 After importing those files, the script applies the [wireless patch](https://github.com/mgonzalezlopezudc/rodas/tree/main/_scripts/inet-wireless.patch). The expected staged tree is `a89dc9f21ee31a6dc6c08a23764506a74545fb8c`. Stock INET is unaffected.
 
+### Changes to the radio
+
 * OFDM receive-start delays are 20, 40 and 80 µs at 20, 10 and 5 MHz respectively. This changes automatic ACK, Block ACK and CTS deadlines when the response uses that mode.
 * NGV now includes complete padding octets in the physical layer service data unit (PSDU). The simulator tracks their count in packet metadata so the receiver can strip them. SIGNAL bytes alone recover the filled length but cannot distinguish those octets from payload. This packet-level convention does not implement aggregate framing.
 * A packet-level NGV receiver reports a failed NGV-SIG CRC after a valid legacy rate and parity check via `ngvSignalCrcFormatViolation` at reception end. Generic mode mismatches alone do not trigger this indication.
+* Profile 1 selects the OCB station mode and the framework’s 10 MHz descriptors. The MAC filters received frames and applies OCB contention rules. The MAC’s hybrid coordination function (HCF) presents each proposed data exchange to decentralized congestion control (DCC) before transmission and honors deadlines.
+* Profile 2 selects the `bd` mode and ITS-G5 rate selection. The radio handles NGV headers and legacy transmissions, including a legacy request-to-send (RTS) frame when the protected data uses the legacy format.
 
-* A passive wire junction removes records whose finish time has passed. An update at the exact finish time can still identify the forwarded transmission.
-* Profile 1 selects the OCB station mode and the framework’s 10 MHz descriptors. The MAC filters received frames and applies OCB contention rules. HCF presents each proposed data exchange to DCC before transmission and honors deadlines.
-* Profile 2 selects the `bd` mode and ITS-G5 rate selection. The radio handles NGV headers and legacy transmissions, including legacy RTS protection for a legacy data request.
+### Changes to wired links, mobility and rendering
+
+* A passive wire junction removes forwarding records after a transmission finishes. An update at the exact finish time can still identify the transmission.
 * When any radio reports discontinuous mobility, the medium bypasses the neighbor cache for recipient selection. This avoids missing a receiver after a SUMO position step and can cost more on large networks.
 * OSG support is enabled in the dependency. The RODAS build links its SUMO scene visualizers when this feature is present.
 
-The two libraries share framework types. RODAS excludes its fallback NGV definitions, deadline tag and admission signal when INET provides them. Use a single framework checkout for the simulator, protocol test library and probes.
+### Selecting libraries
+
+RODAS and INET share framework types. RODAS excludes its fallback NGV definitions, deadline tag and admission signal when INET provides them. Use a single framework checkout for the simulator, protocol test library and probes.
 
 ## Stock INET 4.8.0
 

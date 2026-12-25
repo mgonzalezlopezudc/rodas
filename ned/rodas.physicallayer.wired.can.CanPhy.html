@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanPhy</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,25 +67,27 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>CAN physical-layer transceiver bridging <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
-<p>Computes on-wire CAN bitstreams and bit-stuffed frame durations using
-<tt>nominalBitrate</tt>, <tt>fdDataBitrate</tt>, <tt>xlDataBitrate</tt>, and <tt>stuffingMode</tt>.
-Models physical <tt>transceiverLoopDelay</tt>, sample-aligned BRS/CRC-delimiter
-rate switching (<tt>sampleAlignedBrs</tt>), and Transmitter Delay Compensation
-(<tt>enableTransmitterDelayCompensation</tt>, <tt>fdSspOffset</tt>, <tt>xlSspOffset</tt>), and can
-advertise ISO 11898-1:2024 bit-timing configuration (<tt>timeQuanta</tt>, <tt>propSeg</tt>,
-<tt>phaseSeg1</tt>, <tt>phaseSeg2</tt>, <tt>sjw</tt>, <tt>oscillatorTolerance</tt>) to <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a> when
-<tt>enableBitTimingCheck</tt> is enabled. Also supports deterministic and stochastic
-fault and overload-frame injection (<tt>frameErrorRate</tt>, <tt>faultModel</tt>,
-<tt>errorFrameSchedule</tt>, <tt>rxErrorFrameSchedule</tt>, <tt>overloadFrameSchedule</tt>).</p>
+<p>Converts between <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> requests and signals on the shared <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+<p>The transceiver builds the bit stream and computes how long the frame
+occupies the bus. <tt>stuffingMode</tt> controls how it accounts for inserted bits.
+<tt>nominalBitrate</tt> applies during arbitration. CAN FD and CAN XL can use
+separate data rates (<tt>fdDataBitrate</tt> and <tt>xlDataBitrate</tt>).</p>
+<p>Use <tt>sampleAlignedBrs</tt> to place CAN FD rate changes at the sample points.
+Model the local delay with <tt>transceiverLoopDelay</tt>. Transmitter delay
+compensation uses <tt>fdSspOffset</tt> or <tt>xlSspOffset</tt> to position a second sample.
+With <tt>enableBitTimingCheck</tt> the bus also receives the bit segments,
+resynchronization limit and oscillator tolerance.</p>
+<p>For a reproducible fault, select a frame with <tt>errorFrameSchedule</tt>,
+<tt>rxErrorFrameSchedule</tt> or <tt>overloadFrameSchedule</tt>. Use <tt>frameErrorRate</tt> or
+<tt>faultModel</tt> for random errors.</p>
 <p><b>See also:</b> <a title="rodas.physicallayer.wired.can.ICanPhy" href="rodas.physicallayer.wired.can.ICanPhy.html">ICanPhy</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>, <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>, <a title="inet::physicallayer::CanSignal" href="inet-physicallayer-CanSignal.html">CanSignal</a></p>
-<img src="rodas.physicallayer.wired.can.CanPhy-type.png" width="95" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.physicallayer.wired.can.CanPhy-type.png" width="95" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanPhy.html" title="" alt="" coords="0,35,95,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.physicallayer.wired.can.CanPhy-inheritance.png" width="224" height="114" usemap="#rodas.physicallayer.wired.can.CanPhy-inheritance"/>
+<img src="../_static/ned/rodas.physicallayer.wired.can.CanPhy-inheritance.png" width="224" height="114" usemap="#rodas.physicallayer.wired.can.CanPhy-inheritance"/>
 <map id="rodas.physicallayer.wired.can.CanPhy-inheritance" name="rodas.physicallayer.wired.can.CanPhy-inheritance">
 <area shape="rect" id="node1" href="rodas.physicallayer.wired.can.CanPhy.html" target="_parent" title="Simple Module CanPhy" alt="" coords="85,81,157,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -590,18 +592,22 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// CAN physical-layer transceiver bridging ~CanMac and ~CanBus.
+// Converts between ~CanMac requests and signals on the shared ~CanBus.
 //
-// Computes on-wire CAN bitstreams and bit-stuffed frame durations using
-// `nominalBitrate`, `fdDataBitrate`, `xlDataBitrate`, and `stuffingMode`.
-// Models physical `transceiverLoopDelay`, sample-aligned BRS/CRC-delimiter
-// rate switching (`sampleAlignedBrs`), and Transmitter Delay Compensation
-// (`enableTransmitterDelayCompensation`, `fdSspOffset`, `xlSspOffset`), and can
-// advertise ISO 11898-1:2024 bit-timing configuration (`timeQuanta`, `propSeg`,
-// `phaseSeg1`, `phaseSeg2`, `sjw`, `oscillatorTolerance`) to ~CanBus when
-// `enableBitTimingCheck` is enabled. Also supports deterministic and stochastic
-// fault and overload-frame injection (`frameErrorRate`, `faultModel`,
-// `errorFrameSchedule`, `rxErrorFrameSchedule`, `overloadFrameSchedule`).
+// The transceiver builds the bit stream and computes how long the frame
+// occupies the bus. `stuffingMode` controls how it accounts for inserted bits.
+// `nominalBitrate` applies during arbitration. CAN FD and CAN XL can use
+// separate data rates (`fdDataBitrate` and `xlDataBitrate`).
+//
+// Use `sampleAlignedBrs` to place CAN FD rate changes at the sample points.
+// Model the local delay with `transceiverLoopDelay`. Transmitter delay
+// compensation uses `fdSspOffset` or `xlSspOffset` to position a second sample.
+// With `enableBitTimingCheck` the bus also receives the bit segments,
+// resynchronization limit and oscillator tolerance.
+//
+// For a reproducible fault, select a frame with `errorFrameSchedule`,
+// `rxErrorFrameSchedule` or `overloadFrameSchedule`. Use `frameErrorRate` or
+// `faultModel` for random errors.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ICanPhy, ~CanMac, ~CanBus, ~CanSignal
 //
@@ -666,14 +672,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-physicallayer-wired-can-CanPhy.ned.html">src/rodas/physicallayer/wired/can/CanPhy.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

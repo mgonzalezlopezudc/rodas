@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>DenmEventSource</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,13 +72,13 @@
 the configured WGS-84 coordinates and GeoBroadcast destination area (<tt>circle</tt>,
 <tt>rectangle</tt>, or <tt>ellipse</tt>) and submits it to the connected <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a> module.</p>
 <p><b>See also:</b> <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>, <a title="inet::its::DenmPacket" href="inet-its-DenmPacket.html">DenmPacket</a>, <a title="inet::GeoNetworkingArea" href="inet-GeoNetworkingArea.html">GeoNetworkingArea</a></p>
-<img src="rodas.applications.its.DenmEventSource-type.png" width="170" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.applications.its.DenmEventSource-type.png" width="170" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.its.DenmEventSource.html" title="" alt="" coords="0,35,170,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.its.DenmEventSource-inheritance.png" width="152" height="114" usemap="#rodas.applications.its.DenmEventSource-inheritance"/>
+<img src="../_static/ned/rodas.applications.its.DenmEventSource-inheritance.png" width="152" height="114" usemap="#rodas.applications.its.DenmEventSource-inheritance"/>
 <map id="rodas.applications.its.DenmEventSource-inheritance" name="rodas.applications.its.DenmEventSource-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.its.DenmEventSource.html" target="_parent" title="Simple Module DenmEventSource" alt="" coords="6,81,147,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="19,6,133,33"/>
@@ -94,7 +94,9 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+<p>Models an ITS-G5 station on one radio channel. Use the default passenger car
+(station type 5) or set <tt>roadsideUnit = true</tt> for a stationary roadside unit
+(type 15). These stations exchange unsigned messages.</p>
 </td>
    </tr>
 </table>
@@ -275,14 +277,14 @@ Unresolved types are missing from the diagram.</p>
 }
 </span></pre>
 File: <a href="src-rodas-applications-its-DenmEventSource.ned.html">src/rodas/applications/its/DenmEventSource.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

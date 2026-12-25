@@ -3,170 +3,139 @@
 LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers
 ==================================================================
 
-This chapter documents the C++ architecture and Python companion tooling for
-RODAS's additional automotive subsystems: the **LIN 2.2A** master-slave sub-bus,
-**SOME/IP** service discovery and RPC middleware, **cross-bus gateways**,
-**fixed-priority real-time ECU processors**, **connected vehicle brake
-adapters**, **automotive Qtenv canvas visualizers**, and **DBC / LDF / FIBEX** database codecs. For theoretical
-background and user-level network assembly, see :doc:`/users-guide/ch-lin`,
-:doc:`/users-guide/ch-automotive-ethernet`, :doc:`/users-guide/ch-someip`,
-:doc:`/users-guide/ch-automotive-platform`, and
-:doc:`/users-guide/ch-cooperative-driving`.
-
-.. figure:: figures/dev_automotive_extensions.svg
+.. figure:: figures/openings/dev-command-trace.svg
+   :alt: The processor finishes its job and the gateway forwards the command. The trace shows a wait before the bus slot opens.
    :align: center
    :width: 100%
 
-   Architectural map of RODAS's LIN, SOME/IP, Automotive Gateway/ECU/Vehicle,
-   Canvas Visualizer, and Python database-importer subsystems.
+When a brake command arrives late, first find where it waited. The
+electronic control unit (ECU) schedules CPU work, the gateway translates
+between buses and the destination bus determines when the command can
+travel. Each records a different part of the delay.
 
-All four subsystems integrate cleanly through INET's standard protocol, signal,
-socket, lifecycle, and visualizer extension points with **zero modifications
-to the INET core kernel**.
+Use :doc:`/users-guide/ch-automotive-platform` to build the network and
+:doc:`/users-guide/ch-cooperative-driving` for the radio and traffic
+response. This chapter follows the interfaces between modules.
 
 .. _dg:sec:autoext:lin:
 
-LIN Sub-Bus Architecture (``src/rodas/linklayer/lin/``)
--------------------------------------------------------
+Follow a LIN schedule slot
+--------------------------
 
-Unlike CAN (which simulates distributed wired-AND arbitration across peers), a
-LIN cluster is strictly single-master. RODAS reflects that ownership cleanly in
-three classes:
+The Local Interconnect Network (LIN) has one master. In
+``src/rodas/linklayer/lin/``, :cpp:`LinBus` plays both the master and
+the shared wire. Start here if a header is missing. Start at the
+publishing :cpp:`LinNode` if a header appears without a response.
 
-- :cpp:`LinBus`: Acts simultaneously as the shared single-wire medium and the
-  master schedule engine. At initialization, it parses either the legacy
-  :par:`frameIds` / :par:`dataLengths` arrays or the XML :par:`schedule`
-  document via ``LinSchedule.{h,cc}``, validating LIN 2.2A slot duration bounds
-  (both actual duration including :par:`responseDelay` and
-  :math:`1.4 \times T_{\text{nominal}}`, where
-  :math:`T_{\text{nominal}} = (34 + 10(n+1)) / \text{bitrate}`). At each slot
-  start, :cpp:`LinBus` emits ``linHeader``, delivers the header to every
-  connected :cpp:`LinNode`, collects responses at header completion (detecting
-  simultaneous event-frame collisions or missing/corrupt responses), schedules
-  frame completion at the exact wire end time, and broadcasts the valid
-  :cpp:`Packet` (carrying ``[sync, PID, data..., checksum]``) via both
-  ``linFrame`` and its ``port[]`` gates.
-- :cpp:`LinNode`: Models a slave publisher, event-triggered responder, or
-  passive monitor. It maintains ordered timestamped :par:`dataUpdates` plus a
-  mutable :par:`data` buffer (or optional live updates arriving on its loose
-  :gate:`dataIn` gate). When responding to an event header (:par:`eventId`), it
-  automatically writes its own unconditional PID into byte 0 and clears its
-  updated flag once transmitted. Fault injection hooks (:par:`suppressResponse`,
-  :par:`corruptChecksum`) and wakeup pulses (:par:`wakeTime`,
-  :par:`wakeDuration`) let protocol tests exercise error and sleep paths
-  deterministically.
-- ``LinFrame.h`` & ``LinSchedule.{h,cc}``: Pure, stateless helpers implementing
-  6-bit-to-8-bit Protected ID parity calculation (``P0``, ``P1``), classic and
-  enhanced inverted-sum checksums, and schedule-table switching / collision
-  resolution state.
+1. :cpp:`LinSchedule` reads :par:`frameIds` and :par:`dataLengths` or an
+   XML :par:`schedule`. Check the slot duration against both the configured
+   wire time including :par:`responseDelay` and 1.4 times the nominal time.
+   For *n* data bytes, the nominal time is
+   :math:`[34 + 10(n+1)]/\mathrm{bitrate}`. The extra byte is the checksum.
+2. The master emits ``linHeader`` with the protected identifier (PID),
+   the six-bit frame ID plus two parity bits. The publisher draws on
+   :par:`data`, timestamped :par:`dataUpdates` or packets on :gate:`dataIn`.
+   For an event-triggered header, several publishers may have new data.
+   Each puts its own unconditional frame's PID in byte zero.
+3. If two publishers answer together, inspect the collision and the
+   resolver schedule. It polls the individual frames separately. A
+   missing response and an invalid checksum take different error paths.
+4. Only a valid frame reaches ``linFrame`` and the bus ports at frame
+   completion. ``LinFrame.h`` contains the parity and checksum helpers.
+   See :doc:`/users-guide/ch-lin` for the frame layout and wakeup example.
 
 .. _dg:sec:autoext:someip:
 
-SOME/IP Middleware Architecture (``src/rodas/applications/someip/``)
---------------------------------------------------------------------
+Separate discovery from a method call
+-------------------------------------
 
-:cpp:`SomeIpApp` derives from :cpp:`ApplicationBase` (supporting full
-:cpp:`OperationalBase` start/stop/crash lifecycle) and owns two independent
-:cpp:`UdpSocket` instances:
+:cpp:`SomeIpApp` in ``src/rodas/applications/someip/`` uses one UDP
+socket for service discovery and another for remote procedure calls
+(RPCs). An offer tells a client **where** to send a request and **how
+long** that information remains valid.
 
-- ``discoverySocket`` bound to :par:`discoveryPort` (default ``30490``) for
-  ``FindService`` / ``OfferService`` SOME/IP-SD packets.
-- ``methodSocket`` bound to :par:`localPort` (default ``30500``) for RPC
-  ``REQUEST`` / ``RESPONSE`` exchanges.
+* ``discoverySocket`` binds to :par:`discoveryPort` (30490 by default).
+  Follow ``FindService`` and ``OfferService`` here, including multicast
+  discovery. ``SomeIpMessage.h`` handles the 16-byte big-endian header
+  and single-entry discovery messages with an IPv4 endpoint option.
+* ``methodSocket`` binds to :par:`localPort` (default 30500). Match a
+  request to its response here. In the ``Echo`` example the two calls
+  each took 11.94 µs. A discovery exchange measures a different interval.
+* Check the offer expiry timer as well as :par:`rpcTimeout`. A pending
+  request can fail when its offer expires. In ``ExpireDuringCall``,
+  one call timed out and a second was still pending at the end of the run.
+  A pending call has no measured completion time.
 
-``SomeIpMessage.h`` provides compact wire serialization and validation for the
-16-byte big-endian AUTOSAR SOME/IP header and single-entry SOME/IP-SD packets
-with an IPv4 Endpoint Option. Notice a subtle lifecycle invariant: on a client,
-an active RPC transaction ends at the *earlier* of :par:`rpcTimeout` and the
-cached offer's ``ttlSeconds`` expiry timer — ensuring a client never hangs
-waiting on an expired provider endpoint. Stopping or crashing either peer
-cleanly cancels all timers, closes both sockets, and emits
-``serviceAvailable = false``.
+The application cancels timers on stop or crash. Follow the
+:cpp:`ApplicationBase` lifecycle when adding timers or sockets.
+See :doc:`/users-guide/ch-someip` for the client and provider settings.
 
 .. _dg:sec:autoext:gateway-ecu:
 
-Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters
-------------------------------------------------------------------
+Trace a command through the ECU and gateway
+-------------------------------------------
 
-Located under ``src/rodas/applications/automotive/``, these modules connect
-external V2X events to multi-bus in-vehicle platforms:
+The following classes live in ``src/rodas/applications/automotive/``.
 
-- :cpp:`CanGateway` (``gateway/CanGateway.{h,cc}``): Subclasses
-  :cpp:`FlexRayDemoApp` so it natively participates in FlexRay startup and
-  static buffer writes while also accepting CAN ingress on :gate:`canIn` and
-  emitting Ethernet packets (EtherType ``0x88B5``) on :gate:`ethernetOut`. It
-  owns a serial FIFO service queue (:par:`processingTime`, :par:`capacity`) and
-  an optional outage window (``[outageStart, outageEnd)``). Because FlexRay
-  buffers overwrite rather than queue, each admitted CAN frame updates the
-  target static buffer immediately upon gateway service completion while
-  emitting a distinct packet onto Ethernet.
-- :cpp:`AutomotiveEcu` (``gateway/AutomotiveEcu.cc``): Models a single-core
-  fixed-priority real-time processor using :cpp:`OperationalBase` lifecycle
-  hooks. It separates **CPU execution** (priority queue ordered by smaller
-  priority number, FIFO within equal priority, with optional preemption saving
-  remaining CPU time) from **FIFO output service** (:par:`outputTime`,
-  :par:`outputCapacity`). Foreground packets pass through with all original
-  INET tags preserved; background jobs (from periodic timers,
-  :gate:`backgroundIn`, or subscribed ``linFrame`` signals via
-  :par:`backgroundSignalSourceModule`) consume CPU cycles without emitting
-  output packets. Deadline timers emit ``ecuDeadlineMissed`` at the exact due
-  time without aborting work, allowing researchers to measure lateness
-  distributions.
-- **Connected Vehicle Brake Adapters** (``vehicle/``): ``BrakeCommand.h``
-  defines the 8-byte numbered state-snapshot codec (``serial``,
-  ``generationTimeMs``, ``remainingValidityMs``, and ``deceleration`` /
-  withdrawal bit) shared by :cpp:`BrakeCanApp`, :cpp:`BrakeActuator` (FlexRay),
-  :cpp:`BrakeCommandSink` (Ethernet/CAN), :cpp:`VehicleCommandAdapter`, and
-  :cpp:`LinTelemetry`. Encoding the complete active demand in every 8-byte
-  snapshot makes the control loop resilient to FlexRay buffer overwrites and
-  transient bus losses.
+* In ``vehicle/BrakeCommand.h``, an eight-byte snapshot carries a serial
+  number, generation time in milliseconds, validity in milliseconds and
+  the requested deceleration or a cancellation. Each snapshot describes
+  the current demand. Losing an update can still postpone an action or
+  leave the receiver with an expired value.
+* In ``gateway/AutomotiveEcu.cc``, lower priority numbers run first.
+  Jobs at the same priority run in arrival order. Preemption saves the
+  remaining execution time. Background work, including work triggered
+  by ``linFrame``, occupies the CPU without creating a foreground packet.
+  A missed deadline emits ``ecuDeadlineMissed`` and work can continue.
+  Check the separate output queue (:par:`outputCapacity`, :par:`outputTime`)
+  if the CPU finished promptly but the packet left late.
+* :cpp:`CanGateway` derives from :cpp:`FlexRayDemoApp`. Trace a packet
+  from :gate:`canIn` through the service queue (:par:`capacity` and
+  :par:`processingTime`). Check for an outage from :par:`outageStart` up
+  to, but excluding, :par:`outageEnd`. In the dual-output example, service
+  completion produces an Ethernet copy (EtherType ``0x88B5``) and writes
+  the FlexRay transmit buffer. A later write can replace that value before
+  the slot opens. A retained value can appear in several cycles.
+
+For a delivery time, follow the branch that drives the actuator.
+:cpp:`BrakeActuator` reads FlexRay. :cpp:`BrakeCommandSink` handles the
+Ethernet or CAN path. Compare the monitoring branch separately as in
+:doc:`/users-guide/ch-automotive-ethernet`.
 
 .. _dg:sec:autoext:visualizers:
 
-Automotive Canvas Visualizers (``src/rodas/visualizer/canvas/automotive/``)
----------------------------------------------------------------------------
+Match events on the canvas
+--------------------------
 
-All three automotive canvas visualizers extend :cpp:`VisualizerBase` and obey
-RODAS's strict **passive observer** rule — enabling or disabling a visualizer
-never alters simulation events, RNG streams, or timings:
+The Qtenv visualizers listen to simulation signals. Keep observation
+separate from scheduling when adding a display.
 
-- :cpp:`AutomotiveBusCanvasVisualizer`: Subscribes to CAN, LIN, or FlexRay
-  signals under :par:`moduleFilter`, rendering a compact live status panel and
-  drawing an activity highlight around the latest transmitting node.
-- :cpp:`AutomotiveEventChainCanvasVisualizer`: Correlates events across packet
-  boundaries where OMNeT++ packet tree IDs reset (e.g., radio DENM → new CAN
-  frame → ECU job → FlexRay slot / Ethernet copy). It links the radio DENM to
-  the command via ``brakeCommandSerial`` details, matches downstream stages by
-  ``(generationTimeMs, serial)``, and tracks ECU milestones by released job ID.
-- :ned:`ItsPacketExchangeCanvasVisualizer`: Composes up to four independent
-  :ned:`PacketExchangeCanvasVisualizer` instances (``cam``, ``denm``,
-  ``mapem``, ``spatem``) with distinct ``panelIndex`` values and arc curvatures
-  so frequent CAMs never evict rare DENM deliveries from the display history.
+* :cpp:`AutomotiveBusCanvasVisualizer` selects modules with
+  :par:`moduleFilter` and highlights bus activity.
+* :cpp:`AutomotiveEventChainCanvasVisualizer` follows a warning even
+  when an application creates a new packet. The packet tree ID ends
+  at that boundary. Use ``brakeCommandSerial``, the generation time and
+  serial number of the snapshot, and the ECU job ID to connect the stages.
+* :ned:`ItsPacketExchangeCanvasVisualizer` gives awareness messages,
+  warnings, intersection maps and traffic signal updates separate histories.
+  Frequent awareness messages therefore leave rare warnings visible.
 
 .. _dg:sec:autoext:python:
 
-Python Signal and Schedule Tooling (``python/rodas/automotive/``)
------------------------------------------------------------------
+Prepare a simulation from vehicle description files
+---------------------------------------------------
 
-The companion Python package translates industry automotive description files
-into RODAS configurations and verifies wire captures:
+Choose the importer in ``python/rodas/automotive/`` by what the source
+file defines. Check one decoded value or one slot assignment before
+interpreting the full run.
 
-- ``dbc.py``: Parses CAN ``BO_`` / ``SG_`` definitions (Intel little-endian and
-  Motorola big-endian bit layouts, signed/unsigned integers, linear
-  ``factor``/``offset`` scaling) and emits exact ``signalLayout`` parameter
-  structures for :ned:`CanSignalApp`.
-- ``ldf.py``: Parses LIN Description Files (LDF) and packs physical signal
-  values into LIN frames using LIN 2.2A's ``1``-filled unused-bit convention.
-- ``fibex.py``: Resolves FIBEX ECU output ports, frame triggerings, base
-  cycles, and repetitions against an RODAS cluster template XML, automatically
-  computing compliant 11-bit FlexRay header CRCs.
-
-.. admonition:: Architectural Invariant: Zero Edits to Core INET
-
-   Across all four extension subsystems — LIN, SOME/IP, Gateways/ECUs/Vehicle
-   adapters, and Canvas Visualizers — every integration uses INET's public
-   extension points (:cpp:`ApplicationBase`, :cpp:`OperationalBase`,
-   :cpp:`UdpSocket`, OMNeT++ signals, :cpp:`VisualizerBase`, and feature
-   descriptors). Keeping automotive extensions strictly modular means any
-   subset of features can be enabled or disabled independently via
-   ``opp_featuretool`` without disturbing core Internet or wireless models.
+* ``dbc.py`` reads CAN message (``BO_``) and signal (``SG_``) definitions
+  for :ned:`CanSignalApp`. Check bit order, signedness, scale and offset
+  if the right bytes give the wrong physical value.
+* ``ldf.py`` packs signals from a LIN Description File. Unused bits are
+  set to one, so a signal value of zero can produce nonzero bytes.
+* ``fibex.py`` follows output ports and frame assignments in a FIBEX
+  network description. It combines the channel, slot, base cycle and
+  repetition with a FlexRay cluster template and computes the 11-bit
+  header CRC. A slot number alone cannot tell you in which cycles the
+  controller may transmit.

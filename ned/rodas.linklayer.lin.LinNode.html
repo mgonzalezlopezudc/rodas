@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>LinNode</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,15 +67,18 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>LIN responder with one optional unconditional frame, an optional
-event identifier and a subscription to all valid frames on its <a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a>.</p>
-<img src="rodas.linklayer.lin.LinNode-type.png" width="102" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Publishes a value or monitors traffic on a <a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a>.</p>
+<p>Set <tt>frameId</tt> for the frame this node answers when polled. An optional
+<tt>eventId</tt> lets it respond to a shared poll only when it has new data. With
+<tt>frameId = -1</tt> the node listens without publishing. The node records all
+valid completed frames, including its own.</p>
+<img src="../_static/ned/rodas.linklayer.lin.LinNode-type.png" width="102" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.lin.LinNode.html" title="" alt="" coords="0,35,102,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.lin.LinNode-inheritance.png" width="125" height="114" usemap="#rodas.linklayer.lin.LinNode-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.lin.LinNode-inheritance.png" width="125" height="114" usemap="#rodas.linklayer.lin.LinNode-inheritance"/>
 <map id="rodas.linklayer.lin.LinNode-inheritance" name="rodas.linklayer.lin.LinNode-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.lin.LinNode.html" target="_parent" title="Simple Module LinNode" alt="" coords="26,81,100,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -294,8 +297,12 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// LIN responder with one optional unconditional frame, an optional
-// event identifier and a subscription to all valid frames on its ~LinBus.
+// Publishes a value or monitors traffic on a ~LinBus.
+//
+// Set `frameId` for the frame this node answers when polled. An optional
+// `eventId` lets it respond to a shared poll only when it has new data. With
+// `frameId = -1` the node listens without publishing. The node records all
+// valid completed frames, including its own.
 //
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">LinNode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
 {
@@ -320,14 +327,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-lin-LinNode.ned.html">src/rodas/linklayer/lin/LinNode.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

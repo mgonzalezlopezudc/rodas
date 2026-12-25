@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5LoadOsg</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-type.png" width="295" height="481" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-type.png" width="365" height="241" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -84,63 +84,75 @@ This radio medium model uses scalar transmission power in the analog representat
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
     @display(&quot;p=44,46;is=s&quot;);
-}" coords="92,172,185,217">
+}" coords="11,87,104,132">
 <area shape="rect" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" title="sender : ItsG5LoadStation
 
 Source:
 sender: ItsG5LoadStation {
-    @display(&quot;i=automotive/realistic/vehicle,#e53935,65&quot;);
+    @display(&quot;p=25,100;i=automotive/realistic/vehicle,#e53935,65&quot;);
 }" alt="sender : ItsG5LoadStation
 
 Source:
 sender: ItsG5LoadStation {
-    @display(&quot;i=automotive/realistic/vehicle,#e53935,65&quot;);
-}" coords="71,376,118,418">
+    @display(&quot;p=25,100;i=automotive/realistic/vehicle,#e53935,65&quot;);
+}" coords="9,156,56,202">
 <area shape="rect" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" title="receiver : ItsG5LoadStation
 
 Source:
-receiver: ItsG5LoadStation;" alt="receiver : ItsG5LoadStation
+receiver: ItsG5LoadStation {
+    @display(&quot;p=80,100&quot;);
+}" alt="receiver : ItsG5LoadStation
 
 Source:
-receiver: ItsG5LoadStation;" coords="67,126,121,168">
+receiver: ItsG5LoadStation {
+    @display(&quot;p=80,100&quot;);
+}" coords="75,156,129,202">
 <area shape="rect" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" title="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
 
 Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
 
 Source:
-roadOsgVisualizer: SumoRoadNetworkOsgVisualizer;" alt="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
+roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
+    @display(&quot;p=190,45;is=vs&quot;);
+}" alt="roadOsgVisualizer : SumoRoadNetworkOsgVisualizer
 
 Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
 
 Source:
-roadOsgVisualizer: SumoRoadNetworkOsgVisualizer;" coords="138,366,263,427">
+roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
+    @display(&quot;p=190,45;is=vs&quot;);
+}" coords="181,88,306,129">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" title="networkNodeVisualizer : NetworkNodeOsgVisualizer
 [from inet] ↗
 
 Visualizes multiple network nodes on a 3D osg scene.
 
 Source:
-networkNodeVisualizer: NetworkNodeOsgVisualizer;" alt="networkNodeVisualizer : NetworkNodeOsgVisualizer
+networkNodeVisualizer: NetworkNodeOsgVisualizer {
+    @display(&quot;p=190,100;is=vs&quot;);
+}" alt="networkNodeVisualizer : NetworkNodeOsgVisualizer
 [from inet] ↗
 
 Visualizes multiple network nodes on a 3D osg scene.
 
 Source:
-networkNodeVisualizer: NetworkNodeOsgVisualizer;" coords="120,240,280,301">
+networkNodeVisualizer: NetworkNodeOsgVisualizer {
+    @display(&quot;p=190,100;is=vs&quot;);
+}" coords="163,158,323,199">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-usage.png" width="470" height="114" usemap="#rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-usage.png" width="470" height="114" usemap="#rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-usage"/>
 <map id="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-usage" name="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html" target="_parent" title="Network ItsG5LoadOsg" alt="" coords="170,6,281,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="6,81,205,109"/>
-<area shape="rect" id="node3" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="229,81,464,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html" target="_parent" title="Network ItsG5LoadOsg" alt="" coords="188,6,299,33"/>
+<area shape="rect" id="node2" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="6,81,241,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="265,81,464,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-inheritance.png" width="122" height="114" usemap="#rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-inheritance"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-inheritance.png" width="122" height="114" usemap="#rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-inheritance"/>
 <map id="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-inheritance" name="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html" target="_parent" title="Network ItsG5LoadOsg" alt="" coords="6,81,117,109"/>
 <area shape="rect" id="node2" href="rodas.showcases.wireless.itsg5.ItsG5Load.html" target="_parent" title="Network ItsG5Load" alt="" coords="18,6,104,33"/>
@@ -172,7 +184,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=94,140,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=285,155,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -1140,20 +1152,26 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <pre class="src">
 <span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ItsG5LoadOsg</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ItsG5Load</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=285,155,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">roadOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoRoadNetworkOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">networkNodeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">NetworkNodeOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">roadOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoRoadNetworkOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=190,45;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">networkNodeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">NetworkNodeOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=190,100;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
 }
 </span></pre>
 File: <a href="showcases-wireless-itsg5-osg-ItsG5RoadOsg.ned.html">showcases/wireless/itsg5/osg/ItsG5RoadOsg.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

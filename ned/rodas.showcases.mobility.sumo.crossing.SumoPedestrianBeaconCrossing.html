@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoPedestrianBeaconCrossing</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,37 +67,37 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-type.png" width="409" height="501" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-type.png" width="724" height="501" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=35,20;is=s&quot;);
+    @display(&quot;p=475,40;is=s&quot;);
 }" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=35,20;is=s&quot;);
-}" coords="-13,48,87,97">
+    @display(&quot;p=475,40;is=s&quot;);
+}" coords="427,68,527,117">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-    @display(&quot;p=95,20;is=s&quot;);
+    @display(&quot;p=475,110;is=s&quot;);
 }" alt="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-    @display(&quot;p=95,20;is=s&quot;);
-}" coords="48,48,146,97">
+    @display(&quot;p=475,110;is=s&quot;);
+}" coords="428,138,526,187">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html" title="trafficVisualizer : SumoTrafficCanvasVisualizer
 
 Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
@@ -105,7 +105,7 @@ Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
 Source:
 trafficVisualizer: SumoTrafficCanvasVisualizer {
     vehicleIcon = default(&quot;automotive/realistic/vehicle_s&quot;);
-    @display(&quot;p=225,20;is=s&quot;);
+    @display(&quot;p=475,180;is=s&quot;);
 }" alt="trafficVisualizer : SumoTrafficCanvasVisualizer
 
 Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
@@ -113,23 +113,23 @@ Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.
 Source:
 trafficVisualizer: SumoTrafficCanvasVisualizer {
     vehicleIcon = default(&quot;automotive/realistic/vehicle_s&quot;);
-    @display(&quot;p=225,20;is=s&quot;);
-}" coords="174,48,280,97">
+    @display(&quot;p=475,180;is=s&quot;);
+}" coords="424,208,530,257">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" title="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=270,20;is=s&quot;);
+    @display(&quot;p=475,250;is=s&quot;);
 }" alt="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=270,20;is=s&quot;);
-}" coords="224,48,321,97">
+    @display(&quot;p=475,250;is=s&quot;);
+}" coords="429,278,526,327">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -137,7 +137,7 @@ Visualizes the scene on a 2D canvas.
 
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
-    @display(&quot;p=335,20;is=s&quot;);
+    @display(&quot;p=475,320;is=s&quot;);
 }" alt="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -145,8 +145,8 @@ Visualizes the scene on a 2D canvas.
 
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
-    @display(&quot;p=335,20;is=s&quot;);
-}" coords="285,48,390,97">
+    @display(&quot;p=475,320;is=s&quot;);
+}" coords="425,348,530,397">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" title="configurator : Ipv4NetworkConfigurator
 [from inet] ↗
 
@@ -154,7 +154,7 @@ Assigns IPv4 addresses and sets up static routing for an IPv4 network.
 
 Source:
 configurator: Ipv4NetworkConfigurator {
-    @display(&quot;p=35,55;is=s&quot;);
+    @display(&quot;p=635,40;is=s&quot;);
 }" alt="configurator : Ipv4NetworkConfigurator
 [from inet] ↗
 
@@ -162,8 +162,8 @@ Assigns IPv4 addresses and sets up static routing for an IPv4 network.
 
 Source:
 configurator: Ipv4NetworkConfigurator {
-    @display(&quot;p=35,55;is=s&quot;);
-}" coords="-6,83,80,132">
+    @display(&quot;p=635,40;is=s&quot;);
+}" coords="594,68,680,117">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -171,7 +171,7 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=95,55;is=s&quot;);
+    @display(&quot;p=635,110;is=s&quot;);
 }" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -179,25 +179,25 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=95,55;is=s&quot;);
-}" coords="51,85,144,130">
+    @display(&quot;p=635,110;is=s&quot;);
+}" coords="591,140,684,185">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
     pedestrianHostType = default(&quot;rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost&quot;);
-    @display(&quot;p=185,55;is=s&quot;);
+    @display(&quot;p=635,180;is=s&quot;);
 }" alt="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
     pedestrianHostType = default(&quot;rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost&quot;);
-    @display(&quot;p=185,55;is=s&quot;);
-}" coords="139,83,235,132">
+    @display(&quot;p=635,180;is=s&quot;);
+}" coords="589,208,685,257">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" title="roadsideUnit : AdhocHost
 [from inet] ↗
 
@@ -205,7 +205,7 @@ A mobile wireless node that participates in ad hoc networks without centralized 
 
 Source:
 roadsideUnit: AdhocHost {
-    @display(&quot;i=automotive/realistic/roadside&quot;);
+    @display(&quot;p=195,315;i=automotive/realistic/roadside&quot;);
 }" alt="roadsideUnit : AdhocHost
 [from inet] ↗
 
@@ -213,24 +213,24 @@ A mobile wireless node that participates in ad hoc networks without centralized 
 
 Source:
 roadsideUnit: AdhocHost {
-    @display(&quot;i=automotive/realistic/roadside&quot;);
-}" coords="146,262,235,327">
+    @display(&quot;p=195,315;i=automotive/realistic/roadside&quot;);
+}" coords="153,333,242,402">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-usage.png" width="726" height="114" usemap="#rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-usage"/>
+<img src="../_static/ned/rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-usage.png" width="726" height="114" usemap="#rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-usage"/>
 <map id="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-usage" name="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-usage">
-<area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing.html" target="_parent" title="Network SumoPedestrianBeaconCrossing" alt="" coords="174,6,406,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" target="_parent" title="Compound Module AdhocHost [from inet] ↗" alt="" coords="6,81,97,109"/>
-<area shape="rect" id="node3" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="121,81,270,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" target="_parent" title="Simple Module Ipv4NetworkConfigurator [from inet] ↗" alt="" coords="294,81,478,109"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="502,81,721,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing.html" target="_parent" title="Network SumoPedestrianBeaconCrossing" alt="" coords="302,6,534,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
+<area shape="rect" id="node3" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="249,81,398,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" target="_parent" title="Simple Module Ipv4NetworkConfigurator [from inet] ↗" alt="" coords="422,81,606,109"/>
+<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" target="_parent" title="Compound Module AdhocHost [from inet] ↗" alt="" coords="630,81,721,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-inheritance.png" width="267" height="190" usemap="#rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-inheritance"/>
+<img src="../_static/ned/rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-inheritance.png" width="267" height="190" usemap="#rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-inheritance"/>
 <map id="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-inheritance" name="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing.html" target="_parent" title="Network SumoPedestrianBeaconCrossing" alt="" coords="18,81,249,109"/>
 <area shape="rect" id="node3" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html" target="_parent" title="Network SumoPedestrianBeaconCrossingOsg" alt="" coords="6,157,262,185"/>
@@ -276,7 +276,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=405,455,#edf2eb,#aab6ab</td>
+      <td>bgb=720,455,#edf2eb,#aab6ab</td>
       <td></td>
    </tr>
 </table>
@@ -301,7 +301,7 @@ Unresolved types are missing from the diagram.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -1520,31 +1520,33 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <pre class="src">
 <span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoPedestrianBeaconCrossing</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoPedestrianCrossing</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=720,455,#edf2eb,#aab6ab&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">configurator</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ipv4NetworkConfigurator</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=35,55;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,40;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=95,55;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,110;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">nodeManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoNodeManager</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">pedestrianHostType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=185,55;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,180;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AdhocHost</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/roadside&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=195,315;i=automotive/realistic/roadside&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="showcases-mobility-sumo-crossing-SumoPedestrianBeaconCrossing.ned.html">showcases/mobility/sumo/crossing/SumoPedestrianBeaconCrossing.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>GatewayScenario</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,155 +67,185 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.examples.automotive.gateway.GatewayScenario-type.png" width="245" height="309" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayScenario-type.png" width="792" height="514" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" title="configuration : FlexRayClusterConfiguration
 
-Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+Reads the XML schedule shared by a group of FlexRay nodes.
 
 Source:
-configuration: FlexRayClusterConfiguration;" alt="configuration : FlexRayClusterConfiguration
+configuration: FlexRayClusterConfiguration {
+    @display(&quot;p=100,60&quot;);
+}" alt="configuration : FlexRayClusterConfiguration
 
-Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+Reads the XML schedule shared by a group of FlexRay nodes.
 
 Source:
-configuration: FlexRayClusterConfiguration;" coords="134,234,227,295">
+configuration: FlexRayClusterConfiguration {
+    @display(&quot;p=100,60&quot;);
+}" coords="55,79,148,144">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
-bus: CanBus;" alt="bus : CanBus
+bus: CanBus {
+    @display(&quot;p=245,220&quot;);
+}" alt="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
-bus: CanBus;" coords="128,113,153,150">
+bus: CanBus {
+    @display(&quot;p=245,220&quot;);
+}" coords="234,251,259,292">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-source: CanNode;" alt="source : CanNode
+source: CanNode {
+    @display(&quot;p=90,165&quot;);
+}" alt="source : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-source: CanNode;" coords="137,56,183,113">
+source: CanNode {
+    @display(&quot;p=90,165&quot;);
+}" coords="68,186,115,247">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-background: CanNode if hasBackgroundTraffic;" alt="background : CanNode
+background: CanNode if hasBackgroundTraffic {
+    @display(&quot;p=90,275&quot;);
+}" alt="background : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-background: CanNode if hasBackgroundTraffic;" coords="150,100,233,157">
+background: CanNode if hasBackgroundTraffic {
+    @display(&quot;p=90,275&quot;);
+}" coords="50,296,133,357">
 <area shape="rect" href="rodas.examples.automotive.gateway.GatewayNode.html" title="gateway : GatewayNode
 
 Source:
 gateway: GatewayNode {
-    @display(&quot;i=automotive/realistic/gateway&quot;);
+    @display(&quot;p=390,220;i=automotive/realistic/gateway&quot;);
     configurationModule = &quot;^.configuration&quot;;
     hasChannelB = parent.dualChannel;
 }" alt="gateway : GatewayNode
 
 Source:
 gateway: GatewayNode {
-    @display(&quot;i=automotive/realistic/gateway&quot;);
+    @display(&quot;p=390,220;i=automotive/realistic/gateway&quot;);
     configurationModule = &quot;^.configuration&quot;;
     hasChannelB = parent.dualChannel;
-}" coords="60,136,117,201">
+}" coords="363,237,420,306">
 <area shape="rect" href="rodas.node.flexray.FlexRayNode.html" title="peer[2] : FlexRayNode
 
-FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+Models one electronic control unit (ECU) on a FlexRay network.
 
 Source:
 peer[2]: FlexRayNode {
     configurationModule = &quot;^.configuration&quot;;
     hasChannelB = parent.dualChannel;
     host.typename = default(&quot;rodas.applications.flexray.FlexRayDemoApp&quot;);
+    @display(&quot;p=720,220,column,105&quot;);
 }" alt="peer[2] : FlexRayNode
 
-FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+Models one electronic control unit (ECU) on a FlexRay network.
 
 Source:
 peer[2]: FlexRayNode {
     configurationModule = &quot;^.configuration&quot;;
     hasChannelB = parent.dualChannel;
     host.typename = default(&quot;rodas.applications.flexray.FlexRayDemoApp&quot;);
-}" coords="22,168,71,229">
+    @display(&quot;p=720,220,column,105&quot;);
+}" coords="697,239,746,304">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" title="tap[3] : WireJunction
 [from inet] ↗
 
 Models a generic wiring hub.
 
 Source:
-tap[3]: WireJunction if !dualChannel;" alt="tap[3] : WireJunction
+tap[3]: WireJunction if !dualChannel {
+    @display(&quot;p=550,220,column,85&quot;);
+}" alt="tap[3] : WireJunction
 [from inet] ↗
 
 Models a generic wiring hub.
 
 Source:
-tap[3]: WireJunction if !dualChannel;" coords="29,130,69,167">
+tap[3]: WireJunction if !dualChannel {
+    @display(&quot;p=550,220,column,85&quot;);
+}" coords="531,251,571,292">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starA : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
-starA: FlexRayActiveStar if dualChannel;" alt="starA : FlexRayActiveStar
+starA: FlexRayActiveStar if dualChannel {
+    @display(&quot;p=550,80&quot;);
+}" alt="starA : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
-starA: FlexRayActiveStar if dualChannel;" coords="12,132,52,193">
+starA: FlexRayActiveStar if dualChannel {
+    @display(&quot;p=550,80&quot;);
+}" coords="531,99,575,164">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starB : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
-starB: FlexRayActiveStar if dualChannel;" alt="starB : FlexRayActiveStar
+starB: FlexRayActiveStar if dualChannel {
+    @display(&quot;p=550,360&quot;);
+}" alt="starB : FlexRayActiveStar
 
-Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+Connects the branches of one FlexRay channel.
 
 Source:
-starB: FlexRayActiveStar if dualChannel;" coords="74,182,114,243">
+starB: FlexRayActiveStar if dualChannel {
+    @display(&quot;p=550,360&quot;);
+}" coords="531,379,575,444">
 <area shape="rect" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" title="receiver : GatewayEthernetReceiver
 
 Source:
 receiver: GatewayEthernetReceiver {
-    @display(&quot;i=automotive/realistic/monitor&quot;);
+    @display(&quot;p=160,380;i=automotive/realistic/monitor&quot;);
 }" alt="receiver : GatewayEthernetReceiver
 
 Source:
 receiver: GatewayEthernetReceiver {
-    @display(&quot;i=automotive/realistic/monitor&quot;);
-}" coords="46,190,100,255">
+    @display(&quot;p=160,380;i=automotive/realistic/monitor&quot;);
+}" coords="134,397,188,466">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.gateway.GatewayScenario-usage.png" width="1610" height="190" usemap="#rodas.examples.automotive.gateway.GatewayScenario-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayScenario-usage.png" width="1611" height="190" usemap="#rodas.examples.automotive.gateway.GatewayScenario-usage"/>
 <map id="rodas.examples.automotive.gateway.GatewayScenario-usage" name="rodas.examples.automotive.gateway.GatewayScenario-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="754,81,889,109"/>
-<area shape="rect" id="node2" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="6,157,147,185"/>
-<area shape="rect" id="node3" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" target="_parent" title="Simple Module FlexRayClusterConfiguration" alt="" coords="171,157,379,185"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" target="_parent" title="Simple Module WireJunction [from inet] ↗" alt="" coords="403,157,507,185"/>
-<area shape="rect" id="node5" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="531,157,611,185"/>
-<area shape="rect" id="node6" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="635,157,741,185"/>
-<area shape="rect" id="node7" href="rodas.examples.automotive.gateway.GatewayNode.html" target="_parent" title="Compound Module GatewayNode" alt="" coords="765,157,878,185"/>
-<area shape="rect" id="node8" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" target="_parent" title="Compound Module GatewayEthernetReceiver" alt="" coords="902,157,1093,185"/>
-<area shape="rect" id="node9" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="1117,157,1225,185"/>
-<area shape="rect" id="node10" href="ned.DatarateChannel.html" target="_parent" title="Channel DatarateChannel" alt="" coords="1249,157,1381,185"/>
-<area shape="rect" id="node11" href="rodas.physicallayer.wired.flexray.FlexRayWire.html" target="_parent" title="Channel FlexRayWire" alt="" coords="1404,157,1508,185"/>
-<area shape="rect" id="node12" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="1532,157,1604,185"/>
-<area shape="rect" id="node13" href="rodas.examples.automotive.connected.ConnectedVehicle.html" target="_parent" title="Network ConnectedVehicle" alt="" coords="753,6,890,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="807,81,942,109"/>
+<area shape="rect" id="node2" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" target="_parent" title="Compound Module GatewayEthernetReceiver" alt="" coords="6,157,197,185"/>
+<area shape="rect" id="node3" href="rodas.examples.automotive.gateway.GatewayNode.html" target="_parent" title="Compound Module GatewayNode" alt="" coords="221,157,334,185"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" target="_parent" title="Simple Module WireJunction [from inet] ↗" alt="" coords="358,157,461,185"/>
+<area shape="rect" id="node5" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" target="_parent" title="Simple Module FlexRayClusterConfiguration" alt="" coords="486,157,693,185"/>
+<area shape="rect" id="node6" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="717,157,797,185"/>
+<area shape="rect" id="node7" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="821,157,928,185"/>
+<area shape="rect" id="node8" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="952,157,1061,185"/>
+<area shape="rect" id="node9" href="rodas.physicallayer.wired.flexray.FlexRayWire.html" target="_parent" title="Channel FlexRayWire" alt="" coords="1085,157,1189,185"/>
+<area shape="rect" id="node10" href="ned.DatarateChannel.html" target="_parent" title="Channel DatarateChannel" alt="" coords="1213,157,1344,185"/>
+<area shape="rect" id="node11" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="1368,157,1440,185"/>
+<area shape="rect" id="node12" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="1464,157,1605,185"/>
+<area shape="rect" id="node13" href="rodas.examples.automotive.connected.ConnectedVehicle.html" target="_parent" title="Network ConnectedVehicle" alt="" coords="806,6,943,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.gateway.GatewayScenario-inheritance.png" width="166" height="114" usemap="#rodas.examples.automotive.gateway.GatewayScenario-inheritance"/>
+<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayScenario-inheritance.png" width="166" height="114" usemap="#rodas.examples.automotive.gateway.GatewayScenario-inheritance"/>
 <map id="rodas.examples.automotive.gateway.GatewayScenario-inheritance" name="rodas.examples.automotive.gateway.GatewayScenario-inheritance">
 <area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="16,6,151,33"/>
 <area shape="rect" id="node2" href="rodas.examples.automotive.gateway.AutomotiveGateway.html" target="_parent" title="Network AutomotiveGateway" alt="" coords="6,81,161,109"/>
@@ -266,6 +296,19 @@ Unresolved types are missing from the diagram.</p>
       <td>hasBackgroundTraffic</td>
       <td>bool</td>
       <td>false</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=790,470,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -2554,13 +2597,22 @@ ones with matching destination MAC address</p>
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Use two independently switchable active stars
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasBackgroundTraffic</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=790,470,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">configuration</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayClusterConfiguration</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanBus</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanNode</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">background</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanNode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasBackgroundTraffic</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">configuration</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayClusterConfiguration</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanBus</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=245,220&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanNode</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=90,165&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">background</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanNode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasBackgroundTraffic</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=90,275&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">GatewayNode</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/gateway&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=390,220;i=automotive/realistic/gateway&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.configuration&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
         }
@@ -2568,12 +2620,19 @@ ones with matching destination MAC address</p>
             </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.configuration&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;rodas.applications.flexray.FlexRayDemoApp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=720,220,column,105&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">]: </span><span style="color: #1a1a1a; ">WireJunction</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">starA</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">starB</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">]: </span><span style="color: #1a1a1a; ">WireJunction</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=550,220,column,85&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">starA</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=550,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">starB</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=550,360&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
         </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">GatewayEthernetReceiver</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/monitor&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=160,380;i=automotive/realistic/monitor&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">] </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++;
@@ -2593,14 +2652,14 @@ ones with matching destination MAC address</p>
 
 </span></pre>
 File: <a href="examples-automotive-gateway-AutomotiveGateway.ned.html">examples/automotive/gateway/AutomotiveGateway.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayActiveStar</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,24 +67,24 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.</p>
-<p>Connects multiple branch links (<tt>branch[]</tt>) and forwards selected incoming
-wire signals after <tt>forwardingDelay</tt> to all other enabled branches, advancing
-mid-frame encoding offsets and propagating dynamic transmission-shortening
-updates (<tt>txUpdate</tt>). Concurrent contenders arriving within <tt>setupWindow</tt> of
-the first selected ingress are also admitted. When <tt>initiallyAsleep</tt> is
-<tt>true</tt>, forwarding remains suppressed until a valid wakeup pattern is detected
-on an enabled branch and <tt>wakeupReactionTime</tt> elapses. Supports scripted
-<tt>&lt;set-branch-state module="..." branch="..." enabled="true|false"/&gt;</tt> commands
-from <a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a> via <tt>IScriptable</tt>.</p>
+<p>Connects the branches of one FlexRay channel. Unlike a passive wire, the star
+selects incoming activity and can isolate a branch.</p>
+<p>A signal arriving on one enabled branch reaches the other enabled branches
+after <tt>forwardingDelay</tt>. The star also admits contenders arriving within
+<tt>setupWindow</tt> of the first signal. It tracks the position within each frame
+and forwards <tt>txUpdate</tt> messages when a dynamic transmission ends early.</p>
+<p>With <tt>initiallyAsleep = true</tt> the star waits for a valid wakeup pattern on an
+enabled branch and then waits <tt>wakeupReactionTime</tt> before forwarding. To
+isolate or reconnect a branch, use the <tt>set-branch-state</tt> command in
+<a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a> with the module path, branch index and enabled flag.</p>
 <p><b>See also:</b> <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a>, <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a>, <a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a></p>
-<img src="rodas.physicallayer.wired.flexray.FlexRayActiveStar-type.png" width="163" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.physicallayer.wired.flexray.FlexRayActiveStar-type.png" width="163" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="" alt="" coords="0,35,163,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance.png" width="152" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance"/>
+<img src="../_static/ned/rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance.png" width="152" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance"/>
 <map id="rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance" name="rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance">
 <area shape="rect" id="node1" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="6,81,147,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="19,6,133,33"/>
@@ -295,17 +295,18 @@ buffering mode, and channel-redundancy workload studies.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.
+// Connects the branches of one FlexRay channel. Unlike a passive wire, the star
+// selects incoming activity and can isolate a branch.
 //
-// Connects multiple branch links (`branch[]`) and forwards selected incoming
-// wire signals after `forwardingDelay` to all other enabled branches, advancing
-// mid-frame encoding offsets and propagating dynamic transmission-shortening
-// updates (`txUpdate`). Concurrent contenders arriving within `setupWindow` of
-// the first selected ingress are also admitted. When `initiallyAsleep` is
-// `true`, forwarding remains suppressed until a valid wakeup pattern is detected
-// on an enabled branch and `wakeupReactionTime` elapses. Supports scripted
-// `&lt;set-branch-state module=&quot;...&quot; branch=&quot;...&quot; enabled=&quot;true|false&quot;/&gt;` commands
-// from ~ScenarioManager via `IScriptable`.
+// A signal arriving on one enabled branch reaches the other enabled branches
+// after `forwardingDelay`. The star also admits contenders arriving within
+// `setupWindow` of the first signal. It tracks the position within each frame
+// and forwards `txUpdate` messages when a dynamic transmission ends early.
+//
+// With `initiallyAsleep = true` the star waits for a valid wakeup pattern on an
+// enabled branch and then waits `wakeupReactionTime` before forwarding. To
+// isolate or reconnect a branch, use the `set-branch-state` command in
+// ~ScenarioManager with the module path, branch index and enabled flag.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayPhy, ~FlexRayWire, ~WireJunction, ~ScenarioManager
 //
@@ -329,14 +330,14 @@ buffering mode, and channel-redundancy workload studies.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-physicallayer-wired-flexray-FlexRayActiveStar.ned.html">src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

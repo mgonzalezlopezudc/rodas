@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 252" role="img" aria-labelledby="title">
+<title id="title">From road traffic to a warning and back to traffic</title>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435a73"/></marker>
+</defs>
+<style>
+  text { font: 16px "DejaVu Sans", sans-serif; text-anchor: middle; fill: #223b55 }
+  .name { font-weight: bold; font-size: 17px }
+  .note { font-size: 15px }
+  .wire { fill: none; stroke: #435a73; stroke-width: 2; marker-end: url(#arrow) }
+</style>
+<rect width="840" height="252" rx="14" fill="#f7fafc"/>
+<path class="wire" d="M263 59H308"/>
+<path class="wire" d="M533 59H577"/>
+<path class="wire" d="M699 96V156"/>
+<path class="wire" d="M578 194H534"/>
+<path class="wire" d="M309 194H264"/>
+<path class="wire" d="M141 157V97"/>
+<rect x="20" y="23" width="242" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="141" y="54">SUMO traffic</text>
+<text x="141" y="78">Positions and speeds</text>
+<rect x="310" y="23" width="222" height="72" rx="9" stroke="#61579c" stroke-width="1.5" fill="#e9e9fa"/>
+<text class="name" x="421" y="54">Radio channel</text>
+<text x="421" y="78">Obstacles and range</text>
+<rect x="579" y="23" width="240" height="72" rx="9" stroke="#61579c" stroke-width="1.5" fill="#e9e9fa"/>
+<text class="name" x="699" y="54">GeoNetworking</text>
+<text x="699" y="78">Forward into area</text>
+<rect x="579" y="158" width="240" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="699" y="189">DenmService</text>
+<text x="699" y="213">Accept one event</text>
+<rect x="310" y="158" width="222" height="72" rx="9" stroke="#b44b20" stroke-width="1.5" fill="#ffebdb"/>
+<text class="name" x="421" y="189">Hazard response</text>
+<text x="421" y="213">Request 16.67 m/s</text>
+<rect x="20" y="158" width="242" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="141" y="189">Later SUMO steps</text>
+<text x="141" y="213">Update speed</text>
+<text class="note" x="425" y="131">No-response control stops after acceptance</text>
+</svg>

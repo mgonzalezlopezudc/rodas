@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanMac</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,31 +67,34 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>CAN MAC controller implementing ISO 11898-1:2024 CSMA/CR arbitration,
-retransmission, hardware acceptance filtering, and fault confinement.</p>
-<p>Pulls prioritized frames from the interface transmit queue (<tt>upperLayerIn</tt>),
-encapsulates <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a> metadata into a <a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a>, and bids for bus
-access through <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> (<tt>lowerLayerOut</tt>). Supports Classical CAN, CAN FD, and
-CAN XL controller capabilities (<tt>controllerCapability</tt>), one-shot or bounded
-retries (<tt>oneShotMode</tt>, <tt>retransmissionLimit</tt>), priority re-evaluation on
-retry (<tt>reselectOnRetry</tt>), internal/external loopback (<tt>loopbackMode</tt>),
-bus-monitoring and restricted-operation modes (<tt>listenOnlyMode</tt>,
-<tt>restrictedOperation</tt>), and optional CAN XL error-signalling disablement
-(<tt>errorSignalling</tt>).</p>
-<p>Implements the ISO 11898-1:2024 Clause 8.1.4 TEC/REC state machine
-(<tt>CAN_ERROR_ACTIVE</tt>, <tt>CAN_ERROR_PASSIVE</tt>, <tt>CAN_BUS_OFF</tt>) with 8-bit Suspend
-Transmission and optional automatic 128x11-bit recessive bus-off recovery
-(<tt>automaticBusOffRestart</tt>). Accepted incoming frames are tagged with <a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a>
-and either forwarded immediately or buffered in a bounded RX FIFO
-(<tt>rxBufferCapacity</tt>, <tt>rxDrainInterval</tt>, <tt>rxOverflowPolicy</tt>).</p>
+<p>Controls when one CAN interface can transmit and which frames reach its
+applications.</p>
+<p>The controller takes a candidate from the transmit queue, builds a
+<a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a> from <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a> and bids through <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a>. A lost bid makes it
+wait for the next opportunity. With <tt>reselectOnRetry</tt> it can choose a
+different waiting frame. After a transmission error, <tt>oneShotMode</tt> and
+<tt>retransmissionLimit</tt> determine whether to retry.</p>
+<p>For an incoming frame, the acceptance filter controls delivery to the
+application. An accepted frame gets a <a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a> tag and goes up immediately or
+through a bounded receive queue. Use <tt>rxBufferCapacity</tt>, <tt>rxDrainInterval</tt>
+and <tt>rxOverflowPolicy</tt> to model a slow reader.</p>
+<p>The transmit and receive error counters (TEC and REC) determine whether a
+node is error active, error passive or bus-off (ISO 11898-1:2024, 8.1.4). A
+passive transmitter observes an additional eight bit times of suspension. A
+bus-off controller stops participating. With <tt>automaticBusOffRestart</tt> it can
+recover after 128 groups of eleven recessive bits.</p>
+<p>Choose <tt>controllerCapability</tt> for Classical CAN, CAN FD or CAN XL. Use
+<tt>loopbackMode</tt> to observe local transmissions. The parameters
+<tt>listenOnlyMode</tt>, <tt>restrictedOperation</tt> and <tt>errorSignalling</tt> determine which
+signals a controller may drive on the bus.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.can.contract.ICanMac" href="rodas.linklayer.can.contract.ICanMac.html">ICanMac</a>, <a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>, <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a>, <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>, <a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a>, <a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a>, <a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a>, <a title="inet::can::CanErrorInd" href="inet-can-CanErrorInd.html">CanErrorInd</a></p>
-<img src="rodas.linklayer.can.mac.CanMac-type.png" width="98" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.can.mac.CanMac-type.png" width="98" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.can.mac.CanMac.html" title="" alt="" coords="0,35,98,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.can.mac.CanMac-inheritance.png" width="246" height="114" usemap="#rodas.linklayer.can.mac.CanMac-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.can.mac.CanMac-inheritance.png" width="246" height="114" usemap="#rodas.linklayer.can.mac.CanMac-inheritance"/>
 <map id="rodas.linklayer.can.mac.CanMac-inheritance" name="rodas.linklayer.can.mac.CanMac-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.can.mac.CanMac.html" target="_parent" title="Simple Module CanMac" alt="" coords="100,81,173,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.base.MacProtocolBase.html" target="_parent" title="Simple Module MacProtocolBase [from inet] ↗" alt="" coords="6,6,139,33"/>
@@ -155,7 +158,7 @@ Unresolved types are missing from the diagram.</p>
       <td>bool</td>
       <td>false</td>
       <td>
-<p>disable retransmission after errors or arbitration loss (equivalent to retransmissionLimit = 0)</p>
+<p>Disable retries after a transmission error. A frame that loses arbitration can still bid again.</p>
 </td>
    </tr>
    <tr class="local">
@@ -405,7 +408,7 @@ Unresolved types are missing from the diagram.</p>
       <td>simtime_t</td>
       <td></td>
       <td>
-<p>emitted with queueing-to-ACK delay upon successful transmission</p>
+<p>Time from the recorded transmission attempt to confirmation. With queue reselection, a lost initial bid leaves the waiting time in the queue.</p>
 </td>
    </tr>
    <tr class="local">
@@ -564,7 +567,7 @@ Unresolved types are missing from the diagram.</p>
       <td>s</td>
       <td>none</td>
       <td>
-<p>queueing-to-ACK transmit latency statistics</p>
+<p>Delay recorded by the MAC on success. Inspect queueingTime on the queue for the wait before dequeue.</p>
 </td>
    </tr>
    <tr class="local">
@@ -626,25 +629,30 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// CAN MAC controller implementing ISO 11898-1:2024 CSMA/CR arbitration,
-// retransmission, hardware acceptance filtering, and fault confinement.
+// Controls when one CAN interface can transmit and which frames reach its
+// applications.
 //
-// Pulls prioritized frames from the interface transmit queue (`upperLayerIn`),
-// encapsulates ~CanReq metadata into a ~CanFrameHeader, and bids for bus
-// access through ~CanPhy (`lowerLayerOut`). Supports Classical CAN, CAN FD, and
-// CAN XL controller capabilities (`controllerCapability`), one-shot or bounded
-// retries (`oneShotMode`, `retransmissionLimit`), priority re-evaluation on
-// retry (`reselectOnRetry`), internal/external loopback (`loopbackMode`),
-// bus-monitoring and restricted-operation modes (`listenOnlyMode`,
-// `restrictedOperation`), and optional CAN XL error-signalling disablement
-// (`errorSignalling`).
+// The controller takes a candidate from the transmit queue, builds a
+// ~CanFrameHeader from ~CanReq and bids through ~CanPhy. A lost bid makes it
+// wait for the next opportunity. With `reselectOnRetry` it can choose a
+// different waiting frame. After a transmission error, `oneShotMode` and
+// `retransmissionLimit` determine whether to retry.
 //
-// Implements the ISO 11898-1:2024 Clause 8.1.4 TEC/REC state machine
-// (`CAN_ERROR_ACTIVE`, `CAN_ERROR_PASSIVE`, `CAN_BUS_OFF`) with 8-bit Suspend
-// Transmission and optional automatic 128x11-bit recessive bus-off recovery
-// (`automaticBusOffRestart`). Accepted incoming frames are tagged with ~CanInd
-// and either forwarded immediately or buffered in a bounded RX FIFO
-// (`rxBufferCapacity`, `rxDrainInterval`, `rxOverflowPolicy`).
+// For an incoming frame, the acceptance filter controls delivery to the
+// application. An accepted frame gets a ~CanInd tag and goes up immediately or
+// through a bounded receive queue. Use `rxBufferCapacity`, `rxDrainInterval`
+// and `rxOverflowPolicy` to model a slow reader.
+//
+// The transmit and receive error counters (TEC and REC) determine whether a
+// node is error active, error passive or bus-off (ISO 11898-1:2024, 8.1.4). A
+// passive transmitter observes an additional eight bit times of suspension. A
+// bus-off controller stops participating. With `automaticBusOffRestart` it can
+// recover after 128 groups of eleven recessive bits.
+//
+// Choose `controllerCapability` for Classical CAN, CAN FD or CAN XL. Use
+// `loopbackMode` to observe local transmissions. The parameters
+// `listenOnlyMode`, `restrictedOperation` and `errorSignalling` determine which
+// signals a controller may drive on the bus.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ICanMac, ~CanInterface, ~CanPhy, ~CanBus, ~CanFrameHeader, ~CanReq, ~CanInd, ~CanErrorInd
 //
@@ -654,7 +662,7 @@ Unresolved types are missing from the diagram.</p>
         </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">CanMac</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">500</span><span style="color: #1a1a1a; ">kbps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// nominal CAN arbitration bit rate advertised on NetworkInterface
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">acceptanceFilter</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// comma-separated &quot;id/mask&quot; (or &quot;id/mask@vcid/mask:af/mask&quot; for XL); empty accepts all frames
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">oneShotMode</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// disable retransmission after errors or arbitration loss (equivalent to retransmissionLimit = 0)
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">oneShotMode</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Disable retries after a transmission error. A frame that loses arbitration can still bid again.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">retransmissionLimit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(-</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// maximum error-induced retransmission attempts before dropping (-1 permits unlimited retries)
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">reselectOnRetry</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// re-evaluate the transmit queue head on retry so higher-priority frames can preempt
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">loopbackMode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;none&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;internal&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;external&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;none&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// loopback mode (&quot;none&quot;, &quot;internal&quot; without bus TX, or &quot;external&quot; with bus TX)
@@ -677,7 +685,7 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canArbitrationLost</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted (value 1) when an arbitration bid loses to a higher-priority ID
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canArbitrationAttempt</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted (value 1) whenever an arbitration bid is submitted
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canArbitrationWon</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted (value 1) when an arbitration bid wins access to the bus
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canTxDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with queueing-to-ACK delay upon successful transmission
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canTxDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Time from the recorded transmission attempt to confirmation. With queue reselection, a lost initial bid leaves the waiting time in the queue.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canRetransmissions</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted (value 1) on each retransmission attempt
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canTransmissionConfirmed</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Packet tree ID after ACK or successful internal loopback.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canPayloadBytesSent</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with payload byte length on each acknowledged transmission
@@ -692,7 +700,7 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canArbitrationLost</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN arbitration losses&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of lost arbitration bids
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canArbitrationAttempt</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN arbitration attempts&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of arbitration bid attempts
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canArbitrationWon</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN arbitration wins&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of won arbitration bids
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canTxDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN TX delay&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">mean</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #8b008b; ">max</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">histogram</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// queueing-to-ACK transmit latency statistics
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canTxDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN TX delay&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">mean</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #8b008b; ">max</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">histogram</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Delay recorded by the MAC on success. Inspect queueingTime on the queue for the wait before dequeue.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canRetransmissions</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN retransmissions&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of CAN frame retransmissions
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canPayloadBytesSent</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN effective payload bytes sent&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">B</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative effective payload bytes transmitted successfully
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canErrorState</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;CAN error state&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">canErrorStateChanged</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sample</span><span style="color: #1a1a1a; font-style: italic; ">-</span><span style="color: #1a1a1a; ">hold</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// sample-hold vector of controller CanErrorState
@@ -701,14 +709,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-linklayer-can-mac-CanMac.ned.html">src/rodas/linklayer/can/mac/CanMac.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

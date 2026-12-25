@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>IAutomotiveBusVisualizer</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -68,13 +68,13 @@
 </span><div style="clear: both;"/>
 
 <p>Displays observations from an automotive bus model.</p>
-<img src="rodas.visualizer.contract.IAutomotiveBusVisualizer-type.png" width="292" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.visualizer.contract.IAutomotiveBusVisualizer-type.png" width="292" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" title="" alt="" coords="0,35,292,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.visualizer.contract.IAutomotiveBusVisualizer-inheritance.png" width="244" height="190" usemap="#rodas.visualizer.contract.IAutomotiveBusVisualizer-inheritance"/>
+<img src="../_static/ned/rodas.visualizer.contract.IAutomotiveBusVisualizer-inheritance.png" width="244" height="190" usemap="#rodas.visualizer.contract.IAutomotiveBusVisualizer-inheritance"/>
 <map id="rodas.visualizer.contract.IAutomotiveBusVisualizer-inheritance" name="rodas.visualizer.contract.IAutomotiveBusVisualizer-inheritance">
 <area shape="rect" id="node1" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" target="_parent" title="Module Interface IAutomotiveBusVisualizer" alt="" coords="28,81,217,109"/>
 <area shape="rect" id="node3" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html" target="_parent" title="Simple Module AutomotiveBusCanvasVisualizer" alt="" coords="6,157,239,185"/>
@@ -91,7 +91,7 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html">AutomotiveBusCanvasVisualizer</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Passive display of bus events emitted by the selected part of the network.</p>
+<p>Displays activity on a CAN, LIN or FlexRay bus in Qtenv.</p>
 </td>
    </tr>
 </table>
@@ -105,12 +105,20 @@ Unresolved types are missing from the diagram.</p>
    <tr>
       <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">AutomotiveIntegratedCanvasVisualizer</a></td>
       <td><i>compound&nbsp;module</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Adds optional automotive displays to the INET canvas. Set the <tt>typename</tt>
+of a submodule to display packet deliveries, bus activity or the stages
+of a brake command. An empty type leaves that display out of the network.</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html">AutomotiveIntegratedMultiCanvasVisualizer</a></td>
       <td><i>compound&nbsp;module</i></td>
-      <td><i>(no description)</i></td>
+      <td>
+<p>Combines several automotive displays on the INET canvas. For example,
+set <tt>numAutomotiveBusVisualizers</tt> to two and select a different bus
+and module filter on each instance to follow a gateway transfer.</p>
+</td>
    </tr>
 </table>
 <h3 class="subtitle">Used in</h3>
@@ -199,14 +207,14 @@ state information.</p>
 }
 </span></pre>
 File: <a href="src-rodas-visualizer-contract-IAutomotiveBusVisualizer.ned.html">src/rodas/visualizer/contract/IAutomotiveBusVisualizer.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>AutomotiveIntegratedMultiCanvasVisualizer</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -66,8 +66,12 @@
 <span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
-<p>(no description)</p>
-<img src="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-type.png" width="1072" height="1363" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+
+<p>Combines several automotive displays on the INET canvas. For example,
+set <tt>numAutomotiveBusVisualizers</tt> to two and select a different bus
+and module filter on each instance to follow a gateway transfer.</p>
+<p><b>See also:</b> <a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">AutomotiveIntegratedCanvasVisualizer</a>, <a title="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html">AutomotiveBusCanvasVisualizer</a></p>
+<img src="../_static/ned/rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-type.png" width="1682" height="1361" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer[numSceneVisualizers] : like ISceneVisualizer
 
 SceneCanvasVisualizer [from inet] ↗: Visualizes the scene on a 2D canvas.
@@ -77,7 +81,7 @@ ISceneVisualizer [from inet] ↗: Interface allows configuring different ~IScene
 Source:
 sceneVisualizer[numSceneVisualizers]: &lt;default(&quot;SceneCanvasVisualizer&quot;)&gt; like ISceneVisualizer {
     parameters:
-        @display(&quot;p=150,100,row,100&quot;);
+        @display(&quot;p=265,100,row,100&quot;);
 }" alt="sceneVisualizer[numSceneVisualizers] : like ISceneVisualizer
 
 SceneCanvasVisualizer [from inet] ↗: Visualizes the scene on a 2D canvas.
@@ -87,8 +91,8 @@ ISceneVisualizer [from inet] ↗: Interface allows configuring different ~IScene
 Source:
 sceneVisualizer[numSceneVisualizers]: &lt;default(&quot;SceneCanvasVisualizer&quot;)&gt; like ISceneVisualizer {
     parameters:
-        @display(&quot;p=150,100,row,100&quot;);
-}" coords="22,120,282,185">
+        @display(&quot;p=265,100,row,100&quot;);
+}" coords="136,119,396,184">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer.html" title="physicalEnvironmentVisualizer[numPhysicalEnvironmentVisualizers] : like IPhysicalEnvironmentVisualizer
 
 PhysicalEnvironmentCanvasVisualizer [from inet] ↗: Visualizes a physical environment on a 2D canvas.
@@ -98,7 +102,7 @@ IPhysicalEnvironmentVisualizer [from inet] ↗: Interface allows configuring dif
 Source:
 physicalEnvironmentVisualizer[numPhysicalEnvironmentVisualizers]: &lt;default(&quot;PhysicalEnvironmentCanvasVisualizer&quot;)&gt; like IPhysicalEnvironmentVisualizer {
     parameters:
-        @display(&quot;p=150,200,row,100&quot;);
+        @display(&quot;p=265,200,row,100&quot;);
 }" alt="physicalEnvironmentVisualizer[numPhysicalEnvironmentVisualizers] : like IPhysicalEnvironmentVisualizer
 
 PhysicalEnvironmentCanvasVisualizer [from inet] ↗: Visualizes a physical environment on a 2D canvas.
@@ -108,8 +112,8 @@ IPhysicalEnvironmentVisualizer [from inet] ↗: Interface allows configuring dif
 Source:
 physicalEnvironmentVisualizer[numPhysicalEnvironmentVisualizers]: &lt;default(&quot;PhysicalEnvironmentCanvasVisualizer&quot;)&gt; like IPhysicalEnvironmentVisualizer {
     parameters:
-        @display(&quot;p=150,200,row,100&quot;);
-}" coords="-81,220,386,285">
+        @display(&quot;p=265,200,row,100&quot;);
+}" coords="33,219,500,284">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.NetworkNodeCanvasVisualizer.html" title="networkNodeVisualizer[numNetworkNodeVisualizers] : like INetworkNodeVisualizer
 
 NetworkNodeCanvasVisualizer [from inet] ↗: Visualizes multiple network nodes on a 2D canvas.
@@ -119,7 +123,7 @@ INetworkNodeVisualizer [from inet] ↗: Interface allows configuring different ~
 Source:
 networkNodeVisualizer[numNetworkNodeVisualizers]: &lt;default(&quot;NetworkNodeCanvasVisualizer&quot;)&gt; like INetworkNodeVisualizer {
     parameters:
-        @display(&quot;p=150,300,row,100&quot;);
+        @display(&quot;p=265,300,row,100&quot;);
 }" alt="networkNodeVisualizer[numNetworkNodeVisualizers] : like INetworkNodeVisualizer
 
 NetworkNodeCanvasVisualizer [from inet] ↗: Visualizes multiple network nodes on a 2D canvas.
@@ -129,8 +133,8 @@ INetworkNodeVisualizer [from inet] ↗: Interface allows configuring different ~
 Source:
 networkNodeVisualizer[numNetworkNodeVisualizers]: &lt;default(&quot;NetworkNodeCanvasVisualizer&quot;)&gt; like INetworkNodeVisualizer {
     parameters:
-        @display(&quot;p=150,300,row,100&quot;);
-}" coords="-33,320,338,385">
+        @display(&quot;p=265,300,row,100&quot;);
+}" coords="81,319,452,384">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.NetworkConnectionCanvasVisualizer.html" title="networkConnectionVisualizer[numNetworkConnectionVisualizers] : like INetworkConnectionVisualizer
 
 NetworkConnectionCanvasVisualizer [from inet] ↗: Visualizes multiple network connections on a 2D canvas.
@@ -140,7 +144,7 @@ INetworkConnectionVisualizer [from inet] ↗: Interface allows configuring diffe
 Source:
 networkConnectionVisualizer[numNetworkConnectionVisualizers]: &lt;default(&quot;NetworkConnectionCanvasVisualizer&quot;)&gt; like INetworkConnectionVisualizer {
     parameters:
-        @display(&quot;p=150,400,row,100&quot;);
+        @display(&quot;p=265,400,row,100&quot;);
 }" alt="networkConnectionVisualizer[numNetworkConnectionVisualizers] : like INetworkConnectionVisualizer
 
 NetworkConnectionCanvasVisualizer [from inet] ↗: Visualizes multiple network connections on a 2D canvas.
@@ -150,8 +154,8 @@ INetworkConnectionVisualizer [from inet] ↗: Interface allows configuring diffe
 Source:
 networkConnectionVisualizer[numNetworkConnectionVisualizers]: &lt;default(&quot;NetworkConnectionCanvasVisualizer&quot;)&gt; like INetworkConnectionVisualizer {
     parameters:
-        @display(&quot;p=150,400,row,100&quot;);
-}" coords="-74,420,379,485">
+        @display(&quot;p=265,400,row,100&quot;);
+}" coords="40,419,493,484">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.mobility.MobilityCanvasVisualizer.html" title="mobilityVisualizer[numMobilityVisualizers] : like IMobilityVisualizer
 
 MobilityCanvasVisualizer [from inet] ↗: Visualizes multiple mobilities on a 2D canvas.
@@ -161,7 +165,7 @@ IMobilityVisualizer [from inet] ↗: Interface allows configuring different ~IMo
 Source:
 mobilityVisualizer[numMobilityVisualizers]: &lt;default(&quot;MobilityCanvasVisualizer&quot;)&gt; like IMobilityVisualizer {
     parameters:
-        @display(&quot;p=150,500,row,100&quot;);
+        @display(&quot;p=265,500,row,100&quot;);
 }" alt="mobilityVisualizer[numMobilityVisualizers] : like IMobilityVisualizer
 
 MobilityCanvasVisualizer [from inet] ↗: Visualizes multiple mobilities on a 2D canvas.
@@ -171,8 +175,8 @@ IMobilityVisualizer [from inet] ↗: Interface allows configuring different ~IMo
 Source:
 mobilityVisualizer[numMobilityVisualizers]: &lt;default(&quot;MobilityCanvasVisualizer&quot;)&gt; like IMobilityVisualizer {
     parameters:
-        @display(&quot;p=150,500,row,100&quot;);
-}" coords="6,520,298,585">
+        @display(&quot;p=265,500,row,100&quot;);
+}" coords="120,519,412,584">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.StatisticCanvasVisualizer.html" title="statisticVisualizer[numStatisticVisualizers] : like IStatisticVisualizer
 
 StatisticCanvasVisualizer [from inet] ↗: Visualizes statistics on a 2D canvas.
@@ -182,7 +186,7 @@ IStatisticVisualizer [from inet] ↗: Interface allows configuring different ~IS
 Source:
 statisticVisualizer[numStatisticVisualizers]: &lt;default(&quot;StatisticCanvasVisualizer&quot;)&gt; like IStatisticVisualizer {
     parameters:
-        @display(&quot;p=150,600,row,100&quot;);
+        @display(&quot;p=265,600,row,100&quot;);
 }" alt="statisticVisualizer[numStatisticVisualizers] : like IStatisticVisualizer
 
 StatisticCanvasVisualizer [from inet] ↗: Visualizes statistics on a 2D canvas.
@@ -192,8 +196,8 @@ IStatisticVisualizer [from inet] ↗: Interface allows configuring different ~IS
 Source:
 statisticVisualizer[numStatisticVisualizers]: &lt;default(&quot;StatisticCanvasVisualizer&quot;)&gt; like IStatisticVisualizer {
     parameters:
-        @display(&quot;p=150,600,row,100&quot;);
-}" coords="9,620,295,685">
+        @display(&quot;p=265,600,row,100&quot;);
+}" coords="123,619,409,684">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.InfoCanvasVisualizer.html" title="infoVisualizer[numInfoVisualizers] : like IInfoVisualizer
 
 InfoCanvasVisualizer [from inet] ↗: Visualizes some information of a submodule for each network node on a 2D canvas.
@@ -203,7 +207,7 @@ IInfoVisualizer [from inet] ↗: Interface allows configuring different ~IInfoVi
 Source:
 infoVisualizer[numInfoVisualizers]: &lt;default(&quot;InfoCanvasVisualizer&quot;)&gt; like IInfoVisualizer {
     parameters:
-        @display(&quot;p=150,700,row,100&quot;);
+        @display(&quot;p=265,700,row,100&quot;);
 }" alt="infoVisualizer[numInfoVisualizers] : like IInfoVisualizer
 
 InfoCanvasVisualizer [from inet] ↗: Visualizes some information of a submodule for each network node on a 2D canvas.
@@ -213,8 +217,8 @@ IInfoVisualizer [from inet] ↗: Interface allows configuring different ~IInfoVi
 Source:
 infoVisualizer[numInfoVisualizers]: &lt;default(&quot;InfoCanvasVisualizer&quot;)&gt; like IInfoVisualizer {
     parameters:
-        @display(&quot;p=150,700,row,100&quot;);
-}" coords="34,720,270,785">
+        @display(&quot;p=265,700,row,100&quot;);
+}" coords="148,719,384,784">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.power.EnergyStorageCanvasVisualizer.html" title="energyStorageVisualizer[numEnergyStorageVisualizers] : like IEnergyStorageVisualizer
 
 EnergyStorageCanvasVisualizer [from inet] ↗: Visualizes `energyStorages` on a 2D canvas.
@@ -224,7 +228,7 @@ IEnergyStorageVisualizer [from inet] ↗: Interface allows configuring different
 Source:
 energyStorageVisualizer[numEnergyStorageVisualizers]: &lt;default(&quot;EnergyStorageCanvasVisualizer&quot;)&gt; like IEnergyStorageVisualizer {
     parameters:
-        @display(&quot;p=150,800,row,100&quot;);
+        @display(&quot;p=265,800,row,100&quot;);
 }" alt="energyStorageVisualizer[numEnergyStorageVisualizers] : like IEnergyStorageVisualizer
 
 EnergyStorageCanvasVisualizer [from inet] ↗: Visualizes `energyStorages` on a 2D canvas.
@@ -234,8 +238,8 @@ IEnergyStorageVisualizer [from inet] ↗: Interface allows configuring different
 Source:
 energyStorageVisualizer[numEnergyStorageVisualizers]: &lt;default(&quot;EnergyStorageCanvasVisualizer&quot;)&gt; like IEnergyStorageVisualizer {
     parameters:
-        @display(&quot;p=150,800,row,100&quot;);
-}" coords="-38,820,343,885">
+        @display(&quot;p=265,800,row,100&quot;);
+}" coords="76,819,457,884">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.MediumCanvasVisualizer.html" title="mediumVisualizer[numMediumVisualizers] : like IMediumVisualizer
 
 MediumCanvasVisualizer [from inet] ↗: Visualizes a medium on a 2D canvas.
@@ -245,7 +249,7 @@ IMediumVisualizer [from inet] ↗: Interface allows configuring different ~IMedi
 Source:
 mediumVisualizer[numMediumVisualizers]: &lt;default(&quot;MediumCanvasVisualizer&quot;)&gt; like IMediumVisualizer {
     parameters:
-        @display(&quot;p=150,900,row,100&quot;);
+        @display(&quot;p=265,900,row,100&quot;);
 }" alt="mediumVisualizer[numMediumVisualizers] : like IMediumVisualizer
 
 MediumCanvasVisualizer [from inet] ↗: Visualizes a medium on a 2D canvas.
@@ -255,8 +259,8 @@ IMediumVisualizer [from inet] ↗: Interface allows configuring different ~IMedi
 Source:
 mediumVisualizer[numMediumVisualizers]: &lt;default(&quot;MediumCanvasVisualizer&quot;)&gt; like IMediumVisualizer {
     parameters:
-        @display(&quot;p=150,900,row,100&quot;);
-}" coords="4,920,300,985">
+        @display(&quot;p=265,900,row,100&quot;);
+}" coords="118,919,414,984">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.TracingObstacleLossCanvasVisualizer.html" title="obstacleLossVisualizer[numObstacleLossVisualizers] : like ITracingObstacleLossVisualizer
 
 TracingObstacleLossCanvasVisualizer [from inet] ↗: Visualizes obstacle loss on a 2D canvas.
@@ -266,7 +270,7 @@ ITracingObstacleLossVisualizer [from inet] ↗: Interface allows configuring dif
 Source:
 obstacleLossVisualizer[numObstacleLossVisualizers]: &lt;default(&quot;TracingObstacleLossCanvasVisualizer&quot;)&gt; like ITracingObstacleLossVisualizer {
     parameters:
-        @display(&quot;p=150,1000,row,100&quot;);
+        @display(&quot;p=265,1000,row,100&quot;);
 }" alt="obstacleLossVisualizer[numObstacleLossVisualizers] : like ITracingObstacleLossVisualizer
 
 TracingObstacleLossCanvasVisualizer [from inet] ↗: Visualizes obstacle loss on a 2D canvas.
@@ -276,8 +280,8 @@ ITracingObstacleLossVisualizer [from inet] ↗: Interface allows configuring dif
 Source:
 obstacleLossVisualizer[numObstacleLossVisualizers]: &lt;default(&quot;TracingObstacleLossCanvasVisualizer&quot;)&gt; like ITracingObstacleLossVisualizer {
     parameters:
-        @display(&quot;p=150,1000,row,100&quot;);
-}" coords="-27,1020,332,1085">
+        @display(&quot;p=265,1000,row,100&quot;);
+}" coords="87,1019,446,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.PacketDropCanvasVisualizer.html" title="packetDropVisualizer[numPacketDropVisualizers] : like IPacketDropVisualizer
 
 PacketDropCanvasVisualizer [from inet] ↗: Visualizes packet drops on a 2D canvas.
@@ -287,7 +291,7 @@ IPacketDropVisualizer [from inet] ↗: Interface allows configuring different ~I
 Source:
 packetDropVisualizer[numPacketDropVisualizers]: &lt;default(&quot;PacketDropCanvasVisualizer&quot;)&gt; like IPacketDropVisualizer {
     parameters:
-        @display(&quot;p=150,1100,row,100&quot;);
+        @display(&quot;p=265,1100,row,100&quot;);
 }" alt="packetDropVisualizer[numPacketDropVisualizers] : like IPacketDropVisualizer
 
 PacketDropCanvasVisualizer [from inet] ↗: Visualizes packet drops on a 2D canvas.
@@ -297,8 +301,8 @@ IPacketDropVisualizer [from inet] ↗: Interface allows configuring different ~I
 Source:
 packetDropVisualizer[numPacketDropVisualizers]: &lt;default(&quot;PacketDropCanvasVisualizer&quot;)&gt; like IPacketDropVisualizer {
     parameters:
-        @display(&quot;p=150,1100,row,100&quot;);
-}" coords="-18,1120,323,1185">
+        @display(&quot;p=265,1100,row,100&quot;);
+}" coords="96,1119,437,1184">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.QueueCanvasVisualizer.html" title="queueVisualizer[numQueueVisualizers] : like IQueueVisualizer
 
 QueueCanvasVisualizer [from inet] ↗: Visualizes queues on a 2D canvas.
@@ -308,7 +312,7 @@ IQueueVisualizer [from inet] ↗: Interface allows configuring different ~IQueue
 Source:
 queueVisualizer[numQueueVisualizers]: &lt;default(&quot;QueueCanvasVisualizer&quot;)&gt; like IQueueVisualizer {
     parameters:
-        @display(&quot;p=450,100,row,100&quot;);
+        @display(&quot;p=765,100,row,100&quot;);
 }" alt="queueVisualizer[numQueueVisualizers] : like IQueueVisualizer
 
 QueueCanvasVisualizer [from inet] ↗: Visualizes queues on a 2D canvas.
@@ -318,8 +322,8 @@ IQueueVisualizer [from inet] ↗: Interface allows configuring different ~IQueue
 Source:
 queueVisualizer[numQueueVisualizers]: &lt;default(&quot;QueueCanvasVisualizer&quot;)&gt; like IQueueVisualizer {
     parameters:
-        @display(&quot;p=450,100,row,100&quot;);
-}" coords="318,120,587,185">
+        @display(&quot;p=765,100,row,100&quot;);
+}" coords="632,119,901,184">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.GateScheduleCanvasVisualizer.html" title="gateScheduleVisualizer[numGateScheduleVisualizers] : like IGateScheduleVisualizer
 
 GateScheduleCanvasVisualizer [from inet] ↗: Visualizes gates on a 2D canvas.
@@ -329,7 +333,7 @@ IGateScheduleVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 gateScheduleVisualizer[numGateScheduleVisualizers]: &lt;default(&quot;GateScheduleCanvasVisualizer&quot;)&gt; like IGateScheduleVisualizer {
     parameters:
-        @display(&quot;p=450,200,row,100&quot;);
+        @display(&quot;p=765,200,row,100&quot;);
 }" alt="gateScheduleVisualizer[numGateScheduleVisualizers] : like IGateScheduleVisualizer
 
 GateScheduleCanvasVisualizer [from inet] ↗: Visualizes gates on a 2D canvas.
@@ -339,8 +343,8 @@ IGateScheduleVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 gateScheduleVisualizer[numGateScheduleVisualizers]: &lt;default(&quot;GateScheduleCanvasVisualizer&quot;)&gt; like IGateScheduleVisualizer {
     parameters:
-        @display(&quot;p=450,200,row,100&quot;);
-}" coords="269,220,636,285">
+        @display(&quot;p=765,200,row,100&quot;);
+}" coords="583,219,950,284">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.RadioCanvasVisualizer.html" title="radioVisualizer[numRadioVisualizers] : like IRadioVisualizer
 
 RadioCanvasVisualizer [from inet] ↗: Visualizes radios on a 2D canvas.
@@ -350,7 +354,7 @@ IRadioVisualizer [from inet] ↗: Interface allows configuring different ~IRadio
 Source:
 radioVisualizer[numRadioVisualizers]: &lt;default(&quot;RadioCanvasVisualizer&quot;)&gt; like IRadioVisualizer {
     parameters:
-        @display(&quot;p=450,300,row,100&quot;);
+        @display(&quot;p=765,300,row,100&quot;);
 }" alt="radioVisualizer[numRadioVisualizers] : like IRadioVisualizer
 
 RadioCanvasVisualizer [from inet] ↗: Visualizes radios on a 2D canvas.
@@ -360,8 +364,8 @@ IRadioVisualizer [from inet] ↗: Interface allows configuring different ~IRadio
 Source:
 radioVisualizer[numRadioVisualizers]: &lt;default(&quot;RadioCanvasVisualizer&quot;)&gt; like IRadioVisualizer {
     parameters:
-        @display(&quot;p=450,300,row,100&quot;);
-}" coords="324,320,580,385">
+        @display(&quot;p=765,300,row,100&quot;);
+}" coords="638,319,894,384">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.PhysicalLinkCanvasVisualizer.html" title="physicalLinkVisualizer[numPhysicalLinkVisualizers] : like IPhysicalLinkVisualizer
 
 PhysicalLinkCanvasVisualizer [from inet] ↗: Visualizes physical layer links on a 2D canvas.
@@ -371,7 +375,7 @@ IPhysicalLinkVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 physicalLinkVisualizer[numPhysicalLinkVisualizers]: &lt;default(&quot;PhysicalLinkCanvasVisualizer&quot;)&gt; like IPhysicalLinkVisualizer {
     parameters:
-        @display(&quot;p=450,400,row,100&quot;);
+        @display(&quot;p=765,400,row,100&quot;);
 }" alt="physicalLinkVisualizer[numPhysicalLinkVisualizers] : like IPhysicalLinkVisualizer
 
 PhysicalLinkCanvasVisualizer [from inet] ↗: Visualizes physical layer links on a 2D canvas.
@@ -381,8 +385,8 @@ IPhysicalLinkVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 physicalLinkVisualizer[numPhysicalLinkVisualizers]: &lt;default(&quot;PhysicalLinkCanvasVisualizer&quot;)&gt; like IPhysicalLinkVisualizer {
     parameters:
-        @display(&quot;p=450,400,row,100&quot;);
-}" coords="278,420,627,485">
+        @display(&quot;p=765,400,row,100&quot;);
+}" coords="592,419,941,484">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.InterfaceTableCanvasVisualizer.html" title="interfaceTableVisualizer[numInterfaceTableVisualizers] : like IInterfaceTableVisualizer
 
 InterfaceTableCanvasVisualizer [from inet] ↗: Visualizes interface tables on a 2D canvas.
@@ -392,7 +396,7 @@ IInterfaceTableVisualizer [from inet] ↗: Interface allows configuring differen
 Source:
 interfaceTableVisualizer[numInterfaceTableVisualizers]: &lt;default(&quot;InterfaceTableCanvasVisualizer&quot;)&gt; like IInterfaceTableVisualizer {
     parameters:
-        @display(&quot;p=450,500,row,100&quot;);
+        @display(&quot;p=765,500,row,100&quot;);
 }" alt="interfaceTableVisualizer[numInterfaceTableVisualizers] : like IInterfaceTableVisualizer
 
 InterfaceTableCanvasVisualizer [from inet] ↗: Visualizes interface tables on a 2D canvas.
@@ -402,8 +406,8 @@ IInterfaceTableVisualizer [from inet] ↗: Interface allows configuring differen
 Source:
 interfaceTableVisualizer[numInterfaceTableVisualizers]: &lt;default(&quot;InterfaceTableCanvasVisualizer&quot;)&gt; like IInterfaceTableVisualizer {
     parameters:
-        @display(&quot;p=450,500,row,100&quot;);
-}" coords="265,520,639,585">
+        @display(&quot;p=765,500,row,100&quot;);
+}" coords="579,519,953,584">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.DataLinkCanvasVisualizer.html" title="dataLinkVisualizer[numDataLinkVisualizers] : like IDataLinkVisualizer
 
 DataLinkCanvasVisualizer [from inet] ↗: Visualizes data link layer links on a 2D canvas.
@@ -413,7 +417,7 @@ IDataLinkVisualizer [from inet] ↗: Interface allows configuring different ~IDa
 Source:
 dataLinkVisualizer[numDataLinkVisualizers]: &lt;default(&quot;DataLinkCanvasVisualizer&quot;)&gt; like IDataLinkVisualizer {
     parameters:
-        @display(&quot;p=450,600,row,100&quot;);
+        @display(&quot;p=765,600,row,100&quot;);
 }" alt="dataLinkVisualizer[numDataLinkVisualizers] : like IDataLinkVisualizer
 
 DataLinkCanvasVisualizer [from inet] ↗: Visualizes data link layer links on a 2D canvas.
@@ -423,8 +427,8 @@ IDataLinkVisualizer [from inet] ↗: Interface allows configuring different ~IDa
 Source:
 dataLinkVisualizer[numDataLinkVisualizers]: &lt;default(&quot;DataLinkCanvasVisualizer&quot;)&gt; like IDataLinkVisualizer {
     parameters:
-        @display(&quot;p=450,600,row,100&quot;);
-}" coords="302,620,603,685">
+        @display(&quot;p=765,600,row,100&quot;);
+}" coords="616,619,917,684">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.LinkBreakCanvasVisualizer.html" title="linkBreakVisualizer[numLinkBreakVisualizers] : like ILinkBreakVisualizer
 
 LinkBreakCanvasVisualizer [from inet] ↗: Visualizes link breaks on a 2D canvas.
@@ -434,7 +438,7 @@ ILinkBreakVisualizer [from inet] ↗: Interface allows configuring different ~IL
 Source:
 linkBreakVisualizer[numLinkBreakVisualizers]: &lt;default(&quot;LinkBreakCanvasVisualizer&quot;)&gt; like ILinkBreakVisualizer {
     parameters:
-        @display(&quot;p=450,700,row,100&quot;);
+        @display(&quot;p=765,700,row,100&quot;);
 }" alt="linkBreakVisualizer[numLinkBreakVisualizers] : like ILinkBreakVisualizer
 
 LinkBreakCanvasVisualizer [from inet] ↗: Visualizes link breaks on a 2D canvas.
@@ -444,8 +448,8 @@ ILinkBreakVisualizer [from inet] ↗: Interface allows configuring different ~IL
 Source:
 linkBreakVisualizer[numLinkBreakVisualizers]: &lt;default(&quot;LinkBreakCanvasVisualizer&quot;)&gt; like ILinkBreakVisualizer {
     parameters:
-        @display(&quot;p=450,700,row,100&quot;);
-}" coords="295,720,610,785">
+        @display(&quot;p=765,700,row,100&quot;);
+}" coords="609,719,924,784">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.Ieee80211CanvasVisualizer.html" title="ieee80211Visualizer[numIeee80211Visualizers] : like IIeee80211Visualizer
 
 Ieee80211CanvasVisualizer [from inet] ↗: Visualizes IEEE 802.11 associations on a 2D canvas.
@@ -455,7 +459,7 @@ IIeee80211Visualizer [from inet] ↗: Interface allows configuring different ~II
 Source:
 ieee80211Visualizer[numIeee80211Visualizers]: &lt;default(&quot;Ieee80211CanvasVisualizer&quot;)&gt; like IIeee80211Visualizer {
     parameters:
-        @display(&quot;p=450,800,row,25,row,100&quot;);
+        @display(&quot;p=765,800,row,25,row,100&quot;);
 }" alt="ieee80211Visualizer[numIeee80211Visualizers] : like IIeee80211Visualizer
 
 Ieee80211CanvasVisualizer [from inet] ↗: Visualizes IEEE 802.11 associations on a 2D canvas.
@@ -465,8 +469,8 @@ IIeee80211Visualizer [from inet] ↗: Interface allows configuring different ~II
 Source:
 ieee80211Visualizer[numIeee80211Visualizers]: &lt;default(&quot;Ieee80211CanvasVisualizer&quot;)&gt; like IIeee80211Visualizer {
     parameters:
-        @display(&quot;p=450,800,row,25,row,100&quot;);
-}" coords="293,820,611,885">
+        @display(&quot;p=765,800,row,25,row,100&quot;);
+}" coords="607,819,925,884">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.networklayer.NetworkRouteCanvasVisualizer.html" title="networkRouteVisualizer[numNetworkRouteVisualizers] : like INetworkRouteVisualizer
 
 NetworkRouteCanvasVisualizer [from inet] ↗: Visualizes network routes on a 2D canvas.
@@ -476,7 +480,7 @@ INetworkRouteVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 networkRouteVisualizer[numNetworkRouteVisualizers]: &lt;default(&quot;NetworkRouteCanvasVisualizer&quot;)&gt; like INetworkRouteVisualizer {
     parameters:
-        @display(&quot;p=450,900,row,100&quot;);
+        @display(&quot;p=765,900,row,100&quot;);
 }" alt="networkRouteVisualizer[numNetworkRouteVisualizers] : like INetworkRouteVisualizer
 
 NetworkRouteCanvasVisualizer [from inet] ↗: Visualizes network routes on a 2D canvas.
@@ -486,8 +490,8 @@ INetworkRouteVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 networkRouteVisualizer[numNetworkRouteVisualizers]: &lt;default(&quot;NetworkRouteCanvasVisualizer&quot;)&gt; like INetworkRouteVisualizer {
     parameters:
-        @display(&quot;p=450,900,row,100&quot;);
-}" coords="264,920,641,985">
+        @display(&quot;p=765,900,row,100&quot;);
+}" coords="578,919,955,984">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.networklayer.RoutingTableCanvasVisualizer.html" title="routingTableVisualizer[numRoutingTableVisualizers] : like IRoutingTableVisualizer
 
 RoutingTableCanvasVisualizer [from inet] ↗: Visualizes routes in the routing tables on a 2D canvas.
@@ -497,7 +501,7 @@ IRoutingTableVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 routingTableVisualizer[numRoutingTableVisualizers]: &lt;default(&quot;RoutingTableCanvasVisualizer&quot;)&gt; like IRoutingTableVisualizer {
     parameters:
-        @display(&quot;p=450,1000,row,100&quot;);
+        @display(&quot;p=765,1000,row,100&quot;);
 }" alt="routingTableVisualizer[numRoutingTableVisualizers] : like IRoutingTableVisualizer
 
 RoutingTableCanvasVisualizer [from inet] ↗: Visualizes routes in the routing tables on a 2D canvas.
@@ -507,8 +511,8 @@ IRoutingTableVisualizer [from inet] ↗: Interface allows configuring different 
 Source:
 routingTableVisualizer[numRoutingTableVisualizers]: &lt;default(&quot;RoutingTableCanvasVisualizer&quot;)&gt; like IRoutingTableVisualizer {
     parameters:
-        @display(&quot;p=450,1000,row,100&quot;);
-}" coords="273,1020,631,1085">
+        @display(&quot;p=765,1000,row,100&quot;);
+}" coords="587,1019,945,1084">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.transportlayer.TransportRouteCanvasVisualizer.html" title="transportRouteVisualizer[numTransportRouteVisualizers] : like ITransportRouteVisualizer
 
 TransportRouteCanvasVisualizer [from inet] ↗: Visualizes transport layer routes on a 2D canvas.
@@ -518,7 +522,7 @@ ITransportRouteVisualizer [from inet] ↗: Interface allows configuring differen
 Source:
 transportRouteVisualizer[numTransportRouteVisualizers]: &lt;default(&quot;TransportRouteCanvasVisualizer&quot;)&gt; like ITransportRouteVisualizer {
     parameters:
-        @display(&quot;p=450,1100,row,100&quot;);
+        @display(&quot;p=765,1100,row,100&quot;);
 }" alt="transportRouteVisualizer[numTransportRouteVisualizers] : like ITransportRouteVisualizer
 
 TransportRouteCanvasVisualizer [from inet] ↗: Visualizes transport layer routes on a 2D canvas.
@@ -528,8 +532,8 @@ ITransportRouteVisualizer [from inet] ↗: Interface allows configuring differen
 Source:
 transportRouteVisualizer[numTransportRouteVisualizers]: &lt;default(&quot;TransportRouteCanvasVisualizer&quot;)&gt; like ITransportRouteVisualizer {
     parameters:
-        @display(&quot;p=450,1100,row,100&quot;);
-}" coords="257,1120,648,1185">
+        @display(&quot;p=765,1100,row,100&quot;);
+}" coords="571,1119,962,1184">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.transportlayer.TransportConnectionCanvasVisualizer.html" title="transportConnectionVisualizer[numTransportConnectionVisualizers] : like ITransportConnectionVisualizer
 
 TransportConnectionCanvasVisualizer [from inet] ↗: Visualizes transport layer connections on a 2D canvas.
@@ -539,7 +543,7 @@ ITransportConnectionVisualizer [from inet] ↗: Interface allows configuring dif
 Source:
 transportConnectionVisualizer[numTransportConnectionVisualizers]: &lt;default(&quot;TransportConnectionCanvasVisualizer&quot;)&gt; like ITransportConnectionVisualizer {
     parameters:
-        @display(&quot;p=450,1200,row,100&quot;);
+        @display(&quot;p=765,1200,row,100&quot;);
 }" alt="transportConnectionVisualizer[numTransportConnectionVisualizers] : like ITransportConnectionVisualizer
 
 TransportConnectionCanvasVisualizer [from inet] ↗: Visualizes transport layer connections on a 2D canvas.
@@ -549,8 +553,8 @@ ITransportConnectionVisualizer [from inet] ↗: Interface allows configuring dif
 Source:
 transportConnectionVisualizer[numTransportConnectionVisualizers]: &lt;default(&quot;TransportConnectionCanvasVisualizer&quot;)&gt; like ITransportConnectionVisualizer {
     parameters:
-        @display(&quot;p=450,1200,row,100&quot;);
-}" coords="219,1220,686,1285">
+        @display(&quot;p=765,1200,row,100&quot;);
+}" coords="533,1219,1000,1284">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.configurator.FailureProtectionConfigurationCanvasVisualizer.html" title="failureProtectionConfigurationVisualizer[numFailureProtectionConfigurationVisualizers] : like IFailureProtectionConfigurationVisualizer
 
 FailureProtectionConfigurationCanvasVisualizer [from inet] ↗
@@ -560,7 +564,7 @@ IFailureProtectionConfigurationVisualizer [from inet] ↗: Interface allows conf
 Source:
 failureProtectionConfigurationVisualizer[numFailureProtectionConfigurationVisualizers]: &lt;default(&quot;FailureProtectionConfigurationCanvasVisualizer&quot;)&gt; like IFailureProtectionConfigurationVisualizer {
     parameters:
-        @display(&quot;p=750,100&quot;);
+        @display(&quot;p=1330,100&quot;);
 }" alt="failureProtectionConfigurationVisualizer[numFailureProtectionConfigurationVisualizers] : like IFailureProtectionConfigurationVisualizer
 
 FailureProtectionConfigurationCanvasVisualizer [from inet] ↗
@@ -570,8 +574,8 @@ IFailureProtectionConfigurationVisualizer [from inet] ↗: Interface allows conf
 Source:
 failureProtectionConfigurationVisualizer[numFailureProtectionConfigurationVisualizers]: &lt;default(&quot;FailureProtectionConfigurationCanvasVisualizer&quot;)&gt; like IFailureProtectionConfigurationVisualizer {
     parameters:
-        @display(&quot;p=750,100&quot;);
-}" coords="450,120,1054,185">
+        @display(&quot;p=1330,100&quot;);
+}" coords="1029,119,1633,184">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.configurator.StreamRedundancyConfigurationCanvasVisualizer.html" title="streamRedundancyConfigurationVisualizer[numStreamRedundancyConfigurationVisualizers] : like IStreamRedundancyConfigurationVisualizer
 
 StreamRedundancyConfigurationCanvasVisualizer [from inet] ↗: Visualizes stream redundancy configurations on a canvas by displaying polyline arrows representing...
@@ -581,7 +585,7 @@ IStreamRedundancyConfigurationVisualizer [from inet] ↗: Interface allows confi
 Source:
 streamRedundancyConfigurationVisualizer[numStreamRedundancyConfigurationVisualizers]: &lt;default(&quot;StreamRedundancyConfigurationCanvasVisualizer&quot;)&gt; like IStreamRedundancyConfigurationVisualizer {
     parameters:
-        @display(&quot;p=750,200&quot;);
+        @display(&quot;p=1330,200&quot;);
 }" alt="streamRedundancyConfigurationVisualizer[numStreamRedundancyConfigurationVisualizers] : like IStreamRedundancyConfigurationVisualizer
 
 StreamRedundancyConfigurationCanvasVisualizer [from inet] ↗: Visualizes stream redundancy configurations on a canvas by displaying polyline arrows representing...
@@ -591,8 +595,8 @@ IStreamRedundancyConfigurationVisualizer [from inet] ↗: Interface allows confi
 Source:
 streamRedundancyConfigurationVisualizer[numStreamRedundancyConfigurationVisualizers]: &lt;default(&quot;StreamRedundancyConfigurationCanvasVisualizer&quot;)&gt; like IStreamRedundancyConfigurationVisualizer {
     parameters:
-        @display(&quot;p=750,200&quot;);
-}" coords="434,220,1070,285">
+        @display(&quot;p=1330,200&quot;);
+}" coords="1013,219,1649,284">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.ChannelCanvasVisualizer.html" title="channelVisualizer[numChannelVisualizers] : like IChannelVisualizer
 
 ChannelCanvasVisualizer [from inet] ↗
@@ -602,7 +606,7 @@ IChannelVisualizer [from inet] ↗
 Source:
 channelVisualizer[numChannelVisualizers]: &lt;default(&quot;ChannelCanvasVisualizer&quot;)&gt; like IChannelVisualizer {
     parameters:
-        @display(&quot;p=750,300&quot;);
+        @display(&quot;p=1330,300&quot;);
 }" alt="channelVisualizer[numChannelVisualizers] : like IChannelVisualizer
 
 ChannelCanvasVisualizer [from inet] ↗
@@ -612,8 +616,8 @@ IChannelVisualizer [from inet] ↗
 Source:
 channelVisualizer[numChannelVisualizers]: &lt;default(&quot;ChannelCanvasVisualizer&quot;)&gt; like IChannelVisualizer {
     parameters:
-        @display(&quot;p=750,300&quot;);
-}" coords="607,320,898,385">
+        @display(&quot;p=1330,300&quot;);
+}" coords="1186,319,1477,384">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.GeoMapCanvasVisualizer.html" title="geoMapVisualizer[numGeoMapVisualizers] : like IGeoMapVisualizer
 
 GeoMapCanvasVisualizer [from inet] ↗: Draws a 2D world map on the OMNeT++ canvas: a background map image stretched to the map area and...
@@ -623,7 +627,7 @@ IGeoMapVisualizer [from inet] ↗: Interface allows configuring different ~IGeoM
 Source:
 geoMapVisualizer[numGeoMapVisualizers]: &lt;default(&quot;GeoMapCanvasVisualizer&quot;)&gt; like IGeoMapVisualizer {
     parameters:
-        @display(&quot;p=750,400&quot;);
+        @display(&quot;p=1330,400&quot;);
 }" alt="geoMapVisualizer[numGeoMapVisualizers] : like IGeoMapVisualizer
 
 GeoMapCanvasVisualizer [from inet] ↗: Draws a 2D world map on the OMNeT++ canvas: a background map image stretched to the map area and...
@@ -633,8 +637,8 @@ IGeoMapVisualizer [from inet] ↗: Interface allows configuring different ~IGeoM
 Source:
 geoMapVisualizer[numGeoMapVisualizers]: &lt;default(&quot;GeoMapCanvasVisualizer&quot;)&gt; like IGeoMapVisualizer {
     parameters:
-        @display(&quot;p=750,400&quot;);
-}" coords="605,420,900,485">
+        @display(&quot;p=1330,400&quot;);
+}" coords="1184,419,1479,484">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.GeoSkyViewCanvasVisualizer.html" title="geoSkyViewVisualizer[numGeoSkyViewVisualizers] : like IGeoSkyViewVisualizer
 
 GeoSkyViewCanvasVisualizer [from inet] ↗: Draws an azimuth/elevation "sky view" polar plot next to each observer node (typically a ground...
@@ -644,7 +648,7 @@ IGeoSkyViewVisualizer [from inet] ↗: Interface allows configuring different ~I
 Source:
 geoSkyViewVisualizer[numGeoSkyViewVisualizers]: &lt;default(&quot;GeoSkyViewCanvasVisualizer&quot;)&gt; like IGeoSkyViewVisualizer {
     parameters:
-        @display(&quot;p=750,500&quot;);
+        @display(&quot;p=1330,500&quot;);
 }" alt="geoSkyViewVisualizer[numGeoSkyViewVisualizers] : like IGeoSkyViewVisualizer
 
 GeoSkyViewCanvasVisualizer [from inet] ↗: Draws an azimuth/elevation "sky view" polar plot next to each observer node (typically a ground...
@@ -654,8 +658,8 @@ IGeoSkyViewVisualizer [from inet] ↗: Interface allows configuring different ~I
 Source:
 geoSkyViewVisualizer[numGeoSkyViewVisualizers]: &lt;default(&quot;GeoSkyViewCanvasVisualizer&quot;)&gt; like IGeoSkyViewVisualizer {
     parameters:
-        @display(&quot;p=750,500&quot;);
-}" coords="579,520,926,585">
+        @display(&quot;p=1330,500&quot;);
+}" coords="1158,519,1505,584">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.GeoHorizonCanvasVisualizer.html" title="geoHorizonVisualizer[numGeoHorizonVisualizers] : like IGeoHorizonVisualizer
 
 GeoHorizonCanvasVisualizer [from inet] ↗: Draws the satellite visibility footprint of the tracked nodes on top of an equirectangular map (e.g.
@@ -676,45 +680,49 @@ Source:
 geoHorizonVisualizer[numGeoHorizonVisualizers]: &lt;default(&quot;GeoHorizonCanvasVisualizer&quot;)&gt; like IGeoHorizonVisualizer {
     parameters:
         // pair each horizon overlay with the map of the same index; the scalar default
-        // &quot;^.geoMapVisualizer&quot; would not resolve against this vector submod..." coords="580,620,925,685">
+        // &quot;^.geoMapVisualizer&quot; would not resolve against this vector submod..." coords="1159,619,1504,684">
 <area shape="rect" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" title="packetExchangeVisualizer[numPacketExchangeVisualizers] : like IPacketExchangeVisualizer
 
 PacketExchangeCanvasVisualizer: A ring marks the latest start.
 
+IPacketExchangeVisualizer: Interface for displays that connect a sending module to the modules that received its packet.
+
 Source:
 packetExchangeVisualizer[numPacketExchangeVisualizers]: &lt;default(&quot;PacketExchangeCanvasVisualizer&quot;)&gt; like IPacketExchangeVisualizer {
     parameters:
-        @display(&quot;p=750,700,row,100&quot;);
+        @display(&quot;p=1330,700,row,260&quot;);
 }" alt="packetExchangeVisualizer[numPacketExchangeVisualizers] : like IPacketExchangeVisualizer
 
 PacketExchangeCanvasVisualizer: A ring marks the latest start.
 
+IPacketExchangeVisualizer: Interface for displays that connect a sending module to the modules that received its packet.
+
 Source:
 packetExchangeVisualizer[numPacketExchangeVisualizers]: &lt;default(&quot;PacketExchangeCanvasVisualizer&quot;)&gt; like IPacketExchangeVisualizer {
     parameters:
-        @display(&quot;p=750,700,row,100&quot;);
-}" coords="552,720,953,785">
+        @display(&quot;p=1330,700,row,260&quot;);
+}" coords="1131,719,1532,784">
 <area shape="rect" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html" title="automotiveBusVisualizer[numAutomotiveBusVisualizers] : like IAutomotiveBusVisualizer
 
-AutomotiveBusCanvasVisualizer: Passive display of bus events emitted by the selected part of the network.
+AutomotiveBusCanvasVisualizer: Displays activity on a CAN, LIN or FlexRay bus in Qtenv.
 
 IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
 
 Source:
 automotiveBusVisualizer[numAutomotiveBusVisualizers]: &lt;default(&quot;AutomotiveBusCanvasVisualizer&quot;)&gt; like IAutomotiveBusVisualizer {
     parameters:
-        @display(&quot;p=750,800,row,100&quot;);
+        @display(&quot;p=1330,800,row,260&quot;);
 }" alt="automotiveBusVisualizer[numAutomotiveBusVisualizers] : like IAutomotiveBusVisualizer
 
-AutomotiveBusCanvasVisualizer: Passive display of bus events emitted by the selected part of the network.
+AutomotiveBusCanvasVisualizer: Displays activity on a CAN, LIN or FlexRay bus in Qtenv.
 
 IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
 
 Source:
 automotiveBusVisualizer[numAutomotiveBusVisualizers]: &lt;default(&quot;AutomotiveBusCanvasVisualizer&quot;)&gt; like IAutomotiveBusVisualizer {
     parameters:
-        @display(&quot;p=750,800,row,100&quot;);
-}" coords="557,820,947,885">
+        @display(&quot;p=1330,800,row,260&quot;);
+}" coords="1136,819,1526,884">
 <area shape="rect" href="rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer.html" title="automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers] : like IAutomotiveEventChainVisualizer
 
 AutomotiveEventChainCanvasVisualizer: Tracks the latest multi-event brake command on a domain-controller path.
@@ -724,7 +732,7 @@ IAutomotiveEventChainVisualizer: Visualizes observations from an automotive warn
 Source:
 automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers]: &lt;default(&quot;AutomotiveEventChainCanvasVisualizer&quot;)&gt; like IAutomotiveEventChainVisualizer {
     parameters:
-        @display(&quot;p=750,900,row,100&quot;);
+        @display(&quot;p=1330,900,row,260&quot;);
 }" alt="automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers] : like IAutomotiveEventChainVisualizer
 
 AutomotiveEventChainCanvasVisualizer: Tracks the latest multi-event brake command on a domain-controller path.
@@ -734,23 +742,23 @@ IAutomotiveEventChainVisualizer: Visualizes observations from an automotive warn
 Source:
 automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers]: &lt;default(&quot;AutomotiveEventChainCanvasVisualizer&quot;)&gt; like IAutomotiveEventChainVisualizer {
     parameters:
-        @display(&quot;p=750,900,row,100&quot;);
-}" coords="507,920,997,985">
+        @display(&quot;p=1330,900,row,260&quot;);
+}" coords="1086,919,1576,984">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-usage.png" width="683" height="114" usemap="#rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-usage"/>
+<img src="../_static/ned/rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-usage.png" width="683" height="114" usemap="#rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-usage"/>
 <map id="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-usage" name="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-usage">
-<area shape="rect" id="node1" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html" target="_parent" title="Compound Module AutomotiveIntegratedMultiCanvasVisualizer" alt="" coords="162,6,471,33"/>
+<area shape="rect" id="node1" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html" target="_parent" title="Compound Module AutomotiveIntegratedMultiCanvasVisualizer" alt="" coords="184,6,494,33"/>
 <area shape="rect" id="node2" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" target="_parent" title="Module Interface IAutomotiveBusVisualizer" alt="" coords="6,81,195,109"/>
-<area shape="rect" id="node3" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="219,81,413,109"/>
-<area shape="rect" id="node4" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html" target="_parent" title="Module Interface IAutomotiveEventChainVisualizer" alt="" coords="438,81,677,109"/>
+<area shape="rect" id="node3" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html" target="_parent" title="Module Interface IAutomotiveEventChainVisualizer" alt="" coords="219,81,459,109"/>
+<area shape="rect" id="node4" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="483,81,677,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-inheritance.png" width="320" height="114" usemap="#rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-inheritance"/>
+<img src="../_static/ned/rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-inheritance.png" width="320" height="114" usemap="#rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-inheritance"/>
 <map id="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-inheritance" name="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer-inheritance">
 <area shape="rect" id="node1" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html" target="_parent" title="Compound Module AutomotiveIntegratedMultiCanvasVisualizer" alt="" coords="6,81,315,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.integrated.IntegratedMultiCanvasVisualizer.html" target="_parent" title="Compound Module IntegratedMultiCanvasVisualizer [from inet] ↗" alt="" coords="44,6,277,33"/>
@@ -985,7 +993,7 @@ shared canvas projection, and GeoSkyView/GeoHorizon require a coordinate system 
    </tr>
    <tr>
       <td>display</td>
-      <td>i=block/app</td>
+      <td>bgb=,,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -1378,36 +1386,44 @@ shared canvas projection, and GeoSkyView/GeoHorizon require a coordinate system 
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
-<span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">AutomotiveIntegratedMultiCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IntegratedMultiCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Combines several automotive displays on the INET canvas. For example,
+// set `numAutomotiveBusVisualizers` to two and select a different bus
+// and module filter on each instance to follow a gateway transfer.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~AutomotiveIntegratedCanvasVisualizer, ~AutomotiveBusCanvasVisualizer
+//
+</span><span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">AutomotiveIntegratedMultiCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IntegratedMultiCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">numPacketExchangeVisualizers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">numAutomotiveBusVisualizers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">numAutomotiveEventChainVisualizers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=,,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">packetExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numPacketExchangeVisualizers</span><span style="color: #1a1a1a; font-style: italic; ">]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;PacketExchangeCanvasVisualizer&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,700,row,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1330,700,row,260&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">automotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numAutomotiveBusVisualizers</span><span style="color: #1a1a1a; font-style: italic; ">]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;AutomotiveBusCanvasVisualizer&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,800,row,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1330,800,row,260&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">automotiveEventChainVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numAutomotiveEventChainVisualizers</span><span style="color: #1a1a1a; font-style: italic; ">]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;AutomotiveEventChainCanvasVisualizer&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveEventChainVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,900,row,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=1330,900,row,260&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="src-rodas-visualizer-canvas-integrated-AutomotiveIntegratedMultiCanvasVisualizer.ned.html">src/rodas/visualizer/canvas/integrated/AutomotiveIntegratedMultiCanvasVisualizer.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

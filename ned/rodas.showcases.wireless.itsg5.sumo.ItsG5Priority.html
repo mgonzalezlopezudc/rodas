@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Priority</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -69,7 +69,7 @@
 
 <p>Two signals share an emergency corridor. Ordinary vehicles cross it at
 right angles and follow SUMO's regular traffic-light model.</p>
-<img src="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-type.png" width="585" height="543" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-type.png" width="585" height="543" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" title="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -81,7 +81,7 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 0deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
-    @display(&quot;p=77,94;is=vs&quot;);
+    @display(&quot;p=115,96;is=vs&quot;);
 }" alt="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -93,8 +93,8 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 0deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
-    @display(&quot;p=77,94;is=vs&quot;);
-}" coords="-6,97,117,138">
+    @display(&quot;p=115,96;is=vs&quot;);
+}" coords="21,99,144,140">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -102,7 +102,7 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=215,94;is=vs&quot;);
+    @display(&quot;p=315,96;is=vs&quot;);
 }" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -110,59 +110,59 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=215,94;is=vs&quot;);
-}" coords="106,98,199,137">
+    @display(&quot;p=315,96;is=vs&quot;);
+}" coords="176,100,269,139">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=352,94;is=vs&quot;);
+    @display(&quot;p=515,96;is=vs&quot;);
 }" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
 sumoManager: SumoScenarioManager {
-    @display(&quot;p=352,94;is=vs&quot;);
-}" coords="198,97,298,138">
+    @display(&quot;p=515,96;is=vs&quot;);
+}" coords="312,99,412,140">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
     hostType = default(&quot;rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle&quot;);
-    @display(&quot;p=485,94;is=vs&quot;);
+    @display(&quot;p=715,96;is=vs&quot;);
 }" alt="nodeManager : SumoNodeManager
 
-Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+Adds and removes network hosts as road users enter and leave SUMO.
 
 Source:
 nodeManager: SumoNodeManager {
     hostType = default(&quot;rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle&quot;);
-    @display(&quot;p=485,94;is=vs&quot;);
-}" coords="293,97,389,138">
+    @display(&quot;p=715,96;is=vs&quot;);
+}" coords="454,99,550,140">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="roadside : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 roadside: ItsStation {
     stationId = 100;
     roadsideUnit = true;
-    @display(&quot;i=automotive/realistic/roadside;is=s&quot;);
+    @display(&quot;p=415,300;i=automotive/realistic/roadside;is=s&quot;);
 }" alt="roadside : ItsStation
 
-Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+Models an ITS-G5 station on one radio channel.
 
 Source:
 roadside: ItsStation {
     stationId = 100;
     roadsideUnit = true;
-    @display(&quot;i=automotive/realistic/roadside;is=s&quot;);
-}" coords="240,292,300,343">
+    @display(&quot;p=415,300;i=automotive/realistic/roadside;is=s&quot;);
+}" coords="262,235,322,290">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -171,7 +171,7 @@ Visualizes the scene on a 2D canvas.
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
     animationSpeed = default(0.25);
-    @display(&quot;p=618,94;is=vs&quot;);
+    @display(&quot;p=210,170;is=vs&quot;);
 }" alt="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -180,8 +180,8 @@ Visualizes the scene on a 2D canvas.
 Source:
 sceneVisualizer: SceneCanvasVisualizer {
     animationSpeed = default(0.25);
-    @display(&quot;p=618,94;is=vs&quot;);
-}" coords="382,97,487,138">
+    @display(&quot;p=210,170;is=vs&quot;);
+}" coords="97,151,202,192">
 <area shape="rect" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" title="exchangeVisualizer : ItsPacketExchangeCanvasVisualizer
 
 Facilities-layer deliveries.
@@ -189,7 +189,7 @@ Facilities-layer deliveries.
 Source:
 exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualizer {
     panelPosition = default(&quot;220 380&quot;);
-    @display(&quot;p=415,150;is=vs&quot;);
+    @display(&quot;p=415,170;is=vs&quot;);
 }" alt="exchangeVisualizer : ItsPacketExchangeCanvasVisualizer
 
 Facilities-layer deliveries.
@@ -197,8 +197,8 @@ Facilities-layer deliveries.
 Source:
 exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualizer {
     panelPosition = default(&quot;220 380&quot;);
-    @display(&quot;p=415,150;is=vs&quot;);
-}" coords="227,137,358,178">
+    @display(&quot;p=415,170;is=vs&quot;);
+}" coords="227,151,358,192">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
@@ -206,7 +206,7 @@ Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
     displayRoadSurfaces = default(true);
-    @display(&quot;p=752,94;is=vs&quot;);
+    @display(&quot;p=620,170;is=vs&quot;);
 }" alt="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
@@ -214,8 +214,8 @@ Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
     displayRoadSurfaces = default(true);
-    @display(&quot;p=752,94;is=vs&quot;);
-}" coords="479,97,577,138">
+    @display(&quot;p=620,170;is=vs&quot;);
+}" coords="387,151,485,192">
 <area shape="rect" href="rodas.applications.its.sumo.CorridorPriorityApp.html" title="priority : CorridorPriorityApp
 
 Roadside emergency priority for one eastbound run on a straight corridor.
@@ -227,7 +227,7 @@ priority: CorridorPriorityApp if priorityEnabled {
     firstStopLineX = 94.4m;
     spacing = 60m;
     roadY = 100m;
-    @display(&quot;p=70,170;is=vs&quot;);
+    @display(&quot;p=65,170;is=vs&quot;);
 }" alt="priority : CorridorPriorityApp
 
 Roadside emergency priority for one eastbound run on a straight corridor.
@@ -239,37 +239,37 @@ priority: CorridorPriorityApp if priorityEnabled {
     firstStopLineX = 94.4m;
     spacing = 60m;
     roadY = 100m;
-    @display(&quot;p=70,170;is=vs&quot;);
-}" coords="26,151,76,192">
+    @display(&quot;p=65,170;is=vs&quot;);
+}" coords="22,151,72,192">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" title="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=751,170;is=vs&quot;);
+    @display(&quot;p=745,245;is=vs&quot;);
 }" alt="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
-Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+Shows which movements a traffic signal permits in the current SUMO step.
 
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
-    @display(&quot;p=751,170;is=vs&quot;);
-}" coords="479,151,576,192">
+    @display(&quot;p=745,245;is=vs&quot;);
+}" coords="475,203,572,244">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-usage.png" width="422" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-usage.png" width="422" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-usage"/>
 <map id="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-usage" name="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority.html" target="_parent" title="Network ItsG5Priority" alt="" coords="183,6,285,33"/>
-<area shape="rect" id="node2" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightCanvasVisualizer" alt="" coords="6,81,247,109"/>
-<area shape="rect" id="node3" href="rodas.applications.its.sumo.CorridorPriorityApp.html" target="_parent" title="Simple Module CorridorPriorityApp" alt="" coords="271,81,416,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority.html" target="_parent" title="Network ItsG5Priority" alt="" coords="135,6,237,33"/>
+<area shape="rect" id="node2" href="rodas.applications.its.sumo.CorridorPriorityApp.html" target="_parent" title="Simple Module CorridorPriorityApp" alt="" coords="6,81,151,109"/>
+<area shape="rect" id="node3" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightCanvasVisualizer" alt="" coords="175,81,416,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-inheritance.png" width="113" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-inheritance"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-inheritance.png" width="113" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-inheritance"/>
 <map id="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-inheritance" name="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority-inheritance">
 <area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority.html" target="_parent" title="Network ItsG5Priority" alt="" coords="6,81,108,109"/>
 <area shape="rect" id="node2" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="11,6,103,33"/>
@@ -379,7 +379,7 @@ Unresolved types are missing from the diagram.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -2045,22 +2045,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; ">firstStopLineX</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">94</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">4</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">spacing</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">60</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">roadY</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=70,170;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=65,170;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">lightVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoTrafficLightCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=751,170;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=745,245;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="showcases-wireless-itsg5-sumo-ItsG5Priority.ned.html">showcases/wireless/itsg5/sumo/ItsG5Priority.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

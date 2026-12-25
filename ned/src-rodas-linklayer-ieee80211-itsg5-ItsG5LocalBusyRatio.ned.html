@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5LocalBusyRatio.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,8 @@
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">ItsG5LocalBusyRatio</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.</p>
+<p>Measures the fraction of each 100 ms window occupied by qualifying incoming
+signals for ITS-G5 profile 1 (ETSI EN 303 797).</p>
 </td>
    </tr>
 </table>
@@ -87,13 +88,16 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.
+// Measures the fraction of each 100 ms window occupied by qualifying incoming
+// signals for ITS-G5 profile 1 (ETSI EN 303 797).
 //
-// Implements ETSI EN 303 797 profile 1 channel sensing over periodic 100 ms windows
-// by tracking incoming IEEE 802.11 signals on the configured 10 MHz channel whose
-// received power exceeds the -85 dBm threshold. The connected scalar radio medium
-// must deliver signal arrival events regardless of destination address, reception
-// outcome, or local radio mode. Emits `NaN` when the radio is off or asleep.
+// An IEEE 802.11 signal on the configured 10 MHz channel counts if its received
+// power exceeds -85 dBm. Overlapping signals count only once. Even a frame
+// addressed to another station, or one the radio cannot decode, can occupy the
+// channel. Disable arrival filters on the scalar medium so it reports these
+// signals.
+//
+// When the radio is off or asleep the measurement is unavailable (`NaN`).
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Interface, ~ItsG5Dcc, ~ItsG5RadioEnvironmentMeasurement
 //
@@ -108,14 +112,14 @@
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

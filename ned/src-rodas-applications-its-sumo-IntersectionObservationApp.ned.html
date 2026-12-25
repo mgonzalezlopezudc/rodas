@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>IntersectionObservationApp.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.applications.its.sumo.IntersectionObservationApp" href="rodas.applications.its.sumo.IntersectionObservationApp.html">IntersectionObservationApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Vehicle-side observer correlating received MAPEM topologies and SPATEM states.</p>
+<p>Looks up the traffic signal that controls a vehicle's intended movement.</p>
 </td>
    </tr>
 </table>
@@ -87,22 +87,24 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Vehicle-side observer correlating received MAPEM topologies and SPATEM states.
+// Looks up the traffic signal that controls a vehicle's intended movement.
 //
-// Subscribes to `mapemReceived` on ~MapemService and `spatemReceived` on
-// ~SpatemService for `sourceStationId`, matches the configured `ingressLane` to
-// `egressLane` connection to its controlling signal group, verifies geometry
-// revision consistency and `maxSpatemAge` freshness, and emits the movement's
-// phase, minimum end-time bound, and observation age signals (and `-1` when
-// unavailable or stale).
-// Optional speed advice caps the SUMO vehicle speed during a known red phase
-// so that constant-speed arrival is no earlier than the phase's minimum end.
-// This bound does not predict when green starts or guarantee a green passage.
-// Advice is withdrawn when the matching approach or fresh timing is unavailable.
-// Set `observeVehicleLanes` on the SUMO manager to enable approach sampling.
-// For a matched ideal-information control, `perfectTiming` uses SUMO's current
-// signal state and next switch directly. Both cases leave SUMO's own speed
-// and car-following constraints in place.
+// For `sourceStationId`, the receiver uses `mapemReceived` from ~MapemService
+// to find the connection from `ingressLane` to `egressLane`. It looks up that
+// signal group in `spatemReceived` from ~SpatemService. The map revisions must
+// agree and the timing report must be no older than `maxSpatemAge`. Check the
+// phase, earliest end time and age signals. A value of -1 indicates unavailable
+// or stale information.
+//
+// With speed advice enabled, a red signal can limit the speed so that at
+// constant speed the vehicle would reach the line no earlier than the minimum
+// end of red. Green may start later. The advice ends if the approach no longer
+// matches or timing becomes stale. Enable `observeVehicleLanes` on the SUMO
+// manager.
+//
+// For comparison, `perfectTiming` reads the signal state and next switch
+// directly from SUMO. SUMO still applies its own speed and car-following rules
+// in both cases.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~MapemService, ~SpatemService, ~SumoIntersectionStateProvider
 //
@@ -136,14 +138,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

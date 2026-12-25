@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../../../../genindex.html"><link rel="search" title="Search" href="../../../../../search.html"><link rel="next" title="LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" href="../../../../../developers-guide/ch-automotive-extensions.html"><link rel="prev" title="Decentralized congestion control" href="../../doc/congestion.html">
+<link rel="index" title="Index" href="../../../../../genindex.html"><link rel="search" title="Search" href="../../../../../search.html"><link rel="next" title="LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" href="../../../../../developers-guide/ch-automotive-extensions.html"><link rel="prev" title="Junctions, moving obstacles and connected braking" href="../../doc/road-studies.html">
         <link rel="prefetch" href="../../../../../_static/rodas-emblem.svg" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>ETSI ITS-G5 3D SUMO Highway Showcase - RODAS documentation</title>
+        <title>How a motorway warning changes vehicle speed - RODAS documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -154,11 +154,7 @@
 
 <a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
 
-<div class="announcement">
-  <aside class="announcement-content">
-     The guides and showcases describe the original INET branch. <a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">Check standalone RODAS compatibility</a> before running examples. 
-  </aside>
-</div>
+
 
 <div class="page">
   <header class="mobile-header">
@@ -213,69 +209,79 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../README.html#documentation-and-history">Documentation and history</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../COMPATIBILITY.html">Compatibility with stock INET</a><input aria-label="Toggle navigation of Compatibility with stock INET" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../COMPATIBILITY.html#extended-framework">Extended framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../COMPATIBILITY.html">Choosing an INET build</a><input aria-label="Toggle navigation of Choosing an INET build" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../COMPATIBILITY.html#which-build-do-i-need">Which build do I need?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../COMPATIBILITY.html#extended-framework">Extended framework</a><input aria-label="Toggle navigation of Extended framework" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../COMPATIBILITY.html#changes-to-the-radio">Changes to the radio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../COMPATIBILITY.html#changes-to-wired-links-mobility-and-rendering">Changes to wired links, mobility and rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../COMPATIBILITY.html#selecting-libraries">Selecting libraries</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../COMPATIBILITY.html#stock-inet-4-8-0">Stock INET 4.8.0</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../COMPATIBILITY.html#moving-a-configuration">Moving a configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../COMPATIBILITY.html#extraction-and-verification">Extraction and verification</a></li>
 </ul>
 </li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-reading-results.html">Reading a simulation result</a><input aria-label="Toggle navigation of Reading a simulation result" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-reading-results.html#repeat-one-run">Repeat one run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-reading-results.html#read-the-module-name-first">Read the module name first</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-reading-results.html#follow-a-single-message">Follow a single message</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-reading-results.html#compare-two-configurations">Compare two configurations</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html">Automotive and Vehicular Communications</a><input aria-label="Toggle navigation of Automotive and Vehicular Communications" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#why-vehicles-need-specialized-networks">Why Vehicles Need Specialized Networks</a><input aria-label="Toggle navigation of Why Vehicles Need Specialized Networks" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#two-organizing-axes-of-in-vehicle-networks">Two Organizing Axes of In-Vehicle Networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#the-master-framework-end-to-end-latency-budgets-mental-bridge">The Master Framework: End-to-End Latency Budgets &amp; Mental Bridge</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#vehicle-functional-domains-and-e-e-architecture-evolution">Vehicle Functional Domains and E/E Architecture Evolution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#the-protocol-landscape-choosing-the-right-tool">The Protocol Landscape: Choosing the Right Tool</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#how-to-read-this-book-a-coherent-learning-path">How to Read This Book: A Coherent Learning Path</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html">Automotive and Vehicular Communications</a><input aria-label="Toggle navigation of Automotive and Vehicular Communications" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#what-determines-the-delay">What determines the delay?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#build-a-delay-budget">Build a delay budget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#how-are-the-computers-connected">How are the computers connected?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#choose-a-model">Choose a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#follow-a-first-experiment">Follow a first experiment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-overview.html#visual-conventions-and-qtenv-automotive-icons">Visual Conventions and Qtenv Automotive Icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-lin.html">Local Interconnect Network (LIN)</a><input aria-label="Toggle navigation of Local Interconnect Network (LIN)" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#theoretical-foundations-of-lin">Theoretical Foundations of LIN</a><input aria-label="Toggle navigation of Theoretical Foundations of LIN" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#single-wire-physical-layer-and-crystal-free-slaves">Single-Wire Physical Layer and Crystal-Free Slaves</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#master-slave-frame-anatomy-and-timing">Master-Slave Frame Anatomy and Timing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#schedule-tables-and-the-four-frame-types">Schedule Tables and the Four Frame Types</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-lin.html">Local Interconnect Network (LIN)</a><input aria-label="Toggle navigation of Local Interconnect Network (LIN)" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#how-a-node-learns-the-bit-time">How a node learns the bit time</a><input aria-label="Toggle navigation of How a node learns the bit time" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#how-long-does-a-poll-take">How long does a poll take?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#what-happens-when-two-doors-change-at-once">What happens when two doors change at once?</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#lin-modeling-in-rodas">LIN Modeling in RODAS</a><input aria-label="Toggle navigation of LIN Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#building-a-lin-body-cluster">Building a LIN Body Cluster</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#lin-modeling-in-rodas">LIN Modeling in RODAS</a><input aria-label="Toggle navigation of LIN Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#building-a-lin-body-network">Building a LIN body network</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#xml-schedule-tables-event-collisions-and-sleep-wake">XML Schedule Tables, Event Collisions, and Sleep/Wake</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#fault-injection-signal-packing-ldf-and-diagnostics">Fault Injection, Signal Packing (LDF), and Diagnostics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-lin.html#compare-valid-silence-with-a-fault">Compare valid silence with a fault</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-can.html">Controller Area Network (CAN) and ISO-TP</a><input aria-label="Toggle navigation of Controller Area Network (CAN) and ISO-TP" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-can.html#theoretical-foundations-of-can">Theoretical Foundations of CAN</a><input aria-label="Toggle navigation of Theoretical Foundations of CAN" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-can.html#content-based-broadcast-addressing">Content-Based Broadcast Addressing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-can.html#wired-and-physics-and-non-destructive-csma-cr-arbitration">Wired-AND Physics and Non-Destructive CSMA/CR Arbitration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-can.html#bit-stuffing-clock-recovery-and-payload-dependent-jitter">Bit-Stuffing, Clock Recovery, and Payload-Dependent Jitter</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-can.html">Controller Area Network (CAN) and ISO-TP</a><input aria-label="Toggle navigation of Controller Area Network (CAN) and ISO-TP" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-can.html#how-the-bus-chooses-a-sender">How the bus chooses a sender</a><input aria-label="Toggle navigation of How the bus chooses a sender" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-can.html#why-the-same-number-of-bytes-can-take-longer">Why the same number of bytes can take longer</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#evolution-of-can-generations-classical-can-can-fd-and-can-xl">Evolution of CAN Generations: Classical CAN, CAN FD, and CAN XL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#rodas-s-can-and-iso-tp-architecture">RODAS’s CAN and ISO-TP Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#which-frame-format-should-i-use">Which frame format should I use?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#from-an-application-to-the-shared-bus">From an application to the shared bus</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#building-a-can-bus-network">Building a CAN Bus Network</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#priority-arbitration-non-preemptive-blocking-and-bit-stuffing">Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#hardware-acceptance-filtering-rtr-and-one-shot-mode">Hardware Acceptance Filtering, RTR, and One-Shot Mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#error-detection-fault-confinement-and-fault-injection">Error Detection, Fault Confinement, and Fault Injection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#diagnostic-transport-with-iso-tp-iso-15765-2-and-higher-layer-profiles">Diagnostic Transport with ISO-TP (ISO 15765-2) and Higher-Layer Profiles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#inspection-pcap-recording-and-statistics">Inspection, PCAP Recording, and Statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-can.html#how-a-diagnostic-message-crosses-the-bus">How a diagnostic message crosses the bus</a><input aria-label="Toggle navigation of How a diagnostic message crosses the bus" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-can.html#run-a-512-byte-transfer">Run a 512-byte transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-can.html#choose-an-application">Choose an application</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#theoretical-foundations-of-flexray">Theoretical Foundations of FlexRay</a><input aria-label="Toggle navigation of Theoretical Foundations of FlexRay" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#hybrid-medium-access-static-tdma-dynamic-ftdma">Hybrid Medium Access: Static TDMA + Dynamic FTDMA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#wire-framing-without-stuffing-jitter-10-bit-byte-start-sequences-bss">Wire Framing Without Stuffing Jitter: 10-Bit Byte Start Sequences (BSS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#dual-channels-passive-buses-and-active-stars">Dual Channels, Passive Buses, and Active Stars</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#distributed-clock-synchronization-macroticks-microticks-and-ftm">Distributed Clock Synchronization (Macroticks, Microticks, and FTM)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#time-triggered-distributed-tt-d-wakeup-and-startup">Time-Triggered Distributed (TT-D) Wakeup and Startup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#inspection-pcap-recording-and-statistics">Inspection, PCAP Recording, and Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-can.html#follow-a-complete-transfer">Follow a complete transfer</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#read-one-communication-cycle">Read one communication cycle</a><input aria-label="Toggle navigation of Read one communication cycle" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#what-is-on-the-wire">What is on the wire?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#one-channel-or-two">One channel or two?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#how-do-independent-clocks-agree">How do independent clocks agree?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#wakeup-and-startup-are-separate">Wakeup and startup are separate</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#flexray-modeling-in-rodas">FlexRay Modeling in RODAS</a></li>
@@ -283,71 +289,62 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#cluster-xml-schedule-configuration-and-fibex-import">Cluster XML Schedule Configuration and FIBEX Import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#observing-wakeup-startup-and-clock-synchronization">Observing Wakeup, Startup, and Clock Synchronization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#host-traffic-fault-injection-and-inspection">Host Traffic, Fault Injection, and Inspection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-flexray.html#follow-one-sample">Follow one sample</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a><input aria-label="Toggle navigation of Automotive Ethernet Backbones and Time-Sensitive Networking" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#why-office-ethernet-cannot-ride-inside-a-car-single-pair-ethernet-base-t1">Why Office Ethernet Cannot Ride Inside a Car: Single-Pair Ethernet (BASE-T1)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#why-standard-switched-ethernet-fails-hard-real-time-control">Why Standard Switched Ethernet Fails Hard Real-Time Control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#the-four-pillars-of-automotive-time-sensitive-networking-tsn">The Four Pillars of Automotive Time-Sensitive Networking (TSN)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#assembling-an-automotive-ethernet-tsn-backbone-in-inet">Assembling an Automotive Ethernet + TSN Backbone in INET</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html">Automotive Ethernet Backbones and Time-Sensitive Networking</a><input aria-label="Toggle navigation of Automotive Ethernet Backbones and Time-Sensitive Networking" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#which-links-share-the-wire">Which links share the wire?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#how-long-can-a-small-command-wait">How long can a small command wait?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#how-tsn-controls-the-wait">How TSN controls the wait</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#read-the-gate-schedule-on-a-switch">Read the gate schedule on a switch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-ethernet.html#explore-the-next-layer">Explore the next layer</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-someip.html">SOME/IP Service-Oriented Middleware</a><input aria-label="Toggle navigation of SOME/IP Service-Oriented Middleware" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#theoretical-foundations-of-some-ip">Theoretical Foundations of SOME/IP</a><input aria-label="Toggle navigation of Theoretical Foundations of SOME/IP" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#signal-oriented-vs-service-oriented-communication">Signal-Oriented vs. Service-Oriented Communication</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#wire-header-anatomy-and-service-discovery-some-ip-sd">Wire Header Anatomy and Service Discovery (SOME/IP-SD)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-someip.html">SOME/IP Service-Oriented Middleware</a><input aria-label="Toggle navigation of SOME/IP Service-Oriented Middleware" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#what-does-the-client-need-to-know">What does the client need to know?</a><input aria-label="Toggle navigation of What does the client need to know?" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#how-to-read-a-capture">How to read a capture</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#some-ip-modeling-in-rodas">SOME/IP Modeling in RODAS</a><input aria-label="Toggle navigation of SOME/IP Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#configuring-a-some-ip-client-and-server">Configuring a SOME/IP Client and Server</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#some-ip-modeling-in-rodas">SOME/IP Modeling in RODAS</a><input aria-label="Toggle navigation of SOME/IP Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#configure-a-client-and-server">Configure a client and server</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#failure-modes-lifecycle-and-statistics">Failure Modes, Lifecycle, and Statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-someip.html#diagnose-a-missing-reply">Diagnose a missing reply</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html">In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration</a><input aria-label="Toggle navigation of In-Vehicle Gateways, ECU Scheduling, and Connected Vehicle Integration" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#cross-bus-automotive-gateways">Cross-Bus Automotive Gateways</a><input aria-label="Toggle navigation of Cross-Bus Automotive Gateways" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#why-gateways-are-not-transparent-wires">Why Gateways Are Not Transparent Wires</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#rodas-s-cangateway-module">RODAS’s <code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> Module</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html">Gateways, ECU scheduling and brake commands</a><input aria-label="Toggle navigation of Gateways, ECU scheduling and brake commands" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#what-happens-at-the-gateway">What happens at the gateway?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#can-the-processor-meet-its-deadline">Can the processor meet its deadline?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#how-do-frame-bytes-represent-a-physical-quantity">How do frame bytes represent a physical quantity?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#where-does-the-car-process-the-command">Where does the car process the command?</a><input aria-label="Toggle navigation of Where does the car process the command?" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#when-do-a-few-milliseconds-matter">When do a few milliseconds matter?</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#real-time-ecu-scheduling-theory-and-modeling">Real-Time ECU Scheduling Theory and Modeling</a><input aria-label="Toggle navigation of Real-Time ECU Scheduling Theory and Modeling" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#why-network-latency-is-only-half-the-story">Why Network Latency Is Only Half the Story</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#modeling-an-ecu-with-automotiveecu">Modeling an ECU with <code class="docutils literal notranslate"><span class="pre">AutomotiveEcu</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#inspect-a-run-in-qtenv">Inspect a run in Qtenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#trace-a-missing-command">Trace a missing command</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#signal-databases-and-industry-tooling-dbc-ldf-fibex">Signal Databases and Industry Tooling (DBC, LDF, FIBEX)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#comparing-distributed-domain-and-zonal-vehicle-platforms-end-to-end">Comparing Distributed, Domain, and Zonal Vehicle Platforms End-to-End</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#automotive-visualization-in-qtenv">Automotive Visualization in Qtenv</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-automotive-platform.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a><input aria-label="Toggle navigation of Traffic Co-Simulation with Eclipse SUMO" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#follow-a-request-across-two-traffic-steps">Follow a request across two traffic steps</a><input aria-label="Toggle navigation of Follow a request across two traffic steps" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#where-is-the-antenna">Where is the antenna?</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html">Traffic Co-Simulation with Eclipse SUMO</a><input aria-label="Toggle navigation of Traffic Co-Simulation with Eclipse SUMO" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#theoretical-foundations-of-networktraffic-co-simulation">Theoretical Foundations of Network–Traffic Co-Simulation</a><input aria-label="Toggle navigation of Theoretical Foundations of Network–Traffic Co-Simulation" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#coupling-a-discrete-event-simulator-with-a-time-stepped-simulator">Coupling a Discrete-Event Simulator with a Time-Stepped Simulator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#coordinate-mapping-and-dynamic-3d-vehicle-obstructions">Coordinate Mapping and Dynamic 3D Vehicle Obstructions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#how-rodas-connects-the-two-simulations">How RODAS connects the two simulations</a><input aria-label="Toggle navigation of How RODAS connects the two simulations" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#choose-how-to-run-sumo">Choose how to run SUMO</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#rodas-s-sumo-co-simulation-architecture">RODAS’s SUMO Co-Simulation Architecture</a><input aria-label="Toggle navigation of RODAS’s SUMO Co-Simulation Architecture" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#operating-modes-and-build-prerequisites">Operating Modes and Build Prerequisites</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#predefined-vs-dynamic-road-user-hosts">Predefined vs. Dynamic Road-User Hosts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#observations-closed-loop-control-and-speed-arbitration">Observations, Closed-Loop Control, and Speed Arbitration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#synchronized-2d-and-3d-qtenv-visualization">Synchronized 2D and 3D Qtenv Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#which-road-users-need-network-hosts">Which road users need network hosts?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#what-can-an-application-observe-and-change">What can an application observe and change?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#read-the-same-crossing-in-2d-and-3d">Read the same crossing in 2D and 3D</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#licensing-note">Licensing Note</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-sumo.html#compare-traffic-and-network-observations">Compare traffic and network observations</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html">ETSI ITS-G5 Vehicular Networking</a><input aria-label="Toggle navigation of ETSI ITS-G5 Vehicular Networking" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#theoretical-foundations-of-vehicular-wireless-v2x">Theoretical Foundations of Vehicular Wireless (V2X)</a><input aria-label="Toggle navigation of Theoretical Foundations of Vehicular Wireless (V2X)" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#why-standard-wi-fi-fails-at-highway-speeds">Why Standard Wi-Fi Fails at Highway Speeds</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#the-hidden-danger-of-traffic-jams-decentralized-congestion-control-dcc">The Hidden Danger of Traffic Jams: Decentralized Congestion Control (DCC)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#why-geographic-routing-replaces-ip-geonetworking-and-btp">Why Geographic Routing Replaces IP: GeoNetworking and BTP</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#facilities-layer-cooperative-awareness-hazards-and-smart-intersections">Facilities Layer: Cooperative Awareness, Hazards, and Smart Intersections</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html">ETSI ITS-G5 vehicular networking</a><input aria-label="Toggle navigation of ETSI ITS-G5 vehicular networking" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#what-changes-when-stations-move">What changes when stations move?</a><input aria-label="Toggle navigation of What changes when stations move?" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#how-often-should-a-vehicle-speak">How often should a vehicle speak?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#who-should-receive-a-warning">Who should receive a warning?</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#etsi-its-g5-modeling-in-rodas">ETSI ITS-G5 Modeling in RODAS</a></li>
@@ -356,95 +353,85 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#configuring-geonetworking-and-btp">Configuring GeoNetworking and BTP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#configuring-facilities-services">Configuring Facilities Services</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#coupling-its-g5-with-eclipse-sumo-and-cooperative-driving-applications">Coupling ITS-G5 with Eclipse SUMO and Cooperative Driving Applications</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#where-to-go-next">Where to Go Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-its-g5.html#measure-a-response">Measure a response</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a><input aria-label="Toggle navigation of Cooperative Driving Applications and Connected Vehicle Studies" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#emergency-electronic-brake-lights-eebl-and-stopping-margin-physics">Emergency Electronic Brake Lights (EEBL) and Stopping-Margin Physics</a><input aria-label="Toggle navigation of Emergency Electronic Brake Lights (EEBL) and Stopping-Margin Physics" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#why-200-milliseconds-can-separate-safety-from-a-collision">Why 200 Milliseconds Can Separate Safety from a Collision</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#from-radio-warning-to-multi-event-braking-in-rodas">From Radio Warning to Multi-Event Braking in RODAS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html">Cooperative Driving Applications and Connected Vehicle Studies</a><input aria-label="Toggle navigation of Cooperative Driving Applications and Connected Vehicle Studies" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#how-far-does-the-vehicle-travel-while-waiting">How far does the vehicle travel while waiting?</a><input aria-label="Toggle navigation of How far does the vehicle travel while waiting?" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#follow-a-brake-warning">Follow a brake warning</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#smart-intersections-glosa-and-emergency-corridor-priority">Smart Intersections: GLOSA and Emergency Corridor Priority</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#cooperative-platooning-cacc-and-highway-on-ramp-merging">Cooperative Platooning (CACC) and Highway On-Ramp Merging</a><input aria-label="Toggle navigation of Cooperative Platooning (CACC) and Highway On-Ramp Merging" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#string-stability-why-radar-alone-causes-phantom-traffic-jams">String Stability: Why Radar Alone Causes Phantom Traffic Jams</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#vulnerable-road-users-vrus-and-3d-vehicular-obstruction-shadowing">Vulnerable Road Users (VRUs) and 3D Vehicular Obstruction Shadowing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#designing-rigorous-automotive-and-vehicular-simulation-studies">Designing Rigorous Automotive and Vehicular Simulation Studies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#continuing-your-journey-under-the-hood-in-the-developer-s-guide">Continuing Your Journey: Under the Hood in the Developer’s Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#at-a-junction-change-the-speed-or-the-light">At a junction, change the speed or the light?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#following-another-car-and-making-room-to-merge">Following another car and making room to merge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#pedestrians-and-moving-obstacles">Pedestrians and moving obstacles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#how-to-compare-runs">How to compare runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../users-guide/ch-cooperative-driving.html#find-the-responsible-module">Find the responsible module</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Showcases</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../can/index.html">CAN Bus Showcases</a><input aria-label="Toggle navigation of CAN Bus Showcases" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/arbitration/doc/index.html">CAN Priority Arbitration and Frame Format Scaling</a><input aria-label="Toggle navigation of CAN Priority Arbitration and Frame Format Scaling" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/arbitration/doc/index.html">Which CAN frame goes first?</a><input aria-label="Toggle navigation of Which CAN frame goes first?" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#results">Results</a><input aria-label="Toggle navigation of Results" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#priority-arbitration-under-contention">Priority Arbitration under Contention</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#frame-format-goodput-scaling">Frame Format Goodput Scaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#how-much-payload-reaches-the-monitor">How much payload reaches the monitor?</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/arbitration/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html">CAN Error Confinement and Bus-Off Recovery</a><input aria-label="Toggle navigation of CAN Error Confinement and Bus-Off Recovery" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html">How a CAN controller isolates a faulty transmitter</a><input aria-label="Toggle navigation of How a CAN controller isolates a faulty transmitter" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#results">Results</a><input aria-label="Toggle navigation of Results" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#bus-off-isolation-and-128-11-bit-recovery">Bus-Off Isolation and 128 × 11-Bit Recovery</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#error-passive-and-counter-decrement">Error Passive and Counter Decrement</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/errorconfinement/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/isotp/doc/index.html">ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD</a><input aria-label="Toggle navigation of ISO-TP (ISO 15765-2) Diagnostics over Classical CAN and CAN FD" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/isotp/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/isotp/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/isotp/doc/index.html">Sending a 256-byte diagnostic message over CAN</a><input aria-label="Toggle navigation of Sending a 256-byte diagnostic message over CAN" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/isotp/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../can/isotp/doc/index.html#results">Results</a><input aria-label="Toggle navigation of Results" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../../can/isotp/doc/index.html#wireshark-tshark-socketcan-verification">Wireshark / TShark SocketCAN Verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../can/isotp/doc/index.html#read-the-socketcan-capture">Read the SocketCAN capture</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/isotp/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/isotp/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/coexistence/doc/index.html">Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)</a><input aria-label="Toggle navigation of Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/coexistence/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/coexistence/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/coexistence/doc/index.html">How background traffic delays a high-priority CAN frame</a><input aria-label="Toggle navigation of How background traffic delays a high-priority CAN frame" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/coexistence/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../can/coexistence/doc/index.html#results">Results</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/coexistence/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/coexistence/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/filtering/doc/index.html">CAN XL Virtual Channels and Hardware Acceptance Filtering</a><input aria-label="Toggle navigation of CAN XL Virtual Channels and Hardware Acceptance Filtering" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/filtering/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/filtering/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/filtering/doc/index.html">Which CAN frames reach each application?</a><input aria-label="Toggle navigation of Which CAN frames reach each application?" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/filtering/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../can/filtering/doc/index.html#results">Results</a><input aria-label="Toggle navigation of Results" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../../can/filtering/doc/index.html#socketcan-dlt-227-pcap-dissection">SocketCAN DLT 227 PCAP Dissection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../can/filtering/doc/index.html#check-the-four-streams-in-a-capture">Check the four streams in a capture</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/filtering/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/filtering/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html">Bit-Stuffing Sensitivity and Worst-Case Frame Timing</a><input aria-label="Toggle navigation of Bit-Stuffing Sensitivity and Worst-Case Frame Timing" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html">Why equally long CAN payloads can take different times</a><input aria-label="Toggle navigation of Why equally long CAN payloads can take different times" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html#results">Results</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/bitstuffing/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html">On-Demand RTR Polling and MAC One-Shot Mode</a><input aria-label="Toggle navigation of On-Demand RTR Polling and MAC One-Shot Mode" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html#goals">Goals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html#the-model">The Model</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html">Polling a CAN sensor and retrying after contention</a><input aria-label="Toggle navigation of Polling a CAN sensor and retrying after contention" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html#how-the-nodes-interact">How the nodes interact</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html#results">Results</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html#reproducing-the-results">Reproducing the Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../can/rtroneshot/doc/index.html#run-the-experiment">Run the experiment</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../can/index.html#reading-the-results">Reading the results</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../flexray/index.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../flexray/index.html">FlexRay timing and fault recovery</a><input aria-label="Toggle navigation of FlexRay timing and fault recovery" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../flexray/wakeup/doc/index.html">Waking a FlexRay Cluster</a><input aria-label="Toggle navigation of Waking a FlexRay Cluster" class="toctree-checkbox" id="toctree-checkbox-41" name="toctree-checkbox-41" role="switch" type="checkbox"/><label for="toctree-checkbox-41"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../../flexray/wakeup/doc/index.html#setup">Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../flexray/wakeup/doc/index.html#results">Results</a></li>
@@ -470,15 +457,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../flexray/scheduling/doc/index.html#run-the-configurations">Run the configurations</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html">FlexRay Dependability and Recovery</a><input aria-label="Toggle navigation of FlexRay Dependability and Recovery" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html#setup">Setup</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html#calibrated-fault-windows">Calibrated Fault Windows</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html">When can a second FlexRay channel keep data flowing?</a><input aria-label="Toggle navigation of When can a second FlexRay channel keep data flowing?" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html#how-the-two-paths-work">How the two paths work</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html#what-survives-a-fault">What survives a fault?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../flexray/dependability/doc/index.html#run-the-configurations">Run the configurations</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html">FlexRay Workload Performance Analysis</a><input aria-label="Toggle navigation of FlexRay Workload Performance Analysis" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html#setup">Setup</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html#experiments">Experiments</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html">How fresh is a sample when FlexRay delivers it?</a><input aria-label="Toggle navigation of How fresh is a sample when FlexRay delivers it?" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html#what-to-measure">What to measure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html#five-comparisons">Five comparisons</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../flexray/workloads/doc/index.html#run-the-configurations">Run the configurations</a></li>
 </ul>
 </li>
@@ -495,77 +482,93 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../mobility/sumo/doc/index.html#signal-advisory">Signal advisory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../mobility/sumo/doc/index.html#viewing-the-crossing-in-3d">Viewing the crossing in 3D</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../mobility/sumo/doc/index.html#regenerating-the-inputs">Regenerating the inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../mobility/sumo/doc/index.html#related-configurations">Related configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../mobility/sumo/doc/index.html#does-receiving-a-warning-change-the-speed">Does receiving a warning change the speed?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../mobility/sumo/doc/index.html#explore-the-other-traffic-configurations">Explore the other traffic configurations</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../doc/index.html">ITS-G5 vehicle and roadside communication</a><input aria-label="Toggle navigation of ITS-G5 vehicle and roadside communication" class="toctree-checkbox" id="toctree-checkbox-48" name="toctree-checkbox-48" role="switch" type="checkbox"/><label for="toctree-checkbox-48"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/cam.html">Cooperative awareness messages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/denm.html">Geographic delivery of a road warning</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../doc/cam.html">Cooperative awareness messages</a><input aria-label="Toggle navigation of Cooperative awareness messages" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/cam.html#why-does-cmdenv-report-an-unused-speed">Why does Cmdenv report an unused speed?</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../doc/denm.html">Geographic delivery of a road warning</a><input aria-label="Toggle navigation of Geographic delivery of a road warning" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/denm.html#why-four-packets-produce-one-warning">Why four packets produce one warning</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/profiles.html">Access profiles on a shared channel</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/congestion.html">Decentralized congestion control</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../doc/congestion.html">Decentralized congestion control</a><input aria-label="Toggle navigation of Decentralized congestion control" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/congestion.html#what-if-the-source-can-slow-down">What if the source can slow down?</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../doc/road-studies.html">Junctions, moving obstacles and connected braking</a><input aria-label="Toggle navigation of Junctions, moving obstacles and connected braking" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/road-studies.html#which-moving-car-accepts-the-warning">Which moving car accepts the warning?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/road-studies.html#which-signal-applies-to-my-lane">Which signal applies to my lane?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/road-studies.html#who-benefits-from-changing-speed-or-signal-timing">Who benefits from changing speed or signal timing?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/road-studies.html#what-shadow-does-a-truck-cast">What shadow does a truck cast?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/road-studies.html#where-did-the-braking-delay-occur">Where did the braking delay occur?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#how-to-read-a-station">How to read a station</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#following-a-packet-in-2d">Following a packet in 2D</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#d-views-in-qtenv">3D views in Qtenv</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#tracing-packet-decisions">Tracing packet decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">ETSI ITS-G5 3D SUMO Highway Showcase</a><input aria-label="Toggle navigation of ETSI ITS-G5 3D SUMO Highway Showcase" checked="" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="#goals-and-feature-coverage">Goals and Feature Coverage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#scenario-architecture-and-co-registered-3d-geometry">Scenario Architecture and Co-Registered 3D Geometry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dielectric-obstacle-loss-and-mixed-autonomy-traffic">Dielectric Obstacle Loss and Mixed-Autonomy Traffic</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#kinematic-cam-generation-across-diverse-traffic-roles">Kinematic CAM Generation across Diverse Traffic Roles</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="#multi-hop-rectangular-geobroadcast-denm-closed-loop-sumo-braking">Multi-Hop Rectangular GeoBroadcast DENM &amp; Closed-Loop SUMO Braking</a><input aria-label="Toggle navigation of Multi-Hop Rectangular GeoBroadcast DENM &amp; Closed-Loop SUMO Braking" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="#closed-loop-sumo-adaptation">Closed-Loop SUMO Adaptation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#metered-on-ramp-mapem-spatem-and-infrastructure-to-vehicle-observation">Metered On-Ramp MAPEM/SPATEM and Infrastructure-to-Vehicle Observation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#access-profiles-mixed-mode-interop-obstacles-and-embedded-backend-parity">Access Profiles, Mixed-Mode Interop, Obstacles, and Embedded Backend Parity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#channel-congestion-dcc-gatekeeping-and-cam-feedback">Channel Congestion, DCC Gatekeeping, and CAM Feedback</a></li>
+<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">How a motorway warning changes vehicle speed</a><input aria-label="Toggle navigation of How a motorway warning changes vehicle speed" checked="" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="#find-the-sender-and-the-target-area">Find the sender and the target area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#can-the-radio-path-cross-an-obstacle">Can the radio path cross an obstacle?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-do-some-cars-report-more-often">Why do some cars report more often?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trace-one-warning-to-the-brakes">Trace one warning to the brakes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#which-ramp-signal-does-a-driver-see">Which ramp signal does a driver see?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare-the-radio-profiles-and-sumo-backends">Compare the radio profiles and SUMO backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#should-the-sender-generate-fewer-reports">Should the sender generate fewer reports?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reproducing-the-showcase">Reproducing the Showcase</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#follow-a-lin-schedule-slot">Follow a LIN schedule slot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#separate-discovery-from-a-method-call">Separate discovery from a method call</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#trace-a-command-through-the-ecu-and-gateway">Trace a command through the ECU and gateway</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#match-events-on-the-canvas">Match events on the canvas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-automotive-extensions.html#prepare-a-simulation-from-vehicle-description-files">Prepare a simulation from vehicle description files</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a><input aria-label="Toggle navigation of CAN and ISO-TP Architecture" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#design-rationale-why-frame-granularity-discrete-events">Design Rationale: Why Frame-Granularity Discrete Events?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#architecture-and-ownership-boundaries">Architecture and Ownership Boundaries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#packet-and-signal-transformation-pipeline">Packet and Signal Transformation Pipeline</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#mac-bus-and-iso-tp-state-machines">MAC, Bus, and ISO-TP State Machines</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-can.html">CAN and ISO-TP Architecture</a><input aria-label="Toggle navigation of CAN and ISO-TP Architecture" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#how-rodas-accounts-for-bits-without-scheduling-every-bit">How RODAS accounts for bits without scheduling every bit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#where-to-change-the-model">Where to change the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#trace-a-frame-from-application-to-receiver">Trace a frame from application to receiver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#interpret-the-state-changes">Interpret the state changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-can.html#writing-custom-applications-and-extending-layers">Writing Custom Applications and Extending Layers</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html">FlexRay Architecture</a><input aria-label="Toggle navigation of FlexRay Architecture" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#design-rationale-clock-grids-txupdate-and-scheduling-priorities">Design Rationale: Clock Grids, <code class="docutils literal notranslate"><span class="pre">txUpdate</span></code>, and Scheduling Priorities</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#class-and-module-architecture">Class and Module Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#protocol-operation-control-poc-state-machine">Protocol Operation Control (POC) State Machine</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html">FlexRay Architecture</a><input aria-label="Toggle navigation of FlexRay Architecture" class="toctree-checkbox" id="toctree-checkbox-56" name="toctree-checkbox-56" role="switch" type="checkbox"/><label for="toctree-checkbox-56"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#three-timing-decisions">Three timing decisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#find-the-component-that-owns-the-state">Find the component that owns the state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#follow-the-controller-from-startup-to-a-slot-write">Follow the controller from startup to a slot write</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#clock-synchronization-and-event-priority-ordering">Clock Synchronization and Event Priority Ordering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#headers-tags-and-internal-signals">Headers, Tags, and Internal Signals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-flexray.html#writing-custom-host-applications-and-extending-the-controller">Writing Custom Host Applications and Extending the Controller</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a><input aria-label="Toggle navigation of Eclipse SUMO Integration Architecture" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#design-rationale-backend-parity-safety-and-strict-causality">Design Rationale: Backend Parity, Safety, and Strict Causality</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#class-hierarchy-and-session-ownership">Class Hierarchy and Session Ownership</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#single-step-execution-pipeline">Single-Step Execution Pipeline</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#discontinuous-mobility-and-radiomedium">Discontinuous Mobility and RadioMedium</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#writing-closed-loop-controllers-and-extending-observations">Writing Closed-Loop Controllers and Extending Observations</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html">Eclipse SUMO Integration Architecture</a><input aria-label="Toggle navigation of Eclipse SUMO Integration Architecture" class="toctree-checkbox" id="toctree-checkbox-57" name="toctree-checkbox-57" role="switch" type="checkbox"/><label for="toctree-checkbox-57"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#choose-the-traffic-backend">Choose the traffic backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#who-owns-the-traffic-state">Who owns the traffic state?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#follow-a-step-and-the-requests-it-can-submit">Follow a step and the requests it can submit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#account-for-position-jumps-at-the-radio">Account for position jumps at the radio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#write-a-controller">Write a controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-sumo.html#add-a-new-observation-or-command">Add a new observation or command</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a><input aria-label="Toggle navigation of ETSI ITS-G5 Architecture" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#design-rationale-polymorphic-access-profiles-and-clean-dcc-hooks">Design Rationale: Polymorphic Access Profiles and Clean DCC Hooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#layered-c-architecture">Layered C++ Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#access-layer-profiles-and-dcc-admission">Access Layer Profiles and DCC Admission</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#geonetworking-protocol-groups-and-btp-sockets">GeoNetworking, Protocol Groups, and BTP Sockets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#facilities-services-and-uper-codecs">Facilities Services and UPER Codecs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#adding-a-facilities-service-or-extending-geonetworking">Adding a Facilities Service or Extending GeoNetworking</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html">ETSI ITS-G5 Architecture</a><input aria-label="Toggle navigation of ETSI ITS-G5 Architecture" class="toctree-checkbox" id="toctree-checkbox-58" name="toctree-checkbox-58" role="switch" type="checkbox"/><label for="toctree-checkbox-58"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#choose-a-point-to-inspect">Choose a point to inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#follow-one-warning-through-the-code">Follow one warning through the code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#decide-which-frames-can-share-a-channel">Decide which frames can share a channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#locate-a-forwarding-or-delivery-decision">Locate a forwarding or delivery decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#read-the-service-payload">Read the service payload</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../developers-guide/ch-its-g5.html#add-a-service-to-a-station">Add a service to a station</a></li>
 </ul>
 </li>
 </ul>
@@ -616,156 +619,78 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="etsi-its-g5-3d-sumo-highway-showcase">
-<h1>ETSI ITS-G5 3D SUMO Highway Showcase<a class="headerlink" href="#etsi-its-g5-3d-sumo-highway-showcase" title="Link to this heading">¶</a></h1>
-<p>This showcase demonstrates the complete RODAS V2X simulation
-stack in a sunlit European motorway interchange rendered in 3D with
-OpenSceneGraph (OSG) and coupled bidirectionally to Eclipse SUMO. A two-by-three
-lane mainline, metered on-ramp, concrete overpass, steel VMS hazard gantry,
-emergency breakdown bay, acoustic barriers, and custom multi-color 3D vehicles
-combine physical-layer radio propagation, ETSI ITS-G5 GeoNetworking and BTP-B,
-all four Facilities services (CAM, DENM, MAPEM, SPATEM), access-layer DCC with
-CAM congestion feedback, closed-loop SUMO hazard speed adaptation, and dual
-TraCI / embedded libsumo execution.</p>
-<nav class="contents local" id="table-of-contents">
-<p class="topic-title">Table of contents</p>
+          <section id="how-a-motorway-warning-changes-vehicle-speed">
+<h1>How a motorway warning changes vehicle speed<a class="headerlink" href="#how-a-motorway-warning-changes-vehicle-speed" title="Link to this heading">¶</a></h1>
+<p>A roadside unit (RSU) sends a warning from a gantry. Its intended
+audience is <strong>upstream</strong>, partly beyond direct radio reach. Can vehicles
+carry the warning back past the bridge? When they do, how many slow down?</p>
+<p>Start with <code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> and <code class="docutils literal notranslate"><span class="pre">HighwayNoHazardResponse</span></code>. In both
+runs six vehicles accept the warning. Only the first run lets those
+vehicles request a lower speed. Compare the warning counter, the speed
+request and the subsequent speed trace, in that order.</p>
+<figure class="align-default" id="id1">
+<img alt="Traffic positions influence radio reception and forwarding. Accepted warnings can change the next speed request and later vehicle positions." src="../../../../../_images/response.svg" />
+<figcaption>
+<p><span class="caption-text">Follow the arrows clockwise. Changing a speed can also change the
+next radio link, so packet counts later in the two runs may differ.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<nav class="contents local" id="experiments">
+<p class="topic-title">Experiments</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#goals-and-feature-coverage" id="id14">Goals and Feature Coverage</a></p></li>
-<li><p><a class="reference internal" href="#scenario-architecture-and-co-registered-3d-geometry" id="id15">Scenario Architecture and Co-Registered 3D Geometry</a></p></li>
-<li><p><a class="reference internal" href="#dielectric-obstacle-loss-and-mixed-autonomy-traffic" id="id16">Dielectric Obstacle Loss and Mixed-Autonomy Traffic</a></p></li>
-<li><p><a class="reference internal" href="#kinematic-cam-generation-across-diverse-traffic-roles" id="id17">Kinematic CAM Generation across Diverse Traffic Roles</a></p></li>
-<li><p><a class="reference internal" href="#multi-hop-rectangular-geobroadcast-denm-closed-loop-sumo-braking" id="id18">Multi-Hop Rectangular GeoBroadcast DENM &amp; Closed-Loop SUMO Braking</a></p>
-<ul>
-<li><p><a class="reference internal" href="#closed-loop-sumo-adaptation" id="id19">Closed-Loop SUMO Adaptation</a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#metered-on-ramp-mapem-spatem-and-infrastructure-to-vehicle-observation" id="id20">Metered On-Ramp MAPEM/SPATEM and Infrastructure-to-Vehicle Observation</a></p></li>
-<li><p><a class="reference internal" href="#access-profiles-mixed-mode-interop-obstacles-and-embedded-backend-parity" id="id21">Access Profiles, Mixed-Mode Interop, Obstacles, and Embedded Backend Parity</a></p></li>
-<li><p><a class="reference internal" href="#channel-congestion-dcc-gatekeeping-and-cam-feedback" id="id22">Channel Congestion, DCC Gatekeeping, and CAM Feedback</a></p></li>
-<li><p><a class="reference internal" href="#reproducing-the-showcase" id="id23">Reproducing the Showcase</a></p></li>
+<li><p><a class="reference internal" href="#find-the-sender-and-the-target-area" id="id15">Find the sender and the target area</a></p></li>
+<li><p><a class="reference internal" href="#can-the-radio-path-cross-an-obstacle" id="id16">Can the radio path cross an obstacle?</a></p></li>
+<li><p><a class="reference internal" href="#why-do-some-cars-report-more-often" id="id17">Why do some cars report more often?</a></p></li>
+<li><p><a class="reference internal" href="#trace-one-warning-to-the-brakes" id="id18">Trace one warning to the brakes</a></p></li>
+<li><p><a class="reference internal" href="#which-ramp-signal-does-a-driver-see" id="id19">Which ramp signal does a driver see?</a></p></li>
+<li><p><a class="reference internal" href="#compare-the-radio-profiles-and-sumo-backends" id="id20">Compare the radio profiles and SUMO backends</a></p></li>
+<li><p><a class="reference internal" href="#should-the-sender-generate-fewer-reports" id="id21">Should the sender generate fewer reports?</a></p></li>
+<li><p><a class="reference internal" href="#reproducing-the-showcase" id="id22">Reproducing the Showcase</a></p></li>
 </ul>
 </nav>
-<section id="goals-and-feature-coverage">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">Goals and Feature Coverage</a><a class="headerlink" href="#goals-and-feature-coverage" title="Link to this heading">¶</a></h2>
-<p>Most introductory ITS-G5 examples isolate one protocol mechanism on a synthetic
-linear road. This showcase exercises how those layers interact on a realistic
-highway corridor where 3D structural obstacles, partial V2X market penetration,
-radio range limits, dynamic vehicle kinematics, and closed-loop SUMO control all
-operate simultaneously.</p>
-<figure class="align-center" id="id1">
+<section id="find-the-sender-and-the-target-area">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Find the sender and the target area</a><a class="headerlink" href="#find-the-sender-and-the-target-area" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id2">
 <img alt="Panoramic 3D Qtenv view of the motorway interchange with expanding ITS-G5 radio wave rings across the concrete overpass and metered on-ramp." src="../../../../../_images/qtenv-3d-overview.png" />
 <figcaption>
 <p><span class="caption-text">Panoramic 3D view (<code class="docutils literal notranslate"><span class="pre">ViewOverview</span></code>) at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">≈</span> <span class="pre">4.250857</span> <span class="pre">s</span></code> during multi-hop
-GeoBroadcast DENM dissemination across the motorway overpass.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+GeoBroadcast DENM dissemination across the motorway overpass.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Every major subsystem provided by RODAS is represented in one
-network (<a class="reference download internal" download="" href="../../../../../_downloads/61bbea74f66c3db53db7c17c89dee7f4/ItsG5Highway.ned"><code class="xref download docutils literal notranslate"><span class="pre">ItsG5Highway</span></code></a>) and ten reproducible
-configurations (<a class="reference download internal" download="" href="../../../../../_downloads/f76e33e10fe9ac9c3cefef59f3003fec/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">omnetpp.ini</span></code></a>):</p>
-<div class="table-wrapper colwidths-given docutils container" id="id2">
-<table class="docutils align-default" id="id2">
-<caption><span class="caption-text">Feature coverage across showcase configurations and modules</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 24.0%" />
-<col style="width: 38.0%" />
-<col style="width: 38.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Subsystem</p></th>
-<th class="head"><p>Feature Demonstrated</p></th>
-<th class="head"><p>Showcase Realization</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>3D Scenery &amp; Vehicles</p></td>
-<td><p>Co-registered OSG bridge, gantry, barriers, breakdown bay, and car models</p></td>
-<td><p>Procedural assets from <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/images/3d/automotive/generate_highway.cc">generate_highway.cc</a> + <code class="docutils literal notranslate"><span class="pre">SumoRoadNetworkOsgVisualizer</span></code> + <code class="docutils literal notranslate"><span class="pre">SumoTrafficOsgVisualizer</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Co-Simulation Backends</p></td>
-<td><p>Identical execution over socket TraCI vs. in-process <code class="docutils literal notranslate"><span class="pre">libsumo</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> (TraCI) vs. <code class="docutils literal notranslate"><span class="pre">HighwayEmbedded</span></code> (<code class="docutils literal notranslate"><span class="pre">backend</span> <span class="pre">=</span> <span class="pre">&quot;embedded&quot;</span></code>)</p></td>
-</tr>
-<tr class="row-even"><td><p>Partial Equipment Rate</p></td>
-<td><p>Mixed equipped and unequipped traffic interacting in SUMO</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">*.nodeManager.vehicleTypeIds</span></code> equips <code class="docutils literal notranslate"><span class="pre">connected_*</span></code> while <code class="docutils literal notranslate"><span class="pre">legacy_car</span></code> remains RF-silent</p></td>
-</tr>
-<tr class="row-odd"><td><p>Obstacle Attenuation</p></td>
-<td><p>Dynamic + static RF dielectric occlusion and 3D ray intersections</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code> + <code class="docutils literal notranslate"><span class="pre">DielectricObstacleLoss</span></code> (<a class="reference download internal" download="" href="../../../../../_downloads/64b5339c10544eff84e7a92ae750612c/highway_env.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway_env.xml</span></code></a>) vs. <code class="docutils literal notranslate"><span class="pre">HighwayNoObstacles</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Access Profiles &amp; Interop</p></td>
-<td><p>ITS-G5 10 MHz OFDM (Profile 1), 802.11bd NGV (Profile 2), mixed <code class="docutils literal notranslate"><span class="pre">NON_NGV_10</span></code> fallback</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code>, <code class="docutils literal notranslate"><span class="pre">HighwayProfile2</span></code>, <code class="docutils literal notranslate"><span class="pre">HighwayMixed</span></code>, <code class="docutils literal notranslate"><span class="pre">HighwayMixedNgvControl</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Facilities Services</p></td>
-<td><p>Kinematic CAM, rectangular GeoBroadcast DENM, MAPEM/SPATEM ramp metering</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CamService</span></code>, <code class="docutils literal notranslate"><span class="pre">DenmService</span></code>, <code class="docutils literal notranslate"><span class="pre">DenmEventSource</span></code>, <code class="docutils literal notranslate"><span class="pre">SumoIntersectionStateProvider</span></code>, <code class="docutils literal notranslate"><span class="pre">IntersectionObservationApp</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Closed-Loop Control</p></td>
-<td><p>V2X hazard deceleration and expiration recovery inside SUMO</p></td>
-<td><p>Custom <code class="docutils literal notranslate"><span class="pre">DenmHazardResponseApp</span></code> + <code class="docutils literal notranslate"><span class="pre">SumoMobility::requestSpeed()</span></code> vs. <code class="docutils literal notranslate"><span class="pre">HighwayNoHazardResponse</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Congestion Control</p></td>
-<td><p>Access-layer DCC queue admission + Facilities-layer CAM interval adaptation</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOff</span></code>, <code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOn</span></code>, <code class="docutils literal notranslate"><span class="pre">HighwayCongestionCamFeedback</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Packet Inspection &amp; Analysis</p></td>
-<td><p>Standard Wireshark PCAPNG dissections and OMNeT++ Python scalar/vector plots</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PcapRecorder</span></code> with <code class="docutils literal notranslate"><span class="pre">fcsMode</span> <span class="pre">=</span> <span class="pre">&quot;computed&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">tshark</span></code>, and <a class="reference download internal" download="" href="../../../../../_downloads/42e141d73ea76d0e8a0aa8a5506a1e0b/plot_highway.py"><code class="xref download docutils literal notranslate"><span class="pre">plot_highway.py</span></code></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="scenario-architecture-and-co-registered-3d-geometry">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">Scenario Architecture and Co-Registered 3D Geometry</a><a class="headerlink" href="#scenario-architecture-and-co-registered-3d-geometry" title="Link to this heading">¶</a></h2>
-<p>The SUMO road network (<a class="reference download internal" download="" href="../../../../../_downloads/f2c949a835ce5b67243b46165c6234c5/highway.sumocfg"><code class="xref download docutils literal notranslate"><span class="pre">highway.sumocfg</span></code></a>, compiled from
-<a class="reference download internal" download="" href="../../../../../_downloads/fe3e7ded2add335e92d32701b1152ff9/highway.nod.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway.nod.xml</span></code></a>, <a class="reference download internal" download="" href="../../../../../_downloads/c553387c3773c0f879926a35f2c73d1f/highway.edg.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway.edg.xml</span></code></a>,
-<a class="reference download internal" download="" href="../../../../../_downloads/62f362219cfad4c39f30bc84cac3f1df/highway.con.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway.con.xml</span></code></a>, and <a class="reference download internal" download="" href="../../../../../_downloads/d73474569fe05c4efc2400af2122fa7c/highway.tll.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway.tll.xml</span></code></a>)
-models a 700 m east–west motorway corridor (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">∈</span> <span class="pre">[0,</span> <span class="pre">700]</span> <span class="pre">m</span></code>) with:</p>
+<p>Run the <a class="reference download internal" download="" href="../../../../../_downloads/61bbea74f66c3db53db7c17c89dee7f4/ItsG5Highway.ned"><code class="xref download docutils literal notranslate"><span class="pre">network</span></code></a> with the
+<a class="reference internal" href="../../../../../COMPATIBILITY.html"><span class="doc">extended framework</span></a> and OpenSceneGraph enabled.
+Use the <a class="reference download internal" download="" href="../../../../../_downloads/f76e33e10fe9ac9c3cefef59f3003fec/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">configuration</span> <span class="pre">file</span></code></a> to locate the
+following landmarks on the 700 m road.</p>
 <ul class="simple">
-<li><p><strong>Mainline carriageways</strong>: three eastbound lanes (<code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">-4.0,</span> <span class="pre">-7.5,</span> <span class="pre">-11.0</span> <span class="pre">m</span></code>)
-and three westbound lanes (<code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">+4.0,</span> <span class="pre">+7.5,</span> <span class="pre">+11.0</span> <span class="pre">m</span></code>) separated by a
-continuous New Jersey concrete median barrier.</p></li>
-<li><p><strong>Metered on-ramp</strong>: merges from the south-west (<code class="docutils literal notranslate"><span class="pre">n_ramp_meter</span></code> at
-<code class="docutils literal notranslate"><span class="pre">(130,</span> <span class="pre">-26)</span> <span class="pre">m</span></code>) onto eastbound lane 0 under a cyclical <code class="docutils literal notranslate"><span class="pre">'G'</span> <span class="pre">/</span> <span class="pre">'y'</span> <span class="pre">/</span> <span class="pre">'r'</span></code>
-SUMO signal controller (2 s phase periods) supervised by
-<code class="docutils literal notranslate"><span class="pre">rampRsu</span></code> (<code class="docutils literal notranslate"><span class="pre">stationId</span> <span class="pre">=</span> <span class="pre">101</span></code>, cantilevered at <code class="docutils literal notranslate"><span class="pre">(134,</span> <span class="pre">-30)</span> <span class="pre">m</span></code>,
-antenna height <code class="docutils literal notranslate"><span class="pre">5.40</span> <span class="pre">m</span></code>).</p></li>
-<li><p><strong>Concrete overpass</strong>: spans the highway perpendicularly at <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">340</span> <span class="pre">m</span></code> with
-four thick concrete support piers that partition line-of-sight RF paths near
-median height.</p></li>
-<li><p><strong>Overhead hazard gantry &amp; emergency bay</strong>: <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> (<code class="docutils literal notranslate"><span class="pre">stationId</span> <span class="pre">=</span> <span class="pre">102</span></code>)
-is mounted on the steel VMS portal gantry at <code class="docutils literal notranslate"><span class="pre">(505,</span> <span class="pre">-7.5)</span> <span class="pre">m</span></code> (antenna
-height <code class="docutils literal notranslate"><span class="pre">6.10</span> <span class="pre">m</span></code>) just upstream of a shoulder work-zone/breakdown bay holding
-a parked hazard vehicle and traffic cones.</p></li>
+<li><p>At x = 130 m the ramp signal controls entry to the eastbound lanes.
+<code class="docutils literal notranslate"><span class="pre">rampRsu</span></code> reports its state.</p></li>
+<li><p>At x = 340 m the overpass piers obstruct some radio paths.</p></li>
+<li><p>At x = 505 m <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> reports the hazard. The warning covers a
+rectangle from x = 140 to 360 m. A vehicle near the gantry can hear
+the radio and still be outside this area.</p></li>
 </ul>
 <figure class="align-center" id="id3">
-<img alt="Plan-view map showing SUMO motorway lanes, concrete overpass, acrylic noise barriers, metered ramp RSU, hazard RSU gantry, and the 220 m by 30 m rectangular DENM target zone." src="../../../../../_images/highway-topology-map.png" />
+<img alt="The gantry at 505 m sends via a sedan to a patrol car inside the 220 m by 30 m warning area. A bridge crosses the road at 340 m." src="../../../../../_images/highway-topology-map.png" />
 <figcaption>
-<p><span class="caption-text">Plan-view topology (from <a class="reference download internal" download="" href="../../../../../_downloads/64b5339c10544eff84e7a92ae750612c/highway_env.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway_env.xml</span></code></a> and
-<a class="reference download internal" download="" href="../../../../../_downloads/7f0603b9f81439c681eb4134418b6d81/highway.net.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway.net.xml</span></code></a>): roadside infrastructure, physical
-obstacles, and the upstream <code class="docutils literal notranslate"><span class="pre">220</span> <span class="pre">m</span> <span class="pre">×</span> <span class="pre">30</span> <span class="pre">m</span></code> rectangular DENM target zone
-covering <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">∈</span> <span class="pre">[140,</span> <span class="pre">360]</span> <span class="pre">m</span></code>.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The arrows sketch the first two radio hops toward the orange
+rectangle. The vertical scale is enlarged to separate the lanes.
+See <a class="reference download internal" download="" href="../../../../../_downloads/64b5339c10544eff84e7a92ae750612c/highway_env.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway_env.xml</span></code></a> for obstacle
+materials and <a class="reference download internal" download="" href="../../../../../_downloads/7f0603b9f81439c681eb4134418b6d81/highway.net.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway.net.xml</span></code></a> for
+lane geometry.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Each coordinate in SUMO (meters east–north) maps onto the WGS-84 geographic
-plane anchored by <code class="docutils literal notranslate"><span class="pre">Wgs84AnchoredGeographicCoordinateSystem</span></code> at
-<code class="docutils literal notranslate"><span class="pre">(48.1351°</span> <span class="pre">N,</span> <span class="pre">11.5820°</span> <span class="pre">E)</span></code> (<code class="docutils literal notranslate"><span class="pre">sceneHeading</span> <span class="pre">=</span> <span class="pre">90°</span></code>, <code class="docutils literal notranslate"><span class="pre">sceneBank</span> <span class="pre">=</span> <span class="pre">180°</span></code>).
-Vehicle radios use <code class="docutils literal notranslate"><span class="pre">AttachedMobility</span></code> with <code class="docutils literal notranslate"><span class="pre">offsetX</span> <span class="pre">=</span> <span class="pre">-2.65</span> <span class="pre">m</span></code> and
-<code class="docutils literal notranslate"><span class="pre">offsetZ</span> <span class="pre">=</span> <span class="pre">1.57</span> <span class="pre">m</span></code> so rooftop antennas sit cleanly at roof height while
-GeoNetworking retains each node’s top-level <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code> position.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SumoNodeManager</span></code> equips 18 vehicles with radios. Four other cars
+participate only in traffic. <code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code> includes both
+groups as moving obstacles. SUMO positions are measured east and north.
+<code class="docutils literal notranslate"><span class="pre">AttachedMobility</span></code> places the antenna 2.65 m behind the front bumper and
+1.57 m above the road. GeoNetworking uses the vehicle position.</p>
 </section>
-<section id="dielectric-obstacle-loss-and-mixed-autonomy-traffic">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">Dielectric Obstacle Loss and Mixed-Autonomy Traffic</a><a class="headerlink" href="#dielectric-obstacle-loss-and-mixed-autonomy-traffic" title="Link to this heading">¶</a></h2>
-<p>All concrete piers, median walls, acrylic acoustic barriers, control hut, trees,
-and dynamic SUMO vehicle bodies are registered in <code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code>
-using exact dimensions from <a class="reference download internal" download="" href="../../../../../_downloads/64b5339c10544eff84e7a92ae750612c/highway_env.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway_env.xml</span></code></a> matching the
-OSG meshes in <code class="docutils literal notranslate"><span class="pre">images/3d/automotive/</span></code>. Because <code class="docutils literal notranslate"><span class="pre">SumoPhysicalEnvironment</span></code>
-tracks every SUMO vehicle (equipped and unequipped alike), even the four
-background <code class="docutils literal notranslate"><span class="pre">legacy_car</span></code> vehicles (<code class="docutils literal notranslate"><span class="pre">eb_legacy0</span></code>, <code class="docutils literal notranslate"><span class="pre">eb_legacy1</span></code>,
-<code class="docutils literal notranslate"><span class="pre">wb_legacy0</span></code>, <code class="docutils literal notranslate"><span class="pre">wb_legacy1</span></code>) that carry no OMNeT++ radio still cast dynamic
-metallic RF shadows across neighbor links.</p>
+<section id="can-the-radio-path-cross-an-obstacle">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Can the radio path cross an obstacle?</a><a class="headerlink" href="#can-the-radio-path-cross-an-obstacle" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DielectricObstacleLoss</span></code> uses the volumes along the direct path to
+compute attenuation. The static volumes come from
+<a class="reference download internal" download="" href="../../../../../_downloads/64b5339c10544eff84e7a92ae750612c/highway_env.xml"><code class="xref download docutils literal notranslate"><span class="pre">highway_env.xml</span></code></a>. Inspect the intersection
+segments below to see where material can affect a link.</p>
 <figure class="align-center" id="id4">
 <img alt="Close-up 3D view of the concrete highway overpass with concentric cyan ITS-G5 wave rings and spheres propagating over moving vehicles." src="../../../../../_images/qtenv-3d-overpass-waves.png" />
 <figcaption>
@@ -773,8 +698,6 @@ metallic RF shadows across neighbor links.</p>
 with <code class="docutils literal notranslate"><span class="pre">MediumOsgVisualizer</span></code> configured for <code class="docutils literal notranslate"><span class="pre">signalShape</span> <span class="pre">=</span> <span class="pre">&quot;both&quot;</span></code>.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>With <code class="docutils literal notranslate"><span class="pre">1.26</span> <span class="pre">mW</span></code> transmit power and <code class="docutils literal notranslate"><span class="pre">-85</span> <span class="pre">dBm</span></code> sensitivity, <code class="docutils literal notranslate"><span class="pre">DielectricObstacleLoss</span></code>
-creates measurable shadowing without breaking V2X connectivity:</p>
 <figure class="align-center" id="id5">
 <img alt="3D view of the concrete overpass piers and acoustic barriers showing crimson DielectricObstacleLoss intersection chords passing through the median pier." src="../../../../../_images/qtenv-3d-obstacle-rays.png" />
 <figcaption>
@@ -783,41 +706,45 @@ creates measurable shadowing without breaking V2X connectivity:</p>
 the concrete median overpass pier and acoustic barriers.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Disabling obstacle loss in <code class="docutils literal notranslate"><span class="pre">HighwayNoObstacles</span></code> increases total 16-second CAM
-receptions across the corridor from <strong>4,484</strong> (<code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code>) to
-<strong>4,511</strong> (+27 successful decodes). The 27 recovered packets sit directly behind
-overpass piers, median walls, and platoon shadowing: <code class="docutils literal notranslate"><span class="pre">eb_platoon1</span></code> (+6),
-<code class="docutils literal notranslate"><span class="pre">wb_sedan0</span></code> (+6), <code class="docutils literal notranslate"><span class="pre">wb_estate1</span></code> (+5), <code class="docutils literal notranslate"><span class="pre">eb_tail0</span></code> (+2), <code class="docutils literal notranslate"><span class="pre">wb_coupe1</span></code> (+2),
-<code class="docutils literal notranslate"><span class="pre">eb_platoon2</span></code> (+2), <code class="docutils literal notranslate"><span class="pre">eb_tail1</span></code> (+2), <code class="docutils literal notranslate"><span class="pre">eb_tail2</span></code> (+1), and <code class="docutils literal notranslate"><span class="pre">wb_patrol0</span></code>
-(+1).</p>
+<p>At 1.26 mW transmit power and −85 dBm sensitivity, switching off
+obstacle loss in <code class="docutils literal notranslate"><span class="pre">HighwayNoObstacles</span></code> increases total receptions of
+Cooperative Awareness Messages (CAMs) from 4,484 to 4,511. The difference
+of 27 combines all obstacles. To attribute a change to a particular
+pier or truck, isolate that object and compare the affected links.</p>
 </section>
-<section id="kinematic-cam-generation-across-diverse-traffic-roles">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">Kinematic CAM Generation across Diverse Traffic Roles</a><a class="headerlink" href="#kinematic-cam-generation-across-diverse-traffic-roles" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">CamService</span></code> follows ETSI EN 302 637-2 kinematic triggering rules (checking
-heading deltas <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">4°</span></code>, position displacement <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">4</span> <span class="pre">m</span></code>, and speed deltas
-<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.5</span> <span class="pre">m/s</span></code> against bounded generation intervals in <code class="docutils literal notranslate"><span class="pre">[100</span> <span class="pre">ms,</span> <span class="pre">1000</span> <span class="pre">ms]</span></code>),
-while roadside stations emit stationary CAMs at a fixed <code class="docutils literal notranslate"><span class="pre">roadsideInterval</span> <span class="pre">=</span> <span class="pre">500</span> <span class="pre">ms</span></code>.</p>
+<section id="why-do-some-cars-report-more-often">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Why do some cars report more often?</a><a class="headerlink" href="#why-do-some-cars-report-more-often" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CamService</span></code> checks for a change in heading above 4°, displacement
+above 4 m or a speed change above 0.5 m/s. The generation interval
+ranges from 100 ms to 1 s. The two fixed roadside stations report every
+500 ms. The delay between creating a report and starting its radio
+transmission can vary, so two successive transmissions can be closer
+together than two motion checks.</p>
 <figure class="align-center" id="id6">
-<img alt="Two-panel plot of vehicle speed trajectories and cumulative generated CAM counts over 16 seconds showing faster CAM accumulation on fast mainline cruisers than on merging ramp cars." src="../../../../../_images/cam-kinematics.png" />
+<img alt="Three speed traces above the intervals between consecutive CAM transmission starts. The ramp car has a gap of 800 ms and one motorway car has a gap of only 25 ms." src="../../../../../_images/cam-kinematics.png" />
 <figcaption>
-<p><span class="caption-text">SUMO vehicle kinematics and cumulative CAM generation over <code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">s</span></code> in
-<code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code>. Fast mainline cruisers cross the 4 m displacement rule
-every <code class="docutils literal notranslate"><span class="pre">100–200</span> <span class="pre">ms</span></code>, whereas merging ramp vehicles generate CAMs at a lower
-cadence until accelerating onto the mainline.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+<p><span class="caption-text">Match each color across the two panels. A high point in the lower
+panel means a <strong>longer</strong> wait between reports. For <code class="docutils literal notranslate"><span class="pre">ramp0</span></code> the
+longest gap is 800 ms. For <code class="docutils literal notranslate"><span class="pre">eb_platoon0</span></code> it is 300 ms.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Across <code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">s</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-set</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">sumoSeed</span> <span class="pre">=</span> <span class="pre">42</span></code>), the 18 SUMO-managed
-equipped vehicles plus 2 RSUs generate and transmit <strong>1,174</strong> CAMs and log
-<strong>4,484</strong> total CAM receptions (including <strong>227</strong> at <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> and <strong>315</strong>
-at <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code>).</p>
+<p>Look closely at <code class="docutils literal notranslate"><span class="pre">eb_relay0</span></code> (<code class="docutils literal notranslate"><span class="pre">vehicle[5]</span></code>) just after 4 s.
+<code class="docutils literal notranslate"><span class="pre">camGenerated</span></code> records two reports at 4.072063 and 4.172063 s,
+100 ms apart. Both are waiting before the first starts transmitting.
+<code class="docutils literal notranslate"><span class="pre">camTransmitted</span></code> records their starts at 4.177193 and 4.202409 s,
+only <strong>25.216 ms apart</strong>. The first report waited longer than the
+second. The motion check interval stayed at 100 ms.</p>
+<p>In 16 s, the 18 equipped vehicles and two roadside units send 1,174
+CAMs. One broadcast can reach several stations. The <strong>4,484 receptions</strong>
+sum those deliveries, including 227 at <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> and 315 at <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code>.</p>
 </section>
-<section id="multi-hop-rectangular-geobroadcast-denm-closed-loop-sumo-braking">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">Multi-Hop Rectangular GeoBroadcast DENM &amp; Closed-Loop SUMO Braking</a><a class="headerlink" href="#multi-hop-rectangular-geobroadcast-denm-closed-loop-sumo-braking" title="Link to this heading">¶</a></h2>
-<p>At <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">3.0</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> begins broadcasting a hazard DENM targeting an
-upstream <strong>220 m × 30 m</strong> rectangle centered at scene <code class="docutils literal notranslate"><span class="pre">(250,</span> <span class="pre">-3,</span> <span class="pre">0)</span> <span class="pre">m</span></code>
-(<code class="docutils literal notranslate"><span class="pre">48.13507297°</span> <span class="pre">N,</span> <span class="pre">11.58535885°</span> <span class="pre">E</span></code>; <code class="docutils literal notranslate"><span class="pre">distanceA</span> <span class="pre">=</span> <span class="pre">110</span> <span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">distanceB</span> <span class="pre">=</span> <span class="pre">15</span> <span class="pre">m</span></code>,
-<code class="docutils literal notranslate"><span class="pre">azimuth</span> <span class="pre">=</span> <span class="pre">90°</span></code>), repeating every <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">ms</span></code> for <code class="docutils literal notranslate"><span class="pre">2.0</span> <span class="pre">s</span></code> with
-<code class="docutils literal notranslate"><span class="pre">validity</span> <span class="pre">=</span> <span class="pre">8</span> <span class="pre">s</span></code> (expiring at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">11.0</span> <span class="pre">s</span></code>).</p>
+<section id="trace-one-warning-to-the-brakes">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Trace one warning to the brakes</a><a class="headerlink" href="#trace-one-warning-to-the-brakes" title="Link to this heading">¶</a></h2>
+<p>At 3 s, <code class="docutils literal notranslate"><span class="pre">DenmEventSource</span></code> triggers a Decentralized Environmental
+Notification Message (DENM). <code class="docutils literal notranslate"><span class="pre">DenmService</span></code> repeats the warning every
+250 ms for 2 s. The event stays valid for 8 s and expires at 11 s.
+The rectangle has half-length 110 m and half-width 15 m, centered at
+(250, −3) m. See <a class="reference internal" href="../../doc/denm.html"><span class="doc">Geographic delivery of a road warning</span></a> for a shorter forwarding example.</p>
 <figure class="align-center" id="id7">
 <img alt="3D view looking east toward the overhead steel VMS hazard gantry, emergency breakdown bay with parked hazard vehicle and cones, and propagating blue ITS-G5 wave." src="../../../../../_images/qtenv-3d-hazard-gantry.png" />
 <figcaption>
@@ -826,64 +753,37 @@ the emergency breakdown bay while westbound relay traffic forwards DENM
 warnings upstream.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Because <code class="docutils literal notranslate"><span class="pre">1.26</span> <span class="pre">mW</span></code> at <code class="docutils literal notranslate"><span class="pre">-85</span> <span class="pre">dBm</span></code> sensitivity (~198 m theoretical free-space
-limit, further attenuated by barriers) prevents <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> at <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">505</span> <span class="pre">m</span></code>
-from reaching vehicles west of the overpass directly, GeoNetworking routes each
-DENM across multiple westbound and eastbound hops. For repetition
-<code class="docutils literal notranslate"><span class="pre">geonw.seq_num</span> <span class="pre">=</span> <span class="pre">5</span></code> emitted at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.250000</span> <span class="pre">s</span></code>:</p>
-<ol class="arabic simple">
-<li><p><strong>Hop 1</strong> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.250104</span> <span class="pre">s</span></code>, RHL 10): <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> (<code class="docutils literal notranslate"><span class="pre">0a:aa:00:00:00:02</span></code>)
-transmits Contention-Based/greedy unicast to <code class="docutils literal notranslate"><span class="pre">vehicle[9]</span></code> (<code class="docutils literal notranslate"><span class="pre">wb_sedan0</span></code>,
-<code class="docutils literal notranslate"><span class="pre">0a:aa:00:00:00:0c</span></code>).</p></li>
-<li><p><strong>Hop 2</strong> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.250415</span> <span class="pre">s</span></code>, RHL 9): <code class="docutils literal notranslate"><span class="pre">vehicle[9]</span></code> forwards unicast to
-<code class="docutils literal notranslate"><span class="pre">vehicle[8]</span></code> (<code class="docutils literal notranslate"><span class="pre">wb_patrol0</span></code>, <code class="docutils literal notranslate"><span class="pre">0a:aa:00:00:00:0b</span></code>).</p></li>
-<li><p><strong>Hop 3</strong> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.250856</span> <span class="pre">s</span></code>, RHL 8): <code class="docutils literal notranslate"><span class="pre">vehicle[8]</span></code>, now inside the target
-rectangle, delivers the DENM to its local <code class="docutils literal notranslate"><span class="pre">denm</span></code> service and rebroadcasts
-inside the GeoBroadcast area.</p></li>
-<li><p><strong>Hop 4</strong> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.264486</span> <span class="pre">s</span></code>, RHL 7): Eastbound platoon leader <code class="docutils literal notranslate"><span class="pre">vehicle[1]</span></code>
-(<code class="docutils literal notranslate"><span class="pre">eb_platoon0</span></code>) receives and rebroadcasts downstream across the westbound
-lanes and bridge piers.</p></li>
-<li><p><strong>Hop 5</strong> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.264806</span> <span class="pre">..</span> <span class="pre">4.265564</span> <span class="pre">s</span></code>, RHL 6 → 5): <code class="docutils literal notranslate"><span class="pre">vehicle[3]</span></code>,
-<code class="docutils literal notranslate"><span class="pre">vehicle[2]</span></code>, <code class="docutils literal notranslate"><span class="pre">vehicle[4]</span></code>, and <code class="docutils literal notranslate"><span class="pre">vehicle[10]</span></code> deliver and re-disseminate
-inside the rectangle. Meanwhile, out-of-area <code class="docutils literal notranslate"><span class="pre">vehicle[7]</span></code> (<code class="docutils literal notranslate"><span class="pre">ramp0</span></code>) and
-<code class="docutils literal notranslate"><span class="pre">rampRsu</span></code> drop forwarding with <code class="docutils literal notranslate"><span class="pre">FORWARDING_DISABLED</span></code>.</p></li>
-</ol>
-<section id="closed-loop-sumo-adaptation">
-<h3><a class="toc-backref" href="#id19" role="doc-backlink">Closed-Loop SUMO Adaptation</a><a class="headerlink" href="#closed-loop-sumo-adaptation" title="Link to this heading">¶</a></h3>
-<p>Every <code class="docutils literal notranslate"><span class="pre">SumoHighwayVehicle</span></code> instantiates the new <code class="docutils literal notranslate"><span class="pre">DenmHazardResponseApp</span></code>
-(<a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/src/rodas/applications/its/sumo/DenmHazardResponseApp.ned">src/rodas/applications/its/sumo/DenmHazardResponseApp.ned</a>),
-connecting Facilities hazard lifecycle signals to live SUMO vehicle control:</p>
-<ul class="simple">
-<li><p>On receiving an active (non-cancellation) DENM, if <code class="docutils literal notranslate"><span class="pre">respondToHazard</span> <span class="pre">=</span> <span class="pre">true</span></code>,
-the app invokes <code class="docutils literal notranslate"><span class="pre">SumoMobility::requestSpeed(warningSpeed)</span></code> (here
-<code class="docutils literal notranslate"><span class="pre">16.67</span> <span class="pre">m/s</span> <span class="pre">≈</span> <span class="pre">60</span> <span class="pre">km/h</span></code>) and emits <code class="docutils literal notranslate"><span class="pre">hazardReactionTriggered</span></code>.</p></li>
-<li><p>On receiving <code class="docutils literal notranslate"><span class="pre">denmExpired</span></code> (or a cancellation DENM, or after an optional
-<code class="docutils literal notranslate"><span class="pre">releaseDelay</span></code>), it calls <code class="docutils literal notranslate"><span class="pre">SumoMobility::releaseSpeedControl()</span></code> and emits
-<code class="docutils literal notranslate"><span class="pre">hazardReactionCleared</span></code>, restoring free-flow SUMO car-following behavior.</p></li>
-</ul>
+<p>Follow sequence 5, submitted at 4.250 s. The gantry capture records a
+unicast to <code class="docutils literal notranslate"><span class="pre">wb_sedan0</span></code> at 4.250248 s. The sedan forwards toward
+<code class="docutils literal notranslate"><span class="pre">wb_patrol0</span></code>. Inside the rectangle, a station can both deliver the
+warning locally and rebroadcast it to neighbors. The remaining hop limit
+decreases at each forwarding step.</p>
+<p><code class="docutils literal notranslate"><span class="pre">DenmHazardResponseApp</span></code> listens to <code class="docutils literal notranslate"><span class="pre">DenmService</span></code>. In the response run
+it asks <code class="docutils literal notranslate"><span class="pre">SumoMobility</span></code> for 16.67 m/s (about 60 km/h). Look for
+<code class="docutils literal notranslate"><span class="pre">hazardReactionTriggered</span></code> between 4.250663 and 4.265054 s. Those times
+mark <strong>requests</strong>. Use <code class="docutils literal notranslate"><span class="pre">vehicleSpeed</span></code> to see when SUMO actually slows
+each vehicle. Expiry releases the speed constraint.</p>
 <figure class="align-center" id="id8">
-<img alt="Two-panel comparison showing vehicles decelerating from ~36 m/s to 16.67 m/s upon DENM reception at 4.25 s and re-accelerating after expiration at 11.0 s, versus flat high-speed cruise in the open-loop control." src="../../../../../_images/denm-closed-loop-braking.png" />
+<img alt="Six speed requests over 14.4 ms. Speed falls towards 16.67 m/s for vehicles acting on the warning." src="../../../../../_images/denm-closed-loop-braking.png" />
 <figcaption>
-<p><span class="caption-text">Closed-loop SUMO braking in <code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> versus open-loop reception in
-<code class="docutils literal notranslate"><span class="pre">HighwayNoHazardResponse</span></code>. In both runs all 6 target-zone vehicles log
-<code class="docutils literal notranslate"><span class="pre">denmReceived</span> <span class="pre">=</span> <span class="pre">6</span></code>; only <code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> triggers <strong>6</strong> SUMO speed
-adaptations (between <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.2507</span> <span class="pre">s</span></code> and <code class="docutils literal notranslate"><span class="pre">4.2651</span> <span class="pre">s</span></code>), holding <code class="docutils literal notranslate"><span class="pre">16.67</span> <span class="pre">m/s</span></code>
-until <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">11.0</span> <span class="pre">s</span></code> when the DENM expires and SUMO smoothly accelerates back
-toward <code class="docutils literal notranslate"><span class="pre">22.0–29.9</span> <span class="pre">m/s</span></code>.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The upper panel shows when each vehicle requested a lower speed.
+The first request comes from <code class="docutils literal notranslate"><span class="pre">wb_patrol0</span></code> (<code class="docutils literal notranslate"><span class="pre">vehicle[8]</span></code>).
+Read the horizontal axis in milliseconds from that request and
+the labels in seconds from simulation start. The lower panel
+follows four of those vehicles over seconds.
+Compare each solid line with its dashed control, then look for
+acceleration after 11 s.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-</section>
-<section id="metered-on-ramp-mapem-spatem-and-infrastructure-to-vehicle-observation">
-<h2><a class="toc-backref" href="#id20" role="doc-backlink">Metered On-Ramp MAPEM/SPATEM and Infrastructure-to-Vehicle Observation</a><a class="headerlink" href="#metered-on-ramp-mapem-spatem-and-infrastructure-to-vehicle-observation" title="Link to this heading">¶</a></h2>
-<p>At the southwest on-ramp, <code class="docutils literal notranslate"><span class="pre">SumoIntersectionStateProvider</span></code> reads live phase
-timing and topology from SUMO (<code class="docutils literal notranslate"><span class="pre">trafficLightIds</span> <span class="pre">=</span> <span class="pre">&quot;n_ramp_meter&quot;</span></code> +
-<a class="reference download internal" download="" href="../../../../../_downloads/9b98414fce839ec6981003671c63023d/ramp_intersection.xml"><code class="xref download docutils literal notranslate"><span class="pre">ramp_intersection.xml</span></code></a>) and drives <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code>’s
-<code class="docutils literal notranslate"><span class="pre">MapemService</span></code> (BTP-B port 2003, <code class="docutils literal notranslate"><span class="pre">its.messageId</span> <span class="pre">=</span> <span class="pre">5</span></code>, 1 Hz) and
-<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code> (BTP-B port 2004, <code class="docutils literal notranslate"><span class="pre">its.messageId</span> <span class="pre">=</span> <span class="pre">4</span></code>, 10 Hz). On-ramp
-vehicles <code class="docutils literal notranslate"><span class="pre">ramp0</span></code>, <code class="docutils literal notranslate"><span class="pre">ramp1</span></code>, and <code class="docutils literal notranslate"><span class="pre">ramp2</span></code> instantiate
-<code class="docutils literal notranslate"><span class="pre">IntersectionObservationApp</span></code> to correlate received V2I SPATEM indications
-against local SUMO signal phase ground truth.</p>
+<section id="which-ramp-signal-does-a-driver-see">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">Which ramp signal does a driver see?</a><a class="headerlink" href="#which-ramp-signal-does-a-driver-see" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SumoIntersectionStateProvider</span></code> combines SUMO’s live signal state with
+<a class="reference download internal" download="" href="../../../../../_downloads/9b98414fce839ec6981003671c63023d/ramp_intersection.xml"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">ramp</span> <span class="pre">map</span></code></a>. <code class="docutils literal notranslate"><span class="pre">MapemService</span></code>
+broadcasts the lane map (MAPEM) once a second on BTP-B port 2003.
+<code class="docutils literal notranslate"><span class="pre">SpatemService</span></code> broadcasts phase and timing (SPATEM) ten times a second
+on port 2004. <code class="docutils literal notranslate"><span class="pre">IntersectionObservationApp</span></code> on each ramp car matches its
+approach to the signal group and records the latest usable phase.</p>
 <figure class="align-center" id="id9">
 <img alt="3D view of the metered on-ramp showing the blue sedan approaching a green traffic signal under the roadside RSU cantilever radiating cerulean SPATEM waves." src="../../../../../_images/qtenv-3d-ramp-meter.png" />
 <figcaption>
@@ -893,31 +793,42 @@ against local SUMO signal phase ground truth.</p>
 </figcaption>
 </figure>
 <figure class="align-center" id="id10">
-<img alt="Timeline of SUMO ramp signal phase states and IntersectionObservationApp V2I SPATEM observations for ramp0, ramp1, and ramp2 showing sub-50 ms observation age." src="../../../../../_images/ramp-spatem-observation.png" />
+<img alt="Three ramp vehicles observe the signal at different times. The lower panel shows how old each usable report is, in milliseconds." src="../../../../../_images/ramp-spatem-observation.png" />
 <figcaption>
-<p><span class="caption-text">Ground-truth SUMO ramp meter state aligned with <code class="docutils literal notranslate"><span class="pre">IntersectionObservationApp</span></code>
-observed movement phases (<code class="docutils literal notranslate"><span class="pre">-1</span></code> before ramp entry, then cycling through <code class="docutils literal notranslate"><span class="pre">3</span></code>
-Stop-And-Remain, <code class="docutils literal notranslate"><span class="pre">6</span></code> Protected-Movement-Allowed, and <code class="docutils literal notranslate"><span class="pre">8</span></code> Protected-Clearance).</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+<p><span class="caption-text">Follow <code class="docutils literal notranslate"><span class="pre">ramp0</span></code> (<code class="docutils literal notranslate"><span class="pre">vehicle[7]</span></code>) first. Its observer reports red
+(3), then green (6) at 3.10019 s, yellow (8) at 9.10019 s and
+red again at 11.10019 s. A phase of −1 means the observer has
+no usable indication. The curves show what each car learned from
+received messages. The phases often coincide, so the lines overlap.</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Over the 16-second run, <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code> transmits <strong>16 MAPEMs</strong> and <strong>160 SPATEMs</strong>,
-yielding <strong>72</strong> total MAPEM and <strong>694</strong> total SPATEM vehicle receptions with
-<code class="docutils literal notranslate"><span class="pre">movementObservationAge</span> <span class="pre">&lt;=</span> <span class="pre">50</span> <span class="pre">ms</span></code> throughout the active on-ramp window.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">movementObservationAge</span></code> to check how old the information was
+when the observer reported it. The oldest usable sample for <code class="docutils literal notranslate"><span class="pre">ramp0</span></code>
+was 50.568 ms old. For <code class="docutils literal notranslate"><span class="pre">ramp1</span></code> and <code class="docutils literal notranslate"><span class="pre">ramp2</span></code> the maximum was about
+25.424 ms. The signal program can change before a car learns of it.</p>
+<p>The ramp unit sends 16 maps and 160 phase messages. The vehicles
+receive 72 and 694 copies respectively. As with CAMs, one broadcast
+can contribute a reception at several vehicles.</p>
 </section>
-<section id="access-profiles-mixed-mode-interop-obstacles-and-embedded-backend-parity">
-<h2><a class="toc-backref" href="#id21" role="doc-backlink">Access Profiles, Mixed-Mode Interop, Obstacles, and Embedded Backend Parity</a><a class="headerlink" href="#access-profiles-mixed-mode-interop-obstacles-and-embedded-backend-parity" title="Link to this heading">¶</a></h2>
-<p>Four profile and backend configurations isolate IEEE 802.11p vs. IEEE 802.11bd
-NGV behavior, obstacle sensitivity, and simulator coupling fidelity:</p>
+<section id="compare-the-radio-profiles-and-sumo-backends">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">Compare the radio profiles and SUMO backends</a><a class="headerlink" href="#compare-the-radio-profiles-and-sumo-backends" title="Link to this heading">¶</a></h2>
+<p>The table gives totals over 16 s for run 0, OMNeT++ seed set 0 and SUMO
+seed 42. Each row counts CAMs generated and transmitted, all CAM
+receptions, the subset at roadside units, accepted warnings, speed
+requests and received map and phase messages.</p>
 <figure class="align-center" id="id11">
-<img alt="Grouped bar chart comparing CAM transmissions, CAM receptions, RSU CAM receipts, and DENM reactions across Profile 1, Profile 2, Mixed NON_NGV_10, Mixed NGV Control, No Obstacles, and Embedded libsumo configurations." src="../../../../../_images/profiles-and-obstacles.png" />
+<img alt="Roadside reception falls to zero for native NGV car transmissions in the mixed network. Disabling obstacle loss increases the number of decoded reports at nine cars." src="../../../../../_images/profiles-and-obstacles.png" />
 <figcaption>
-<p><span class="caption-text">Aggregate 16-second scalar comparison across access profiles, mixed-mode
-fallback, free-space obstacle control, and embedded <code class="docutils literal notranslate"><span class="pre">libsumo</span></code> execution.</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The left panel compares five radio configurations. The shorter bars
+count the roadside share of all receptions. The right panel shows
+which vehicles gained receptions when obstacle loss was disabled.
+The table also includes the two controls for vehicle response and
+the SUMO backend.</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <div class="table-wrapper colwidths-given docutils container" id="id12">
 <table class="docutils align-default" id="id12">
-<caption><span class="caption-text">Quantitative 16-second results across core highway configurations</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<caption><span class="caption-text">Messages and speed requests in 16 seconds</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 24.0%" />
 <col style="width: 12.0%" />
@@ -971,12 +882,12 @@ fallback, free-space obstacle control, and embedded <code class="docutils litera
 <td><p>72 / 693</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HighwayNoHazardResponse</span></code></p></td>
-<td><p>1,174</p></td>
-<td><p>4,484</p></td>
-<td><p>542</p></td>
+<td><p>1,182</p></td>
+<td><p>4,159</p></td>
+<td><p>579</p></td>
 <td><p>6</p></td>
 <td><p><strong>0</strong></p></td>
-<td><p>72 / 694</p></td>
+<td><p>69 / 682</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HighwayNoObstacles</span></code></p></td>
 <td><p>1,174</p></td>
@@ -984,7 +895,7 @@ fallback, free-space obstacle control, and embedded <code class="docutils litera
 <td><p>542</p></td>
 <td><p>6</p></td>
 <td><p>6</p></td>
-<td><p>72 / 694</p></td>
+<td><p>71 / 694</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HighwayEmbedded</span></code> (libsumo)</p></td>
 <td><p>1,174</p></td>
@@ -997,49 +908,76 @@ fallback, free-space obstacle control, and embedded <code class="docutils litera
 </tbody>
 </table>
 </div>
-<p>Notice three decisive outcomes:</p>
-<ul class="simple">
-<li><p><strong>Full backwards-compatible interoperability</strong>: <code class="docutils literal notranslate"><span class="pre">HighwayMixed</span></code> pairs Profile 1
-RSUs with Profile 2 vehicles using <code class="docutils literal notranslate"><span class="pre">legacyGeoNetworking</span> <span class="pre">=</span> <span class="pre">true</span></code>
-(<code class="docutils literal notranslate"><span class="pre">NON_NGV_10</span></code> modulation fallback) and recovers all <strong>542</strong> RSU CAM receipts
-(227 at <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code>, 315 at <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code>). Turning off fallback in
-<code class="docutils literal notranslate"><span class="pre">HighwayMixedNgvControl</span></code> drops RSU CAM receipts to <strong>0</strong> because legacy
-Profile 1 radios cannot decode native IEEE 802.11bd NGV frames.</p></li>
-<li><p><strong>Bit-for-bit TraCI vs. Embedded equivalence</strong>: <code class="docutils literal notranslate"><span class="pre">HighwayEmbedded</span></code> runs
-the identical scenario inside the host process via <code class="docutils literal notranslate"><span class="pre">libsumocpp</span></code> and produces
-the exact same scalar totals (<strong>1,174 / 4,484 / 542 / 6 / 6 / 72 / 694</strong>) as
-socket-based <code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code>.</p></li>
-</ul>
+<p>Compare <code class="docutils literal notranslate"><span class="pre">HighwayMixed</span></code> with <code class="docutils literal notranslate"><span class="pre">HighwayMixedNgvControl</span></code>. The older
+profile 1 roadside radios receive 542 position reports when profile 2
+cars use the compatible <code class="docutils literal notranslate"><span class="pre">NON_NGV_10</span></code> format. They receive zero when
+the cars send native next-generation vehicular (NGV) frames. The newer
+radios can still receive the older roadside warning.</p>
+<p><code class="docutils literal notranslate"><span class="pre">HighwayEmbedded</span></code> runs SUMO in the same process. Its totals match
+<code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code>, which connects to SUMO over TraCI. Equal totals
+alone cannot establish identical event timing.</p>
 </section>
-<section id="channel-congestion-dcc-gatekeeping-and-cam-feedback">
-<h2><a class="toc-backref" href="#id22" role="doc-backlink">Channel Congestion, DCC Gatekeeping, and CAM Feedback</a><a class="headerlink" href="#channel-congestion-dcc-gatekeeping-and-cam-feedback" title="Link to this heading">¶</a></h2>
-<p>Starting at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.0</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">backgroundLoad</span></code> (stationed at <code class="docutils literal notranslate"><span class="pre">(250,</span> <span class="pre">-22,</span> <span class="pre">2)</span> <span class="pre">m</span></code>
-with <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">mW</span></code> TX power) injects 1,200-byte frames every <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">ms</span></code>, driving local
-CBR measured at <code class="docutils literal notranslate"><span class="pre">eb_platoon0</span></code> up to a peak around <strong>90.2%</strong>, well above the
-<strong>62%</strong> congestion feedback threshold.</p>
+<section id="should-the-sender-generate-fewer-reports">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Should the sender generate fewer reports?</a><a class="headerlink" href="#should-the-sender-generate-fewer-reports" title="Link to this heading">¶</a></h2>
+<p>At 4 s, <code class="docutils literal notranslate"><span class="pre">backgroundLoad</span></code> starts offering 5,000 packets of 1,200 bytes
+at 1.5 ms intervals. Compare the fraction of time the channel is busy
+(CBR) with the gap between CAM generation and transmission. Decentralized
+congestion control (DCC) can delay a packet at the interface. Feedback
+also lets the application change how often it creates one.</p>
 <figure class="align-center" id="id13">
-<img alt="Channel Busy Ratio time series and grouped CAM load comparison showing CAM feedback reducing generated CAMs by 40.5% under heavy channel saturation." src="../../../../../_images/congestion-dcc-feedback.png" />
+<img alt="Channel occupancy at one vehicle and total reports generated and transmitted with three congestion policies." src="../../../../../_images/congestion-dcc-feedback.png" />
 <figcaption>
-<p><span class="caption-text">Access-layer CBR trajectory (<code class="docutils literal notranslate"><span class="pre">eb_platoon0</span></code>) and 16-second CAM load comparison
-between <code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOff</span></code>, <code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOn</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">HighwayCongestionCamFeedback</span></code>.</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The left panel follows <code class="docutils literal notranslate"><span class="pre">eb_platoon0</span></code>. The bars on the right count
+reports across all stations. Observe the gap within each pair of bars.</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<ul class="simple">
-<li><p>With <strong>DCC only</strong> (<code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOn</span></code>), <code class="docutils literal notranslate"><span class="pre">CamService</span></code> keeps
-triggering kinetically (<strong>1,562</strong> CAMs generated), while DCC rate gating
-admits only <strong>1,186</strong> transmissions (<strong>3,389</strong> total CAM receptions).</p></li>
-<li><p>With <strong>DCC + Facilities CAM Feedback</strong> (<code class="docutils literal notranslate"><span class="pre">HighwayCongestionCamFeedback</span></code>),
-<code class="docutils literal notranslate"><span class="pre">CamService</span></code> scales back its own generation interval when effective CBR
-exceeds the threshold, cutting generated CAMs by <strong>40.5%</strong> to <strong>929</strong> and
-transmissions by <strong>22.3%</strong> to <strong>921</strong> (<strong>2,657</strong> total CAM receptions),
-preventing redundant queue buildup before packets ever reach the MAC.</p></li>
-</ul>
+<div class="table-wrapper docutils container" id="id14">
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-text">CAM counts across all stations over 16 s</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Generated</p></th>
+<th class="head"><p>Transmitted</p></th>
+<th class="head"><p>Receptions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOff</span></code></p></td>
+<td><p>1,180</p></td>
+<td><p>1,169</p></td>
+<td><p>3,324</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOn</span></code></p></td>
+<td><p>1,571</p></td>
+<td><p>1,193</p></td>
+<td><p>3,346</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HighwayCongestionCamFeedback</span></code></p></td>
+<td><p>930</p></td>
+<td><p>917</p></td>
+<td><p>2,610</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The busy ratio at <code class="docutils literal notranslate"><span class="pre">eb_platoon0</span></code> stays near 89% from the sample at
+4.1 s through 6.3 s in all three runs. The vehicle moves along the
+road while the interfering transmitter stays at x = 250 m. A low
+reading later in the trip describes the channel at that car. The
+source continues offering packets until about 11.5 s.</p>
+<p>Check <code class="docutils literal notranslate"><span class="pre">backgroundLoad.endpoint</span></code> separately. In
+<code class="docutils literal notranslate"><span class="pre">HighwayCongestionDccOff</span></code>, it submits 5,000 packets and transmits
+3,969. The MAC records 1,031 expired packets. Disabling DCC still
+leaves the 100 ms queue lifetime in place.</p>
+<p>With vehicle DCC alone, 378 generated reports never transmit within the run.
+With application feedback the gap falls to 13, and fewer reports reach
+receivers overall. To judge how well vehicles can track one another,
+also measure the age of the last report at each receiver.</p>
 </section>
 <section id="reproducing-the-showcase">
-<h2><a class="toc-backref" href="#id23" role="doc-backlink">Reproducing the Showcase</a><a class="headerlink" href="#reproducing-the-showcase" title="Link to this heading">¶</a></h2>
-<p>Run interactive 3D visual presets or execute the full 16-second verification matrix
-from <code class="docutils literal notranslate"><span class="pre">showcases/wireless/itsg5/highway</span></code>:</p>
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Reproducing the Showcase</a><a class="headerlink" href="#reproducing-the-showcase" title="Link to this heading">¶</a></h2>
+<p>Start at the repository root. The camera presets require Qtenv. Use the
+loop for numerical results. The road inputs are already built.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>showcases/wireless/itsg5/highway
 
 <span class="c1"># Interactive 3D OpenSceneGraph presets (SUMO must be installed)</span>
@@ -1059,26 +997,26 @@ rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w">
 <span class="c1"># Regenerate Matplotlib figures (inside the OMNeT++ Python environment)</span>
 python3<span class="w"> </span>plot_highway.py
 
-<span class="c1"># Optional: rebuild SUMO network or procedural 3D OSG assets</span>
+<span class="c1"># Optional: rebuild the SUMO road network</span>
 netconvert<span class="w"> </span>--node-files<span class="w"> </span>highway.nod.xml<span class="w"> </span>--edge-files<span class="w"> </span>highway.edg.xml<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--connection-files<span class="w"> </span>highway.con.xml<span class="w"> </span>--tllogic-files<span class="w"> </span>highway.tll.xml<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--offset.disable-normalization<span class="w"> </span><span class="nb">true</span><span class="w"> </span>--no-turnarounds<span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--write-metadata<span class="w"> </span><span class="nb">false</span><span class="w"> </span>--output-file<span class="w"> </span>highway.net.xml
 </pre></div>
 </div>
-<p>To inspect the PCAPNG traces recorded by <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> and <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code> in
-<code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> (note <code class="docutils literal notranslate"><span class="pre">frame.time_relative</span></code> is measured relative to each
-capture’s first frame near <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0.1</span> <span class="pre">s</span></code>):</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># Inspect the DENM seq_num=5 emission from hazardRsu (simtime t = 4.250104 s)</span>
+<p>Inspect the PCAPNG traces from <code class="docutils literal notranslate"><span class="pre">hazardRsu</span></code> and <code class="docutils literal notranslate"><span class="pre">rampRsu</span></code> in
+<code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code>. The <code class="docutils literal notranslate"><span class="pre">frame.time_epoch</span></code> field gives the capture
+time in simulation seconds.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># Inspect the DENM seq_num=5 emission from hazardRsu (simtime t = 4.250248 s)</span>
 tshark<span class="w"> </span>-n<span class="w"> </span>-r<span class="w"> </span>results/HighwayProfile1-hazard.pcapng<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-Y<span class="w"> </span><span class="s1">'geonw.ch.htype == 0x41 &amp;&amp; geonw.seq_num == 5'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>frame.time_relative<span class="w"> </span>-e<span class="w"> </span>wlan.sa<span class="w"> </span>-e<span class="w"> </span>wlan.da<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>frame.time_epoch<span class="w"> </span>-e<span class="w"> </span>wlan.sa<span class="w"> </span>-e<span class="w"> </span>wlan.da<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-e<span class="w"> </span>geonw.bh.rhl<span class="w"> </span>-e<span class="w"> </span>geonw.seq_num<span class="w"> </span>-e<span class="w"> </span>btpb.dstport<span class="w"> </span>-e<span class="w"> </span>its.messageId
 
 <span class="c1"># Inspect MAPEM (port 2003, msgId 5) and SPATEM (port 2004, msgId 4) on rampRsu</span>
 tshark<span class="w"> </span>-n<span class="w"> </span>-r<span class="w"> </span>results/HighwayProfile1-ramp.pcapng<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-Y<span class="w"> </span><span class="s1">'btpb.dstport == 2003 || btpb.dstport == 2004'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>frame.time_relative<span class="w"> </span>-e<span class="w"> </span>wlan.sa<span class="w"> </span>-e<span class="w"> </span>wlan.da<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>frame.time_epoch<span class="w"> </span>-e<span class="w"> </span>wlan.sa<span class="w"> </span>-e<span class="w"> </span>wlan.da<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-e<span class="w"> </span>btpb.dstport<span class="w"> </span>-e<span class="w"> </span>geonw.ch.htype<span class="w"> </span>-e<span class="w"> </span>its.messageId<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">12</span>
 </pre></div>
 </div>
@@ -1099,14 +1037,14 @@ tshark<span class="w"> </span>-n<span class="w"> </span>-r<span class="w"> </spa
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../../doc/congestion.html">
+          <a class="prev-page" href="../../doc/road-studies.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Decentralized congestion control</div>
+                <div class="title">Junctions, moving obstacles and connected braking</div>
                 
               </div>
             </a>
@@ -1140,18 +1078,14 @@ tshark<span class="w"> </span>-n<span class="w"> </span>-r<span class="w"> </spa
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">ETSI ITS-G5 3D SUMO Highway Showcase</a><ul>
-<li><a class="reference internal" href="#goals-and-feature-coverage">Goals and Feature Coverage</a></li>
-<li><a class="reference internal" href="#scenario-architecture-and-co-registered-3d-geometry">Scenario Architecture and Co-Registered 3D Geometry</a></li>
-<li><a class="reference internal" href="#dielectric-obstacle-loss-and-mixed-autonomy-traffic">Dielectric Obstacle Loss and Mixed-Autonomy Traffic</a></li>
-<li><a class="reference internal" href="#kinematic-cam-generation-across-diverse-traffic-roles">Kinematic CAM Generation across Diverse Traffic Roles</a></li>
-<li><a class="reference internal" href="#multi-hop-rectangular-geobroadcast-denm-closed-loop-sumo-braking">Multi-Hop Rectangular GeoBroadcast DENM &amp; Closed-Loop SUMO Braking</a><ul>
-<li><a class="reference internal" href="#closed-loop-sumo-adaptation">Closed-Loop SUMO Adaptation</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#metered-on-ramp-mapem-spatem-and-infrastructure-to-vehicle-observation">Metered On-Ramp MAPEM/SPATEM and Infrastructure-to-Vehicle Observation</a></li>
-<li><a class="reference internal" href="#access-profiles-mixed-mode-interop-obstacles-and-embedded-backend-parity">Access Profiles, Mixed-Mode Interop, Obstacles, and Embedded Backend Parity</a></li>
-<li><a class="reference internal" href="#channel-congestion-dcc-gatekeeping-and-cam-feedback">Channel Congestion, DCC Gatekeeping, and CAM Feedback</a></li>
+<li><a class="reference internal" href="#">How a motorway warning changes vehicle speed</a><ul>
+<li><a class="reference internal" href="#find-the-sender-and-the-target-area">Find the sender and the target area</a></li>
+<li><a class="reference internal" href="#can-the-radio-path-cross-an-obstacle">Can the radio path cross an obstacle?</a></li>
+<li><a class="reference internal" href="#why-do-some-cars-report-more-often">Why do some cars report more often?</a></li>
+<li><a class="reference internal" href="#trace-one-warning-to-the-brakes">Trace one warning to the brakes</a></li>
+<li><a class="reference internal" href="#which-ramp-signal-does-a-driver-see">Which ramp signal does a driver see?</a></li>
+<li><a class="reference internal" href="#compare-the-radio-profiles-and-sumo-backends">Compare the radio profiles and SUMO backends</a></li>
+<li><a class="reference internal" href="#should-the-sender-generate-fewer-reports">Should the sender generate fewer reports?</a></li>
 <li><a class="reference internal" href="#reproducing-the-showcase">Reproducing the Showcase</a></li>
 </ul>
 </li>

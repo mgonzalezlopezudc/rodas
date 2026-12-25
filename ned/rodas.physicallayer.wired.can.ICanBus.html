@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ICanBus</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -71,13 +71,13 @@
 <p>Exposes a bidirectional <tt>port[]</tt> gate vector interconnecting <a title="rodas.physicallayer.wired.can.ICanPhy" href="rodas.physicallayer.wired.can.ICanPhy.html">ICanPhy</a>
 transceivers over a shared wired-AND CAN medium.</p>
 <p><b>See also:</b> <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>, <a title="rodas.physicallayer.wired.can.ICanPhy" href="rodas.physicallayer.wired.can.ICanPhy.html">ICanPhy</a>, <a title="rodas.linklayer.can.contract.ICanInterface" href="rodas.linklayer.can.contract.ICanInterface.html">ICanInterface</a></p>
-<img src="rodas.physicallayer.wired.can.ICanBus-type.png" width="173" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.physicallayer.wired.can.ICanBus-type.png" width="173" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.can.ICanBus.html" title="" alt="" coords="0,35,173,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.physicallayer.wired.can.ICanBus-inheritance.png" width="85" height="114" usemap="#rodas.physicallayer.wired.can.ICanBus-inheritance"/>
+<img src="../_static/ned/rodas.physicallayer.wired.can.ICanBus-inheritance.png" width="85" height="114" usemap="#rodas.physicallayer.wired.can.ICanBus-inheritance"/>
 <map id="rodas.physicallayer.wired.can.ICanBus-inheritance" name="rodas.physicallayer.wired.can.ICanBus-inheritance">
 <area shape="rect" id="node1" href="rodas.physicallayer.wired.can.ICanBus.html" target="_parent" title="Module Interface ICanBus" alt="" coords="6,6,80,33"/>
 <area shape="rect" id="node2" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="7,81,79,109"/>
@@ -93,9 +93,8 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR
-priority arbitration, wired-AND ACK aggregation, and Error/Overload frame
-superposition without per-bit simulation events.</p>
+<p>Arbitrates simultaneous transmissions and delivers frames to the CAN
+transceivers on a shared bus.</p>
 </td>
    </tr>
 </table>
@@ -131,14 +130,14 @@ superposition without per-bit simulation events.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-physicallayer-wired-can-ICanBus.ned.html">src/rodas/physicallayer/wired/can/ICanBus.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

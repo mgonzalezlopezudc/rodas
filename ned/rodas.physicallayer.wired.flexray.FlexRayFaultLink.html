@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayFaultLink</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,22 +67,22 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Two-port wired FlexRay link fault injector extending <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a> with scripted outages and single-bit frame corruption.</p>
-<p>Inserts transparently between two <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a> segments (requiring both
-<tt>port[0]</tt> and <tt>port[1]</tt> to be connected) while preserving <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a>
-transmission tracking and <tt>txUpdate</tt> shortening propagation. Implements
-<a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a> <tt>IScriptable</tt> commands <tt>&lt;set-link-state module="..." enabled="true|false"/&gt;</tt>
-to drop or restore new transmissions, and
-<tt>&lt;corrupt-next-frame module="..." ingressPort="0|1" bitIndex="..."/&gt;</tt> to flip
-a single encoded wire bit on the next frame arriving at the armed port.</p>
+<p>Injects an outage or a single corrupted bit on a FlexRay path.</p>
+<p>Connect <tt>port[0]</tt> and <tt>port[1]</tt> between two <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a> segments. The link
+tracks transmissions like <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a> and forwards <tt>txUpdate</tt> messages when
+a transmission ends early.</p>
+<p>Use <tt>set-link-state</tt> in <a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a> to block or restore new
+transmissions. To corrupt just one frame, use <tt>corrupt-next-frame</tt> with the
+module path, <tt>ingressPort</tt> (0 or 1) and <tt>bitIndex</tt>. The link flips that bit
+in the next encoded frame arriving at the selected port.</p>
 <p><b>See also:</b> <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">FlexRayActiveStar</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>, <a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a></p>
-<img src="rodas.physicallayer.wired.flexray.FlexRayFaultLink-type.png" width="159" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.physicallayer.wired.flexray.FlexRayFaultLink-type.png" width="159" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html" title="" alt="" coords="0,35,159,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.physicallayer.wired.flexray.FlexRayFaultLink-inheritance.png" width="143" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayFaultLink-inheritance"/>
+<img src="../_static/ned/rodas.physicallayer.wired.flexray.FlexRayFaultLink-inheritance.png" width="143" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayFaultLink-inheritance"/>
 <map id="rodas.physicallayer.wired.flexray.FlexRayFaultLink-inheritance" name="rodas.physicallayer.wired.flexray.FlexRayFaultLink-inheritance">
 <area shape="rect" id="node1" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html" target="_parent" title="Simple Module FlexRayFaultLink" alt="" coords="6,81,138,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" target="_parent" title="Simple Module WireJunction [from inet] ↗" alt="" coords="20,6,123,33"/>
@@ -266,15 +266,16 @@ buffering mode, and channel-redundancy workload studies.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Two-port wired FlexRay link fault injector extending ~WireJunction with scripted outages and single-bit frame corruption.
+// Injects an outage or a single corrupted bit on a FlexRay path.
 //
-// Inserts transparently between two ~FlexRayWire segments (requiring both
-// `port[0]` and `port[1]` to be connected) while preserving ~WireJunction
-// transmission tracking and `txUpdate` shortening propagation. Implements
-// ~ScenarioManager `IScriptable` commands `&lt;set-link-state module=&quot;...&quot; enabled=&quot;true|false&quot;/&gt;`
-// to drop or restore new transmissions, and
-// `&lt;corrupt-next-frame module=&quot;...&quot; ingressPort=&quot;0|1&quot; bitIndex=&quot;...&quot;/&gt;` to flip
-// a single encoded wire bit on the next frame arriving at the armed port.
+// Connect `port[0]` and `port[1]` between two ~FlexRayWire segments. The link
+// tracks transmissions like ~WireJunction and forwards `txUpdate` messages when
+// a transmission ends early.
+//
+// Use `set-link-state` in ~ScenarioManager to block or restore new
+// transmissions. To corrupt just one frame, use `corrupt-next-frame` with the
+// module path, `ingressPort` (0 or 1) and `bitIndex`. The link flips that bit
+// in the next encoded frame arriving at the selected port.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~WireJunction, ~FlexRayWire, ~FlexRayActiveStar, ~FlexRayPhy, ~ScenarioManager
 //
@@ -290,14 +291,14 @@ buffering mode, and channel-redundancy workload studies.</p>
 }
 </span></pre>
 File: <a href="src-rodas-physicallayer-wired-flexray-FlexRayFaultLink.ned.html">src/rodas/physicallayer/wired/flexray/FlexRayFaultLink.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

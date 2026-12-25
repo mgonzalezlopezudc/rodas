@@ -3,183 +3,104 @@
 Controller Area Network (CAN) and ISO-TP
 ========================================
 
-If LIN is the nervous system's fingertips (cheap, slow, polled), then the
-**Controller Area Network (CAN)** is the workhorse backbone that transformed
-automotive engineering in the late 1980s. Before CAN, adding a new feature to
-a car meant stringing dedicated point-to-point copper wires between every pair
-of ECUs. Robert Bosch GmbH solved that wiring explosion with a deceptively
-brilliant idea: connect every ECU to a single **differential twisted pair**
-where messages are addressed by **what they mean** (not who sent them), and
-let the physical voltages themselves resolve simultaneous transmissions
-*without destroying a single bit of the winning frame*.
-
-Today, ISO 11898-1:2024 spans three backward-aware generations — **Classical
-CAN**, **CAN FD**, and **CAN XL** — paired with **ISO-TP (ISO 15765-2)** for
-multi-kilobyte diagnostics. This chapter explains the communication theory
-behind CAN's physical bus, bitwise arbitration, bit-stuffing jitter, fault
-confinement, and diagnostic transport, and shows how to build and analyze CAN
-networks in RODAS. For C++ internals, state machines, and extension hooks, see
-:doc:`/developers-guide/ch-can`.
-
-.. figure:: figures/can_arbitration_scenario.svg
-   :alt: Inside a sports sedan on a mountain pass, Body, Engine, and Brake ECUs share one CAN bus; when all three transmit together, the lowest-ID brake frame (0x080) wins without collision and reaches the brake actuator while lower-priority frames wait.
+.. figure:: figures/openings/bus-priority.svg
+   :alt: Both controllers send two zeros. On the third identifier bit the brake controller sends zero and the engine controller sends one. The brake frame continues.
    :align: center
    :width: 100%
 
-   Non-destructive priority arbitration on a shared CAN bus: the urgent
-   brake frame wins immediately while lower-priority ECUs wait.
+Three electronic control units (ECUs) share a pair of wires. The brake
+controller and the engine controller both want to send. How can one
+continue transmitting while the other stops, without corrupting the
+winner's frame?
+
+A **Controller Area Network** (CAN) uses a frame identifier to describe
+the data and resolve this competition. After looking at the bits on the
+bus, we will configure two nodes, follow one transfer and see how a
+diagnostic message can span many frames.
 
 .. _ug:sec:can:theory:
 
-Theoretical Foundations of CAN
-------------------------------
+How the bus chooses a sender
+----------------------------
 
-Content-Based Broadcast Addressing
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A CAN frame is visible to every node on the bus. A receiver can use
+the identifier to decide whether to pass the data to its application.
+For example, the brake and dashboard controllers might both subscribe
+to wheel speed. The sender needs no list of subscribers.
 
-In Ethernet or IP networks, every packet carries a *source address* and a
-*destination address*. CAN takes the opposite approach: **message-oriented
-broadcast addressing**. Every frame carries a **CAN Identifier (ID)** that
-describes the *content* of the data — for instance, ``0x080`` might mean
-*"wheel brake pressure"* and ``0x100`` might mean *"engine RPM"*.
+On the shared pair, a **dominant** zero overrides a **recessive** one.
+With two senders, the bus value is the logical AND of the transmitted
+bits. Each sender reads the bus as it transmits. During **arbitration**
+a sender that writes one but reads zero stops and listens.
 
-When the Brake ECU transmits ``0x080``, every other ECU on the bus receives
-the electrical signal simultaneously. Each receiving controller runs a fast
-hardware **acceptance filter** against the ID and keeps only the messages its
-application cares about. Adding a new telemetry logger or stability controller
-requires **zero changes** to existing senders — the new node simply plugs into
-the twisted pair and subscribes to the relevant IDs.
+Consider two data frames with 11-bit identifiers. Read from the left.
 
-Wired-AND Physics and Non-Destructive CSMA/CR Arbitration
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. code-block:: text
 
-Standard half-duplex Ethernet (CSMA/CD) suffers a painful flaw under load: if
-two nodes transmit at the same instant, their voltages collide into garbage,
-both frames are destroyed, and both nodes back off randomly. CAN eliminates
-collision loss altogether through **Carrier Sense Multiple Access with
-Collision Resolution (CSMA/CR)**.
+   Brake        0x080    0 0 0 1 0 0 0 0 0 0 0
+   Powertrain   0x100    0 0 1                    waits
+   Bus                   0 0 0 1 0 0 0 0 0 0 0
+                             ^ first difference
 
-Physically, a CAN bus is a twisted pair (``CAN_H`` and ``CAN_L``) terminated at
-both ends with **120 Ω** resistors to suppress reflections. Differential
-signaling cancels external electromagnetic noise because interference induces
-nearly identical voltages on both wires while the receiver reads only their
-difference :math:`V_{\text{diff}} = V_{\text{CAN\_H}} - V_{\text{CAN\_L}}`:
-
-- **Recessive bit** (logic ``1``): Transceivers release the bus; resistors hold
-  ``CAN_H`` and ``CAN_L`` together (:math:`V_{\text{diff}} \approx 0\text{ V}`).
-- **Dominant bit** (logic ``0``): Any transceiver actively drives ``CAN_H``
-  high (~3.5 V) and ``CAN_L`` low (~1.5 V), creating
-  :math:`V_{\text{diff}} \approx 2\text{ V}`.
-
-Because any single dominant driver overrides any number of recessive nodes, the
-bus behaves electrically as a **wired-AND** gate: ``0 AND 1 = 0``.
-
-Now watch what happens when three ECUs start transmitting simultaneously on an
-idle bus (starting with a dominant Start-of-Frame bit ``SOF = 0``), sending
-their 11-bit CAN IDs **most-significant bit (MSB) first** while continuously
-monitoring the actual voltage on the wire:
+The first two bits match. On the third, powertrain sees a zero and
+withdraws. The brake frame continues with its original bits intact.
+This is **non-destructive arbitration**. The smaller number wins here
+because both frames have the same identifier format. With an extended
+29-bit identifier, compare the leading 11 bits and arbitration control
+bits before the extension. A raw integer comparison can give the wrong
+order.
 
 .. figure:: figures/can_arbitration_and_generations.png
    :align: center
    :width: 100%
+   :alt: A sender that writes a one but reads a zero loses arbitration. The winning frame continues.
 
-   Top (A): Step-by-step CSMA/CR bitwise arbitration duel among Brake
-   (``0x080``), Powertrain (``0x100``), and Body (``0x200``) ECUs. Bottom (B):
-   Evolution of frame structure and bitrates from Classical CAN to CAN FD and
-   CAN XL.
+   Follow the first differing bit in the arbitration example. The frame
+   formats below it share the bus access mechanism.
 
-- At bit **ID9**, the Body ECU (``0x200`` = ``010 0000 0000``) tries to send a
-  recessive ``1``, while Brake and Powertrain drive a dominant ``0``. Body
-  reads back ``0 ≠ 1``, realizes a higher-priority message is on the wire, and
-  **immediately withdraws into receive mode**.
-- At bit **ID8**, the Powertrain ECU (``0x100`` = ``001 0000 0000``) sends
-  ``1`` while Brake sends ``0``. Powertrain reads back ``0 ≠ 1`` and withdraws.
-- The Brake ECU (``0x080`` = ``000 1000 0000``) never even notices the
-  contention! Its bits were never corrupted, zero airtime was wasted, and the
-  losing nodes automatically re-arbitrate once the current frame finishes.
+Why the same number of bytes can take longer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Two crucial consequences follow immediately:**
+Receivers use signal transitions to keep their sampling clocks aligned.
+In the dynamically stuffed part of a frame, five equal bits in a row
+cause the transmitter to insert the opposite bit. The receiver removes
+the inserted bit before passing on the data. A run of zeros therefore
+uses more wire time than alternating zeros and ones.
 
-1. **Numerically smaller CAN ID = higher priority** (because leading ``0``
-   bits are dominant). Safety-critical messages are always assigned the lowest
-   IDs.
-2. **Arbitration requires propagation round-trip within one bit time**: Every
-   node must see every other node's bit before the **Sample Point** of that
-   same bit. Internally, every CAN controller divides one bit time into
-   integer **Time Quanta (TQ)** partitioned into four segments —
-   **Sync_Seg** (1 TQ for edge synchronization), **Prop_Seg** (compensating for
-   two-way wire propagation delay :math:`2\tau_{\text{prop}}` plus transceiver
-   delays), **Phase_Seg1**, and **Phase_Seg2** (which can stretch or shrink by
-   the Synchronization Jump Width ``SJW`` to track clock drift, placing the
-   Sample Point around 75–87.5% of the bit). Because copper propagates signals
-   at roughly **5 ns/m**, at **1 Mbit/s** (1 µs bit time) the maximum bus
-   length is capped at **~40 meters** (~100 m at 500 kbit/s) — you simply
-   cannot beat the speed of light on copper!
-
-Bit-Stuffing, Clock Recovery, and Payload-Dependent Jitter
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-CAN has no separate clock wire; receivers synchronize their internal bit-timing
-state machines to the signal edges on the bus. What if a payload contains
-64 consecutive zeros? Without edges, receivers' clocks would drift apart and
-miscount the bits.
-
-Classical CAN and CAN FD solve this using **dynamic bit-stuffing**: whenever a
-transmitter emits **5 identical consecutive bits** (``00000`` or ``11111``) in
-the arbitration, control, or data fields, it automatically inserts one
-complementary **stuff bit** (which receivers strip back out).
-
-Notice the subtle real-time side effect: **the exact wire duration of a frame
-now depends on its payload bytes!** At 500 kbit/s, an 8-byte Classical CAN
-frame carrying ``0x00 0x00 ...`` can expand to **135 bits (270 µs)** due to
-worst-case stuffing, whereas the *exact same* 8-byte frame carrying alternating
-bits ``0xAA 0xAA ...`` takes only **111 bits (222 µs)** — a **48 µs (~22%)
-swing** caused purely by the data values! That content-dependent duration
-change is a classic source of **jitter** in CAN real-time response-time
-analysis — and it is one of the exact reasons **CAN XL** replaced dynamic
-stuffing with **fixed stuff bits** (inserted at regular 10-bit intervals
-regardless of payload content), achieving **zero payload-dependent jitter**.
+At 500 kbit/s a nominal bit lasts 2 µs. In the
+:doc:`stuffing experiment </showcases/can/bitstuffing/doc/index>`, changing
+eight data bytes from ``0xAA`` to ``0x00`` adds 26 µs. The difference
+includes changes to the checksum bits, so payload length alone cannot
+predict the exact duration.
 
 .. figure:: figures/can_bit_timing_and_stuffing.png
    :align: center
    :width: 100%
+   :alt: Receivers sample the difference between wire levels. Inserted bits keep long runs of equal bits from hiding timing edges.
 
-   Physical-layer foundations of CAN: (A) differential ``CAN_H``/``CAN_L``
-   canceling common-mode EMI spikes, (B) the four bit-timing segments linking
-   cable propagation delay to the 1 Mbit/s length limit, and (C) dynamic
-   bit-stuffing jitter (``0x00`` vs. ``0xAA``) eliminated by CAN XL fixed
-   stuffing.
+   A shows how a differential receiver rejects noise common to both
+   wires. B shows where a bit is sampled. C compares the extra bits
+   added to two payloads. CAN XL uses fixed stuffing in the data phase.
 
 .. _ug:sec:can:generations:
 
-Evolution of CAN Generations: Classical CAN, CAN FD, and CAN XL
----------------------------------------------------------------
+Which frame format should I use?
+--------------------------------
 
-As vehicles grew more data-hungry, ISO 11898-1 evolved in three steps while
-preserving the core wired-AND arbitration concept:
+**Classical CAN** carries up to eight bytes. The base and extended
+formats use 11-bit and 29-bit identifiers respectively. A remote frame
+requests a value by identifier.
 
-1. **Classical CAN (1986 / ISO 11898-1)**: Single nominal bitrate (typically
-   125–500 kbit/s, up to 1 Mbit/s), **0–8 byte** payloads, 11-bit Base
-   (``cbff``) or 29-bit Extended (``ceff``) identifiers, and Remote
-   Transmission Request (**RTR**) frames for on-demand polling. Practical
-   goodput tops out around ~280 kbit/s at 500 kbit/s nominal rate.
-2. **CAN FD — Flexible Data-Rate (2012)**: Realizes that the speed-of-light
-   propagation constraint *only applies during arbitration* (when multiple ECUs
-   talk simultaneously). Once a single winner controls the bus, CAN FD sets the
-   **Bit Rate Switch (BRS)** bit and shifts gears to a faster **data-phase
-   bitrate** (typically **2–5 Mbit/s**, up to 8 Mbit/s) while expanding
-   payloads up to **64 bytes** (via a non-linear Data Length Code: 0–8, 12, 16,
-   20, 24, 32, 48, 64 B). It also adds the **Error State Indicator (ESI)** flag
-   and fixed stuff bits inside its stronger 17-/21-bit CRC.
-3. **CAN XL — Extended Data-Field Length (ISO 11898-1:2024)**: Bridges the gap
-   toward Automotive Ethernet with **1–2048 byte** payloads (big enough to
-   tunnel an entire 1500-byte Ethernet/IP packet!) at **10–20 Mbit/s** in the
-   data phase. Crucially, CAN XL cleanly **separates priority from
-   addressing**: the 11-bit ID controls *priority only*, while an 8-bit Service
-   Data Unit Type (**SDT**), an 8-bit Virtual CAN Network ID (**VCID** for up
-   to 256 logical virtual buses on one wire), and a 32-bit Acceptance Field
-   (**AF**) handle addressing and higher-layer multiplexing. Protected by a
-   13-bit Preamble CRC and 32-bit Frame CRC with **fixed stuff bits only**.
+**CAN FD** (Flexible Data Rate) increases the payload limit to 64 bytes.
+With bit rate switching (``brs``) enabled, arbitration still uses the
+nominal rate and data can travel faster. Above eight bytes, the data
+length code (DLC) selects 12, 16, 20, 24, 32, 48 or 64 bytes.
+
+**CAN XL** carries up to 2,048 bytes. Its priority identifier is
+separate from its virtual network identifier (VCID), service data unit
+type (SDT) and acceptance field (AF). This lets an application select
+traffic independently of its bus priority. Fixed stuffing in the fast
+data portion makes its length predictable for a given payload size.
 
 .. list-table:: Comparison of supported CAN frame formats in RODAS
    :header-rows: 1
@@ -204,67 +125,65 @@ preserving the core wired-AND arbitration concept:
      - ``"xl"``
      - 1–2048 B
      - Dual (:par:`xlDataBitrate`)
-     - 11-bit Priority ID, 8-bit ``VCID``, ``SDT``, 32-bit ``AF``, fixed stuffing only (zero payload jitter)
+     - 11-bit Priority ID, 8-bit ``VCID``, ``SDT``, 32-bit ``AF``, fixed stuffing in the data phase
 
 .. figure:: figures/can_frame_and_j1939.svg
    :align: center
    :width: 100%
+   :alt: The CAN FD header signals a change of bit rate. A J1939 identifier carries priority, message information and the sender address.
 
-   Top (A): Wire-level CAN FD dual-bitrate frame anatomy (showing where ``BRS``
-   shifts up to the fast data phase and how a 6-dominant-bit Active Error Flag
-   aborts a corrupted frame mid-flight). Bottom (B): How heavy vehicles pack
-   Priority, 18-bit PGN, and Source Address into a 29-bit SAE J1939 Extended
-   CAN ID.
+   In A, the bit rate switch (BRS) marks the change to the fast data
+   phase. Six dominant bits in an active error flag interrupt the frame.
+   B shows how a heavy vehicle using J1939 encodes priority, message
+   type and source address in a 29-bit identifier.
 
 .. _ug:sec:can:overview:
 
-RODAS's CAN and ISO-TP Architecture
------------------------------------
+From an application to the shared bus
+-------------------------------------
 
-RODAS's CAN model implements ISO 11898-1:2024 link-layer and physical-layer
-semantics at **event-driven frame granularity** — avoiding the huge CPU cost of
-simulating individual bit transitions while still computing exact MSB-first
-CSMA/CR arbitration priority, exact bitstream stuffing and CRC durations,
-dual-bitrate timing, and full ISO 11898-1 error confinement. The companion
-ISO-TP module implements ISO 15765-2:2024 segmentation, reassembly, and flow
-control over Classical CAN, CAN FD, and CAN XL.
+A :ned:`CanNode` represents one ECU. Start at its application and follow
+one frame through the diagram. A node can have several applications and
+more than one CAN interface.
 
-Both the ``Can`` and ``IsoTp`` project features are enabled by default. Key
-modules include:
+1. :ned:`CanApp` submits a message. If the application uses :ned:`IsoTp`,
+   that transport layer can divide the message into several frames.
+2. The transmit queue in :ned:`CanInterface` chooses which waiting
+   frame to offer. By default :ned:`PacketQueue` uses
+   ``CanIdPacketComparator`` to order frames by arbitration priority.
+3. :ned:`CanMac` competes for access. :ned:`CanPhy` calculates frame
+   timing from the bits, stuffing rules and selected rates.
+4. :ned:`CanBus` resolves simultaneous bids and accounts for errors,
+   overload frames and the gaps between transmissions. RODAS schedules
+   events at the boundaries of these phases.
+5. The receiving controller checks the frame and applies its acceptance
+   filter. If needed, :ned:`IsoTp` reassembles the application message.
 
-- :ned:`CanNode`: an ECU compound node combining applications (:ned:`CanApp`,
-  :ned:`CanSignalApp`, :ned:`CanDataApp`, :ned:`J1939App`,
-  :ned:`UdsReadDataApp`), an optional :ned:`IsoTp` transport layer, one or more
-  :ned:`CanInterface` modules, and optional SocketCAN :ned:`PcapRecorder`.
-- :ned:`CanInterface`: a CAN network interface containing a priority-ordered TX
-  queue (:ned:`PacketQueue` with ``CanIdPacketComparator``, or
-  :ned:`CanLatestValueQueue`), :ned:`CanMac`, and :ned:`CanPhy`.
-- :ned:`CanMac`: implements CSMA/CR bidding and retransmission, hardware
-  acceptance filtering, one-shot mode, and ISO 11898-1 error confinement.
-- :ned:`CanPhy`: computes exact or analytical frame durations (including
-  bit-stuffing), models dual-bitrate data phases, optional bit-timing checks,
-  and configurable fault/overload injection.
-- :ned:`CanBus`: models the shared wired-AND medium, resolving arbitration
-  contention, collisions, error/overload frames, and interframe space (IFS).
-- :ned:`IsoTp`: segments and reassembles payloads up to 65,535 bytes using
-  Single, First, Consecutive, and Flow Control frames.
+See the :doc:`developer guide </developers-guide/ch-can>` for the
+signals and tags exchanged at each step.
 
 .. figure:: figures/can_architecture.svg
    :align: center
    :width: 100%
+   :alt: CAN nodes, a diagnostic tester and a traffic monitor share a bus. Each node has a local queue and controller.
 
-   Structure of an RODAS :ned:`CanNode` connected alongside peer ECUs, a
-   diagnostic tester, and a bus sniffer on a shared wired-AND :ned:`CanBus`.
+   The diagnostic tester and the other controllers share the same bus.
+   The sniffer records the traffic so you can compare the sequence of
+   frames with the messages an application receives.
 
 .. _ug:sec:can:topology:
 
 Building a CAN Bus Network
 --------------------------
 
-Connect any number of :ned:`CanNode` instances to a single :ned:`CanBus` module
-through their :gate:`cang` and :gate:`port` gates:
+Connect the first CAN interface on each :ned:`CanNode` to the same
+:ned:`CanBus`. The ``++`` gives each controller its own connection to
+the shared bus.
 
 .. code-block:: ned
+
+   import rodas.node.can.CanNode;
+   import rodas.physicallayer.wired.can.CanBus;
 
    network SimpleCanBus
    {
@@ -281,149 +200,130 @@ through their :gate:`cang` and :gate:`port` gates:
            powertrainEcu.cang[0] <--> bus.port++;
    }
 
-Configure bus and transceiver bitrates, frame format, and application traffic
-in ``omnetpp.ini``:
+Set the bus and both interfaces to 500 kbit/s in ``omnetpp.ini``.
+The brake controller sends five CAN FD frames with a faster data
+phase at 2 Mbit/s. The powertrain controller only listens.
 
 .. code-block:: ini
 
+   [General]
+   network = SimpleCanBus
+   sim-time-limit = 50ms
    *.bus.nominalBitrate = 500kbps
-   *.ecu*.can[0].bitrate = 500kbps
-   *.ecu*.can[0].phy.fdDataBitrate = 2Mbps
+   *.*Ecu.can[0].bitrate = 500kbps
+   *.*Ecu.can[0].phy.fdDataBitrate = 2Mbps
 
-   *.ecu1.numApps = 1
-   *.ecu1.app[0].frameFormat = "fbff"
-   *.ecu1.app[0].canId = 0x110
-   *.ecu1.app[0].brs = true
-   *.ecu1.app[0].payloadLength = 64B
-   *.ecu1.app[0].sendInterval = 10ms
+   *.brakeEcu.numApps = 1
+   *.brakeEcu.app[0].frameFormat = "fbff"
+   *.brakeEcu.app[0].canId = 0x110
+   *.brakeEcu.app[0].brs = true
+   *.brakeEcu.app[0].payloadLength = 64B
+   *.brakeEcu.app[0].startTime = 1ms
+   *.brakeEcu.app[0].sendInterval = 10ms
+   *.brakeEcu.app[0].sendCount = 5
+   *.powertrainEcu.numApps = 1
+   *.powertrainEcu.app[0].sendCount = 0
+
+Check ``powertrainEcu.app[0].packetReceived:count`` for five frames.
+The receiver uses the same bit rates. A zero send count makes it a
+listener. For a ready-made three-node network, see :doc:`/README`.
 
 .. _ug:sec:can:arbitration:
 
 Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing
 ---------------------------------------------------------------
 
-Both the transmit queue (:ned:`PacketQueue` using ``CanIdPacketComparator``)
-and :ned:`CanBus` compare exact MSB-first on-wire arbitration bit sequences,
-where dominant ``0`` beats recessive ``1``. For the exact same 11-bit base
-identifier, wire-level control bits produce the deterministic precedence order:
-Classical Data > CAN FD > CAN XL > Classical Remote (``RTR``) > Extended ID
-(``IDE = 1``).
+There are two competitions. First, the interface chooses a frame from
+its own queue. Then the bus chooses among interfaces. A command may
+wait behind a frame that has already started, even if the command has
+the highest priority. This is **non-preemptive blocking**.
 
-**Non-preemptive blocking and real-time Response-Time Analysis (RTA)**: Once
-any ECU wins arbitration and enters its data phase, transmission is
-**non-preemptive** — even if an urgent Brake frame arrives 1 µs later, it must
-wait for the currently transmitting lower-priority frame (plus the 3-bit
-intermission) to finish before contending in the next arbitration round. In
-classic CAN schedulability theory (Tindell / Davis), the worst-case response
-time :math:`R_i` of message :math:`i` is the sum of three intuitive terms:
+For a particular message, separate the remaining time on an occupied
+bus, time spent waiting for other contenders and the message's own
+wire time. Include the required intermission between frames. In the
+:doc:`coexistence study </showcases/can/coexistence/doc/index>`, the
+largest observed delay with CAN XL background traffic exceeds the
+control message's 1 ms period. Change the start phase to see how much
+of the previous frame is still on the wire.
 
-.. math::
-
-   R_i = B_i + \sum_{j \in \text{hp}(i)} \left\lceil \frac{w_i + \tau_{\text{bit}}}{T_j} \right\rceil C_j + C_i
-
-where :math:`B_i = \max_{k \in \text{lp}(i)} C_k` is the **blocking time** of
-the single longest lower-priority frame on the bus, the sum captures
-**interference** from all higher-priority periodic frames :math:`\text{hp}(i)`,
-and :math:`C_i` is the frame's own worst-case wire duration.
-
-.. admonition:: Worked Blocking Insight: Mixing Classical CAN and 2048-Byte CAN XL
-
-   On a 500 kbit/s Classical CAN bus, the longest 8-byte lower-priority frame
-   adds at most :math:`B_i \approx 270\text{ }\mu\text{s}` of blocking to the
-   highest-priority Brake frame. Now place a single **2,048-byte CAN XL** frame
-   onto that same shared wire: even at a 10 Mbit/s data bitrate, its ~18,000
-   stuffed data bits still hold the wire for **~1.8 ms**! That is why CAN XL
-   data bitrates of 10–20 Mbit/s (or dedicated backbone buses) are essential
-   whenever large payloads coexist with tight 1–5 ms control loops.
-
-**Latest-value mailboxes vs. FIFO/priority queues**: Real automotive ECUs
-often use fixed hardware transmit mailboxes where a newer sensor reading simply
-*overwrites* an older unsent reading of the same CAN ID instead of piling up
-stale backlog. Replace the interface queue with :ned:`CanLatestValueQueue` to
-model mailbox semantics:
+For periodic sensor reports, you may prefer the latest value to a
+backlog. The following queue replaces an unsent packet with a new one
+having the same frame format, identifier and remote-request flag.
 
 .. code-block:: ini
 
-   *.ecu*.can[0].queue.typename = "CanLatestValueQueue"
+   *.*Ecu.can[0].queue.typename = "CanLatestValueQueue"
 
-**Controlling bit-stuffing and timing checks**: :ned:`CanPhy`'s
-:par:`stuffingMode` lets you switch cleanly between:
+Choose :par:`stuffingMode` on :ned:`CanPhy` according to the question.
+Use ``"exact"`` to include the effect of the data and CRC bits on
+timing. The ``"average"`` and ``"worst-case"`` modes estimate this
+cost. Use ``"none"`` as a reference without dynamic stuffing.
+Mandatory fixed stuff bits still occupy time.
 
-- ``"exact"``: builds the true bitstream, computes the exact CRC, and counts
-  every dynamic and fixed stuff bit (captures real payload-dependent jitter).
-- ``"average"`` or ``"worst-case"``: fast analytical estimates useful for
-  bounding studies.
-- ``"none"``: omits dynamic stuff bits while retaining mandatory fixed stuff
-  bits.
-
-Optional analytical timing validation (time quanta, sample point, oscillator
-tolerance, and propagation delay) can be enabled via
-:par:`enableBitTimingCheck` on :ned:`CanPhy` and
-:par:`enablePropagationDelay` on :ned:`CanBus`.
+To check the sampling point and oscillator tolerance, enable
+:par:`enableBitTimingCheck` on :ned:`CanPhy`. To account for propagation
+delay in the bus timing checks, set :par:`enablePropagationDelay` on
+:ned:`CanBus`.
 
 .. _ug:sec:can:filtering:
 
 Hardware Acceptance Filtering, RTR, and One-Shot Mode
 -----------------------------------------------------
 
-Each :ned:`CanMac` implements hardware acceptance filtering via
-:par:`acceptanceFilter` (comma- or semicolon-separated rules; empty means
-promiscuous):
+Set :par:`acceptanceFilter` on :ned:`CanMac` to select frames for
+delivery. An empty value accepts everything. Separate rules with a
+comma or semicolon. In ``id/mask``, each one in the mask selects a bit
+that must match. Omitting the mask requires an exact match.
 
-- Classical and CAN FD rules use ``id/mask`` (omitting ``/mask`` implies an
-  exact match; ``1`` bits in the mask must match).
-- CAN XL rules extend this with Virtual Channel ID and Acceptance Field masks:
-  ``id/mask@vcid/vcidMask:af/afMask``.
+For 11-bit identifiers, the first line accepts ``0x110`` and ``0x200``
+through ``0x20F``. On an extended frame these masks examine only the
+low 11 bits. The second matches CAN XL identifier ``0x100``, virtual
+channel ``0x02`` and acceptance field ``0x00001000``.
 
 .. code-block:: ini
 
-   *.ecu2.can[0].mac.acceptanceFilter = "0x110/0x7FF, 0x200/0x7F0"
-   *.ecu3.can[0].mac.acceptanceFilter = "0x100/0x7FF@0x02/0xFF:0x00001000/0xFFFFFFFF"
+   *.powertrainEcu.can[0].mac.acceptanceFilter = "0x110/0x7FF, 0x200/0x7F0"
+   *.anotherReceiver.can[0].mac.acceptanceFilter = "0x100/0x7FF@0x02/0xFF:0x00001000/0xFFFFFFFF"
 
-For Classical CAN on-demand polling, set :par:`rtr` to ``true`` on the
-requesting :ned:`CanApp` and :par:`autoReplyRtr` to ``true`` on the responding
-:ned:`CanApp`. Normally, a CAN controller retries indefinitely after
-transmission or ACK errors; in time-sensitive or diagnostic scenarios where
-stale retries are unwanted, set :par:`oneShotMode` to ``true`` on :ned:`CanMac`
-(note: one-shot suppresses error retries while still re-arbitrating after a
-normal arbitration loss).
+For on-demand polling with Classical CAN, set :par:`rtr` on the
+requesting :ned:`CanApp` and :par:`autoReplyRtr` on the responder.
+Both use the same identifier.
+
+By default, :ned:`CanMac` retries after a transmission error, including
+a missing acknowledgement. Set :par:`oneShotMode` to suppress these
+retries. A controller that loses arbitration can still bid again, as the
+:doc:`polling and retry showcase </showcases/can/rtroneshot/doc/index>`
+demonstrates.
 
 .. _ug:sec:can:errors:
 
 Error Detection, Fault Confinement, and Fault Injection
 -------------------------------------------------------
 
-Because every ECU listens to the bus simultaneously, CAN achieves remarkably
-strong error detection through five complementary mechanisms: **bit
-monitoring** (sender checks every bit it drives), **bit-stuffing rule check**
-(6 identical bits in a row is a violation), **CRC verification**, **frame form
-check** (fixed delimiters must be recessive), and **ACK slot check** (at least
-one healthy receiver must pull the ACK slot dominant — which is also why a lone
-CAN node wired to nothing on a lab bench sees continuous ACK errors and climbs
-to Error Passive, though ISO 11898-1 explicitly exempts ACK errors while Error
-Passive from incrementing ``TEC`` into Bus-Off!).
+A controller can detect a bit mismatch, a stuffing violation, a
+checksum (CRC) failure, a malformed field or a missing acknowledgement.
+An acknowledgement means at least one peer validated the transmission.
+It gives no assurance that a particular application accepted the data.
 
-When an ECU detects an error, it immediately aborts the corrupted frame by
-driving an **Error Flag** onto the bus so no node accepts bad data. Yet this
-creates an obvious hazard: what if a single broken transceiver constantly
-misreads the wire and blasts Error Flags forever?
+``CanMac`` tracks transmit and receive errors separately (``TEC`` and
+``REC``). A node starts **error active**. At 128 on either counter it
+becomes **error passive**, so its own error flag cannot drive the bus
+dominant. Above 255 on the transmit counter it enters **bus-off** and
+stops participating.
 
-ISO 11898-1 solves this through **Fault Confinement** (Clause 8.1.4). Every
-:ned:`CanMac` maintains a **Transmit Error Counter** (``TEC``) and **Receive
-Error Counter** (``REC``) with asymmetric weights (**+8** on TX error vs **−1**
-on TX success; **+1** on RX error vs **−1** on RX success). A node with a
-persistent local fault rapidly climbs from **Error Active** to **Error
-Passive** (where its passive recessive flags can no longer disrupt healthy
-peers!) and finally to **Bus-Off** (``TEC > 255``), completely disconnecting
-itself from the wire after just 32 consecutive failures:
+In the :doc:`fault example </showcases/can/errorconfinement/doc/index>`
+each injected transmit error adds eight to TEC. The 16th and 32nd
+failures reach the two thresholds. Other errors can follow different
+rules. For example, an isolated error-passive sender missing an ACK
+need not progress to bus-off.
 
 .. figure:: figures/can_error_states.png
    :align: center
    :width: 100%
+   :alt: As error counters rise, a transmitter can move from error active to error passive and then to bus-off.
 
-   ISO 11898-1 fault confinement state machine tracked by :ned:`CanMac`,
-   showing how asymmetric error counters quarantine a faulty ECU before it can
-   cripple healthy peers.
+   A fault changes the sender's and receiver's counters differently.
+   Follow the transmit error counter to see when the sender stops.
 
 In RODAS, you can inject bit, stuff, CRC, form, and ACK faults directly through
 :ned:`CanPhy` using :par:`frameErrorRate`, :par:`faultModel` (``"ber"`` or
@@ -431,96 +331,96 @@ Gilbert-Elliott ``"burst"``), or deterministic schedules
 (:par:`errorFrameSchedule`, :par:`rxErrorFrameSchedule`,
 :par:`overloadFrameSchedule`).
 
-.. figure:: figures/can_error_confinement_chart.png
+.. figure:: /showcases/can/errorconfinement/doc/media/tec_error_state.png
    :align: center
-   :width: 88%
+   :width: 100%
+   :alt: A 32-error burst isolates the sender for 3.04 ms. A 16-error burst ends with recovery on the next successful transmission.
 
-   Measured ``TEC`` and ``REC`` trajectories in RODAS through Error Passive
-   (``TEC = 128``), Bus-Off isolation (``TEC > 255``), and automatic recovery
-   after observing ``128 × 11`` consecutive recessive bits.
+   In the upper run the transmitter goes bus-off at 6.458 ms and
+   returns at 9.498 ms after counting 128 groups of eleven recessive
+   bits. In the lower run the next success brings TEC from 128 to 127.
+   It can transmit again without waiting for bus-off recovery.
 
 .. _ug:sec:can:isotp:
 
-Diagnostic Transport with ISO-TP (ISO 15765-2) and Higher-Layer Profiles
-------------------------------------------------------------------------
+How a diagnostic message crosses the bus
+----------------------------------------
 
-Classical CAN carries only 8 bytes per frame (and CAN FD 64 bytes), yet a
-mechanic's OBD-II diagnostic tester routinely needs to read a 17-byte Vehicle
-Identification Number (VIN), dump hundreds of bytes of fault codes, or flash a
-multi-kilobyte ECU firmware image using **Unified Diagnostic Services (UDS,
-ISO 14229)**.
-
-**ISO-TP (ISO 15765-2)** bridges that gap by providing segmentation,
-reassembly, and receiver-driven flow control for messages up to **65,535 bytes**
-over Classical CAN, CAN FD, or CAN XL:
+A diagnostic tester can ask an engine ECU for an identifier or a block
+of data using Unified Diagnostic Services (UDS). The ISO transport
+protocol (ISO-TP, ISO 15765-2) divides a large message into CAN frames
+and reassembles them at the receiver. The default receive buffer in
+``IsoTp`` is 65,535 bytes.
 
 .. figure:: figures/can_isotp_sequence.png
    :align: center
    :width: 100%
+   :alt: A short message fits in a single frame. A long transfer starts with a First Frame and a Flow Control reply.
 
-   ISO-TP (ISO 15765-2) diagnostic exchange between an OBD-II tester
-   (``0x7E0``) and an Engine ECU (``0x7E8``): Single Frame (A) vs. segmented
-   Multi-Frame transfer with Flow Control pacing (B).
+   The tester uses ``0x7E0`` and the engine controller replies on
+   ``0x7E8``. Compare the short exchange in A with the additional
+   permission and data frames in B.
 
-- **Single Frame (SF)**: Used when the entire message fits in one CAN frame
-  (≤ 7 B in Classical CAN, ≤ 62 B in 64-byte CAN FD) — for example, reading a
-  2-byte Engine RPM Data Identifier (``0x22 F4 0C`` → 5-byte response
-  ``0x62 F4 0C 1A F8``, Panel A above).
-- **Multi-Frame (FF → FC → CF)**: Automatically invoked for any larger payload
-  — from a 17-byte VIN (20 bytes with its 3-byte UDS header, requiring FF + FC
-  + 2 CFs on Classical CAN) up to a 512-byte fault-code dump or multi-kilobyte
-  firmware image (Panel B above). The sender transmits a **First Frame (FF)**
-  declaring the total byte length and starts its ``N_Bs`` timer. The receiver
-  replies with a **Flow Control (FC)** frame specifying Flow Status
-  (``CTS`` = Clear-to-Send, ``WAIT``, or ``OVFLW``), **Block Size** (``BS``)
-  (how many frames may arrive before the next FC), and **Minimum Separation
-  Time** (``STmin``) so a fast tester cannot overrun a small ECU's RAM buffer.
-  The sender then paces **Consecutive Frames (CF)** with wrapping 4-bit
-  sequence numbers ``0..15`` while the receiver guards against lost frames with
-  its ``N_Cr`` timeout.
+With normal addressing, a Classical CAN **Single Frame** carries up to
+seven message bytes. The first byte identifies the frame type and length.
+For a longer message, follow panel B.
 
-To use ISO-TP in RODAS, instantiate :ned:`IsoTp` inside :ned:`CanNode` and set
-:par:`useIsoTp = true` on :ned:`CanApp` (ordinary non-ISO-TP CAN frames still
-pass through untouched):
+1. The **First Frame** announces the total length and carries the first
+   bytes. The sender starts its ``N_Bs`` timer while it awaits permission.
+2. A **Flow Control** reply says whether to proceed, wait or abort.
+   The block size sets how many frames may follow before another reply.
+   ``STmin`` sets the minimum separation.
+3. **Consecutive Frames** carry the rest. A four-bit sequence number
+   helps the receiver detect a missing segment. Its ``N_Cr`` timer limits
+   the wait for the next one.
 
-.. code-block:: ini
+Run a 512-byte transfer
+~~~~~~~~~~~~~~~~~~~~~~~
 
-   *.tester.isotp.typename = "IsoTp"
-   *.tester.isotp.frameFormat = "fbff"
-   *.tester.isotp.brs = true
-   *.tester.isotp.txDl = 64B
-   *.tester.isotp.txCanId = 0x7E0
-   *.tester.isotp.rxCanId = 0x7E8
-   *.tester.app[0].useIsoTp = true
-   *.tester.app[0].payloadLength = 512B
+Use the `three-node CAN example <https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/can>`_.
+Both endpoints contain :ned:`IsoTp` and set ``useIsoTp = true`` on
+:ned:`CanApp`. The tester sends data on identifier ``0x7E0`` and listens
+for Flow Control on ``0x7E8``. The powertrain ECU reverses those roles.
+The body ECU records frames without reassembling them.
 
-   *.ecu.isotp.typename = "IsoTp"
-   *.ecu.isotp.frameFormat = "fbff"
-   *.ecu.isotp.txDl = 64B
-   *.ecu.isotp.txCanId = 0x7E8
-   *.ecu.isotp.rxCanId = 0x7E0
+.. code-block:: sh
 
-:ned:`IsoTp` supports Normal and Extended addressing (:par:`extendedAddressing`,
-:par:`targetAddress`), Flow Control parameters (:par:`blockSize`, :par:`stMin`,
-:par:`nWftMax`), padding (:par:`paddingEnabled`, :par:`paddingByte`), and
-protocol timers (:par:`nBsTimeout`, :par:`nCrTimeout`).
+   cd examples/can
+   rodas --release -u Cmdenv -c IsoTpDiagnostics -r 0
+   opp_scavetool query -l -T s -f 'name =~ "packetReceived:count"' \
+       results/IsoTpDiagnostics-*.sca
 
-Beyond raw :ned:`CanApp` traffic, RODAS includes three specialized higher-layer
-CAN applications:
+The powertrain application receives **one message**. The body application
+receives **eleven frames**. The First Frame carries 62 of the 512 bytes.
+The remaining 450 bytes need eight Consecutive Frames. With
+``blockSize = 4`` the receiver sends two Flow Control replies. The
+``stMin = 2`` setting requests a 2 ms minimum separation.
 
-- :ned:`UdsReadDataApp`: Implements a UDS ``ReadDataByIdentifier`` (service
-  ``0x22`` / positive response ``0x62``) client or fixed-value server over
-  :ned:`IsoTp`.
-- :ned:`J1939App`: Encodes **SAE J1939** 29-bit extended identifiers — packing
-  a 3-bit Priority, an 18-bit Parameter Group Number (``pgn``, split into
-  PDU Format / PDU Specific for peer-to-peer PDU1 or broadcast PDU2 messages),
-  and an 8-bit Source Address — widely used in commercial trucks, buses, and
-  agricultural/off-highway machinery.
-- :ned:`CanSignalApp` (and :ned:`CanDataApp`): Packs and decodes physical
-  vehicle signals (e.g., speed in km/h, coolant temperature in °C) using
-  ``raw * factor + offset`` bit layouts imported directly from industry
-  **.dbc** databases via ``python/rodas/automotive/dbc.py`` (detailed in
-  :doc:`ch-automotive-platform`).
+To change the experiment, adjust the receiver's ``blockSize`` or
+``stMin``. A block size of zero lets the sender finish after the first
+permission. ``nBsTimeout`` and ``nCrTimeout`` set the timers described
+above. ``nWftMax`` limits repeated wait requests. For extended addressing,
+set ``extendedAddressing`` and ``targetAddress``. To fill unused data
+bytes, set ``paddingEnabled`` and ``paddingByte``.
+
+Choose an application
+~~~~~~~~~~~~~~~~~~~~~
+
+* To read one diagnostic value, use :ned:`UdsReadDataApp` over :ned:`IsoTp`.
+  The client requests a data identifier with service ``0x22``. A server
+  with a matching fixed value returns a positive response (``0x62``).
+* To model a J1939 message on a truck or bus, use :ned:`J1939App`.
+  The 29-bit identifier carries priority, the type of data and the
+  source address. For an addressed message (PDU1), the low byte of
+  the parameter group number (``pgn``) is zero. Its place in the frame
+  identifier carries the destination. For a global message (PDU2),
+  that byte belongs to the group number.
+* To send a physical quantity such as wheel speed, use :ned:`CanSignalApp`.
+  The receiver converts the encoded integer to a value in physical units
+  using ``raw * factor + offset``. The helper
+  ``python/rodas/automotive/dbc.py`` reads layouts from a CAN database
+  (``.dbc``). For fixed, already encoded bytes use :ned:`CanDataApp`.
+  See :doc:`ch-automotive-platform` for an example.
 
 .. _ug:sec:can:results:
 
@@ -534,37 +434,18 @@ current bus phase (``IDLE|ARB|DATA|ERR|OVL|IFS``). You can also attach
 arbitration bids, wins, losses, and latest transmitted/received IDs directly on
 the 2D network canvas.
 
-To record Wireshark-compatible SocketCAN captures (``DLT 227``), set
-``*.ecu*.recordPcap = true`` on :ned:`CanNode`; this automatically configures
-:ned:`PcapRecorder` with ``CanSocketCanPcapRecorderHelper``. Key statistics
-include arbitration wins/losses, TX queueing delay, retransmissions, ``TEC`` /
-``REC`` trajectories, dynamic/fixed stuff-bit counts, per-phase bus utilization
-on :ned:`CanBus`, and ISO-TP drop/error counters.
+To record a SocketCAN capture for Wireshark (DLT 227), set
+``*.*Ecu.recordPcap = true`` for :ned:`CanNode` instances whose names
+end in ``Ecu``. The node configures :ned:`PcapRecorder` with
+``CanSocketCanPcapRecorderHelper``. Use the capture for arrival times.
+Compare it with queue delay, arbitration losses, retransmissions and
+error counters to explain an unexpected gap.
 
 .. _ug:sec:can:next:
 
-Where to Go Next
-----------------
+Follow a complete transfer
+--------------------------
 
-.. admonition:: Chapter Check — Make Sure You Can Explain
-
-   1. Why does a numerically *smaller* CAN ID always win arbitration — and why
-      does the speed of light on copper cap Classical CAN arbitration at ~40 m
-      for 1 Mbit/s?
-   2. Why can two 8-byte Classical CAN frames carrying different payloads
-      (``0x00`` vs. ``0xAA``) differ in wire duration by ~22%, and how does
-      **CAN XL** eliminate that jitter?
-   3. How do CAN's asymmetric ``TEC``/``REC`` rules (+8 vs. −1) quarantine a
-      "babbling idiot" ECU after 32 failures while letting transient EMI
-      glitches heal gracefully?
-   4. Why does a 17-byte VIN diagnostic read require ISO-TP **Multi-Frame**
-      flow control (``FF → FC → CF``) on Classical CAN, whereas a 2-byte Engine
-      RPM read fits in a **Single Frame**?
-
-CAN's event-driven arbitration is remarkably elegant, yet it still has three
-fundamental limits for safety-critical **x-by-wire** systems (such as
-steer-by-wire or redundant brake-by-wire): non-preemptive blocking and
-arbitration contention introduce jitter; a single twisted pair offers no
-built-in channel redundancy; and ECUs share no global synchronized clock.
-Chapter :doc:`ch-flexray` introduces **FlexRay**, which was engineered from the
-ground up to overcome all three limits.
+Use the :doc:`diagnostic showcase </showcases/can/isotp/doc/index>` to
+compare one message with the frames needed to deliver it. For a bus
+that reserves transmission opportunities in advance, see :doc:`ch-flexray`.

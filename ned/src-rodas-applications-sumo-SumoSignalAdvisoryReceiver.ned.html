@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoSignalAdvisoryReceiver.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,9 @@
       <td><a title="rodas.applications.sumo.SumoSignalAdvisoryReceiver" href="rodas.applications.sumo.SumoSignalAdvisoryReceiver.html">SumoSignalAdvisoryReceiver</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Vehicle UDP sink application that acts on <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for an upcoming green phase.</p>
+<p>Checks whether a vehicle could reach the stop line before the current green
+phase ends. Enable <tt>observeVehicleLanes</tt> and <tt>observeTrafficLightTiming</tt> on
+<a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>.</p>
 </td>
    </tr>
 </table>
@@ -87,17 +89,19 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">applications</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">udpapp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">UdpSink</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Vehicle UDP sink application that acts on ~SumoSignalAdvisory messages for an upcoming green phase.
+// Checks whether a vehicle could reach the stop line before the current green
+// phase ends. Enable `observeVehicleLanes` and `observeTrafficLightTiming` on
+// ~SumoScenarioManager.
 //
-// Extends ~UdpSink and coordinates with ~SumoMobility (requiring
-// `observeVehicleLanes = true` and `observeTrafficLightTiming = true` on
-// ~SumoScenarioManager). When `respondToAdvisory` is true and no override timer
-// is active, an incoming ~SumoSignalAdvisory triggers a temporary speed request
-// at `advisorySpeed` if the advisory is within `maximumAge`, `nextSwitch` is in
-// the future, the vehicle's upcoming signal matches `controllerId` with priority
-// green (`'G'`), and the remaining stop-line distance can be cleared before
-// `nextSwitch` at `advisorySpeed`. Speed control is released back to SUMO after
-// `holdTime` or when the node stops or crashes.
+// The UDP receiver compares each ~SumoSignalAdvisory with the next signal
+// reported by ~SumoMobility. The controller ID must match, the indication must
+// be priority green (`G`), the advice must be within `maximumAge` and
+// `nextSwitch` must still be in the future.
+//
+// With `respondToAdvisory` enabled and no active override, the receiver
+// requests `advisorySpeed` only if that speed would cover the remaining
+// distance in time. SUMO regains speed control after `holdTime` or when the
+// node stops or crashes.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~UdpSink, ~SumoSignalAdvisory, ~SumoSignalAdvisorySender, ~SumoMobility
 //
@@ -113,14 +117,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

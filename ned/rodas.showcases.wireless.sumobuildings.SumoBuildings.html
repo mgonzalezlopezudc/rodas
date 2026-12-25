@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoBuildings</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.wireless.sumobuildings.SumoBuildings-type.png" width="337" height="240" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.sumobuildings.SumoBuildings-type.png" width="642" height="279" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" title="configurator : Ipv4NetworkConfigurator
 [from inet] ↗
 
@@ -75,7 +75,7 @@ Assigns IPv4 addresses and sets up static routing for an IPv4 network.
 
 Source:
 configurator: Ipv4NetworkConfigurator {
-    @display(&quot;p=25,25&quot;);
+    @display(&quot;p=335,50&quot;);
 }" alt="configurator : Ipv4NetworkConfigurator
 [from inet] ↗
 
@@ -83,8 +83,8 @@ Assigns IPv4 addresses and sets up static routing for an IPv4 network.
 
 Source:
 configurator: Ipv4NetworkConfigurator {
-    @display(&quot;p=25,25&quot;);
-}" coords="-7,54,79,119">
+    @display(&quot;p=335,50&quot;);
+}" coords="293,69,379,134">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.environment.common.PhysicalEnvironment.html" title="physicalEnvironment : PhysicalEnvironment
 [from inet] ↗
 
@@ -92,7 +92,7 @@ The propagation of communication signals, the movement of communicating agents, 
 
 Source:
 physicalEnvironment: PhysicalEnvironment {
-    @display(&quot;p=95,25&quot;);
+    @display(&quot;p=335,155&quot;);
 }" alt="physicalEnvironment : PhysicalEnvironment
 [from inet] ↗
 
@@ -100,8 +100,8 @@ The propagation of communication signals, the movement of communicating agents, 
 
 Source:
 physicalEnvironment: PhysicalEnvironment {
-    @display(&quot;p=95,25&quot;);
-}" coords="62,57,205,116">
+    @display(&quot;p=335,155&quot;);
+}" coords="265,177,408,236">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -109,7 +109,7 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=160,25&quot;);
+    @display(&quot;p=525,50&quot;);
 }" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
@@ -117,8 +117,8 @@ This radio medium model uses scalar transmission power in the analog representat
 
 Source:
 radioMedium: Ieee80211ScalarRadioMedium {
-    @display(&quot;p=160,25&quot;);
-}" coords="178,58,271,116">
+    @display(&quot;p=525,50&quot;);
+}" coords="480,73,573,131">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer.html" title="environmentVisualizer : PhysicalEnvironmentCanvasVisualizer
 [from inet] ↗
 
@@ -126,7 +126,7 @@ Visualizes a physical environment on a 2D canvas.
 
 Source:
 environmentVisualizer: PhysicalEnvironmentCanvasVisualizer {
-    @display(&quot;p=210,25&quot;);
+    @display(&quot;p=525,155&quot;);
 }" alt="environmentVisualizer : PhysicalEnvironmentCanvasVisualizer
 [from inet] ↗
 
@@ -134,46 +134,54 @@ Visualizes a physical environment on a 2D canvas.
 
 Source:
 environmentVisualizer: PhysicalEnvironmentCanvasVisualizer {
-    @display(&quot;p=210,25&quot;);
-}" coords="216,54,370,119">
+    @display(&quot;p=525,155&quot;);
+}" coords="449,174,603,239">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" title="sender : AdhocHost
 [from inet] ↗
 
 A mobile wireless node that participates in ad hoc networks without centralized infrastructure.
 
 Source:
-sender: AdhocHost;" alt="sender : AdhocHost
+sender: AdhocHost {
+    @display(&quot;p=55,80&quot;);
+}" alt="sender : AdhocHost
 [from inet] ↗
 
 A mobile wireless node that participates in ad hoc networks without centralized infrastructure.
 
 Source:
-sender: AdhocHost;" coords="184,176,231,237">
+sender: AdhocHost {
+    @display(&quot;p=55,80&quot;);
+}" coords="33,99,80,164">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" title="receiver : AdhocHost
 [from inet] ↗
 
 A mobile wireless node that participates in ad hoc networks without centralized infrastructure.
 
 Source:
-receiver: AdhocHost;" alt="receiver : AdhocHost
+receiver: AdhocHost {
+    @display(&quot;p=150,80&quot;);
+}" alt="receiver : AdhocHost
 [from inet] ↗
 
 A mobile wireless node that participates in ad hoc networks without centralized infrastructure.
 
 Source:
-receiver: AdhocHost;" coords="33,176,87,237">
+receiver: AdhocHost {
+    @display(&quot;p=150,80&quot;);
+}" coords="124,99,178,164">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.wireless.sumobuildings.SumoBuildings-usage.png" width="1033" height="114" usemap="#rodas.showcases.wireless.sumobuildings.SumoBuildings-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.sumobuildings.SumoBuildings-usage.png" width="1032" height="114" usemap="#rodas.showcases.wireless.sumobuildings.SumoBuildings-usage"/>
 <map id="rodas.showcases.wireless.sumobuildings.SumoBuildings-usage" name="rodas.showcases.wireless.sumobuildings.SumoBuildings-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.sumobuildings.SumoBuildings.html" target="_parent" title="Network SumoBuildings" alt="" coords="337,6,456,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" target="_parent" title="Compound Module AdhocHost [from inet] ↗" alt="" coords="6,81,97,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.environment.common.PhysicalEnvironment.html" target="_parent" title="Compound Module PhysicalEnvironment [from inet] ↗" alt="" coords="121,81,280,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" target="_parent" title="Simple Module Ipv4NetworkConfigurator [from inet] ↗" alt="" coords="304,81,489,109"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer.html" target="_parent" title="Simple Module PhysicalEnvironmentCanvasVisualizer [from inet] ↗" alt="" coords="513,81,784,109"/>
-<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="808,81,1028,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.sumobuildings.SumoBuildings.html" target="_parent" title="Network SumoBuildings" alt="" coords="477,6,596,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" target="_parent" title="Simple Module Ipv4NetworkConfigurator [from inet] ↗" alt="" coords="248,81,433,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.environment.common.PhysicalEnvironment.html" target="_parent" title="Compound Module PhysicalEnvironment [from inet] ↗" alt="" coords="457,81,616,109"/>
+<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.AdhocHost.html" target="_parent" title="Compound Module AdhocHost [from inet] ↗" alt="" coords="640,81,732,109"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer.html" target="_parent" title="Simple Module PhysicalEnvironmentCanvasVisualizer [from inet] ↗" alt="" coords="756,81,1026,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">
@@ -189,7 +197,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=240,140</td>
+      <td>bgb=640,235,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -1476,33 +1484,37 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoBuildings</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=240,140&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=640,235,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">configurator</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ipv4NetworkConfigurator</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=25,25&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=335,50&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">physicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PhysicalEnvironment</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=95,25&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=335,155&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=160,25&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=525,50&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">environmentVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PhysicalEnvironmentCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=210,25&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=525,155&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">sender</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AdhocHost</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AdhocHost</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">sender</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AdhocHost</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=55,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AdhocHost</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=150,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
 }
 </span></pre>
 File: <a href="showcases-wireless-sumobuildings-SumoBuildings.ned.html">showcases/wireless/sumobuildings/SumoBuildings.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

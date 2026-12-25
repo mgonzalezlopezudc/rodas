@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>J1939App</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,15 +67,19 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Single-frame Classical CAN traffic with a J1939 identifier. PDU1 PGNs
-require a zero low byte and use destinationAddress; PDU2 PGNs are global.</p>
-<img src="rodas.applications.canapp.J1939App-type.png" width="107" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Sends one Classical CAN frame per J1939 message using a 29-bit identifier.</p>
+<p>The parameter group number (<tt>pgn</tt>) identifies the type of data. For an
+addressed message (PDU1), leave the low byte of <tt>pgn</tt> zero. The destination
+address occupies that byte in the transmitted identifier. For a global
+message (PDU2), the byte is part of the group number.</p>
+<p><b>See also:</b> <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></p>
+<img src="../_static/ned/rodas.applications.canapp.J1939App-type.png" width="107" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.canapp.J1939App.html" title="" alt="" coords="0,35,107,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.canapp.J1939App-inheritance.png" width="93" height="114" usemap="#rodas.applications.canapp.J1939App-inheritance"/>
+<img src="../_static/ned/rodas.applications.canapp.J1939App-inheritance.png" width="93" height="114" usemap="#rodas.applications.canapp.J1939App-inheritance"/>
 <map id="rodas.applications.canapp.J1939App-inheritance" name="rodas.applications.canapp.J1939App-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.canapp.J1939App.html" target="_parent" title="Simple Module J1939App" alt="" coords="6,81,88,109"/>
 <area shape="rect" id="node2" href="rodas.applications.canapp.CanApp.html" target="_parent" title="Simple Module CanApp" alt="" coords="11,6,83,33"/>
@@ -91,9 +95,8 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Configurable CAN and ISO-TP traffic generator and sink application supporting
-periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-and end-to-end deadline monitoring.</p>
+<p>Generates and receives CAN traffic. Use periodic sends to model a sensor or
+schedule individual frames for a specific event.</p>
 </td>
    </tr>
 </table>
@@ -501,8 +504,16 @@ and end-to-end deadline monitoring.</p>
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
-<span style="color: #a9a9a9; font-style: italic; ">// Single-frame Classical CAN traffic with a J1939 identifier. PDU1 PGNs
-// require a zero low byte and use destinationAddress; PDU2 PGNs are global.
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Sends one Classical CAN frame per J1939 message using a 29-bit identifier.
+//
+// The parameter group number (`pgn`) identifies the type of data. For an
+// addressed message (PDU1), leave the low byte of `pgn` zero. The destination
+// address occupies that byte in the transmitted identifier. For a global
+// message (PDU2), the byte is part of the group number.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanApp
+//
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">J1939App</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanApp</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
@@ -516,14 +527,14 @@ and end-to-end deadline monitoring.</p>
 }
 </span></pre>
 File: <a href="src-rodas-applications-canapp-J1939App.ned.html">src/rodas/applications/canapp/J1939App.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

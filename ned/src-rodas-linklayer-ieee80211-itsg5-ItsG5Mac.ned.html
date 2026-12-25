@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Mac.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Mac" href="rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html">ItsG5Mac</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.</p>
+<p>Delivers one copy of a repeated legacy frame on ITS-G5 profile 2.</p>
 </td>
    </tr>
 </table>
@@ -87,13 +87,13 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">linklayer</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ieee80211</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">Ieee80211Mac</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.
+// Delivers one copy of a repeated legacy frame on ITS-G5 profile 2.
 //
-// Extends ~Ieee80211Mac for IEEE 802.11bd / ITS-G5 profile 2 operation and uses
-// ~ItsG5Tx as its frame transmitter. Tracks received SIFS-spaced repetitions of
-// group-addressed `ITS_G5_NON_NGV_10` frames (keyed by transmitter, receiver,
-// sequence number, fragment number, and TID) and suppresses redundant copies before
-// passing frames to the upper layer.
+// ~ItsG5Tx can send a group-addressed legacy frame several times in one
+// exchange. A receiver may decode more than one copy. The MAC recognizes
+// repetitions separated by a short interframe space (SIFS) using the
+// transmitter, receiver, sequence number, fragment number and traffic
+// identifier. It suppresses later copies before delivery to the upper layer.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Tx, ~ItsG5Interface, ~ItsG5RateSelection, ~Ieee80211Mac
 //
@@ -105,14 +105,14 @@
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

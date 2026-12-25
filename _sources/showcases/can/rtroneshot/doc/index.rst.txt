@@ -1,44 +1,39 @@
-On-Demand RTR Polling and MAC One-Shot Mode
-===========================================
+Polling a CAN sensor and retrying after contention
+==================================================
 
-Goals
------
+Compare two ways to get a reading. In the first, the master sends a
+Remote Transmission Request (RTR) carrying a frame identifier and the
+requested length. The sensor's ``CanApp`` replies with data under the same
+identifier. In the second, the sensor sends readings periodically.
 
-Classical CAN provides two complementary mechanisms for managing sensor traffic
-and real-time freshness:
+Then compare two settings of ``CanMac.oneShotMode``. One-shot mode disables
+retries after a transmission error. Losing arbitration leaves a frame
+pending in both modes. The last two runs isolate this distinction by
+introducing a competing sender without injecting errors.
 
-1. **Remote Transmission Requests** (``RTR = 1``): a master ECU requests a
-   specific CAN ID on demand, and the owning sensor ECU replies automatically
-   with a data frame (``autoReplyRtr = true``), avoiding continuous periodic
-   bus load when readings are only needed occasionally.
-2. **MAC One-Shot Mode** (``oneShotMode = true``): a transmission error
-   exhausts the retry limit. A pending frame that loses arbitration still
-   participates in the next arbitration.
+See the `rodas/showcases/can/rtroneshot <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__ directory for the complete setup.
 
-| Source files location: `rodas/showcases/can/rtroneshot <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__
+How the nodes interact
+----------------------
 
-The Model
----------
+Four controllers share a 500 kbit/s Classical CAN bus. In every
+100 ms run, ``monitorEcu`` records the frames it receives.
 
-The network ``CanRtrOneShotShowcase`` connects ``masterEcu``, ``sensorEcu``,
-``highPrioEcu``, and ``monitorEcu`` to a 500 kbps Classical CAN ``CanBus``:
-
-- **RtrOnDemandPolling** vs. **PeriodicStreaming**: compares polling
-  ``sensorEcu`` (ID ``0x120``) every 10 ms via ``rtr = true`` /
-  ``autoReplyRtr = true`` against streaming ``0x120`` periodically every 1 ms
-  over a 0.1 s run.
-- **NormalRetryMode** vs. **OneShotMode**: ``highPrioEcu`` (ID ``0x080``, 2 ms
-  period) contends with ``sensorEcu`` (ID ``0x200``, 1 ms period) on every
-  other sample; ``OneShotMode`` sets ``sensorEcu.can[0].mac.oneShotMode = true``.
+* In ``RtrOnDemandPolling`` the master (``masterEcu``) requests a reading
+  with identifier ``0x120`` every 10 ms. The master uses ``rtr = true``
+  and the sensor uses ``autoReplyRtr = true``. In ``PeriodicStreaming``
+  the sensor sends that reading every 1 ms without waiting for a poll.
+* In ``NormalRetryMode`` and ``OneShotMode`` the sensor sends identifier
+  ``0x200`` every 1 ms. A higher-priority node (``highPrioEcu``) sends
+  ``0x080`` every 2 ms, so the two compete on alternate samples.
+  Only ``OneShotMode`` sets ``sensorEcu.can[0].mac.oneShotMode = true``.
 
 .. figure:: media/topology.png
    :align: center
    :width: 85%
+   :alt: The master polls a sensor. A third controller can compete for access while a monitor records the result.
 
    Network topology of ``CanRtrOneShotShowcase`` in Qtenv.
-
-.. literalinclude:: ../CanRtrOneShotShowcase.ned
-   :language: ned
 
 Results
 -------
@@ -47,10 +42,10 @@ Results
    :header-rows: 1
 
    * - Configuration
-     - Total Bus Frames
-     - Sensor App Samples
-     - Sensor MAC TX
-     - Sensor Arb. Losses
+     - Monitor receptions
+     - Samples released
+     - Sensor MAC sends
+     - Sensor bids lost
    * - ``RtrOnDemandPolling``
      - 18 (9 RTR + 9 Data)
      - 9
@@ -72,9 +67,11 @@ Results
      - 100
      - 50
 
-- On-demand RTR polling cuts bus frame count by **81.8%** (18 vs. 99 frames).
-  In ``results/rtr_polling.pcap``, ``tshark`` dissects each request/reply pair
-  directly via the SocketCAN ``CAN_RTR_FLAG``:
+The monitor counts 18 frames for nine readings and 99 for periodic
+streaming. Polling requests fewer samples and needs two frames per
+reading. The periodic sender releases its 100th sample at the run
+boundary, too late for the monitor to receive it. Inspect the alternating
+request and reply flags in ``results/rtr_polling.pcap``.
 
 .. code-block:: text
 
@@ -83,22 +80,28 @@ Results
    3   0.010000  →  CAN 16 ID: 288 (0x120), Length: 8 (Remote Transmission Request)
    4   0.010224  →  CAN 16 ID: 288 (0x120), Length: 8
 
-- Both contention configurations give the sensor another arbitration
-  opportunity. This workload compares arbitration behavior in the absence
-  of transmission faults.
+.. figure:: media/rtr_oneshot.png
+   :alt: Nine requests and nine replies compared with 99 periodic frames. Both retry modes record 50 lost bids.
 
-Reproducing the Results
------------------------
+   The left panel counts completed frames. An RTR frame carries no data,
+   so the count alone cannot tell you what fraction of time the bus was busy.
+
+Now compare the last two rows. Both have 50 lost bids and 100 sensor
+MAC sends. No transmission fault occurs, so the retry limit never comes
+into play. See :doc:`../../errorconfinement/doc/index` for a fault burst.
+
+Run the experiment
+------------------
 
 .. code-block:: bash
 
    cd showcases/can/rtroneshot
    for c in RtrOnDemandPolling PeriodicStreaming NormalRetryMode OneShotMode; do
-       rodas -u Cmdenv -c "$c"
+       rodas --release -u Cmdenv -r 0 -c "$c"
    done
    tshark -r - -c 6 < results/rtr_polling.pcap
    python3 plot_results.py
 
-Sources: :download:`omnetpp.ini <../omnetpp.ini>`,
+Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanRtrOneShotShowcase.ned <../CanRtrOneShotShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`

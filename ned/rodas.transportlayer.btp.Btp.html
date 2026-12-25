@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>Btp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,22 +67,23 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>ETSI Basic Transport Protocol (BTP-A and BTP-B) over one <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> router.</p>
-<p>Implements ETSI EN 302 636-5-1 multiplexing between ITS facilities services
-(such as <a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a>, <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>, <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a>, and <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a>) and a
-<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> router. Each entry in <tt>localPorts</tt> binds a distinct 16-bit BTP
-destination port to the matching <tt>(upperLayerIn[i], upperLayerOut[i])</tt> gate
-pair and validates bound <tt>BtpSocket</tt> sessions. Outgoing packets tagged with
-<a title="inet::BtpReq" href="inet-BtpReq.html">BtpReq</a> are encapsulated with <a title="inet::BtpAHeader" href="inet-BtpAHeader.html">BtpAHeader</a> (interactive) or <a title="inet::BtpBHeader" href="inet-BtpBHeader.html">BtpBHeader</a>
-(non-interactive); incoming packets are decapsulated and delivered with <a title="inet::BtpInd" href="inet-BtpInd.html">BtpInd</a>.</p>
-<p><b>See also:</b> <a title="inet::BtpHeader" href="inet-BtpHeader.html">BtpHeader</a>, <a title="inet::BtpAHeader" href="inet-BtpAHeader.html">BtpAHeader</a>, <a title="inet::BtpBHeader" href="inet-BtpBHeader.html">BtpBHeader</a>, <a title="inet::BtpReq" href="inet-BtpReq.html">BtpReq</a>, <a title="inet::BtpInd" href="inet-BtpInd.html">BtpInd</a>, <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a></p>
-<img src="rodas.transportlayer.btp.Btp-type.png" width="68" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<p>Routes messages between ITS services and <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> by destination port.</p>
+<p>The Basic Transport Protocol (BTP) uses the order of <tt>localPorts</tt> to match
+ports to gate pairs. For example, with <tt>[2001, 2002]</tt> a position report
+for port 2001 goes to <tt>upperLayerOut[0]</tt>. A warning for port 2002 goes
+to <tt>upperLayerOut[1]</tt>. Each service must bind its socket to the port at
+the index of its connected gates.</p>
+<p>On transmission, <a title="inet::BtpReq" href="inet-BtpReq.html">BtpReq</a> selects <a title="inet::BtpAHeader" href="inet-BtpAHeader.html">BtpAHeader</a> for interactive traffic or
+<a title="inet::BtpBHeader" href="inet-BtpBHeader.html">BtpBHeader</a> for non-interactive traffic. On reception, BTP removes the
+header and supplies <a title="inet::BtpInd" href="inet-BtpInd.html">BtpInd</a> to the service.</p>
+<p><b>See also:</b> <a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a>, <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>, <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a>, <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a></p>
+<img src="../_static/ned/rodas.transportlayer.btp.Btp-type.png" width="68" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="" alt="" coords="0,35,68,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.transportlayer.btp.Btp-inheritance.png" width="125" height="114" usemap="#rodas.transportlayer.btp.Btp-inheritance"/>
+<img src="../_static/ned/rodas.transportlayer.btp.Btp-inheritance.png" width="125" height="114" usemap="#rodas.transportlayer.btp.Btp-inheritance"/>
 <map id="rodas.transportlayer.btp.Btp-inheritance" name="rodas.transportlayer.btp.Btp-inheritance">
 <area shape="rect" id="node1" href="rodas.transportlayer.btp.Btp.html" target="_parent" title="Simple Module Btp" alt="" coords="27,81,99,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -98,7 +99,9 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+<p>Models an ITS-G5 station on one radio channel. Use the default passenger car
+(station type 5) or set <tt>roadsideUnit = true</tt> for a stationary roadside unit
+(type 15). These stations exchange unsigned messages.</p>
 </td>
    </tr>
 </table>
@@ -221,17 +224,19 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// ETSI Basic Transport Protocol (BTP-A and BTP-B) over one ~GeoNetworking router.
+// Routes messages between ITS services and ~GeoNetworking by destination port.
 //
-// Implements ETSI EN 302 636-5-1 multiplexing between ITS facilities services
-// (such as ~CamService, ~DenmService, ~MapemService, and ~SpatemService) and a
-// ~GeoNetworking router. Each entry in `localPorts` binds a distinct 16-bit BTP
-// destination port to the matching `(upperLayerIn[i], upperLayerOut[i])` gate
-// pair and validates bound `BtpSocket` sessions. Outgoing packets tagged with
-// ~BtpReq are encapsulated with ~BtpAHeader (interactive) or ~BtpBHeader
-// (non-interactive); incoming packets are decapsulated and delivered with ~BtpInd.
+// The Basic Transport Protocol (BTP) uses the order of `localPorts` to match
+// ports to gate pairs. For example, with `[2001, 2002]` a position report
+// for port 2001 goes to `upperLayerOut[0]`. A warning for port 2002 goes
+// to `upperLayerOut[1]`. Each service must bind its socket to the port at
+// the index of its connected gates.
 //
-// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~BtpHeader, ~BtpAHeader, ~BtpBHeader, ~BtpReq, ~BtpInd, ~GeoNetworking
+// On transmission, ~BtpReq selects ~BtpAHeader for interactive traffic or
+// ~BtpBHeader for non-interactive traffic. On reception, BTP removes the
+// header and supplies ~BtpInd to the service.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CamService, ~DenmService, ~MapemService, ~SpatemService
 //
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">Btp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
 {
@@ -248,14 +253,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-transportlayer-btp-Btp.ned.html">src/rodas/transportlayer/btp/Btp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

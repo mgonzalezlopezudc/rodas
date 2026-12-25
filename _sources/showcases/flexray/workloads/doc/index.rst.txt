@@ -1,62 +1,74 @@
-FlexRay Workload Performance Analysis
-=====================================
+How fresh is a sample when FlexRay delivers it?
+===============================================
 
-This showcase quantifies end-to-end application latency, deadline misses,
-goodput, Age of Information (AoI), controller transmit buffer outcomes, and
-directed inbound wire utilization across five controlled experiments on a
-symmetric dual active-star topology.
+Move a sample's release time by 3 µs and it can arrive almost **5 ms
+later**. The controller chooses the contents of a slot before it starts
+transmitting. A write just after that decision must wait a cycle.
 
-Setup
------
+.. figure:: phase.svg
+   :alt: Sample 20 arrives after 36 microseconds when released before slot assembly, or 5033 microseconds when released just after it.
 
-``FlexRayWorkloadShowcase`` uses three dual-channel ECUs on symmetric 10 Mbit/s
-``starA`` and ``starB`` active stars (100 ns forwarding delay, 75 ns branches,
-``pDelayCompensationA = pDelayCompensationB = 10``). ``faultLinkA`` on ECU 2's
-A branch enables deterministic channel-A omissions, while ``hasStatus = true``
-on ECU 2 verifies operational availability across the 50 ms observation window
-``[100.138 ms, 150.138 ms)`` (cycles 20–29, 10 full 5 ms communication cycles).
+   Follow sequence 20 in the application and buffer event files. Each row
+   is a separate run. The arrows show event order, with time in milliseconds.
 
-Experiments
------------
+What to measure
+---------------
 
-1. **Application-to-slot phase coupling** (``PhaseBefore``, ``PhaseAfter``):
-   Identical 5 ms releases shifted by 3 µs across ECU 0's slot 3 assembly instant
-   (``100.208 ms`` in cycle 20): releasing 1 µs before assembly yields 0.036 ms
-   mean latency and 2.536 ms mean AoI, whereas releasing 2 µs after misses to the
-   next cycle (5.033 ms mean latency, 7.533 ms mean AoI, 9/9 eligible misses).
-2. **Dynamic slot contention** (``EarlierSlotEmpty``, ``EarlierSlotOccupied``):
-   Occupying dynamic slot 86 on A shifts ECU 0's dynamic slot 87 delivery from
-   2.964 ms to 3.000 ms and raises inbound ``phyA`` utilization from 1.556% to
-   2.096% without hitting ``pLatestTx`` cutoff.
-3. **Fast oversampled streams** (``FastContinuous``, ``FastSingleShot``):
-   A 1 ms stream mapped to a 5 ms slot overwrites unconsumed versions
-   (40 superseded-without-sent outcomes over 10 cycles) and achieves identical
-   0.20 logical delivery ratio under both modes.
-4. **Sparse undersampled streams** (``SparseContinuous``, ``SparseSingleShot``):
-   A 10 ms stream mapped to a 5 ms slot leaves intervening odd slots unpopulated.
-   ``SparseSingleShot`` clears the buffer (``singleShotConsumed``), emits zero
-   ``snapshotSelected`` events, transmits a 25.4 µs static null frame visible on
-   the wire (1.524% ``phyA`` utilization), and produces zero application events in
-   intervening cycles, while ``SparseContinuous`` re-sends the stale value and
-   increments ``equalSequenceSuppressed``.
-5. **Single-channel vs redundant AB under omission** (``AOnly``, ``RedundantAB``,
-   ``AOnlyFault``, ``RedundantABFault``):
-   Disabling ``faultLinkA`` for cycles 20–23 drops ``AOnlyFault`` to 0.60
-   delivery ratio and 7.536 ms mean AoI, whereas ``RedundantABFault`` preserves
-   1.00 delivery ratio and 2.536 ms mean AoI via channel B (with ``phyB`` moving
-   from its 1.016% key-slot baseline in ``AOnly`` to 1.524% in ``RedundantAB``).
+ECU 0's ``FlexRayDemoApp`` writes numbered samples. ``FlexRayController``
+selects the value to send. Two active stars carry channels A and B to ECU 2,
+where the receiving application accepts a newer sequence and suppresses
+duplicates. ``FlexRayEventRecorder`` records the application, transmit
+buffer and incoming wire events separately.
+
+Look at cycles 20–29, from 100.138 ms up to 150.138 ms. **Latency** runs
+from a sample's generation to its first acceptance. **Age of information**
+measures how old the latest accepted sample is as time passes. When a
+sample goes missing, age continues to grow even if the remaining samples
+arrive quickly.
+
+Five comparisons
+----------------
+
+1. **Write just before or after slot 3.** In ``PhaseBefore`` the sample
+   arrives 1 µs before assembly. In ``PhaseAfter`` it arrives 2 µs after.
+   Mean latency rises from 0.036 to 5.033 ms and mean age from 2.536 to
+   7.533 ms. Nine of ten new samples reach ECU 2 within the window.
+   All nine whose 5 ms deadlines fall within it are late.
+2. **Use an earlier dynamic slot.** Compare ``EarlierSlotEmpty`` with
+   ``EarlierSlotOccupied``. ECU 1 fills slot 86 on A. ECU 0's slot 87
+   latency rises from 2.964 to 3.000 ms. The fraction of time ECU 2's
+   incoming A link is busy rises from 1.556% to 2.096%.
+3. **Write every 1 ms.** In ``FastContinuous`` and ``FastSingleShot``,
+   five writes compete for one slot every 5 ms. The buffer replaces 40
+   unsent samples. Only ten of the 50 updates reach the application.
+4. **Write every 10 ms.** In ``SparseContinuous`` the controller sends
+   the previous value again. ECU 2 suppresses five duplicates.
+   ``SparseSingleShot`` clears the buffer after each send. The intervening
+   static slots carry null frames, which still occupy the wire. Both
+   runs deliver five new values and use 1.524% of the incoming A link.
+5. **Cut channel A for four cycles.** Compare ``AOnly`` and ``RedundantAB``
+   with ``AOnlyFault`` and ``RedundantABFault``. When ``faultLinkA`` opens,
+   the single path delivers six of ten updates and mean age rises to
+   7.536 ms. The redundant path delivers all ten via B, keeping mean age
+   at 2.536 ms. The cost is extra traffic on B.
+
+.. figure:: media/workloads.png
+   :alt: Application and wire measurements for the timing, buffer and redundancy experiments.
+
+   Compare delivery and age together. The fast stream loses many updates
+   but the sample selected for each transmission is still recent.
 
 Run the configurations
 ----------------------
 
-Run from ``showcases/flexray/workloads``:
+Start in ``showcases/flexray/workloads``.
 
 .. code-block:: sh
 
    for c in PhaseBefore PhaseAfter EarlierSlotEmpty EarlierSlotOccupied \
             FastContinuous FastSingleShot SparseContinuous SparseSingleShot \
             AOnly RedundantAB AOnlyFault RedundantABFault; do
-       rodas --debug -u Cmdenv -c "$c" -r 0
+       rodas --release -u Cmdenv -c "$c" -r 0
    done
 
 Analyze and plot with ``python3 ../analyze.py workloads``.

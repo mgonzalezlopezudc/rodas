@@ -1,12 +1,20 @@
 ITS-G5 vehicle and roadside communication
 =========================================
 
-These showcases use a 10 MHz ITS-G5 channel at 5.900 GHz for direct
-communication between vehicles and roadside stations. Follow a vehicle's
-position announcements, trace a roadside warning to a geographic area,
-compare the two access profiles, or measure how congestion control
-changes the timing of a packet burst. The road scenarios use INET
-mobility and unsigned facilities messages.
+ITS-G5 lets a vehicle send a message directly to nearby vehicles or a
+roadside unit (RSU). Start with four studies on a 10 MHz radio
+channel at 5.900 GHz. Then add moving traffic to see how a message
+can change a trip.
+
+* **Awareness** — How often does a moving car announce its position?
+* **Road warning** — Why does a relay forward a warning its own
+  application never accepts?
+* **Access profiles** — Can a vehicle with an older radio decode a
+  newer vehicle's messages?
+* **Congestion control** — Where do the missing packets go when a
+  sender has to limit its time on air?
+* **Road traffic** — Which traffic light applies to the car, and what
+  happens to its trip when it slows down early?
 
 .. toctree::
    :maxdepth: 1
@@ -15,19 +23,26 @@ mobility and unsigned facilities messages.
    denm
    profiles
    congestion
+   road-studies
 
-.. seealso::
+Use the :doc:`extended INET build </COMPATIBILITY>` for these comparisons.
+Run the commands from ``showcases/wireless/itsg5``. They use release
+libraries for both INET and RODAS, as in the
+:doc:`release build instructions </README>`.
+Use TShark for packet captures and ``opp_scavetool`` for counters.
 
-   For a full-stack 3D OpenSceneGraph and Eclipse SUMO motorway interchange
-   combining multi-hop rectangular DENM GeoBroadcast, closed-loop SUMO hazard
-   braking, MAPEM/SPATEM ramp metering, dielectric obstacle loss, and embedded
-   ``libsumo`` execution, see :doc:`../highway/doc/index`.
+How to read a station
+---------------------
 
-Run the commands in ``showcases/wireless/itsg5`` with OMNeT++ and the INET
-checkout configured and INET built in debug mode. Use ``-u Qtenv`` in
-place of ``-u Cmdenv`` to inspect the stations and their modules in the
-graphical simulator. Results go to ``results/`` by default. TShark is
-used to inspect the packet captures.
+Open an ``ItsStation``. The application services, called **facilities**,
+decide when to generate a message. The Basic Transport Protocol (BTP)
+selects the receiving service by port. The ``GeoNetworking`` router decides
+where to forward it. ``ItsG5Interface`` controls when and in which format
+it goes on air. A receiving station works back up this stack. The first
+four studies use INET mobility and unsigned messages.
+
+For live traffic, see :doc:`road-studies` and the
+:doc:`motorway study <../highway/doc/index>`.
 
 Following a packet in 2D
 ------------------------
@@ -40,7 +55,7 @@ ID, even across forwarding hops.
 
 .. code-block:: sh
 
-   rodas --debug -u Qtenv -c DenmGeoBroadcast -r 0
+   rodas --release -u Qtenv -c DenmGeoBroadcast -r 0
 
 .. figure:: figures/denm-exchange.png
    :align: center
@@ -63,8 +78,8 @@ forwarding. Arrow curvature separates messages on screen. The endpoints
 follow the vehicles as they move.
 
 Try ``CamMoving`` for teal position reports. In ``sumo/``, run
-``rodas --debug -u Qtenv -f intersection.ini -c IntersectionVisualized -r 0`` with
-the SUMO features enabled. Blue arrows show lane maps (MAPEM) and purple
+``rodas --release -u Qtenv -f intersection.ini -c IntersectionVisualized -r 0`` with
+SUMO installed. Blue arrows show lane maps (MAPEM) and purple
 arrows show signal phase and timing (SPATEM). Try ``CorridorPriorityVisualized``
 in the same INI file or ``Profile1Visualized`` in ``omnetpp.ini``. In
 ``highway/``, select ``HighwayEmbeddedVisualized`` and pause near 4.28 s in the
@@ -85,16 +100,15 @@ The separate ``Load`` benchmark bypasses the facilities services.
 3D views in Qtenv
 -----------------
 
-Build OMNeT++ with Qtenv and OpenSceneGraph, enable the RODAS
-``ItsG5OsgShowcases`` feature, and rebuild RODAS. From the showcase's
-``osg/`` directory, launch the moving CAM scenario and select the 3D
-view in the network inspector.
+Use OMNeT++ with Qtenv and OpenSceneGraph, INET with OSG enabled and
+RODAS built against that INET tree. From ``osg/``, launch the moving
+vehicle and select the 3D view in the network inspector.
 
 .. code-block:: sh
 
-   rodas --debug -u Qtenv -c CamMoving-3D --result-dir=results/3d
+   rodas --release -u Qtenv -c CamMoving-3D --result-dir=results/3d
 
-Each named configuration has a corresponding ``-3D`` variant. The CAM and DENM
+See ``osg/omnetpp.ini`` for the available ``-3D`` variants. The CAM and DENM
 views animate radio transmissions. The packet captures and results show
 which stations received and processed the messages.
 
@@ -119,7 +133,7 @@ Tracing packet decisions
 ------------------------
 
 To follow both CAM and DENM traffic, save the following as ``trace.ini``
-in the showcase directory:
+in the showcase directory.
 
 .. code-block:: ini
 
@@ -135,11 +149,11 @@ in the showcase directory:
    **.wlan.mac.hcf.cmdenv-log-level = info
    **.cmdenv-log-level = off
 
-Run the trace with event numbers, simulation times, and module paths:
+Include event numbers, simulation times and module paths in the trace.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -f trace.ini -c Trace -r 0 \
+   rodas --release -u Cmdenv -f trace.ini -c Trace -r 0 \
        --cmdenv-express-mode=false --cmdenv-event-banners=false \
        '--cmdenv-log-prefix=[%l] event=%e time=%t module=%M: '
 
@@ -148,3 +162,9 @@ identifier and reference time tie repeated submissions to the same event
 and version. The GeoBroadcast source address and sequence number identify
 one submission across relays. BTP, congestion samples, and packet drop
 reasons appear at detail level.
+
+
+In ``Trace`` at seed set 0, search for ``action=100/0``. The roadside
+service submitted it at 0.750000 s. The vehicle accepted it at 0.750689 s
+and the receiver at 0.751092 s. Look up the ``treeId`` on the submission
+line in your own log. The numeric ID can change when the network changes.

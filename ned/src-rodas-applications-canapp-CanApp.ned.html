@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanApp.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,9 +72,8 @@
       <td><a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Configurable CAN and ISO-TP traffic generator and sink application supporting
-periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-and end-to-end deadline monitoring.</p>
+<p>Generates and receives CAN traffic. Use periodic sends to model a sensor or
+schedule individual frames for a specific event.</p>
 </td>
    </tr>
 </table>
@@ -91,18 +90,21 @@ and end-to-end deadline monitoring.</p>
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">applications</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">contract</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">IApp</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Configurable CAN and ISO-TP traffic generator and sink application supporting
-// periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-// and end-to-end deadline monitoring.
+// Generates and receives CAN traffic. Use periodic sends to model a sensor or
+// schedule individual frames for a specific event.
 //
-// Generates Classical CAN (`cbff`, `ceff`), CAN FD (`fbff`, `feff`), or CAN XL
-// (`xl`) frames directly over ~CanMac (`useIsoTp = false`), or sends and receives
-// segmented SDUs through ~IsoTp (`useIsoTp = true`). Supports multiple payload
-// patterns (`constant`, `alternating`, `worstCaseStuffing`, `counter`, `prbs`),
-// optional trailing freshness counters, explicit DLC overrides, and latency
-// deadline checks against `CreationTimeTag`. When `autoReplyRtr` is enabled,
-// incoming Classical CAN RTR frames matching `canId` trigger an automatic data
-// frame response after `rtrReplyDelay`.
+// With `useIsoTp = false`, each send produces a Classical CAN (`cbff`, `ceff`),
+// CAN FD (`fbff`, `feff`) or CAN XL (`xl`) frame. With `useIsoTp = true`,
+// ~IsoTp can divide one application message across several frames and
+// reassemble it at the receiver.
+//
+// To study bit stuffing, keep the payload length fixed and change its pattern
+// (`constant`, `alternating`, `worstCaseStuffing`, `counter` or `prbs`). You
+// can also add a freshness counter or override the data length code. The
+// receiver uses `CreationTimeTag` to check the end-to-end deadline.
+//
+// For Classical CAN polling, enable `autoReplyRtr`. A matching remote request
+// for `canId` triggers a data frame after `rtrReplyDelay`.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanNode, ~CanMac, ~IsoTp, ~CanReq, ~CanInd, ~IsoTpReq, ~IsoTpInd
 //
@@ -154,14 +156,14 @@ and end-to-end deadline monitoring.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

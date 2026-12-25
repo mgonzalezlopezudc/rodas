@@ -9,7 +9,12 @@ stay aligned when they receive synchronization frames from each other.
 Setup
 -----
 
-Both configurations run the same passive bus and schedule for 240 ms.
+Each ``FlexRayNode`` has a local clock. ``FlexRayController`` uses the
+difference between expected and measured arrival times to adjust that
+clock's schedule. A clock running 100 parts per million (ppm) fast gains
+100 µs per second if left uncorrected.
+
+The first two configurations run the same passive bus and schedule for 240 ms.
 ``NominalClocks`` uses three nominal oscillators. ``OscillatorDrift`` uses
 offsets of −100 ppm, +100 ppm, and 0 ppm. The two coldstarters keep emitting
 sync frames in their key slots after startup. All receiving controllers
@@ -69,29 +74,37 @@ Run from ``showcases/flexray/synchronization``.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -c NominalClocks -r 0
-   rodas --debug -u Cmdenv -c OscillatorDrift -r 0
+   rodas --release -u Cmdenv -c NominalClocks -r 0
+   rodas --release -u Cmdenv -c OscillatorDrift -r 0
 
 Scripted runtime drift steps
 ----------------------------
 
-Three additional configurations extend ``NominalClocks`` with ``ScenarioManager``
-to inject calibrated oscillator frequency steps during network idle time (NIT)
-after 100 ms:
+In a second comparison, ``ScenarioManager`` changes ECU 0's oscillator
+frequency after startup. The changes occur in network idle time (NIT),
+the quiet interval at the end of a cycle.
 
-- ``NominalReference`` runs an inert script across nominal oscillators.
+- ``NominalReference`` leaves all three clocks unchanged.
 - ``FrequencyStep`` steps ECU 0 to ``+100 ppm`` at ``107.034 ms`` (cycle 16 NIT).
 - ``TemporaryFrequencyStep`` steps ECU 0 to ``+100 ppm`` at ``107.034 ms`` and
   restores ``0 ppm`` at ``127.034 ms`` (cycle 20 NIT).
 
-Both step timestamps fall inside quiescent NIT windows without overlapping wire
-activity on ECU 0's PHY. Plot the step response with
-``python3 ../analyze.py synchronization-steps``:
+Both changes briefly increase the spread to about 1.026 µs. Compare
+the final ``rateCorrection`` values. The controller still compensates
+for the permanent change, while the correction returns to zero after
+the temporary change. Run the three cases below and use
+``python3 ../analyze.py synchronization-steps`` to plot the response.
+
+.. figure:: media/synchronization-steps.png
+   :alt: Cycle-start spread and clock corrections after a sustained or temporary frequency change.
+
+   The peaks mark changes in oscillator frequency. Follow the corrections
+   after the peaks to distinguish the two runs.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -c NominalReference -r 0
-   rodas --debug -u Cmdenv -c FrequencyStep -r 0
-   rodas --debug -u Cmdenv -c TemporaryFrequencyStep -r 0
+   rodas --release -u Cmdenv -c NominalReference -r 0
+   rodas --release -u Cmdenv -c FrequencyStep -r 0
+   rodas --release -u Cmdenv -c TemporaryFrequencyStep -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

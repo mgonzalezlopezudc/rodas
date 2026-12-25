@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>WirelessBraking</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -68,7 +68,7 @@
 </span><div style="clear: both;"/>
 
 <p>A stationary source of intermittent co-channel interference beside the road.</p>
-<img src="rodas.examples.automotive.platform.WirelessBraking-type.png" width="775" height="580" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.platform.WirelessBraking-type.png" width="553" height="542" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" title="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -80,6 +80,7 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 0deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
+    @display(&quot;p=105,245;is=s&quot;);
 }" alt="coordinateSystem : Wgs84AnchoredGeographicCoordinateSystem
 [from inet] ↗
 
@@ -91,31 +92,40 @@ coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
     sceneLongitude = 0deg;
     sceneHeading = 90deg;
     sceneBank = 180deg;
-}" coords="421,54,544,115">
+    @display(&quot;p=105,245;is=s&quot;);
+}" coords="9,189,132,238">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" alt="radioMedium : Ieee80211ScalarRadioMedium
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=280,245;is=s&quot;);
+}" alt="radioMedium : Ieee80211ScalarRadioMedium
 [from inet] ↗
 
 This radio medium model uses scalar transmission power in the analog representation.
 
 Source:
-radioMedium: Ieee80211ScalarRadioMedium;" coords="141,143,234,197">
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=280,245;is=s&quot;);
+}" coords="141,191,234,236">
 <area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
-sumoManager: SumoScenarioManager;" alt="sumoManager : SumoScenarioManager
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=440,245;is=s&quot;);
+}" alt="sumoManager : SumoScenarioManager
 
-Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 
 Source:
-sumoManager: SumoScenarioManager;" coords="553,398,653,459">
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=440,245;is=s&quot;);
+}" coords="243,189,343,238">
 <area shape="rect" href="rodas.examples.automotive.connected.BrakeVehicle.html" title="front : BrakeVehicle
 
 Source:
@@ -123,6 +133,7 @@ front: BrakeVehicle {
     stationId = 10;
     vehicleId = &quot;front&quot;;
     brakeSource = true;
+    @display(&quot;p=610,140&quot;);
 }" alt="front : BrakeVehicle
 
 Source:
@@ -130,115 +141,152 @@ front: BrakeVehicle {
     stationId = 10;
     vehicleId = &quot;front&quot;;
     brakeSource = true;
-}" coords="700,268,736,310">
+    @display(&quot;p=610,140&quot;);
+}" coords="388,122,428,168">
 <area shape="rect" href="rodas.examples.automotive.connected.BrakeVehicle.html" title="middle : BrakeVehicle
 
 Source:
 middle: BrakeVehicle {
     stationId = 11;
     vehicleId = &quot;middle&quot;;
+    @display(&quot;p=390,140&quot;);
 }" alt="middle : BrakeVehicle
 
 Source:
 middle: BrakeVehicle {
     stationId = 11;
     vehicleId = &quot;middle&quot;;
-}" coords="335,526,383,568">
+    @display(&quot;p=390,140&quot;);
+}" coords="236,122,284,168">
 <area shape="rect" href="rodas.examples.automotive.connected.BrakeVehicle.html" title="rear : BrakeVehicle
 
 Source:
 rear: BrakeVehicle {
     stationId = 12;
     vehicleId = &quot;rear&quot;;
+    @display(&quot;p=165,140&quot;);
 }" alt="rear : BrakeVehicle
 
 Source:
 rear: BrakeVehicle {
     stationId = 12;
     vehicleId = &quot;rear&quot;;
-}" coords="36,159,72,201">
+    @display(&quot;p=165,140&quot;);
+}" coords="92,122,132,168">
 <area shape="rect" href="rodas.examples.automotive.gateway.GatewayScenario.html" title="onboard : GatewayScenario
 
 Source:
-onboard: GatewayScenario if detailed;" alt="onboard : GatewayScenario
+onboard: GatewayScenario if detailed {
+    @display(&quot;p=770,245;is=s&quot;);
+}" alt="onboard : GatewayScenario
 
 Source:
-onboard: GatewayScenario if detailed;" coords="430,503,489,564">
+onboard: GatewayScenario if detailed {
+    @display(&quot;p=770,245;is=s&quot;);
+}" coords="483,189,542,238">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager if interruptActuator;" alt="scenarioManager : ScenarioManager
+scenarioManager: ScenarioManager if interruptActuator {
+    @display(&quot;p=620,245;is=s&quot;);
+}" alt="scenarioManager : ScenarioManager
 [from inet] ↗
 
 ~ScenarioManager is for setting up and controlling simulation experiments.
 
 Source:
-scenarioManager: ScenarioManager if interruptActuator;" coords="-27,256,92,317">
+scenarioManager: ScenarioManager if interruptActuator {
+    @display(&quot;p=620,245;is=s&quot;);
+}" coords="354,189,473,238">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
-bus: CanBus if !detailed;" alt="bus : CanBus
+bus: CanBus if !detailed {
+    @display(&quot;p=205,340;is=s&quot;);
+}" alt="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
-bus: CanBus if !detailed;" coords="172,346,197,383">
+bus: CanBus if !detailed {
+    @display(&quot;p=205,340;is=s&quot;);
+}" coords="125,253,153,302">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-source: CanNode if !detailed;" alt="source : CanNode
+source: CanNode if !detailed {
+    @display(&quot;p=75,340;is=s&quot;);
+}" alt="source : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-source: CanNode if !detailed;" coords="118,365,164,422">
+source: CanNode if !detailed {
+    @display(&quot;p=75,340;is=s&quot;);
+}" coords="27,254,73,301">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-background: CanNode if !detailed && hasBackgroundTraffic;" alt="background : CanNode
+background: CanNode if !detailed && hasBackgroundTraffic {
+    @display(&quot;p=75,440;is=s&quot;);
+}" alt="background : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
-background: CanNode if !detailed && hasBackgroundTraffic;" coords="96,314,179,371">
+background: CanNode if !detailed && hasBackgroundTraffic {
+    @display(&quot;p=75,440;is=s&quot;);
+}" coords="9,320,92,367">
 <area shape="rect" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" title="receiver : BrakeCanReceiver
 
 Source:
-receiver: BrakeCanReceiver if !detailed;" alt="receiver : BrakeCanReceiver
+receiver: BrakeCanReceiver if !detailed {
+    @display(&quot;p=330,340;is=s&quot;);
+}" alt="receiver : BrakeCanReceiver
 
 Source:
-receiver: BrakeCanReceiver if !detailed;" coords="221,329,275,390">
+receiver: BrakeCanReceiver if !detailed {
+    @display(&quot;p=330,340;is=s&quot;);
+}" coords="193,253,247,302">
 <area shape="rect" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html" title="inputStage : VehicleCommandAdapter
 
 Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgoing path.
 
 Source:
-inputStage: VehicleCommandAdapter if !detailed;" alt="inputStage : VehicleCommandAdapter
+inputStage: VehicleCommandAdapter if !detailed {
+    @display(&quot;p=460,340;is=s&quot;);
+}" alt="inputStage : VehicleCommandAdapter
 
 Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgoing path.
 
 Source:
-inputStage: VehicleCommandAdapter if !detailed;" coords="280,324,354,385">
+inputStage: VehicleCommandAdapter if !detailed {
+    @display(&quot;p=460,340;is=s&quot;);
+}" coords="269,253,343,302">
 <area shape="rect" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" title="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
 
 Source:
-ecu: AutomotiveEcu if !detailed;" alt="ecu : AutomotiveEcu
+ecu: AutomotiveEcu if !detailed {
+    @display(&quot;p=280,430;is=s&quot;);
+}" alt="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
 
 Source:
-ecu: AutomotiveEcu if !detailed;" coords="369,319,409,380">
+ecu: AutomotiveEcu if !detailed {
+    @display(&quot;p=280,430;is=s&quot;);
+}" coords="175,312,203,361">
 <area shape="rect" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" title="sink : BrakeCommandSink
 
 Apply the same numbered brake snapshots as ~BrakeActuator after a transport adapter has removed the...
@@ -247,6 +295,7 @@ Source:
 sink: BrakeCommandSink if !detailed {
     transport = parent.zonal ? &quot;Ethernet&quot; : &quot;CAN&quot;;
     mobilityModule = &quot;^.rear.mobility&quot;;
+    @display(&quot;p=210,430;is=s&quot;);
 }" alt="sink : BrakeCommandSink
 
 Apply the same numbered brake snapshots as ~BrakeActuator after a transport adapter has removed the...
@@ -255,14 +304,19 @@ Source:
 sink: BrakeCommandSink if !detailed {
     transport = parent.zonal ? &quot;Ethernet&quot; : &quot;CAN&quot;;
     mobilityModule = &quot;^.rear.mobility&quot;;
-}" coords="427,333,467,394">
+    @display(&quot;p=210,430;is=s&quot;);
+}" coords="126,312,156,361">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="uplink : ZoneLink
 
 Source:
-uplink: ZoneLink if zonal;" alt="uplink : ZoneLink
+uplink: ZoneLink if zonal {
+    @display(&quot;p=565,400;is=s&quot;);
+}" alt="uplink : ZoneLink
 
 Source:
-uplink: ZoneLink if zonal;" coords="331,349,374,410">
+uplink: ZoneLink if zonal {
+    @display(&quot;p=565,400;is=s&quot;);
+}" coords="355,292,398,341">
 <area shape="rect" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html" title="outputStage : VehicleCommandAdapter
 
 Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgoing path.
@@ -270,6 +324,7 @@ Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgo
 Source:
 outputStage: VehicleCommandAdapter if zonal {
     canInput = false;
+    @display(&quot;p=510,525;is=s&quot;);
 }" alt="outputStage : VehicleCommandAdapter
 
 Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgoing path.
@@ -277,34 +332,47 @@ Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgo
 Source:
 outputStage: VehicleCommandAdapter if zonal {
     canInput = false;
-}" coords="380,369,464,430">
+    @display(&quot;p=510,525;is=s&quot;);
+}" coords="298,376,382,425">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="downlink[numPaths] : ZoneLink
 
 Source:
-downlink[numPaths]: ZoneLink if zonal;" alt="downlink[numPaths] : ZoneLink
+downlink[numPaths]: ZoneLink if zonal {
+    @display(&quot;p=245,525,column,70;is=s&quot;);
+}" alt="downlink[numPaths] : ZoneLink
 
 Source:
-downlink[numPaths]: ZoneLink if zonal;" coords="392,401,536,462">
+downlink[numPaths]: ZoneLink if zonal {
+    @display(&quot;p=245,525,column,70;is=s&quot;);
+}" coords="91,376,235,425">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.common.PacketMultiplexer.html" title="combine : PacketMultiplexer
 [from inet] ↗
 
 Connects multiple packet producers to one packet consumer.
 
 Source:
-combine: PacketMultiplexer if zonal;" alt="combine : PacketMultiplexer
+combine: PacketMultiplexer if zonal {
+    @display(&quot;p=65,540;is=s&quot;);
+}" alt="combine : PacketMultiplexer
 [from inet] ↗
 
 Connects multiple packet producers to one packet consumer.
 
 Source:
-combine: PacketMultiplexer if zonal;" coords="463,378,523,409">
+combine: PacketMultiplexer if zonal {
+    @display(&quot;p=65,540;is=s&quot;);
+}" coords="14,395,74,426">
 <area shape="rect" href="rodas.examples.automotive.platform.BodyClusters.html" title="body : BodyClusters
 
 Source:
-body: BodyClusters if bodyTraffic;" alt="body : BodyClusters
+body: BodyClusters if bodyTraffic {
+    @display(&quot;p=740,640;is=s&quot;);
+}" alt="body : BodyClusters
 
 Source:
-body: BodyClusters if bodyTraffic;" coords="733,367,773,428">
+body: BodyClusters if bodyTraffic {
+    @display(&quot;p=740,640;is=s&quot;);
+}" coords="476,452,510,501">
 <area shape="rect" href="rodas.applications.automotive.vehicle.LinTelemetry.html" title="telemetry[2] : LinTelemetry
 
 A completed LIN frame creates one telemetry packet on a dedicated link.
@@ -312,6 +380,7 @@ A completed LIN frame creates one telemetry packet on a dedicated link.
 Source:
 telemetry[2]: LinTelemetry if bodyTraffic && zonal {
     sourceModule = &quot;^.body.cluster[&quot; + string(index) + &quot;].master&quot;;
+    @display(&quot;p=95,640,column,75;is=s&quot;);
 }" alt="telemetry[2] : LinTelemetry
 
 A completed LIN frame creates one telemetry packet on a dedicated link.
@@ -319,27 +388,36 @@ A completed LIN frame creates one telemetry packet on a dedicated link.
 Source:
 telemetry[2]: LinTelemetry if bodyTraffic && zonal {
     sourceModule = &quot;^.body.cluster[&quot; + string(index) + &quot;].master&quot;;
-}" coords="420,152,503,213">
+    @display(&quot;p=95,640,column,75;is=s&quot;);
+}" coords="23,452,106,501">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="bodyLink[2] : ZoneLink
 
 Source:
-bodyLink[2]: ZoneLink if bodyTraffic && zonal;" alt="bodyLink[2] : ZoneLink
+bodyLink[2]: ZoneLink if bodyTraffic && zonal {
+    @display(&quot;p=280,640,column,75;is=s&quot;);
+}" alt="bodyLink[2] : ZoneLink
 
 Source:
-bodyLink[2]: ZoneLink if bodyTraffic && zonal;" coords="399,199,480,260">
+bodyLink[2]: ZoneLink if bodyTraffic && zonal {
+    @display(&quot;p=280,640,column,75;is=s&quot;);
+}" coords="147,452,228,501">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.common.PacketMultiplexer.html" title="bodyInputs : PacketMultiplexer
 [from inet] ↗
 
 Connects multiple packet producers to one packet consumer.
 
 Source:
-bodyInputs: PacketMultiplexer if bodyTraffic && zonal;" alt="bodyInputs : PacketMultiplexer
+bodyInputs: PacketMultiplexer if bodyTraffic && zonal {
+    @display(&quot;p=495,640;is=s&quot;);
+}" alt="bodyInputs : PacketMultiplexer
 [from inet] ↗
 
 Connects multiple packet producers to one packet consumer.
 
 Source:
-bodyInputs: PacketMultiplexer if bodyTraffic && zonal;" coords="375,270,453,301">
+bodyInputs: PacketMultiplexer if bodyTraffic && zonal {
+    @display(&quot;p=495,640;is=s&quot;);
+}" coords="291,461,369,492">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.noise.NoiseSource.html" title="interference : NoiseSource
 [from inet] ↗
 
@@ -354,7 +432,7 @@ interference: NoiseSource {
     transmitter.signalAnalogRepresentation = &quot;scalar&quot;;
     transmitter.centerFrequency = 5900MHz;
     transmitter.bandwidth = 10MHz;
-}" alt="interference : NoiseSource
+    @d..." alt="interference : NoiseSource
 [from inet] ↗
 
 A network node that generates periodic noise transmissions that can interfere with wireless...
@@ -368,12 +446,12 @@ interference: NoiseSource {
     transmitter.signalAnalogRepresentation = &quot;scalar&quot;;
     transmitter.centerFrequency = 5900MHz;
     transmitter.bandwidth = 10MHz;
-}" coords="243,448,326,509">
+    @d..." coords="442,245,525,310">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.platform.WirelessBraking-usage.png" width="138" height="114" usemap="#rodas.examples.automotive.platform.WirelessBraking-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.WirelessBraking-usage.png" width="138" height="114" usemap="#rodas.examples.automotive.platform.WirelessBraking-usage"/>
 <map id="rodas.examples.automotive.platform.WirelessBraking-usage" name="rodas.examples.automotive.platform.WirelessBraking-usage">
 <area shape="rect" id="node1" href="rodas.examples.automotive.platform.WirelessBraking.html" target="_parent" title="Network WirelessBraking" alt="" coords="6,6,133,33"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.noise.NoiseSource.html" target="_parent" title="Compound Module NoiseSource [from inet] ↗" alt="" coords="18,81,120,109"/>
@@ -381,7 +459,7 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.examples.automotive.platform.WirelessBraking-inheritance.png" width="140" height="190" usemap="#rodas.examples.automotive.platform.WirelessBraking-inheritance"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.WirelessBraking-inheritance.png" width="140" height="190" usemap="#rodas.examples.automotive.platform.WirelessBraking-inheritance"/>
 <map id="rodas.examples.automotive.platform.WirelessBraking-inheritance" name="rodas.examples.automotive.platform.WirelessBraking-inheritance">
 <area shape="rect" id="node1" href="rodas.examples.automotive.platform.WirelessBraking.html" target="_parent" title="Network WirelessBraking" alt="" coords="7,81,134,109"/>
 <area shape="rect" id="node3" href="rodas.examples.automotive.platform.AdaptiveBraking.html" target="_parent" title="Network AdaptiveBraking" alt="" coords="6,157,135,185"/>
@@ -479,6 +557,11 @@ The separate noise source inherited from WirelessBraking affects reception.</p>
       <td></td>
       <td></td>
    </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=830,750,#f4f7fa,#b8c5d0,1</td>
+      <td></td>
+   </tr>
 </table>
 <h3 class="subtitle">Unassigned submodule parameters</h3>
 <table class="deepparamstable">
@@ -531,7 +614,7 @@ The separate noise source inherited from WirelessBraking affects reception.</p>
       <td>string</td>
       <td>"traci"</td>
       <td>
-<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+<p>"traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.</p>
 </td>
    </tr>
    <tr>
@@ -9206,18 +9289,19 @@ ones with matching destination MAC address</p>
             </span><span style="color: #1a1a1a; ">transmitter</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">signalAnalogRepresentation</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;scalar&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">transmitter</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">centerFrequency</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">5900</span><span style="color: #1a1a1a; ">MHz</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">transmitter</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bandwidth</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">10</span><span style="color: #1a1a1a; ">MHz</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=725,340&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="examples-automotive-platform-WirelessBraking.ned.html">examples/automotive/platform/WirelessBraking.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

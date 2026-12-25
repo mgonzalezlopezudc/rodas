@@ -6,18 +6,18 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>RODAS C++ API: inet::can::CanMac Class Reference</title>
-<link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
-<link href="search/search.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="search/searchdata.js"></script>
-<script type="text/javascript" src="search/search.js"></script>
-<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="../_static/cpp/tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../_static/cpp/jquery.js"></script>
+<script type="text/javascript" src="../_static/cpp/dynsections.js"></script>
+<script type="text/javascript" src="../_static/cpp/clipboard.js"></script>
+<link href="../_static/cpp/navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../_static/cpp/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/cpp/navtree.js"></script>
+<script type="text/javascript" src="../_static/cpp/cookie.js"></script>
+<link href="../_static/cpp/search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../_static/cpp/search/searchdata.js"></script>
+<script type="text/javascript" src="../_static/cpp/search/search.js"></script>
+<link href="../_static/cpp/doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -41,8 +41,8 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 <script type="text/javascript">
 $(function() { codefold.init(); });
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript" src="../_static/cpp/menudata.js"></script>
+<script type="text/javascript" src="../_static/cpp/menu.js"></script>
 <script type="text/javascript">
 $(function() {
   initMenu('',true,false,'search.php','Search',true);
@@ -96,12 +96,12 @@ $(function(){initNavTree('classinet_1_1can_1_1CanMac.html','','classinet_1_1can_
 <div class="dynheader">
 Inheritance diagram for inet::can::CanMac:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classinet_1_1can_1_1CanMac__inherit__graph.svg" width="503" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../_static/cpp/classinet_1_1can_1_1CanMac__inherit__graph.svg" width="503" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
 Collaboration diagram for inet::can::CanMac:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classinet_1_1can_1_1CanMac__coll__graph.svg" width="516" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../_static/cpp/classinet_1_1can_1_1CanMac__coll__graph.svg" width="516" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -206,7 +206,7 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a0a885f8435e142fc283bcd154b7cbcad" id="r_a0a885f8435e142fc283bcd154b7cbcad"><td class="memItemLeft" align="right" valign="top">long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a885f8435e142fc283bcd154b7cbcad">biddingQueuePacketId</a> = -1</td></tr>
 <tr class="memdesc:a0a885f8435e142fc283bcd154b7cbcad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue packet ID currently bidding under <span class="tt"><a class="el" href="#a5812238f033eba422956fe20382e56e8" title="Re-peek highest-priority queued packet on each arbitration retry.">reselectOnRetry</a></span> (-1 if none).  <br /></td></tr>
 <tr class="memitem:ade111bc8af06ebd1cf5c8e5148420d4e" id="r_ade111bc8af06ebd1cf5c8e5148420d4e"><td class="memItemLeft" align="right" valign="top">simtime_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade111bc8af06ebd1cf5c8e5148420d4e">currentFrameStartTime</a> = SIMTIME_ZERO</td></tr>
-<tr class="memdesc:ade111bc8af06ebd1cf5c8e5148420d4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp of first transmission attempt for the active frame.  <br /></td></tr>
+<tr class="memdesc:ade111bc8af06ebd1cf5c8e5148420d4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start of the tracked attempt. With queue reselection, the next bid resets this time if no attempts remain counted.  <br /></td></tr>
 <tr class="memitem:a18889b4dc41599fccf7c1f746d4df6a6" id="r_a18889b4dc41599fccf7c1f746d4df6a6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18889b4dc41599fccf7c1f746d4df6a6">currentFrameAttempts</a> = 0</td></tr>
 <tr class="memdesc:a18889b4dc41599fccf7c1f746d4df6a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total arbitration attempts made for the active frame.  <br /></td></tr>
 <tr class="memitem:a7aae7f0475cfb52e68320eee79835b92" id="r_a7aae7f0475cfb52e68320eee79835b92"><td class="memItemLeft" align="right" valign="top">std::map&lt; long, std::pair&lt; simtime_t, int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7aae7f0475cfb52e68320eee79835b92">txAttemptInfo</a></td></tr>
@@ -245,7 +245,7 @@ Static Protected Attributes</h2></td></tr>
 <tr class="memitem:adf5bfdb2dceb4f0ce423b9977d67eceb" id="r_adf5bfdb2dceb4f0ce423b9977d67eceb"><td class="memItemLeft" align="right" valign="top">static simsignal_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf5bfdb2dceb4f0ce423b9977d67eceb">canArbitrationWonSignal</a> = registerSignal(&quot;canArbitrationWon&quot;)</td></tr>
 <tr class="memdesc:adf5bfdb2dceb4f0ce423b9977d67eceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted (1) when an arbitration bid wins the bus.  <br /></td></tr>
 <tr class="memitem:af3a7814168ead7e8d5531a31f1d4281f" id="r_af3a7814168ead7e8d5531a31f1d4281f"><td class="memItemLeft" align="right" valign="top">static simsignal_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3a7814168ead7e8d5531a31f1d4281f">canTxDelaySignal</a> = registerSignal(&quot;canTxDelay&quot;)</td></tr>
-<tr class="memdesc:af3a7814168ead7e8d5531a31f1d4281f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted with queueing-to-ACK latency upon successful transmission.  <br /></td></tr>
+<tr class="memdesc:af3a7814168ead7e8d5531a31f1d4281f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time from currentFrameStartTime to successful transmission confirmation.  <br /></td></tr>
 <tr class="memitem:a3edb2de34abdf9eda8bcb708862bcc70" id="r_a3edb2de34abdf9eda8bcb708862bcc70"><td class="memItemLeft" align="right" valign="top">static simsignal_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3edb2de34abdf9eda8bcb708862bcc70">canRetransmissionsSignal</a> = registerSignal(&quot;canRetransmissions&quot;)</td></tr>
 <tr class="memdesc:a3edb2de34abdf9eda8bcb708862bcc70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted (1) on each retry attempt after an initial failure.  <br /></td></tr>
 <tr class="memitem:a0729f9603f3d72d5c456f7f329501d1d" id="r_a0729f9603f3d72d5c456f7f329501d1d"><td class="memItemLeft" align="right" valign="top">static simsignal_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0729f9603f3d72d5c456f7f329501d1d">canTransmissionConfirmedSignal</a> = registerSignal(&quot;canTransmissionConfirmed&quot;)</td></tr>
@@ -1784,7 +1784,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Emitted with queueing-to-ACK latency upon successful transmission. </p>
+<p>Time from currentFrameStartTime to successful transmission confirmation. </p>
 
 </div>
 </div>
@@ -1856,7 +1856,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Timestamp of first transmission attempt for the active frame. </p>
+<p>Start of the tracked attempt. With queue reselection, the next bid resets this time if no attempts remain counted. </p>
 
 </div>
 </div>
@@ -2430,7 +2430,7 @@ Static Protected Attributes</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="namespaceinet.html">inet</a></li><li class="navelem"><a href="namespaceinet_1_1can.html">can</a></li><li class="navelem"><a href="classinet_1_1can_1_1CanMac.html">CanMac</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../_static/cpp/doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>
 </body>

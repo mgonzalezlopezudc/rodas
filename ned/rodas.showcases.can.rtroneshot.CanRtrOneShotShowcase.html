@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CanRtrOneShotShowcase</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,17 +67,17 @@
     <span class="mdl-chip__text">network</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-type.png" width="684" height="366" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-type.png" width="684" height="366" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
 bus: CanBus {
     @display(&quot;p=340,170;b=480,10,rect,#334155,#0f172a,2;i=-&quot;);
 }" alt="bus : CanBus
 
-Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
 
 Source:
 bus: CanBus {
@@ -85,14 +85,14 @@ bus: CanBus {
 }" coords="102,205,586,240">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="masterEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 masterEcu: CanNode {
     @display(&quot;p=160,88;i=automotive/realistic/ecu,#2563eb,35;t=Master (RTR / Retry),t,#2563eb&quot;);
 }" alt="masterEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 masterEcu: CanNode {
@@ -100,14 +100,14 @@ masterEcu: CanNode {
 }" coords="96,96,229,169">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="sensorEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 sensorEcu: CanNode {
     @display(&quot;p=340,88;i=automotive/realistic/ecu,#0f766e,35;t=Sensor (Auto-Reply),t,#0f766e&quot;);
 }" alt="sensorEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 sensorEcu: CanNode {
@@ -115,14 +115,14 @@ sensorEcu: CanNode {
 }" coords="276,96,409,169">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="highPrioEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 highPrioEcu: CanNode {
     @display(&quot;p=520,88;i=automotive/realistic/ecu,#dc2626,35;t=High-Prio Contender,t,#dc2626&quot;);
 }" alt="highPrioEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 highPrioEcu: CanNode {
@@ -130,14 +130,14 @@ highPrioEcu: CanNode {
 }" coords="451,96,593,169">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="monitorEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 monitorEcu: CanNode {
     @display(&quot;p=340,235;i=automotive/realistic/monitor,#475569,25;t=Monitor / PCAP,r,#475569&quot;);
 }" alt="monitorEcu : CanNode
 
-Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+Models an electronic control unit (ECU) with one or more CAN interfaces.
 
 Source:
 monitorEcu: CanNode {
@@ -147,7 +147,7 @@ monitorEcu: CanNode {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-usage.png" width="318" height="114" usemap="#rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-usage"/>
+<img src="../_static/ned/rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-usage.png" width="318" height="114" usemap="#rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-usage"/>
 <map id="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-usage" name="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase-usage">
 <area shape="rect" id="node1" href="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase.html" target="_parent" title="Network CanRtrOneShotShowcase" alt="" coords="70,6,256,33"/>
 <area shape="rect" id="node2" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="6,81,86,109"/>
@@ -1562,14 +1562,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 }
 </span></pre>
 File: <a href="showcases-can-rtroneshot-CanRtrOneShotShowcase.ned.html">showcases/can/rtroneshot/CanRtrOneShotShowcase.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ItsG5Interface</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,17 +67,18 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 
-<p>ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.</p>
-<p>Extends <a class="externaltype" title="inet.linklayer.ieee80211.Ieee80211Interface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.Ieee80211Interface.html">Ieee80211Interface</a> for operation outside the context of a BSS (OCB)
-in the 5.9 GHz band using <a title="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb" href="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb.html">Ieee80211MgmtOcb</a> (with no management agent) and
-<a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadio [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadio.html">Ieee80211ScalarRadio</a> configured for a 10 MHz channel. Use with a compatible
-scalar IEEE 802.11 radio medium such as <a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html">Ieee80211ScalarRadioMedium</a>.</p>
-<p>RODAS with the extended INET build supports profile 1 (IEEE 802.11p) and profile 2
-(IEEE 802.11bd NGV). HCF submits projected exchanges to <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a>.</p>
-<p>RODAS with stock INET 4.8 supports profile 1 only. Its compatibility module <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf" href="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf.html">ItsG5Hcf</a>
-observes the DCC off-time without reserving the projected exchange airtime.</p>
+<p>Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band
+(ETSI EN 303 797 V2.1.1). Stations exchange frames directly without
+associating with an access point. Use a scalar medium such as
+<a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html">Ieee80211ScalarRadioMedium</a>.</p>
+<p>The extended INET build supports profile 1 (IEEE 802.11p) and profile 2 (IEEE
+802.11bd, next-generation vehicular or NGV). The MAC asks <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a> whether
+the proposed exchange fits in the airtime budget before sending it.</p>
+<p>Stock INET 4.8 supports profile 1 through a compatibility path. <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf" href="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf.html">ItsG5Hcf</a>
+observes the required pause between exchanges. It cannot reserve the
+projected airtime of the next exchange.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Llc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html">ItsG5Llc</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Mac" href="rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html">ItsG5Mac</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">ItsG5LocalBusyRatio</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">ItsG5RadioEnvironmentMeasurement</a>, <a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></p>
-<img src="rodas.linklayer.ieee80211.ItsG5Interface-type.png" width="728" height="563" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.ieee80211.ItsG5Interface-type.png" width="713" height="542" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder[numPcapRecorders] : PcapRecorder
 [from inet] ↗
 
@@ -87,7 +88,7 @@ Source:
 pcapRecorder[numPcapRecorders]: PcapRecorder {
     parameters:
         moduleNamePatterns = &quot;.^&quot;;
-        @display(&quot;p=100,100;is=s&quot;);
+        @display(&quot;p=150,100;is=s&quot;);
 }" alt="pcapRecorder[numPcapRecorders] : PcapRecorder
 [from inet] ↗
 
@@ -97,8 +98,8 @@ Source:
 pcapRecorder[numPcapRecorders]: PcapRecorder {
     parameters:
         moduleNamePatterns = &quot;.^&quot;;
-        @display(&quot;p=100,100;is=s&quot;);
-}" coords="-17,128,222,177">
+        @display(&quot;p=150,100;is=s&quot;);
+}" coords="17,117,256,166">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.contract.IClock.html" title="clock : like IClock
 
 IClock [from inet] ↗: Interface for clock models.
@@ -106,7 +107,7 @@ IClock [from inet] ↗: Interface for clock models.
 Source:
 clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
     parameters:
-        @display(&quot;p=100,200;is=s&quot;);
+        @display(&quot;p=150,200;is=s&quot;);
 }" alt="clock : like IClock
 
 IClock [from inet] ↗: Interface for clock models.
@@ -114,8 +115,8 @@ IClock [from inet] ↗: Interface for clock models.
 Source:
 clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
     parameters:
-        @display(&quot;p=100,200;is=s&quot;);
-}" coords="85,228,120,277">
+        @display(&quot;p=150,200;is=s&quot;);
+}" coords="119,208,154,257">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html" title="mib : Ieee80211Mib
 [from inet] ↗
 
@@ -124,7 +125,7 @@ Management Information Base for IEEE 802.11 networks.
 Source:
 mib: Ieee80211Mib {
     parameters:
-        @display(&quot;p=100,300;is=s&quot;);
+        @display(&quot;p=150,300;is=s&quot;);
 }" alt="mib : Ieee80211Mib
 [from inet] ↗
 
@@ -133,8 +134,8 @@ Management Information Base for IEEE 802.11 networks.
 Source:
 mib: Ieee80211Mib {
     parameters:
-        @display(&quot;p=100,300;is=s&quot;);
-}" coords="89,328,118,377">
+        @display(&quot;p=150,300;is=s&quot;);
+}" coords="123,298,152,347">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.llc.IIeee80211Llc.html" title="llc : like IIeee80211Llc
 
 IIeee80211Llc [from inet] ↗: Module interface for IEEE 802.11 Logical Link Control (LLC) implementations.
@@ -142,7 +143,7 @@ IIeee80211Llc [from inet] ↗: Module interface for IEEE 802.11 Logical Link Con
 Source:
 llc: &lt;default(opMode == &quot;p&quot; ? &quot;Ieee80211LlcEpd&quot; : &quot;Ieee80211LlcLpd&quot;)&gt; like IIeee80211Llc {
     parameters:
-        @display(&quot;p=300,200&quot;);
+        @display(&quot;p=315,100&quot;);
 }" alt="llc : like IIeee80211Llc
 
 IIeee80211Llc [from inet] ↗: Module interface for IEEE 802.11 Logical Link Control (LLC) implementations.
@@ -150,8 +151,8 @@ IIeee80211Llc [from inet] ↗: Module interface for IEEE 802.11 Logical Link Con
 Source:
 llc: &lt;default(opMode == &quot;p&quot; ? &quot;Ieee80211LlcEpd&quot; : &quot;Ieee80211LlcLpd&quot;)&gt; like IIeee80211Llc {
     parameters:
-        @display(&quot;p=300,200&quot;);
-}" coords="282,220,326,285">
+        @display(&quot;p=315,100&quot;);
+}" coords="266,109,310,174">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.common.OmittedIeee8021dQosClassifier.html" title="classifier : like IIeee8021dQosClassifier
 
 OmittedIeee8021dQosClassifier [from inet] ↗: Implements the given module interface and can be used as an omitted optional module that removes...
@@ -172,7 +173,7 @@ Source:
 classifier: &lt;default(&quot;OmittedIeee8021dQosClassifier&quot;)&gt; like IIeee8021dQosClassifier {
     parameters:
         @display(&quot;p=500,100&quot;);
-}" coords="472,120,532,185">
+}" coords="423,109,483,174">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.Ieee80211AgentSta.html" title="agent : like IIeee80211Agent
 
 Ieee80211AgentSta [from inet] ↗: Used in 802.11 infrastructure mode: in a station (STA), this module controls channel scanning,...
@@ -182,7 +183,7 @@ IIeee80211Agent [from inet] ↗: Module interface for IEEE 802.11 agent modules 
 Source:
 agent: &lt;default(&quot;Ieee80211AgentSta&quot;)&gt; like IIeee80211Agent if typename != &quot;&quot; {
     parameters:
-        @display(&quot;p=700,300&quot;);
+        @display(&quot;p=700,235&quot;);
 }" alt="agent : like IIeee80211Agent
 
 Ieee80211AgentSta [from inet] ↗: Used in 802.11 infrastructure mode: in a station (STA), this module controls channel scanning,...
@@ -192,8 +193,8 @@ IIeee80211Agent [from inet] ↗: Module interface for IEEE 802.11 agent modules 
 Source:
 agent: &lt;default(&quot;Ieee80211AgentSta&quot;)&gt; like IIeee80211Agent if typename != &quot;&quot; {
     parameters:
-        @display(&quot;p=700,300&quot;);
-}" coords="682,320,726,385">
+        @display(&quot;p=700,235&quot;);
+}" coords="615,231,659,296">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.Ieee80211MgmtSta.html" title="mgmt : like IIeee80211Mgmt
 
 Ieee80211MgmtSta [from inet] ↗: Used in 802.11 infrastructure mode: handles management frames for a station (STA).
@@ -203,7 +204,7 @@ IIeee80211Mgmt [from inet] ↗: Module interface for all IEEE 802.11 management 
 Source:
 mgmt: &lt;default(&quot;Ieee80211MgmtSta&quot;)&gt; like IIeee80211Mgmt {
     parameters:
-        @display(&quot;p=500,300&quot;);
+        @display(&quot;p=575,235&quot;);
 }" alt="mgmt : like IIeee80211Mgmt
 
 Ieee80211MgmtSta [from inet] ↗: Used in 802.11 infrastructure mode: handles management frames for a station (STA).
@@ -213,8 +214,8 @@ IIeee80211Mgmt [from inet] ↗: Module interface for all IEEE 802.11 management 
 Source:
 mgmt: &lt;default(&quot;Ieee80211MgmtSta&quot;)&gt; like IIeee80211Mgmt {
     parameters:
-        @display(&quot;p=500,300&quot;);
-}" coords="481,320,526,385">
+        @display(&quot;p=575,235&quot;);
+}" coords="500,231,545,296">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.Ieee80211Mac.html" title="mac : like IIeee80211Mac
 
 Ieee80211Mac [from inet] ↗: Implementation of the 802.11 MAC protocol.
@@ -224,7 +225,7 @@ IIeee80211Mac [from inet] ↗: Module interface for the IEEE 802.11 MAC module t
 Source:
 mac: &lt;default(&quot;Ieee80211Mac&quot;)&gt; like IIeee80211Mac {
     parameters:
-        @display(&quot;p=300,300&quot;);
+        @display(&quot;p=445,235&quot;);
 }" alt="mac : like IIeee80211Mac
 
 Ieee80211Mac [from inet] ↗: Implementation of the 802.11 MAC protocol.
@@ -234,8 +235,8 @@ IIeee80211Mac [from inet] ↗: Module interface for the IEEE 802.11 MAC module t
 Source:
 mac: &lt;default(&quot;Ieee80211Mac&quot;)&gt; like IIeee80211Mac {
     parameters:
-        @display(&quot;p=300,300&quot;);
-}" coords="282,320,326,385">
+        @display(&quot;p=445,235&quot;);
+}" coords="384,231,428,296">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211Radio.html" title="radio : like IRadio
 
 Ieee80211Radio [from inet] ↗: This radio model is part of the IEEE 802.11 physical layer model.
@@ -245,7 +246,7 @@ IRadio [from inet] ↗: Module interface for radio modules.
 Source:
 radio: &lt;default(&quot;Ieee80211Radio&quot;)&gt; like IRadio {
     parameters:
-        @display(&quot;p=300,400&quot;);
+        @display(&quot;p=240,400&quot;);
 }" alt="radio : like IRadio
 
 Ieee80211Radio [from inet] ↗: This radio model is part of the IEEE 802.11 physical layer model.
@@ -255,84 +256,84 @@ IRadio [from inet] ↗: Module interface for radio modules.
 Source:
 radio: &lt;default(&quot;Ieee80211Radio&quot;)&gt; like IRadio {
     parameters:
-        @display(&quot;p=300,400&quot;);
-}" coords="282,420,326,485">
+        @display(&quot;p=240,400&quot;);
+}" coords="198,381,242,446">
 <area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html" title="localBusyRatio : ItsG5LocalBusyRatio
 
-Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.
+Measures the fraction of each 100 ms window occupied by qualifying incoming signals for ITS-G5...
 
 Source:
 localBusyRatio: ItsG5LocalBusyRatio if profile == 1 {
     parameters:
         radioModule = &quot;^.radio&quot;;
-        @display(&quot;p=500,400&quot;);
+        @display(&quot;p=500,380&quot;);
 }" alt="localBusyRatio : ItsG5LocalBusyRatio
 
-Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.
+Measures the fraction of each 100 ms window occupied by qualifying incoming signals for ITS-G5...
 
 Source:
 localBusyRatio: ItsG5LocalBusyRatio if profile == 1 {
     parameters:
         radioModule = &quot;^.radio&quot;;
-        @display(&quot;p=500,400&quot;);
-}" coords="452,420,552,485">
+        @display(&quot;p=500,380&quot;);
+}" coords="403,363,503,428">
 <area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html" title="radioEnvironmentMeasurement : ItsG5RadioEnvironmentMeasurement
 
-Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.
+Measures channel use for an ITS-G5 profile 2 station (IEEE 802.11-2024, 6.5.27 and 31.6).
 
 Source:
 radioEnvironmentMeasurement: ItsG5RadioEnvironmentMeasurement if profile == 2 {
     parameters:
         radioModule = &quot;^.radio&quot;;
-        @display(&quot;p=500,400&quot;);
+        @display(&quot;p=585,475&quot;);
 }" alt="radioEnvironmentMeasurement : ItsG5RadioEnvironmentMeasurement
 
-Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.
+Measures channel use for an ITS-G5 profile 2 station (IEEE 802.11-2024, 6.5.27 and 31.6).
 
 Source:
 radioEnvironmentMeasurement: ItsG5RadioEnvironmentMeasurement if profile == 2 {
     parameters:
         radioModule = &quot;^.radio&quot;;
-        @display(&quot;p=500,400&quot;);
-}" coords="393,420,612,485">
+        @display(&quot;p=585,475&quot;);
+}" coords="421,449,640,514">
 <area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html" title="dcc : ItsG5Dcc
 
-Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.
+Decides when the station can start another exchange under decentralized congestion control (DCC).
 
 Source:
 dcc: ItsG5Dcc if dccEnabled {
     parameters:
         radioModule = &quot;^.radio&quot;;
         localBusyRatioModule = parent.profile == 1 ? &quot;^.localBusyRatio&quot; : &quot;^.radioEnvironmentMeasurement&quot;;
-        @display(&quot;p=500,300&quot;);
+        @display(&quot;p=700,380&quot;);
 }" alt="dcc : ItsG5Dcc
 
-Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.
+Decides when the station can start another exchange under decentralized congestion control (DCC).
 
 Source:
 dcc: ItsG5Dcc if dccEnabled {
     parameters:
         radioModule = &quot;^.radio&quot;;
         localBusyRatioModule = parent.profile == 1 ? &quot;^.localBusyRatio&quot; : &quot;^.radioEnvironmentMeasurement&quot;;
-        @display(&quot;p=500,300&quot;);
-}" coords="482,320,526,385">
+        @display(&quot;p=700,380&quot;);
+}" coords="615,363,659,428">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.ItsG5Interface-usage.png" width="559" height="190" usemap="#rodas.linklayer.ieee80211.ItsG5Interface-usage"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.ItsG5Interface-usage.png" width="559" height="190" usemap="#rodas.linklayer.ieee80211.ItsG5Interface-usage"/>
 <map id="rodas.linklayer.ieee80211.ItsG5Interface-usage" name="rodas.linklayer.ieee80211.ItsG5Interface-usage">
-<area shape="rect" id="node1" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="278,81,391,109"/>
-<area shape="rect" id="node2" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html" target="_parent" title="Simple Module ItsG5RadioEnvironmentMeasurement" alt="" coords="6,157,271,185"/>
-<area shape="rect" id="node3" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html" target="_parent" title="Simple Module ItsG5Dcc" alt="" coords="295,157,374,185"/>
-<area shape="rect" id="node4" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html" target="_parent" title="Simple Module ItsG5LocalBusyRatio" alt="" coords="398,157,553,185"/>
-<area shape="rect" id="node5" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="203,6,335,33"/>
-<area shape="rect" id="node6" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="359,6,443,33"/>
+<area shape="rect" id="node1" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="185,81,298,109"/>
+<area shape="rect" id="node2" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html" target="_parent" title="Simple Module ItsG5Dcc" alt="" coords="6,157,85,185"/>
+<area shape="rect" id="node3" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html" target="_parent" title="Simple Module ItsG5RadioEnvironmentMeasurement" alt="" coords="109,157,374,185"/>
+<area shape="rect" id="node4" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html" target="_parent" title="Simple Module ItsG5LocalBusyRatio" alt="" coords="398,157,554,185"/>
+<area shape="rect" id="node5" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="110,6,242,33"/>
+<area shape="rect" id="node6" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="266,6,350,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.ieee80211.ItsG5Interface-inheritance.png" width="158" height="114" usemap="#rodas.linklayer.ieee80211.ItsG5Interface-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.ieee80211.ItsG5Interface-inheritance.png" width="158" height="114" usemap="#rodas.linklayer.ieee80211.ItsG5Interface-inheritance"/>
 <map id="rodas.linklayer.ieee80211.ItsG5Interface-inheritance" name="rodas.linklayer.ieee80211.ItsG5Interface-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="23,81,136,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.Ieee80211Interface.html" target="_parent" title="Compound Module Ieee80211Interface [from inet] ↗" alt="" coords="6,6,153,33"/>
@@ -353,7 +354,9 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+<p>Models an ITS-G5 station on one radio channel. Use the default passenger car
+(station type 5) or set <tt>roadsideUnit = true</tt> for a stationary roadside unit
+(type 15). These stations exchange unsigned messages.</p>
 </td>
    </tr>
 </table>
@@ -493,7 +496,7 @@ a generated MAC address in init stage 0.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=block/ifcard</td>
+      <td>bgb=785,550,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -773,18 +776,18 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.
+// Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band
+// (ETSI EN 303 797 V2.1.1). Stations exchange frames directly without
+// associating with an access point. Use a scalar medium such as
+// ~Ieee80211ScalarRadioMedium.
 //
-// Extends ~Ieee80211Interface for operation outside the context of a BSS (OCB)
-// in the 5.9 GHz band using ~Ieee80211MgmtOcb (with no management agent) and
-// ~Ieee80211ScalarRadio configured for a 10 MHz channel. Use with a compatible
-// scalar IEEE 802.11 radio medium such as ~Ieee80211ScalarRadioMedium.
+// The extended INET build supports profile 1 (IEEE 802.11p) and profile 2 (IEEE
+// 802.11bd, next-generation vehicular or NGV). The MAC asks ~ItsG5Dcc whether
+// the proposed exchange fits in the airtime budget before sending it.
 //
-// RODAS with the extended INET build supports profile 1 (IEEE 802.11p) and profile 2
-// (IEEE 802.11bd NGV). HCF submits projected exchanges to ~ItsG5Dcc.
-//
-// RODAS with stock INET 4.8 supports profile 1 only. Its compatibility module ~ItsG5Hcf
-// observes the DCC off-time without reserving the projected exchange airtime.
+// Stock INET 4.8 supports profile 1 through a compatibility path. ~ItsG5Hcf
+// observes the required pause between exchanges. It cannot reserve the
+// projected airtime of the next exchange.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5Dcc, ~ItsG5Llc, ~ItsG5Mac, ~ItsG5LocalBusyRatio, ~ItsG5RadioEnvironmentMeasurement, ~ItsStation
 //
@@ -817,34 +820,35 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #1a1a1a; ">radio</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">transmitter</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">analogModel</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;ItsG5ScalarTransmitterAnalogModel&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">radio</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bandwidth</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">10</span><span style="color: #1a1a1a; ">MHz</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">ItsG5Interface</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=785,550,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">localBusyRatio</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5LocalBusyRatio</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">profile</span><span style="color: #1a1a1a; font-style: italic; "> == </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
                 </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,400&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,380&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">radioEnvironmentMeasurement</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5RadioEnvironmentMeasurement</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">profile</span><span style="color: #1a1a1a; font-style: italic; "> == </span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
                 </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,400&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=585,475&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">dcc</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5Dcc</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dccEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
                 </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
                 </span><span style="color: #1a1a1a; ">localBusyRatioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">profile</span><span style="color: #1a1a1a; font-style: italic; "> == </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.localBusyRatio&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;^.radioEnvironmentMeasurement&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,300&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=700,380&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
 }
 </span></pre>
 File: <a href="src-rodas-linklayer-ieee80211-ItsG5Interface.ned.html">src/rodas/linklayer/ieee80211/ItsG5Interface.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

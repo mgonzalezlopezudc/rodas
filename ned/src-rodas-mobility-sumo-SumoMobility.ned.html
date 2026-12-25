@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoMobility.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,7 @@
       <td><a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Mobility model that tracks the pose and kinematics of a bound SUMO vehicle.</p>
+<p>Tracks one named SUMO vehicle in OMNeT++.</p>
 </td>
    </tr>
 </table>
@@ -87,17 +87,17 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">base</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">MobilityBase</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// Mobility model that tracks the pose and kinematics of a bound SUMO vehicle.
+// Tracks one named SUMO vehicle in OMNeT++.
 //
-// Binds to the named vehicle in ~SumoScenarioManager during initialization and
-// updates its Cartesian position (SUMO front-bumper center in metres), yaw
-// orientation (converted from SUMO's clockwise-from-north heading), 3D velocity,
-// and 3D longitudinal acceleration discretely at each SUMO step boundary.
-// Applications can query the live sample or upcoming-signal approach context
-// and queue speed overrides or route changes through this module.
+// At each SUMO step ~SumoScenarioManager supplies the position of the center of
+// the front bumper, heading, velocity and longitudinal acceleration. This
+// module converts the clockwise heading from north into the scene's yaw angle.
+// SUMO already supplies Cartesian coordinates in metres, so
+// `coordinateSystemModule` is empty.
 //
-// The inherited `coordinateSystemModule` parameter is cleared to `&quot;&quot;` because
-// SUMO already reports metric Cartesian coordinates.
+// Applications can query the latest sample and the next traffic signal. A speed
+// request or route change is queued through the manager. Read a later sample to
+// observe the effect.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SumoScenarioManager, ~SumoPedestrianMobility, ~SumoNodeManager, ~MobilityBase
 //
@@ -119,14 +119,14 @@
 }
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>DenmService</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,20 +67,22 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.</p>
-<p>Manages the lifecycle of <a title="inet::its::DenmPacket" href="inet-its-DenmPacket.html">DenmPacket</a> hazard notifications over BTP-B (port 2002)
-and <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> GeoBroadcast. Supports programmatic event origination,
-updates, and cancellations (e.g., driven by <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a>), scheduled
-repetitions, validity expiration tracking, and duplicate/obsolete filtering
-of incoming DENM actions.</p>
+<p>Distributes warnings using Decentralized Environmental Notification Messages
+(DENMs) under ETSI TS 103 831 Release 2.</p>
+<p>An event source such as <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a> starts a warning. The service can
+repeat it, update its details or cancel it. A <a title="inet::its::DenmPacket" href="inet-its-DenmPacket.html">DenmPacket</a> travels on BTP-B
+port 2002 using <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> GeoBroadcast to reach the destination area.</p>
+<p>The receiver tracks each event by its action identifier, filters duplicate
+and outdated reports, and removes expired warnings. Several received packets
+can therefore describe one event.</p>
 <p><b>See also:</b> <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a>, <a title="inet::its::DenmPacket" href="inet-its-DenmPacket.html">DenmPacket</a>, <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a>, <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a>, <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a></p>
-<img src="rodas.applications.its.DenmService-type.png" width="134" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.applications.its.DenmService-type.png" width="134" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.its.DenmService.html" title="" alt="" coords="0,35,134,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.its.DenmService-inheritance.png" width="125" height="114" usemap="#rodas.applications.its.DenmService-inheritance"/>
+<img src="../_static/ned/rodas.applications.its.DenmService-inheritance.png" width="125" height="114" usemap="#rodas.applications.its.DenmService-inheritance"/>
 <map id="rodas.applications.its.DenmService-inheritance" name="rodas.applications.its.DenmService-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.its.DenmService.html" target="_parent" title="Simple Module DenmService" alt="" coords="9,81,117,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -96,7 +98,9 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+<p>Models an ITS-G5 station on one radio channel. Use the default passenger car
+(station type 5) or set <tt>roadsideUnit = true</tt> for a stationary roadside unit
+(type 15). These stations exchange unsigned messages.</p>
 </td>
    </tr>
 </table>
@@ -288,13 +292,16 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.
+// Distributes warnings using Decentralized Environmental Notification Messages
+// (DENMs) under ETSI TS 103 831 Release 2.
 //
-// Manages the lifecycle of ~DenmPacket hazard notifications over BTP-B (port 2002)
-// and ~GeoNetworking GeoBroadcast. Supports programmatic event origination,
-// updates, and cancellations (e.g., driven by ~DenmEventSource), scheduled
-// repetitions, validity expiration tracking, and duplicate/obsolete filtering
-// of incoming DENM actions.
+// An event source such as ~DenmEventSource starts a warning. The service can
+// repeat it, update its details or cancel it. A ~DenmPacket travels on BTP-B
+// port 2002 using ~GeoNetworking GeoBroadcast to reach the destination area.
+//
+// The receiver tracks each event by its action identifier, filters duplicate
+// and outdated reports, and removes expired warnings. Several received packets
+// can therefore describe one event.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~DenmEventSource, ~DenmPacket, ~ItsPosition, ~Btp, ~GeoNetworking
 //
@@ -319,14 +326,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-applications-its-DenmService.ned.html">src/rodas/applications/its/DenmService.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

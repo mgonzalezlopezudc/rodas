@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>Namespaces</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -469,7 +469,9 @@ through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.i
       <td><a title="inet::its::CamPacket" href="inet-its-CamPacket.html">CamPacket</a></td>
       <td><i>class</i></td>
       <td>
-<p>ETSI TS 103 900 Release 2 Cooperative Awareness Message (CAM) PDU chunk.</p>
+<p>A Cooperative Awareness Message (CAM) reports the sending station's position
+and motion. Compare <tt>stationId</tt> and <tt>generationDeltaTime</tt> to follow reports
+from one station. The time field wraps every 65.536 seconds.</p>
 </td>
    </tr>
    <tr>
@@ -483,7 +485,10 @@ through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.i
       <td><a title="inet::its::DenmPacket" href="inet-its-DenmPacket.html">DenmPacket</a></td>
       <td><i>class</i></td>
       <td>
-<p>ETSI TS 103 831 Release 2 Decentralized Environmental Notification Message (DENM) PDU chunk.</p>
+<p>A Decentralized Environmental Notification Message (DENM) describes a traffic
+event. Use <tt>actionId</tt> to follow the same event across repetitions, updates
+and cancellation. <tt>detectionTime</tt> marks when the event was detected.
+<tt>referenceTime</tt> identifies the version of the report.</p>
 </td>
    </tr>
    <tr>
@@ -518,7 +523,9 @@ through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.i
       <td><a title="inet::its::MapemPacket" href="inet-its-MapemPacket.html">MapemPacket</a></td>
       <td><i>class</i></td>
       <td>
-<p>ETSI TS 103 301 Map Data Extended Message (MAPEM) PDU chunk.</p>
+<p>A Map Data Extended Message (MAPEM) describes which lanes connect at an
+intersection. Use <tt>intersection</tt> and <tt>geometryRevision</tt> to find the
+corresponding signal timing in <a title="inet::its::SpatemPacket" href="inet-its-SpatemPacket.html">SpatemPacket</a>.</p>
 </td>
    </tr>
    <tr>
@@ -546,7 +553,10 @@ through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.i
       <td><a title="inet::its::SpatemPacket" href="inet-its-SpatemPacket.html">SpatemPacket</a></td>
       <td><i>class</i></td>
       <td>
-<p>ETSI TS 103 301 Signal Phase and Timing Extended Message (SPATEM) PDU chunk.</p>
+<p>A Signal Phase and Timing Extended Message (SPATEM) reports the signal states
+at one intersection. First match <tt>intersection</tt> and <tt>geometryRevision</tt> with
+<a title="inet::its::MapemPacket" href="inet-its-MapemPacket.html">MapemPacket</a>. Then look up the signal group for the desired movement. Its
+earliest end time, when present, gives a lower bound on the next change.</p>
 </td>
    </tr>
 </table>
@@ -562,7 +572,8 @@ through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.i
       <td><a title="inet::physicallayer::CanSignal" href="inet-physicallayer-CanSignal.html">CanSignal</a></td>
       <td><i>packet</i></td>
       <td>
-<p>Physical-layer control and data signal exchanged between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+<p>Represents one exchange between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>. Check <tt>signalType</tt>
+before interpreting the other fields.</p>
 </td>
    </tr>
    <tr>
@@ -584,14 +595,14 @@ carries the MPDU length for the packet-level model and is separate from L-SIG.</
    </tr>
 </table>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

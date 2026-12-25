@@ -6,18 +6,18 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>RODAS C++ API: rodas/linklayer/can/mac/CanMac.h Source File</title>
-<link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
-<link href="search/search.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="search/searchdata.js"></script>
-<script type="text/javascript" src="search/search.js"></script>
-<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="../_static/cpp/tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../_static/cpp/jquery.js"></script>
+<script type="text/javascript" src="../_static/cpp/dynsections.js"></script>
+<script type="text/javascript" src="../_static/cpp/clipboard.js"></script>
+<link href="../_static/cpp/navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../_static/cpp/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/cpp/navtree.js"></script>
+<script type="text/javascript" src="../_static/cpp/cookie.js"></script>
+<link href="../_static/cpp/search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../_static/cpp/search/searchdata.js"></script>
+<script type="text/javascript" src="../_static/cpp/search/search.js"></script>
+<link href="../_static/cpp/doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -41,8 +41,8 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 <script type="text/javascript">
 $(function() { codefold.init(); });
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript" src="../_static/cpp/menudata.js"></script>
+<script type="text/javascript" src="../_static/cpp/menu.js"></script>
 <script type="text/javascript">
 $(function() {
   initMenu('',true,false,'search.php','Search',true);
@@ -317,11 +317,11 @@ $(function(){initNavTree('CanMac_8h_source.html','',''); });
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_ac743dcacb0ea366eb42b016f9119bb1b"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#ac743dcacb0ea366eb42b016f9119bb1b">inet::can::CanMac::rxDrainInterval</a></div><div class="ttdeci">simtime_t rxDrainInterval</div><div class="ttdoc">Interval between draining frames from rxBuffer to upper layer.</div><div class="ttdef"><b>Definition</b> CanMac.h:82</div></div>
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_ac8a4003e3c1baf85c579b35018cc068e"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#ac8a4003e3c1baf85c579b35018cc068e">inet::can::CanMac::rxBuffer</a></div><div class="ttdeci">std::deque&lt; Packet * &gt; rxBuffer</div><div class="ttdoc">Bounded RX buffer when rxBufferCapacity &gt; 0.</div><div class="ttdef"><b>Definition</b> CanMac.h:95</div></div>
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_adca2c91b4c9cf5d2b4ba093c0d040d94"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#adca2c91b4c9cf5d2b4ba093c0d040d94">inet::can::CanMac::errorSignalling</a></div><div class="ttdeci">bool errorSignalling</div><div class="ttdoc">Enable error signalling (may be disabled only in CAN XL mode).</div><div class="ttdef"><b>Definition</b> CanMac.h:73</div></div>
-<div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_ade111bc8af06ebd1cf5c8e5148420d4e"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#ade111bc8af06ebd1cf5c8e5148420d4e">inet::can::CanMac::currentFrameStartTime</a></div><div class="ttdeci">simtime_t currentFrameStartTime</div><div class="ttdoc">Timestamp of first transmission attempt for the active frame.</div><div class="ttdef"><b>Definition</b> CanMac.h:92</div></div>
+<div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_ade111bc8af06ebd1cf5c8e5148420d4e"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#ade111bc8af06ebd1cf5c8e5148420d4e">inet::can::CanMac::currentFrameStartTime</a></div><div class="ttdeci">simtime_t currentFrameStartTime</div><div class="ttdoc">Start of the tracked attempt. With queue reselection, the next bid resets this time if no attempts re...</div><div class="ttdef"><b>Definition</b> CanMac.h:92</div></div>
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_adf5bfdb2dceb4f0ce423b9977d67eceb"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#adf5bfdb2dceb4f0ce423b9977d67eceb">inet::can::CanMac::canArbitrationWonSignal</a></div><div class="ttdeci">static simsignal_t canArbitrationWonSignal</div><div class="ttdoc">Emitted (1) when an arbitration bid wins the bus.</div><div class="ttdef"><b>Definition</b> CanMac.h:116</div></div>
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_ae2ba36f92b93e9d588250dc756ae54e2"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#ae2ba36f92b93e9d588250dc756ae54e2">inet::can::CanMac::canTecChangedSignal</a></div><div class="ttdeci">static simsignal_t canTecChangedSignal</div><div class="ttdoc">Emitted with updated TEC value.</div><div class="ttdef"><b>Definition</b> CanMac.h:122</div></div>
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_aedf9fb483f7eaba6c320c1517928f376"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#aedf9fb483f7eaba6c320c1517928f376">inet::can::CanMac::canPayloadBytesSentSignal</a></div><div class="ttdeci">static simsignal_t canPayloadBytesSentSignal</div><div class="ttdoc">Emitted with payload byte length upon successful transmission.</div><div class="ttdef"><b>Definition</b> CanMac.h:120</div></div>
-<div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_af3a7814168ead7e8d5531a31f1d4281f"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#af3a7814168ead7e8d5531a31f1d4281f">inet::can::CanMac::canTxDelaySignal</a></div><div class="ttdeci">static simsignal_t canTxDelaySignal</div><div class="ttdoc">Emitted with queueing-to-ACK latency upon successful transmission.</div><div class="ttdef"><b>Definition</b> CanMac.h:117</div></div>
+<div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_af3a7814168ead7e8d5531a31f1d4281f"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#af3a7814168ead7e8d5531a31f1d4281f">inet::can::CanMac::canTxDelaySignal</a></div><div class="ttdeci">static simsignal_t canTxDelaySignal</div><div class="ttdoc">Time from currentFrameStartTime to successful transmission confirmation.</div><div class="ttdef"><b>Definition</b> CanMac.h:117</div></div>
 <div class="ttc" id="aclassinet_1_1can_1_1CanMac_html_af9d7329930903ec697952e9f7677fb9c"><div class="ttname"><a href="classinet_1_1can_1_1CanMac.html#af9d7329930903ec697952e9f7677fb9c">inet::can::CanMac::suspendTimer</a></div><div class="ttdeci">cMessage * suspendTimer</div><div class="ttdoc">Self-message ending 8-bit Suspend Transmission.</div><div class="ttdef"><b>Definition</b> CanMac.h:109</div></div>
 <div class="ttc" id="anamespaceinet_1_1can_html"><div class="ttname"><a href="namespaceinet_1_1can.html">inet::can</a></div><div class="ttdef"><b>Definition</b> CanApp.cc:26</div></div>
 <div class="ttc" id="anamespaceinet_html"><div class="ttname"><a href="namespaceinet.html">inet</a></div><div class="ttdef"><b>Definition</b> AutomotiveEcu.cc:15</div></div>
@@ -332,7 +332,7 @@ $(function(){initNavTree('CanMac_8h_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="dir_f3714388f9548eca1054eb62fcb9f3e5.html">rodas</a></li><li class="navelem"><a href="dir_6ec7b15818a5dc69dd42c6e0dbddbff6.html">linklayer</a></li><li class="navelem"><a href="dir_5795c5591f6a4e41b20eca4fd8ac6c9b.html">can</a></li><li class="navelem"><a href="dir_472c99c016d95e3886e93d9294c930ba.html">mac</a></li><li class="navelem"><a href="CanMac_8h.html">CanMac.h</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../_static/cpp/doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>
 </body>

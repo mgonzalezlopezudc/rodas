@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayClusterConfiguration</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,22 +67,23 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and per-channel transmit schedule.</p>
-<p>Reads an XML <tt>&lt;cluster&gt;</tt> specification at initialization, enforces FlexRay
-Protocol Specification v3.0.1 timing constraints (10 Mbit/s bit rate, 25 ns
-microtick, 1 us macrotick, TT-D synchronization, and internal clock
-correction), verifies segment extents and static frame duration bounds,
-checks key-slot uniqueness and non-overlapping <tt>&lt;transmit&gt;</tt> assignments across
-all <tt>&lt;node&gt;</tt> entries, and serves the validated configuration to
-<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> and <a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a> modules.</p>
+<p>Reads the XML schedule shared by a group of FlexRay nodes.</p>
+<p>At initialization the module checks that each segment fits in the cycle, a
+static frame fits in its slot, key slots have unique owners and transmit
+assignments do not overlap. Both <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> and <a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a> use
+this schedule.</p>
+<p>The supported timing profile uses 10 Mbit/s, a nominal 25 ns oscillator tick
+(microtick) and a 1 &micro;s schedule tick (macrotick). Several nodes contribute to
+distributed time-triggered synchronization (TT-D). Each controller corrects
+its own clock.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a>, <a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a></p>
-<img src="rodas.linklayer.flexray.FlexRayClusterConfiguration-type.png" width="239" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.flexray.FlexRayClusterConfiguration-type.png" width="239" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" title="" alt="" coords="0,35,239,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.linklayer.flexray.FlexRayClusterConfiguration-inheritance.png" width="218" height="114" usemap="#rodas.linklayer.flexray.FlexRayClusterConfiguration-inheritance"/>
+<img src="../_static/ned/rodas.linklayer.flexray.FlexRayClusterConfiguration-inheritance.png" width="218" height="114" usemap="#rodas.linklayer.flexray.FlexRayClusterConfiguration-inheritance"/>
 <map id="rodas.linklayer.flexray.FlexRayClusterConfiguration-inheritance" name="rodas.linklayer.flexray.FlexRayClusterConfiguration-inheritance">
 <area shape="rect" id="node1" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" target="_parent" title="Simple Module FlexRayClusterConfiguration" alt="" coords="6,81,213,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="52,6,166,33"/>
@@ -184,15 +185,17 @@ buffering mode, and channel-redundancy workload studies.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and per-channel transmit schedule.
+// Reads the XML schedule shared by a group of FlexRay nodes.
 //
-// Reads an XML `&lt;cluster&gt;` specification at initialization, enforces FlexRay
-// Protocol Specification v3.0.1 timing constraints (10 Mbit/s bit rate, 25 ns
-// microtick, 1 us macrotick, TT-D synchronization, and internal clock
-// correction), verifies segment extents and static frame duration bounds,
-// checks key-slot uniqueness and non-overlapping `&lt;transmit&gt;` assignments across
-// all `&lt;node&gt;` entries, and serves the validated configuration to
-// ~FlexRayController and ~FlexRayDemoApp modules.
+// At initialization the module checks that each segment fits in the cycle, a
+// static frame fits in its slot, key slots have unique owners and transmit
+// assignments do not overlap. Both ~FlexRayController and ~FlexRayDemoApp use
+// this schedule.
+//
+// The supported timing profile uses 10 Mbit/s, a nominal 25 ns oscillator tick
+// (microtick) and a 1 &micro;s schedule tick (macrotick). Several nodes contribute to
+// distributed time-triggered synchronization (TT-D). Each controller corrects
+// its own clock.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayController, ~FlexRayNode, ~FlexRayDemoApp
 //
@@ -204,14 +207,14 @@ buffering mode, and channel-redundancy workload studies.</p>
 }
 </span></pre>
 File: <a href="src-rodas-linklayer-flexray-FlexRayClusterConfiguration.ned.html">src/rodas/linklayer/flexray/FlexRayClusterConfiguration.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

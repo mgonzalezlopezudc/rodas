@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>SumoNodeManager</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,22 +67,22 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.</p>
-<p>Subscribes to <tt>stepCompleted</tt> on <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a> and manages <tt>vehicle[]</tt>
-and <tt>pedestrian[]</tt> submodule vectors on its parent module as road users
-enter and leave the SUMO simulation. Vehicles can be filtered by explicit ID,
-initial SUMO vehicle type, and deterministic per-vehicle <tt>equipmentRate</tt>
-sampling (seeded by <tt>equipmentSeed</tt> combined with the vehicle ID so selection
-does not depend on entry order). Pedestrian host creation requires
-<tt>observePedestrians = true</tt> on <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>.</p>
+<p>Adds and removes network hosts as road users enter and leave SUMO.</p>
+<p>On each <tt>stepCompleted</tt> from <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>, the manager updates the
+parent's <tt>vehicle[]</tt> and <tt>pedestrian[]</tt> submodules. A road user without a
+host can still be present in SUMO.</p>
+<p>Select vehicles by ID, initial vehicle type and <tt>equipmentRate</tt>. The sample
+uses <tt>equipmentSeed</tt> and the vehicle ID, so changing entry order preserves
+the selection. To create pedestrian hosts, also enable <tt>observePedestrians</tt>
+on <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>.</p>
 <p><b>See also:</b> <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>, <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a>, <a title="rodas.mobility.sumo.SumoPedestrianMobility" href="rodas.mobility.sumo.SumoPedestrianMobility.html">SumoPedestrianMobility</a></p>
-<img src="rodas.node.sumo.SumoNodeManager-type.png" width="182" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.node.sumo.SumoNodeManager-type.png" width="182" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="" alt="" coords="0,35,182,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.node.sumo.SumoNodeManager-inheritance.png" width="160" height="114" usemap="#rodas.node.sumo.SumoNodeManager-inheritance"/>
+<img src="../_static/ned/rodas.node.sumo.SumoNodeManager-inheritance.png" width="160" height="114" usemap="#rodas.node.sumo.SumoNodeManager-inheritance"/>
 <map id="rodas.node.sumo.SumoNodeManager-inheritance" name="rodas.node.sumo.SumoNodeManager-inheritance">
 <area shape="rect" id="node1" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="6,81,155,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="23,6,137,33"/>
@@ -246,15 +246,16 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+// Adds and removes network hosts as road users enter and leave SUMO.
 //
-// Subscribes to `stepCompleted` on ~SumoScenarioManager and manages `vehicle[]`
-// and `pedestrian[]` submodule vectors on its parent module as road users
-// enter and leave the SUMO simulation. Vehicles can be filtered by explicit ID,
-// initial SUMO vehicle type, and deterministic per-vehicle `equipmentRate`
-// sampling (seeded by `equipmentSeed` combined with the vehicle ID so selection
-// does not depend on entry order). Pedestrian host creation requires
-// `observePedestrians = true` on ~SumoScenarioManager.
+// On each `stepCompleted` from ~SumoScenarioManager, the manager updates the
+// parent's `vehicle[]` and `pedestrian[]` submodules. A road user without a
+// host can still be present in SUMO.
+//
+// Select vehicles by ID, initial vehicle type and `equipmentRate`. The sample
+// uses `equipmentSeed` and the vehicle ID, so changing entry order preserves
+// the selection. To create pedestrian hosts, also enable `observePedestrians`
+// on ~SumoScenarioManager.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SumoScenarioManager, ~SumoMobility, ~SumoPedestrianMobility
 //
@@ -274,14 +275,14 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
 }
 </span></pre>
 File: <a href="src-rodas-node-sumo-SumoNodeManager.ned.html">src/rodas/node/sumo/SumoNodeManager.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

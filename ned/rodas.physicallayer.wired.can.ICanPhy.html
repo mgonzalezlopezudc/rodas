@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>ICanPhy</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -71,13 +71,13 @@
 <p>Connects a CAN MAC controller (<tt>upperLayerIn</tt> and <tt>upperLayerOut</tt>) to a
 shared wired CAN bus (<tt>phys</tt>).</p>
 <p><b>See also:</b> <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a>, <a title="rodas.linklayer.can.contract.ICanMac" href="rodas.linklayer.can.contract.ICanMac.html">ICanMac</a>, <a title="rodas.physicallayer.wired.can.ICanBus" href="rodas.physicallayer.wired.can.ICanBus.html">ICanBus</a>, <a title="rodas.linklayer.can.contract.ICanInterface" href="rodas.linklayer.can.contract.ICanInterface.html">ICanInterface</a></p>
-<img src="rodas.physicallayer.wired.can.ICanPhy-type.png" width="172" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.physicallayer.wired.can.ICanPhy-type.png" width="172" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.can.ICanPhy.html" title="" alt="" coords="0,35,172,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.physicallayer.wired.can.ICanPhy-inheritance.png" width="85" height="114" usemap="#rodas.physicallayer.wired.can.ICanPhy-inheritance"/>
+<img src="../_static/ned/rodas.physicallayer.wired.can.ICanPhy-inheritance.png" width="85" height="114" usemap="#rodas.physicallayer.wired.can.ICanPhy-inheritance"/>
 <map id="rodas.physicallayer.wired.can.ICanPhy-inheritance" name="rodas.physicallayer.wired.can.ICanPhy-inheritance">
 <area shape="rect" id="node1" href="rodas.physicallayer.wired.can.ICanPhy.html" target="_parent" title="Module Interface ICanPhy" alt="" coords="6,6,80,33"/>
 <area shape="rect" id="node2" href="rodas.physicallayer.wired.can.CanPhy.html" target="_parent" title="Simple Module CanPhy" alt="" coords="7,81,79,109"/>
@@ -93,7 +93,7 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>CAN physical-layer transceiver bridging <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+<p>Converts between <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> requests and signals on the shared <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
 </td>
    </tr>
 </table>
@@ -108,8 +108,7 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>CAN network interface composing optional traffic conditioners, a CAN-ID
-priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
+<p>Connects a node's applications to one CAN bus.</p>
 </td>
    </tr>
 </table>
@@ -147,14 +146,14 @@ priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-physicallayer-wired-can-ICanPhy.ned.html">src/rodas/physicallayer/wired/can/ICanPhy.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

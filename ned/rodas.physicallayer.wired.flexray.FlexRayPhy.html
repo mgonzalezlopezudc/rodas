@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayPhy</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,23 +67,24 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Digital 10 Mbit/s physical layer for one FlexRay channel driven by the node's local oscillator.</p>
-<p>Bridges <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> and a 10 Mbit/s <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a> medium with
-multi-transmission <tt>txUpdate</tt> support. Encodes and transmits frames (TSS, FSS,
-10-bit BSS-framed bytes, FES, and optional DTS for dynamic frames) as well as
-driven-low intervals (wakeup symbols and CAS), tracks concurrent wire
-receptions for overlap corruption, samples the BSS reference strobe against
-the local <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a>, detects 80-bit frame thresholds, CAS pulses,
-11-bit idle delimiters, and wakeup patterns/collisions, and reports
-physical-layer event indications back to <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>.</p>
+<p>Sends and receives digital signals on one 10 Mbit/s FlexRay channel.</p>
+<p>The transmitter adds start and end sequences to a frame and sends each byte
+with a two-bit start sequence. A dynamic frame can also have a trailing
+sequence. A <tt>txUpdate</tt> allows the sender to shorten an ongoing transmission
+on <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a>. During wakeup and startup the transmitter can also drive the
+wire low for a specified time.</p>
+<p>The receiver samples the byte start sequence against its local
+<a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a> and checks for overlapping transmissions. It reports
+frame activity, the 80-bit threshold, startup collision avoidance symbols,
+11-bit idle delimiters, wakeup patterns and collisions to <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">FlexRayActiveStar</a>, <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a></p>
-<img src="rodas.physicallayer.wired.flexray.FlexRayPhy-type.png" width="121" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.physicallayer.wired.flexray.FlexRayPhy-type.png" width="121" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html" title="" alt="" coords="0,35,121,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.physicallayer.wired.flexray.FlexRayPhy-inheritance.png" width="125" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayPhy-inheritance"/>
+<img src="../_static/ned/rodas.physicallayer.wired.flexray.FlexRayPhy-inheritance.png" width="125" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayPhy-inheritance"/>
 <map id="rodas.physicallayer.wired.flexray.FlexRayPhy-inheritance" name="rodas.physicallayer.wired.flexray.FlexRayPhy-inheritance">
 <area shape="rect" id="node1" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html" target="_parent" title="Simple Module FlexRayPhy" alt="" coords="14,81,112,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
@@ -286,16 +287,18 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Digital 10 Mbit/s physical layer for one FlexRay channel driven by the node's local oscillator.
+// Sends and receives digital signals on one 10 Mbit/s FlexRay channel.
 //
-// Bridges ~FlexRayController and a 10 Mbit/s ~FlexRayWire medium with
-// multi-transmission `txUpdate` support. Encodes and transmits frames (TSS, FSS,
-// 10-bit BSS-framed bytes, FES, and optional DTS for dynamic frames) as well as
-// driven-low intervals (wakeup symbols and CAS), tracks concurrent wire
-// receptions for overlap corruption, samples the BSS reference strobe against
-// the local ~OscillatorBasedClock, detects 80-bit frame thresholds, CAS pulses,
-// 11-bit idle delimiters, and wakeup patterns/collisions, and reports
-// physical-layer event indications back to ~FlexRayController.
+// The transmitter adds start and end sequences to a frame and sends each byte
+// with a two-bit start sequence. A dynamic frame can also have a trailing
+// sequence. A `txUpdate` allows the sender to shorten an ongoing transmission
+// on ~FlexRayWire. During wakeup and startup the transmitter can also drive the
+// wire low for a specified time.
+//
+// The receiver samples the byte start sequence against its local
+// ~OscillatorBasedClock and checks for overlapping transmissions. It reports
+// frame activity, the 80-bit threshold, startup collision avoidance symbols,
+// 11-bit idle delimiters, wakeup patterns and collisions to ~FlexRayController.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayController, ~FlexRayInterface, ~FlexRayWire, ~FlexRayActiveStar, ~OscillatorBasedClock
 //
@@ -322,14 +325,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-physicallayer-wired-flexray-FlexRayPhy.ned.html">src/rodas/physicallayer/wired/flexray/FlexRayPhy.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

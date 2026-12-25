@@ -46,7 +46,7 @@ plt.rcParams.update({
 })
 
 
-def frame_dur_us(pcap_path: Path):
+def time_to_first_reception_us(pcap_path: Path):
     data = pcap_path.read_bytes()
     magic, = struct.unpack_from("<I", data, 0)
     endian = "<" if magic in (0xA1B2C3D4, 0xA1B23C4D) else ">"
@@ -71,9 +71,9 @@ def plot_bitstuffing():
     overheads = {m[0]: [] for m in modes}
 
     for _, prefix in groups:
-        base = frame_dur_us(RESULTS / f"{prefix}_none.pcap")
+        base = time_to_first_reception_us(RESULTS / f"{prefix}_none.pcap")
         for mkey, _, _ in modes:
-            d = frame_dur_us(RESULTS / f"{prefix}_{mkey}.pcap")
+            d = time_to_first_reception_us(RESULTS / f"{prefix}_{mkey}.pcap")
             durs[mkey].append(d)
             overheads[mkey].append(100.0 * (d - base) / base)
 
@@ -91,12 +91,12 @@ def plot_bitstuffing():
 
     ax1.set_xticks(x)
     ax1.set_xticklabels([g[0] for g in groups])
-    ax1.set_ylabel("Wire-Time Overhead vs. Unstuffed (%)")
+    ax1.set_ylabel("Extra time to reception (%)")
     ax1.set_title("Bit-Stuffing Overhead Across CAN Generations")
-    ax1.set_ylim(0, 27)
+    ax1.set_ylim(0, 33)
     ax1.legend(loc="upper right")
 
-    # Right panel: Absolute wire duration for Classical CAN vs CAN FD (zoomed) + CAN XL inset text
+    # Compare the first receive timestamps against the 1 ms release.
     x2 = np.arange(2)
     w2 = 0.19
     for idx, (mkey, mlabel, color) in enumerate(modes):
@@ -109,16 +109,16 @@ def plot_bitstuffing():
 
     ax2.set_xticks(x2)
     ax2.set_xticklabels([groups[0][0], groups[1][0]])
-    ax2.set_ylabel("Single-Frame Wire Time (µs)")
-    ax2.set_title("Classical CAN & CAN FD Wire Time by Mode")
-    ax2.set_ylim(0, 560)
+    ax2.set_ylabel("Time to reception (µs)")
+    ax2.set_title("From first release to reception")
+    ax2.set_ylim(0, 605)
     ax2.legend(loc="upper left", fontsize=8.5)
     ax2.text(0.98, 0.96,
              f"CAN XL (2048 B @ 10M):\nnone = {durs['none'][2]:.0f} µs\nexact 0xAA = {durs['exact_aa'][2]:.0f} µs\nexact 0x00 = {durs['exact_00'][2]:.0f} µs\nworst-case = {durs['worst'][2]:.0f} µs",
              transform=ax2.transAxes, ha="right", va="top", fontsize=8,
              bbox=dict(boxstyle="round,pad=0.35", facecolor="#f5f5f5", edgecolor="#bbbbbb"))
 
-    fig.suptitle("ISO 11898-1:2024 Bit-Stuffing Sensitivity: Dynamic Stuffing vs. CAN XL Fixed Stuff Bits", fontsize=12, fontweight="bold")
+    fig.suptitle("How payload bits affect reception time", fontsize=12, fontweight="bold")
     fig.tight_layout()
     out = MEDIA / "bitstuffing_overhead.png"
     fig.savefig(out)

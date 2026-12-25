@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>CamService.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,7 +72,8 @@
       <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).</p>
+<p>Shares a station's position and motion in Cooperative Awareness Messages
+(CAMs) under ETSI TS 103 900 Release 2.</p>
 </td>
    </tr>
 </table>
@@ -87,18 +88,23 @@
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).
+// Shares a station's position and motion in Cooperative Awareness Messages
+// (CAMs) under ETSI TS 103 900 Release 2.
 //
-// Periodically evaluates vehicle kinematics via ~ItsPosition and generates
-// ~CamPacket messages over BTP-B (port 2001) and ~GeoNetworking Single-Hop
-// Broadcast (SHB, 1 s lifetime). In vehicle mode (`roadsideUnit = false`),
-// CAMs are triggered by heading (&gt; 4 deg), position (&gt; 4 m), or speed (&gt; 0.5 m/s)
-// changes relative to the last CAM whose PHY transmission actually started
-// (tracked via ~CamTransmissionTag), bounded by `dccMinimumInterval` and a 1 s
-// maximum interval. When `congestionSourceModule` is set, the effective channel
-// busy ratio above 0.62 dynamically scales `dccMinimumInterval` toward 1 s.
-// In RSU mode (`roadsideUnit = true`), CAMs are generated at the fixed
-// `roadsideInterval`.
+// A vehicle periodically checks ~ItsPosition. Changes of more than 4 degrees in
+// heading, 4 m in position or 0.5 m/s in speed can trigger a report. The
+// reference is the last CAM that started radio transmission.
+// ~CamTransmissionTag identifies that packet even if newer reports are already
+// waiting.
+//
+// A timer also triggers reports. The vehicle respects `dccMinimumInterval` and
+// a maximum interval of 1 s. If `congestionSourceModule` supplies a busy ratio
+// above 0.62, congestion feedback increases the minimum toward 1 s. A roadside
+// unit instead uses `roadsideInterval`.
+//
+// ~CamPacket travels on BTP-B port 2001 using ~GeoNetworking Single-Hop
+// Broadcast with a 1 s lifetime. Generating a report and starting its radio
+// transmission are separate events.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CamPacket, ~CamTransmissionTag, ~ItsPosition, ~ItsG5Dcc, ~Btp, ~GeoNetworking
 //
@@ -132,14 +138,14 @@
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

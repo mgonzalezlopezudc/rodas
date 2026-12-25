@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>IsoTp.ned</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -72,8 +72,8 @@
       <td><a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
-reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.</p>
+<p>Carries application messages across one or more CAN frames using ISO
+15765-2:2024 (ISO-TP).</p>
 </td>
    </tr>
 </table>
@@ -91,18 +91,26 @@ reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.</p>
 </span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rodas</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">transportlayer</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">isotp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">contract</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">IIsoTp</span><span style="color: #1a1a1a; font-style: italic; ">;
 
 </span><span style="color: #a9a9a9; font-style: italic; ">//
-// ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
-// reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.
+// Carries application messages across one or more CAN frames using ISO
+// 15765-2:2024 (ISO-TP).
 //
-// Segments upper-layer SDUs exceeding a single CAN frame (`txDl`) into First
-// Frame (FF) and Consecutive Frame (CF) sequences governed by receiver Flow
-// Control (FC) frames (`CTS`, `WAIT`, `OVFLW`, `BS`, `STmin`), enforcing
-// `N_Bs` and `N_Cr` protocol timeouts and `nWftMax` wait limits. Supports
-// Classical CAN (8 B), CAN FD (up to 64 B with SF/FF escape lengths and optional
-// `brs`), experimental CAN XL (`txDl` up to 2048 B), Normal and Extended
-// addressing (`extendedAddressing`, `targetAddress`), and DLC padding.
-// Non-ISO-TP CAN packets carrying ~CanReq or ~CanInd pass through
-// transparently between upper and lower layers.
+// If the message fits, it travels in a Single Frame. Otherwise the sender
+// announces the length in a First Frame. The receiver answers with a Flow
+// Control frame. It can allow transmission, ask the sender to wait or report
+// overflow. The sender then sends Consecutive Frames according to the allowed
+// block size and minimum separation time.
+//
+// `N_Bs` limits the wait for Flow Control. `N_Cr` limits the receiver's wait
+// for the next Consecutive Frame. `nWftMax` limits repeated wait requests.
+//
+// Set `txDl` to the frame data length. Classical CAN carries up to 8 bytes and
+// CAN FD up to 64, including transport headers. The experimental CAN XL
+// extension supports up to 2048. Options include CAN FD rate switching (`brs`),
+// length escape fields, padding and extended addressing (`extendedAddressing`,
+// `targetAddress`).
+//
+// Ordinary CAN traffic tagged with ~CanReq or ~CanInd passes through without
+// segmentation.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~IIsoTp, ~IsoTpHeader, ~IsoTpReq, ~IsoTpInd, ~IsoTpErrorInd, ~IsoTpResult, ~CanNode, ~CanApp
 //
@@ -149,14 +157,14 @@ reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

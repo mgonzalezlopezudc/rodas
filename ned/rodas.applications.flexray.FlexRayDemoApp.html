@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>FlexRayDemoApp</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,26 +67,23 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Host application for FlexRay passive bus and active star simulations.</p>
-<p>Implements <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a> to configure controller wakeup channels, transition
-<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> to run mode, write payloads to configured static and
-dynamic transmit buffers via <a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>, and validate incoming frames
-carrying <a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>.</p>
-<p>Two mutually exclusive traffic modes are supported:</p>
-  <ul><li>Structured XML <tt>&lt;stream&gt;</tt> definitions in <tt>traffic</tt> and <tt>reception</tt>
-  (supporting <tt>counter</tt> and <tt>identified</tt> payload formats, <tt>periodic</tt> or
-  <tt>sporadic</tt> transmission, and <tt>independent</tt> or <tt>latestValue</tt> reception
-  policies).</li>
-  <li>Legacy periodic buffer writes configured via <tt>staticSlot</tt> and
-  <tt>dynamicSlot</tt>.</li></ul>
+<p>Drives one FlexRay controller from a host application.</p>
+<p>The host selects wakeup channels, asks <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> to run and writes
+values into static or dynamic transmit buffers using <a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>. On
+reception it checks the delivered frame and its <a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a> metadata.</p>
+<p>Choose one way to generate traffic. Use <tt>staticSlot</tt> and <tt>dynamicSlot</tt> for
+simple periodic writes. For several streams, use the XML stream entries in
+<tt>traffic</tt> and <tt>reception</tt>. Each stream can send periodically or at chosen
+times, encode a counter or a message identity, and process received copies
+independently or keep the latest value.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>, <a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a>, <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a>, <a title="rodas.applications.flexray.measurement.FlexRayEventRecorder" href="rodas.applications.flexray.measurement.FlexRayEventRecorder.html">FlexRayEventRecorder</a></p>
-<img src="rodas.applications.flexray.FlexRayDemoApp-type.png" width="165" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.applications.flexray.FlexRayDemoApp-type.png" width="165" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.flexray.FlexRayDemoApp.html" title="" alt="" coords="0,35,165,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.applications.flexray.FlexRayDemoApp-inheritance.png" width="448" height="190" usemap="#rodas.applications.flexray.FlexRayDemoApp-inheritance"/>
+<img src="../_static/ned/rodas.applications.flexray.FlexRayDemoApp-inheritance.png" width="448" height="190" usemap="#rodas.applications.flexray.FlexRayDemoApp-inheritance"/>
 <map id="rodas.applications.flexray.FlexRayDemoApp-inheritance" name="rodas.applications.flexray.FlexRayDemoApp-inheritance">
 <area shape="rect" id="node1" href="rodas.applications.flexray.FlexRayDemoApp.html" target="_parent" title="Simple Module FlexRayDemoApp" alt="" coords="126,81,265,109"/>
 <area shape="rect" id="node4" href="rodas.applications.automotive.vehicle.BrakeActuator.html" target="_parent" title="Simple Module BrakeActuator" alt="" coords="6,157,119,185"/>
@@ -441,21 +438,17 @@ in a configured FlexRay static slot, retaining repeated samples.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Host application for FlexRay passive bus and active star simulations.
+// Drives one FlexRay controller from a host application.
 //
-// Implements ~IFlexRayHost to configure controller wakeup channels, transition
-// ~FlexRayController to run mode, write payloads to configured static and
-// dynamic transmit buffers via ~FlexRayReq, and validate incoming frames
-// carrying ~FlexRayInd.
+// The host selects wakeup channels, asks ~FlexRayController to run and writes
+// values into static or dynamic transmit buffers using ~FlexRayReq. On
+// reception it checks the delivered frame and its ~FlexRayInd metadata.
 //
-// Two mutually exclusive traffic modes are supported:
-//
-// - Structured XML `&lt;stream&gt;` definitions in `traffic` and `reception`
-//   (supporting `counter` and `identified` payload formats, `periodic` or
-//   `sporadic` transmission, and `independent` or `latestValue` reception
-//   policies).
-// - Legacy periodic buffer writes configured via `staticSlot` and
-//   `dynamicSlot`.
+// Choose one way to generate traffic. Use `staticSlot` and `dynamicSlot` for
+// simple periodic writes. For several streams, use the XML stream entries in
+// `traffic` and `reception`. Each stream can send periodically or at chosen
+// times, encode a counter or a message identity, and process received copies
+// independently or keep the latest value.
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~IFlexRayHost, ~FlexRayNode, ~FlexRayController, ~FlexRayClusterConfiguration, ~FlexRayEventRecorder
 //
@@ -497,14 +490,14 @@ in a configured FlexRay static slot, retaining repeated samples.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-applications-flexray-FlexRayDemoApp.ned.html">src/rodas/applications/flexray/FlexRayDemoApp.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');

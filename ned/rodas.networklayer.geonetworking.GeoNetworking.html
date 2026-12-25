@@ -6,18 +6,18 @@
 <meta name="generator" content="OMNeT++ NED doc generator"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
-<link rel="stylesheet" href="material-icons.css">
-<link rel="stylesheet" href="material.blue-light_blue.min.css">
-<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
 
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="navtreedata.js"></script>
-<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
 <title>GeoNetworking</title>
 </head>
 <body>
 
-<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
   <div class="drawer mdl-layout__drawer">
     <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
       <div id="nav-tree">
@@ -67,24 +67,28 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.</p>
-<p>Implements ETSI TS 103 836-4-1 packet encapsulation and forwarding for
-Single-Hop Broadcast (SHB), periodic Beacons, and GeoBroadcast (circular,
-rectangular, and elliptical target areas with greedy and store-carry-forward
-forwarding). Maintains a location table, enforces area, per-sender data rate,
-and forwarding-buffer limits, and maps GeoNetworking traffic classes to EDCA
-user priorities via <a class="externaltype" title="inet::UserPriorityReq [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/msg-inet--UserPriorityReq.html">UserPriorityReq</a> and <a title="inet::TransmissionDeadlineReq" href="inet-TransmissionDeadlineReq.html">TransmissionDeadlineReq</a> tags.</p>
-<p>When <tt>congestionEnabled</tt> is true, also implements ETSI TS 103 836-4-2 DCC
-congestion reporting in SHB media-dependent data and estimates the one-hop
-and two-hop <tt>globalChannelBusyRatio</tt> signal.</p>
+<p>Routes unsigned packets by geographic position on a single ITS-G5 interface
+(ETSI TS 103 836-4-1).</p>
+<p>Single-Hop Broadcast (SHB) reaches direct neighbors. GeoBroadcast targets a
+circle, rectangle or ellipse. A relay can select a neighbor closer to the
+area or, when configured, hold the packet until a forwarding opportunity
+appears. Beacons announce a station's own position. The location table helps
+the router distinguish direct neighbors from other known stations.</p>
+<p>The router limits destination area, per-sender data rate and forwarding
+buffer usage. It maps traffic classes to access priorities with
+<a class="externaltype" title="inet::UserPriorityReq [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/msg-inet--UserPriorityReq.html">UserPriorityReq</a> and passes the remaining lifetime to the MAC using
+<a title="inet::TransmissionDeadlineReq" href="inet-TransmissionDeadlineReq.html">TransmissionDeadlineReq</a>.</p>
+<p>With <tt>congestionEnabled</tt> the router exchanges load measurements in single-hop
+packets. It combines reports from up to two hops away in
+<tt>globalChannelBusyRatio</tt> (ETSI TS 103 836-4-2).</p>
 <p><b>See also:</b> <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a>, <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a>, <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="inet::GeoNetworkingReq" href="inet-GeoNetworkingReq.html">GeoNetworkingReq</a>, <a title="inet::GeoNetworkingInd" href="inet-GeoNetworkingInd.html">GeoNetworkingInd</a>, <a title="inet::GeoNetworkingBasicHeader" href="inet-GeoNetworkingBasicHeader.html">GeoNetworkingBasicHeader</a></p>
-<img src="rodas.networklayer.geonetworking.GeoNetworking-type.png" width="153" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.networklayer.geonetworking.GeoNetworking-type.png" width="153" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.networklayer.geonetworking.GeoNetworking.html" title="" alt="" coords="0,35,153,75">
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="rodas.networklayer.geonetworking.GeoNetworking-inheritance.png" width="133" height="114" usemap="#rodas.networklayer.geonetworking.GeoNetworking-inheritance"/>
+<img src="../_static/ned/rodas.networklayer.geonetworking.GeoNetworking-inheritance.png" width="133" height="114" usemap="#rodas.networklayer.geonetworking.GeoNetworking-inheritance"/>
 <map id="rodas.networklayer.geonetworking.GeoNetworking-inheritance" name="rodas.networklayer.geonetworking.GeoNetworking-inheritance">
 <area shape="rect" id="node1" href="rodas.networklayer.geonetworking.GeoNetworking.html" target="_parent" title="Simple Module GeoNetworking" alt="" coords="6,81,128,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="10,6,124,33"/>
@@ -100,7 +104,9 @@ Unresolved types are missing from the diagram.</p>
       <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td>
-<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+<p>Models an ITS-G5 station on one radio channel. Use the default passenger car
+(station type 5) or set <tt>roadsideUnit = true</tt> for a stationary roadside unit
+(type 15). These stations exchange unsigned messages.</p>
 </td>
    </tr>
 </table>
@@ -390,18 +396,23 @@ Unresolved types are missing from the diagram.</p>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
-// Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.
+// Routes unsigned packets by geographic position on a single ITS-G5 interface
+// (ETSI TS 103 836-4-1).
 //
-// Implements ETSI TS 103 836-4-1 packet encapsulation and forwarding for
-// Single-Hop Broadcast (SHB), periodic Beacons, and GeoBroadcast (circular,
-// rectangular, and elliptical target areas with greedy and store-carry-forward
-// forwarding). Maintains a location table, enforces area, per-sender data rate,
-// and forwarding-buffer limits, and maps GeoNetworking traffic classes to EDCA
-// user priorities via ~UserPriorityReq and ~TransmissionDeadlineReq tags.
+// Single-Hop Broadcast (SHB) reaches direct neighbors. GeoBroadcast targets a
+// circle, rectangle or ellipse. A relay can select a neighbor closer to the
+// area or, when configured, hold the packet until a forwarding opportunity
+// appears. Beacons announce a station's own position. The location table helps
+// the router distinguish direct neighbors from other known stations.
 //
-// When `congestionEnabled` is true, also implements ETSI TS 103 836-4-2 DCC
-// congestion reporting in SHB media-dependent data and estimates the one-hop
-// and two-hop `globalChannelBusyRatio` signal.
+// The router limits destination area, per-sender data rate and forwarding
+// buffer usage. It maps traffic classes to access priorities with
+// ~UserPriorityReq and passes the remaining lifetime to the MAC using
+// ~TransmissionDeadlineReq.
+//
+// With `congestionEnabled` the router exchanges load measurements in single-hop
+// packets. It combines reports from up to two hops away in
+// `globalChannelBusyRatio` (ETSI TS 103 836-4-2).
 //
 // </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsPosition, ~Btp, ~ItsG5Interface, ~GeoNetworkingReq, ~GeoNetworkingInd, ~GeoNetworkingBasicHeader
 //
@@ -439,14 +450,14 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>
 File: <a href="src-rodas-networklayer-geonetworking-GeoNetworking.ned.html">src/rodas/networklayer/geonetworking/GeoNetworking.ned</a>
-<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
 
 
     </div><!-- doc-content -->
   </main>
 </div>
 
-<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
 <script type="text/javascript">
 (function() {
   var layout = document.querySelector('.mdl-layout--fixed-drawer');
