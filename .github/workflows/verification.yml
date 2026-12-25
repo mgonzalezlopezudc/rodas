@@ -232,7 +232,7 @@ jobs:
             if [[ "$label" == fast1 || "$label" == base2 ]]; then
               cp -a --remove-destination "$RUNNER_TEMP/$tag/." "$GITHUB_WORKSPACE/"
             fi
-            for lib in inet/src/libINET*.so omnetpp/lib/liboppsim*.so; do cmp "$lib" "$RUNNER_TEMP/$tag/$lib"; done
+            (cd "$GITHUB_WORKSPACE" && for lib in inet/src/libINET*.so omnetpp/lib/liboppsim*.so; do cmp "$lib" "$RUNNER_TEMP/$tag/$lib"; done)
             python3 tests/performance.py measure "$out/$label.json" tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 "${args[@]}" --keep-going --durations "$out/$label.jsonl" "${fixtures[@]}" > "$out/$label.log" 2>&1 || { tail -30 "$out/$label.log"; exit 1; }
             cat "$out/$label.json"
           done
