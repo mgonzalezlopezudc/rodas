@@ -83,14 +83,8 @@ jobs:
         env:
           INET_REVISION: *inet_release
         run: rodas/_scripts/ci-setup ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/rodas-apt
-          key: ${{ steps.packages.outputs.key }}
-      - name: Identify the build environment
-        id: cache
-        shell: bash
+      - name: Identify the source trees
+        id: sources
         run: |
           inet="${{ steps.tools.outputs.commit }}"
           omnet_cflags=
@@ -110,14 +104,41 @@ jobs:
           echo "omnet_cflags=$omnet_cflags" >> "$GITHUB_OUTPUT"
           echo "inet_ldflags=$inet_ldflags" >> "$GITHUB_OUTPUT"
           base="$ImageOS-$RUNNER_ARCH-$MODE-$OMNET_REVISION"
-          pair="$base-$inet"
-          echo "prefix=ccache-v1-$pair" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "prefix=ccache-v1-$base-$inet" >> "$GITHUB_OUTPUT"
           # Only ccache may reuse individual objects across staged revisions.
           # The dependency and probe directories have different cache versions.
           if [[ "$EXTENDED" == true ]]; then
             echo "fallback=ccache-v1-$base-extended-" >> "$GITHUB_OUTPUT"
           fi
           echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+          echo "inet=$inet" >> "$GITHUB_OUTPUT"
+      # ccache checks individual objects. Restore these while apt is still
+      # running, but wait for the installed versions before keying libraries.
+      - name: Restore RODAS compiler cache
+        uses: actions/cache/restore@v5
+        id: probes
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.sources.outputs.prefix }}-rodas-${{ steps.sources.outputs.image }}-compact-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/run-extended', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
+          restore-keys: |
+            ${{ steps.sources.outputs.prefix }}-rodas-
+            ${{ steps.sources.outputs.fallback }}
+      - name: Wait for Ubuntu packages
+        run: rodas/_scripts/ci-setup --wait
+      - uses: actions/cache/save@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/rodas-apt
+          key: ${{ steps.packages.outputs.key }}
+      - name: Identify the build environment
+        id: cache
+        env:
+          base: ${{ steps.sources.outputs.base }}
+          inet: ${{ steps.sources.outputs.inet }}
+          omnet_cflags: ${{ steps.sources.outputs.omnet_cflags }}
+          inet_ldflags: ${{ steps.sources.outputs.inet_ldflags }}
+        run: |
           # OMNeT++ embeds absolute paths. Other packages on two runners
           # with the same image can differ even when the build inputs match.
           packages=$(tools/_scripts/github/install-packages.sh list)
@@ -170,16 +191,16 @@ jobs:
         if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
         with:
           path: /home/runner/work/ccache
-          key: ${{ steps.cache.outputs.prefix }}-dependencies-${{ steps.cache.outputs.image }}
+          key: ${{ steps.sources.outputs.prefix }}-dependencies-${{ steps.sources.outputs.image }}
           restore-keys: |
-            ${{ steps.cache.outputs.prefix }}-dependencies-
-            ${{ steps.cache.outputs.fallback }}
+            ${{ steps.sources.outputs.prefix }}-dependencies-
+            ${{ steps.sources.outputs.fallback }}
       - name: Build OMNeT++ and INET
         id: framework
         if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
         env:
-          OMNET_CFLAGS: ${{ steps.cache.outputs.omnet_cflags }}
-          INET_LDFLAGS: ${{ steps.cache.outputs.inet_ldflags }}
+          OMNET_CFLAGS: ${{ steps.sources.outputs.omnet_cflags }}
+          INET_LDFLAGS: ${{ steps.sources.outputs.inet_ldflags }}
           USE_INET_PCH: >-
             ${{ env.EXTENDED == 'true' && matrix.mode == 'debug' &&
                 steps.simulator.outputs.cache-hit == 'true' && !steps.dependencies.outputs.cache-matched-key }}
@@ -212,15 +233,6 @@ jobs:
             make -j"$(nproc)" MODE="$MODE" LDFLAGS_EXTRA="$INET_LDFLAGS" "${options[@]}"
           fi
           make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
-      - name: Restore RODAS compiler cache
-        uses: actions/cache/restore@v5
-        id: probes
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ steps.cache.outputs.prefix }}-rodas-${{ steps.cache.outputs.image }}-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/run-extended', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
-          restore-keys: |
-            ${{ steps.cache.outputs.prefix }}-rodas-
-            ${{ steps.cache.outputs.fallback }}
       - name: Build RODAS
         working-directory: rodas
         run: |
@@ -290,8 +302,17 @@ jobs:
         with:
           path: /home/runner/work/ccache
           key: ${{ steps.dependencies.outputs.cache-primary-key }}
+      # ccache refreshes the timestamps of reused objects. Trim only the
+      # RODAS directory, once the entire selected suite has succeeded.
+      - name: Trim inactive RODAS compiler entries
+        id: trim
+        if: >-
+          github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') &&
+          steps.probes.outputs.cache-hit != 'true' &&
+          (!contains(steps.probes.outputs.cache-matched-key, '-compact-') || steps.compiler.outputs.misses >= 5)
+        run: ccache --evict-older-than 3600s
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true' && (!steps.probes.outputs.cache-matched-key || steps.compiler.outputs.misses >= 5)
+        if: steps.trim.outcome == 'success'
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}

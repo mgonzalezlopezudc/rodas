@@ -16,10 +16,13 @@ def main():
         "--limit", "1000", "--json", "key,id,createdAt,lastAccessedAt,sizeInBytes"]))
     groups = defaultdict(list)
     for cache in caches:
-        # Only the last component (RODAS input hash) may vary within a group.
-        match = re.fullmatch(r"(ccache-v1-.+-rodas-[^-]+)-[0-9a-f]{64}", cache["key"])
+        # ccache checks compiler inputs when the extended job falls back
+        # across clock build rules. Retain the newest two for the same
+        # staged INET tree and runner image, including older clock variants.
+        match = re.fullmatch(r"(ccache-v1-.+-rodas-[^-]+)-(?:compact-)?[0-9a-f]{64}", cache["key"])
         if match:
-            groups[match[1]].append(cache)
+            group = re.sub(r"(-extended-[0-9a-f]{40})-clock-[0-9a-f]{40}-rodas-", r"\1-rodas-", match[1])
+            groups[group].append(cache)
 
     total = 0
     for group in groups.values():

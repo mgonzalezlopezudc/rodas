@@ -28,7 +28,9 @@ def timings(run):
     yield "workflow", dict(verified=verified,
                            report_wait=seconds(last["completedAt"], report["startedAt"]),
                            report_job=seconds(report["startedAt"], report["completedAt"]),
-                           total=total)
+                           total=total,
+                           runner_seconds=sum(seconds(job["startedAt"], job["completedAt"])
+                                              for job in checks + [report]))
     for mode, job in zip(("debug", "release"), checks):
         steps = [step for step in job["steps"] if step["conclusion"] == "success"]
 
@@ -36,9 +38,13 @@ def timings(run):
             return sum(seconds(step["startedAt"], step["completedAt"]) for step in steps
                        if step["name"].startswith(prefixes))
 
+        # In older runs the probe restore followed package installation.
+        # Measure the combined phase once, regardless of how work overlaps.
+        setup = duration("Install framework dependencies", "Identify the source trees",
+                         "Wait for Ubuntu packages", "Restore RODAS compiler cache")
         yield mode, dict(start=seconds(run["createdAt"], job["startedAt"]),
                          checkout=duration("Run actions/checkout@", "Prepare the extended INET sources"),
-                         install=duration("Install framework dependencies"),
+                         setup=setup,
                          restores=duration("Restore ", "Run actions/cache/restore@"),
                          checks=duration("Check feature migration"),
                          job=seconds(job["startedAt"], job["completedAt"]))

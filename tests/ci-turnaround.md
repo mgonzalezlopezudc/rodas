@@ -10,9 +10,27 @@ Use the GitHub CLI from this checkout to compare successful first attempts of th
 _scripts/ci-turnaround 51770565283 51770692236 51770806816
 ```
 
-The report uses GitHub timestamps in whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. From `f6e40b0` onward, the install step also waits for the parallel OMNeT++ and INET checkouts. Compare checkout plus install across that change. Restores cover packages, frameworks and compiler caches. Checks include feature migration, smoke and native fixtures. These columns describe parts of each simulation job. The total spans workflow creation through the final update, including the wait for the reporting runner. Parallel jobs overlap, so adding their times overstates the wait.
+GitHub reports whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. Setup covers package installation, concurrent source fetches and the named RODAS compiler restore, counting overlapping work once. Restores sum all cache restore steps, including the compiler restore already counted in setup. Checks cover feature migration, smoke and native fixtures. Compare the columns separately.
+
+Total measures elapsed time from workflow creation to its final update. Runner seconds sum the job durations, including work running in parallel. Use this sum to compare resource use. It excludes queue time and billing rounding.
 
 With several runs, the report shows medians and ranges. The workflow row separates time to the last successful check, the wait for the reporting runner and the reporting job itself. The Python job includes the reporting script from the checked-out commit in the replay artifact. That removes a checkout from the reporting job while keeping the comparison dependent on all successful checks.
+
+### Overlapping setup and cache restoration
+
+Restore the RODAS compiler cache while Ubuntu finishes installing dependencies. The source trees, runner image and build mode already identify the candidate archive. ccache checks each compiler invocation before reusing a result. The workflow waits for a successful installation before it queries package versions and restores the OMNeT++ and INET libraries. A file lock lets the second step wait for installation across the cache action. A missing exit status fails the job.
+
+A [paired download trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836195957) restored the same extended debug simulator, INET and compiler archives twice per runner. Running all three transfers concurrently took 8.82 s versus 14.78 s on the runner that started with serial transfers. Reversing the order on another runner gave 7.29 s versus 8.76 s. This excluded a separate checkout of the cache action and used its internal JavaScript entry point. Production keeps the supported restore steps. Overlapping the largest transfer with package setup avoids that extra checkout and can start before the framework keys are known.
+
+In the [archive trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836321200), extended debug restored the compiler archive in 6 s with 15 s still to wait for installation. All 336 compiler calls hit. Evicting entries unused for an hour took 0.28 s and reduced the local cache from 740 MB to 171 MB. Recompressing at level 6 took another 3.24 s to reach 151 MB. Keep the default compression and trim only when saving a successful job's RODAS snapshot. The hour is a retention window, so recently used entries from another revision may remain.
+
+The [first compact save](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836621161) produced 171 MB in debug and 31 MB in release, down from 729 and 129 MB. On [fresh runners](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836881368), each mode restored the smaller archive and hit all 336 compiler calls, including 196 native calls. This measures reuse of unchanged inputs. A change to a shared header can still require recompilation.
+
+### Runner variation and reporting cost
+
+Five warm runs per suite at `4d89314` gave median workflow times of 84 s for stock and 129 s for extended. The corresponding summed job times were 129 and 203 runner seconds. Compare runs with the same compiler hit rate and CPU model when attributing a change to the simulation. The [Xeon 6975P-C run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51830439994) took 29.13 s for extended native debug checks and transferred the compiler archive at 79.8 MiB/s. The [EPYC 7763 run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51830598280) took 48.47 s for the same checks despite transferring the same archive at 210.8 MiB/s. Both had 196 native compiler hits and zero misses. The cache action reports throughput separately from lookup and extraction. These observations cannot isolate CPU speed from other host load.
+
+Keep the dependent reporting job. The median wait to start it was 6 s for stock and 7 s for extended. Having the Python job wait for both simulation jobs would have left its runner idle for a median of 48 and 93 s respectively, assuming the same job timings. It would also require coordinating failures and cancellations before updating performance history. The current dependency enforces that all checks succeed first.
 
 ### Installing packages on disposable runners
 
@@ -30,7 +48,7 @@ Only GitHub-hosted runners use the middle variant. A crash during unpacking can 
 
 ### Compiler cache retention
 
-Run `_scripts/ci-prune-probes` to preview older main-branch RODAS compiler snapshots. Review the keys and byte counts before running `_scripts/ci-prune-probes --apply`. The command groups keys that differ only in the RODAS input hash. It keeps the two newest snapshots and the most recently accessed one in each group. Framework, package and performance caches are outside its scope.
+Run `_scripts/ci-prune-probes` to preview older main-branch RODAS compiler snapshots. Review the keys and byte counts before running `_scripts/ci-prune-probes --apply`. The command groups RODAS compiler snapshots for the same mode, platform, simulator, INET tree and runner image. Changes to clock build rules or the archive format do not start a new retention group. These rules affect cleanup only. The restore keys still distinguish the build inputs. The command keeps the two newest snapshots and the most recently accessed one in each group. Framework, package and performance caches are outside its scope.
 
 The first cleanup removed 19 superseded archives and brought repository cache use from 10.60 GB to 7.34 GB. This is a point-in-time measurement. The five-miss save threshold limits new copies but does not cap total storage. A fallback archive already supports incremental compilation through ccache. Each saved archive is still a full snapshot.
 

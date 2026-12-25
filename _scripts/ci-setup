@@ -3,6 +3,14 @@
 # Fetch both public source trees while apt configures the simulation packages.
 set -euo pipefail
 
+# The package process holds the lock across workflow steps. If it dies
+# before writing a status, the lock is released and the missing status fails CI.
+if [[ $1 == --wait ]]; then
+    flock "$RUNNER_TEMP/apt.lock" cat "$RUNNER_TEMP/apt.log"
+    status=$(cat "$RUNNER_TEMP/apt.status")
+    exit "$status"
+fi
+
 checkout() {
     local repository=$1 revision=$2 destination=$3
     git init -q "$destination"
@@ -18,6 +26,14 @@ else
     checkout inet-framework/inet "$INET_REVISION" inet &
 fi
 framework=$!
-rodas/_scripts/ci-packages "$1"
+rm -f "$RUNNER_TEMP/apt.status"
+exec 9>"$RUNNER_TEMP/apt.lock"
+flock 9
+(
+    status=0
+    rodas/_scripts/ci-packages "$1" || status=$?
+    echo "$status" > "$RUNNER_TEMP/apt.status"
+) </dev/null > "$RUNNER_TEMP/apt.log" 2>&1 &
+exec 9>&-
 wait "$simulator"
 wait "$framework"
