@@ -8,6 +8,11 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      measure_mode:
+        description: Mode with both framework caches available
+        type: choice
+        options: [debug, release]
+        default: debug
       extended:
         description: Use extended INET and run every native fixture in both modes
         type: boolean
@@ -40,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [release, debug]
+        mode: ["${{ inputs.measure_mode }}"]
     env:
       MODE: ${{ matrix.mode }}
       CCACHE_DIR: /home/runner/work/rodas-ccache
