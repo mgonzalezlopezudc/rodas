@@ -1,70 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="560" viewBox="0 0 1140 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="790" viewBox="0 0 1140 790">
   <defs>
     <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
-    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
   </defs>
-  <rect x="0" y="0" width="1140" height="560" fill="#ffffff"/>
-  <rect x="0" y="0" width="1140" height="56" fill="#182436"/>
-  <text x="20" y="26" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#ffffff">Coupled CAN C++ State Machines: CanMac::MacTxState ↔ CanBus::BusPhase</text>
-  <text x="20" y="45" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#cbd5e1">How frame-phase discrete events coordinate CSMA/CR arbitration, data transfer, error recovery, and Bus-Off withdrawal</text>
-  <rect x="16.0" y="68.0" width="1108.0" height="232.0" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="28.0" y="78.0" width="591.0" height="26" rx="13.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
-  <text x="323.5" y="95.2" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#1d4ed8">A. Per-ECU State Machine: CanMac::MacTxState (plus TEC / REC Fault Confinement)</text>
-  <image x="43.0" y="143.0" width="46.0" height="46.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
-  <rect x="114.0" y="116.0" width="184.0" height="98.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
-  <text x="206.0" y="142.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.6" fill="#334155" font-weight="bold">IDLE</text>
-  <text x="206.0" y="168.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.6" fill="#334155"><tspan x="206.0" dy="0">No frame pending</tspan><tspan x="206.0" dy="18.0">(waiting on queue)</tspan></text>
-  <rect x="366.0" y="116.0" width="206.0" height="98.0" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-  <text x="469.0" y="142.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.6" fill="#b45309" font-weight="bold">ARBITRATING</text>
-  <text x="469.0" y="168.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.6" fill="#334155"><tspan x="469.0" dy="0">Sent ARB_BID</tspan><tspan x="469.0" dy="18.0">Awaiting verdict</tspan></text>
-  <rect x="642.0" y="116.0" width="212.0" height="98.0" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
-  <text x="748.0" y="142.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.6" fill="#15803d" font-weight="bold">TRANSMITTING</text>
-  <text x="748.0" y="168.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.6" fill="#334155"><tspan x="748.0" dy="0">Won arbitration!</tspan><tspan x="748.0" dy="18.0">DATA in flight</tspan></text>
-  <rect x="916.0" y="116.0" width="196.0" height="98.0" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
-  <text x="1014.0" y="142.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.6" fill="#b91c1c" font-weight="bold">BUS_OFF</text>
-  <text x="1014.0" y="168.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.6" fill="#334155"><tspan x="1014.0" dy="0">TEC &gt; 255</tspan><tspan x="1014.0" dy="18.0">128×11 rec → REJOIN</tspan></text>
-  <line x1="299.0" y1="165.0" x2="362.0" y2="165.0" stroke="#f59e0b" stroke-width="2.1" marker-end="url(#arr-amber)"/>
-  <text x="331.0" y="154.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.0" fill="#b45309" font-weight="bold">TX pull</text>
-  <line x1="573.0" y1="165.0" x2="638.0" y2="165.0" stroke="#22c55e" stroke-width="2.1" marker-end="url(#arr-green)"/>
-  <text x="606.0" y="154.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.0" fill="#15803d" font-weight="bold">ARB_WON</text>
-  <line x1="855.0" y1="165.0" x2="912.0" y2="165.0" stroke="#ef4444" stroke-width="2.1" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
-  <text x="884.0" y="154.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#b91c1c" font-weight="bold">TEC&gt;255</text>
-  <path d="M 469 214 L 469 246 L 236 246 L 236 218" fill="none" stroke="#3b82f6" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arr-blue)"/>
-  <text x="358.0" y="239.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.2" fill="#1d4ed8" font-weight="bold">ARB_LOST → re-queue &amp; retry after IFS</text>
-  <path d="M 748 214 L 748 282 L 164 282 L 164 218" fill="none" stroke="#22c55e" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
-  <text x="596.0" y="275.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" fill="#15803d" font-weight="bold">TX_DONE / oneShot drop (TEC −= 1)</text>
-  <rect x="16.0" y="314.0" width="1108.0" height="232.0" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="28.0" y="324.0" width="607.6" height="26" rx="13.0" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="331.8" y="341.2" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.0" font-weight="bold" fill="#b91c1c">B. Shared Wire Coordinator: CanBus::BusPhase (Deterministic Wired-AND Resolution)</text>
-  <rect x="28.0" y="366.0" width="174.0" height="98.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-  <text x="115.0" y="392.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.4" fill="#334155" font-weight="bold">BUS_IDLE</text>
-  <text x="115.0" y="418.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#334155"><tspan x="115.0" dy="0">Bus recessive</tspan><tspan x="115.0" dy="18.0">Next BID starts</tspan></text>
-  <rect x="248.0" y="366.0" width="210.0" height="98.0" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-  <text x="353.0" y="392.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.4" fill="#b45309" font-weight="bold">ARBITRATION</text>
-  <text x="353.0" y="418.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#334155"><tspan x="353.0" dy="0">Collects ARB_BIDs</tspan><tspan x="353.0" dy="18.0">Lowest ID wins</tspan></text>
-  <rect x="504.0" y="366.0" width="214.0" height="98.0" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-  <text x="611.0" y="392.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.4" fill="#1d4ed8" font-weight="bold">TRANSMITTING</text>
-  <text x="611.0" y="418.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#334155"><tspan x="611.0" dy="0">Broadcasts DATA</tspan><tspan x="611.0" dy="18.0">Checks RX faults</tspan></text>
-  <rect x="764.0" y="366.0" width="170.0" height="98.0" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
-  <text x="849.0" y="392.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.4" fill="#b91c1c" font-weight="bold">ERROR / OVLD</text>
-  <text x="849.0" y="418.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#334155"><tspan x="849.0" dy="0">Active/Passive</tspan><tspan x="849.0" dy="18.0">Error delimiter</tspan></text>
-  <rect x="962.0" y="366.0" width="150.0" height="98.0" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
-  <text x="1037.0" y="392.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.4" fill="#15803d" font-weight="bold">IFS (3 bits)</text>
-  <text x="1037.0" y="418.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#334155"><tspan x="1037.0" dy="0">Interframe space</tspan><tspan x="1037.0" dy="18.0">→ BUS_IDLE</tspan></text>
-  <line x1="203.0" y1="415.0" x2="244.0" y2="415.0" stroke="#f59e0b" stroke-width="2.1" marker-end="url(#arr-amber)"/>
-  <line x1="459.0" y1="415.0" x2="500.0" y2="415.0" stroke="#3b82f6" stroke-width="2.1" marker-end="url(#arr-blue)"/>
-  <line x1="719.0" y1="415.0" x2="760.0" y2="415.0" stroke="#ef4444" stroke-width="2.1" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
-  <text x="740.0" y="404.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#b91c1c" font-weight="bold">Fault</text>
-  <line x1="935.0" y1="415.0" x2="958.0" y2="415.0" stroke="#22c55e" stroke-width="2.1" marker-end="url(#arr-green)"/>
-  <path d="M 611 464 L 611 496 L 1037 496 L 1037 468" fill="none" stroke="#22c55e" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
-  <text x="824.0" y="489.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" fill="#15803d" font-weight="bold">Valid ACK + EOF (no error) → IFS</text>
-  <path d="M 1037 464 L 1037 528 L 115 528 L 115 468" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arr-slate)"/>
-  <text x="570.0" y="522.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" fill="#334155" font-weight="bold">IFS expires → BUS_IDLE (pending ECUs immediately re-bid on next SOF!)</text>
+  <rect x="0" y="0" width="1140" height="790" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Coupled CAN C++ State Machines: CanMac::MacTxState ↔ CanBus::BusPhase</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">How frame-phase discrete events coordinate CSMA/CR arbitration, data transfer, error recovery, and Bus-Off withdrawal</text>
+
+  <!-- Section A: Per-ECU CanMac::MacTxState -->
+  <rect x="16" y="94" width="1108" height="330" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="32" y="108" width="884" height="38" rx="19.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="474.0" y="133.3" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">A. Per-ECU State Machine: CanMac::MacTxState (plus TEC / REC Fault Confinement)</text>
+  <image x="1008" y="102" width="92" height="64" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <rect x="32" y="176" width="192" height="114" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="128" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#334155">IDLE</text>
+  <text x="128.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="128.0" dy="0">No frame pending</tspan><tspan x="128.0" dy="24">(waiting on queue)</tspan></text>
+  <rect x="306" y="176" width="196" height="114" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="404" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b45309">ARBITRATING</text>
+  <text x="404.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="404.0" dy="0">Sent ARB_BID</tspan><tspan x="404.0" dy="24">Awaiting verdict</tspan></text>
+  <rect x="604" y="176" width="202" height="114" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="705" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#15803d">TRANSMITTING</text>
+  <text x="705.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="705.0" dy="0">Won arbitration!</tspan><tspan x="705.0" dy="24">DATA in flight</tspan></text>
+  <rect x="906" y="176" width="202" height="114" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="1007" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b91c1c">BUS_OFF</text>
+  <text x="1007.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="1007.0" dy="0">TEC &gt; 255</tspan><tspan x="1007.0" dy="24">128×11 rec → REJOIN</tspan></text>
+  <line x1="226" y1="233" x2="302" y2="233" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="263" y="221" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">TX pull</text>
+  <line x1="504" y1="233" x2="600" y2="233" stroke="#22c55e" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="551" y="221" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">ARB_WON</text>
+  <line x1="808" y1="233" x2="902" y2="233" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <text x="854" y="221" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b91c1c">TEC &gt; 255</text>
+  <path d="M 494 290 L 494 338 L 106 338 L 106 294" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+  <rect x="121" y="324" width="358" height="26" rx="13" fill="#f8fafc"/>
+  <text x="300" y="343" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">ARB_LOST → re-queue &amp; retry after IFS</text>
+  <path d="M 705 290 L 705 392 L 62 392 L 62 294" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
+  <rect x="210" y="378" width="349" height="26" rx="13" fill="#f8fafc"/>
+  <text x="384" y="397" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">TX_DONE / oneShot drop (TEC −= 1)</text>
+
+  <!-- Section B: Shared Wire Coordinator CanBus::BusPhase -->
+  <rect x="16" y="442" width="1108" height="332" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="32" y="456" width="911" height="38" rx="19.0" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="487.5" y="481.3" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b91c1c">B. Shared Wire Coordinator: CanBus::BusPhase (Deterministic Wired-AND Resolution)</text>
+  <rect x="32" y="514" width="174" height="114" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="119" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">BUS_IDLE</text>
+  <text x="119.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="119.0" dy="0">Bus recessive</tspan><tspan x="119.0" dy="24">Next BID starts</tspan></text>
+  <rect x="238" y="514" width="188" height="114" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="332" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b45309">ARBITRATION</text>
+  <text x="332.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="332.0" dy="0">Collects ARB_BIDs</tspan><tspan x="332.0" dy="24">Lowest ID wins</tspan></text>
+  <rect x="458" y="514" width="198" height="114" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="557" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">TRANSMITTING</text>
+  <text x="557.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="557.0" dy="0">Broadcasts DATA</tspan><tspan x="557.0" dy="24">Checks RX faults</tspan></text>
+  <rect x="716" y="514" width="182" height="114" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="807" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b91c1c">ERROR / OVLD</text>
+  <text x="807.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="807.0" dy="0">Active / Passive</tspan><tspan x="807.0" dy="24">Error delimiter</tspan></text>
+  <rect x="930" y="514" width="178" height="114" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="1019" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#15803d">IFS (3 bits)</text>
+  <text x="1019.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="1019.0" dy="0">Interframe space</tspan><tspan x="1019.0" dy="24">→ BUS_IDLE</tspan></text>
+  <line x1="208" y1="571" x2="234" y2="571" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <line x1="428" y1="571" x2="454" y2="571" stroke="#3b82f6" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="658" y1="571" x2="712" y2="571" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <text x="686" y="559" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b91c1c">Fault</text>
+  <line x1="900" y1="571" x2="926" y2="571" stroke="#22c55e" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <path d="M 557 628 L 557 676 L 986 676 L 986 632" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
+  <rect x="615" y="662" width="314" height="26" rx="13" fill="#ffffff"/>
+  <text x="772" y="681" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">Valid ACK + EOF (no error) → IFS</text>
+  <path d="M 1054 628 L 1054 732 L 119 732 L 119 632" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <rect x="245" y="718" width="682" height="26" rx="13" fill="#ffffff"/>
+  <text x="586" y="737" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#334155">IFS expires → BUS_IDLE (pending ECUs immediately re-bid on next SOF!)</text>
 </svg>

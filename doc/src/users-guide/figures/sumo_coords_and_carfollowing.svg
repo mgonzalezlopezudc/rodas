@@ -1,71 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="560" viewBox="0 0 1140 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="826" viewBox="0 0 1140 826">
   <defs>
     <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
-    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
   </defs>
-  <rect x="0" y="0" width="1140" height="560" fill="#ffffff"/>
-  <rect x="0" y="0" width="1140" height="56" fill="#182436"/>
-  <text x="20" y="26" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#ffffff">SUMO Coordinate Mapping, Car-Following Physics &amp; Closed-Loop Causality</text>
-  <text x="20" y="45" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#cbd5e1">How INET converts SUMO Y-up maps to OMNeT++ Y-down canvases — and how Krauss safe-gap braking reacts to V2X alerts</text>
-  <rect x="16.0" y="68.0" width="536.0" height="238.0" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)"/>
-  <rect x="28.0" y="78.0" width="354.2" height="26" rx="13.0" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="205.1" y="95.1" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#1d4ed8">A. Coordinate &amp; Heading Mapping (SUMO ↔ INET)</text>
-  <rect x="28.0" y="114.0" width="244.0" height="178.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
-  <text x="150.0" y="136.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.0" fill="#1d4ed8" font-weight="bold">SUMO World (Y-up)</text>
-  <line x1="82.0" y1="250.0" x2="82.0" y2="162.0" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <line x1="82.0" y1="250.0" x2="188.0" y2="250.0" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <text x="72.0" y="166.0" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#1d4ed8" font-weight="bold">Y (N)</text>
-  <text x="196.0" y="254.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#1d4ed8" font-weight="bold">X (E)</text>
-  <image x="135.0" y="185.0" width="42.0" height="42.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
-  <text x="150.0" y="276.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.2" fill="#334155" font-weight="bold">Heading: 0° = North (CW)</text>
-  <rect x="294.0" y="114.0" width="246.0" height="178.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
-  <text x="417.0" y="136.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.0" fill="#0f766e" font-weight="bold">INET Canvas (Y-down)</text>
-  <line x1="334.0" y1="164.0" x2="334.0" y2="250.0" stroke="#14b8a6" stroke-width="2.2" marker-end="url(#arr-teal)"/>
-  <line x1="334.0" y1="164.0" x2="442.0" y2="164.0" stroke="#14b8a6" stroke-width="2.2" marker-end="url(#arr-teal)"/>
-  <text x="324.0" y="250.0" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.0" fill="#0f766e" font-weight="bold">Y</text>
-  <text x="450.0" y="168.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.0" fill="#0f766e" font-weight="bold">X (E)</text>
-  <image x="395.0" y="185.0" width="42.0" height="42.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
-  <text x="417.0" y="276.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.2" fill="#0f766e" font-weight="bold">y_inet = H_net − y_sumo</text>
-  <line x1="273.0" y1="203.0" x2="291.0" y2="203.0" stroke="#334155" stroke-width="2.0" marker-end="url(#arr-slate)"/>
-  <rect x="568.0" y="68.0" width="556.0" height="238.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)"/>
-  <rect x="580.0" y="78.0" width="432.8" height="26" rx="13.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
-  <text x="796.4" y="95.1" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#15803d">B. Krauss / IDM Car-Following Physics (Human vs. V2X Brake)</text>
-  <rect x="584" y="186" width="524" height="34" rx="4" fill="#64748b"/>
-  <line x1="592.0" y1="203.0" x2="1100.0" y2="203.0" stroke="#ffffff" stroke-width="2.0" stroke-dasharray="5,4"/>
-  <image x="603.0" y="159.0" width="50.0" height="50.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
-  <text x="628.0" y="132.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" fill="#1d4ed8" font-weight="bold">Follower (v_f)</text>
-  <image x="1033.0" y="159.0" width="50.0" height="50.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
-  <text x="1058.0" y="132.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" fill="#b91c1c" font-weight="bold">Leader Brakes!</text>
-  <line x1="660.0" y1="184.0" x2="1024.0" y2="184.0" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
-  <rect x="693.2" y="146.0" width="297.6" height="24" rx="12.0" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="842.0" y="161.8" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.0" font-weight="bold" fill="#b45309">Net Gap g ≥ v_f · τ_react + stopping margin</text>
-  <text x="586.0" y="242.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.6" fill="#334155"><tspan x="586.0" dy="0">• Human driver reaction τ ≈ 1.0 s (requires &gt;30 m gap at 108 km/h!)</tspan><tspan x="586.0" dy="19.5">• V2X DENM triggers EmergencyBrakeApp in ~10–150 ms — cutting</tspan><tspan x="586.0" dy="19.5">  braking onset delay by ~0.85 s (≈25 m saved at highway speed)!</tspan></text>
-  <rect x="16.0" y="320.0" width="1108.0" height="224.0" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)"/>
-  <rect x="28.0" y="330.0" width="765.0" height="26" rx="13.0" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
-  <text x="410.5" y="347.1" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#6d28d9">C. Step-by-Step Closed-Loop Causality Trace (Δt_SUMO = 100 ms): Why Commands Take Effect at the Next Step</text>
-  <rect x="28.0" y="370.0" width="344.0" height="128.0" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-  <rect x="40.0" y="380.0" width="96.0" height="24" rx="12.0" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
-  <text x="88.0" y="396.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" font-weight="bold" fill="#1d4ed8">t = 135 ms</text>
-  <text x="150.0" y="396.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.2" fill="#1d4ed8" font-weight="bold">V2X DENM Arrives</text>
-  <text x="44.0" y="424.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" fill="#334155"><tspan x="44.0" dy="0">INET EmergencyBrakeApp</tspan><tspan x="44.0" dy="19.5">queues setSpeed(0)</tspan><tspan x="44.0" dy="19.5">in SumoScenarioManager</tspan></text>
-  <line x1="373.0" y1="434.0" x2="396.0" y2="434.0" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="398.0" y="370.0" width="344.0" height="128.0" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-  <rect x="410.0" y="380.0" width="96.0" height="24" rx="12.0" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="458.0" y="396.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" font-weight="bold" fill="#b45309">t = 200 ms</text>
-  <text x="520.0" y="396.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.2" fill="#b45309" font-weight="bold">Step Snapshot &amp; Push</text>
-  <text x="414.0" y="424.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" fill="#334155"><tspan x="414.0" dy="0">SUMO advances to 200 ms;</tspan><tspan x="414.0" dy="19.5">manager submits queued</tspan><tspan x="414.0" dy="19.5">setSpeed(0) to SUMO!</tspan></text>
-  <line x1="743.0" y1="434.0" x2="766.0" y2="434.0" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="768.0" y="370.0" width="344.0" height="128.0" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
-  <rect x="780.0" y="380.0" width="96.0" height="24" rx="12.0" fill="#ffffff" stroke="#22c55e" stroke-width="1.2"/>
-  <text x="828.0" y="396.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.4" font-weight="bold" fill="#15803d">t = 300 ms</text>
-  <text x="890.0" y="396.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.2" fill="#15803d" font-weight="bold">First Slower Pose!</text>
-  <text x="784.0" y="424.0" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" fill="#334155"><tspan x="784.0" dy="0">SUMO integrates braking</tspan><tspan x="784.0" dy="19.5">over [200..300 ms] →</tspan><tspan x="784.0" dy="19.5">INET sees reduced speed!</tspan></text>
-  <text x="570.0" y="524.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="11.8" fill="#0f172a" font-weight="bold">Rule: Priority −1 step timers ensure deterministic ordering — never interpret a 100 ms SUMO step as a radio or ECU delay!</text>
+  <rect x="0" y="0" width="1140" height="826" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25.0" font-weight="bold" fill="#ffffff">SUMO Coordinate Mapping, Car-Following Physics &amp; Closed-Loop Causality</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.0" fill="#cbd5e1">How INET converts SUMO Y-up maps to OMNeT++ Y-down canvases — and how Krauss safe-gap braking reacts to V2X alerts</text>
+  <rect x="16" y="94" width="524" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="106" width="497.0" height="38" rx="19.0" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="276.5" y="130.9" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.8" font-weight="bold" fill="#1d4ed8">A. Coordinate &amp; Heading Mapping (SUMO ↔ INET)</text>
+  <rect x="28" y="156" width="230" height="282" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="143" y="185" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">SUMO World (Y-up)</text>
+  <line x1="92" y1="346" x2="92" y2="216" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <line x1="92" y1="346" x2="196" y2="346" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="84" y="224" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">Y (N)</text>
+  <text x="202" y="352" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">X (E)</text>
+  <image x="113.0" y="256.0" width="89.9" height="52.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <text x="143" y="401" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.8" font-weight="bold" fill="#334155">Heading: 0° = North (CW)</text>
+  <text x="143" y="424" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">(Origin at SW corner)</text>
+  <line x1="262" y1="297" x2="292" y2="297" stroke="#334155" stroke-width="2.6" marker-end="url(#arr-slate)"/>
+  <rect x="298" y="156" width="230" height="282" rx="9" fill="#ffffff" stroke="#5eead4" stroke-width="1.6"/>
+  <text x="413" y="185" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f766e">INET Canvas (Y-down)</text>
+  <line x1="338" y1="220" x2="338" y2="348" stroke="#14b8a6" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <line x1="338" y1="220" x2="452" y2="220" stroke="#14b8a6" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <text x="328" y="348" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">Y</text>
+  <text x="460" y="226" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">X (E)</text>
+  <image x="367.1" y="260.0" width="89.9" height="52.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <text x="413" y="401" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.2" font-weight="bold" fill="#0f766e">y_inet = H_net − y_sumo</text>
+  <text x="413" y="424" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">(Origin at NW corner)</text>
+  <rect x="556" y="94" width="568" height="358" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="570" y="106" width="535.0" height="38" rx="19.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <text x="837.5" y="130.9" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.8" font-weight="bold" fill="#15803d">B. Krauss / IDM Car-Following (Human vs. V2X Brake)</text>
+  <text x="634" y="176" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#1d4ed8">Follower (v_f)</text>
+  <text x="1046" y="176" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#b91c1c">Leader Brakes!</text>
+  <rect x="638.0" y="190" width="404.0" height="32" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="840" y="211" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">Net Gap g ≥ v_f · τ_react + stopping margin</text>
+  <rect x="572" y="258" width="536" height="46" rx="6" fill="#64748b"/>
+  <line x1="582" y1="281" x2="1098" y2="281" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="10,8"/>
+  <image x="587.3" y="251.0" width="93.4" height="54.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <image x="999.3" y="251.0" width="93.4" height="54.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <line x1="690" y1="239" x2="990" y2="239" stroke="#f59e0b" stroke-width="2.6" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <text x="574" y="336" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• Human driver reaction τ ≈ 1.0 s</text>
+  <text x="588" y="360" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">(requires &gt;30 m gap at 108 km/h!)</text>
+  <text x="574" y="396" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• V2X DENM triggers EmergencyBrakeApp in ~10–150 ms</text>
+  <text x="588" y="420" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">— cuts braking onset by ~0.85 s (≈25 m saved at 108 km/h)!</text>
+  <rect x="16" y="468" width="1108" height="344" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="482" width="947.0" height="38" rx="19.0" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <text x="503.5" y="507.1" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#6d28d9">C. Closed-Loop Causality Trace (Δt_SUMO = 100 ms): Why Commands Apply at the Next Step</text>
+  <rect x="30" y="534" width="338" height="190" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="46" y="548" width="121.0" height="32" rx="16.0" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="106.5" y="569.4" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">t = 135 ms</text>
+  <text x="48" y="610" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d4ed8">V2X DENM Arrives</text>
+  <text x="48" y="644" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">INET EmergencyBrakeApp</text>
+  <text x="48" y="671" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">queues setSpeed(0)</text>
+  <text x="48" y="698" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">in SumoScenarioManager</text>
+  <line x1="371" y1="629.0" x2="396" y2="629.0" stroke="#334155" stroke-width="2.6" marker-end="url(#arr-slate)"/>
+  <rect x="401" y="534" width="338" height="190" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="417" y="548" width="121.0" height="32" rx="16.0" fill="#ffffff" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="477.5" y="569.4" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">t = 200 ms</text>
+  <text x="419" y="610" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#b45309">Step Snapshot &amp; Push</text>
+  <text x="419" y="644" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">SUMO advances to 200 ms;</text>
+  <text x="419" y="671" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">manager submits queued</text>
+  <text x="419" y="698" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">setSpeed(0) to SUMO!</text>
+  <line x1="742" y1="629.0" x2="767" y2="629.0" stroke="#334155" stroke-width="2.6" marker-end="url(#arr-slate)"/>
+  <rect x="772" y="534" width="338" height="190" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="788" y="548" width="121.0" height="32" rx="16.0" fill="#ffffff" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="848.5" y="569.4" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">t = 300 ms</text>
+  <text x="790" y="610" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#15803d">First Slower Pose!</text>
+  <text x="790" y="644" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">SUMO integrates braking</text>
+  <text x="790" y="671" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">over [200..300 ms] →</text>
+  <text x="790" y="698" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" fill="#334155">INET sees reduced speed!</text>
+  <rect x="30" y="740" width="1080" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="570.0" y="763" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#0f172a">Rule: Priority −1 step timers ensure deterministic ordering —</text>
+  <text x="570.0" y="787" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#0f172a">never interpret a 100 ms SUMO step boundary as a radio or ECU delay!</text>
 </svg>
