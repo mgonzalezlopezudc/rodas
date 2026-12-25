@@ -72,7 +72,7 @@ jobs:
             _scripts/github
       - name: Identify the weekly Ubuntu package snapshot
         id: packages
-        run: echo "key=apt-v1-$ImageOS-$ImageVersion-$RUNNER_ARCH-$(date -u +%G%V)-${{ hashFiles('tools/_scripts/github/install-packages.sh', 'rodas/_scripts/ci-packages') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=apt-v2-$ImageOS-$ImageVersion-$RUNNER_ARCH-$(date -u +%G%V)-${{ hashFiles('tools/_scripts/github/install-packages.sh', 'rodas/_scripts/ci-packages') }}" >> "$GITHUB_OUTPUT"
       - name: Restore Ubuntu packages
         uses: actions/cache/restore@v5
         id: apt
@@ -116,8 +116,7 @@ jobs:
           fi
           echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
           echo "inet=$inet" >> "$GITHUB_OUTPUT"
-      # ccache checks individual objects. Restore these while apt is still
-      # running, but wait for the installed versions before keying libraries.
+      # ccache validates each object independently of the archive key.
       - name: Restore RODAS compiler cache
         uses: actions/cache/restore@v5
         id: probes
@@ -129,51 +128,22 @@ jobs:
           restore-keys: |
             ${{ steps.sources.outputs.prefix }}-rodas-
             ${{ steps.sources.outputs.fallback }}
-      - name: Wait for Ubuntu packages
-        run: |
-          rodas/_scripts/ci-setup --wait
-          # Measure the overlapping setup steps once, before any framework builds.
-          elapsed=$((EPOCHSECONDS - ${{ steps.setup.outputs.start }}))
-          packages=$(cat "$RUNNER_TEMP/apt.source")
-          compiler=${{ steps.probes.outputs.cache-hit == 'true' && 'exact' || steps.probes.outputs.cache-matched-key && 'fallback' || 'miss' }}
-          printf '{"elapsed_seconds":%d,"packages":"%s","compiler":"%s"}\n' \
-            "$elapsed" "$packages" "$compiler" > "$RUNNER_TEMP/setup.json"
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/rodas-apt
-          key: ${{ steps.packages.outputs.key }}
-      - name: Identify the build environment
-        id: cache
-        env:
+      - name: Predict library keys from the Ubuntu snapshot
+        id: predict
+        if: steps.apt.outputs.cache-hit == 'true'
+        env: &framework_inputs
           base: ${{ steps.sources.outputs.base }}
           inet: ${{ steps.sources.outputs.inet }}
           omnet_cflags: ${{ steps.sources.outputs.omnet_cflags }}
           inet_ldflags: ${{ steps.sources.outputs.inet_ldflags }}
-        run: |
-          # OMNeT++ embeds absolute paths. Other packages on two runners
-          # with the same image can differ even when the build inputs match.
-          packages=$(tools/_scripts/github/install-packages.sh list)
-          read -r -a dependencies <<< "$packages"
-          environment=$({
-            echo "$GITHUB_WORKSPACE"
-            clang++ --version
-            ld.lld --version
-            dpkg-query -W "${dependencies[@]}" sumo libc6-dev libstdc++6
-          } | sha256sum | cut -d ' ' -f 1)
-          # Both suites use the same pinned package list and OMNeT++ build scripts.
-          omnet="$base-${{ steps.tools.outputs.commit }}-$ImageVersion-$environment"
-          if [[ -n "$omnet_cflags" ]]; then omnet="$omnet-$(git hash-object --stdin <<< "$omnet_cflags")"; fi
-          if [[ -n "$inet_ldflags" ]]; then inet="$inet-$(git hash-object --stdin <<< "$inet_ldflags")"; fi
-          echo "omnet=omnet-v1-$omnet" >> "$GITHUB_OUTPUT"
-          echo "inet=inet-v1-$omnet-$inet" >> "$GITHUB_OUTPUT"
-      # The checkouts supply source headers, Python tools and NED files. Restore
-      # only build products for the same runner image and build dependencies.
+          INET_REVISION: ${{ steps.tools.outputs.commit }}
+        run: rodas/_scripts/ci-framework-keys --predict >> "$GITHUB_OUTPUT"
       - name: Restore OMNeT++
         uses: actions/cache/restore@v5
-        id: simulator
+        id: early_simulator
+        if: steps.predict.outputs.omnet
         with:
-          key: ${{ steps.cache.outputs.omnet }}
+          key: ${{ steps.predict.outputs.omnet }}
           path: &simulator |
             omnetpp/bin
             omnetpp/lib
@@ -184,9 +154,10 @@ jobs:
             omnetpp/src/qtenv/ui_mainwindow.h
       - name: Restore INET and the protocol test library
         uses: actions/cache/restore@v5
-        id: libraries
+        id: early_libraries
+        if: steps.predict.outputs.inet
         with:
-          key: ${{ steps.cache.outputs.inet }}
+          key: ${{ steps.predict.outputs.inet }}
           path: &libraries |
             inet/.nedexclusions
             inet/.oppfeaturestate
@@ -195,12 +166,61 @@ jobs:
             inet/src/**/*_m.h
             inet/src/libINET*.so
             inet/tests/protocol/lib/libprotocoltest*.so
+      - name: Wait for Ubuntu packages
+        run: |
+          rodas/_scripts/ci-setup --wait
+          # Count overlapping restores and package installation once.
+          elapsed=$((EPOCHSECONDS - ${{ steps.setup.outputs.start }}))
+          packages=$(cat "$RUNNER_TEMP/apt.source")
+          compiler=${{ steps.probes.outputs.cache-hit == 'true' && 'exact' || steps.probes.outputs.cache-matched-key && 'fallback' || 'miss' }}
+          printf '{"elapsed_seconds":%d,"packages":"%s","compiler":"%s"}\n' \
+            "$elapsed" "$packages" "$compiler" > "$RUNNER_TEMP/setup.json"
+      - name: Identify the installed build environment
+        id: cache
+        env: *framework_inputs
+        run: rodas/_scripts/ci-framework-keys --installed >> "$GITHUB_OUTPUT"
+      - name: Discard incompatible framework files
+        if: steps.predict.outputs.inet && steps.predict.outputs.inet != steps.cache.outputs.inet
+        run: |
+          echo "::warning::Installed dependencies differ from the snapshot. Restoring verified libraries."
+          # Recreate both source trees from their indices. In particular,
+          # the extended INET changes are staged on top of a detached HEAD.
+          for tree in omnetpp inet; do
+            mv "$tree" "$RUNNER_TEMP/stale-$tree"
+            mkdir "$tree"
+            mv "$RUNNER_TEMP/stale-$tree/.git" "$tree/"
+            git -C "$tree" checkout-index --all
+          done
+      - uses: actions/cache/save@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/rodas-apt
+          key: ${{ steps.packages.outputs.key }}
+      - name: Restore OMNeT++ for installed packages
+        if: steps.predict.outputs.omnet != steps.cache.outputs.omnet
+        uses: actions/cache/restore@v5
+        id: simulator
+        with:
+          key: ${{ steps.cache.outputs.omnet }}
+          path: *simulator
+      - name: Restore INET for installed packages
+        if: steps.predict.outputs.inet != steps.cache.outputs.inet
+        uses: actions/cache/restore@v5
+        id: libraries
+        with:
+          key: ${{ steps.cache.outputs.inet }}
+          path: *libraries
+      - name: Check restored library keys
+        id: verified
+        run: |
+          echo "simulator=${{ steps.early_simulator.outputs.cache-matched-key == steps.cache.outputs.omnet || steps.simulator.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
+          echo "libraries=${{ steps.early_libraries.outputs.cache-matched-key == steps.cache.outputs.inet || steps.libraries.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
       # On a new runner image, ccache can still reuse compatible objects.
       # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
       - name: Restore framework compiler cache
         uses: actions/cache/restore@v5
         id: dependencies
-        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
+        if: steps.verified.outputs.simulator != 'true' || steps.verified.outputs.libraries != 'true'
         with:
           path: /home/runner/work/ccache
           key: ${{ steps.sources.outputs.prefix }}-dependencies-${{ steps.sources.outputs.image }}
@@ -209,21 +229,21 @@ jobs:
             ${{ steps.sources.outputs.fallback }}
       - name: Build OMNeT++ and INET
         id: framework
-        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
+        if: steps.verified.outputs.simulator != 'true' || steps.verified.outputs.libraries != 'true'
         env:
           OMNET_CFLAGS: ${{ steps.sources.outputs.omnet_cflags }}
           INET_LDFLAGS: ${{ steps.sources.outputs.inet_ldflags }}
           USE_INET_PCH: >-
             ${{ env.EXTENDED == 'true' && matrix.mode == 'debug' &&
-                steps.simulator.outputs.cache-hit == 'true' && !steps.dependencies.outputs.cache-matched-key }}
+                steps.verified.outputs.simulator == 'true' && !steps.dependencies.outputs.cache-matched-key }}
         run: |
-          if [[ "${{ steps.simulator.outputs.cache-hit }}" != true ]]; then
+          if [[ "${{ steps.verified.outputs.simulator }}" != true ]]; then
             CFLAGS_EXTRA="$OMNET_CFLAGS" source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
           else
             export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
             source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
           fi
-          if [[ "${{ steps.libraries.outputs.cache-hit }}" == true ]]; then exit 0; fi
+          if [[ "${{ steps.verified.outputs.libraries }}" == true ]]; then exit 0; fi
           cd "$GITHUB_WORKSPACE/inet"
           source ./setenv -q
           opp_featuretool enable -f VisualizationOsg
@@ -293,23 +313,23 @@ jobs:
           # Accumulate small edits against the last snapshot. Recompiling a few
           # files costs less storage than saving another complete debug archive.
           awk '$1 == "cache_miss" {print "misses=" $2}' "$RUNNER_TEMP/ccache.txt" >> "$GITHUB_OUTPUT"
-          echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
+          echo "OMNeT++ ${{ steps.verified.outputs.simulator == 'true' && 'hit' || 'miss' }}, INET ${{ steps.verified.outputs.libraries == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
           {
             echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
             cat "$RUNNER_TEMP/framework.txt"
           } | sha256sum > "$RUNNER_TEMP/workload.txt"
       - name: Save OMNeT++
         uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.simulator.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.verified.outputs.simulator != 'true'
         with:
           path: *simulator
-          key: ${{ steps.simulator.outputs.cache-primary-key }}
+          key: ${{ steps.cache.outputs.omnet }}
       - name: Save INET
         uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.libraries.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.verified.outputs.libraries != 'true'
         with:
           path: *libraries
-          key: ${{ steps.libraries.outputs.cache-primary-key }}
+          key: ${{ steps.cache.outputs.inet }}
       - uses: actions/cache/save@v5
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true' && steps.framework.outputs.pch != 'true'
         with:

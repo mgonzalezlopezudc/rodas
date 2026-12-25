@@ -10,7 +10,7 @@ Use the GitHub CLI from this checkout to compare successful first attempts of th
 _scripts/ci-turnaround 51770565283 51770692236 51770806816
 ```
 
-GitHub reports whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. Setup covers package installation, concurrent source fetches and the named RODAS compiler restore, counting overlapping work once. Restores sum all cache restore steps, including the compiler restore already counted in setup. Checks cover feature migration, smoke and native fixtures. Compare the columns separately.
+GitHub reports whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. Setup covers package installation, concurrent source fetches and all restores during installation, counting overlapping work once. Restores sum all cache restore steps, including those already counted in setup. Checks cover feature migration, smoke and native fixtures. Compare the columns separately.
 
 Total measures elapsed time from workflow creation to its final update. Runner seconds sum the job durations, including work running in parallel. Use this sum to compare resource use. It excludes queue time and billing rounding.
 
@@ -46,9 +46,11 @@ In the [stock](https://github.com/mgonzalezlopezudc/rodas/actions/runs/518414927
 
 ### Overlapping setup and cache restoration
 
-Restore the RODAS compiler cache while Ubuntu finishes installing dependencies. The source trees, runner image and build mode already identify the candidate archive. ccache checks each compiler invocation before reusing a result. The workflow waits for a successful installation before it queries package versions and restores the OMNeT++ and INET libraries. A file lock lets the second step wait for installation across the cache action. A missing exit status fails the job.
+Start the RODAS compiler cache restore as soon as the source trees, image and build mode are known. ccache checks each compiler invocation before reuse. When the weekly Ubuntu snapshot includes a valid environment fingerprint, also download OMNeT++ and INET while Ubuntu installs the packages. A file lock lets CI wait for installation across the restore steps. A missing exit status fails the job.
 
-A [paired download trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836195957) restored the same extended debug simulator, INET and compiler archives twice per runner. Running all three transfers concurrently took 8.82 s versus 14.78 s on the runner that started with serial transfers. Reversing the order on another runner gave 7.29 s versus 8.76 s. This excluded a separate checkout of the cache action and used its internal JavaScript entry point. Production keeps the supported restore steps. Overlapping the largest transfer with package setup avoids that extra checkout and can start before the framework keys are known.
+After installation, compute the fingerprint again from the workspace path, toolchain and installed package versions. If it differs, recreate both source trees from their Git indices to remove all downloaded files and retain the staged INET changes. Then restore using the installed versions. Without a usable fingerprint, CI goes directly to this later restore. In either case a cache miss builds the missing framework.
+
+A [paired download trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836195957) restored the same extended debug simulator, INET and compiler archives twice per runner. Running all three transfers concurrently took 8.82 s versus 14.78 s on the runner that started with serial transfers. Reversing the order on another runner gave 7.29 s versus 8.76 s. This excluded a separate checkout of the cache action and used its internal JavaScript entry point. Production keeps the supported restore steps. Overlapping transfers with package installation avoids that extra checkout.
 
 In the [archive trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836321200), extended debug restored the compiler archive in 6 s with 15 s still to wait for installation. All 336 compiler calls hit. Evicting entries unused for an hour took 0.28 s and reduced the local cache from 740 MB to 171 MB. Recompressing at level 6 took another 3.24 s to reach 151 MB. Keep the default compression and trim only when saving a successful job's RODAS snapshot. The hour is a retention window, so recently used entries from another revision may remain.
 

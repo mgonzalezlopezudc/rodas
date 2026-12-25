@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# The weekly Ubuntu snapshot can predict the package versions. The actual
+# installation decides which binaries we can use, even after a mirror retry.
+set -euo pipefail
+
+snapshot="$RUNNER_TEMP/rodas-apt/environment"
+case $1 in
+    --predict)
+        [[ -f $snapshot && -r $snapshot ]] || exit 0
+        environment=$(cat "$snapshot") || exit 0
+        [[ $environment =~ ^[0-9a-f]{64}$ ]] || exit 0
+        ;;
+    --installed)
+        packages=$(tools/_scripts/github/install-packages.sh list)
+        read -r -a dependencies <<< "$packages"
+        # OMNeT++ embeds absolute paths. Include only relevant packages,
+        # since unrelated versions can differ on the same runner image.
+        environment=$({
+            echo "$GITHUB_WORKSPACE"
+            clang++ --version &&
+            ld.lld --version &&
+            dpkg-query -W "${dependencies[@]}" sumo libc6-dev libstdc++6
+        } | sha256sum | cut -d ' ' -f 1)
+        if [[ $(cat "$RUNNER_TEMP/apt.source") == miss ]]; then
+            echo "$environment" > "$snapshot"
+        fi
+        ;;
+    *) exit 2 ;;
+esac
+
+omnet="$base-$INET_REVISION-$ImageVersion-$environment"
+if [[ -n $omnet_cflags ]]; then omnet="$omnet-$(git hash-object --stdin <<< "$omnet_cflags")"; fi
+if [[ -n $inet_ldflags ]]; then inet="$inet-$(git hash-object --stdin <<< "$inet_ldflags")"; fi
+echo "omnet=omnet-v1-$omnet"
+echo "inet=inet-v1-$omnet-$inet"

@@ -38,10 +38,16 @@ def timings(run):
             return sum(seconds(step["startedAt"], step["completedAt"]) for step in steps
                        if step["name"].startswith(prefixes))
 
-        # In older runs the probe restore followed package installation.
-        # Measure the combined phase once, regardless of how work overlaps.
-        setup = duration("Install framework dependencies", "Identify the source trees",
-                         "Wait for Ubuntu packages", "Restore RODAS compiler cache")
+        # The package process spans several steps, including any early
+        # framework restores. Count this interval just once.
+        start = next((s for s in steps if s["name"].startswith("Install framework dependencies")), None)
+        wait = next((s for s in steps if s["name"] == "Wait for Ubuntu packages"), None)
+        if start and wait:
+            setup = seconds(start["startedAt"], wait["completedAt"])
+        else:
+            # Older workflows restored the compiler cache after installation.
+            setup = duration("Install framework dependencies", "Identify the source trees",
+                             "Restore RODAS compiler cache")
         yield mode, dict(start=seconds(run["createdAt"], job["startedAt"]),
                          checkout=duration("Run actions/checkout@", "Prepare the extended INET sources"),
                          setup=setup,
