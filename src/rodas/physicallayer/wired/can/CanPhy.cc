@@ -435,9 +435,7 @@ void CanPhy::handleMessage(cMessage *msg)
                     emit(canInjectedErrorTypeSignal, static_cast<long>(injectedErrorType));
                     emit(canInjectedErrorBitPosSignal, static_cast<long>(bitPos));
                 }
-                sig->setWireBitsArraySize(wire.bits.size());
-                for (size_t i = 0; i < wire.bits.size(); ++i)
-                    sig->setWireBits(i, wire.bits[i]);
+                sig->assignWireBits(wire.bits);
             }
             send(sig, "phys$o");
         }

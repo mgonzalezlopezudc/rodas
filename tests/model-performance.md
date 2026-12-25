@@ -196,3 +196,24 @@ The [same-runner comparison](https://github.com/mgonzalezlopezudc/rodas/actions/
 Mean native wall time fell by 12.8% and CPU time by 12.6% on that runner. Summed worker time for the two event-chain canvas fixtures fell from 28.03 to 8.55 seconds. Worker times overlap, so their difference exceeds the wall time saved.
 
 The [first extended run on main](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51704356644) took 17 min 59 s including a debug INET cache miss. Its native checks took 48.87 seconds in debug and 28.45 seconds in release. The release build was unchanged. These times depend on the runner and exclude framework compilation.
+
+## Hot paths after the clock change
+
+In a local extended debug profile with the four optimized INET clock objects, scheduling clock events still accounted for 47.8% of 887 CPU samples in `AutomotiveEventChainCanvasVisualizer_1`. Of those 887 samples, 307 were in the scheduled-event check under that call. Scheduling accounted for 26.8% of 246 samples in `FlexRayLatestValueReception_1` and 26.4% of 201 in `FlexRayNormalPassiveRecovery`. These inclusive counts come from sampling every 10 ms. They include callees and cannot be added together. The scheduling checks remain enabled.
+
+In `Iso11898XlBerSweep`, CAN arbitration accounted for 29.3% of 704 samples. Its callees included bitstream validation (104 samples), vector indexing (43) and individual signal reads (21). Fault evaluation took 70 samples, including random draws and frame selection. Changing the number or order of draws could change the simulated faults.
+
+The transmitter and bus now copy the encoded bits as a range between a vector and the generated signal array. The simulator still exposes the array to inspectors and individual bit edits. Validation, fault selection and random draws are unchanged.
+
+### Paired CAN simulation times
+
+Each local mode ran a warmup for each library and three timed pairs with alternating order. The table gives median simulation seconds across the default runs of each fixture. Debug and release ran concurrently and machine load varied. Both fixtures improved in every pair.
+
+| Fixture | Mode | Runs | Indexed | Bulk | Reduction |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Iso11898XlBerSweep | Debug | 4 | 5.912 | 4.326 | 26.8% |
+| Iso11898XlBerSweep | Release | 4 | 1.312 | 0.885 | 32.5% |
+| Iso11898FaultInjection | Debug | 2 | 4.959 | 4.398 | 11.3% |
+| Iso11898FaultInjection | Release | 2 | 0.811 | 0.642 | 20.8% |
+
+Run selections, verdicts, sorted scalar and statistic records and recorded vector event numbers, times and values matched, including warmups. A separate local check exercised empty arrays, one bit, 18,167 bits, resizing, duplication and independent edits. These checks cover the sampled configurations and array operations.
