@@ -187,18 +187,19 @@ jobs:
           source ./setenv
           ccache --zero-stats
           python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
-      - name: Rebuild with debug optimization for four clock objects
-        working-directory: inet
+      - name: Keep the ordinary debug library
         run: |
-          export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
-          source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
-          source ./setenv -q
-          mv src/libINET_dbg.so "$RUNNER_TEMP/base.so"
-          make makefiles EXTRA_MAKEMAKE_OPTIONS="-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk"
-          make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=no \
-            -W inet/clock/base/ClockBase.cc -W inet/clock/base/OscillatorBase.cc \
-            -W inet/clock/base/DriftingOscillatorBase.cc -W inet/clock/model/OscillatorBasedClock.cc
-          mv src/libINET_dbg.so "$RUNNER_TEMP/fast.so"
+          mv inet/src/libINET_dbg.so "$RUNNER_TEMP/base.so"
+          echo "CLOCK_RULES=$(git -C rodas hash-object .github/inet-clock.mk)" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v5
+        with:
+          key: ${{ steps.cache.outputs.inet }}-clock-${{ env.CLOCK_RULES }}
+          path: *libraries
+          fail-on-cache-miss: true
+      - name: Keep the optimized debug library
+        run: |
+          cp inet/src/libINET_dbg.so "$RUNNER_TEMP/fast.so"
+          sha256sum "$RUNNER_TEMP/"{base,fast}.so
           test "$(sha256sum "$RUNNER_TEMP/"{base,fast}.so | cut -d' ' -f1 | sort -u | wc -l)" = 2
       - name: Compare native batches
         working-directory: rodas
