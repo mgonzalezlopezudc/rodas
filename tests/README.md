@@ -10,7 +10,7 @@ From the repository root, load the [build environments](../README.md#build-on-li
 
 CI runs up to four smoke scenarios at once. For the same check locally after building the requested mode, run `MODE=debug tests/smoke --jobs 4` or `MODE=release tests/smoke --jobs 4`. Omitting `--jobs` keeps serial execution. Each configuration writes to a separate directory. Logs appear in scenario order and profile 2 runs separately. See the [runner and simulation measurements](runner-scaling.md) and [CAN and FlexRay comparison](model-performance.md).
 
-Every Monday at 03:17 UTC, the scheduled run checks every tracked native fixture on the default branch. To start the same suite manually, choose **Run workflow** and enable **Use extended INET** or run `gh workflow run verification.yml --ref main -f extended=true`. Both modes use the staged automotive framework in place of stock INET. They run the smoke checks and all 197 current fixtures, with four workers per mode. Only the extended native step skips loading INET examples, showcases and tutorials. See the [measurements](native-performance.md) for the time and memory trade-off. A failing fixture leaves the job failed and lets the remaining fixtures run. The `native.log` artifact groups diagnostics by fixture.
+Every Monday at 03:17 UTC, the scheduled run checks every tracked native fixture on the default branch. To start the same suite manually, choose **Run workflow** and enable **Use extended INET** or run `gh workflow run verification.yml --ref main -f extended=true`. Both modes use the staged automotive framework in place of stock INET. They run the smoke checks and all 197 current fixtures, with four workers per mode. The extended native step skips INET examples, showcases and tutorials. For CAN, FlexRay, ISO-TP and LIN, it also limits the network definitions loaded at startup. See [native performance](native-performance.md) for the command, measurements and how to diagnose a missing dependency. A failing fixture leaves the job failed and lets the remaining fixtures run. The `native.log` artifact groups diagnostics by fixture.
 
 Both suites use the INET 4.8.0 package list and OMNeT++ build scripts so they can share the same simulator binaries. The INET libraries have their own cache per source tree. The jobs restore the built frameworks and INET protocol test library only for matching revisions, mode, runner image, architecture, workspace path, compiler, linker and package versions. Separate compiler caches cover framework rebuilds and RODAS including probes. On a new staged revision, ccache can reuse individual objects from the previous extended revision after checking the compiler and inputs. Successful simulation jobs save caches on pushes to main and extended runs on main. The extended cache key includes the staged Git tree so it cannot reuse a stock library. Bump the framework cache key version when changing build flags or feature selection.
 
@@ -20,7 +20,16 @@ Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifa
 
 ### Reading the performance summary
 
-Use the [incremental build measurements](incremental-builds.md) to interpret per-family compiler misses and probe build times.
+Start with the phase that grew on a comparable run. The studies below used different revisions and fixture counts, so their percentage improvements cannot be added.
+
+| Slow phase | What to check first | Measurements |
+| --- | --- | --- |
+| Runner setup | Ubuntu downloads and framework cache hits | [CI turnaround](ci-turnaround.md) |
+| Compilation | Misses by fixture family and changes to shared headers | [Compiler cache](compiler-performance.md), [incremental builds](incremental-builds.md) |
+| Smoke checks | Scenario times and worker count | [Runner scaling](runner-scaling.md) |
+| Native fixtures | Startup time, worker balance and event execution | [Native performance](native-performance.md) |
+| CAN or FlexRay simulation | Sampling, bus occupancy and slot scheduling | [Model timings](model-performance.md), [event scheduling](occupancy-scheduling.md) |
+| Replay or analysis | Parser cost and reuse of checked exports | [Script profiles](script-profiles.md) |
 
 After all checks pass, the run summary compares elapsed time, CPU time, peak resident memory and compiler cache hits with the last successful main baseline. Download the `performance` artifact for the commit and raw measurements. The build figures cover RODAS compilation. Framework installation and compilation remain separate steps in the job log. Peak memory is the largest process RSS, so parallel workers can use more memory together.
 

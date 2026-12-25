@@ -1,6 +1,40 @@
 # Native fixture performance
 
-**Use four workers for extended CI and skip loading INET examples, showcases and tutorials during native tests.** On the tenth review, this cut median elapsed time by 35% in debug and 33% in release. It cost about 25–26% more CPU time and increased the estimated peak memory across workers. The five stock fixtures and local runs keep their existing settings.
+**Use four workers and load fewer network definitions for wired protocol fixtures in extended CI.** Stock checks, smoke scenarios and ordinary local runs keep their existing search paths. The [performance guide](README.md#reading-the-performance-summary) links the build, runner and simulation studies.
+
+## Wired protocol startup
+
+Each fixture starts a new simulator so probes can register the same class names safely. Before the first simulation event, OMNeT++ loads and validates the network definitions (NED files) on its search path. For example, INET's test library includes a tap radio medium that depends on the wireless model even when a CAN test uses only the protocol tester.
+
+For CAN, FlexRay, ISO-TP and LIN, the extended runner copies the protocol tester's two NED files into the batch directory once and excludes unused packages from those simulator processes. The compiled tester library stays the same. The other 82 fixtures use the usual extended path. If a wired network gains a dependency, compare with the same command without `--wired-ned` and update the package selection in [run-extended](run-extended).
+
+The [paired study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51695277614) used one GitHub runner per mode. Each ran the previous command, two passes with the smaller NED set and the previous command again. Both settings excluded INET examples, showcases and tutorials. Wall time includes shared library preparation. The last column compares the means of the two passes for each setting.
+
+| Mode | Previous wall seconds | Reduced NED wall seconds | Reduction |
+| --- | ---: | ---: | ---: |
+| Debug | 70.37, 70.72 | 62.99, 63.04 | 10.7% |
+| Release | 35.21, 35.21 | 32.10, 32.02 | 9.0% |
+
+All eight passes ran 197 fixtures without skips, matched the 272 verified runs by fixture and hit all 196 native compiler cache entries. Summed elapsed time for the 115 wired fixtures fell by 22.9% in debug and 16.5% in release. For the other fixtures the sum changed by less than 0.2%. Overall CPU time fell by 10.6% and 8.3%. Neither mode reached the 15% goal for full native wall time. These results cover warm native checks on the two runners, excluding framework setup, the main build and smoke checks.
+
+To repeat a pass after building extended INET and RODAS, use Bash from the repository root with a fresh durations file. Repeat in release mode. The experiment used an environment switch for the same package selection. The published command records the option in the native performance fingerprint.
+
+```bash
+mapfile -d '' -t fixtures < <(git ls-files -z 'tests/*.test')
+MODE=debug OMNETPP_NED_PACKAGE_EXCLUSIONS='inet.examples;inet.showcases;inet.tutorials' \
+    tests/run-extended --wired-ned --jobs 4 --keep-going --durations durations.jsonl "${fixtures[@]}"
+```
+
+## Worker order
+
+A [warm run at 1ae8236](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51694706788) took 111.54 seconds in debug and 40.35 in release. Both modes hit all 335 compiler cache entries. These runs used different hosts from the paired study, so the times serve only as a scheduling input.
+
+I replayed each mode's fixture durations by assigning the next fixture to the first free worker. Dividing total fixture time by four gives a lower bound if the durations stay fixed. Git order came within 0.4 seconds of that bound in both modes. Keep Git order. Actual timings can vary with contention and startup costs.
+
+| Mode | Lower bound (s) | Git order (s) | Longest first (s) |
+| --- | ---: | ---: | ---: |
+| Debug | 110.91 | 111.28 | 111.61 |
+| Release | 39.92 | 40.11 | 40.26 |
 
 ## Results on the tenth review
 
