@@ -20,6 +20,14 @@ makes LIN so inexpensive yet predictable, and shows how to model LIN clusters
 and schedules in RODAS. For C++ internals, see
 :doc:`/developers-guide/ch-automotive-extensions`.
 
+.. figure:: figures/lin_body_scenario.svg
+   :alt: Inside a family SUV along a rainy evening street, a body master ECU polls the door window, heated side mirror, sunroof, and windshield rain sensor over a single shared LIN wire.
+   :align: center
+   :width: 100%
+
+   A body master polling low-cost door, mirror, sunroof, and rain-sensor
+   slaves over a single shared LIN wire.
+
 .. _ug:sec:lin:theory:
 
 Theoretical Foundations of LIN

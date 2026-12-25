@@ -25,6 +25,14 @@ Automotive Ethernet** and **IEEE Time-Sensitive Networking (TSN)** solve both
 challenges, bridging `10BASE-T1S <https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-10base-t1s.rst>`__ cleanly to INET's full TSN reference
 in `Time-Sensitive Networking <https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-tsn.rst>`__ and service-oriented middleware in :doc:`ch-someip`.
 
+.. figure:: figures/automotive_ethernet_backbone_scenario.svg
+   :alt: A front camera streams high-bandwidth video and a central vehicle computer sends time-sensitive express brake commands across zonal switches over a single-pair Automotive Ethernet TSN ring.
+   :align: center
+   :width: 100%
+
+   High-bandwidth camera streams and time-sensitive express braking sharing
+   a single-pair zonal Automotive Ethernet backbone.
+
 .. _ug:sec:autoeth:phy:
 
 Why Office Ethernet Cannot Ride Inside a Car: Single-Pair Ethernet (BASE-T1)

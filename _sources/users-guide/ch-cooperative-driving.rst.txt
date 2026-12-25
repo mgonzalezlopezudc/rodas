@@ -18,6 +18,15 @@ stack from the ground up:
   bidirectionally to microscopic road traffic, traffic lights, pedestrians, and
   3D metallic vehicle obstructions in Eclipse SUMO (:doc:`ch-sumo`).
 
+.. figure:: figures/cooperative_driving_scenario.svg
+   :alt: Connected vehicles coordinate along one corridor: a cooperative platoon travels on the upper viaduct, an emergency brake warning enters a trailing car's onboard network below, and a connected traffic signal coordinates green-wave timing near a pedestrian crossing.
+   :align: center
+   :width: 100%
+
+   End-to-end cooperative driving combining highway platooning, emergency
+   brake warnings into in-vehicle networks, and smart-intersection crossing
+   awareness.
+
 This capstone chapter brings every single layer together. It explains the
 **physical and control-theoretic foundations** behind the four flagship
 **cooperative driving applications** modeled in RODAS — Emergency Electronic

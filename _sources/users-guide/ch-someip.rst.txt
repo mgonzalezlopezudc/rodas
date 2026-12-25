@@ -27,6 +27,14 @@ theory behind SOME/IP and SOME/IP-SD and shows how to simulate service
 discovery and RPC transactions in RODAS. For C++ implementation details, see
 :doc:`/developers-guide/ch-automotive-extensions`.
 
+.. figure:: figures/someip_service_scenario.svg
+   :alt: An emerald electric crossover reverses toward a parking bollard at sunset; the head unit discovers and calls the rear parking camera service over IP on demand while an unused map service remains silent.
+   :align: center
+   :width: 100%
+
+   On-demand service discovery and data exchange over IP: clients connect
+   to needed services while unused services generate no traffic.
+
 .. _ug:sec:someip:theory:
 
 Theoretical Foundations of SOME/IP

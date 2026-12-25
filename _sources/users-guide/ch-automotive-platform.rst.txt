@@ -30,6 +30,14 @@ and **Qtenv automotive visualizers** — culminating in a concrete end-to-end
 comparison of **Distributed**, **Domain**, and **Zonal** vehicle platforms.
 For C++ internals, see :doc:`/developers-guide/ch-automotive-extensions`.
 
+.. figure:: figures/automotive_platform_chain_scenario.svg
+   :alt: An urgent CAN brake command preempts a lower-priority LIN body task on a real-time ECU before a central gateway bridges the command onto FlexRay for the brake actuator and Ethernet for diagnostics.
+   :align: center
+   :width: 100%
+
+   Integrating competing ECU workloads and cross-bus gateways inside a
+   connected vehicle.
+
 .. _ug:sec:platform:gateway:
 
 Cross-Bus Automotive Gateways

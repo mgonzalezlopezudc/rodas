@@ -21,6 +21,14 @@ confinement, and diagnostic transport, and shows how to build and analyze CAN
 networks in RODAS. For C++ internals, state machines, and extension hooks, see
 :doc:`/developers-guide/ch-can`.
 
+.. figure:: figures/can_arbitration_scenario.svg
+   :alt: Inside a sports sedan on a mountain pass, Body, Engine, and Brake ECUs share one CAN bus; when all three transmit together, the lowest-ID brake frame (0x080) wins without collision and reaches the brake actuator while lower-priority frames wait.
+   :align: center
+   :width: 100%
+
+   Non-destructive priority arbitration on a shared CAN bus: the urgent
+   brake frame wins immediately while lower-priority ECUs wait.
+
 .. _ug:sec:can:theory:
 
 Theoretical Foundations of CAN

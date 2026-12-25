@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Local Interconnect Network (LIN)" href="ch-lin.html"><link rel="prev" title="Automotive and Vehicular Communications" href="ch-automotive-overview.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="FlexRay" href="ch-flexray.html"><link rel="prev" title="Local Interconnect Network (LIN)" href="ch-lin.html">
         <link rel="prefetch" href="../_static/rodas-emblem.svg" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -235,8 +235,24 @@
 <li class="toctree-l2"><a class="reference internal" href="ch-automotive-overview.html#visual-conventions-and-qtenv-automotive-icons">Visual Conventions and Qtenv Automotive Icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Controller Area Network (CAN) and ISO-TP</a><input aria-label="Toggle navigation of Controller Area Network (CAN) and ISO-TP" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="#theoretical-foundations-of-can">Theoretical Foundations of CAN</a><input aria-label="Toggle navigation of Theoretical Foundations of CAN" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a><input aria-label="Toggle navigation of Local Interconnect Network (LIN)" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch-lin.html#theoretical-foundations-of-lin">Theoretical Foundations of LIN</a><input aria-label="Toggle navigation of Theoretical Foundations of LIN" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#single-wire-physical-layer-and-crystal-free-slaves">Single-Wire Physical Layer and Crystal-Free Slaves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#master-slave-frame-anatomy-and-timing">Master-Slave Frame Anatomy and Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#schedule-tables-and-the-four-frame-types">Schedule Tables and the Four Frame Types</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch-lin.html#lin-modeling-in-rodas">LIN Modeling in RODAS</a><input aria-label="Toggle navigation of LIN Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#building-a-lin-body-cluster">Building a LIN Body Cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#xml-schedule-tables-event-collisions-and-sleep-wake">XML Schedule Tables, Event Collisions, and Sleep/Wake</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ch-lin.html#fault-injection-signal-packing-ldf-and-diagnostics">Fault Injection, Signal Packing (LDF), and Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-lin.html#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Controller Area Network (CAN) and ISO-TP</a><input aria-label="Toggle navigation of Controller Area Network (CAN) and ISO-TP" checked="" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="#theoretical-foundations-of-can">Theoretical Foundations of CAN</a><input aria-label="Toggle navigation of Theoretical Foundations of CAN" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="#content-based-broadcast-addressing">Content-Based Broadcast Addressing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#wired-and-physics-and-non-destructive-csma-cr-arbitration">Wired-AND Physics and Non-Destructive CSMA/CR Arbitration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#bit-stuffing-clock-recovery-and-payload-dependent-jitter">Bit-Stuffing, Clock Recovery, and Payload-Dependent Jitter</a></li>
@@ -251,22 +267,6 @@
 <li class="toctree-l2"><a class="reference internal" href="#diagnostic-transport-with-iso-tp-iso-15765-2-and-higher-layer-profiles">Diagnostic Transport with ISO-TP (ISO 15765-2) and Higher-Layer Profiles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#inspection-pcap-recording-and-statistics">Inspection, PCAP Recording, and Statistics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
-</ul>
-</li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="ch-lin.html">Local Interconnect Network (LIN)</a><input aria-label="Toggle navigation of Local Interconnect Network (LIN)" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="ch-lin.html#theoretical-foundations-of-lin">Theoretical Foundations of LIN</a><input aria-label="Toggle navigation of Theoretical Foundations of LIN" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#single-wire-physical-layer-and-crystal-free-slaves">Single-Wire Physical Layer and Crystal-Free Slaves</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#master-slave-frame-anatomy-and-timing">Master-Slave Frame Anatomy and Timing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#schedule-tables-and-the-four-frame-types">Schedule Tables and the Four Frame Types</a></li>
-</ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="ch-lin.html#lin-modeling-in-rodas">LIN Modeling in RODAS</a><input aria-label="Toggle navigation of LIN Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#building-a-lin-body-cluster">Building a LIN Body Cluster</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ch-lin.html#xml-schedule-tables-event-collisions-and-sleep-wake">XML Schedule Tables, Event Collisions, and Sleep/Wake</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ch-lin.html#fault-injection-signal-packing-ldf-and-diagnostics">Fault Injection, Signal Packing (LDF), and Diagnostics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch-lin.html#where-to-go-next">Where to Go Next</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="ch-flexray.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -629,6 +629,14 @@ behind CAN’s physical bus, bitwise arbitration, bit-stuffing jitter, fault
 confinement, and diagnostic transport, and shows how to build and analyze CAN
 networks in RODAS. For C++ internals, state machines, and extension hooks, see
 <a class="reference internal" href="../developers-guide/ch-can.html"><span class="doc">CAN and ISO-TP Architecture</span></a>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/can_arbitration_scenario.svg"><img alt="Inside a sports sedan on a mountain pass, Body, Engine, and Brake ECUs share one CAN bus; when all three transmit together, the lowest-ID brake frame (0x080) wins without collision and reaches the brake actuator while lower-priority frames wait." src="../_images/can_arbitration_scenario.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Non-destructive priority arbitration on a shared CAN bus: the urgent
+brake frame wins immediately while lower-priority ECUs wait.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
 <section id="theoretical-foundations-of-can">
 <span id="ug-sec-can-theory"></span><h2>Theoretical Foundations of CAN<a class="headerlink" href="#theoretical-foundations-of-can" title="Link to this heading">¶</a></h2>
 <section id="content-based-broadcast-addressing">
@@ -670,14 +678,14 @@ bus behaves electrically as a <strong>wired-AND</strong> gate: <code class="docu
 idle bus (starting with a dominant Start-of-Frame bit <code class="docutils literal notranslate"><span class="pre">SOF</span> <span class="pre">=</span> <span class="pre">0</span></code>), sending
 their 11-bit CAN IDs <strong>most-significant bit (MSB) first</strong> while continuously
 monitoring the actual voltage on the wire:</p>
-<figure class="align-center" id="id1">
+<figure class="align-center" id="id2">
 <a class="reference internal image-reference" href="../_images/can_arbitration_and_generations.png"><img alt="../_images/can_arbitration_and_generations.png" src="../_images/can_arbitration_and_generations.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Top (A): Step-by-step CSMA/CR bitwise arbitration duel among Brake
 (<code class="docutils literal notranslate"><span class="pre">0x080</span></code>), Powertrain (<code class="docutils literal notranslate"><span class="pre">0x100</span></code>), and Body (<code class="docutils literal notranslate"><span class="pre">0x200</span></code>) ECUs. Bottom (B):
 Evolution of frame structure and bitrates from Classical CAN to CAN FD and
-CAN XL.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+CAN XL.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -730,7 +738,7 @@ change is a classic source of <strong>jitter</strong> in CAN real-time response-
 analysis — and it is one of the exact reasons <strong>CAN XL</strong> replaced dynamic
 stuffing with <strong>fixed stuff bits</strong> (inserted at regular 10-bit intervals
 regardless of payload content), achieving <strong>zero payload-dependent jitter</strong>.</p>
-<figure class="align-center" id="id2">
+<figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../_images/can_bit_timing_and_stuffing.png"><img alt="../_images/can_bit_timing_and_stuffing.png" src="../_images/can_bit_timing_and_stuffing.png" style="width: 100%;" />
 </a>
 <figcaption>
@@ -738,7 +746,7 @@ regardless of payload content), achieving <strong>zero payload-dependent jitter<
 canceling common-mode EMI spikes, (B) the four bit-timing segments linking
 cable propagation delay to the 1 Mbit/s length limit, and (C) dynamic
 bit-stuffing jitter (<code class="docutils literal notranslate"><span class="pre">0x00</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0xAA</span></code>) eliminated by CAN XL fixed
-stuffing.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+stuffing.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -771,9 +779,9 @@ to 256 logical virtual buses on one wire), and a 32-bit Acceptance Field
 (<strong>AF</strong>) handle addressing and higher-layer multiplexing. Protected by a
 13-bit Preamble CRC and 32-bit Frame CRC with <strong>fixed stuff bits only</strong>.</p></li>
 </ol>
-<div class="table-wrapper colwidths-given docutils container" id="id3">
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-text">Comparison of supported CAN frame formats in RODAS</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<div class="table-wrapper colwidths-given docutils container" id="id4">
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">Comparison of supported CAN frame formats in RODAS</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 18.0%" />
 <col style="width: 14.0%" />
@@ -811,7 +819,7 @@ to 256 logical virtual buses on one wire), and a 32-bit Acceptance Field
 </tbody>
 </table>
 </div>
-<figure class="align-center" id="id4">
+<figure class="align-center" id="id5">
 <a class="reference internal image-reference" href="../_images/can_frame_and_j1939.svg"><img alt="../_images/can_frame_and_j1939.svg" src="../_images/can_frame_and_j1939.svg" style="width: 100%;" />
 </a>
 <figcaption>
@@ -819,7 +827,7 @@ to 256 logical virtual buses on one wire), and a 32-bit Acceptance Field
 shifts up to the fast data phase and how a 6-dominant-bit Active Error Flag
 aborts a corrupted frame mid-flight). Bottom (B): How heavy vehicles pack
 Priority, 18-bit PGN, and Source Address into a 29-bit SAE J1939 Extended
-CAN ID.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+CAN ID.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -852,12 +860,12 @@ contention, collisions, error/overload frames, and interframe space (IFS).</p></
 <li><p><code class="docutils literal notranslate"><span class="pre">IsoTp</span></code>: segments and reassembles payloads up to 65,535 bytes using
 Single, First, Consecutive, and Flow Control frames.</p></li>
 </ul>
-<figure class="align-center" id="id5">
+<figure class="align-center" id="id6">
 <a class="reference internal image-reference" href="../_images/can_architecture.svg"><img alt="../_images/can_architecture.svg" src="../_images/can_architecture.svg" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Structure of an RODAS <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> connected alongside peer ECUs, a
-diagnostic tester, and a bus sniffer on a shared wired-AND <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+diagnostic tester, and a bus sniffer on a shared wired-AND <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -998,13 +1006,13 @@ persistent local fault rapidly climbs from <strong>Error Active</strong> to <str
 Passive</strong> (where its passive recessive flags can no longer disrupt healthy
 peers!) and finally to <strong>Bus-Off</strong> (<code class="docutils literal notranslate"><span class="pre">TEC</span> <span class="pre">&gt;</span> <span class="pre">255</span></code>), completely disconnecting
 itself from the wire after just 32 consecutive failures:</p>
-<figure class="align-center" id="id6">
+<figure class="align-center" id="id7">
 <a class="reference internal image-reference" href="../_images/can_error_states.png"><img alt="../_images/can_error_states.png" src="../_images/can_error_states.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">ISO 11898-1 fault confinement state machine tracked by <code class="docutils literal notranslate"><span class="pre">CanMac</span></code>,
 showing how asymmetric error counters quarantine a faulty ECU before it can
-cripple healthy peers.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+cripple healthy peers.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>In RODAS, you can inject bit, stuff, CRC, form, and ACK faults directly through
@@ -1012,13 +1020,13 @@ cripple healthy peers.</span><a class="headerlink" href="#id6" title="Link to th
 Gilbert-Elliott <code class="docutils literal notranslate"><span class="pre">&quot;burst&quot;</span></code>), or deterministic schedules
 (<code class="docutils literal notranslate"><span class="pre">errorFrameSchedule</span></code>, <code class="docutils literal notranslate"><span class="pre">rxErrorFrameSchedule</span></code>,
 <code class="docutils literal notranslate"><span class="pre">overloadFrameSchedule</span></code>).</p>
-<figure class="align-center" id="id7">
+<figure class="align-center" id="id8">
 <a class="reference internal image-reference" href="../_images/can_error_confinement_chart.png"><img alt="../_images/can_error_confinement_chart.png" src="../_images/can_error_confinement_chart.png" style="width: 88%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Measured <code class="docutils literal notranslate"><span class="pre">TEC</span></code> and <code class="docutils literal notranslate"><span class="pre">REC</span></code> trajectories in RODAS through Error Passive
 (<code class="docutils literal notranslate"><span class="pre">TEC</span> <span class="pre">=</span> <span class="pre">128</span></code>), Bus-Off isolation (<code class="docutils literal notranslate"><span class="pre">TEC</span> <span class="pre">&gt;</span> <span class="pre">255</span></code>), and automatic recovery
-after observing <code class="docutils literal notranslate"><span class="pre">128</span> <span class="pre">×</span> <span class="pre">11</span></code> consecutive recessive bits.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+after observing <code class="docutils literal notranslate"><span class="pre">128</span> <span class="pre">×</span> <span class="pre">11</span></code> consecutive recessive bits.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1032,13 +1040,13 @@ ISO 14229)</strong>.</p>
 <p><strong>ISO-TP (ISO 15765-2)</strong> bridges that gap by providing segmentation,
 reassembly, and receiver-driven flow control for messages up to <strong>65,535 bytes</strong>
 over Classical CAN, CAN FD, or CAN XL:</p>
-<figure class="align-center" id="id8">
+<figure class="align-center" id="id9">
 <a class="reference internal image-reference" href="../_images/can_isotp_sequence.png"><img alt="../_images/can_isotp_sequence.png" src="../_images/can_isotp_sequence.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">ISO-TP (ISO 15765-2) diagnostic exchange between an OBD-II tester
 (<code class="docutils literal notranslate"><span class="pre">0x7E0</span></code>) and an Engine ECU (<code class="docutils literal notranslate"><span class="pre">0x7E8</span></code>): Single Frame (A) vs. segmented
-Multi-Frame transfer with Flow Control pacing (B).</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+Multi-Frame transfer with Flow Control pacing (B).</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -1149,23 +1157,23 @@ ground up to overcome all three limits.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="ch-lin.html">
+          <a class="next-page" href="ch-flexray.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Local Interconnect Network (LIN)</div>
+                <div class="title">FlexRay</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="ch-automotive-overview.html">
+          <a class="prev-page" href="ch-lin.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Automotive and Vehicular Communications</div>
+                <div class="title">Local Interconnect Network (LIN)</div>
                 
               </div>
             </a>

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="FlexRay" href="ch-flexray.html"><link rel="prev" title="Controller Area Network (CAN) and ISO-TP" href="ch-can.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Controller Area Network (CAN) and ISO-TP" href="ch-can.html"><link rel="prev" title="Automotive and Vehicular Communications" href="ch-automotive-overview.html">
         <link rel="prefetch" href="../_static/rodas-emblem.svg" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -235,8 +235,24 @@
 <li class="toctree-l2"><a class="reference internal" href="ch-automotive-overview.html#visual-conventions-and-qtenv-automotive-icons">Visual Conventions and Qtenv Automotive Icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a><input aria-label="Toggle navigation of Controller Area Network (CAN) and ISO-TP" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="ch-can.html#theoretical-foundations-of-can">Theoretical Foundations of CAN</a><input aria-label="Toggle navigation of Theoretical Foundations of CAN" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Local Interconnect Network (LIN)</a><input aria-label="Toggle navigation of Local Interconnect Network (LIN)" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="#theoretical-foundations-of-lin">Theoretical Foundations of LIN</a><input aria-label="Toggle navigation of Theoretical Foundations of LIN" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="#single-wire-physical-layer-and-crystal-free-slaves">Single-Wire Physical Layer and Crystal-Free Slaves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#master-slave-frame-anatomy-and-timing">Master-Slave Frame Anatomy and Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#schedule-tables-and-the-four-frame-types">Schedule Tables and the Four Frame Types</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="#lin-modeling-in-rodas">LIN Modeling in RODAS</a><input aria-label="Toggle navigation of LIN Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="#building-a-lin-body-cluster">Building a LIN Body Cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#xml-schedule-tables-event-collisions-and-sleep-wake">XML Schedule Tables, Event Collisions, and Sleep/Wake</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#fault-injection-signal-packing-ldf-and-diagnostics">Fault Injection, Signal Packing (LDF), and Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch-can.html">Controller Area Network (CAN) and ISO-TP</a><input aria-label="Toggle navigation of Controller Area Network (CAN) and ISO-TP" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch-can.html#theoretical-foundations-of-can">Theoretical Foundations of CAN</a><input aria-label="Toggle navigation of Theoretical Foundations of CAN" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="ch-can.html#content-based-broadcast-addressing">Content-Based Broadcast Addressing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ch-can.html#wired-and-physics-and-non-destructive-csma-cr-arbitration">Wired-AND Physics and Non-Destructive CSMA/CR Arbitration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ch-can.html#bit-stuffing-clock-recovery-and-payload-dependent-jitter">Bit-Stuffing, Clock Recovery, and Payload-Dependent Jitter</a></li>
@@ -251,22 +267,6 @@
 <li class="toctree-l2"><a class="reference internal" href="ch-can.html#diagnostic-transport-with-iso-tp-iso-15765-2-and-higher-layer-profiles">Diagnostic Transport with ISO-TP (ISO 15765-2) and Higher-Layer Profiles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ch-can.html#inspection-pcap-recording-and-statistics">Inspection, PCAP Recording, and Statistics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ch-can.html#where-to-go-next">Where to Go Next</a></li>
-</ul>
-</li>
-<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Local Interconnect Network (LIN)</a><input aria-label="Toggle navigation of Local Interconnect Network (LIN)" checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="#theoretical-foundations-of-lin">Theoretical Foundations of LIN</a><input aria-label="Toggle navigation of Theoretical Foundations of LIN" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="#single-wire-physical-layer-and-crystal-free-slaves">Single-Wire Physical Layer and Crystal-Free Slaves</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#master-slave-frame-anatomy-and-timing">Master-Slave Frame Anatomy and Timing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#schedule-tables-and-the-four-frame-types">Schedule Tables and the Four Frame Types</a></li>
-</ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="#lin-modeling-in-rodas">LIN Modeling in RODAS</a><input aria-label="Toggle navigation of LIN Modeling in RODAS" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="#building-a-lin-body-cluster">Building a LIN Body Cluster</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#xml-schedule-tables-event-collisions-and-sleep-wake">XML Schedule Tables, Event Collisions, and Sleep/Wake</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#fault-injection-signal-packing-ldf-and-diagnostics">Fault Injection, Signal Packing (LDF), and Diagnostics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="ch-flexray.html">FlexRay</a><input aria-label="Toggle navigation of FlexRay" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -628,6 +628,14 @@ cost in body electronics. This chapter explains the communication theory that
 makes LIN so inexpensive yet predictable, and shows how to model LIN clusters
 and schedules in RODAS. For C++ internals, see
 <a class="reference internal" href="../developers-guide/ch-automotive-extensions.html"><span class="doc">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</span></a>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/lin_body_scenario.svg"><img alt="Inside a family SUV along a rainy evening street, a body master ECU polls the door window, heated side mirror, sunroof, and windshield rain sensor over a single shared LIN wire." src="../_images/lin_body_scenario.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A body master polling low-cost door, mirror, sunroof, and rain-sensor
+slaves over a single shared LIN wire.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
 <section id="theoretical-foundations-of-lin">
 <span id="ug-sec-lin-theory"></span><h2>Theoretical Foundations of LIN<a class="headerlink" href="#theoretical-foundations-of-lin" title="Link to this heading">¶</a></h2>
 <section id="single-wire-physical-layer-and-crystal-free-slaves">
@@ -669,13 +677,13 @@ captures that interval with its internal timer, divides by 8, and
 immediately re-tunes its UART baud rate to within ±2% for the rest of the
 frame!</p></li>
 </ol>
-<figure class="align-center" id="id1">
+<figure class="align-center" id="id2">
 <a class="reference internal image-reference" href="../_images/lin_sync_and_voltage.png"><img alt="../_images/lin_sync_and_voltage.png" src="../_images/lin_sync_and_voltage.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">LIN 12 V single-wire physical signaling (A): EMC slew-rate-limited edges,
 Sync Break, and the five falling edges of Sync Byte <code class="docutils literal notranslate"><span class="pre">0x55</span></code> enabling
-crystal-free RC-oscillator slaves to match the Master’s quartz bitrate (B).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+crystal-free RC-oscillator slaves to match the Master’s quartz bitrate (B).</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -691,13 +699,13 @@ bits including delimiter) + Sync Byte (10 UART bits: start + 8 data + stop)
 <code class="docutils literal notranslate"><span class="pre">n</span></code> data bytes (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">≤</span> <span class="pre">n</span> <span class="pre">≤</span> <span class="pre">8</span></code>, 10 UART bits each) + 1 Checksum byte
 (10 UART bits) = <strong>10 × (n + 1) nominal bits</strong>.</p></li>
 </ul>
-<figure class="align-center" id="id2">
+<figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../_images/lin_topology_and_frame.png"><img alt="../_images/lin_topology_and_frame.png" src="../_images/lin_topology_and_frame.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">LIN 2.2A single-wire body cluster topology (A), wire-level header/response
 frame format (B), and cyclic schedule execution with automatic collision
-resolution for event-triggered frames (C).</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+resolution for event-triggered frames (C).</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Why is the identifier called a <em>Protected</em> ID (PID)? A LIN frame ID is 6 bits
@@ -952,23 +960,23 @@ LIN, vehicles turn to <strong>Controller Area Network (CAN)</strong>. Continue t
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="ch-flexray.html">
+          <a class="next-page" href="ch-can.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">FlexRay</div>
+                <div class="title">Controller Area Network (CAN) and ISO-TP</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="ch-can.html">
+          <a class="prev-page" href="ch-automotive-overview.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Controller Area Network (CAN) and ISO-TP</div>
+                <div class="title">Automotive and Vehicular Communications</div>
                 
               </div>
             </a>

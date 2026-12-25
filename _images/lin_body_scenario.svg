@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">Single-wire LIN body electronics cluster in a rainy evening street</title>
+  <desc id="desc">Inside a family SUV parked along a rainy suburban street at dusk, a body master controller polls the door window, heated side mirror, sunroof and windshield rain sensor over a single shared LIN wire.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="580" rx="18"/></clipPath>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        #sky stop:nth-child(1) { stop-color: #0b1426 }
+        #sky stop:nth-child(2) { stop-color: #192947 }
+        #sky stop:nth-child(3) { stop-color: #2b3f63 }
+        .house { fill: #14223b }
+        .house-mid { fill: #1c2e4d }
+        .roof { fill: #0e192e }
+        .foliage { fill: #102a38 }
+        .wet-road { fill: #0e1b2d }
+      }
+    </style>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#304868"/><stop offset=".55" stop-color="#536f91"/><stop offset="1" stop-color="#879db5"/>
+    </linearGradient>
+    <radialGradient id="lampGlow">
+      <stop stop-color="#ffe7a3" stop-opacity=".75"/><stop offset=".45" stop-color="#ffbe5c" stop-opacity=".24"/><stop offset="1" stop-color="#ffbe5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suvBody" x2="0" y2="1">
+      <stop stop-color="#eef5fa"/><stop offset=".25" stop-color="#c3d5e3"/><stop offset=".58" stop-color="#7c98ad"/><stop offset="1" stop-color="#3c566b"/>
+    </linearGradient>
+    <linearGradient id="suvGlass" x2=".2" y2="1">
+      <stop stop-color="#324d6b"/><stop offset=".6" stop-color="#172c45"/><stop offset="1" stop-color="#0b1a2d"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#f2f9ff"/><stop offset=".55" stop-color="#8fa9bd"/><stop offset="1" stop-color="#476175"/>
+    </linearGradient>
+    <g id="suv-wheel">
+      <circle r="64" fill="#0c1724"/>
+      <circle r="54" fill="#182738" stroke="#374d63" stroke-width="3"/>
+      <circle r="38" fill="#0f1e2e" stroke="url(#rim)" stroke-width="5"/>
+      <g stroke="url(#rim)" stroke-width="7" stroke-linecap="round">
+        <path d="M0 -34V34M-30 -17L30 17M-30 17L30 -17"/>
+      </g>
+      <circle r="13" fill="#21354a" stroke="#b9d0e0" stroke-width="3"/>
+    </g>
+    <g id="arrow-amber"><path d="M-9 -8L10 0L-9 8Z" fill="#ffe18c"/></g>
+  </defs>
+
+  <g clip-path="url(#frame)" font-family="DejaVu Sans, sans-serif" font-weight="bold" text-anchor="middle">
+    <!-- Rainy suburban twilight sky -->
+    <rect width="1200" height="390" fill="url(#sky)"/>
+    <!-- Soft rain clouds -->
+    <g fill="#738ca8" opacity=".45">
+      <path d="M0 95Q90 50 185 78Q260 40 365 78Q440 60 510 98H0Z"/>
+      <path d="M680 82Q770 36 885 68Q975 34 1085 68Q1150 56 1200 84V112H660Z"/>
+    </g>
+
+    <!-- Suburban townhouses silhouette along horizon -->
+    <g class="house-mid" fill="#3a526e">
+      <path d="M20 355V215L95 162L170 215V355Z"/>
+      <path d="M185 355V228L255 182L325 228V355Z"/>
+      <path d="M845 355V212L925 160L1005 212V355Z"/>
+      <path d="M1020 355V225L1105 174L1190 225V355Z"/>
+    </g>
+    <g class="roof" fill="#25384f">
+      <path d="M12 220L95 156L178 220L166 226L95 172L24 226Z"/>
+      <path d="M178 232L255 176L332 232L320 238L255 190L190 238Z"/>
+      <path d="M838 216L925 154L1012 216L1000 222L925 168L850 222Z"/>
+      <path d="M1012 230L1105 168L1198 230L1186 236L1105 182L1024 236Z"/>
+    </g>
+    <!-- Warm glowing house windows -->
+    <g fill="#ffd482" opacity=".88">
+      <rect x="52" y="238" width="24" height="30" rx="2"/><rect x="108" y="238" width="24" height="30" rx="2"/>
+      <rect x="228" y="246" width="22" height="28" rx="2"/><rect x="266" y="246" width="22" height="28" rx="2"/>
+      <rect x="888" y="234" width="24" height="30" rx="2"/><rect x="938" y="234" width="24" height="30" rx="2"/>
+      <rect x="1068" y="246" width="24" height="28" rx="2"/><rect x="1116" y="246" width="24" height="28" rx="2"/>
+    </g>
+
+    <!-- Suburban trees & bushes -->
+    <g class="foliage" fill="#234559">
+      <circle cx="176" cy="316" r="46"/><circle cx="348" cy="318" r="52"/>
+      <circle cx="812" cy="314" r="48"/><circle cx="1015" cy="322" r="44"/>
+      <rect x="0" y="330" width="1200" height="48"/>
+    </g>
+
+    <!-- Warm streetlamps -->
+    <g>
+      <circle cx="195" cy="145" r="95" fill="url(#lampGlow)"/>
+      <circle cx="995" cy="145" r="95" fill="url(#lampGlow)"/>
+      <path d="M168 378V152Q168 136 186 136H204M1022 378V152Q1022 136 1004 136H986" fill="none" stroke="#1b2d42" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="196" cy="142" rx="14" ry="6" fill="#fff2be"/>
+      <ellipse cx="994" cy="142" rx="14" ry="6" fill="#fff2be"/>
+    </g>
+
+    <!-- Diagonal rain streaks -->
+    <g stroke="#cde7ff" stroke-width="2" stroke-linecap="round" opacity=".42">
+      <path d="M72 30L50 86M145 52L124 108M280 28L258 84M395 60L374 116M510 34L488 90M640 48L618 104M760 28L738 84M870 55L848 112M1070 36L1048 92M1150 68L1128 124"/>
+      <path d="M40 165L20 220M345 140L325 196M695 142L674 198M820 162L798 218M942 146L920 202M1120 170L1098 226"/>
+    </g>
+
+    <!-- Wet suburban sidewalk & asphalt street -->
+    <rect x="0" y="366" width="1200" height="24" fill="#637b91"/>
+    <rect x="0" y="388" width="1200" height="192" class="wet-road" fill="#1e3147"/>
+    <path d="M0 404H1200" stroke="#7d9ab3" stroke-width="3" opacity=".5"/>
+    <!-- Subtle wet puddle reflections -->
+    <g fill="#ffe09e" opacity=".14">
+      <ellipse cx="195" cy="462" rx="68" ry="8"/><ellipse cx="995" cy="462" rx="68" ry="8"/>
+    </g>
+
+    <!-- Top motivating headline pill -->
+    <g transform="translate(600 56)">
+      <rect x="-395" y="-26" width="790" height="52" rx="26" fill="#0d2238" fill-opacity=".88" stroke="#ffd36b" stroke-width="3"/>
+      <text x="0" y="8" font-size="24" fill="#fff4d6">One cheap LIN wire polls every body peripheral</text>
+    </g>
+
+    <!-- Boxy modern family SUV (side profile facing right, completely distinct from hatchback) -->
+    <ellipse cx="600" cy="472" rx="455" ry="16" fill="#07111d" opacity=".78"/>
+    <!-- Underbody & wheel arches -->
+    <path d="M168 424H1026L1012 454H188Z" fill="#0e1b29"/>
+    <!-- SUV main silhouette (taller roof, roof rails, upright tailgate, bold square nose) -->
+    <path d="M158 315L188 182Q196 156 232 152H685Q720 152 752 178L848 258Q968 262 1022 284Q1046 298 1048 345L1052 405L1020 434H968C968 326 808 326 808 434H394C394 326 234 326 234 434H172L146 406L150 355Z" fill="url(#suvBody)" stroke="#162b40" stroke-width="3"/>
+    <!-- Roof rails & sunroof frame -->
+    <path d="M236 146H696" stroke="#223a52" stroke-width="9" stroke-linecap="round"/>
+    <path d="M242 144H690" stroke="#d8ebf7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M446 153H618L610 165H454Z" fill="#183854" stroke="#ffd36b" stroke-width="3"/>
+    <!-- SUV Greenhouse windows -->
+    <path d="M206 254L224 182Q230 168 252 168H684Q710 168 732 186L818 254Z" fill="#102236"/>
+    <path d="M220 248L234 184H345V248ZM364 248V184H528V248ZM548 248V184H682L718 206L786 248Z" fill="url(#suvGlass)"/>
+    <!-- Raindrops hitting the windshield -->
+    <g fill="#8eeeff">
+      <circle cx="758" cy="196" r="4"/><circle cx="782" cy="212" r="4.5"/><circle cx="798" cy="230" r="3.5"/>
+    </g>
+    <!-- Headlight, grille & taillight -->
+    <path d="M156 292H198L186 322H152Z" fill="#ff4754"/>
+    <path d="M982 292L1038 302L1042 328L992 324Z" fill="#fff6cc"/>
+    <path d="M1044 334V392" stroke="#182c40" stroke-width="8"/>
+    <!-- Door handle & body crease -->
+    <path d="M390 278H422M566 278H598" stroke="#223b54" stroke-width="6" stroke-linecap="round"/>
+    <path d="M210 356H804" stroke="#294661" stroke-width="3" opacity=".5"/>
+    <!-- Side mirror mounted on front door -->
+    <path d="M748 256L776 238Q796 238 794 258L770 266Z" fill="#1c354f" stroke="#ffd36b" stroke-width="3"/>
+
+    <!-- SUV Wheels -->
+    <use href="#suv-wheel" x="314" y="416"/>
+    <use href="#suv-wheel" x="888" y="416"/>
+
+    <!-- Dark interior cutaway strip inside lower doors -->
+    <rect x="260" y="286" width="530" height="104" rx="22" fill="#091d30" opacity=".86"/>
+
+    <!-- Single warm-amber 1-wire LIN bus looping from Body Master to 4 peripherals -->
+    <g fill="none" stroke-linejoin="round">
+      <path d="M366 340H742M532 340V162M676 340V196H734M742 340L776 266" stroke="#061829" stroke-width="13"/>
+      <path d="M366 340H742M532 340V162M676 340V196H734M742 340L776 266" stroke="#ffcd69" stroke-width="5.5"/>
+    </g>
+
+    <!-- Polling direction arrows -->
+    <use href="#arrow-amber" x="454" y="340"/>
+    <use href="#arrow-amber" transform="translate(532 232) rotate(-90)"/>
+    <use href="#arrow-amber" x="614" y="340"/>
+    <use href="#arrow-amber" transform="translate(676 258) rotate(-90)"/>
+
+    <!-- Body Master ECU -->
+    <g transform="translate(366 340)">
+      <rect x="-34" y="-34" width="68" height="68" rx="14" fill="#0d253d" stroke="#ffd36b" stroke-width="4"/>
+      <rect x="-14" y="-14" width="28" height="28" rx="3" fill="#255a78" stroke="#fff3c9" stroke-width="3"/>
+      <path d="M-21 -7h7m-7 7h7m-7 7h7m28 0h7m-7 -7h7m-7 -7h7M-7 -21v7m7 -7v7m7 -7v7m0 28v7m-7 -7v7m-7 -7v7" stroke="#ffd36b" stroke-width="3"/>
+      <circle r="4.5" fill="#ffffff"/>
+    </g>
+
+    <!-- Door Window Slave node -->
+    <g transform="translate(532 340)">
+      <circle r="28" fill="#0d253d" stroke="#ffcd69" stroke-width="4"/>
+      <path d="M-14 10V-7L11 -12L14 10ZM-14 2H13" fill="none" stroke="#ffe18c" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Sunroof Slave node -->
+    <g transform="translate(532 162)">
+      <circle r="24" fill="#0d253d" stroke="#ffcd69" stroke-width="3.5"/>
+      <rect x="-13" y="-8" width="26" height="16" rx="3" fill="none" stroke="#ffe18c" stroke-width="2.8"/>
+      <path d="M-13 0H13" stroke="#ffe18c" stroke-width="2.5"/>
+    </g>
+
+    <!-- Rain Sensor Slave node (upper windshield, cleanly separated from mirror) -->
+    <g transform="translate(734 196)">
+      <circle r="24" fill="#0d253d" stroke="#8eeeff" stroke-width="3.5"/>
+      <path d="M0 -12C7 -2 9 2 9 6A9 9 0 0 1 -9 6C-9 2 -7 -2 0 -12Z" fill="#227594" stroke="#b8f8ff" stroke-width="2.6"/>
+    </g>
+
+    <!-- Side Mirror Slave node -->
+    <g transform="translate(778 264)">
+      <circle r="24" fill="#0d253d" stroke="#ffcd69" stroke-width="3.5"/>
+      <path d="M-11 7L-7 -9Q7 -11 12 -1Q13 7 4 8H-11Z" fill="none" stroke="#ffe18c" stroke-width="2.8"/>
+    </g>
+
+    <!-- Inline bus label -->
+    <text x="642" y="322" font-size="25" fill="#ffe18c" stroke="#081a2c" stroke-width="7" paint-order="stroke">1-wire LIN</text>
+
+    <!-- Clean leader callouts -->
+    <path d="M532 134V106H438M734 168V112H925M804 264H975M366 378V506H252M532 372V506H585" fill="none" stroke="#081a2c" stroke-width="6"/>
+    <path d="M532 134V106H438M734 168V112H925M804 264H975M366 378V506H252M532 372V506H585" fill="none" stroke="#f0fbff" stroke-width="2.5"/>
+
+    <g font-size="30" fill="#ffffff">
+      <text x="348" y="114" stroke="#0d2238" stroke-width="6" paint-order="stroke">Sunroof</text>
+      <text x="1038" y="122" stroke="#0d2238" stroke-width="6" paint-order="stroke">Rain sensor</text>
+      <text x="1084" y="268" stroke="#0d2238" stroke-width="6" paint-order="stroke">Side mirror</text>
+      <text x="252" y="552">Body master</text>
+      <text x="585" y="552">Door window</text>
+      <text x="955" y="552" fill="#ffe18c" font-size="25">Master polls · slaves reply</text>
+    </g>
+  </g>
+</svg>

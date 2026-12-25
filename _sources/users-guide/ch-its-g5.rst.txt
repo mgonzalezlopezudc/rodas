@@ -31,6 +31,14 @@ Doppler spread, OCB mode, NGV midambles, Decentralized Congestion Control
 RODAS's ETSI ITS-G5 Release 2 stack. For C++ architecture, packet formats, and
 extension APIs, see :doc:`/developers-guide/ch-its-g5`.
 
+.. figure:: figures/itsg5_v2x_scenario.svg
+   :alt: On a misty autumn motorway, a tall freight semi-truck blocks a blue sedan's line-of-sight sensors from seeing a braking orange crossover ahead, while 5.9 GHz ITS-G5 relays the hazard warning via an overhead roadside unit gantry.
+   :align: center
+   :width: 100%
+
+   Cooperative vision with 5.9 GHz ITS-G5: wireless warnings bypass
+   occluding trucks that block line-of-sight radar and cameras.
+
 .. _ug:sec:itsg5:theory:
 
 Theoretical Foundations of Vehicular Wireless (V2X)
