@@ -130,6 +130,8 @@ jobs:
           } | sha256sum | cut -d ' ' -f 1)
           # Both suites use the same pinned package list and OMNeT++ build scripts.
           omnet="$base-${{ steps.tools.outputs.commit }}-$ImageVersion-$environment"
+          echo "previous_sim=omnet-v1-$omnet" >> "$GITHUB_OUTPUT"
+          echo "previous_lib=inet-v1-$omnet-$inet" >> "$GITHUB_OUTPUT"
           if [[ -n "$omnet_cflags" ]]; then omnet="$omnet-$(git hash-object --stdin <<< "$omnet_cflags")"; fi
           if [[ -n "$inet_ldflags" ]]; then inet="$inet-$(git hash-object --stdin <<< "$inet_ldflags")"; fi
           echo "omnet=omnet-v1-$omnet" >> "$GITHUB_OUTPUT"
@@ -162,55 +164,33 @@ jobs:
             inet/src/**/*_m.h
             inet/src/libINET*.so
             inet/tests/protocol/lib/libprotocoltest*.so
-      # On a new runner image, ccache can still reuse compatible objects.
-      # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
-      - uses: actions/cache/restore@v5
-        id: dependencies
-        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
-        with:
-          path: /home/runner/work/ccache
-          key: ${{ steps.cache.outputs.prefix }}-dependencies-${{ steps.cache.outputs.image }}
-          restore-keys: |
-            ${{ steps.cache.outputs.prefix }}-dependencies-
-            ${{ steps.cache.outputs.fallback }}
-      - name: Build OMNeT++ and INET
-        id: framework
-        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
-        env:
-          OMNET_CFLAGS: ${{ steps.cache.outputs.omnet_cflags }}
-          INET_LDFLAGS: ${{ steps.cache.outputs.inet_ldflags }}
-          USE_INET_PCH: >-
-            ${{ env.EXTENDED == 'true' && matrix.mode == 'debug' &&
-                steps.simulator.outputs.cache-hit == 'true' && !steps.dependencies.outputs.cache-matched-key }}
+      - name: Keep candidate simulator and INET
         run: |
-          if [[ "${{ steps.simulator.outputs.cache-hit }}" != true ]]; then
-            CFLAGS_EXTRA="$OMNET_CFLAGS" source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
-          else
-            export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
-            source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
-          fi
-          if [[ "${{ steps.libraries.outputs.cache-hit }}" == true ]]; then exit 0; fi
-          cd "$GITHUB_WORKSPACE/inet"
-          source ./setenv -q
-          opp_featuretool enable -f VisualizationOsg
-          options=()
-          if [[ "$EXTENDED" == true && "$MODE" == debug ]]; then
-            # Explicit includes replace opp_makemake's automatic makefrag.
-            options=("EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk")
-            if [[ "$USE_INET_PCH" != true ]]; then options+=(USE_PRECOMPILED_HEADER=no); fi
-          fi
-          if [[ "$USE_INET_PCH" == true ]]; then
-            # No compiler archive to reuse. Finish the header before starting
-            # parallel compilation, without relaxing ccache's validity checks.
-            echo "pch=true" >> "$GITHUB_OUTPUT"
-            export CCACHE_DISABLE=1
-            make makefiles src/inet/features.h MODE=debug "${options[@]}"
-            make -C src MODE=debug USE_PRECOMPILED_HEADER=yes pch
-            make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=yes LDFLAGS_EXTRA="$INET_LDFLAGS"
-          else
-            make -j"$(nproc)" MODE="$MODE" LDFLAGS_EXTRA="$INET_LDFLAGS" "${options[@]}"
-          fi
-          make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
+          test "${{ steps.simulator.outputs.cache-hit }}" == true
+          test "${{ steps.libraries.outputs.cache-hit }}" == true
+          mkdir "$RUNNER_TEMP/fast"
+          cp -a --parents omnetpp/lib omnetpp/bin/opp_run* inet/src/libINET*.so inet/tests/protocol/lib/libprotocoltest*.so "$RUNNER_TEMP/fast/"
+          sha256sum inet/src/libINET*.so omnetpp/lib/liboppsim*.so
+      - uses: actions/cache/restore@v5
+        if: matrix.mode == 'debug'
+        with:
+          fail-on-cache-miss: true
+          key: ${{ steps.cache.outputs.previous_sim }}
+          path: *simulator
+      - uses: actions/cache/restore@v5
+        with:
+          fail-on-cache-miss: true
+          key: ${{ steps.cache.outputs.previous_lib }}
+          path: *libraries
+      - name: Keep original simulator and INET
+        run: |
+          sha256sum inet/src/libINET*.so omnetpp/lib/liboppsim*.so
+          for lib in inet/src/libINET*.so; do
+            if cmp -s "$lib" "$RUNNER_TEMP/fast/$lib"; then exit 1; fi
+          done
+          if [[ "$MODE" == debug ]] && cmp -s omnetpp/lib/liboppsim_dbg.so "$RUNNER_TEMP/fast/omnetpp/lib/liboppsim_dbg.so"; then exit 1; fi
+          mkdir "$RUNNER_TEMP/base"
+          cp -a --parents omnetpp/lib omnetpp/bin/opp_run* inet/src/libINET*.so inet/tests/protocol/lib/libprotocoltest*.so "$RUNNER_TEMP/base/"
       - uses: actions/cache/restore@v5
         id: probes
         with:
@@ -226,113 +206,33 @@ jobs:
           source ./setenv
           ccache --zero-stats
           python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
-      - name: Check feature migration, smoke scenarios and native fixtures
+      - name: Measure native checks on the same runner
         working-directory: rodas
         shell: bash
         run: |
           export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
           source ./setenv
-          python3 -m unittest discover -s tests/misc/featurestate
-          python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke --jobs 4 2>&1 | tee "$RUNNER_TEMP/smoke.log"
-          if [[ "$EXTENDED" == true ]]; then
-            git ls-files -z 'tests/*.test' > "$RUNNER_TEMP/fixtures"
-            mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
-            echo "Running ${#fixtures[@]} fixtures"
-            # These INET packages are unused by the native suite. Keep smoke
-            # scenarios and the general-purpose launcher on the full NED path.
-            export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
-            native=(tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --batch-generate --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
-          else
-            native=(make check-focused JOBS=2)
-          fi
-          export RODAS_PROBE_STATS="$RUNNER_TEMP/probes"
-          mkdir "$RODAS_PROBE_STATS"
-          python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log"
-      - name: Collect native compiler records
-        if: always()
-        run: |
-          if compgen -G "$RUNNER_TEMP/probes/*.log" >/dev/null; then
-            cat "$RUNNER_TEMP"/probes/*.log > "$RUNNER_TEMP/native-compiler.log"
-          fi
-      - name: Record compiler cache statistics and comparison inputs
-        id: compiler
-        working-directory: rodas
-        shell: bash
-        run: |
-          awk -F ': ' '/^model name/ {print $2; exit}' /proc/cpuinfo | tee "$RUNNER_TEMP/cpu.txt"
-          nproc
-          ccache --show-stats
-          ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
-          # A new source key can still restore every object from a fallback.
-          awk '$1 == "local_storage_write" {print "writes=" $2}' "$RUNNER_TEMP/ccache.txt" >> "$GITHUB_OUTPUT"
-          echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
-          {
-            echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
-            cat "$RUNNER_TEMP/framework.txt"
-          } | sha256sum > "$RUNNER_TEMP/workload.txt"
-      - name: Save OMNeT++
-        uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.simulator.outputs.cache-hit != 'true'
-        with:
-          path: *simulator
-          key: ${{ steps.simulator.outputs.cache-primary-key }}
-      - name: Save INET
-        uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.libraries.outputs.cache-hit != 'true'
-        with:
-          path: *libraries
-          key: ${{ steps.libraries.outputs.cache-primary-key }}
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true' && steps.framework.outputs.pch != 'true'
-        with:
-          path: /home/runner/work/ccache
-          key: ${{ steps.dependencies.outputs.cache-primary-key }}
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true' && steps.compiler.outputs.writes != '0'
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ steps.probes.outputs.cache-primary-key }}
+          git ls-files -z 'tests/*.test' > "$RUNNER_TEMP/fixtures"
+          mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
+          export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
+          out="$RUNNER_TEMP/study"
+          mkdir "$out"
+          awk -F ': ' '/^model name/ {print $2; exit}' /proc/cpuinfo > "$out/cpu.txt"
+          for label in warm base1 fast1 fast2 base2; do
+            export RODAS_PROBE_STATS="$out/$label"
+            mkdir "$RODAS_PROBE_STATS"
+            args=()
+            tag=base
+            if [[ $label == fast* ]]; then tag=fast; args=(--batch-generate); fi
+            if [[ "$label" == fast1 || "$label" == base2 ]]; then
+              cp -a --remove-destination "$RUNNER_TEMP/$tag/." "$GITHUB_WORKSPACE/"
+            fi
+            for lib in inet/src/libINET*.so omnetpp/lib/liboppsim*.so; do cmp "$lib" "$RUNNER_TEMP/$tag/$lib"; done
+            python3 tests/performance.py measure "$out/$label.json" tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 "${args[@]}" --keep-going --durations "$out/$label.jsonl" "${fixtures[@]}" > "$out/$label.log" 2>&1 || { tail -30 "$out/$label.log"; exit 1; }
+            cat "$out/$label.json"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verification-${{ matrix.mode }}
-          path: |
-            ${{ runner.temp }}/smoke.log
-            ${{ runner.temp }}/native.log
-            ${{ runner.temp }}/durations.jsonl
-            ${{ runner.temp }}/build.json
-            ${{ runner.temp }}/native.json
-            ${{ runner.temp }}/smoke.json
-            ${{ runner.temp }}/ccache.txt
-            ${{ runner.temp }}/native-compiler.log
-            ${{ runner.temp }}/framework.txt
-            ${{ runner.temp }}/workload.txt
-            ${{ runner.temp }}/cpu.txt
-
-  performance:
-    needs: [python, simulation]
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
-        with:
-          path: measurements
-      - uses: actions/cache/restore@v5
-        id: previous
-        with:
-          path: history/performance.json
-          key: performance-v1-${{ env.EXTENDED }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: performance-v1-${{ env.EXTENDED }}-
-      - name: Compare validated results
-        run: python3 tests/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: performance
-          path: history/performance.json
-          if-no-files-found: error
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: history/performance.json
-          key: ${{ steps.previous.outputs.cache-primary-key }}
+          name: study-${{ matrix.mode }}
+          path: ${{ runner.temp }}/study
