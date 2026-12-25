@@ -18,6 +18,70 @@ Total measures elapsed time from workflow creation to its final update. Runner s
 
 With several runs, the report shows medians and ranges. The workflow row separates time to the last successful check, the wait for the reporting runner and the reporting job itself. The Python job includes the reporting script from the checked-out commit in the replay artifact. That removes a checkout from the reporting job while keeping the comparison dependent on all successful checks.
 
+### Scheduling smoke and native checks
+
+Use two smoke workers alongside two focused fixture workers on stock INET. Give the extended suite all four workers for each stage in turn. Measure the stock pair from the first launch to the last exit. Adding the two times in the performance report would count their overlap twice. Individual fixture times can rise when workers share the CPU.
+
+The [stock traces](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51856881513) showed two idle slots while the queue waited for an earlier FlexRay run. In the first debug pass, two scenarios finished at 1.7 s and the next launches waited until 2.0 s. Profile 2 ran alone for another 0.66 s. Bash 5.1 and later can report which child finished first. The revised queue uses that slot and includes profile 2. Its stock run still requires the missing NGV diagnostic and a failure status.
+
+The [first stock comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857529084) and [reverse order](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857667804) ran each setting twice on each runner. The table gives mean wall seconds for smoke and the five fixtures together. The middle column isolates the queue change with four smoke workers. The last column also overlaps the stages within the same four-worker limit.
+
+| Stock runner | Previous | Revised queue | Revised queue and overlap |
+| --- | ---: | ---: | ---: |
+| First debug | 7.22 | 6.84 | 6.07 |
+| Second debug | 10.30 | 9.49 | 8.95 |
+| First release | 4.36 | 3.98 | 3.35 |
+| Second release | 4.57 | 4.14 | 3.44 |
+
+The [extended overlap trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857241975) reserved one worker for smoke and three for native fixtures. The 197 fixtures kept running long after smoke finished. Combined time rose from 50.33 to 55.04 s in debug and from 32.80 to 36.52 s in release. This comparison used the previous smoke queue.
+
+### Simulation checkout
+
+Keep sparse checkout. In [six paired checkouts](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857121055), three runners fetched the full tree first and three fetched the sparse tree first. Git reported 22.11 MiB of packed objects for sparse checkout and 45.46 MiB for full checkout. The index and simulation inputs matched on all six runners. Sparse checkout finished first on five runners, with median step times of 1.68 versus 1.83 s. The slowest sparse checkout took 5.09 s. The [earlier stall](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51854066178) did not recur, so this sample cannot tell whether a full checkout would prevent it.
+
+### Loading network definitions in extended fixtures
+
+The [startup profile](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51856884663) recorded 46.32 s in debug and 44.12 s in release between process launch and the first simulation loop, summed across 197 fixtures. The measured loops took 23.48 and 12.18 s respectively. These times overlap across workers. The expected DENM error has no completed loop measurement.
+
+With `--wired-ned`, 142 wired, module and unit fixtures and 12 SUMO fixtures can skip unused mobility and queueing packages. A local empty network loaded 195 INET source NED files with the revised exclusions, down from 303. CAN still needs the queue package, which imports filters. The other 43 fixtures keep their broader network definitions. Every fixture still starts a separate simulator.
+
+The [first comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857525785) and [reverse order](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857664955) ran each setting twice on each runner. Values are mean native wall seconds. The final column also started the `opp_test` Python interpreter without site initialization. That extra change slowed one release pair, so keep the standard interpreter.
+
+| Extended runner | Previous | Fewer NED files | Fewer NED files and Python `-S` |
+| --- | ---: | ---: | ---: |
+| First debug | 30.53 | 28.96 | 28.59 |
+| Second debug | 40.74 | 40.52 | 40.20 |
+| First release | 30.41 | 30.08 | 30.61 |
+| Second release | 29.33 | 28.89 | 27.94 |
+
+Loading fewer files saved 0.23–1.57 s per native pass in these pairs. The revised four-worker smoke queue saved another 0.27–0.50 s per extended pass. Each native pass had 197 successful fixtures, the same 272 checked verdicts, zero skips and 196 compiler hits in 196 calls.
+
+### End-to-end scheduling comparison
+
+Five pairs of first attempts per suite alternated dispatch order against `471f7ce`. The [stock candidate](https://github.com/mgonzalezlopezudc/rodas/commit/cd17a6063e4629ed89b455b217bc1d5724d423e7) changed the smoke queue and shared workers. The [extended candidate](https://github.com/mgonzalezlopezudc/rodas/commit/a4c7f3401afc7fd4105a655e90ce9e80fd8ba9e4) also reduced network loading. The checks columns measure the step containing feature migration, smoke and native fixtures. Verified includes the Python job, setup and builds. Times are medians in seconds except for the workflow range.
+
+| Suite | Revision | Debug checks | Release checks | Verified | Workflow | Range | Runner seconds |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock | Previous | 13 | 6 | 69 | 82 | 73–97 | 125 |
+| Stock | Revised | 10 | 5 | 69 | 93 | 84–98 | 127 |
+| Extended | Previous | 42 | 34 | 101 | 112 | 100–119 | 178 |
+| Extended | Revised | 33 | 30 | 92 | 108 | 89–126 | 171 |
+
+Both workflow medians missed their targets of 80 s for stock and 105 s for extended. Extended verification finished 9 s earlier at the median and its workflow finished 4 s earlier. Stock verification stayed at 69 s and its workflow took 11 s longer. The median stock wait for reporting rose from 6 to 7 s and the reporting job from 5 to 9 s. These components vary independently and their medians need not sum to the workflow median.
+
+Keep the scheduling changes for the repeatable savings within each runner. The different hosts and overlapping workflow ranges leave the end-to-end effect uncertain. The Ubuntu installation and reporting configuration stayed the same throughout.
+
+All 40 simulation jobs used cached packages, OMNeT++ and INET. The extended candidate changed the compiler archive key because it edited `tests/run-extended`. The fallback archive supplied every object. Stock recorded 152 hits in 152 calls per job and extended recorded 336 in 336. The fixture selections and verdicts matched the reference in both modes, with no skips. All 20 replays produced the same output digest.
+
+Recalculate the rows in table order.
+
+```sh
+_scripts/ci-turnaround 51857809301 51857880674 51857928584 51858003489 51858051054
+_scripts/ci-turnaround 51857821766 51857869687 51857940851 51857991163 51858062668
+_scripts/ci-turnaround 51858083518 51858157152 51858206189 51858280530 51858333102
+_scripts/ci-turnaround 51858096454 51858145100 51858219009 51858267773 51858344777
+```
+
 ### Warm reference runs
 
 At `9358fa8`, five first attempts per suite used the cached packages, simulator and INET libraries. Each mode recorded all eight native compiler calls as hits in stock and all 196 in extended. The table gives medians and the range of complete workflow times. The final reporting job and its queue time explain why the workflow ends after verification.
