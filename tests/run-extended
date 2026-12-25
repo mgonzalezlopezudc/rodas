@@ -31,4 +31,28 @@ done
 if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
     printf '# build\tshared\t%s\t%s\n' "$start" "$EPOCHREALTIME" >> "$CCACHE_STATSLOG"
 fi
+if [[ ${RODAS_WIRED_NED:-0} == 1 ]]; then
+    # INET's other test networks pull in wireless dependencies even when unused.
+    export RODAS_WIRED_TESTER="$work/wired"
+    mkdir "$RODAS_WIRED_TESTER"
+    cp "$INET_ROOT/tests/protocol/lib/"{package,ProtocolTester}.ned "$RODAS_WIRED_TESTER/"
+    exclusions=(inet.tests inet.validation rodas.examples rodas.showcases
+        rodas.applications.{its,automotive,sumo,someip} rodas.node.{its,sumo}
+        rodas.visualizer rodas.physicallayer.wireless rodas.environment rodas.networklayer
+        rodas.transportlayer.btp rodas.mobility rodas.linklayer.ieee80211)
+    # Keep the wired protocols' dependencies and their base types and interfaces.
+    inet="$INET_ROOT/src/inet"
+    for dir in "$inet"/*/ "$inet"/{applications,linklayer,networklayer,node,physicallayer,power,protocolelement,transportlayer}/*/; do
+        [[ -d $dir ]] || continue
+        name=${dir#"$inet/"}
+        name=${name%/}
+        case $name in
+            applications|linklayer|networklayer|node|physicallayer|power|protocolelement|transportlayer) continue ;;
+            clock|common|mobility|queueing|*/contract|linklayer/base|networklayer/common|node/base|physicallayer/wired) continue ;;
+        esac
+        exclusions+=("inet.${name//\//.}")
+    done
+    RODAS_WIRED_EXCLUSIONS=$(IFS=';'; echo "${exclusions[*]}")
+    export RODAS_WIRED_EXCLUSIONS
+fi
 RODAS_SHARED_TESTER="$work/support" "$root/tests/run-test" "$@"

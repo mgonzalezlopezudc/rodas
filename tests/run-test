@@ -58,7 +58,16 @@ for file in "$@"; do (
     protocol="$INET_ROOT/tests/protocol/lib"
     probe_flags=()
     if [[ $PWD == "$root/tests/protocol/"* ]]; then
-        args+=(-n "$protocol" -l "$protocol/protocoltest")
+        protocol_ned=$protocol
+        if [[ -n ${RODAS_WIRED_TESTER:-} ]]; then
+            case ${PWD#"$root/tests/protocol/"} in
+                can|flexray|isotp|lin)
+                    protocol_ned=$RODAS_WIRED_TESTER
+                    export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
+                    ;;
+            esac
+        fi
+        args+=(-n "$protocol_ned" -l "$protocol/protocoltest")
         # Wi-Fi and FlexRay also declare testers in shared networks.
         if [[ $PWD == "$root/tests/protocol/wifi/"* || $PWD == "$root/tests/protocol/flexray" ]] || grep -qw RodasProtocolTester "$file"; then
             args+=(-n "$root/tests/protocol/support")
