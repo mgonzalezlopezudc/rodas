@@ -69,6 +69,6 @@ class IsoTpInd extends IsoTpTag
 //
 class IsoTpErrorInd extends TagBase
 {
-    IsoTpResult result = ISOTP_N_OK;  // ISO 15765-2 error code describing the failure.
+    IsoTpResult result @editable(true) = ISOTP_N_OK;  // ISO 15765-2 error code describing the failure.
     uint32_t canId = 0;               // CAN identifier associated with the failed transfer.
 }

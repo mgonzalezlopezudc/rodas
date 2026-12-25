@@ -28,7 +28,7 @@ enum ItsG5PpduFormat
 //
 class ItsG5TransmissionReq extends TagBase
 {
-    ItsG5PpduFormat format = ITS_G5_NGV; // Target PPDU format (`ITS_G5_NGV` or `ITS_G5_NON_NGV_10`).
+    ItsG5PpduFormat format @editable(true) = ITS_G5_NGV; // Target PPDU format (`ITS_G5_NGV` or `ITS_G5_NON_NGV_10`).
     int repetitions = 0; // Number of additional SIFS-spaced repetitions (0..3) for multicast non-NGV frames.
     int midamblePeriodicity = 8; // NGV midamble periodicity in OFDM symbols (valid values: 4, 8, or 16).
 }

@@ -54,8 +54,8 @@ enum CanSignalType
 //
 packet CanSignal
 {
-    CanSignalType signalType = CAN_SIG_DATA_FRAME; // signal kind identifying the bus control or frame event
-    inet::can::CanFrameFormat frameFormat = inet::can::CAN_CBFF; // CAN frame format of the associated frame or bid
+    CanSignalType signalType @editable(true) = CAN_SIG_DATA_FRAME; // signal kind identifying the bus control or frame event
+    inet::can::CanFrameFormat frameFormat @editable(true) = inet::can::CAN_CBFF; // CAN frame format of the associated frame or bid
     uint32_t canId = 0; // CAN identifier associated with the bid or frame
     bool rtr = false; // Remote Transmission Request flag of the bid or frame
     bps nominalBitrate = bps(500000); // nominal (arbitration) bit rate configured on the sending PHY
@@ -68,7 +68,7 @@ packet CanSignal
     bool bitErrorInjected = false; // true when CanPhy injected a fault onto this bid or frame
     bool dominantFinalEofBit = false; // true if the final EOF bit is driven dominant (triggers overload)
     bool dominantPenultimateEofBit = false; // true if the penultimate EOF bit is driven dominant (triggers form error)
-    inet::can::CanErrorType errorType = inet::can::CAN_ERR_NONE; // specific CAN error type associated with an error or fault signal
+    inet::can::CanErrorType errorType @editable(true) = inet::can::CAN_ERR_NONE; // specific CAN error type associated with an error or fault signal
     bool isErrorDetector = false; // true if the receiving node is the detector of the error (+8 TX / passive flag rules)
     bool dominantAfterErrorFlag = false; // aggregate indication of dominant after a receiver flag, or during a transmitter passive ACK flag
     bool duringArbitration = false; // true if the error occurred during the arbitration field
@@ -78,7 +78,7 @@ packet CanSignal
     bool restrictedOperation = false; // true if the port is in restricted operation mode
     bool errorSignalling = true; // true if error signalling is enabled on the port (false only in CAN XL)
     bool protocolExceptionHandling = true; // true if the port enters protocol exception on recessive FD res or XL resXL
-    inet::can::CanErrorState errorState = inet::can::CAN_ERROR_ACTIVE; // current fault confinement state of the port
+    inet::can::CanErrorState errorState @editable(true) = inet::can::CAN_ERROR_ACTIVE; // current fault confinement state of the port
     bool busOffRestartRequested = false; // true when the bus-off node requests 128x11-bit recessive recovery monitoring
     int recessiveOccurrences = 0; // count of consecutive 11-bit recessive sequences carried in CAN_SIG_RECESSIVE_SEQ
     bool busBusy = false; // current bus busy status

@@ -88,7 +88,7 @@ struct GeoNetworkingArea
     uint16_t distanceA; // Radius (circle) or long half-axis (rectangle/ellipse) in meters.
     uint16_t distanceB = 0; // Short half-axis in meters (0 for circle).
     uint16_t angle = 0; // Azimuth of the long axis clockwise from geographic north in degrees [0, 359] (0 for circle).
-    GeoNetworkingAreaShape shape = GEO_NETWORKING_CIRCLE; // Destination area geometry shape.
+    GeoNetworkingAreaShape shape @editable(true) = GEO_NETWORKING_CIRCLE; // Destination area geometry shape.
 }
 
 //

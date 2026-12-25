@@ -48,7 +48,7 @@ class CanFrameHeader extends FieldsChunk
 {
     chunkLength = B(8); // serialized header length: 8 B for Classical CAN / CAN FD, 12 B for CAN XL
 
-    CanFrameFormat frameFormat = CAN_CBFF; // CAN frame format variant (CAN_CBFF, CAN_CEFF, CAN_FBFF, CAN_FEFF, or CAN_XL)
+    CanFrameFormat frameFormat @editable(true) = CAN_CBFF; // CAN frame format variant (CAN_CBFF, CAN_CEFF, CAN_FBFF, CAN_FEFF, or CAN_XL)
     uint32_t canId = 0; // 11-bit Base/Priority ID (0..0x7FF) or 29-bit Extended ID (0..0x1FFFFFFF)
     bool rtr = false;   // Remote Transmission Request flag (Classical CAN only)
     bool ide = false;   // Identifier Extension flag (true for CAN_CEFF and CAN_FEFF)

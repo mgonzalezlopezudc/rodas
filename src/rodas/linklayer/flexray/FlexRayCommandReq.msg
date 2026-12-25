@@ -55,7 +55,7 @@ enum FlexRayHostStatus
 //
 class FlexRayCommandReq extends TagBase
 {
-    FlexRayHostCommand command; // Host command code to execute on the controller.
+    FlexRayHostCommand command @editable(true); // Host command code to execute on the controller.
     int channel; // Zero-based channel index (`0` for Channel A, `1` for Channel B) for channel-scoped commands.
 }
 
@@ -66,7 +66,7 @@ class FlexRayCommandReq extends TagBase
 //
 class FlexRayStatusInd extends TagBase
 {
-    FlexRayHostStatus status; // Controller status event kind.
+    FlexRayHostStatus status @editable(true); // Controller status event kind.
     int channel; // Zero-based channel index (`0` for Channel A, `1` for Channel B) associated with the event.
     int result; // Outcome code (carries a ~FlexRayWakeupStatus value when `status` is `FLEXRAY_WAKEUP_COMPLETE`; `0` otherwise).
 }

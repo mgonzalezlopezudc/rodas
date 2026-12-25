@@ -35,7 +35,7 @@ enum CanErrorType
 //
 class CanTag extends TagBase
 {
-    CanFrameFormat frameFormat = CAN_CBFF; // CAN frame format variant (CAN_CBFF, CAN_CEFF, CAN_FBFF, CAN_FEFF, or CAN_XL)
+    CanFrameFormat frameFormat @editable(true) = CAN_CBFF; // CAN frame format variant (CAN_CBFF, CAN_CEFF, CAN_FBFF, CAN_FEFF, or CAN_XL)
     uint32_t canId = 0; // 11-bit Base/Priority ID (0..0x7FF) or 29-bit Extended ID (0..0x1FFFFFFF)
     bool rtr = false; // Remote Transmission Request flag (Classical CAN only)
     bool brs = false; // Bit Rate Switch flag (CAN FD only)
@@ -75,8 +75,8 @@ class CanInd extends CanTag
 //
 class CanErrorInd extends TagBase
 {
-    CanErrorType errorType = CAN_ERR_NONE; // detected or reported CAN error type
-    CanErrorState errorState = CAN_ERROR_ACTIVE; // controller fault confinement state after the error
+    CanErrorType errorType @editable(true) = CAN_ERR_NONE; // detected or reported CAN error type
+    CanErrorState errorState @editable(true) = CAN_ERROR_ACTIVE; // controller fault confinement state after the error
     int tec = 0; // Transmit Error Counter (TEC) value after the error
     int rec = 0; // Receive Error Counter (REC) value after the error
 }
