@@ -146,6 +146,10 @@ for file in "$@"; do (
         fi
         args+=(-l "$PWD/$work/probe")
     fi
+    # An environment override can change how INET resolves the command.
+    if [[ -n ${RODAS_INET_ARGV:-} ]] && grep -Eq '^%[[:space:]]*env[[:space:]]*:' "$file"; then
+        unset RODAS_INET_ARGV
+    fi
     program="$root/bin/rodas"
     if [[ -n ${RODAS_TIMING:-} ]]; then
         printf '%s %s %s\n' "$start" "$build_start" "$EPOCHREALTIME" > "$RODAS_TIMING"

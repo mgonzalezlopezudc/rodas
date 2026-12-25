@@ -69,4 +69,14 @@ if [[ ${1:-} == --reuse-probe-rules ]]; then
     mkdir "$RODAS_RULES_DIR"
 fi
 
+if [[ ${1:-} == --reuse-launcher ]]; then
+    shift
+    # INET prefixes the final simulator command with TOOL. Capture each
+    # argument separately, including empty values and paths with spaces.
+    if [[ -z ${TOOL:-} ]]; then
+        TOOL='printf %s\0' "$INET_ROOT/bin/inet" "--$mode" > "$work/inet.argv"
+        export RODAS_INET_ARGV="$work/inet.argv"
+    fi
+fi
+
 RODAS_SHARED_TESTER="$work/support" "$root/tests/run-test" "$@"

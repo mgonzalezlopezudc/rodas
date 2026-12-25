@@ -2,6 +2,20 @@
 
 The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51641451208) of `c04c60f` took 6 min 35 s. Its native compiler logs recorded 69 FlexRay misses and 31 CAN misses in each mode. A [repeat on the same commit](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51644016174) took 3 min 14 s. The repeat hit all 195 native compiler calls per mode. Over the whole job debug hit 333 of 334 calls and release hit all 334. All 197 fixtures passed with the same 272 verified runs per mode.
 
+## Reproducible message descriptors
+
+RODAS explicitly marks its 17 mutable enum fields `@editable(true)`. OMNeT++ inspectors and descriptor calls can therefore set them consistently. This property leaves the typed C++ accessors, enum values and serialization rules unchanged.
+
+In the [first](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51846477419) and [second](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51846481558) stock trials, four debug objects and one release object missed the cache on each first build. Every miss compiled generated message code. Repeating the build on the same machine reused all the objects. [Restoring a fresh archive](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51846976106) still left five debug misses. [Waiting two seconds](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51847194240) before recompiling against a separate copy of the same archive left the same seven debug misses in that trial.
+
+The OMNeT++ 6.5.0 [message analyzer](https://github.com/omnetpp/omnetpp/blob/ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f/src/nedxml/msganalyzer.cc#L472-L474) reads the field type's `isEditable` flag when choosing the default. The [enum initialization](https://github.com/omnetpp/omnetpp/blob/ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f/src/nedxml/msganalyzer.cc#L700-L767) leaves that flag unset. In 12 local generations of all 23 stock message files at `51a4129`, eight generated C++ files each had two versions. For example, one `CanErrorInd` descriptor exposed setters for `errorType` and the other omitted them. ccache correctly distinguished those inputs.
+
+With the explicit properties, all 46 generated headers and sources were identical across 12 further generations. The generated header differences from the original were confined to annotation comments. This is a RODAS workaround for the pinned generator. It does not repair other projects using that version.
+
+## Compiler archive key
+
+The [key trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51846773661) changed a CAN NED file and then a CAN message definition on disposable runners. Only the message edit changed the RODAS compiler archive key. NED files are read at runtime and still participate in the smoke and native comparison fingerprints. When migrating from the previous archive format, CI restores compatible objects by prefix and saves the new selection after successful checks.
+
 ## Which files trigger rebuilds?
 
 At `5269472`, every FlexRay fixture included the full controller definition through the inline epoch and observation helpers in `FlexRayTestSupport.h`. A change to the controller layout could invalidate all 69 probes. CAN observers inspect the generated `CanSignal` directly or inherit its definition through the bus and MAC headers. The earlier performance series changed both the controller layout and the signal schema, as well as four fixtures. A cache miss alone cannot identify which input triggered it.

@@ -28,4 +28,8 @@ export OMNETPP_IMAGE_PATH="$root/images:$INET_ROOT/images:${OMNETPP_IMAGE_PATH:-
 export LD_LIBRARY_PATH="$INET_ROOT/src${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 IFS=:
 # OMNeT++ adds the mode suffix to each -l base name, including test probes.
-exec "$INET_ROOT/bin/inet" "--$mode" -l "$root/src/$library" -n "${folders[*]}" "$@"
+command=("$INET_ROOT/bin/inet" "--$mode")
+if [[ -n ${RODAS_INET_ARGV:-} ]]; then
+    mapfile -d '' -t command < "$RODAS_INET_ARGV"
+fi
+exec "${command[@]}" -l "$root/src/$library" -n "${folders[*]}" "$@"

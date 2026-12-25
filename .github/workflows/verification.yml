@@ -123,7 +123,9 @@ jobs:
         id: probes
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ${{ steps.sources.outputs.prefix }}-rodas-${{ steps.sources.outputs.image }}-compact-${{ hashFiles('rodas/Makefile', 'rodas/src/**', 'rodas/tests/run-test', 'rodas/tests/run-extended', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
+          # NED definitions are loaded at runtime. The simulation fingerprints
+          # still track them even when the compiled objects are unchanged.
+          key: ${{ steps.sources.outputs.prefix }}-rodas-${{ steps.sources.outputs.image }}-compact-objects-${{ hashFiles('rodas/Makefile', 'rodas/src/**', '!rodas/src/**/*.ned', 'rodas/tests/run-test', 'rodas/tests/run-extended', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
           restore-keys: |
             ${{ steps.sources.outputs.prefix }}-rodas-
             ${{ steps.sources.outputs.fallback }}
@@ -249,6 +251,7 @@ jobs:
           export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
           source ./setenv
           ccache --zero-stats
+          export CCACHE_STATSLOG="$RUNNER_TEMP/build-compiler.log"
           python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
       - name: Check feature migration, smoke scenarios and native fixtures
         working-directory: rodas
@@ -265,7 +268,7 @@ jobs:
             # These INET packages are unused by the native suite. Keep smoke
             # scenarios and the general-purpose launcher on the full NED path.
             export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
-            native=(tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --batch-generate --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
+            native=(tests/run-extended --wired-ned --reuse-probe-rules --reuse-launcher --jobs 4 --batch-generate --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
           else
             native=(make check-focused JOBS=2)
           fi
@@ -319,7 +322,7 @@ jobs:
         if: >-
           github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') &&
           steps.probes.outputs.cache-hit != 'true' &&
-          (!contains(steps.probes.outputs.cache-matched-key, '-compact-') || steps.compiler.outputs.misses >= 5)
+          (!contains(steps.probes.outputs.cache-matched-key, '-compact-objects-') || steps.compiler.outputs.misses >= 5)
         run: ccache --evict-older-than 3600s
       - uses: actions/cache/save@v5
         if: steps.trim.outcome == 'success'
@@ -339,6 +342,7 @@ jobs:
             ${{ runner.temp }}/native.json
             ${{ runner.temp }}/smoke.json
             ${{ runner.temp }}/ccache.txt
+            ${{ runner.temp }}/build-compiler.log
             ${{ runner.temp }}/native-compiler.log
             ${{ runner.temp }}/framework.txt
             ${{ runner.temp }}/workload.txt

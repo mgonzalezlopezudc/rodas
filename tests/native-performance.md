@@ -7,9 +7,24 @@ To reproduce the extended native step, build RODAS and the extended dependencies
 ```bash
 mapfile -d '' -t fixtures < <(git ls-files -z 'tests/*.test')
 MODE=debug OMNETPP_NED_PACKAGE_EXCLUSIONS='inet.examples;inet.showcases;inet.tutorials' \
-    tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --batch-generate \
+    tests/run-extended --wired-ned --reuse-probe-rules --reuse-launcher --jobs 4 --batch-generate \
     --keep-going --durations durations.jsonl "${fixtures[@]}"
 ```
+
+## Reusing the simulator command
+
+`--reuse-launcher` asks the INET launcher to resolve the simulator executable and its arguments once per batch. INET normally prefixes that command with `TOOL` for a debugger. The runner uses that hook to write a NUL-separated argument list in its private directory. Each fixture starts a fresh simulator with its own probe, configuration and NED exclusions. A user-supplied `TOOL` or a fixture with `%env:` keeps the normal launch path. Use Bash 4.4 or newer for the cached argument list.
+
+The [first comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51846643927) saved the whole launch command, including RODAS options, and used the order original, saved, saved, original. The [second comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51847294958) used the reverse order and saved only INET arguments. Keeping the RODAS launcher lets it set image and library paths for each fixture. The second version also checks for environment overrides.
+
+| Trial | Mode | Original mean s | Reused mean s | Wall time saved |
+| --- | --- | ---: | ---: | ---: |
+| Whole command | Debug | 47.56 | 45.25 | 4.9% |
+| Whole command | Release | 25.24 | 22.95 | 9.1% |
+| INET arguments | Debug | 31.23 | 30.17 | 3.4% |
+| INET arguments | Release | 37.78 | 36.70 | 2.9% |
+
+Each row compares two passes per variant on the same runner with four workers. All passes matched fixture names and per-fixture run checks, with 197 passes, 272 explicit run checks and zero skips. The rows used different runners, so compare within a row. These measurements cover the native step alone.
 
 ## Reusing build rules and limiting startup
 
