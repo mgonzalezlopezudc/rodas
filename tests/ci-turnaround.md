@@ -2,6 +2,28 @@
 
 **Cache the weekly Ubuntu downloads and keep the existing fixture order and simulation settings.** The package cache avoided mirror downloads on a hit. Runner performance varied enough to obscure small differences in total CI time. The [runner instructions](README.md) cover the timing artifacts and optional scheduling flags.
 
+## Workflow wall time
+
+Use the GitHub CLI from this checkout to compare successful first attempts of the same suite. Group runs with the same framework cache state. For example, these extended runs used the same workflow revision.
+
+```sh
+_scripts/ci-turnaround 51770565283 51770692236 51770806816
+```
+
+The report uses GitHub timestamps in whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. From `f6e40b0` onward, the install step also waits for the parallel OMNeT++ and INET checkouts. Compare checkout plus install across that change. Restores cover packages, frameworks and compiler caches. Checks include feature migration, smoke and native fixtures. These columns describe parts of each simulation job. The total spans workflow creation through the final update, including the wait for the reporting runner. Parallel jobs overlap, so adding their times overstates the wait.
+
+### Dependency image trial
+
+Keep the weekly Ubuntu snapshot. The [image trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51770351045) built an Ubuntu 26.04 Docker image with the INET 4.8.0 package list, SUMO, SUMO tools, build-essential and zstd. The image job took 134 s. Three fresh runners downloaded the same 639 MB compressed artifact in 6, 7 and 51 s. Loading the image and starting a container to check Clang, ccache and SUMO brought those times to 23, 23 and 69 s.
+
+The image could save installation time on a fast connection. Its slowest transfer alone exceeded the 20–41 s installation range in the two preceding stock and two extended runs. This trial measured artifact delivery and tool startup. It did not measure registry pulls, framework rebuilds or simulations inside Docker. There is insufficient evidence to switch the verification jobs to containers.
+
+### Hosted measurements
+
+The two preceding stock runs (51768504126 and 51768441537) took 99 and 98 s. The corresponding extended runs (51768503778 and 51768440442) took 150 and 139 s. With overlapping checkouts, the three extended runs above took 162, 124 and 122 s. The median fell from 144.5 to 124 s. Debug checkout plus installation fell from a median of 49 to 36 s. Runner start delays ranged from 7 to 35 s for these three debug jobs. These are small, unmatched samples.
+
+Stock runs 51770564756 and 51770802511 took 115 and 112 s. A third stock run (51770688713) spent over three minutes on the initial repository checkout alone. To reduce the transfer, subsequent simulation jobs omit documentation, audits and plans. Python checks retain the full tree. Compare the time to the last check separately from reporting. For example, run 51770802511 finished its checks after 80 s and waited another 18 s for the reporting runner.
+
 ## Decisions and controls
 
 The [paired study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51579306283) starts from `d8aad15`. It keeps OMNeT++ 6.5.0, extended INET, four workers and the same NED exclusions as CI. One runner per mode profiles the 194 fixtures to predict their duration. Three pairs of subsequent unprofiled passes alternate which order goes first. Compare median wall time for longest-first dispatch against Git order. Keep automatic ordering only if it saves at least 5% in both modes. Each pass must preserve the tracked paths, exits, zero skips and per-fixture run counts.

@@ -50,6 +50,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: rodas
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/doc/
+            !/audit/
+            !/plan/
       - uses: actions/checkout@v6
         id: tools
         with:

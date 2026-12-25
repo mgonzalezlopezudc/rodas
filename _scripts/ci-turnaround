@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Compare completed verification runs of the same suite using GitHub CLI."""
+import argparse
+from datetime import datetime
+import json
+from statistics import median
+import subprocess
+
+
+def timestamp(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def seconds(start, end):
+    return int((timestamp(end) - timestamp(start)).total_seconds())
+
+
+def timings(run):
+    if run["attempt"] != 1 or run["conclusion"] != "success":
+        raise ValueError("use successful first attempts to exclude retry delays")
+    jobs = {job["name"]: job for job in run["jobs"]}
+    checks = [jobs[name] for name in ("simulation (debug)", "simulation (release)", "python")]
+    last = max(checks, key=lambda job: job["completedAt"])
+    report = jobs["performance"]
+    total = seconds(run["createdAt"], run["updatedAt"])
+    verified = seconds(run["createdAt"], last["completedAt"])
+    print(f'Last check {last["name"]} after {verified} s. Report wait {seconds(last["completedAt"], report["startedAt"])} s, '
+          f'report job {seconds(report["startedAt"], report["completedAt"])} s, total {total} s.')
+    for job in checks[:2]:
+        steps = [step for step in job["steps"] if step["conclusion"] == "success"]
+
+        def duration(*prefixes):
+            return sum(seconds(step["startedAt"], step["completedAt"]) for step in steps
+                       if step["name"].startswith(prefixes))
+
+        yield dict(start=seconds(run["createdAt"], job["startedAt"]),
+                   checkout=duration("Run actions/checkout@", "Prepare the extended INET sources"),
+                   install=duration("Install framework dependencies"),
+                   restores=duration("Restore ", "Run actions/cache/restore@"),
+                   checks=duration("Check feature migration"),
+                   job=seconds(job["startedAt"], job["completedAt"]), total=total)
+
+
+def show(mode, row):
+    print(f"{mode:7} " + ", ".join(f"{key} {value}" for key, value in row.items()))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("runs", type=int, nargs="+", help="verification run IDs")
+    samples = {"debug": [], "release": []}
+    for number in parser.parse_args().runs:
+        run = json.loads(subprocess.check_output([
+            "gh", "run", "view", str(number), "--json", "attempt,conclusion,createdAt,updatedAt,jobs"]))
+        print(f"Run {number} (seconds)")
+        try:
+            rows = list(timings(run))
+        except (ValueError, KeyError) as error:
+            parser.error(f"{number} requires a completed verification workflow ({error})")
+        for mode, row in zip(samples, rows):
+            samples[mode].append(row)
+            show(mode, row)
+    if len(samples["debug"]) > 1:
+        print("Median seconds")
+        for mode, rows in samples.items():
+            show(mode, {key: median(row[key] for row in rows) for key in rows[0]})
+
+
+if __name__ == "__main__":
+    main()
