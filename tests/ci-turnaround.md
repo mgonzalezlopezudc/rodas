@@ -48,3 +48,29 @@ Keep the original recording and logging settings in both fixtures. The table giv
 | Iso11898FaultInjection | 12.93 | 12.94 | 4.91 | 4.81 |
 
 The [experiment driver](https://github.com/mgonzalezlopezudc/rodas/blob/ca7933a/tests/order-study.py) records the trial order and temporary fixture changes. Run it in a disposable checkout of that revision. The subsequent eleventh review expanded the suite to 196 fixtures. Its verification checks correctness on the newer sources separately from these comparisons.
+
+## Runner variation on the same revision
+
+Three extended runs of `aabf5fe` used identical native inputs, four workers and cached OMNeT++ and INET libraries. Each mode verified the same 272 runs across 197 fixtures with zero skips and 196 out of 196 native compiler hits. Times are native wall seconds.
+
+| GitHub Actions run | Debug CPU | Debug s | Release CPU | Release s |
+| --- | --- | ---: | --- | ---: |
+| [First](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51707496258) | EPYC 9V74 | 66.85 | EPYC 9V74 | 36.07 |
+| [Second](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51708336736) | EPYC 9V74 | 69.61 | EPYC 9V45 | 32.05 |
+| [Third](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51709580411) | EPYC 7763 | 86.44 | EPYC 9V45 | 28.74 |
+
+Even the two release jobs on EPYC 9V45 differed by 3.31 seconds. GitHub assigned the runners, so the results cannot isolate processor effects from other host differences. Use the CPU model to narrow historical comparisons and compare changes on one runner with the same compiler hit rate.
+
+## Cold INET compilation
+
+The [first clock build](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51704356644) restored OMNeT++ but missed both the extended debug INET library and its compiler cache. Building INET and the protocol test library took 907 seconds. A later cache inventory showed 41 RODAS compiler snapshots occupying 8.57 GB of 10.45 GB across 88 entries. Only one dependency compiler archive remained. The inventory cannot establish the cause of the earlier miss.
+
+A fallback cache can already contain every object needed by a new source key. CI now skips saving the RODAS compiler archive when ccache reports zero local writes since the build started. If the counter is unavailable the previous save policy applies. The workflow retains existing caches.
+
+On this particular double miss with OMNeT++ restored, extended debug now precompiles the common INET header once before starting parallel compilation. Clang requires consistent optimization and assertion macros, so the four optimized clock objects include the same header as text. The build bypasses ccache for this step and saves the finished libraries on main. A later revision cannot reuse individual objects from this build. When a dependency archive is available, the ordinary ccache path takes priority. A full rebuild including OMNeT++ still populates the dependency archive. The change leaves stock builds, release builds and fixture compilation alone.
+
+For a local comparison without compiler cache hits, select 48 files with Python's `random.Random(23).sample` from the sorted list of 1,754 INET debug source paths. Compile the same set with four workers, including the header preparation time on each optimized pass. Three pairs using ordinary then precompiled, reversed order, then precompiled first again gave medians of 28.55 and 17.79 seconds, a 37.7% reduction. An earlier two-pair pilot under variable load showed a smaller 26.0% mean reduction. The sample excludes linking and cannot establish the gain for a complete cold build.
+
+The [paired GitHub sample](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51710363005) selected 48 of 1,754 sorted object targets with the same seed. On one EPYC 7763, four workers compiled them in 46.66 and 44.71 seconds with ordinary headers, compared with 26.52 and 26.45 seconds including header preparation. The order was ordinary, precompiled, precompiled, ordinary. The mean fell by 42.0%. Both variants disabled ccache and started after message header generation.
+
+The [complete extended debug build](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51708853182) took 972 seconds for INET and the protocol test library, including header preparation. Smoke checks passed and all 197 fixtures matched the 272 verified runs by fixture with zero skips. The build was 65 seconds longer than the earlier 907-second job. The two jobs ran on separate runners and the experimental workflow did not record its CPU model. Only the paired source samples isolate the compilation change. The 25% goal for a complete cold build remains unverified.

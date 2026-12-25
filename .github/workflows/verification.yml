@@ -163,7 +163,12 @@ jobs:
             ${{ steps.cache.outputs.prefix }}-dependencies-
             ${{ steps.cache.outputs.fallback }}
       - name: Build OMNeT++ and INET
+        id: framework
         if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
+        env:
+          USE_INET_PCH: >-
+            ${{ env.EXTENDED == 'true' && matrix.mode == 'debug' &&
+                steps.simulator.outputs.cache-hit == 'true' && !steps.dependencies.outputs.cache-matched-key }}
         run: |
           if [[ "${{ steps.simulator.outputs.cache-hit }}" != true ]]; then
             source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
@@ -178,10 +183,20 @@ jobs:
           options=()
           if [[ "$EXTENDED" == true && "$MODE" == debug ]]; then
             # Explicit includes replace opp_makemake's automatic makefrag.
-            options=(USE_PRECOMPILED_HEADER=no
-              "EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk")
+            options=("EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk")
+            if [[ "$USE_INET_PCH" != true ]]; then options+=(USE_PRECOMPILED_HEADER=no); fi
           fi
-          make -j"$(nproc)" MODE="$MODE" "${options[@]}"
+          if [[ "$USE_INET_PCH" == true ]]; then
+            # No compiler archive to reuse. Finish the header before starting
+            # parallel compilation, without relaxing ccache's validity checks.
+            echo "pch=true" >> "$GITHUB_OUTPUT"
+            export CCACHE_DISABLE=1
+            make makefiles src/inet/features.h MODE=debug "${options[@]}"
+            make -C src MODE=debug USE_PRECOMPILED_HEADER=yes pch
+            make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=yes
+          else
+            make -j"$(nproc)" MODE="$MODE" "${options[@]}"
+          fi
           make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
       - uses: actions/cache/restore@v5
         id: probes
@@ -227,6 +242,7 @@ jobs:
             cat "$RUNNER_TEMP"/probes/*.log > "$RUNNER_TEMP/native-compiler.log"
           fi
       - name: Record compiler cache statistics and comparison inputs
+        id: compiler
         working-directory: rodas
         shell: bash
         run: |
@@ -234,6 +250,8 @@ jobs:
           nproc
           ccache --show-stats
           ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
+          # A new source key can still restore every object from a fallback.
+          awk '$1 == "local_storage_write" {print "writes=" $2}' "$RUNNER_TEMP/ccache.txt" >> "$GITHUB_OUTPUT"
           echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
           {
             echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
@@ -252,12 +270,12 @@ jobs:
           path: *libraries
           key: ${{ steps.libraries.outputs.cache-primary-key }}
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true' && steps.framework.outputs.pch != 'true'
         with:
           path: /home/runner/work/ccache
           key: ${{ steps.dependencies.outputs.cache-primary-key }}
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true' && steps.compiler.outputs.writes != '0'
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
