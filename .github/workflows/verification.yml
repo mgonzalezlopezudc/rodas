@@ -96,6 +96,9 @@ jobs:
           if [[ "$EXTENDED" == true ]]; then
             # The detached HEAD alone does not identify the staged automotive changes.
             inet="extended-$(git -C inet write-tree)"
+            if [[ "$MODE" == debug ]]; then
+              inet="$inet-clock-$(git -C rodas hash-object .github/inet-clock.mk)"
+            fi
           fi
           base="$ImageOS-$RUNNER_ARCH-$MODE-${{ steps.omnetpp.outputs.commit }}"
           pair="$base-$inet"
@@ -172,7 +175,13 @@ jobs:
           cd "$GITHUB_WORKSPACE/inet"
           source ./setenv -q
           opp_featuretool enable -f VisualizationOsg
-          make -j"$(nproc)" MODE="$MODE"
+          options=()
+          if [[ "$EXTENDED" == true && "$MODE" == debug ]]; then
+            # Explicit includes replace opp_makemake's automatic makefrag.
+            options=(USE_PRECOMPILED_HEADER=no
+              "EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk")
+          fi
+          make -j"$(nproc)" MODE="$MODE" "${options[@]}"
           make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
       - uses: actions/cache/restore@v5
         id: probes

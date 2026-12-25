@@ -161,3 +161,25 @@ At `e8f62da`, Google perftools sampled the simulator on a local Linux host with 
 | SumoItsG5Intersection | 834 | SumoNodeManager::createHost 17.6%, loading NED folders 7.4% |
 
 FlexRay clock scheduling remains a useful place to investigate the slowest canvas workload. Preserve [observable slot indications](#idle-flexray-minislots) when comparing alternatives. The CAN and intersection profiles spread the work across several functions. A change to one of them needs a separate paired measurement before claiming a speedup.
+
+## Extended debug clock build
+
+The [debug profiles](#debug-cpu-profiles-after-can-period-reuse) show why clock scheduling matters. A single-channel controller still advances through each observable minislot. The oscillator clock rounds deadlines to ticks and adjusts pending events when drift changes. Keeping those calls preserves the timing model, including its response to scripted oscillator changes.
+
+Extended debug CI uses [target-specific Make rules](../.github/inet-clock.mk) to compile four INET implementations with `-Og` instead of `-O0`. These are `ClockBase`, `OscillatorBase`, `DriftingOscillatorBase` and `OscillatorBasedClock`. They serve all users of those clocks in that job. The rules retain debug symbols and explicitly enable `_GLIBCXX_ASSERTIONS` because optimization disabled the local compiler's default standard library checks. The INET and OMNeT++ assertions remain active. Optimized code can be harder to step through. For debugging individual statements, use the normal local build.
+
+The workflow includes the rule file's hash in the extended debug INET cache key and workload identity. It disables precompiled headers for this mixed build to keep compiler settings consistent within each translation unit. With ccache, INET already disables them by default. Local dry runs showed identical release commands and exactly four changed debug compile commands. Stock CI and RODAS build flags are unchanged.
+
+### Paired simulation times
+
+Starting from `fe4092e`, three fixtures ran concurrently on one local host with OMNeT++ 6.5.0 and extended INET. The two libraries used the same objects except for the four clock implementations. Each row gives the median of three paired simulation times in seconds, alternating which build ran first. Generation, compilation and startup are excluded.
+
+| Fixture | Ordinary debug | Optimized clocks | Reduction |
+| --- | ---: | ---: | ---: |
+| AutomotiveEventChainCanvasVisualizer_1 | 25.230 | 7.256 | 71.2% |
+| FlexRayLatestValueReception_1 | 5.472 | 2.228 | 59.3% |
+| FlexRayNormalPassiveRecovery | 3.886 | 1.548 | 60.2% |
+
+Each fixture improved in all three pairs. These are local simulation times. Compiling a fresh framework and running the entire suite have different costs. The [hosted comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51703808150) runs two full passes per library on one runner, in opposite orders within the pairs.
+
+Run selections, recorded scalar and statistic values, and vector event numbers, timestamps and values matched. A separate pass with dynamic slot recording enabled matched all 414,348 observations in the 12 populated canvas slot vectors. Event-log comparisons matched all 4,956 event headers for `FlexRayScriptedDrift`, `FlexRayDynamicDualChannel` and `FlexRayStaticDualChannel`. These checks cover the sampled configurations.
