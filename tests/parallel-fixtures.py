@@ -6,6 +6,7 @@ from contextlib import nullcontext
 import json
 import math
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,11 +27,23 @@ def longest_first(files, history):
     return sorted(files, key=lambda path: -durations.get(path, 0))
 
 
+def generate_batch(files, directory):
+    # opp_test maps the basename to an identifier. Keep repetitions and
+    # ambiguous names on the isolated path so they cannot overwrite each other.
+    names = [Path(path).name for path in files]
+    if len(set(names)) != len(names) or not all(re.fullmatch(r"[a-zA-Z0-9_]+\.test", name) for name in names):
+        return False
+    result = subprocess.run(["opp_test", "gen", "-w", directory, *map(os.path.abspath, files)])
+    # Retry individually on errors to retain per-fixture diagnostics and --keep-going.
+    return result.returncode == 0
+
+
 def main():
     parser = argparse.ArgumentParser(prog="tests/run-test", description=__doc__)
     parser.add_argument("-j", "--jobs", type=int, required=True)
     parser.add_argument("--keep-going", action="store_true", help="run every fixture even after failures")
     parser.add_argument("--longest-first", type=Path, help="order selected fixtures by previous JSON lines")
+    parser.add_argument("--batch-generate", action="store_true", help="extract distinct fixtures together before starting workers")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--durations", type=Path, help="record elapsed seconds without wrapping the simulator")
     output.add_argument("--profile", type=Path, help="write per-fixture JSON lines (Bash 5)")
@@ -64,6 +77,8 @@ def main():
             phases = tempfile.NamedTemporaryFile() if args.profile else nullcontext()
             with tempfile.TemporaryFile() as log, phases as timing:
                 env = dict(os.environ, RODAS_TIMING=timing.name) if timing else None
+                if generated:
+                    env = dict(env or os.environ, RODAS_GENERATED_DIR=generated)
                 start = time.monotonic()
                 result = subprocess.run([runner, path], stdout=log, stderr=subprocess.STDOUT, env=env)
                 elapsed = time.monotonic() - start
@@ -86,7 +101,9 @@ def main():
 
     workers = min(args.jobs, len(args.files))
     stream = destination.open("x") if destination else nullcontext()
-    with stream as profile, ThreadPoolExecutor(max_workers=workers) as pool:
+    batch = tempfile.TemporaryDirectory(prefix=".rodas-test.", dir=runner.parent) if args.batch_generate else nullcontext()
+    with stream as profile, batch as directory, ThreadPoolExecutor(max_workers=workers) as pool:
+        generated = directory if directory and generate_batch(args.files, directory) else None
         futures = [pool.submit(worker) for _ in range(workers)]
         for future in futures:
             future.result()
