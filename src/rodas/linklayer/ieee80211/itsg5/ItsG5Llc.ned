@@ -7,14 +7,15 @@ package rodas.linklayer.ieee80211.itsg5;
 import inet.linklayer.ieee80211.llc.Ieee80211LlcLpd;
 
 //
-// Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.
+// Chooses the link header for an ITS-G5 profile 2 packet.
 //
-// Inspects the outgoing packet's ~ItsG5TransmissionReq tag (adding one if absent)
-// to select between IEEE 802 EtherType Protocol Discrimination (EPD, ~Ieee802EpdHeader)
-// for `ITS_G5_NGV` frames and IEEE 802.2 LLC/SNAP LPD for `ITS_G5_NON_NGV_10`
-// legacy frames. Normalizes repetition counts to 0 unless the frame uses
-// `ITS_G5_NON_NGV_10` with a multicast destination, and decapsulates incoming
-// packets according to the received PHY mode (~Ieee80211ModeInd).
+// The logical link control layer reads ~ItsG5TransmissionReq or adds the tag
+// when absent. An NGV frame uses the EtherType in ~Ieee802EpdHeader. A legacy
+// 10 MHz frame uses the IEEE 802.2 LLC/SNAP header. Only a group-addressed
+// legacy frame can request repetitions.
+//
+// At the receiver ~Ieee80211ModeInd identifies the radio format so the module
+// can remove the corresponding header.
 //
 // @see ~ItsG5TransmissionReq, ~ItsG5Interface, ~ItsG5RateSelection, ~Ieee80211LlcLpd
 //

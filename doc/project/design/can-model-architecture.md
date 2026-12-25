@@ -1,17 +1,25 @@
 # RODAS CAN model architecture
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [can-anatomy.md](can-anatomy.md), [architecture.md](../rule/architecture.md)
+A Controller Area Network (CAN) is a shared vehicle bus. A controller
+decides which of its own messages to send. The bus then decides which
+of the competing controllers can transmit. This distinction matters when
+changing a queue, injecting a fault or measuring a delay.
 
-This document defines the kinds of CAN state, their ownership and lifetime, component boundaries, derived state rules, and communication contracts across the RODAS CAN stack (`CanNode`, `CanApp`, `CanInterface`, `CanMac`, `CanPhy`, and `CanBus`). It explains why the model is divided this way and what invariants every change must preserve; see [can-anatomy.md](can-anatomy.md) for the module inventory, signal tables, and message flows.
+The [user guide](../../src/users-guide/ch-can.rst) explains the frame
+formats. The [developer guide](../../src/developers-guide/ch-can.rst)
+traces one packet and the [module reference](can-anatomy.md) lists the
+messages exchanged by the RODAS modules. The protocol sources live under
+`src/rodas/`. They use INET interfaces and C++ namespaces such as
+`inet::can`.
 
-## 1. State has four meanings
+## 1. Which state determines the next transmission?
 
-| Kind | Meaning | Owner and writer | Readers |
-| --- | --- | --- | --- |
-| **Catalog** | Immutable ISO 11898-1:2024 format rules, DLC-to-length tables, MSB-first arbitration bit layouts, CRC polynomials, stuffing rules, plus Linux SocketCAN wire constants | `CanBitTiming` and `can::protocol` have no runtime writer. Static definitions establish the rules once. | `CanApp`, `CanIdPacketComparator`, `CanMac`, `CanPhy`, `CanBus`, `CanFrameHeaderSerializer` |
-| **Configuration** | Static node, controller, transceiver, and bus parameters: bitrates, `stuffingMode`, `acceptanceFilter` rules, `oneShotMode`, `arbitrationWindow`, and fault/overload schedules | NED parameters parsed at initialization by `CanInterface`, `CanMac`, `CanAcceptanceFilter`, `CanPhy`, and `CanBus` | The owning component; `CanPhy` copies bitrates and `hasRxFaultSchedule` onto `CanSignal` messages for `CanBus` |
-| **Control** | Decisions governing admission, priority ordering, arbitration bidding, retry vs one-shot drop, bus-off withdrawal/rejoin, and fault/overload injection | `PacketQueue` + `CanIdPacketComparator` for egress priority; `CanMac` for TX bidding, retry, acceptance, and error confinement actions; `CanPhy` for timing/fault stamping and overload bursts | Downstream peers acting on packets, pull callbacks, or `CanSignal` commands |
-| **Status** | Runtime operational and medium state: `MacTxState`, `busBusy`, `tec`, `rec`, `errorState`, `inSuspendTransmission`, `localRxErrorReported`, `BusPhase`, `portActive`, `pendingBids`, `activeWinnerPorts`, `erroredRxPorts`, and `consecutiveOverloadCount` | `CanMac` for controller TX and error confinement status; `CanBus` for shared medium phase and port participation; `CanPhy` for TX/RX fault-schedule counters | Owning component's transition logic; observers via declared signals |
+| Kind | What it describes | Where to look |
+|---|---|---|
+| Catalog | Rules shared by all nodes, including frame lengths, arbitration bits, checksums and bit stuffing. | `CanBitTiming` and the registered CAN protocol. |
+| Configuration | Rates, acceptance rules, retry limits, arbitration window and fault schedules. | The NED parameters that each module reads at initialization. |
+| Control | Decisions such as which packet should compete next and whether to retry a failed transmission. | The queue comparator, `CanMac`, `CanPhy` and `CanBus`. |
+| Status | What is happening now, including pending bids, the bus phase, active ports and controller error counters. | The module handling the event. Observe changes through its signals. |
 
 ```mermaid
 flowchart LR
@@ -28,11 +36,22 @@ flowchart LR
     CTL -->|"drives transitions"| STA
 ```
 
-Classification follows role rather than message representation. For example, consider a CAN FD transmission with Bit Rate Switch (`BRS = 1`) carrying 24 bytes of payload: the **Catalog** (`CanBitTiming`) supplies the ISO 11898-1:2024 FD DLC mapping (`24 B` → `DLC = 12`), CRC-21 polynomial, and stuffing rules; **Configuration** (`CanPhy`) fixes `nominalBitrate = 500 kbps`, `fdDataBitrate = 2 Mbps`, and `stuffingMode = "exact"`; **Control** (`CanApp` via `CanReq`, `CanMac` via `tryStartArbitration`, and `CanPhy` via duration stamping) decides to transmit and bid on the bus; and **Status** tracks `CanMac::txState = TRANSMITTING`, `CanMac::errorState`, and `CanBus::phase = DATA`. At the receiver, `CanInd` reports observed reception status (`acked = true`, `rxBitrate = 2 Mbps`) back up to the application without exposing `CanPhy` or `CanBus` internals.
+For example, consider a 24-byte CAN FD frame with bit rate switching
+(`BRS = 1`). The length table gives data length code (DLC) 12, and the
+frame uses CRC-21. The physical layer might be configured for 500 kbit/s
+during arbitration, 2 Mbit/s for data and exact bit stuffing.
 
-## 2. Each component owns its state; boundaries are explicit messages and contracts
+The application requests that frame with `CanReq`. The medium access
+controller (`CanMac`) submits a bid through the physical layer (`CanPhy`),
+which adds timing information. If the bid wins, the MAC enters
+`TRANSMITTING` and the bus enters `DATA`. At a receiving node, `CanInd`
+reports the data rate of 2 Mbit/s to the application.
 
-Unlike protocol stacks that coordinate submodules through a shared MIB, the CAN model has no shared mutable state object across layers. Every component owns its internal state and interacts with neighbours strictly through narrow contracts ([AR-COM-DIRECT](../rule/architecture.md#ar-com-direct), [AR-PKT-TAGS](../rule/architecture.md#ar-pkt-tags)).
+## 2. Which component owns each decision?
+
+Each node owns its own queue and controller state. `CanBus` owns the
+shared medium. Follow the packet tags down to the queue and the typed
+`CanSignal` messages from the MAC to the bus.
 
 ```mermaid
 flowchart TD
@@ -59,7 +78,7 @@ flowchart TD
     PHY <-->|"CanSignal (timing-stamped bids, frames, PORT_CONFIG, overload)"| BUS
 ```
 
-Ownership breaks cleanly along four boundaries:
+The class diagram shows the helpers used at each boundary.
 
 ```mermaid
 classDiagram
@@ -155,16 +174,28 @@ classDiagram
     CanBus ..> CanBitTiming : arbitrates & detects collisions
 ```
 
-- **Protocol attachment without core edits.** `can::protocol` self-registers in `inet::Protocol`, `CanFrameHeaderSerializer` registers in `ChunkSerializerRegistry`, `CanProtocolDissector` and `CanProtocolPrinter` register in their respective registries, `CanIdPacketComparator` registers in the packet comparator registry, and `CanSocketCanPcapRecorderHelper` registers as a `PcapRecorder` helper. Core `common/` code requires no CAN-specific switch or header ([AR-EXT-NOCORE](../rule/architecture.md#ar-ext-nocore)).
-- **Queueing vs MAC control.** `CanInterface` separates egress buffering and priority ordering (`PacketQueue` + `CanIdPacketComparator`) from channel access and error confinement (`CanMac`). `CanMac` pulls at most one active `currentTxFrame` through `IActivePacketSink`, and ingress packets bypass `PacketQueue` directly from `CanMac` to `upperLayerOut` (through optional `ingressTC`). Because of this split, a user can plug in an `egressTC` shaper or a custom `IPacketQueue` without modifying `CanMac`.
-- **MAC vs PHY timing and fault injection.** `CanMac` owns protocol framing, acceptance filtering, retry/one-shot policy, and ISO 11898-1:2024 Clause 8.1.4 error confinement. `CanPhy` owns transceiver bitrates, bit-stuffing duration mode, and deterministic/random fault and overload schedules. `CanMac` never computes stuffed frame durations or inspects fault schedules; `CanPhy` stamps `frameDuration`, `ifsDuration`, and `bitErrorInjected` onto `CAN_SIG_ARB_BID` as the bid crosses the transceiver.
-- **Event-driven medium abstraction in `CanBus`.** `CanBus` models the shared wired-AND medium at frame-event granularity rather than scheduling one simulation event per bit. It owns `BusPhase`, port participation (`portActive`), arbitration resolution across `arbitrationWindow`, post-arbitration collision detection among tied co-winners, wired-AND ACK aggregation across active peers, and deterministic active error/overload flag superposition.
+* **Packet handling.** RODAS registers its protocol, header serializer,
+  dissector, printer, queue comparator and SocketCAN capture helper with
+  INET. A change to packet formatting belongs in these helpers.
+* **Ordering and access.** `PacketQueue` uses `CanIdPacketComparator` to
+  order outgoing packets. By default, `CanMac` bids with a copy and pulls
+  the winning packet on confirmation of the arbitration win. A higher
+  priority arrival can therefore win a later attempt. Incoming frames
+  bypass the transmit queue.
+* **Timing and errors.** The MAC chooses the frame, enforces retry limits
+  and updates the transmit and receive error counters (TEC and REC).
+  `CanPhy` calculates the frame duration and interframe space (IFS),
+  applies the selected fault model and passes these details to the bus.
+* **Shared bus.** `CanBus` compares competing bids, checks whether tied
+  senders disagree later in the frame and determines which receivers
+  can acknowledge it. Timers represent changes in the bus phase. A
+  normal frame needs no separate simulation event for each bit.
 
-## 3. Every state contract includes readiness and lifetime
+## 3. Initialization and lifetime
 
-Catalog definitions in `CanBitTiming` and `can::protocol` are stateless and immutable; they are ready before initialization and survive all lifecycle transitions.
-
-Module readiness follows INET's multi-stage initialization order ([AR-LIFE-STAGES](../rule/architecture.md#ar-life-stages)) so each layer's dependencies are ready before first use without depending on sibling traversal order:
+The format rules in `CanBitTiming` survive node stops and restarts. INET's
+initialization stages ensure that interfaces register before applications
+start using them. The diagram shows an operational node attached to a bus.
 
 ```mermaid
 sequenceDiagram
@@ -177,7 +208,7 @@ sequenceDiagram
     Note over Bus,App: Stage 0: INITSTAGE_LOCAL
     Bus->>Bus: parse params, size portActive/portHasRxFaultSchedule, alloc timers
     Phy->>Phy: parse bitrates, stuffingMode, fault/overload schedules
-    opt rxErrorFrameSchedule non-empty
+    opt Receive fault model or timing checks enabled
         Phy-->>Bus: CAN_SIG_PORT_CONFIG (queued in FES for t=0)
     end
     Mac->>Mac: parse params, acceptanceFilter, resolve txQueue, alloc timers
@@ -189,22 +220,36 @@ sequenceDiagram
 
     Note over Mac,Bus: INITSTAGE_LINK_LAYER
     Mac->>Mac: registerService(can::protocol)
-    Mac->>Phy: handleStartOperation -> CAN_SIG_REJOIN
-    Phy-->>Bus: CAN_SIG_REJOIN (queued in FES for t=0)
+    Mac->>Phy: Report port configuration and rejoin
+    Phy-->>Bus: CAN_SIG_PORT_CONFIG and CAN_SIG_REJOIN
 
     Note over App: INITSTAGE_APPLICATION_LAYER
     App->>App: resolve interfaceId, registerProtocol(can/isotp), arm sendTimer
 ```
 
-Operational lifetime is owned by `CanApp` (`ClockUserModuleMixin<ApplicationBase>`) and `CanMac` (`MacProtocolBase`), both implementing `ILifecycle` ([AR-LIFE-OPERATIONS](../rule/architecture.md#ar-life-operations)). `CanPhy` and `CanBus` do not implement `ILifecycle`; instead, `CanMac` translates operational stop/crash into `CAN_SIG_WITHDRAW`, translates operational start into `CAN_SIG_REJOIN` + `CAN_SIG_PORT_CONFIG`, and reports `CAN_BUS_OFF` / `CAN_ERROR_ACTIVE` transitions via `CAN_SIG_PORT_CONFIG`.
+The application and MAC participate in INET lifecycle operations.
+`CanPhy` and `CanBus` receive the effects through messages. A stopped
+or crashed MAC sends `CAN_SIG_WITHDRAW`. On startup it sends
+`CAN_SIG_REJOIN` and reports its configuration. Entering bus-off because
+of errors is a different transition. The controller advertises its error
+state with `CAN_SIG_PORT_CONFIG` so it can observe recovery sequences
+while excluded from normal traffic.
 
-For example, if `LifecycleController` crashes Node B while Node A is transmitting on a two-node bus, Node B's `CanMac::handleCrashOperation` immediately sends `CAN_SIG_WITHDRAW`. `CanBus` sets `portActive[B] = false` so Node B no longer counts as an eligible ACK peer; at the ACK slot, `countEligibleAckReceivers()` returns `0`, and Node A receives `CAN_SIG_ACK_ERROR`. If Node A itself had been the sole transmitter and crashed mid-frame, `CanBus` cancels `ackSlotTimer`/`frameEndTimer`/`errorAbortTimer` and pending `arbLostTimers`, deletes `activeFrame`, returns to `IDLE`, broadcasts `CAN_SIG_BUS_IDLE` to remaining nodes, and re-arms `idleRecessiveTimer` if any Bus-Off port is active.
+Consider two nodes, A and B. If B crashes while A is sending and before
+the acknowledgement slot, A has no eligible receiver left. It sees
+`CAN_SIG_ACK_ERROR`. If A is the sole transmitter and crashes mid-frame,
+the bus instead cancels that transmission and its pending timers and
+reports the idle bus to the remaining nodes.
 
-Transient frame and timer lifetimes remain local to their owners: `CanMac` owns `currentTxFrame`, `rxBuffer`, `suspendTimer`, and `rxDrainTimer`; `CanPhy` owns `overloadBurstTimer`; `CanBus` owns `activeFrame`, `pendingBids`, `arbLostTimers`, and its seven phase/recovery timers (`arbTimer`, `ackSlotTimer`, `frameEndTimer`, `errorAbortTimer`, `errorEndTimer`, `ifsTimer`, `idleRecessiveTimer`). Destructors cancel and delete every owned timer and buffered frame.
+| Owner | State that must follow the operation |
+|---|---|
+| `CanMac` | On stop or crash, clear the current transmit frame, receive buffer and retry bookkeeping. Cancel the suspension and receive-drain timers. |
+| `CanPhy` | Manage the overload burst timer. A MAC stop does not directly cancel this PHY timer. |
+| `CanBus` | Remove bids from a withdrawn port. Track the active frame, remaining winners, arbitration notifications, frame timing and idle bits for recovery. |
 
 ## 4. Derived state follows its inputs
 
-Every derived value in the CAN model is computed deterministically from its authoritative inputs and has no independent writable authority:
+Use the following table to identify when a value needs recalculating.
 
 | Derived value | Authoritative inputs | Derivation point | Lifetime |
 | --- | --- | --- | --- |
@@ -212,16 +257,30 @@ Every derived value in the CAN model is computed deterministically from its auth
 | **Frame duration and IFS** | `CanFrameHeader`, payload bytes, `nominalBitrate`, `fdDataBitrate`, `xlDataBitrate`, `stuffingMode` | `CanPhy` → `CanBitTiming::computeFrameDuration` on each `CAN_SIG_ARB_BID` | Carried on that `CanSignal` for one arbitration/transmission attempt |
 | **Tied-winner collision offset** | Encapsulated `CanFrameHeader` + payload of tied co-winners and their data-phase bitrates | `CanBus::resolveArbitration` → `CanBitTiming::buildFrameBitstream` and `computeBitOffsetTime` | Used only to arm `errorAbortTimer` for that tied round |
 | **CAN FD `ESI` header flag** | `CanReq::getEsi()` (`currentTxRequestedEsi`) and `CanMac::errorState == CAN_ERROR_PASSIVE` | `CanMac::encapsulate` and `CanMac::tryStartArbitration` | Re-synchronized on every retransmission bid while preserving explicit `CanReq::esi` |
-| **`CanMac::errorState`** | `CanMac::tec` and `CanMac::rec` (`tec > 255` → `CAN_BUS_OFF`; `tec >= 128 \|\| rec >= 128` → `CAN_ERROR_PASSIVE`; else `CAN_ERROR_ACTIVE`) | `CanMac::updateErrorState` after every TEC/REC update (and reset to `CAN_ERROR_ACTIVE` with `tec = rec = 0` after 128 × 11 recessive bits via `CAN_SIG_RECESSIVE_SEQ`) | Valid until next counter update or Bus-Off recovery |
+| **`CanMac::errorState`** | TEC above 255 causes bus-off. Otherwise either counter at 128 or higher makes the controller error passive. | `CanMac::updateErrorState` and the bus-off recovery handler | Until the next counter update or recovery |
 | **SocketCAN PCAP record bytes** | `CanFrameHeader` + payload bytes | `CanFrameHeaderSerializer` and `CanSocketCanPcapRecorderHelper::tryConvertToLinkType` (`16 B` CC, `72 B` FD, `12 + L B` XL) | Transient converted `Packet` for one PCAP write |
 
-Re-deriving state on transition prevents stale wire metadata. For example, suppose Node A encapsulates a CAN FD frame while `CAN_ERROR_ACTIVE`, so `CanFrameHeader.esi` is initially `false`. After repeated transmission errors push `TEC` to `128`, Node A transitions to `CAN_ERROR_PASSIVE`. Before sending the next `CAN_SIG_ARB_BID` for that same `currentTxFrame`, `CanMac::tryStartArbitration` re-evaluates `currentTxRequestedEsi || (errorState == CAN_ERROR_PASSIVE)` and updates `CanFrameHeader.esi` to `true`, preserving any explicit `CanReq::esi` while ensuring peers observe the controller's current error state on the wire.
+For example, a CAN FD frame can be prepared while its sender is error
+active. If repeated errors raise TEC to 128, the sender becomes error
+passive. Its next bid must carry the new error state indicator (ESI).
+The MAC sets this bit if the sender is passive or the application
+explicitly requested it. Reusing the first header unchanged would hide
+the state change.
 
-## 5. Signals announce completed facts to independent listeners
+## 5. What can a listener observe?
 
-The CAN model strictly separates protocol control messages from OMNeT++ `simsignal_t` notifications ([AR-COM-NOTIFY](../rule/architecture.md#ar-com-notify), [D-OBSERVE](decisions.md#d-observe)). Every `CanSignal` packet crossing `mac ↔ phy ↔ bus` is an explicit protocol message on wired gates. No CAN module depends on an observer for arbitration, timing or error confinement.
+`CanSignal` is a protocol message that travels through wired gates.
+An OMNeT++ signal is a notification to subscribed listeners. Statistics
+and capture recorders use these notifications without directing the
+bus arbitration.
 
-After a successful transmission or internal loopback, the MAC publishes the completed packet’s tree ID. ISO-TP listens at the containing node and matches only its pending frame. It can then start a peer timeout or measure separation from completion of a Consecutive Frame. The MAC requires no reply and does not depend on listener order. A grant received before local confirmation leaves the original transmission deadline intact.
+One notification also matters to the ISO-TP transport protocol. After an
+acknowledged transmission or internal loopback, the MAC emits
+`canTransmissionConfirmed` with the packet's tree ID, which identifies
+copies of the same original packet. `IsoTp` matches it to the outstanding
+frame before starting a peer timeout or measuring separation between
+Consecutive Frames. An early grant from the receiver leaves the local
+transmission deadline in force.
 
 ```mermaid
 flowchart LR
@@ -231,7 +290,7 @@ flowchart LR
         M3 <-->|"CanSignal"| M4["CanBus"]
     end
 
-    subgraph ObserverPlane["Observer Signal Plane (simsignal_t, zero behavioral feedback)"]
+    subgraph ObserverPlane["Statistics and capture listeners"]
         STAT["OMNeT++ @statistic recorders"]
         PCAP["PcapRecorder + CanSocketCanPcapRecorderHelper"]
     end
@@ -251,10 +310,16 @@ flowchart LR
 | `packetSentToLower` | `CanMac` | `CAN_SIG_ARB_WON` confirms transmission start while `CanFrameHeader` is still attached | `@statistic`, `PcapRecorder` |
 | `packetReceivedFromLower` | `CanMac` | `CAN_SIG_DATA_FRAME` arrives, before `CanAcceptanceFilter` and decapsulation | `@statistic`, `PcapRecorder` |
 | `packetSentToUpper` | `CanMac` (via `LayeredProtocolBase::sendUp`) | Accepted frame is decapsulated and sent up | `@statistic` |
-| `packetDropped` | `CanMac` | Direct upper-packet overflow, `oneShotMode` drop on arbitration loss or error, or `CAN_BUS_OFF` drop | `@statistic` |
+| `packetDropped` | `CanMac` | For example, an overflow, an exhausted transmission retry limit or a bus-off drop | `@statistic` |
 | `canArbitrationLost` | `CanMac` | `CAN_SIG_ARB_LOST` arrives | `@statistic` |
 | `canTecChanged`, `canRecChanged` | `CanMac` | `tec` or `rec` changes value, or resets on Bus-Off recovery | `@statistic` |
 | `canErrorStateChanged` | `CanMac` | `errorState` transitions in `updateErrorState()` or recovers from `CAN_BUS_OFF` | `@statistic` |
-| `packetReceived` | `CanBus` | `finishDataFrame()` completes the data phase (including unacknowledged frames that result in an ACK error) | `@statistic` |
+| `packetReceived` | `CanBus` | The bus reports a frame delivery event | `@statistic` |
 
-The PCAP tap points illustrate this contract: `CanMac` emits `packetSentToLower` only on `CAN_SIG_ARB_WON` (not on a lost `CAN_SIG_ARB_BID`) and emits `packetReceivedFromLower` before `CanAcceptanceFilter` runs. As a result, a `PcapRecorder` attached to `CanNode` records every valid frame that actually appeared on the bus—matching a real CAN bus analyzer—while adding or removing `PcapRecorder` has zero effect on arbitration, timing, or error confinement. Each publisher updates its own state before emitting a signal so listeners always observe a committed state.
+A sender-side capture records `packetSentToLower` when the MAC wins
+arbitration. A later error can still prevent delivery. A receiver-side
+capture records `packetReceivedFromLower` before the acceptance filter.
+For example, the [filtering showcase](../../../showcases/can/filtering/doc/index.rst)
+presents 190 frames to the legacy controller, but its application accepts
+only 20. Use application counts when the question is what data the
+application actually received.

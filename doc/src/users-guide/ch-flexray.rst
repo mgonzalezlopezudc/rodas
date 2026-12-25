@@ -3,262 +3,140 @@
 FlexRay
 =======
 
-In the previous chapter we saw why CAN's event-driven arbitration is so
-successful for general powertrain and body control — and where it hits a wall
-for **x-by-wire** safety systems (brake-by-wire, steer-by-wire, active chassis
-damping). When mechanical linkages between the steering wheel and the front
-axle are replaced by wires, an automotive architect needs four guarantees that
-Classical CAN cannot offer simultaneously:
-
-1. **Strict microsecond determinism**: Control messages must arrive on an exact
-   pre-planned time grid with near-zero jitter, completely unaffected by
-   sporadic traffic bursts elsewhere in the car.
-2. **High bandwidth**: **10 Mbit/s** per channel (20× faster than a 500 kbit/s
-   CAN bus), with up to two independent channels (**Channel A** and
-   **Channel B**).
-3. **Fault tolerance with no single point of failure**: A broken cable, a
-   short-circuited ECU branch, or a drifting quartz crystal must never take
-   down the cluster.
-4. **A shared global timebase**: Every ECU in the cluster must agree on the
-   exact current time within a few microseconds — *without* relying on a single
-   master clock whose failure would paralyze the network.
-
-The **FlexRay Consortium v3.0.1** protocol was purpose-built to satisfy all
-four requirements. This chapter teaches the core concepts behind FlexRay —
-hybrid TDMA/FTDMA cycles, dual-channel active stars, distributed
-**Fault-Tolerant Midpoint (FTM)** clock synchronization, and Time-Triggered
-Distributed (TT-D) startup — and shows how to configure and analyze FlexRay
-clusters in RODAS. For C++ internals, the 17-state POC state machine, and
-extension APIs, see :doc:`/developers-guide/ch-flexray`.
-
-.. figure:: figures/flexray_xbywire_scenario.svg
-   :alt: Inside a performance coupe on a curved proving-ground track, a steering ECU sends synchronized time-triggered commands through an active star over Channel A and Channel B to the front actuators; even when a fault breaks Channel A on one branch, Channel B delivers on time.
+.. figure:: figures/openings/recurring-slot.svg
+   :alt: In this example the same slot is reserved on channels A and B every 5 ms.
    :align: center
    :width: 100%
 
-   Fail-operational x-by-wire control over dual FlexRay channels: a fault
-   on Channel A does not interrupt timely delivery on Channel B.
+A brake controller generates one sample every 5 ms. Can the network
+reserve time for that sample even while other controllers are busy?
+FlexRay gives a group of electronic control units (a **cluster**) a
+shared schedule. Each unit follows that schedule using its own clock.
+
+The key question for a sender is when its data becomes ready. A sample
+can wait nearly a full cycle if it arrives just after the controller
+chooses what to send.
 
 .. _ug:sec:flexray:theory:
 
-Theoretical Foundations of FlexRay
-----------------------------------
+Read one communication cycle
+----------------------------
 
-Hybrid Medium Access: Static TDMA + Dynamic FTDMA
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Pure **Time-Division Multiple Access (TDMA)** gives every ECU fixed recurring
-time slots — ideal for periodic brake and steering loops, but wasteful for
-occasional diagnostic or event messages that sit idle 99% of the time. Pure
-event-triggered access (like CAN) is bandwidth-efficient, but cannot bound
-jitter cleanly under heavy load.
-
-FlexRay achieves the best of both worlds by dividing every repeating
-**communication cycle** (numbered ``cycleCount = 0 .. gCycleCountMax``,
-typically 1–10 ms long, with ``gCycleCountMax = 63``) into four sequential
-segments:
+The schedule repeats. The cycle counter lets a controller distinguish
+a slot used every cycle from one used, for example, every eighth cycle.
+Follow the two rows in the diagram from left to right.
 
 .. figure:: figures/flexray_cycle_timing.png
    :align: center
    :width: 100%
+   :alt: Each cycle has a fixed segment, a dynamic segment, a symbol window and network idle time.
 
-   Structure of a FlexRay communication cycle across dual Channels A and B:
-   synchronized fixed-length Static TDMA slots, independently advancing Dynamic
-   FTDMA minislots, Symbol Window, and Network Idle Time (NIT).
+   Compare channels A and B. Fixed slots stay aligned. During the
+   dynamic segment a longer transmission on one channel can move its
+   next slot later than the corresponding slot on the other channel.
 
-1. **Static Segment (TDMA)**: Contains ``gNumberOfStaticSlots`` slots of equal,
-   fixed duration (``gdStaticSlot``) and identical payload size
-   (``gPayloadLengthStatic`` 16-bit words). Every slot begins at an exact
-   cluster-wide **action point** aligned across both Channel A and Channel B.
-   Because no two nodes ever own the same ``(channel, slotId, cycle)`` tuple,
-   **collisions are structurally impossible**. If an owner has no fresh host
-   data when its static slot arrives, it can either stay silent or transmit a
-   *null frame* (carrying ``null = 0`` in the wire header, while still carrying
-   vital ``sync`` and ``startup`` flags if that slot is a node's key slot).
-2. **Dynamic Segment (FTDMA — Flexible TDMA / Minislotting)**: Divided into
-   ``gNumberOfMinislots`` very short ticks called **minislots**
-   (``gdMinislot``). Dynamic slot IDs advance in priority order (lower ID =
-   higher priority). If the owner of the current dynamic slot has nothing to
-   send, the slot consumes **only one tiny minislot** and everyone immediately
-   moves on to the next slot ID! If the owner *does* transmit, the slot expands
-   to fit its variable-length frame (up to 254 bytes) plus a dynamic trailing
-   idle phase. Crucially, **Channel A and Channel B track dynamic slot counters
-   independently**: as shown in the figure above, when Channel A sends a long
-   frame in Slot 65, Channel B's Slot 65 stays empty (1 minislot) and Channel B
-   immediately serves Slot 66 much earlier than Channel A.
-3. **Symbol Window (SW)**: An optional window (``gdSymbolWindow``) reserved
-   for low-level physical symbols such as the Media Access Test Symbol (MTS).
-4. **Network Idle Time (NIT)**: A mandatory quiet interval (``gdNIT``) at the
-   end of each cycle where every controller computes its clock-synchronization
-   correction and applies **offset correction** on odd-numbered cycles so that
-   all ECUs enter Cycle ``N + 1`` together.
+1. The **static segment** reserves equal slots. Each has an owner for
+   that channel and cycle. At slot start the controller selects a buffer
+   value. The **action point** is the scheduled instant for starting
+   transmission within that slot. An empty buffer can produce a null frame.
+2. The **dynamic segment** gives unused slots just one short **minislot**.
+   A sender with data occupies more minislots. The next identifier then
+   starts later on that channel. If it is too late to start, the sender
+   must wait for another opportunity.
+3. The **symbol window** reserves time for special signaling.
+4. **Network idle time** (NIT) leaves a quiet interval before the next
+   cycle. The controller can apply an offset correction here.
 
-Notice also **cycle multiplexing**: an ECU that only needs to transmit every
-4th cycle can be assigned ``cycleRepetition = 4, cycleOffset = 1`` (cycles 1,
-5, 9, …), allowing four different ECUs to share the exact same static slot ID
-across consecutive cycles (offsets ``0, 1, 2, 3``) without ever colliding!
+What is on the wire?
+~~~~~~~~~~~~~~~~~~~~
 
-Wire Framing Without Stuffing Jitter: 10-Bit Byte Start Sequences (BSS)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A five-byte header identifies the slot, payload length in 16-bit words,
+cycle and frame flags. An 11-bit header checksum protects selected
+fields. A **null frame indicator of zero** means the frame carries no
+valid application data. A static null frame still uses time on the wire.
 
-Remember how Classical CAN and CAN FD suffered ~20% payload-dependent frame
-length jitter from dynamic bit-stuffing? FlexRay avoids that completely by
-framing every wire byte inside a **fixed 10-bit Byte Start Sequence (BSS)**
-(``HIGH`` + ``LOW`` followed by 8 data bits), bracketed by a Transmission Start
-Sequence (**TSS**), Frame Start Sequence (**FSS**), and Frame End Sequence
-(**FES**). Because every byte takes *exactly* 10 bit-times (1.0 µs at 10 Mbit/s)
-regardless of whether the payload is all ``0x00`` or ``0xAA``, static slot
-durations are **100% independent of payload content**.
+Up to 254 payload bytes follow. A 24-bit frame checksum (CRC) uses a
+different initial value for each channel. Two synchronization bits
+precede each eight-bit byte, so an encoded byte takes ten bit times.
+The number of these bits is independent of the payload values.
 
-Every FlexRay frame carries a **5-byte header** (indicator bits including
-``sync``, ``startup``, and **null frame**, an 11-bit Frame ID, 7-bit payload
-length in 16-bit words, an **11-bit Header CRC**, and 6-bit Cycle Count),
-followed by **0–254 bytes** of even-length payload and a **24-bit per-channel
-Frame CRC** (Channels A and B use distinct CRC initialization vectors so a
-miswired cross-channel plug is caught immediately!). Watch out for one classic
-FlexRay header convention: the **null frame indicator bit is inverted** —
-``0`` denotes a *null frame* (no fresh host data), while ``1`` denotes valid
-application data.
+One channel or two?
+~~~~~~~~~~~~~~~~~~~
 
-Dual Channels, Passive Buses, and Active Stars
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-FlexRay supports up to two 10 Mbit/s channels (**Channel A** and
-**Channel B**). Architects can use them in two complementary ways:
-
-- **Redundancy (ASIL-D safety)**: Transmit the exact same safety-critical
-  steering or brake frame simultaneously on Channel A and Channel B. If a cable
-  is severed or a star branch is isolated, the surviving channel delivers the
-  frame in the exact same cycle with zero extra delay.
-- **Aggregate capacity**: Send independent non-redundant traffic on Channel A
-  and Channel B to double effective cluster bandwidth toward 20 Mbit/s.
-
-Physically, each channel can be wired either as a **passive bus** (nodes tap
-onto a shared trunk cable via passive junctions) or as an **active star**
-(dedicated point-to-point branches meeting at an active star coupler):
+A and B can carry separate traffic or two copies of the same sample.
+A **passive bus** connects nodes through taps. An **active star** has
+one branch per node and forwards signals between branches. Its forwarding
+and wakeup delays matter when comparing arrival times.
 
 .. figure:: figures/flexray_topologies.png
    :align: center
    :width: 100%
+   :alt: Nodes can connect directly to a shared wire or through branches of an active star. Two channels can use different topologies.
 
-   Passive bus topology (A) vs. fault-tolerant Dual-Channel Active Star
-   topology (B), showing how isolating a faulty Channel A branch leaves
-   safety-critical braking uninterrupted via Channel B.
+   Follow A and B separately. A failure on one branch need not interrupt
+   the other channel. Both still depend on the sending controller.
 
-Why do real safety-critical vehicles strongly prefer **active stars** over
-passive buses? First, active regeneration allows longer cables at 10 Mbit/s
-without signal reflections. Second, an active star enforces **fault
-containment**: if one branch short-circuits or a failing ECU transmits
-continuously outside its assigned slot, the star isolates that single branch
-while all remaining ECUs keep communicating normally.
+How do independent clocks agree?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Distributed Clock Synchronization (Macroticks, Microticks, and FTM)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A **microtick** is a local oscillator tick, nominally 25 ns in this
+model. Four ticks make a 100 ns bit at 10 Mbit/s. A **macrotick** is a
+schedule unit made of many microticks. Controllers adjust how many local
+ticks make up a schedule interval to stay aligned.
 
-Every ECU carries its own local quartz crystal oscillator. Even a good
-automotive crystal drifts by up to **±1,500 ppm** (0.15%). Over just a 5 ms
-cycle, two ECUs drifting in opposite directions diverge by
-:math:`3{,}000 \times 10^{-6} \times 5\text{ ms} = 15\text{ }\mu\text{s}` —
-enough to slide right out of a static slot and smash into a neighbor's frame!
-
-FlexRay keeps every ECU's clock locked to a common global time grid using a
-two-tier time hierarchy:
-
-- **Microtick (µT)**: Derived directly from the node's own hardware oscillator
-  (nominally **25 ns**, so 4 µT = 100 ns = 1 bit at 10 Mbit/s). Different ECUs
-  have slightly different true microtick durations due to crystal drift.
-- **Macrotick (MT)**: The cluster-wide logical tick (typically 1 µs, ~40 µT)
-  on which all static slots, minislots, and cycle boundaries are scheduled.
-  By slightly adding or removing microticks inside macroticks, each node
-  steers its logical macrotick grid to match the rest of the cluster.
-
-How does a cluster stay synchronized **without a single master clock**?
-Designated **sync nodes** transmit frames with the ``sync`` header flag set
-inside their assigned static key slots. Every node measures the arrival
-deviation (actual minus expected microticks) of every received sync frame
-across an even/odd **double-cycle pair**, sorts those measurements, and runs
-the **Fault-Tolerant Midpoint (FTM)** algorithm:
+Designated synchronization nodes send frames in reserved **key slots**.
+Each receiver compares actual and expected arrival times. Differences
+within a cycle indicate a clock offset. Changes between even and odd
+cycles help estimate a rate error. The fault-tolerant midpoint (FTM)
+calculation limits the effect of extreme measurements.
 
 .. figure:: figures/flexray_clock_sync_ftm.png
    :align: center
    :width: 100%
+   :alt: The clock algorithm sorts deviations, trims extreme values and takes the midpoint of the remaining range.
 
-   Step-by-step Fault-Tolerant Midpoint (FTM) distributed clock
-   synchronization: sorting sync deviations, discarding the :math:`k` most
-   extreme outliers on each end, computing the midpoint, and applying phase
-   (offset) and frequency (rate) corrections.
+   Sort the timing differences and set aside the same number of
+   extreme values at each end. The midpoint between the two remaining
+   extremes gives a correction estimate.
 
-.. admonition:: Worked FTM Example: Resisting a Faulty Clock
+For example, sort four deviations measured in microticks,
+``−12, −2, +4, +18``. With four observations the algorithm drops one
+value at each end. The midpoint of −2 and +4 is +1 microtick. Changing
++18 to +500 would give the same result. With only two observations
+neither extreme is discarded. The model drops one pair for three to
+seven values and two pairs for eight or more.
 
-   Suppose four sync nodes yield measured arrival deviations of
-   :math:`[-12,\; -2,\; +4,\; +18]\text{ }\mu\text{T}` (where ECU 4 has a
-   severe +18 µT timing fault). FlexRay v3.0.1 sets the discard count to
-   :math:`k = 0` for 1–2 sync values, :math:`k = 1` for 3–7 values, and
-   :math:`k = 2` for 8 or more values. With four nodes (:math:`k = 1`), FTM
-   discards the single lowest (``−12``) and single highest (``+18``) readings.
-   The midpoint of the surviving extremes is:
+Wakeup and startup are separate
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   .. math::
+A sleeping bus driver first needs to recognize a wakeup pattern.
+The controller then needs a common cycle before it can exchange
+scheduled data. In the time-triggered distributed (TT-D) startup
+example, two **coldstarters** can establish that cycle from a quiet
+network. They send startup frames with distinct identifiers. A third
+controller listens until it can confirm the schedule.
 
-      \text{FTM} = \left\lfloor \frac{-2 + 4}{2} \right\rfloor = +1\text{ }\mu\text{T}
-
-   Notice that ECU 4's extreme fault (+18 µT — or even +500 µT!) had **zero
-   influence** on the computed correction! FlexRay applies two distinct
-   corrections from these FTM values:
-
-   - **Offset (phase) correction**: Computed from FTM over odd-cycle sync
-     deviations (taking the smaller of Channel A and Channel B when both
-     channels receive a sync node) and applied during the odd-cycle NIT
-     starting at ``pOffsetCorrectionStart`` so all ECUs launch Cycle ``N + 1``
-     together.
-   - **Rate (frequency) correction**: Computed once per even/odd double-cycle
-     pair from FTM over each sync node's drift
-     (:math:`\text{dev}_{\text{odd}} - \text{dev}_{\text{even}}`, averaged
-     across channels), damped, and distributed smoothly across all macroticks
-     of the next double cycle via Bresenham accumulation so every slot stays
-     crisp.
-
-Time-Triggered Distributed (TT-D) Wakeup and Startup
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Because FlexRay has no master, bringing a sleeping cluster online requires a
-coordinated two-phase handshake:
-
-1. **Wakeup**: Sleeping PHYs and active stars monitor the wire for a valid
-   wakeup pattern (``pWakeupPattern`` low pulses). When an ECU wants to wake
-   the cluster, it listens for an idle channel, drives the wakeup pattern, and
-   enters ``READY`` while remote peers wake up and notify their host CPUs.
-2. **TT-D Coldstart & Integration**: Why does FlexRay forbid a single ECU from
-   starting the cluster alone? If one coldstarter's quartz crystal were badly
-   damaged, letting it start solo would force the entire vehicle onto a corrupt
-   timebase. FlexRay therefore requires **at least two designated coldstart
-   nodes** (holding key slots with ``sync`` + ``startup`` flags). After
-   listening for an idle bus, the first coldstart leader transmits a
-   **Collision Avoidance Symbol (CAS)** and launches Cycle 0. A second
-   coldstart node hears the leader's startup frames, locks its macrotick grid,
-   and transmits its own startup frames during Cycles 2–3 so both nodes verify
-   mutual consistency. Only then do ordinary non-coldstart (**integrating**)
-   ECUs observe two consecutive consistent even/odd startup pairs, lock onto
-   the schedule, and enter ``NORMAL_ACTIVE``:
+Compare :doc:`wakeup </showcases/flexray/wakeup/doc/index>` with
+:doc:`startup </showcases/flexray/startup/doc/index>`. In the first,
+the peers wake and no one starts the schedule. In the second,
+delaying the third node changes when it receives data.
 
 .. figure:: figures/flexray_ttd_startup.png
    :align: center
    :width: 100%
+   :alt: Two controllers establish cycle timing from startup frames. Another controller listens before joining.
 
-   Time-Triggered Distributed (TT-D) wakeup, dual-coldstart confirmation, and
-   integrator entry timeline showing why at least two agreeing coldstarters are
-   required before the cluster enters ``NORMAL_ACTIVE``.
+   First wake the bus drivers. Then follow the two startup controllers
+   until their schedules agree. The third node must check that timing
+   before it enters ``NORMAL_ACTIVE``.
 
 .. _ug:sec:flexray:overview:
 
 FlexRay Modeling in RODAS
 -------------------------
 
-RODAS's FlexRay model implements the FlexRay Consortium v3.0.1 digital protocol
-profile at 10 Mbit/s with full TT-D startup, dual-channel operation, FTM clock
-synchronization, passive bus and active star topologies, and fault injection.
-It is enabled by the ``FlexRay`` feature (with ``FlexRayExamples`` and
-``FlexRayShowcases`` enabled by default). Key modules include:
+Start with the three-node cluster in ``examples/flexray``. Trace the
+host's write through the controller to one or two physical channels.
 
 - :ned:`FlexRayNode`: a FlexRay ECU combining an :ned:`OscillatorBasedClock`
   (25 ns nominal microtick), an optional host application implementing
@@ -286,36 +164,25 @@ A single :ned:`FlexRayController` drives both channels when :par:`hasChannelA`
 and :par:`hasChannelB` are enabled. Nodes may attach to Channel A only,
 Channel B only, or both channels for redundancy.
 
-For an **active star** cluster, wire node branches directly into
-:ned:`FlexRayActiveStar`. :ned:`FlexRayActiveStar` routes the first ingress
-branch arriving within its :par:`setupWindow` (default ``500ns``) to all other
-enabled branches after :par:`forwardingDelay` (default ``100ns``). It can start
-asleep (:par:`initiallyAsleep = true`), waking up after
-:par:`wakeupReactionTime` upon receiving a valid wakeup pattern, and supports
-runtime branch enable/disable via :ned:`ScenarioManager`
-``<set-branch-state>`` commands:
+For an active star, connect each node to a separate branch. The
+following excerpt uses the same module names as the example. All
+nodes reference one configuration, and the XML must define a matching
+entry for each node. A star can start asleep (``initiallyAsleep``). Use
+``wakeupReactionTime`` and ``forwardingDelay`` to distinguish waking
+the star from forwarding a signal.
 
 .. code-block:: ned
 
-   network SimpleFlexRayCluster
-   {
-       submodules:
-           clusterConfig: FlexRayClusterConfiguration;
-           starA: FlexRayActiveStar;
-           node1: FlexRayNode {
-               hasChannelA = true;
-               hasChannelB = false;
-               @display("p=120,100;i=automotive/realistic/ecu");
-           }
-           node2: FlexRayNode {
-               hasChannelA = true;
-               hasChannelB = false;
-               @display("p=340,100;i=automotive/realistic/ecu");
-           }
-       connections:
-           node1.channelA <--> FlexRayWire { delay = 25ns; } <--> starA.branch++;
-           node2.channelA <--> FlexRayWire { delay = 25ns; } <--> starA.branch++;
-   }
+   submodules:
+       configuration: FlexRayClusterConfiguration;
+       starA: FlexRayActiveStar;
+       node[3]: FlexRayNode {
+           configurationModule = "^.configuration";
+       }
+   connections allowunconnected:
+       for i=0..2 {
+           node[i].channelA <--> FlexRayWire { delay = 75ns; } <--> starA.branch++;
+       }
 
 For a **passive bus**, chain :ned:`WireJunction` taps with :ned:`FlexRayWire`
 segments instead of using :ned:`FlexRayActiveStar`.
@@ -325,74 +192,93 @@ segments instead of using :ned:`FlexRayActiveStar`.
 Cluster XML Schedule Configuration and FIBEX Import
 ---------------------------------------------------
 
-All nodes in a cluster reference a shared :ned:`FlexRayClusterConfiguration`
-module whose :par:`schedule` XML parameter defines:
+Open ``examples/flexray/passive.xml``. All three controllers use this
+file through the :par:`schedule` parameter of :ned:`FlexRayClusterConfiguration`.
+Read it from the outside in.
 
-- **Cluster globals**: ``gMacroPerCycle``, ``gNumberOfStaticSlots``,
-  ``gdStaticSlot``, ``gNumberOfMinislots``, ``gdMinislot``, ``gdNIT``,
-  ``gPayloadLengthStatic``, ``gCycleCountMax``, and sync/wakeup bounds.
-- **Per-node parameters**: ``pKeySlotID`` (for sync/coldstart nodes),
-  ``pLatestTx``, ``pMacroInitialOffset``, ``pMicroInitialOffset``,
-  ``pOffsetCorrectionStart``, ``pOffsetCorrectionOut``, and
-  ``pRateCorrectionOut``.
-- **Transmit buffers**: ``<transmit>`` entries specifying ``slotId``,
-  ``channel`` (``A``, ``B``, or ``AB``), ``cycleRepetition`` (powers of 2 or
-  standard divisors up to 64), ``cycleOffset``, ``mode`` (``continuous`` or
-  ``singleShot``), ``payloadWords``, and ``headerCrc``.
+* **Cluster** — The outer ``<cluster>`` sets the cycle length
+  (``gMacroPerCycle``), the number and length of static slots
+  (``gNumberOfStaticSlots`` and ``gdStaticSlot``), the dynamic segment
+  (``gNumberOfMinislots`` and ``gdMinislot``) and the idle time (``gdNIT``).
+  This file uses the defaults, including 5,000 macroticks per cycle.
+* **Node** — Look at ``node[1]``. It connects to channel A and owns key
+  slot 2 (``pKeySlotID``). The node can also specify timing corrections.
+  For example, ``pDelayCompensationA`` accounts for delay on channel A.
+* **Transmit buffer** — Each ``<transmit>`` assigns one slot on one
+  channel. This entry from ``node[1]`` allows a two-byte payload in
+  dynamic slot 87 every eighth cycle.
 
-:ned:`FlexRayClusterConfiguration` validates the entire schedule during
-initialization, immediately rejecting overlapping ``(channel, slotId, cycle)``
-ownership, duplicate key-slot owners, or static frames that exceed the slot
-duration.
+.. code-block:: xml
 
-If your cluster schedule already lives in an industry **FIBEX** XML file,
-RODAS's Python helper ``python/rodas/automotive/fibex.py`` automatically resolves
-ECU output ports, frame triggerings, base cycles, repetitions, and header CRCs
-into an RODAS cluster XML file (see :doc:`ch-automotive-platform`).
+   <transmit slotId="87" channel="A" cycleRepetition="8"
+             payloadWords="1" headerCrc="0x602" mode="continuous"/>
+
+The default ``cycleOffset`` is zero, so this assignment covers cycles
+0, 8, 16 and so on through 56 before the counter wraps. This schedule repeats every 64 cycles. The allowed
+repetitions are 1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 50 and 64.
+Choose an offset from zero through one less than the repetition.
+In ``continuous`` mode a buffer retains its value for the next turn.
+In ``singleShot`` mode it clears after transmission.
+
+A node with ``channels="AB"`` can send on both channels. Give it two
+entries, one with ``channel="A"`` and one with ``channel="B"``.
+At initialization, the configuration module rejects assignments that
+overlap in channel, slot and cycle. It also checks that each key slot
+has one owner and that a static frame fits its slot.
+
+If you already have a FIBEX file, a network description in XML, use
+``python/rodas/automotive/fibex.py`` to convert supported schedules.
+The converter associates output ports with frames, selects their slots
+and cycles and writes the header checksums. See :doc:`ch-automotive-platform`.
 
 .. _ug:sec:flexray:wakeup-startup-sync:
 
 Observing Wakeup, Startup, and Clock Synchronization
 ----------------------------------------------------
 
-Each :ned:`FlexRayNode` runs on its own :ned:`OscillatorBasedClock` backed by a
-:ned:`ConstantDriftOscillator` (25 ns nominal microtick). You can inject
-realistic quartz drift directly in ``omnetpp.ini`` (for example,
-``*.node2.clock.oscillator.driftRate = 1000ppm``) and watch FTM keep the node
-locked in ``NORMAL_ACTIVE``. Excessive missing or out-of-range sync
-corrections degrade the controller to ``NORMAL_PASSIVE`` (ceasing transmission
-while continuing to listen) or ``HALT``.
+Compare ``cycleStarted`` across nodes with nominal clocks and with
+``*.node[1].clock.oscillator.driftRate = 100ppm``. The
+:doc:`synchronization study </showcases/flexray/synchronization/doc/index>`
+measures the spread for each cycle. If corrections disappear, the
+controller can enter ``NORMAL_PASSIVE`` (listening only) or ``HALT``.
 
 .. figure:: figures/flexray_qtenv_startup_controller.png
    :align: center
    :width: 90%
+   :alt: Qtenv shows the state, cycle and rate correction of a controller after it joins the cluster.
 
-   Qtenv capture of a passive-bus FlexRay cluster inspecting a node's live POC
-   state (``NORMAL_ACTIVE``), cycle counter, and applied rate correction
-   microticks after late integration.
+   In Qtenv, check when the last controller enters ``NORMAL_ACTIVE``.
+   Use the cycle counter to match the timing correction with its cycle.
 
 .. _ug:sec:flexray:traffic-faults:
 
 Host Traffic, Fault Injection, and Inspection
 ---------------------------------------------
 
-:ned:`FlexRayDemoApp` supports both XML stream definitions (:par:`traffic` and
-:par:`reception` with ``independent`` or ``latestValue`` dual-channel
-deduplication) and concise static/dynamic slot parameters:
+For one periodic stream, set the slot and write interval on
+:ned:`FlexRayDemoApp`. Here node 0 writes to its slot 3 buffer every
+5 ms. Node 1's clock runs 100 parts per million fast.
 
 .. code-block:: ini
 
-   *.clusterConfig.schedule = xmldoc("cluster.xml")
-   *.node1.host.typename = "FlexRayDemoApp"
-   *.node1.host.coldstarter = true
-   *.node1.host.runAt = 1ms
-   *.node1.host.staticSlot = 3
-   *.node1.host.staticWriteInterval = 5ms
+   # Excerpt from the three-node setup. The XML assigns slot 3 to node 0.
+   *.configuration.schedule = xmldoc("passive.xml")
+   *.node[*].host.typename = "FlexRayDemoApp"
+   *.node[0].host.coldstarter = true
+   *.node[1].host.coldstarter = true
+   *.node[0].host.runAt = 12ms
+   *.node[1].host.runAt = 13ms
+   *.node[2].host.runAt = 13.5ms
+   *.node[0].host.staticSlot = 3
+   *.node[0].host.staticWriteInterval = 5ms
+   *.node[1].clock.oscillator.driftRate = 100ppm
 
-   # Inject +1000 ppm crystal oscillator drift on node2
-   *.node2.clock.oscillator.driftRate = 1000ppm
+For multiple streams, use the :par:`traffic` and :par:`reception` XML
+parameters. Choose ``independent`` to observe the two channels separately.
+Choose ``latestValue`` to accept only a newer sample when copies arrive
+on A and B.
 
-To test dependability and error handling, insert :ned:`FlexRayFaultLink` on a
+To see what happens when a link fails, insert :ned:`FlexRayFaultLink` on a
 wire segment and schedule ``<set-link-state>`` (omission) or
 ``<corrupt-next-frame>`` (single-bit flip) events from :ned:`ScenarioManager`.
 
@@ -407,32 +293,17 @@ manifest.
 .. figure:: figures/flexray_qtenv_mixed_slot87.png
    :align: center
    :width: 90%
+   :alt: A channel B frame occupies dynamic slot 87. The packet inspector shows its decoded header.
 
-   Qtenv capture of a mixed-channel FlexRay cluster showing a dynamic slot 87
-   frame on Channel B alongside its decoded :msg:`FlexRayHeader` inspector.
+   Open :msg:`FlexRayHeader` for slot 87 on B. Match its cycle and
+   frame identifier with the copy on A before comparing their times.
 
 .. _ug:sec:flexray:next:
 
-Where to Go Next
-----------------
+Follow one sample
+-----------------
 
-.. admonition:: Chapter Check — Make Sure You Can Explain
-
-   1. How does FlexRay's hybrid **Static TDMA + Dynamic FTDMA** cycle combine
-      zero-jitter periodic control with bandwidth-efficient sporadic traffic —
-      and why do Channel A and Channel B track dynamic slot IDs independently?
-   2. Why does FlexRay's **10-bit Byte Start Sequence (BSS)** prevent the
-      payload-dependent stuffing jitter seen in Classical CAN?
-   3. Why does the **Fault-Tolerant Midpoint (FTM)** algorithm discard the
-      :math:`k` smallest and :math:`k` largest sync offsets instead of taking a
-      simple arithmetic average?
-   4. Why does **TT-D startup** require at least *two* agreeing coldstart nodes
-      before integrating ECUs join ``NORMAL_ACTIVE``?
-
-FlexRay delivers rock-solid 10 Mbit/s determinism and fault tolerance, yet
-modern zonal vehicle architectures increasingly ask a bold question: *can we
-run standard Ethernet/IP all the way from the central computer down to edge
-sensors and actuators — without paying for an expensive Ethernet switch port at
-every sensor?* Chapter :doc:`ch-10base-t1s` shows how **IEEE 802.3cg
-10BASE-T1S** answers that question with single-pair multidrop Ethernet and
-Physical Layer Collision Avoidance (PLCA).
+In the :doc:`workload study </showcases/flexray/workloads/doc/index>`,
+follow a sequence number through generation, buffer selection and
+acceptance. To see the same schedule at work in a gateway, continue
+to :doc:`ch-automotive-platform`.

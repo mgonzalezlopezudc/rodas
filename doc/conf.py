@@ -13,11 +13,6 @@ html_static_path = ["_static"]
 html_css_files = ["rodas-layout.css"]
 html_js_files = ["rodas-layout.js"]
 templates_path = ["_templates"]
-html_theme_options = {
-    "announcement": 'The guides and showcases describe the original INET branch. '
-                    '<a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">'
-                    'Check standalone RODAS compatibility</a> before running examples.',
-}
 exclude_patterns = ["showcases/**/*.md"]
 
 

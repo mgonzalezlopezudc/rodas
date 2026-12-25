@@ -1,19 +1,32 @@
 # FlexRay model architecture
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [FlexRay interface decision](decisions.md#d-flexray-ports), [architecture rules](../rule/architecture.md), [FlexRay anatomy](flexray-anatomy.md)
+A vehicle's electronic control unit (ECU) has one local FlexRay controller,
+even when it uses two channels. Both channels follow the same cycle clock.
+Each has its own physical layer (PHY), so activity on one channel can
+delay its dynamic slots while the other channel proceeds independently.
+The controller uses eligible synchronization frames from both channels
+to correct the shared local clock schedule.
 
-A controller owns one local communication cycle, even when its ECU uses both channels. In a dual-channel ECU, the PHYs report wire activity independently. The controller advances dynamic slots separately on A and B and uses eligible sync frames from both channels to correct its local schedule. [FlexRay interface decision](decisions.md#d-flexray-ports) · [Controller state](../../../src/rodas/linklayer/flexray/FlexRayController.h)
+The [user guide](../../src/users-guide/ch-flexray.rst) introduces the
+cycle and cluster configuration. The [module reference](flexray-anatomy.md)
+follows a frame through the node. The
+[developer guide](../../src/developers-guide/ch-flexray.rst) identifies
+the relevant source files and measurement points.
 
 ## Who owns the state?
 
 | State | Owner and lifetime |
 | --- | --- |
-| Cycle geometry and transmit assignments | `FlexRayClusterConfiguration` parses and validates the XML during local initialization. Controllers read the cycle and their own node's settings at link-layer startup. The configuration is read-only during operation. [Cluster configuration](../../../src/rodas/linklayer/flexray/FlexRayClusterConfiguration.cc) |
+| Cycle timing and transmit assignments | `FlexRayClusterConfiguration` parses and validates the XML during local initialization. Controllers read the cycle and their own node's settings at link-layer startup. The configuration is read-only during operation. [Cluster configuration](../../../src/rodas/linklayer/flexray/FlexRayClusterConfiguration.cc) |
 | Host payloads and in-progress slots | The controller owns the configured buffers, their validity and versions, and the frame selected for each channel's open slot. A write updates a buffer. Slot assembly captures its current value. [Controller data path](../../../src/rodas/linklayer/flexray/FlexRayController.cc) |
-| Controller state and cycle timing | The controller owns wakeup, startup, normal operation, and halt state, together with the local cycle epoch, count, and corrections. It uses one cycle-boundary timer and one dynamic timer per channel. `FlexRayClockCorrection` is a helper owned by the controller, with measurements scoped to an even/odd cycle pair. [Controller state](../../../src/rodas/linklayer/flexray/FlexRayController.h) · [Clock measurement helper](../../../src/rodas/linklayer/flexray/FlexRayClockCorrection.cc) |
-| Oscillator time and wire activity | Each ECU's clock supplies local time to the controller and its PHYs. Each PHY owns its actual driver state, current transmission, remote-wakeup detection and in-flight receptions. A junction or active star owns its forwarding state and the mapping from ingress to outgoing transmission identities. [PHY](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc) · [Active star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) · [Passive junction](../../../src/inet/physicallayer/wired/common/WireJunction.cc) |
+| Controller state and cycle timing | The controller owns wakeup, startup, normal operation, and halt state, as well as the local cycle start time, cycle number and clock corrections. It uses one cycle-boundary timer and one dynamic timer per channel. `FlexRayClockCorrection` is a helper owned by the controller, with measurements scoped to an even/odd cycle pair. [Controller state](../../../src/rodas/linklayer/flexray/FlexRayController.h) · [Clock measurement helper](../../../src/rodas/linklayer/flexray/FlexRayClockCorrection.cc) |
+| Oscillator time and wire activity | Each ECU's clock supplies local time to the controller and its PHYs. Each PHY owns its actual driver state, current transmission, remote-wakeup detection and in-flight receptions. A junction or star tracks which outgoing transmissions came from each input. [PHY](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc) · [Active star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) · [INET junction in the example network](../../../examples/flexray/FlexRayCluster.ned) |
 | Application stream state | The demo application owns release timers, stream identities and each receiver's latest accepted sequence. The controller still owns the transmit buffer versions and selects a snapshot at slot assembly. [Application](../../../src/rodas/applications/flexray/FlexRayDemoApp.cc) · [Controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc) |
-| Scripted connectivity and corruption | A star owns its branch enablement and rejects changes while forwarding is in progress. A fault link owns its enablement and the next armed corruption. The link still forwards shortening updates for already-admitted transmissions. [Star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) · [Fault link](../../../src/rodas/physicallayer/wired/flexray/FlexRayFaultLink.cc) |
+| Scripted connectivity and corruption | A star rejects branch changes during forwarding. A fault link tracks whether it is enabled and which bit to corrupt next. If an ongoing transmission ends early, the link still passes on the new end time. [Star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) · [Fault link](../../../src/rodas/physicallayer/wired/flexray/FlexRayFaultLink.cc) |
+
+The passive `WireJunction` comes from INET. In that checkout, see
+`src/inet/physicallayer/wired/common/WireJunction.cc`. The active star,
+controller and PHY are part of RODAS.
 
 ### Controller and PHY classes
 
@@ -62,17 +75,65 @@ The controller cancels its schedule, startup, and wakeup timers on stop or crash
 | --- | --- |
 | Host ↔ controller | The dispatcher routes the FlexRay service. Packet tags `FlexRayReq` and `FlexRayInd` identify buffer writes and received data. Tagged messages carry `FlexRayCommandReq` and `FlexRayStatusInd` for controller commands and wakeup status. [Data tags](../../../src/rodas/linklayer/flexray/FlexRayReq.msg) · [Command and status tags](../../../src/rodas/linklayer/flexray/FlexRayCommandReq.msg) |
 | Controller ↔ PHY | `FlexRayPhyCommand` carries a frame or directs an operation such as driving low, enabling the driver, or aborting. `FlexRayPhyEvent` reports observations such as activity, a receive timestamp, a decoded frame, idle, or transmit progress. The gate index identifies the channel. [PHY command and event types](../../../src/rodas/physicallayer/wired/flexray/FlexRayWireSignal.h) |
-| PHY ↔ medium ↔ PHY | `FlexRayWireSignal` carries encoded bits or a driven-low interval. Each link has its own transmission identity. Media components propagate encoded activity and map shortening updates to the affected outgoing transmissions. A PHY turns the received signal into observations for its controller. [Wire signal](../../../src/rodas/physicallayer/wired/flexray/FlexRayWireSignal.h) · [Active star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) · [Passive junction](../../../src/inet/physicallayer/wired/common/WireJunction.cc) |
+| PHY ↔ medium ↔ PHY | `FlexRayWireSignal` carries encoded bits or a driven-low interval. Each link has its own transmission identity. Media components propagate encoded activity and map shortening updates to the affected outgoing transmissions. A PHY turns the received signal into observations for its controller. [Wire signal](../../../src/rodas/physicallayer/wired/flexray/FlexRayWireSignal.h) · [Active star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) · [INET junction in the example network](../../../examples/flexray/FlexRayCluster.ned) |
 
-**Example. Replacing a single-shot payload after assembly.** The static single-shot fixture writes `01 02` for slot 2 before the slot opens at 45 µs. A second write at 47 µs replaces the buffer with `03 04`. The action point at 49 µs still sends `01 02`, because the frame uses the slot-start snapshot. At slot end, the controller clears a single-shot buffer only if the PHY reported `FRAME_SENT` and the buffer still has the version used to assemble that frame. The replacement therefore survives into cycle 1. Once sent, it is cleared and cycle 2 carries a static null frame. [Single-shot fixture](../../../tests/protocol/flexray/FlexRayStaticSingleShot.test) · [Buffer commit](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
+### Which value does a single-shot buffer send?
 
-The dynamic scheduler uses reported channel activity to decide when the next slot starts. The transmit path checks the local minislot against the latest permitted transmit index and the space reserved for the dynamic idle phase. If the frame's dynamic trailing sequence (DTS) would start past the cutoff, the controller aborts the transmission at the cutoff. The PHY sends a shortening update. A single-shot payload stays pending if the cutoff comes before the PHY's frame-sent milestone at the start of the frame end sequence (FES). Wire and PHY observations at a boundary are processed before the controller's boundary timer, so a frame that finishes decoding exactly at a slot boundary can still be accepted. [Dynamic scheduler](../../../src/rodas/linklayer/flexray/FlexRayControllerDynamic.cc) · [PHY transmit timing](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc) · [Model timing conventions](../evidence/model/flexray/notes.md)
+In single-shot mode the controller should clear a payload once it has
+sent it. A new write during the slot creates a subtle case. The
+[slot 2 example](../../../tests/protocol/flexray/FlexRayStaticSingleShot.test)
+illustrates why the controller tracks a version for each buffer.
+
+```mermaid
+sequenceDiagram
+    participant H as Host
+    participant B as Transmit buffer
+    participant C as Controller
+    participant P as PHY
+    H->>B: Write 01 02
+    B->>C: 45 µs · copy 01 02 at slot start
+    H->>B: 47 µs · replace with 03 04
+    C->>P: 49 µs · transmit the saved 01 02
+    P-->>C: FRAME_SENT
+    Note over B,C: The buffer has changed. Keep 03 04 for cycle 1.
+```
+
+At slot end the [controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
+clears a single-shot buffer only if the PHY reported `FRAME_SENT` and
+the buffer still has the version used to assemble that frame. In this
+example, cycle 1 sends the replacement and clears it. Cycle 2 carries a
+static null frame.
+
+### What happens at a dynamic slot boundary?
+
+The [dynamic scheduler](../../../src/rodas/linklayer/flexray/FlexRayControllerDynamic.cc)
+uses activity on each channel to decide when its next slot starts. The
+controller checks the latest permitted transmit minislot and leaves room
+for the dynamic idle phase. If the dynamic trailing sequence would start
+too late, the controller stops transmission at the cutoff. The PHY
+reports the new end time to the medium.
+
+If the cutoff precedes the [PHY's frame-sent milestone](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc)
+at the start of the frame end sequence, the single-shot payload remains
+pending. At a shared timestamp, the controller processes wire and PHY
+observations before its boundary timer. A frame that finishes decoding
+exactly at a slot boundary can therefore still be accepted. See the
+[timing conventions](../evidence/model/flexray/notes.md).
 
 ## How an ECU starts its schedule
 
-Wakeup prepares drivers, and startup establishes a usable cycle schedule. On a sleeping receiver, the PHY reports a recognized pattern as remote wakeup for that channel. The controller forwards the indication when a host is connected. The host can then issue `ENABLE_DRIVER`. The initiating controller listens first. It can finish wakeup on recognized traffic, or send a wakeup pattern on the selected channel when the listen conditions permit it. The controller returns to `READY` with the wakeup result. The demo host coordinates wakeup and then issues `RUN`. [Wakeup controller](../../../src/rodas/linklayer/flexray/FlexRayControllerWakeup.cc) · [Demo host](../../../src/rodas/applications/flexray/FlexRayDemoApp.cc)
+**Wakeup** prepares the drivers. **Startup** establishes a common
+schedule. A sleeping receiver reports a recognized wakeup pattern to
+the controller, which passes it to the host. The host can then issue
+`ENABLE_DRIVER` for that channel.
 
-An ECU can integrate and exchange frames on one enabled channel while its other driver sleeps. Assembly skips the sleeping channel and preserves its pending payloads. An enabled driver can transmit from its buffers when the next eligible slots open. A coldstarter with an expired noise timer needs an idle attached channel before beginning an attempt. [Frame assembly](../../../src/rodas/linklayer/flexray/FlexRayController.cc) · [Startup timer](../../../src/rodas/linklayer/flexray/FlexRayControllerStartup.cc)
+The [initiating controller](../../../src/rodas/linklayer/flexray/FlexRayControllerWakeup.cc)
+listens first. It can finish wakeup when it recognizes traffic or send
+a wakeup pattern on the selected channel. It returns to `READY` with
+the result. The [demo host](../../../src/rodas/applications/flexray/FlexRayDemoApp.cc)
+coordinates the requested wakeups before issuing `RUN`.
+
+An ECU can integrate and exchange frames on one enabled channel while its other driver sleeps. Assembly skips the sleeping channel and preserves its pending payloads. An enabled driver can transmit from its buffers when the next eligible slots open. A node permitted to initiate startup is a **coldstarter**. A coldstarter with an expired noise timer needs an idle attached channel before beginning an attempt. [Frame assembly](../../../src/rodas/linklayer/flexray/FlexRayController.cc) · [Startup timer](../../../src/rodas/linklayer/flexray/FlexRayControllerStartup.cc)
 
 The diagram follows successful startup paths after `RUN`. An eligible coldstarter may still integrate from startup traffic it hears while listening.
 
@@ -87,7 +148,20 @@ flowchart TD
     Follow -->|"Required startup identities and timing agree"| Active
 ```
 
-Distributed time-triggered synchronization (TT-D) starts from wire observations. A permitted coldstarter can send a collision avoidance symbol (CAS) on its awake, idle channels and begin a local schedule with startup/sync frames in its key slot. An integrating controller uses a matching even/odd startup frame pair on one channel to initialize its cycle timing. It may form a provisional timing grid from the receive reference before the second frame is fully decoded, and proceeds to consistency checks after the second frame is validated. Those checks count distinct startup frame IDs. Two copies of the same key-slot frame on A and B contribute one identity. If startup aborts, the controller discards the provisional schedule and returns to listening. [Startup controller](../../../src/rodas/linklayer/flexray/FlexRayControllerStartup.cc) · [Startup fixtures](../../../tests/protocol/flexray/ttd-startup.md)
+With distributed time-triggered synchronization (TT-D), each controller
+builds its schedule from received traffic. A coldstarter can send a
+collision avoidance symbol (CAS) on its awake, idle channels and begin a
+local schedule. It sends startup and synchronization frames in its
+reserved key slot.
+
+A joining controller looks for a pair of startup frames on one channel
+in an even cycle and the following odd cycle. It can estimate the cycle
+timing before finishing the second frame. Once it validates that frame,
+it checks whether enough distinct startup identifiers agree. Copies of
+the same key-slot frame on A and B count once. An aborted startup
+discards the tentative schedule and returns the controller to listening.
+See the [startup controller](../../../src/rodas/linklayer/flexray/FlexRayControllerStartup.cc)
+and the [startup checks](../../../tests/protocol/flexray/ttd-startup.md).
 
 ## How a running ECU keeps time
 
@@ -106,11 +180,33 @@ flowchart TD
     Corrections --> Rate
 ```
 
-At the end of a static slot the controller can use a valid sync frame's receive reference as a timing sample. It compares that reference with its expected action point and subtracts decoding and channel-delay compensation. The offset calculation uses samples from the current cycle and takes the smaller deviation if both channels supply the same sync ID. Rate correction compares even and odd samples for the same ID on the same channel, averaging the two differences when both pairs exist. An out-of-bounds correction can change the controller state at cycle end. Missing terms are counted across consecutive cycle pairs. Depending on the error and the configured policy, the controller can enter `NORMAL_PASSIVE`, where it still receives, or `HALT`. [Synchronization path](../../../src/rodas/linklayer/flexray/FlexRayControllerSync.cc) · [Correction arithmetic](../../../src/rodas/linklayer/flexray/FlexRayClockCorrection.cc)
+After a static slot, the controller compares the receive timestamp of
+an eligible synchronization frame with the expected transmission time,
+allowing for decoding and propagation delays. It uses two corrections.
+
+* **Offset** adjusts the position of the schedule. It uses this cycle's
+  samples. If the same identifier arrives on both channels, the
+  controller uses the smaller deviation.
+* **Rate** adjusts the pace of the schedule. It compares even and odd
+  samples for the same identifier on the same channel. If both channels
+  supply a pair, the controller averages the differences.
+
+A correction outside the configured limits can change the state at cycle
+end. The controller also counts consecutive cycle pairs with missing
+corrections. Depending on the error and policy, it can enter
+`NORMAL_PASSIVE`, where reception continues, or `HALT`. See the
+[synchronization path](../../../src/rodas/linklayer/flexray/FlexRayControllerSync.cc)
+and [correction calculations](../../../src/rodas/linklayer/flexray/FlexRayClockCorrection.cc).
 
 **Example. Delivery and clock correction have separate checks.** In the cross-channel content-error fixture, A carries a valid non-null sync frame and B carries an otherwise valid frame with the wrong cycle count in the same slot. The receiver delivers the payload from A. It excludes A's timing sample because B reported a content error for the slot. The next cycle repeats the A frame with B silent, and that A frame contributes a timing sample. [Cross-channel content-error fixture](../../../tests/protocol/flexray/FlexRaySyncCrossChannelContentError.test)
 
 In normal passive state, the controller keeps measuring incoming synchronization frames. Its configured recovery threshold requires consecutive valid correction pairs and enough remote startup identities observed on the same channel in both cycles. A missing term or an out-of-bounds correction resets recovery progress. [Passive recovery fixture](../../../tests/protocol/flexray/normal-passive-recovery.md) · [Synchronization state transitions](../../../src/rodas/linklayer/flexray/FlexRayControllerSync.cc)
+
+The [dependability showcase](../../../showcases/flexray/dependability/doc/index.rst)
+illustrates why these states matter. After a 20 ms isolation the receiver
+accepted data 0.113 ms after reconnection. Its controller returned to
+`NORMAL_ACTIVE` only after 10.008 ms. The application and controller
+therefore report different recovery times.
 
 ## Where to observe the behavior
 

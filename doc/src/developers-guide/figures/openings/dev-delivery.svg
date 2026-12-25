@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">An in-area station can deliver a warning to the local service and forward it over the radio</title>
+  <defs>
+    <linearGradient id="sign" x2="0" y2="1">
+      <stop stop-color="#ff967e"/><stop offset="1" stop-color="#ce4032"/>
+    </linearGradient>
+    <g id="warning" stroke-linejoin="round">
+      <path d="M0-41L46 38H-46Z" fill="url(#sign)" stroke="#aa493b" stroke-width="7"/>
+      <path d="M0-41L46 38H-46Z" fill="none" stroke="url(#sign)" stroke-width="4"/>
+      <path d="M0-25L33 30H-33Z" fill="#fffdf5" stroke="#fffdf5" stroke-width="2"/>
+      <path d="M-4-7H4L3 13H-3Z" fill="#374c60"/><circle cy="21" r="4" fill="#374c60"/>
+    </g>
+    <marker id="arrow4383bc" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#4383bc"/></marker>
+    <image id="vehicle" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/vehicle_vl.png"/>
+    <marker id="arrow8872b9" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#8872b9"/></marker>
+    <marker id="arrow289784" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#289784"/></marker>
+    <image id="monitor" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/monitor_vl.png"/>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#fafcfe"/>
+  <rect x="16" y="16" width="356" height="268" rx="14" fill="#e2f0ff"/>
+  <rect x="406" y="16" width="478" height="127" rx="14" fill="#eeeafa"/>
+  <rect x="406" y="158" width="478" height="126" rx="14" fill="#def7ee"/>
+  <text x="194" y="59" fill="#235aab" font-size="24" font-weight="bold">In the target area</text>
+  <use href="#warning" transform="translate(81 151) scale(0.73)"/>
+  <path d="M131 152H178" stroke="#4383bc" stroke-width="3.2" stroke-linecap="round" fill="none" marker-end="url(#arrow4383bc)"/>
+  <use href="#vehicle" transform="translate(260 150) scale(1.35)"/>
+  <text x="197" y="248" fill="#235aab" font-size="24" font-weight="bold">Receive</text>
+  <path d="M341 139C416 139 371 80 466 80H693" stroke="#8872b9" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow8872b9)"/>
+  <text x="564" y="62" fill="#7049ab" font-size="23" font-weight="bold">Forward</text>
+  <use href="#vehicle" transform="translate(787 80) scale(1.23)"/>
+  <path d="M341 167C419 167 370 230 466 230H694" stroke="#289784" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow289784)"/>
+  <text x="558" y="212" fill="#087769" font-size="23" font-weight="bold">Deliver locally</text>
+  <use href="#monitor" transform="translate(787 221) scale(1.04)"/>
+  <use href="#warning" transform="translate(829 236) scale(0.48)"/>
+</svg>

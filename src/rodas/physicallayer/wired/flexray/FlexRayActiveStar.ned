@@ -7,17 +7,18 @@ package rodas.physicallayer.wired.flexray;
 import inet.common.SimpleModule;
 
 //
-// Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.
+// Connects the branches of one FlexRay channel. Unlike a passive wire, the star
+// selects incoming activity and can isolate a branch.
 //
-// Connects multiple branch links (`branch[]`) and forwards selected incoming
-// wire signals after `forwardingDelay` to all other enabled branches, advancing
-// mid-frame encoding offsets and propagating dynamic transmission-shortening
-// updates (`txUpdate`). Concurrent contenders arriving within `setupWindow` of
-// the first selected ingress are also admitted. When `initiallyAsleep` is
-// `true`, forwarding remains suppressed until a valid wakeup pattern is detected
-// on an enabled branch and `wakeupReactionTime` elapses. Supports scripted
-// `<set-branch-state module="..." branch="..." enabled="true|false"/>` commands
-// from ~ScenarioManager via `IScriptable`.
+// A signal arriving on one enabled branch reaches the other enabled branches
+// after `forwardingDelay`. The star also admits contenders arriving within
+// `setupWindow` of the first signal. It tracks the position within each frame
+// and forwards `txUpdate` messages when a dynamic transmission ends early.
+//
+// With `initiallyAsleep = true` the star waits for a valid wakeup pattern on an
+// enabled branch and then waits `wakeupReactionTime` before forwarding. To
+// isolate or reconnect a branch, use the `set-branch-state` command in
+// ~ScenarioManager with the module path, branch index and enabled flag.
 //
 // @see ~FlexRayPhy, ~FlexRayWire, ~WireJunction, ~ScenarioManager
 //

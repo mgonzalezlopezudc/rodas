@@ -7,16 +7,18 @@ package rodas.physicallayer.wired.flexray;
 import inet.common.SimpleModule;
 
 //
-// Digital 10 Mbit/s physical layer for one FlexRay channel driven by the node's local oscillator.
+// Sends and receives digital signals on one 10 Mbit/s FlexRay channel.
 //
-// Bridges ~FlexRayController and a 10 Mbit/s ~FlexRayWire medium with
-// multi-transmission `txUpdate` support. Encodes and transmits frames (TSS, FSS,
-// 10-bit BSS-framed bytes, FES, and optional DTS for dynamic frames) as well as
-// driven-low intervals (wakeup symbols and CAS), tracks concurrent wire
-// receptions for overlap corruption, samples the BSS reference strobe against
-// the local ~OscillatorBasedClock, detects 80-bit frame thresholds, CAS pulses,
-// 11-bit idle delimiters, and wakeup patterns/collisions, and reports
-// physical-layer event indications back to ~FlexRayController.
+// The transmitter adds start and end sequences to a frame and sends each byte
+// with a two-bit start sequence. A dynamic frame can also have a trailing
+// sequence. A `txUpdate` allows the sender to shorten an ongoing transmission
+// on ~FlexRayWire. During wakeup and startup the transmitter can also drive the
+// wire low for a specified time.
+//
+// The receiver samples the byte start sequence against its local
+// ~OscillatorBasedClock and checks for overlapping transmissions. It reports
+// frame activity, the 80-bit threshold, startup collision avoidance symbols,
+// 11-bit idle delimiters, wakeup patterns and collisions to ~FlexRayController.
 //
 // @see ~FlexRayController, ~FlexRayInterface, ~FlexRayWire, ~FlexRayActiveStar, ~OscillatorBasedClock
 //

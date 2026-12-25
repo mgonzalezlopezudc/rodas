@@ -1,10 +1,17 @@
 # Pedestrian, roadside sensor and stopped traffic reports
 
-This example tests two independent ways to learn about a pedestrian. Their
-station broadcasts its own position and velocity. A roadside station also
-detects the pedestrian once they enter its 10 m sensor radius. The roadside
-station separately listens for vehicle Cooperative Awareness Messages (CAMs)
-and uses the existing DENM service to warn nearby drivers of observed stops.
+How can a receiver learn about a pedestrian before a roadside sensor
+can see them? A pedestrian station broadcasts its own position and speed
+in a vulnerable road user awareness message (VAM). A roadside station
+sends collective perception messages
+(CPMs) listing the objects within its sensor radius. Both stations run
+`PerceptionService` and sample motion independently.
+
+There is also a third path. The roadside `CamStoppedVehicleDetector`
+listens to Cooperative Awareness Messages (CAMs) from vehicles. A sustained
+stop can trigger `DenmService` to send a Decentralized Environmental
+Notification Message (DENM) to the surrounding area. This warning depends
+on received CAMs, even when the sensor sees the same vehicle.
 
 ```mermaid
 flowchart LR
@@ -23,21 +30,34 @@ Dashed arrows show direct mobility samples available to the simulated sensor.
 The three paths to the receiver use ITS-G5. The sensor has no access to the
 pedestrian's transmitted messages when making its own observations.
 
-Enable the ITS-G5 feature, build INET, load the OMNeT++ and INET environments
-and run from this directory. The automated checks use a temporary results
-directory. Omit `--debug` for a release build.
+Use the [extended RODAS build](../../../README.md#extended-framework).
+After sourcing `setenv` in the repository root, run from this directory.
+The first command saves one run for inspection. The second runs all
+five configurations in a temporary directory.
 
 ```sh
-rodas --debug -u Cmdenv -c Stopped -r 0
-python3 check.py --debug
+rodas --release -u Cmdenv -c Stopped -r 0
+python3 check.py
 ```
 
-Each configuration runs for 6 s with seed set 0. The pedestrian starts at
-x = 25 m, walks at 1.5 m/s and transmits every 500 ms from 100 ms. The
-roadside station at x = 40 m samples every 500 ms from 300 ms. Its first
-pedestrian observation is at 3.8 s. The parked vehicle at x = 45 m is in
-range for the whole run. The table counts objects across all received
-reports, so a report containing two objects contributes two observations.
+## Count reports and objects separately
+
+In `Stopped`, compare `reportReceived:count` at `receiver.vam` and
+`receiver.cpm` with `reportedObjects:sum` at `receiver.cpm`. Each service
+delivers 12 reports. The receiver gets 17 object observations from the
+roadside reports alone. Here is how they add up.
+
+- The pedestrian starts at x = 25 m, walks at 1.5 m/s and sends a
+  self-report every 500 ms starting at 0.1 s.
+- The roadside sensor at x = 40 m samples every 500 ms starting at 0.3 s.
+  The pedestrian reaches the edge of its 10 m range at about 3.33 s,
+  between samples. The first detection at 3.8 s leaves five observations
+  through 5.8 s.
+- The parked car at x = 45 m appears in all 12 samples. The last five
+  reports contain both objects, giving 12 + 5 = 17 observations.
+
+Each configuration ran for 6 s with OMNeT++ seed set 0. The object column
+counts entries in received CPMs. The warning column counts received DENMs.
 
 | Configuration | Changed condition | Pedestrian reports | Roadside reports | Object observations | Warnings |
 |---|---|---:|---:|---:|---:|
@@ -47,10 +67,15 @@ reports, so a report containing two objects contributes two observations.
 | Queue | Two stationary CAM senders 10 m apart, 15 m grouping radius | 12 | 12 | 17 | 2 |
 | Separate | The same senders, 5 m grouping radius | 12 | 12 | 17 | 0 |
 
-These are deterministic checks of this short link. The ideal sensor samples
-the configured mobility modules directly, without occlusion or noise. Vehicle
-and pedestrian radio traffic still crosses BTP-B, single-hop GeoNetworking
-and ITS-G5. The pedestrian uses linear mobility and the existing station
+In `Moving` the car leaves sensor range after just two observations,
+so the total falls to seven. In `NoContinuity`, the sensor still sends
+12 reports even though all are empty. Separately, each gap between vehicle
+CAMs exceeds 400 ms, so the detector cannot establish a continuous stop.
+
+These are deterministic runs on a short link. The simulated sensor reads
+position and velocity directly, without obstruction or noise. Reports
+travel over ITS-G5 using the Basic Transport Protocol (BTP-B) and
+single-hop GeoNetworking. The pedestrian uses linear mobility and the existing station
 router, with CAM generation off. The experimental service does not change
 the router's station type. Sensor targets are configured at initialization.
 Deleted targets are skipped. New arrivals require a new configuration.
@@ -59,18 +84,24 @@ Deleted targets are skipped. New arrivals require a new configuration.
 
 The detector requires CAMs at or below 0.5 m/s spanning at least 3 s, with
 no observed gap above 2 s by default. It counts distinct station IDs with
-fresh, sustained stops near the current report. The optional group threshold
-is a queue heuristic. It cannot distinguish lanes, traffic lights or parked
-vehicles. Each qualifying station can cause one warning per validity interval.
-The trace uses the preceding observed location, with height change unavailable.
-The stationary vehicle subcause is unavailable because speed cannot establish
-why a vehicle stopped. Warnings lapse after 30 s by default. Motion resets the
+fresh, sustained stops near the current report.
+
+In `Queue` and `Separate`, the receiver also sends CAMs.
+Two stopped cars 10 m apart qualify as a pair within a 15 m radius,
+so both trigger warnings. A 5 m radius excludes the other car, so neither
+qualifies. The sensor still tracks the same two targets in both cases.
+This rule estimates whether there is a queue. It cannot distinguish
+lanes, cars waiting at a red light or parked vehicles.
+
+Each qualifying station can cause one warning per validity interval.
+The warning includes the previous reported position. Its fields for
+height change and the reason for stopping are marked unavailable. Speed
+alone cannot explain why a vehicle stopped. Warnings lapse after 30 s by default. Motion resets the
 observation interval and does not send an early cancellation.
 
 ## Experimental application bytes
 
-The vulnerable road user awareness (VAM) and collective perception (CPM)
-applications use a private INET format. They do not implement ETSI VAM or CPM
+The VAM and CPM applications use a private RODAS format. They do not implement ETSI VAM or CPM
 ASN.1, generation rules or on-air interoperability. The CAM and DENM services
 retain their existing encoding. In this example the private BTP-B destination
 ports are 60001 for VAM and 60002 for CPM. Both use a one-second packet

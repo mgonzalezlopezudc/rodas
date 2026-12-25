@@ -1,3 +1,3 @@
 FlexRay distributed coldstart and integration
 
-FlexRay nodes can establish a distributed TT-D cluster with two coldstart controllers and integrate additional ECUs from startup frames. The controller handles competing coldstart attempts, retries and fresh integration after a node restart.
+Two controllers can start a cluster and establish the shared schedule used for distributed time-triggered synchronization (TT-D). Other electronic control units (ECUs) join by listening to startup frames. Controllers can resolve competing startup attempts, retry and rejoin after a restart.

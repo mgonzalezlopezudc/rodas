@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">A display discovers the camera endpoint before it makes a call</title>
+  <defs>
+    <image id="monitor" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/monitor_vl.png"/>
+    <linearGradient id="housing" x2=".2" y2="1">
+      <stop stop-color="#a7bed2"/><stop offset=".28" stop-color="#667e97"/><stop offset="1" stop-color="#2f4154"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".28" r=".7">
+      <stop stop-color="#bffbff"/><stop offset=".28" stop-color="#459ec9"/>
+      <stop offset=".58" stop-color="#184775"/><stop offset=".88" stop-color="#1b2548"/><stop offset="1" stop-color="#41748b"/>
+    </radialGradient>
+    <g id="camera" stroke="#334359" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-43-31L-20-45 44-37Q50-36 50-28V22L29 37-45 28Z" fill="url(#housing)"/>
+      <path d="M-43-31L-20-45 44-37 25-24Z" fill="#97aec2"/>
+      <path d="M-35-32L-18-41 34-36 22-28Z" fill="#657f97" stroke="#b8cfdf"/>
+      <path d="M-44-31L26-24Q32-23 32-16V31Q32 38 25 37L-44 29Q-49 28-49 22V-25Q-49-32-44-31Z" fill="url(#housing)"/>
+      <circle cx="19" cy="-13" r="3.3" fill="#7cfabd"/>
+      <ellipse cx="-9" cy="2" rx="28" ry="29" fill="#2f4055"/>
+      <ellipse cx="-14" cy="4" rx="27" ry="29" fill="url(#housing)" stroke="#22344d"/>
+      <ellipse cx="-15" cy="4" rx="23" ry="25" fill="#243647" stroke="#c6d9e7"/>
+      <ellipse cx="-15" cy="4" rx="18" ry="20" fill="url(#lens)" stroke="#0f243d"/>
+      <path d="M-28 1q2-9 10-11" stroke="#d7f6ff" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="-8" cy="13" r="2.8" fill="#a4ebf6" stroke="none"/>
+      <path d="M39-18V19m5-40V16" stroke="#314459" stroke-width="2.4"/>
+    </g>
+    <marker id="arrow447bbf" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#447bbf"/></marker>
+    <marker id="arrow238d81" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#238d81"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#f6f9fd"/>
+  <rect x="217" y="16" width="464" height="128" rx="14" fill="#e1efff"/>
+  <rect x="217" y="156" width="464" height="128" rx="14" fill="#e0f6ee"/>
+  <use href="#monitor" transform="translate(113 132) scale(1.2)"/>
+  <use href="#camera" transform="translate(789 132) scale(1.23)"/>
+  <text x="112" y="238" fill="#304660" font-size="24" font-weight="bold">Display</text>
+  <text x="789" y="226" fill="#304660" font-size="24" font-weight="bold">Camera</text>
+  <text x="789" y="255" fill="#304660" font-size="24" font-weight="bold">service</text>
+  <text x="450" y="56" fill="#235aab" font-size="24" font-weight="bold">Find the service</text>
+  <path d="M193 75H708" stroke="#447bbf" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="8 7" marker-end="url(#arrow447bbf)"/>
+  <path d="M708 103H193" stroke="#447bbf" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="8 7" marker-end="url(#arrow447bbf)"/>
+  <text x="450" y="131" fill="#235aab" font-size="21">Offer an address</text>
+  <text x="450" y="196" fill="#087769" font-size="24" font-weight="bold">Call a method</text>
+  <path d="M193 213H708" stroke="#238d81" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow238d81)"/>
+  <path d="M708 241H193" stroke="#238d81" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow238d81)"/>
+  <text x="450" y="271" fill="#087769" font-size="21">Return the result</text>
+</svg>

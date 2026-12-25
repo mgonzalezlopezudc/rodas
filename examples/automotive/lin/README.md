@@ -1,23 +1,57 @@
 # Scheduled LIN body electronics
 
-A door controller publishes two bytes in even slots and a mirror controller publishes four bytes in odd slots. A third node receives every valid frame. Run from this directory after enabling the `Lin` feature and building INET in debug mode.
+In a Local Interconnect Network (LIN), a master controller decides when
+each device may send. A header asks for the data associated with one
+identifier. The device that supplies those data is the **publisher**. A
+header and its response together make a frame. A **slot** reserves time
+for this exchange, even when nobody responds.
+
+In [LinBodyNetwork](LinBodyNetwork.ned), RODAS `LinBus` models both the
+master and the time occupied on the wire. Three `LinNode` modules model
+electronic control units (ECUs). The door publishes two bytes, the mirror
+publishes four, and the monitor listens to every valid frame. Compare the
+master's header and fault counts with the monitor's reception count to
+distinguish a missing response from a damaged one.
+
+## Run and read the results
+
+After [building RODAS](../../../README.md#build-on-linux), run
+`source setenv` at the repository root. From this directory, run the
+[checker](check.py) to keep logs, scalar counts and timestamped vectors.
+The second command prints the times at which each node received data.
 
 ```sh
-rodas --debug -u Cmdenv -c Nominal -r 0
-rodas --debug -u Cmdenv -c Missing -r 0
-rodas --debug -u Cmdenv -c Corrupt -r 0
-rodas --debug -u Cmdenv -c Scheduled -r 0
-rodas --debug -u Cmdenv -c Inactive -r 0
-python3 check.py --debug
+python3 check.py --output /tmp/lin-results
+rodas --release -u Cmdenv -c Scheduled -r 0 --cmdenv-express-mode=false \
+    '--cmdenv-log-prefix=%t|%M|'
 ```
 
-The 41 ms run starts five 10 ms slots. Only four finish before the time limit. In `Nominal` the monitor receives all four frames. In `Missing` the door stays silent, so the master counts two missing responses when the following slots start. In `Corrupt` the mirror flips one checksum bit in each response, so the master reports two invalid responses. Both faults leave the unaffected publisher's two frames intact.
+All [configurations](omnetpp.ini) used run 0, seed set 0. Read
+`linHeader` on the master and `linFrameReceived` on the monitor.
 
-![Qtenv shows the LIN master connected to the door controller, mirror controller and monitor in Nominal.](topology.png)
+| Configuration | Time limit | Headers | Valid frames at monitor | Missing | Invalid | Collisions |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal | 41 ms | 5 | 4 | 0 | 0 | 0 |
+| Missing | 41 ms | 5 | 2 | 2 | 0 | 0 |
+| Corrupt | 41 ms | 5 | 2 | 0 | 2 | 0 |
+| Scheduled | 100 ms | 12 | 9 | 0 | 0 | 1 |
+| Inactive | 4.1 s | 0 | 0 | 0 | 0 | 0 |
 
-## Figure 1. First two nominal slots
+In `Nominal`, slots start every 10 ms. The fifth starts at 40 ms, leaving
+only 1 ms before the simulation ends. Even the header needs 1.771 ms.
+The monitor therefore sees four frames. In `Missing`, the door stays
+silent and the master records a missing response at the next slot boundary.
+In `Corrupt`, the mirror flips one checksum bit in each response. Both
+faults leave two valid frames from the unaffected publisher.
 
-The bus broadcasts each header and completed frame to all three nodes. For clarity the diagram shows the responding node for each header and the passive monitor for each completed frame. The bus schedules response completion after the publisher provides its bytes.
+![The LIN master connects to a door, mirror and passive monitor in Qtenv.](topology.png)
+
+## First two nominal slots
+
+Each header carries a protected identifier (PID), the six-bit frame ID
+with two parity bits. For example, the door's ID `0x12` becomes `0x92`.
+The bus broadcasts headers and valid frames to all nodes. The diagram
+shows only the responding node and the monitor.
 
 ```mermaid
 sequenceDiagram
@@ -36,9 +70,18 @@ sequenceDiagram
     Note over B,R: Door slot repeats at 20 ms
 ```
 
-## Figure 2. Collision recovery and schedule switching
+## Collision recovery and schedule switching
 
-In `Scheduled`, both doors have new data at the first event-triggered header. The master detects two simultaneous responses. It polls each door in its own slot, then continues with the sporadic slot it would otherwise have reached at 6 ms. Collision resolution therefore costs 12 ms in this example.
+[LinScheduledNetwork](LinScheduledNetwork.ned) adds two ways to avoid
+sending unchanged data. An **event-triggered** header invites either door
+to reply if it has an update. A **sporadic** slot lets the master send one
+of its own pending updates, in priority order.
+
+In `Scheduled`, both doors reply at the end of the first header, at
+1.771 ms. The master detects a collision and polls each door separately.
+The monitor receives the two updates at 9.433 and 14.433 ms. Recovery
+delays the first sporadic slot from 6 to 18 ms. The master serves ID 1
+first even though ID 2 was updated earlier.
 
 ```mermaid
 sequenceDiagram
@@ -50,10 +93,10 @@ sequenceDiagram
     D--xB: Both doors reply
     B->>D: 6 and 11 ms · Individual polls
     B->>M: Both door updates delivered separately
-    B->>M: 18 ms · Master update 1
+    B->>M: 20.9125 ms · Master update 1 delivered
     B->>L: 24 ms · Poll lamp
     B->>D: 32 ms · No pending door updates
-    B->>M: 38 ms · Deferred master update 2
+    B->>M: 40.9125 ms · Deferred master update 2 delivered
     B->>L: 44 ms · Poll lamp
     B->>D: 52 ms · Event header
     D->>B: Only the left door replies
@@ -66,36 +109,83 @@ sequenceDiagram
     B->>D: 92.25 ms · Next event header
 ```
 
-The [schedule file](body.xml) and [scenario script](omnetpp.ini) separate repeatable bus timing from application choices.
+One collision and the two quiet event polls at 32 and 92.25 ms account
+for the difference between twelve headers and nine valid frames. At 58 ms
+there is no pending master update. The sporadic slot passes without even a
+header.
 
-* Each `frame` declares a six-bit signal frame identifier (0–59), data length (1–8 bytes) and optional `checksum="classic"`. The default enhanced checksum includes the protected identifier (PID), which combines the ID and two parity bits. Configure `classicChecksum` on the corresponding node when using the classic model.
-* A named `schedule` repeats, starting with the first table unless `activeSchedule` names another. Changing that parameter requests a switch at the next slot boundary, overriding any pending collision resolution. A request while asleep waits for wake-up. Each `slot`, `event`, `sporadic` or `sleep` specifies its own duration.
-* A `slot` polls one unconditional publisher. The node samples ordered `dataUpdates` through header completion. For live updates, change its mutable `data` or send a fixed-length payload packet to `dataIn`. Updates during transmission remain available for the next poll.
-* An `event` polls updated publishers with matching `eventId`. Set `initiallyUpdated` for pending data at startup. Associated frames share a length and checksum model, and reserve their first data byte for their own PID even during individual polls. The `resolve` table must poll every member. A collision yields no completed frame, while an unanswered event header is valid silence.
-* A `sporadic` slot sends the first pending member in the listed priority order. The latest due `masterUpdates` sample for each ID replaces any older unsent value at slot start. Other IDs stay pending. Without an update the entire slot passes without a header.
-* The master owns each sporadic member across all tables. A different table may poll that ID directly. Such a poll sends the latest bytes even if an earlier transfer cleared the pending flag. Before the first sample, direct polls return zero-filled data by model convention. To choose another initial value, set a sample at 0 s. An ID in `masterUpdates` must be a sporadic member. Do not assign a second publisher on a node.
-* A `sleep` slot sends the go-to-sleep command (ID 60, classic checksum). Inactivity can also suspend an XML schedule. In `Inactive` the empty sporadic slots generate no traffic for 4 s. A node can issue one wake pulse at `wakeTime`. The bus clears `linSleeping` at the trailing edge and waits `wakeDelay` before restarting. Here the 250 µs pulse and 2 ms readiness delay determine the first new header.
+At 65 ms `ScenarioManager` requests a switch to the parking schedule.
+The master finishes the lamp transfer before switching at 72 ms.
+The sleep command completes at 78.558333 ms. A request to return to the
+normal schedule at 85 ms waits until the wake pulse ends at 90.25 ms and
+the 2 ms readiness delay expires. In `Inactive`, the bus instead goes to
+sleep at 4 s because no sporadic slots have data to send. Inspect
+`linSleeping` to see the change even when no frames arrive.
+
+## Change the schedule
+
+The [schedule file](body.xml) defines the bus timing. The
+[scenario script](omnetpp.ini) supplies the updates and schedule changes.
+
+Each `frame` specifies an ID (0–59) and length (1–8 data bytes). The
+default enhanced checksum covers the protected identifier and data.
+For a classic checksum, which covers only the data, set
+`checksum="classic"` and enable `classicChecksum` on the publisher.
+
+A named `schedule` repeats. The first table runs unless `activeSchedule`
+selects another. Changing this parameter requests a switch at the next
+slot boundary and overrides pending collision recovery. A sleeping bus
+waits for wakeup before applying the switch.
+
+| Table entry | Who sends the data? | What to configure |
+|---|---|---|
+| `slot` | One publisher on every poll. | Supply ordered `dataUpdates`, change `data` at runtime or send a fixed-length payload to `dataIn`. The node samples through header completion. Later updates wait for the next poll. |
+| `event` | Any updated publisher with matching `eventId`. | Set `initiallyUpdated` to make the initial value available. The `resolve` table must poll every member separately. |
+| `sporadic` | The master sends the first pending member in priority order. | At slot start, the newest due `masterUpdates` value replaces any older unsent value for the same ID. Other IDs stay pending. |
+| `sleep` | The master sends the go-to-sleep command (ID 60, classic checksum). | A node can issue one pulse at `wakeTime`. The bus clears `linSleeping` at the trailing edge and waits `wakeDelay` before restarting. |
+
+Give each entry its own duration. All members of an event group share the
+same length and checksum model. Their first data byte carries the member's
+own PID, even when polled individually. For example, the left door's
+individual response begins with `92`. Its later event response uses the
+same first byte so the monitor can identify the responding door.
+
+The master owns each sporadic member across all tables. A different table
+can poll that ID directly. Such a poll sends the latest bytes even after
+the pending flag has cleared. Direct polls return zeros before the first
+sample unless you provide an update at 0 s. Every ID in `masterUpdates`
+must be a sporadic member with no second publisher.
 
 ## Timing and limits
 
 The model follows [LIN 2.2A, Protocol Specification §§2.3–2.4](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/16-bit/18786/3/LIN_Specification_Package_2.2A.pdf#page=31) for parity, checksums, nominal bit counts, frame types and schedules, and [§2.6](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/16-bit/18786/3/LIN_Specification_Package_2.2A.pdf#page=45) for sleep and wake. The example chooses 19.2 kbit/s, the listed slots, delays and data. A sync byte, PID, data and checksum travel as bytes. The bus accounts for the break, delimiter and start/stop bits in transmission time.
 
-For `n` data bytes, a transfer takes 34 header bits plus 10 × (n + 1) response bits at the configured bitrate, plus `responseDelay` (100 µs in `Scheduled`). XML slots must exceed both this duration and 1.4 times the nominal duration without the delay, assuming zero master jitter. The original `frameIds` and `dataLengths` arrays retain uniform slots and the nominal timing check. For invalid responses the master still models the expected byte count.
+For `n` data bytes, divide the 34 header bits and 10 × (n + 1) response
+bits by the bit rate, then add `responseDelay` (100 µs in `Scheduled`).
+For the two-byte door response with no delay, 64 bits at 19.2 kbit/s
+take 3.333 ms. With zero master jitter, an XML slot must exceed both the
+transfer time and 1.4 times the nominal duration without the delay. The
+door therefore needs more than 4.667 ms to the precision shown.
+
+The `frameIds` and `dataLengths` arrays use equal slots with the
+nominal timing check. For invalid responses the master still models
+the expected byte count.
 
 Use direct connections and distinct publishers. The bus treats simultaneous replies as collisions at header completion and assumes reliable wake detection. It omits electrical arbitration, drift, byte gaps, wake retries, individual ECU power states and general diagnostic transport. The go-to-sleep command is the only modeled diagnostic request. Use `linFrame` for completed valid frames and `linHeader` for transmission attempts. The model accepts long response delays for stress tests when the transfer still fits its slot. It does not enforce the standard's maximum response duration.
 
-## Phase 2 verification report
+## Timing checks
 
-First we replayed the uniform schedule with a silent and a corrupt publisher. We then checked the variable slots, recovery order, update priorities, delayed lamp transfer and wake-up. Finally we ran a silent table for 4.1 s and verified the inactivity timeout. The [checker](check.py) reads run 0 scalars and vectors with seed set 0. It also checks four setup errors, covering a 4 ms two-byte slot, incomplete recovery, a direct poll in the same table as its sporadic group and a conflicting event publisher.
+The [checker](check.py) also verifies that the model rejects four setup
+errors. These include a 4 ms slot for two data bytes, an incomplete
+collision recovery table, a direct poll in the same table as its sporadic
+group and a frame assigned to both a master and an event publisher.
+See the [unconditional](../../../tests/protocol/lin/unconditional.md) and
+[schedule](../../../tests/protocol/lin/schedules.md) checks for packet
+bytes and completion times.
 
-| Configuration | Time limit | Headers | Valid frames at monitor | Missing | Invalid | Collisions |
-|---|---:|---:|---:|---:|---:|---:|
-| Nominal | 41 ms | 5 | 4 | 0 | 0 | 0 |
-| Missing | 41 ms | 5 | 2 | 2 | 0 | 0 |
-| Corrupt | 41 ms | 5 | 2 | 0 | 2 | 0 |
-| Scheduled | 100 ms | 12 | 9 | 0 | 0 | 1 |
-| Inactive | 4.1 s | 0 | 0 | 0 | 0 | 0 |
-
-The three uncompleted headers in `Scheduled` are the collision and two quiet event polls. The monitor therefore sees nine valid frames. See the [unconditional](../../../tests/protocol/lin/unconditional.md) and [schedule](../../../tests/protocol/lin/schedules.md) protocol checks for packet bytes and completion times.
-
-Two additional 5.1 s boundary runs checked the timer behavior. A legacy configuration with 5 s slots still delivered two frames. An XML configuration with one 6 s slot and a deliberately exaggerated 5 s response delay delivered one frame. In this abstraction the cluster counts inactivity from the end of the pending transfer. Neither timing choice represents an operating vehicle.
+Two additional 5.1 s runs illustrate how the inactivity timer works.
+The uniform schedule with 5 s slots still delivered two frames because
+only XML schedules use that timer. An XML schedule with a 6 s slot and
+a 5 s response delay delivered one frame. The timer counts silence from
+the end of the pending transfer. Both delays are deliberately exaggerated
+to exercise the timer.

@@ -7,17 +7,19 @@ package rodas.transportlayer.btp;
 import inet.common.SimpleModule;
 
 //
-// ETSI Basic Transport Protocol (BTP-A and BTP-B) over one ~GeoNetworking router.
+// Routes messages between ITS services and ~GeoNetworking by destination port.
 //
-// Implements ETSI EN 302 636-5-1 multiplexing between ITS facilities services
-// (such as ~CamService, ~DenmService, ~MapemService, and ~SpatemService) and a
-// ~GeoNetworking router. Each entry in `localPorts` binds a distinct 16-bit BTP
-// destination port to the matching `(upperLayerIn[i], upperLayerOut[i])` gate
-// pair and validates bound `BtpSocket` sessions. Outgoing packets tagged with
-// ~BtpReq are encapsulated with ~BtpAHeader (interactive) or ~BtpBHeader
-// (non-interactive); incoming packets are decapsulated and delivered with ~BtpInd.
+// The Basic Transport Protocol (BTP) uses the order of `localPorts` to match
+// ports to gate pairs. For example, with `[2001, 2002]` a position report
+// for port 2001 goes to `upperLayerOut[0]`. A warning for port 2002 goes
+// to `upperLayerOut[1]`. Each service must bind its socket to the port at
+// the index of its connected gates.
 //
-// @see ~BtpHeader, ~BtpAHeader, ~BtpBHeader, ~BtpReq, ~BtpInd, ~GeoNetworking
+// On transmission, ~BtpReq selects ~BtpAHeader for interactive traffic or
+// ~BtpBHeader for non-interactive traffic. On reception, BTP removes the
+// header and supplies ~BtpInd to the service.
+//
+// @see ~CamService, ~DenmService, ~MapemService, ~SpatemService
 //
 simple Btp extends SimpleModule
 {

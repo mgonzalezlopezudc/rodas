@@ -1,11 +1,18 @@
 # Can local radio measurements replace advance notice?
 
-**Keep local sensing optional and randomize competing packet timing
-in future studies.** In early bursts the local policy detected a busy
-channel in 56 of 64 episodes where the effective ratio stayed below
-20%. It changed 31 decisions but prevented only one contact and added
-none. The reduction of 1.56 percentage points fell short of the
-five-point target (two-sided exact McNemar p = 1).
+**The local radio detected an early burst in 56 of 64 episodes
+where the congestion controller still reported less than 20% busy
+time.** The extra measurement changed 31 decisions but prevented
+only one contact and added none. The reduction of 1.56 percentage
+points fell short of the five-point target (two-sided exact McNemar
+*p* = 1).
+
+Read each row across the three policies. **Measured** uses the busy
+ratio from the sender's congestion controller. **Local** also checks
+the latest sample from the sender's radio. **Notice** assumes a burst
+has been announced, even in the false-alarm case. Each choice affects
+how `EmergencyBrakeApp` spaces three warnings. The final row tests
+what happens if the competitor and the warning source start together.
 
 | Traffic condition | Measured contacts | Local contacts | Notice contacts |
 |---|---:|---:|---:|
@@ -87,7 +94,7 @@ to the radio's local measurement when the global estimate is unavailable.
 The [earlier signal traces](onset.md#why-the-estimate-can-lag) show
 how the global estimate can lag a recent increase in traffic.
 
-The new `useLocalBusyRatioForDeadline` parameter defaults to false.
+The `useLocalBusyRatioForDeadline` parameter defaults to false.
 It requires a congestion source and two deadline tables. When enabled,
 the application also reads the last local sample from the same
 controller. A local sample at or above the configured threshold is
@@ -132,16 +139,18 @@ the local sample was 0% and the local policy kept 30 ms.
 
 ## Reproduction and checks
 
-Use the [platform environment](README.md) with a rebuilt release
-library, SUMO, Matplotlib and a fresh output directory with 1.5 GB free.
+Use the [extended INET environment](../../../README.md#extended-framework)
+with a release build, SUMO and Matplotlib. Choose a fresh output
+directory with 1.5 GB free.
 
 ```sh
 cd examples/automotive/platform
 python3 check_repetition.py -v
 python3 localbusy.py --jobs 6 --results results/localbusy
+python3 experiments.py compare localbusy results/localbusy
 ```
 
-Add `--reuse` to validate and analyze completed runs. The
+Add `--reuse` to the `localbusy.py` command to analyze completed runs. The
 [runner](localbusy.py) retains the [preemptive ECU workload](queueing.md)
 and [deadline model](deadline.md). Every run lasts 6 s. The three
 warning submissions occupy 744 µs at this radio rate. The sender
@@ -160,13 +169,22 @@ The aligned comparison instead measures the effect of shifting the
 competing stream while keeping the measured policy. Reductions are
 fractions. Empty test fields indicate no discordant pairs.
 
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all three tables and the plot byte for byte across 640
+simulations. A separate count from the SUMO collision files confirmed
+all ten contact totals. Every rear car without contact stopped by 6 s.
+
 The analysis checks the configured interval tables and sensing option.
 It reads the last local and global samples strictly before the brake
 timer and checks both against the live decision. The local run must
 match the notice run when the local measurement reaches 20% and the
 measured run otherwise. This includes receipt, actuator timing, contact
-and all other shared fields. Relabeling the measured pilot as either
-alternative triggered the expected rejection.
+and all other shared fields.
+
+### Checks during development
+
+Relabeling the measured pilot as either alternative triggered the
+expected rejection.
 
 Two earlier measured runs (5000 and 5002 with the burst at −200 ms)
 reproduced their original records after rebuilding with the new option
@@ -174,8 +192,6 @@ disabled. Debug and release builds and both scoped architecture checks
 passed. The CAM, DENM, ITS position and GeoNetworking congestion
 regressions passed.
 
-All 640 main simulations and 16 release application checks passed.
+All 16 release application checks passed.
 The regression for pilot 5900 requires the local ratio to be above
-threshold while the effective ratio is below it. An independent
-count from SUMO collision files reproduced all ten contact totals.
-Every rear vehicle without contact had stopped by 6 s.
+threshold while the effective ratio is below it.

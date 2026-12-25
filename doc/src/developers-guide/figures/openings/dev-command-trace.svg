@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">Trace one command from processor work to a gateway transfer and a bus slot</title>
+  <defs>
+    <image id="ecu" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/ecu_vl.png"/>
+    <image id="gateway" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/gateway_vl.png"/>
+    <image id="controller" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/controller_vl.png"/>
+    <marker id="arrowbd6e23" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#bd6e23"/></marker>
+    <linearGradient id="rim" x2=".8" y2="1">
+      <stop stop-color="#effaff"/><stop offset=".3" stop-color="#8ba8bf"/><stop offset=".65" stop-color="#4f6880"/><stop offset="1" stop-color="#b3c9dc"/>
+    </linearGradient>
+    <g id="clock">
+      <circle cy="2" r="44" fill="#496580"/>
+      <circle r="44" fill="url(#rim)" stroke="#566d84" stroke-width="1.6"/>
+      <circle r="37" fill="#fbfdff" stroke="#485e72" stroke-width="2"/>
+      <circle r="31" fill="none" stroke="#677f98" stroke-width="5" stroke-dasharray="2.4 13.83"/>
+      <path d="M0-22V0l17 10" fill="none" stroke="#374e67" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M-5 5L18-18" stroke="#e68928" stroke-width="2.6"/>
+      <circle r="4.5" fill="#d9671c"/>
+    </g>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#f9fcff"/>
+  <rect x="14" y="15" width="872" height="82" rx="14" fill="#e7f1ff"/>
+  <use href="#ecu" transform="translate(65 56) scale(0.68)"/>
+  <text x="124" y="64" fill="#235aab" font-size="22" font-weight="bold" text-anchor="start">Processor</text>
+  <path d="M256 56H863" stroke="#9cb0c2" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <rect x="266" y="30" width="135" height="52" rx="7" fill="#e7f1ff" stroke="#92b6e3" stroke-width="2"/>
+  <text x="333.5" y="64" fill="#235aab" font-size="22" font-weight="bold">Job</text>
+  <rect x="14" y="109" width="872" height="82" rx="14" fill="#edeafb"/>
+  <use href="#gateway" transform="translate(65 150) scale(0.68)"/>
+  <text x="124" y="158" fill="#7049ab" font-size="22" font-weight="bold" text-anchor="start">Gateway</text>
+  <path d="M256 150H863" stroke="#9cb0c2" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <rect x="401" y="124" width="125" height="52" rx="7" fill="#edeafb" stroke="#b29be1" stroke-width="2"/>
+  <text x="463.5" y="158" fill="#7049ab" font-size="22" font-weight="bold">Copy</text>
+  <rect x="14" y="203" width="872" height="82" rx="14" fill="#e1f6ef"/>
+  <use href="#controller" transform="translate(65 244) scale(0.68)"/>
+  <text x="124" y="252" fill="#087769" font-size="22" font-weight="bold" text-anchor="start">Bus slot</text>
+  <path d="M256 244H863" stroke="#9cb0c2" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <rect x="717" y="218" width="137" height="52" rx="7" fill="#e1f6ef" stroke="#79c7af" stroke-width="2"/>
+  <text x="785.5" y="252" fill="#087769" font-size="22" font-weight="bold">Send</text>
+  <path d="M401 87v32m125 62v80M717 151v62" stroke="#72899b" stroke-width="2.2" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+  <path d="M539 244H705" stroke="#bd6e23" stroke-width="2.7" stroke-linecap="round" fill="none" marker-end="url(#arrowbd6e23)" marker-start="url(#arrowbd6e23)"/>
+  <use href="#clock" transform="translate(622 150) scale(0.63)"/>
+  <text x="622" y="228" fill="#a54c13" font-size="23" font-weight="bold">Wait</text>
+</svg>

@@ -1,10 +1,16 @@
 # When radio congestion and processor queueing coincide
 
 **Letting the brake task interrupt background work prevented 20 contacts
-in light traffic and 19 in heavy traffic.** Each comparison covers the
-same 128 simulated episodes. Preemption added no contacts. The results
-support preemption under this workload. They give little evidence that
-the traffic burst changed its average benefit.
+in light radio traffic and 19 in heavy radio traffic.** Each comparison
+covers the same 128 simulated episodes. Preemption added no contacts.
+The difference between traffic levels was small compared with the
+uncertainty in the estimate.
+
+`AutomotiveEcu` spends 30 ms of each 40 ms period on a lower-priority
+job. A brake command can interrupt the job (**Preempt**) or wait for it
+to finish (**Wait**). The radio determines when the command encounters
+that job. Read the waiting times only for delivered warnings. The
+contact counts include every episode, including complete losses.
 
 | Traffic | Brake task | Received | Mean wait (ms) | Mean onset to actuation (ms) | Contacts |
 |---|---|---:|---:|---:|---:|
@@ -24,15 +30,15 @@ in light traffic (paired 95% bootstrap interval 9.38 to 21.88) and
 14.84 points in heavy traffic (8.59 to 21.09). The difference was
 −0.78 points (−3.91 to +1.56). Preemption helped in 18 episodes at
 both traffic levels, two only in light traffic and one only in heavy
-traffic. Just three episodes therefore determine the interaction.
+traffic. Only three episodes contributed to the difference between loads.
 The bootstrap cannot capture combinations absent from this sample.
 
-Mean channel occupancy at the rear rose from 9.11% to 42.22% with
-preemption. Yet in both arms 87 of 128 warnings reached the rear
-before the competitor started. The next test should move the burst
-across brake onset, including starts early enough to affect the
-sender's last measurement. That would separate interference during
-first delivery from adaptation to a busy channel.
+With preemption enabled, the competing transmitter raised the mean
+channel occupancy at the rear from 9.11% under light load to 42.22%
+under heavy load. At both loads, 87 of 128 warnings reached the rear
+before the competitor started. The [burst timing study](onset.md) moves
+the burst across brake onset to separate interference during first
+delivery from adaptation to a busy channel.
 
 ## Experiment design
 
@@ -51,8 +57,8 @@ traffic levels in the contact penalty for waiting. Count contacts by
 traffic. A negative interaction can arise when radio losses eliminate
 the opportunity for preemption to help. Keep losses in the denominator.
 
-Estimate uncertainty by resampling complete four-run episodes with
-replacement. Use 10000 draws and report the 2.5th and 97.5th percentiles.
+To estimate uncertainty, resample complete four-run episodes with
+replacement. This keeps the paired conditions together. Use 10,000 draws and report the 2.5th and 97.5th percentiles.
 Treat an interaction of five percentage points as worth investigating
 in a larger sample. The worst-case 95% Wilson half-width for one
 contact rate is about 8.5 percentage points. Require every matched set
@@ -93,7 +99,7 @@ periodic task. A lost warning produces no brake job.*
 
 The competitor is initially silent. Starting 2 ms after brake onset,
 it offers 1200-byte broadcasts every 20 ms (light, 15 packets) or
-4 ms (heavy, 75 packets) for 300 ms. Both arms therefore have the
+4 ms (heavy, 75 packets) for 300 ms. Both traffic levels therefore have the
 same channel history at the decision. An early first transmission
 can finish before either workload begins. A delayed or repeated
 warning can face different traffic. Both levels keep the intermittent
@@ -158,18 +164,20 @@ The [runner](queueing.py) retains the earlier 744 µs warning budget.
 
 ## Reproduction
 
-Use the [platform environment](README.md) with a release build, SUMO,
-Matplotlib and a fresh results directory with at least 1 GB free.
+Use the [extended INET environment](../../../README.md#extended-framework)
+with a release build, SUMO and Matplotlib. Choose a fresh results
+directory with at least 1 GB free.
 
 ```sh
 cd examples/automotive/platform
 python3 queueing.py --jobs 6 --results results/queueing
+python3 experiments.py compare queueing results/queueing
 ```
 
-Add `--reuse` to validate and analyze an existing campaign.
+Add `--reuse` to the `queueing.py` command to analyze an existing campaign.
 The [scenario generator](resilience.py) uses seed 127000 plus the
 episode number. The phase uses Python seed 631000 plus the episode
-number. OMNeT++ seed sets 17000–17127 repeat across the four arms
+number. OMNeT++ seed sets 17000–17127 repeat across the four combinations
 within each episode. SUMO uses seed 42. The bootstrap uses Python
 seed 631000 and the nearest-rank percentiles. The scheduler retains
 the [frozen calibration](deadline-calibration.csv).
@@ -183,14 +191,16 @@ probability differences and bootstrap intervals as fractions.
 
 ## Verification
 
-All 512 simulations completed. The sender inputs and interval matched
-within each four-run episode. Preemption preserved first receipt and
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all three tables and both plots byte for byte across 512
+simulations. The sender inputs and interval matched within each
+four-run episode. Preemption preserved first receipt and
 removed exactly the measured wait under each radio load. No ECU job
 was dropped. Each run had three warning submissions and three 248 µs
 transmissions. Contact records agreed with negative sampled gaps.
-Every rear vehicle without contact stopped by 6 s. An independent
-count from SUMO collision files and reconstruction from job release
-times reproduced the contact counts and mean waits.
+Every rear vehicle without contact stopped by 6 s. Counting the
+contacts directly in the SUMO collision files gave the same totals
+for all four combinations.
 
 The analysis reads the effective ECU and traffic parameters from the
 OMNeT++ scalars. It checks every periodic release, including a timer
@@ -202,6 +212,9 @@ the running job has 22 ms left. A nonpreemptive ECU should wait
 exactly that long. A preemptive ECU should interrupt that job and
 start the command immediately.
 
+### Checks during development
+
+Reconstructing waits from job release times confirmed the mean waits.
 For episode 4004, deliberately changing the expected scheduling rule,
 radio packet interval or periodic start time triggered rejection.
 Deleting a periodic release or shifting the foreground start by 1 ms

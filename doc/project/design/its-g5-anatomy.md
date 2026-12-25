@@ -1,10 +1,17 @@
-# What the ITS-G5 model is made of
+# How an ITS-G5 station sends a position report or a warning
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [protocol anatomy](protocol-anatomy.md), [IEEE 802.11 anatomy](ieee80211-anatomy.md)
+Use the [ITS-G5 user guide](../../src/users-guide/ch-its-g5.rst) for configuration
+and the [developer guide](../../src/developers-guide/ch-its-g5.rst) to
+follow a warning through the code.
 
 On a simulated road, a car can announce where it is, and a roadside unit can warn vehicles about an event beyond its own radio range. `ItsStation` provides both paths. A Cooperative Awareness Message (CAM) carries awareness data such as a vehicle's position and motion. A Decentralized Environmental Notification Message (DENM) carries an event whose recipients are in a geographic area. Both use the Basic Transport Protocol (BTP) over GeoNetworking and ITS-G5 radio access. [Station composition](../../../src/rodas/node/its/ItsStation.ned)
 
 The model uses unsigned messages on one fixed 10 MHz channel per station. The simulation supplies the geographic coordinate system. For state ownership, timing and congestion feedback, see the [ITS-G5 model architecture](its-g5-model-architecture.md).
+
+The radio descriptions below use the [extended INET framework](../../../README.md#extended-framework).
+Stock INET 4.8.0 supports a limited profile 1 path. It lacks the profile 2
+radio and the full airtime checks. The [compatibility guide](../../../COMPATIBILITY.md)
+lists the differences from the original integrated INET branch.
 
 ## Station composition
 
@@ -24,7 +31,13 @@ flowchart TB
     wlan <-->|Wireless signals| medium[Scalar IEEE 802.11 radio medium]
 ```
 
-Solid arrows carry packets or wireless signals. Dotted arrows show local calls. The station's mobility module supplies the antenna's location and the position and velocity that `ItsPosition` converts into geographic coordinates, speed and heading. `ItsPosition` also supplies the common ITS time base. [Station composition](../../../src/rodas/node/its/ItsStation.ned), [position model](../../../src/rodas/networklayer/geonetworking/ItsPosition.cc)
+Follow the solid arrows down from a **facilities service**, the part of
+the station that interprets motion reports or warnings. They carry
+packets or radio signals. Dotted arrows show local calls. For example,
+the roadside event source asks `DenmService` to create a warning before
+a packet exists.
+
+The station's mobility module supplies the antenna's location and the position and velocity that `ItsPosition` converts into geographic coordinates, speed and heading. `ItsPosition` also supplies the common ITS time base. [Station composition](../../../src/rodas/node/its/ItsStation.ned), [position model](../../../src/rodas/networklayer/geonetworking/ItsPosition.cc)
 
 | Part | Responsibility | Source |
 | --- | --- | --- |
@@ -35,16 +48,21 @@ Solid arrows carry packets or wireless signals. Dotted arrows show local calls. 
 
 ## Access profiles
 
-Both profiles operate outside the context of a basic service set (OCB). Two cars can exchange data directly on the same channel without scanning for an access point or associating. `Ieee80211MgmtOcb` sets the operating mode, and OCB data frames carry a wildcard BSSID. The MAC uses Enhanced Distributed Channel Access (EDCA), which gives traffic categories different contention settings. The interface disables Block Ack, aggregation and fragmentation. Unicast can still use an ordinary ACK and RTS/CTS protection. [Interface defaults](../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned), [OCB management](../../../src/rodas/linklayer/ieee80211/mgmt/Ieee80211MgmtOcb.cc), [EDCA defaults](../../../src/inet/linklayer/ieee80211/mac/channelaccess/Edcaf.cc), [OCB exchanges](../../../tests/protocol/wifi/itsg5/ocb-data-exchanges.md)
+Two cars can communicate directly on the same channel without associating with an access point. IEEE 802.11 calls this operation outside the context of a basic service set (OCB). `Ieee80211MgmtOcb` sets the operating mode, and OCB data frames carry a wildcard BSSID. The MAC uses Enhanced Distributed Channel Access (EDCA), which gives traffic categories different contention settings. The interface disables Block Ack, aggregation and fragmentation. Unicast can still use an ordinary ACK and RTS/CTS protection. [Interface defaults](../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned), [OCB management](../../../src/rodas/linklayer/ieee80211/mgmt/Ieee80211MgmtOcb.cc), [OCB exchanges](../../../tests/protocol/wifi/itsg5/ocb-data-exchanges.md)
 
 | Access profile | PHY mode set | Payload encapsulation |
 | --- | --- | --- |
 | **1** | `p`, legacy 10 MHz OFDM | `Ieee80211LlcLpd` adds LLC/SNAP. |
 | **2** | `bd`, with native 10 MHz next-generation vehicular (NGV) and legacy 10 MHz OFDM modes | `ItsG5Llc` uses EtherType Protocol Discrimination (EPD) for native NGV and LLC/SNAP for backward-compatible `NON_NGV_10`. |
 
-**Example with both profiles.** A profile 2 sender can reach a profile 1 receiver by transmitting GeoNetworking packets as `NON_NGV_10`. Setting `ItsStation.legacyGeoNetworking` enables that format for GeoNetworking on the profile 2 station, including on relay output. `ItsG5Llc` applies the fallback when the packet has no explicit `ItsG5TransmissionReq`. Otherwise, the request selects the format. With neither a request nor a matching legacy EtherType, the default is native NGV. A profile 2 receiver identifies the encapsulation from the PHY mode reported by the radio. [Mixed-profile showcase](../../../showcases/wireless/itsg5/doc/profiles.rst), [LLC selection](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Llc.cc), [packet format request](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5TransmissionReq.msg), [MAC receive path](../../../src/inet/linklayer/ieee80211/mac/Ieee80211Mac.cc)
+**Example with both profiles.** In the [mixed-profile showcase](../../../showcases/wireless/itsg5/doc/profiles.rst),
+the profile 1 receiver accepted three CAMs and one DENM when the profile
+2 sender used `NON_NGV_10`. It accepted none of either kind with native
+NGV. Both runs lasted four seconds on the same channel.
 
-The profile 2 rate selector chooses the legacy PHY mode for `NON_NGV_10`, including for an RTS protecting legacy data. For NGV, the rate selector combines the chosen modulation and coding scheme with the requested midamble spacing, and the radio uses that mode to build and check the PHY header. A request can add up to three copies of a `NON_NGV_10` group data frame. `ItsG5Tx` sends the copies a short interframe space apart, and a profile 2 receiver uses frame identity and timing to suppress duplicate delivery. [Rate selection](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5RateSelection.cc), [radio](../../../src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Radio.cc), [transmit repetitions](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Tx.cc), [receive suppression](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Mac.cc)
+Setting `ItsStation.legacyGeoNetworking` enables that format for GeoNetworking on the profile 2 station, including on relay output. `ItsG5Llc` applies the fallback when the packet has no explicit `ItsG5TransmissionReq`. Otherwise, the request selects the format. With neither a request nor a matching legacy EtherType, the default is native NGV. A profile 2 receiver identifies the encapsulation from the PHY mode reported by the radio. [LLC selection](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Llc.cc), [packet format request](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5TransmissionReq.msg)
+
+The profile 2 rate selector chooses the legacy PHY mode for `NON_NGV_10`, including for an RTS protecting legacy data. For NGV, the rate selector combines the chosen modulation and coding scheme with the requested spacing of training symbols (midambles), and the radio uses that mode to build and check the PHY header. A request can add up to three copies of a `NON_NGV_10` group data frame. `ItsG5Tx` sends the copies a short interframe space apart, and a profile 2 receiver uses frame identity and timing to suppress duplicate delivery. [Rate selection](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5RateSelection.cc), [extended radio support](../../../COMPATIBILITY.md), [transmit repetitions](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Tx.cc), [receive suppression](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Mac.cc)
 
 ### Profile 2 access classes
 
@@ -100,6 +118,12 @@ Outside the circle, the router chooses a known neighbor that is closer to its ce
 Suppose the relay at 60 m receives the warning before learning of a suitable next hop. The packet's store-carry-forward flag tells it to buffer the packet when set and to fall back to broadcast when clear. The router rechecks buffered packets when a beacon or SHB arrives. It forwards with a reduced lifetime if a neighbor becomes available in time, or drops the packet when its lifetime runs out. [Forwarding and lifetime handling](../../../src/rodas/networklayer/geonetworking/GeoNetworkingForwarding.cc), [buffering checks](../../../tests/protocol/itsg5/geonetworking-gbc.md)
 
 ## Where to observe the path
+
+In the [`DenmLayers` run](../../../examples/automotive/visualization.md),
+the relay forwarded the first packet after 0.248 ms without accepting the
+warning locally. The two in-area services accepted it at 0.663 and
+1.079 ms after submission. A forwarding event and a service acceptance
+answer different questions.
 
 `camGenerated` and `denmSubmitted` mark submissions at the facilities layer. `camTransmitted` marks the first radio transmission start for a particular CAM, and `camReceived` and `denmReceived` mark messages that the receiving service accepts. A station's optional capture records outgoing IEEE 802.11 MAC frames on transmission completion. The GeoNetworking and BTP dissectors can follow the headers to the facilities payload bytes. [Station composition](../../../src/rodas/node/its/ItsStation.ned), [GeoNetworking dissector](../../../src/rodas/networklayer/geonetworking/GeoNetworkingProtocolDissector.cc), [BTP dissector](../../../src/rodas/transportlayer/btp/BtpProtocolDissector.cc), [showcases](../../../showcases/wireless/itsg5/doc/index.rst)
 

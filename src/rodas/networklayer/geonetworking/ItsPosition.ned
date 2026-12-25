@@ -7,12 +7,13 @@ package rodas.networklayer.geonetworking;
 import inet.common.SimpleModule;
 
 //
-// Shares the node's geographic position, kinematics, and ITS time origin.
+// Gives the router and message services a common position and time reference.
 //
-// Bridges an INET ~IMobility module and an ~IGeographicCoordinateSystem to
-// provide WGS-84 coordinates, horizontal speed, true-north heading, scene
-// transformations, and TAI `TimestampIts` millisecond timestamps for both
-// ~GeoNetworking and ITS facilities services (~CamService, ~DenmService).
+// The module reads ~IMobility in scene coordinates and uses
+// ~IGeographicCoordinateSystem to convert to WGS-84 latitude and longitude. It
+// also supplies horizontal speed and heading clockwise from true north. The
+// configured time origin converts simulation time to `TimestampIts` in
+// milliseconds on the International Atomic Time (TAI) scale.
 //
 // @see ~GeoNetworking, ~CamService, ~DenmService, ~IMobility, ~IGeographicCoordinateSystem
 //

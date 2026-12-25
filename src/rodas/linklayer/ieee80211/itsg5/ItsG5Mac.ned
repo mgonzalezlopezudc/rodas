@@ -7,13 +7,13 @@ package rodas.linklayer.ieee80211.itsg5;
 import inet.linklayer.ieee80211.mac.Ieee80211Mac;
 
 //
-// Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.
+// Delivers one copy of a repeated legacy frame on ITS-G5 profile 2.
 //
-// Extends ~Ieee80211Mac for IEEE 802.11bd / ITS-G5 profile 2 operation and uses
-// ~ItsG5Tx as its frame transmitter. Tracks received SIFS-spaced repetitions of
-// group-addressed `ITS_G5_NON_NGV_10` frames (keyed by transmitter, receiver,
-// sequence number, fragment number, and TID) and suppresses redundant copies before
-// passing frames to the upper layer.
+// ~ItsG5Tx can send a group-addressed legacy frame several times in one
+// exchange. A receiver may decode more than one copy. The MAC recognizes
+// repetitions separated by a short interframe space (SIFS) using the
+// transmitter, receiver, sequence number, fragment number and traffic
+// identifier. It suppresses later copies before delivery to the upper layer.
 //
 // @see ~ItsG5Tx, ~ItsG5Interface, ~ItsG5RateSelection, ~Ieee80211Mac
 //

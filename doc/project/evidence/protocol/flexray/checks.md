@@ -1,6 +1,10 @@
 # FlexRay protocol checks
 
-> **Kind:** procedure · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [FlexRay features](features.md), [FlexRay standards profile](standards.md)
+Find the [feature](features.md) in the first column and read the middle
+column as a procedure. It describes what to do and what to look for.
+The [standards profile](standards.md) identifies the source documents.
+The [verification record](verification.md) reports the outcomes of the
+original checks.
 
 | Feature | Stimulus and expected observation | Source |
 | --- | --- | --- |

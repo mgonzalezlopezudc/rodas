@@ -1,5 +1,5 @@
 digraph can_pipeline {
-  rankdir=LR;
+  rankdir=TB;
   fontsize=10;
   fontname="Helvetica";
   node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#475569", fontname="Helvetica", fontsize=10];
@@ -10,16 +10,20 @@ digraph can_pipeline {
   q [label="PacketQueue\nCanIdPacketComparator", fillcolor="#eff6ff", color="#3b82f6"];
   mac_tx [label="CanMac (TX)\nPop CanReq,\nPrepend CanFrameHeader", fillcolor="#eff6ff", color="#3b82f6"];
   phy_tx [label="CanPhy (TX)\nCanBitTiming duration,\nStuffing & Faults", fillcolor="#e0e7ff", color="#4f46e5"];
-  bus [label="CanBus\nCSMA/CR Arbitration\n& Broadcast", shape=box3d, fillcolor="#fee2e2", color="#dc2626"];
+  bus [label="CanBus\nResolve bids and broadcast", shape=box3d, fillcolor="#fee2e2", color="#dc2626"];
   mac_rx [label="CanMac (RX)\nCanAcceptanceFilter,\nPop CanFrameHeader,\nAttach CanInd", fillcolor="#eff6ff", color="#3b82f6"];
   app_rx [label="IsoTp / CanApp (RX)\nReassemble or Consume", fillcolor="#ecfdf5", color="#10b981"];
 
-  app -> isotp [label="optional"];
-  isotp -> q;
+  {rank=same; app; isotp;}
+  {rank=same; q; mac_tx;}
+  {rank=same; phy_tx; bus;}
+  {rank=same; mac_rx; app_rx;}
+  app -> isotp [label="via ISO-TP"];
+  isotp -> q [label="CAN segments"];
   app -> q [label="direct CAN"];
-  q -> mac_tx [label="IActivePacketSink"];
+  q -> mac_tx [label="peek or pull"];
   mac_tx -> phy_tx [label="CAN_SIG_ARB_BID"];
   phy_tx -> bus [label="CanSignal"];
-  bus -> mac_rx [label="DATA_FRAME via CanPhy"];
-  mac_rx -> app_rx [label="sendUp (CanInd)"];
+  bus -> mac_rx [label="via receiving CanPhy"];
+  mac_rx -> app_rx [label="sendUp"];
 }

@@ -1,3 +1,3 @@
 GeoNetworking single-hop broadcasts over ITS-G5
 
-A GeoAdhoc router can carry unsigned ETSI GeoNetworking single-hop broadcasts over ITS-G5. It samples position from INET mobility with a configured geographic and ITS time origin, maps traffic classes to EDCA priorities, and maintains location and neighbor entries from received beacons and single-hop packets.
+A GeoAdhoc router can broadcast unsigned packets to immediate neighbors over ITS-G5. It reads the station position from INET mobility, uses the configured geographic and time origins, and maps traffic classes to channel access priorities. Received beacons and single-hop packets update the location and neighbor tables.

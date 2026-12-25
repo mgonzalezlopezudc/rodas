@@ -1,28 +1,27 @@
-ETSI ITS-G5 3D SUMO Highway Showcase
-====================================
+How a motorway warning changes vehicle speed
+============================================
 
-This showcase demonstrates the complete RODAS V2X simulation
-stack in a sunlit European motorway interchange rendered in 3D with
-OpenSceneGraph (OSG) and coupled bidirectionally to Eclipse SUMO. A two-by-three
-lane mainline, metered on-ramp, concrete overpass, steel VMS hazard gantry,
-emergency breakdown bay, acoustic barriers, and custom multi-color 3D vehicles
-combine physical-layer radio propagation, ETSI ITS-G5 GeoNetworking and BTP-B,
-all four Facilities services (CAM, DENM, MAPEM, SPATEM), access-layer DCC with
-CAM congestion feedback, closed-loop SUMO hazard speed adaptation, and dual
-TraCI / embedded libsumo execution.
+A roadside unit (RSU) sends a warning from a gantry. Its intended
+audience is **upstream**, partly beyond direct radio reach. Can vehicles
+carry the warning back past the bridge? When they do, how many slow down?
 
-.. contents:: Table of contents
+Start with ``HighwayProfile1`` and ``HighwayNoHazardResponse``. In both
+runs six vehicles accept the warning. Only the first run lets those
+vehicles request a lower speed. Compare the warning counter, the speed
+request and the subsequent speed trace, in that order.
+
+.. figure:: response.svg
+   :alt: Traffic positions influence radio reception and forwarding. Accepted warnings can change the next speed request and later vehicle positions.
+
+   Follow the arrows clockwise. Changing a speed can also change the
+   next radio link, so packet counts later in the two runs may differ.
+
+.. contents:: Experiments
    :local:
    :depth: 2
 
-Goals and Feature Coverage
---------------------------
-
-Most introductory ITS-G5 examples isolate one protocol mechanism on a synthetic
-linear road. This showcase exercises how those layers interact on a realistic
-highway corridor where 3D structural obstacles, partial V2X market penetration,
-radio range limits, dynamic vehicle kinematics, and closed-loop SUMO control all
-operate simultaneously.
+Find the sender and the target area
+-----------------------------------
 
 .. figure:: media/qtenv-3d-overview.png
    :align: center
@@ -31,96 +30,41 @@ operate simultaneously.
    Panoramic 3D view (``ViewOverview``) at ``t ≈ 4.250857 s`` during multi-hop
    GeoBroadcast DENM dissemination across the motorway overpass.
 
-Every major subsystem provided by RODAS is represented in one
-network (:download:`ItsG5Highway <../ItsG5Highway.ned>`) and ten reproducible
-configurations (:download:`omnetpp.ini <../omnetpp.ini>`):
+Run the :download:`network <../ItsG5Highway.ned>` with the
+:doc:`extended framework </COMPATIBILITY>` and OpenSceneGraph enabled.
+Use the :download:`configuration file <../omnetpp.ini>` to locate the
+following landmarks on the 700 m road.
 
-.. list-table:: Feature coverage across showcase configurations and modules
-   :header-rows: 1
-   :widths: 24 38 38
-
-   * - Subsystem
-     - Feature Demonstrated
-     - Showcase Realization
-   * - 3D Scenery & Vehicles
-     - Co-registered OSG bridge, gantry, barriers, breakdown bay, and car models
-     - Procedural assets from `generate_highway.cc <https://github.com/mgonzalezlopezudc/rodas/blob/main/images/3d/automotive/generate_highway.cc>`__ + ``SumoRoadNetworkOsgVisualizer`` + ``SumoTrafficOsgVisualizer``
-   * - Co-Simulation Backends
-     - Identical execution over socket TraCI vs. in-process ``libsumo``
-     - ``HighwayProfile1`` (TraCI) vs. ``HighwayEmbedded`` (``backend = "embedded"``)
-   * - Partial Equipment Rate
-     - Mixed equipped and unequipped traffic interacting in SUMO
-     - ``*.nodeManager.vehicleTypeIds`` equips ``connected_*`` while ``legacy_car`` remains RF-silent
-   * - Obstacle Attenuation
-     - Dynamic + static RF dielectric occlusion and 3D ray intersections
-     - ``SumoPhysicalEnvironment`` + ``DielectricObstacleLoss`` (:download:`highway_env.xml <../highway_env.xml>`) vs. ``HighwayNoObstacles``
-   * - Access Profiles & Interop
-     - ITS-G5 10 MHz OFDM (Profile 1), 802.11bd NGV (Profile 2), mixed ``NON_NGV_10`` fallback
-     - ``HighwayProfile1``, ``HighwayProfile2``, ``HighwayMixed``, ``HighwayMixedNgvControl``
-   * - Facilities Services
-     - Kinematic CAM, rectangular GeoBroadcast DENM, MAPEM/SPATEM ramp metering
-     - ``CamService``, ``DenmService``, ``DenmEventSource``, ``SumoIntersectionStateProvider``, ``IntersectionObservationApp``
-   * - Closed-Loop Control
-     - V2X hazard deceleration and expiration recovery inside SUMO
-     - Custom ``DenmHazardResponseApp`` + ``SumoMobility::requestSpeed()`` vs. ``HighwayNoHazardResponse``
-   * - Congestion Control
-     - Access-layer DCC queue admission + Facilities-layer CAM interval adaptation
-     - ``HighwayCongestionDccOff``, ``HighwayCongestionDccOn``, ``HighwayCongestionCamFeedback``
-   * - Packet Inspection & Analysis
-     - Standard Wireshark PCAPNG dissections and OMNeT++ Python scalar/vector plots
-     - ``PcapRecorder`` with ``fcsMode = "computed"``, ``tshark``, and :download:`plot_highway.py <../plot_highway.py>`
-
-Scenario Architecture and Co-Registered 3D Geometry
----------------------------------------------------
-
-The SUMO road network (:download:`highway.sumocfg <../highway.sumocfg>`, compiled from
-:download:`highway.nod.xml <../highway.nod.xml>`, :download:`highway.edg.xml <../highway.edg.xml>`,
-:download:`highway.con.xml <../highway.con.xml>`, and :download:`highway.tll.xml <../highway.tll.xml>`)
-models a 700 m east–west motorway corridor (``x ∈ [0, 700] m``) with:
-
-* **Mainline carriageways**: three eastbound lanes (``y = -4.0, -7.5, -11.0 m``)
-  and three westbound lanes (``y = +4.0, +7.5, +11.0 m``) separated by a
-  continuous New Jersey concrete median barrier.
-* **Metered on-ramp**: merges from the south-west (``n_ramp_meter`` at
-  ``(130, -26) m``) onto eastbound lane 0 under a cyclical ``'G' / 'y' / 'r'``
-  SUMO signal controller (2 s phase periods) supervised by
-  ``rampRsu`` (``stationId = 101``, cantilevered at ``(134, -30) m``,
-  antenna height ``5.40 m``).
-* **Concrete overpass**: spans the highway perpendicularly at ``x = 340 m`` with
-  four thick concrete support piers that partition line-of-sight RF paths near
-  median height.
-* **Overhead hazard gantry & emergency bay**: ``hazardRsu`` (``stationId = 102``)
-  is mounted on the steel VMS portal gantry at ``(505, -7.5) m`` (antenna
-  height ``6.10 m``) just upstream of a shoulder work-zone/breakdown bay holding
-  a parked hazard vehicle and traffic cones.
+* At x = 130 m the ramp signal controls entry to the eastbound lanes.
+  ``rampRsu`` reports its state.
+* At x = 340 m the overpass piers obstruct some radio paths.
+* At x = 505 m ``hazardRsu`` reports the hazard. The warning covers a
+  rectangle from x = 140 to 360 m. A vehicle near the gantry can hear
+  the radio and still be outside this area.
 
 .. figure:: media/highway-topology-map.png
    :align: center
-   :alt: Plan-view map showing SUMO motorway lanes, concrete overpass, acrylic noise barriers, metered ramp RSU, hazard RSU gantry, and the 220 m by 30 m rectangular DENM target zone.
+   :alt: The gantry at 505 m sends via a sedan to a patrol car inside the 220 m by 30 m warning area. A bridge crosses the road at 340 m.
 
-   Plan-view topology (from :download:`highway_env.xml <../highway_env.xml>` and
-   :download:`highway.net.xml <../highway.net.xml>`): roadside infrastructure, physical
-   obstacles, and the upstream ``220 m × 30 m`` rectangular DENM target zone
-   covering ``x ∈ [140, 360] m``.
+   The arrows sketch the first two radio hops toward the orange
+   rectangle. The vertical scale is enlarged to separate the lanes.
+   See :download:`highway_env.xml <../highway_env.xml>` for obstacle
+   materials and :download:`highway.net.xml <../highway.net.xml>` for
+   lane geometry.
 
-Each coordinate in SUMO (meters east–north) maps onto the WGS-84 geographic
-plane anchored by ``Wgs84AnchoredGeographicCoordinateSystem`` at
-``(48.1351° N, 11.5820° E)`` (``sceneHeading = 90°``, ``sceneBank = 180°``).
-Vehicle radios use ``AttachedMobility`` with ``offsetX = -2.65 m`` and
-``offsetZ = 1.57 m`` so rooftop antennas sit cleanly at roof height while
-GeoNetworking retains each node's top-level ``SumoMobility`` position.
+``SumoNodeManager`` equips 18 vehicles with radios. Four other cars
+participate only in traffic. ``SumoPhysicalEnvironment`` includes both
+groups as moving obstacles. SUMO positions are measured east and north.
+``AttachedMobility`` places the antenna 2.65 m behind the front bumper and
+1.57 m above the road. GeoNetworking uses the vehicle position.
 
-Dielectric Obstacle Loss and Mixed-Autonomy Traffic
----------------------------------------------------
+Can the radio path cross an obstacle?
+-------------------------------------
 
-All concrete piers, median walls, acrylic acoustic barriers, control hut, trees,
-and dynamic SUMO vehicle bodies are registered in ``SumoPhysicalEnvironment``
-using exact dimensions from :download:`highway_env.xml <../highway_env.xml>` matching the
-OSG meshes in ``images/3d/automotive/``. Because ``SumoPhysicalEnvironment``
-tracks every SUMO vehicle (equipped and unequipped alike), even the four
-background ``legacy_car`` vehicles (``eb_legacy0``, ``eb_legacy1``,
-``wb_legacy0``, ``wb_legacy1``) that carry no OMNeT++ radio still cast dynamic
-metallic RF shadows across neighbor links.
+``DielectricObstacleLoss`` uses the volumes along the direct path to
+compute attenuation. The static volumes come from
+:download:`highway_env.xml <../highway_env.xml>`. Inspect the intersection
+segments below to see where material can affect a link.
 
 .. figure:: media/qtenv-3d-overpass-waves.png
    :align: center
@@ -128,9 +72,6 @@ metallic RF shadows across neighbor links.
 
    Close-up of the concrete overpass (``ViewOverpass`` at ``t ≈ 4.250857 s``)
    with ``MediumOsgVisualizer`` configured for ``signalShape = "both"``.
-
-With ``1.26 mW`` transmit power and ``-85 dBm`` sensitivity, ``DielectricObstacleLoss``
-creates measurable shadowing without breaking V2X connectivity:
 
 .. figure:: media/qtenv-3d-obstacle-rays.png
    :align: center
@@ -140,44 +81,49 @@ creates measurable shadowing without breaking V2X connectivity:
    ``t ≈ 4.250857 s``) drawing crimson line-of-sight penetration segments through
    the concrete median overpass pier and acoustic barriers.
 
-Disabling obstacle loss in ``HighwayNoObstacles`` increases total 16-second CAM
-receptions across the corridor from **4,484** (``HighwayProfile1``) to
-**4,511** (+27 successful decodes). The 27 recovered packets sit directly behind
-overpass piers, median walls, and platoon shadowing: ``eb_platoon1`` (+6),
-``wb_sedan0`` (+6), ``wb_estate1`` (+5), ``eb_tail0`` (+2), ``wb_coupe1`` (+2),
-``eb_platoon2`` (+2), ``eb_tail1`` (+2), ``eb_tail2`` (+1), and ``wb_patrol0``
-(+1).
+At 1.26 mW transmit power and −85 dBm sensitivity, switching off
+obstacle loss in ``HighwayNoObstacles`` increases total receptions of
+Cooperative Awareness Messages (CAMs) from 4,484 to 4,511. The difference
+of 27 combines all obstacles. To attribute a change to a particular
+pier or truck, isolate that object and compare the affected links.
 
-Kinematic CAM Generation across Diverse Traffic Roles
------------------------------------------------------
+Why do some cars report more often?
+-----------------------------------
 
-``CamService`` follows ETSI EN 302 637-2 kinematic triggering rules (checking
-heading deltas ``> 4°``, position displacement ``> 4 m``, and speed deltas
-``> 0.5 m/s`` against bounded generation intervals in ``[100 ms, 1000 ms]``),
-while roadside stations emit stationary CAMs at a fixed ``roadsideInterval = 500 ms``.
+``CamService`` checks for a change in heading above 4°, displacement
+above 4 m or a speed change above 0.5 m/s. The generation interval
+ranges from 100 ms to 1 s. The two fixed roadside stations report every
+500 ms. The delay between creating a report and starting its radio
+transmission can vary, so two successive transmissions can be closer
+together than two motion checks.
 
 .. figure:: media/cam-kinematics.png
    :align: center
-   :alt: Two-panel plot of vehicle speed trajectories and cumulative generated CAM counts over 16 seconds showing faster CAM accumulation on fast mainline cruisers than on merging ramp cars.
+   :alt: Three speed traces above the intervals between consecutive CAM transmission starts. The ramp car has a gap of 800 ms and one motorway car has a gap of only 25 ms.
 
-   SUMO vehicle kinematics and cumulative CAM generation over ``16 s`` in
-   ``HighwayProfile1``. Fast mainline cruisers cross the 4 m displacement rule
-   every ``100–200 ms``, whereas merging ramp vehicles generate CAMs at a lower
-   cadence until accelerating onto the mainline.
+   Match each color across the two panels. A high point in the lower
+   panel means a **longer** wait between reports. For ``ramp0`` the
+   longest gap is 800 ms. For ``eb_platoon0`` it is 300 ms.
 
-Across ``16 s`` (``seed-set = 0``, ``sumoSeed = 42``), the 18 SUMO-managed
-equipped vehicles plus 2 RSUs generate and transmit **1,174** CAMs and log
-**4,484** total CAM receptions (including **227** at ``hazardRsu`` and **315**
-at ``rampRsu``).
+Look closely at ``eb_relay0`` (``vehicle[5]``) just after 4 s.
+``camGenerated`` records two reports at 4.072063 and 4.172063 s,
+100 ms apart. Both are waiting before the first starts transmitting.
+``camTransmitted`` records their starts at 4.177193 and 4.202409 s,
+only **25.216 ms apart**. The first report waited longer than the
+second. The motion check interval stayed at 100 ms.
 
-Multi-Hop Rectangular GeoBroadcast DENM & Closed-Loop SUMO Braking
-------------------------------------------------------------------
+In 16 s, the 18 equipped vehicles and two roadside units send 1,174
+CAMs. One broadcast can reach several stations. The **4,484 receptions**
+sum those deliveries, including 227 at ``hazardRsu`` and 315 at ``rampRsu``.
 
-At ``t = 3.0 s``, ``hazardRsu`` begins broadcasting a hazard DENM targeting an
-upstream **220 m × 30 m** rectangle centered at scene ``(250, -3, 0) m``
-(``48.13507297° N, 11.58535885° E``; ``distanceA = 110 m``, ``distanceB = 15 m``,
-``azimuth = 90°``), repeating every ``250 ms`` for ``2.0 s`` with
-``validity = 8 s`` (expiring at ``t = 11.0 s``).
+Trace one warning to the brakes
+-------------------------------
+
+At 3 s, ``DenmEventSource`` triggers a Decentralized Environmental
+Notification Message (DENM). ``DenmService`` repeats the warning every
+250 ms for 2 s. The event stays valid for 8 s and expires at 11 s.
+The rectangle has half-length 110 m and half-width 15 m, centered at
+(250, −3) m. See :doc:`../../doc/denm` for a shorter forwarding example.
 
 .. figure:: media/qtenv-3d-hazard-gantry.png
    :align: center
@@ -187,64 +133,39 @@ upstream **220 m × 30 m** rectangle centered at scene ``(250, -3, 0) m``
    the emergency breakdown bay while westbound relay traffic forwards DENM
    warnings upstream.
 
-Because ``1.26 mW`` at ``-85 dBm`` sensitivity (~198 m theoretical free-space
-limit, further attenuated by barriers) prevents ``hazardRsu`` at ``x = 505 m``
-from reaching vehicles west of the overpass directly, GeoNetworking routes each
-DENM across multiple westbound and eastbound hops. For repetition
-``geonw.seq_num = 5`` emitted at ``t = 4.250000 s``:
+Follow sequence 5, submitted at 4.250 s. The gantry capture records a
+unicast to ``wb_sedan0`` at 4.250248 s. The sedan forwards toward
+``wb_patrol0``. Inside the rectangle, a station can both deliver the
+warning locally and rebroadcast it to neighbors. The remaining hop limit
+decreases at each forwarding step.
 
-1. **Hop 1** (``t = 4.250104 s``, RHL 10): ``hazardRsu`` (``0a:aa:00:00:00:02``)
-   transmits Contention-Based/greedy unicast to ``vehicle[9]`` (``wb_sedan0``,
-   ``0a:aa:00:00:00:0c``).
-2. **Hop 2** (``t = 4.250415 s``, RHL 9): ``vehicle[9]`` forwards unicast to
-   ``vehicle[8]`` (``wb_patrol0``, ``0a:aa:00:00:00:0b``).
-3. **Hop 3** (``t = 4.250856 s``, RHL 8): ``vehicle[8]``, now inside the target
-   rectangle, delivers the DENM to its local ``denm`` service and rebroadcasts
-   inside the GeoBroadcast area.
-4. **Hop 4** (``t = 4.264486 s``, RHL 7): Eastbound platoon leader ``vehicle[1]``
-   (``eb_platoon0``) receives and rebroadcasts downstream across the westbound
-   lanes and bridge piers.
-5. **Hop 5** (``t = 4.264806 .. 4.265564 s``, RHL 6 → 5): ``vehicle[3]``,
-   ``vehicle[2]``, ``vehicle[4]``, and ``vehicle[10]`` deliver and re-disseminate
-   inside the rectangle. Meanwhile, out-of-area ``vehicle[7]`` (``ramp0``) and
-   ``rampRsu`` drop forwarding with ``FORWARDING_DISABLED``.
-
-Closed-Loop SUMO Adaptation
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Every ``SumoHighwayVehicle`` instantiates the new ``DenmHazardResponseApp``
-(`src/rodas/applications/its/sumo/DenmHazardResponseApp.ned <https://github.com/mgonzalezlopezudc/rodas/blob/main/src/rodas/applications/its/sumo/DenmHazardResponseApp.ned>`__),
-connecting Facilities hazard lifecycle signals to live SUMO vehicle control:
-
-* On receiving an active (non-cancellation) DENM, if ``respondToHazard = true``,
-  the app invokes ``SumoMobility::requestSpeed(warningSpeed)`` (here
-  ``16.67 m/s ≈ 60 km/h``) and emits ``hazardReactionTriggered``.
-* On receiving ``denmExpired`` (or a cancellation DENM, or after an optional
-  ``releaseDelay``), it calls ``SumoMobility::releaseSpeedControl()`` and emits
-  ``hazardReactionCleared``, restoring free-flow SUMO car-following behavior.
+``DenmHazardResponseApp`` listens to ``DenmService``. In the response run
+it asks ``SumoMobility`` for 16.67 m/s (about 60 km/h). Look for
+``hazardReactionTriggered`` between 4.250663 and 4.265054 s. Those times
+mark **requests**. Use ``vehicleSpeed`` to see when SUMO actually slows
+each vehicle. Expiry releases the speed constraint.
 
 .. figure:: media/denm-closed-loop-braking.png
    :align: center
-   :alt: Two-panel comparison showing vehicles decelerating from ~36 m/s to 16.67 m/s upon DENM reception at 4.25 s and re-accelerating after expiration at 11.0 s, versus flat high-speed cruise in the open-loop control.
+   :alt: Six speed requests over 14.4 ms. Speed falls towards 16.67 m/s for vehicles acting on the warning.
 
-   Closed-loop SUMO braking in ``HighwayProfile1`` versus open-loop reception in
-   ``HighwayNoHazardResponse``. In both runs all 6 target-zone vehicles log
-   ``denmReceived = 6``; only ``HighwayProfile1`` triggers **6** SUMO speed
-   adaptations (between ``t = 4.2507 s`` and ``4.2651 s``), holding ``16.67 m/s``
-   until ``t = 11.0 s`` when the DENM expires and SUMO smoothly accelerates back
-   toward ``22.0–29.9 m/s``.
+   The upper panel shows when each vehicle requested a lower speed.
+   The first request comes from ``wb_patrol0`` (``vehicle[8]``).
+   Read the horizontal axis in milliseconds from that request and
+   the labels in seconds from simulation start. The lower panel
+   follows four of those vehicles over seconds.
+   Compare each solid line with its dashed control, then look for
+   acceleration after 11 s.
 
-Metered On-Ramp MAPEM/SPATEM and Infrastructure-to-Vehicle Observation
-----------------------------------------------------------------------
+Which ramp signal does a driver see?
+------------------------------------
 
-At the southwest on-ramp, ``SumoIntersectionStateProvider`` reads live phase
-timing and topology from SUMO (``trafficLightIds = "n_ramp_meter"`` +
-:download:`ramp_intersection.xml <../ramp_intersection.xml>`) and drives ``rampRsu``'s
-``MapemService`` (BTP-B port 2003, ``its.messageId = 5``, 1 Hz) and
-``SpatemService`` (BTP-B port 2004, ``its.messageId = 4``, 10 Hz). On-ramp
-vehicles ``ramp0``, ``ramp1``, and ``ramp2`` instantiate
-``IntersectionObservationApp`` to correlate received V2I SPATEM indications
-against local SUMO signal phase ground truth.
+``SumoIntersectionStateProvider`` combines SUMO's live signal state with
+:download:`the ramp map <../ramp_intersection.xml>`. ``MapemService``
+broadcasts the lane map (MAPEM) once a second on BTP-B port 2003.
+``SpatemService`` broadcasts phase and timing (SPATEM) ten times a second
+on port 2004. ``IntersectionObservationApp`` on each ramp car matches its
+approach to the signal group and records the latest usable phase.
 
 .. figure:: media/qtenv-3d-ramp-meter.png
    :align: center
@@ -256,30 +177,42 @@ against local SUMO signal phase ground truth.
 
 .. figure:: media/ramp-spatem-observation.png
    :align: center
-   :alt: Timeline of SUMO ramp signal phase states and IntersectionObservationApp V2I SPATEM observations for ramp0, ramp1, and ramp2 showing sub-50 ms observation age.
+   :alt: Three ramp vehicles observe the signal at different times. The lower panel shows how old each usable report is, in milliseconds.
 
-   Ground-truth SUMO ramp meter state aligned with ``IntersectionObservationApp``
-   observed movement phases (``-1`` before ramp entry, then cycling through ``3``
-   Stop-And-Remain, ``6`` Protected-Movement-Allowed, and ``8`` Protected-Clearance).
+   Follow ``ramp0`` (``vehicle[7]``) first. Its observer reports red
+   (3), then green (6) at 3.10019 s, yellow (8) at 9.10019 s and
+   red again at 11.10019 s. A phase of −1 means the observer has
+   no usable indication. The curves show what each car learned from
+   received messages. The phases often coincide, so the lines overlap.
 
-Over the 16-second run, ``rampRsu`` transmits **16 MAPEMs** and **160 SPATEMs**,
-yielding **72** total MAPEM and **694** total SPATEM vehicle receptions with
-``movementObservationAge <= 50 ms`` throughout the active on-ramp window.
+Use ``movementObservationAge`` to check how old the information was
+when the observer reported it. The oldest usable sample for ``ramp0``
+was 50.568 ms old. For ``ramp1`` and ``ramp2`` the maximum was about
+25.424 ms. The signal program can change before a car learns of it.
 
-Access Profiles, Mixed-Mode Interop, Obstacles, and Embedded Backend Parity
----------------------------------------------------------------------------
+The ramp unit sends 16 maps and 160 phase messages. The vehicles
+receive 72 and 694 copies respectively. As with CAMs, one broadcast
+can contribute a reception at several vehicles.
 
-Four profile and backend configurations isolate IEEE 802.11p vs. IEEE 802.11bd
-NGV behavior, obstacle sensitivity, and simulator coupling fidelity:
+Compare the radio profiles and SUMO backends
+--------------------------------------------
+
+The table gives totals over 16 s for run 0, OMNeT++ seed set 0 and SUMO
+seed 42. Each row counts CAMs generated and transmitted, all CAM
+receptions, the subset at roadside units, accepted warnings, speed
+requests and received map and phase messages.
 
 .. figure:: media/profiles-and-obstacles.png
    :align: center
-   :alt: Grouped bar chart comparing CAM transmissions, CAM receptions, RSU CAM receipts, and DENM reactions across Profile 1, Profile 2, Mixed NON_NGV_10, Mixed NGV Control, No Obstacles, and Embedded libsumo configurations.
+   :alt: Roadside reception falls to zero for native NGV car transmissions in the mixed network. Disabling obstacle loss increases the number of decoded reports at nine cars.
 
-   Aggregate 16-second scalar comparison across access profiles, mixed-mode
-   fallback, free-space obstacle control, and embedded ``libsumo`` execution.
+   The left panel compares five radio configurations. The shorter bars
+   count the roadside share of all receptions. The right panel shows
+   which vehicles gained receptions when obstacle loss was disabled.
+   The table also includes the two controls for vehicle response and
+   the SUMO backend.
 
-.. list-table:: Quantitative 16-second results across core highway configurations
+.. list-table:: Messages and speed requests in 16 seconds
    :header-rows: 1
    :widths: 24 12 12 12 12 12 16
 
@@ -319,19 +252,19 @@ NGV behavior, obstacle sensitivity, and simulator coupling fidelity:
      - 6
      - 72 / 693
    * - ``HighwayNoHazardResponse``
-     - 1,174
-     - 4,484
-     - 542
+     - 1,182
+     - 4,159
+     - 579
      - 6
      - **0**
-     - 72 / 694
+     - 69 / 682
    * - ``HighwayNoObstacles``
      - 1,174
      - **4,511**
      - 542
      - 6
      - 6
-     - 72 / 694
+     - 71 / 694
    * - ``HighwayEmbedded`` (libsumo)
      - 1,174
      - 4,484
@@ -340,49 +273,73 @@ NGV behavior, obstacle sensitivity, and simulator coupling fidelity:
      - 6
      - 72 / 694
 
-Notice three decisive outcomes:
+Compare ``HighwayMixed`` with ``HighwayMixedNgvControl``. The older
+profile 1 roadside radios receive 542 position reports when profile 2
+cars use the compatible ``NON_NGV_10`` format. They receive zero when
+the cars send native next-generation vehicular (NGV) frames. The newer
+radios can still receive the older roadside warning.
 
-* **Full backwards-compatible interoperability**: ``HighwayMixed`` pairs Profile 1
-  RSUs with Profile 2 vehicles using ``legacyGeoNetworking = true``
-  (``NON_NGV_10`` modulation fallback) and recovers all **542** RSU CAM receipts
-  (227 at ``hazardRsu``, 315 at ``rampRsu``). Turning off fallback in
-  ``HighwayMixedNgvControl`` drops RSU CAM receipts to **0** because legacy
-  Profile 1 radios cannot decode native IEEE 802.11bd NGV frames.
-* **Bit-for-bit TraCI vs. Embedded equivalence**: ``HighwayEmbedded`` runs
-  the identical scenario inside the host process via ``libsumocpp`` and produces
-  the exact same scalar totals (**1,174 / 4,484 / 542 / 6 / 6 / 72 / 694**) as
-  socket-based ``HighwayProfile1``.
+``HighwayEmbedded`` runs SUMO in the same process. Its totals match
+``HighwayProfile1``, which connects to SUMO over TraCI. Equal totals
+alone cannot establish identical event timing.
 
-Channel Congestion, DCC Gatekeeping, and CAM Feedback
------------------------------------------------------
+Should the sender generate fewer reports?
+-----------------------------------------
 
-Starting at ``t = 4.0 s``, ``backgroundLoad`` (stationed at ``(250, -22, 2) m``
-with ``5 mW`` TX power) injects 1,200-byte frames every ``1.5 ms``, driving local
-CBR measured at ``eb_platoon0`` up to a peak around **90.2%**, well above the
-**62%** congestion feedback threshold.
+At 4 s, ``backgroundLoad`` starts offering 5,000 packets of 1,200 bytes
+at 1.5 ms intervals. Compare the fraction of time the channel is busy
+(CBR) with the gap between CAM generation and transmission. Decentralized
+congestion control (DCC) can delay a packet at the interface. Feedback
+also lets the application change how often it creates one.
 
 .. figure:: media/congestion-dcc-feedback.png
    :align: center
-   :alt: Channel Busy Ratio time series and grouped CAM load comparison showing CAM feedback reducing generated CAMs by 40.5% under heavy channel saturation.
+   :alt: Channel occupancy at one vehicle and total reports generated and transmitted with three congestion policies.
 
-   Access-layer CBR trajectory (``eb_platoon0``) and 16-second CAM load comparison
-   between ``HighwayCongestionDccOff``, ``HighwayCongestionDccOn``, and
-   ``HighwayCongestionCamFeedback``.
+   The left panel follows ``eb_platoon0``. The bars on the right count
+   reports across all stations. Observe the gap within each pair of bars.
 
-* With **DCC only** (``HighwayCongestionDccOn``), ``CamService`` keeps
-  triggering kinetically (**1,562** CAMs generated), while DCC rate gating
-  admits only **1,186** transmissions (**3,389** total CAM receptions).
-* With **DCC + Facilities CAM Feedback** (``HighwayCongestionCamFeedback``),
-  ``CamService`` scales back its own generation interval when effective CBR
-  exceeds the threshold, cutting generated CAMs by **40.5%** to **929** and
-  transmissions by **22.3%** to **921** (**2,657** total CAM receptions),
-  preventing redundant queue buildup before packets ever reach the MAC.
+.. list-table:: CAM counts across all stations over 16 s
+   :header-rows: 1
+
+   * - Configuration
+     - Generated
+     - Transmitted
+     - Receptions
+   * - ``HighwayCongestionDccOff``
+     - 1,180
+     - 1,169
+     - 3,324
+   * - ``HighwayCongestionDccOn``
+     - 1,571
+     - 1,193
+     - 3,346
+   * - ``HighwayCongestionCamFeedback``
+     - 930
+     - 917
+     - 2,610
+
+The busy ratio at ``eb_platoon0`` stays near 89% from the sample at
+4.1 s through 6.3 s in all three runs. The vehicle moves along the
+road while the interfering transmitter stays at x = 250 m. A low
+reading later in the trip describes the channel at that car. The
+source continues offering packets until about 11.5 s.
+
+Check ``backgroundLoad.endpoint`` separately. In
+``HighwayCongestionDccOff``, it submits 5,000 packets and transmits
+3,969. The MAC records 1,031 expired packets. Disabling DCC still
+leaves the 100 ms queue lifetime in place.
+
+With vehicle DCC alone, 378 generated reports never transmit within the run.
+With application feedback the gap falls to 13, and fewer reports reach
+receivers overall. To judge how well vehicles can track one another,
+also measure the age of the last report at each receiver.
 
 Reproducing the Showcase
 ------------------------
 
-Run interactive 3D visual presets or execute the full 16-second verification matrix
-from ``showcases/wireless/itsg5/highway``:
+Start at the repository root. The camera presets require Qtenv. Use the
+loop for numerical results. The road inputs are already built.
 
 .. code-block:: sh
 
@@ -405,26 +362,26 @@ from ``showcases/wireless/itsg5/highway``:
    # Regenerate Matplotlib figures (inside the OMNeT++ Python environment)
    python3 plot_highway.py
 
-   # Optional: rebuild SUMO network or procedural 3D OSG assets
+   # Optional: rebuild the SUMO road network
    netconvert --node-files highway.nod.xml --edge-files highway.edg.xml \
        --connection-files highway.con.xml --tllogic-files highway.tll.xml \
        --offset.disable-normalization true --no-turnarounds true \
        --write-metadata false --output-file highway.net.xml
 
-To inspect the PCAPNG traces recorded by ``hazardRsu`` and ``rampRsu`` in
-``HighwayProfile1`` (note ``frame.time_relative`` is measured relative to each
-capture's first frame near ``t = 0.1 s``):
+Inspect the PCAPNG traces from ``hazardRsu`` and ``rampRsu`` in
+``HighwayProfile1``. The ``frame.time_epoch`` field gives the capture
+time in simulation seconds.
 
 .. code-block:: sh
 
-   # Inspect the DENM seq_num=5 emission from hazardRsu (simtime t = 4.250104 s)
+   # Inspect the DENM seq_num=5 emission from hazardRsu (simtime t = 4.250248 s)
    tshark -n -r results/HighwayProfile1-hazard.pcapng \
        -Y 'geonw.ch.htype == 0x41 && geonw.seq_num == 5' \
-       -T fields -e frame.time_relative -e wlan.sa -e wlan.da \
+       -T fields -e frame.time_epoch -e wlan.sa -e wlan.da \
        -e geonw.bh.rhl -e geonw.seq_num -e btpb.dstport -e its.messageId
 
    # Inspect MAPEM (port 2003, msgId 5) and SPATEM (port 2004, msgId 4) on rampRsu
    tshark -n -r results/HighwayProfile1-ramp.pcapng \
        -Y 'btpb.dstport == 2003 || btpb.dstport == 2004' \
-       -T fields -e frame.time_relative -e wlan.sa -e wlan.da \
+       -T fields -e frame.time_epoch -e wlan.sa -e wlan.da \
        -e btpb.dstport -e geonw.ch.htype -e its.messageId | head -n 12

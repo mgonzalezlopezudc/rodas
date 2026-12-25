@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">The controller takes sample 41 at slot start, before a write of 42 and the first transmitted bit</title>
+  <defs>
+    <image id="controller" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/controller_vl.png"/>
+    <marker id="arrow4089bc" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#4089bc"/></marker>
+    <marker id="arrow087769" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#087769"/></marker>
+    <linearGradient id="rim" x2=".8" y2="1">
+      <stop stop-color="#effaff"/><stop offset=".3" stop-color="#8ba8bf"/><stop offset=".65" stop-color="#4f6880"/><stop offset="1" stop-color="#b3c9dc"/>
+    </linearGradient>
+    <g id="clock">
+      <circle cy="2" r="44" fill="#496580"/>
+      <circle r="44" fill="url(#rim)" stroke="#566d84" stroke-width="1.6"/>
+      <circle r="37" fill="#fbfdff" stroke="#485e72" stroke-width="2"/>
+      <circle r="31" fill="none" stroke="#677f98" stroke-width="5" stroke-dasharray="2.4 13.83"/>
+      <path d="M0-22V0l17 10" fill="none" stroke="#374e67" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M-5 5L18-18" stroke="#e68928" stroke-width="2.6"/>
+      <circle r="4.5" fill="#d9671c"/>
+    </g>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#fafcfe"/>
+  <rect x="16" y="16" width="215" height="268" rx="14" fill="#e4f1ff"/>
+  <rect x="244" y="16" width="640" height="268" rx="14" fill="#e5f6ef"/>
+  <text x="120" y="63" fill="#235aab" font-size="24" font-weight="bold">Buffer</text>
+  <text x="350" y="63" fill="#087769" font-size="24" font-weight="bold">Slot start</text>
+  <text x="766" y="63" fill="#087769" font-size="24" font-weight="bold">First bit</text>
+  <use href="#controller" transform="translate(111 152) scale(1.19)"/>
+  <rect x="121.5" y="165" width="63" height="44" rx="7" fill="#ffffff" stroke="#6aa1d9" stroke-width="1.5"/>
+  <text x="153" y="196" fill="#235aab" font-size="25" font-weight="bold">41</text>
+  <path d="M193 149H299" stroke="#4089bc" stroke-width="3.2" stroke-linecap="round" fill="none" marker-end="url(#arrow4089bc)"/>
+  <path d="M350 78v154M766 78v154" stroke="#75b7aa" stroke-width="2.3" stroke-linecap="round" fill="none" stroke-dasharray="5 7"/>
+  <rect x="311" y="120" width="78" height="58" rx="7" fill="#fff" stroke="#72bca7" stroke-width="1.5"/>
+  <text x="350" y="158" fill="#087769" font-size="25" font-weight="bold">41</text>
+  <path d="M401 149H699" stroke="#087769" stroke-width="3.8" stroke-linecap="round" fill="none" marker-end="url(#arrow087769)"/>
+  <rect x="711" y="120" width="110" height="58" rx="7" fill="#bcebd7" stroke="#49a187" stroke-width="1.5"/>
+  <text x="766" y="158" fill="#087769" font-size="25" font-weight="bold">41</text>
+  <path d="M793 120v58m9-58v58" stroke="#087769" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <text x="350" y="259" fill="#087769" font-size="23" font-weight="bold">Selected</text>
+  <text x="766" y="259" fill="#087769" font-size="23" font-weight="bold">On the wire</text>
+  <text x="554" y="63" fill="#a54c13" font-size="24" font-weight="bold">New write</text>
+  <rect x="520" y="83" width="68" height="44" rx="7" fill="#fff4df" stroke="#eeaf70" stroke-width="1.5"/>
+  <text x="554" y="114" fill="#a54c13" font-size="25" font-weight="bold">42</text>
+  <path d="M554 132v53" stroke="#cc8142" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+  <use href="#clock" transform="translate(554 201) scale(0.57)"/>
+  <text x="554" y="259" fill="#a54c13" font-size="23" font-weight="bold">Waits</text>
+</svg>

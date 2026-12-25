@@ -7,13 +7,15 @@ package rodas.applications.its;
 import inet.common.SimpleModule;
 
 //
-// Generates a fixed broadcast offered load over an ITS-G5 interface and records delivery.
+// Replays a fixed stream of broadcasts directly above ~ItsG5Interface. Use this
+// endpoint to examine channel access and congestion control without
+// GeoNetworking or BTP headers.
 //
-// Designed for MAC and DCC benchmarking directly above ~ItsG5Interface without
-// GeoNetworking or BTP overhead. Emits `packetCount` fixed-size broadcast packets
-// tagged with EDCA user priorities mapped from `trafficClass` (0..3 -> UP 7, 5, 3, 1),
-// monitors radio transmissions and DCC deferrals, and records `submitted`,
-// `transmitted`, `received`, `deferred`, `airtime`, and `meanDeliveryDelay` scalars.
+// The application submits `packetCount` packets of fixed size. Traffic classes
+// 0, 1, 2 and 3 select user priorities 7, 5, 3 and 1 respectively. Compare
+// `submitted`, `transmitted` and `received` before interpreting
+// `meanDeliveryDelay`. The `deferred` and `airtime` results describe access
+// delays and time on the channel.
 //
 // @see ~ItsG5Interface, ~ItsG5Dcc
 //

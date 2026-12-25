@@ -9,8 +9,10 @@ can be read independently of the communication schedule.
 Setup
 -----
 
-Only ECU 0 starts with its bus drivers awake. Its host selects the wakeup
-channel and issues ``WAKEUP``. The controller listens and then transmits
+A bus driver is the circuit that sends and receives signals on a channel.
+Only ECU 0 starts with its drivers awake. Its ``FlexRayDemoApp`` selects a
+channel and issues ``WAKEUP``. ``FlexRayController`` listens for activity
+and then instructs ``FlexRayPhy`` to transmit
 14 symbols, each with a nominal 6 µs active phase and 18 µs idle phase.
 The sleeping peers report remote wakeup after qualifying the pattern. Their
 hosts enable the corresponding drivers. In the mixed cluster, ECU 0 waits
@@ -38,10 +40,12 @@ for completion on B, reconfigures its controller, then requests wakeup on A.
 Results
 -------
 
-The passive bus delivers the pattern immediately subject to propagation.
-A sleeping star first qualifies an incoming pattern and waits its configured
+Measure from pattern start to **peer wakeup**. The initiating node stays
+busy sending the pattern even after its peers wake. On the bus, each peer
+can listen as soon as the signal arrives. A sleeping ``FlexRayActiveStar``
+must first recognize the pattern and wait its configured
 70 µs reaction time. It then forwards the remaining symbols, allowing the
-downstream drivers to qualify a pattern of their own. In this setup, the
+downstream drivers to recognize the pattern. In this setup, the
 star adds about 120 µs to ECU 1's remote wakeup time. The initiating
 controller finishes sending at the same time in the two single-channel runs.
 
@@ -94,8 +98,8 @@ Run from ``showcases/flexray/wakeup``.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -c PassiveWakeup -r 0
-   rodas --debug -u Cmdenv -c StarWakeup -r 0
-   rodas --debug -u Cmdenv -c SequentialWakeup -r 0
+   rodas --release -u Cmdenv -c PassiveWakeup -r 0
+   rodas --release -u Cmdenv -c StarWakeup -r 0
+   rodas --release -u Cmdenv -c SequentialWakeup -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.

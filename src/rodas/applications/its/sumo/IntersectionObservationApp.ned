@@ -7,22 +7,24 @@ package rodas.applications.its.sumo;
 import inet.common.SimpleModule;
 
 //
-// Vehicle-side observer correlating received MAPEM topologies and SPATEM states.
+// Looks up the traffic signal that controls a vehicle's intended movement.
 //
-// Subscribes to `mapemReceived` on ~MapemService and `spatemReceived` on
-// ~SpatemService for `sourceStationId`, matches the configured `ingressLane` to
-// `egressLane` connection to its controlling signal group, verifies geometry
-// revision consistency and `maxSpatemAge` freshness, and emits the movement's
-// phase, minimum end-time bound, and observation age signals (and `-1` when
-// unavailable or stale).
-// Optional speed advice caps the SUMO vehicle speed during a known red phase
-// so that constant-speed arrival is no earlier than the phase's minimum end.
-// This bound does not predict when green starts or guarantee a green passage.
-// Advice is withdrawn when the matching approach or fresh timing is unavailable.
-// Set `observeVehicleLanes` on the SUMO manager to enable approach sampling.
-// For a matched ideal-information control, `perfectTiming` uses SUMO's current
-// signal state and next switch directly. Both cases leave SUMO's own speed
-// and car-following constraints in place.
+// For `sourceStationId`, the receiver uses `mapemReceived` from ~MapemService
+// to find the connection from `ingressLane` to `egressLane`. It looks up that
+// signal group in `spatemReceived` from ~SpatemService. The map revisions must
+// agree and the timing report must be no older than `maxSpatemAge`. Check the
+// phase, earliest end time and age signals. A value of -1 indicates unavailable
+// or stale information.
+//
+// With speed advice enabled, a red signal can limit the speed so that at
+// constant speed the vehicle would reach the line no earlier than the minimum
+// end of red. Green may start later. The advice ends if the approach no longer
+// matches or timing becomes stale. Enable `observeVehicleLanes` on the SUMO
+// manager.
+//
+// For comparison, `perfectTiming` reads the signal state and next switch
+// directly from SUMO. SUMO still applies its own speed and car-following rules
+// in both cases.
 //
 // @see ~MapemService, ~SpatemService, ~SumoIntersectionStateProvider
 //

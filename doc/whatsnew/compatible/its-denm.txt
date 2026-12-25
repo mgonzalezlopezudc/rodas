@@ -1,3 +1,3 @@
 Stationary-vehicle event dissemination
 
-The ITS DENM service disseminates stationary-vehicle events over circular GeoBroadcast and models event updates, repetition, cancellation, and expiry.
+A station can warn others about a stationary vehicle by sending a Decentralized Environmental Notification Message (DENM) to a circular area. The service tracks the event across repetitions, updates, cancellation and expiry.

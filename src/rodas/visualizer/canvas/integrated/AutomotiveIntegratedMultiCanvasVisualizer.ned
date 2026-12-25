@@ -7,6 +7,13 @@ import rodas.visualizer.contract.IPacketExchangeVisualizer;
 import rodas.visualizer.contract.IAutomotiveBusVisualizer;
 import rodas.visualizer.contract.IAutomotiveEventChainVisualizer;
 
+//
+// Combines several automotive displays on the INET canvas. For example,
+// set `numAutomotiveBusVisualizers` to two and select a different bus
+// and module filter on each instance to follow a gateway transfer.
+//
+// @see ~AutomotiveIntegratedCanvasVisualizer, ~AutomotiveBusCanvasVisualizer
+//
 module AutomotiveIntegratedMultiCanvasVisualizer extends IntegratedMultiCanvasVisualizer
 {
     parameters:

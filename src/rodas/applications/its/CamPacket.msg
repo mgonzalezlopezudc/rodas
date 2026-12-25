@@ -15,11 +15,13 @@ void doParsimUnpacking(omnetpp::cCommBuffer *buffer, Cam& cam);
 namespace inet::its;
 
 //
-// ETSI TS 103 900 Release 2 Cooperative Awareness Message (CAM) PDU chunk.
+// A Cooperative Awareness Message (CAM) reports the sending station's position
+// and motion. Compare `stationId` and `generationDeltaTime` to follow reports
+// from one station. The time field wraps every 65.536 seconds.
 //
-// Wraps a UPER-serializable `inet::its::Cam` payload for ~CamService over
-// BTP-B (port 2001) and exposes read-only descriptor fields reflecting the
-// encoded CAM values.
+// The read-only fields expose the contents of `inet::its::Cam`. ~CamService
+// sends the encoded message on BTP-B port 2001 using unaligned Packed Encoding
+// Rules (UPER), per ETSI TS 103 900 Release 2.
 //
 // @see ~CamService, ~CamTransmissionTag, ~ReferencePosition
 //

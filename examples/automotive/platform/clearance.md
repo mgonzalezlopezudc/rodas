@@ -2,12 +2,20 @@
 
 **A single 10 ms traffic update changed the outcome in six of 12
 matched layout comparisons.** In those six, the domain layout made
-contact while the distributed and zonal layouts stopped short. The
-comparison deliberately samples narrow margins at one incident phase.
-It cannot establish a general ranking of vehicle architectures.
+contact while the distributed and zonal layouts stopped short.
+Each comparison uses the [same three command paths](README.md#starting-point-and-scope)
+with identical road conditions. The study deliberately puts the cars
+close to the point of contact. The counts apply to these narrow gaps
+and this warning time.
 
-At 12 m/s with a 3.05 m gap and an 8 m/s² middle-car stop, distributed
-and zonal control applied the command at 809.488 and 809.507 ms. Both
+Watch the gap between the rear car's front bumper and the middle car's
+back bumper. SUMO reports contact if the two vehicles overlap. Compare
+the time when the actuator gets the command with the first update that
+can use it.
+
+At 12 m/s, the cars started 3.05 m apart and the middle car braked
+at 8 m/s². Distributed and zonal control applied the command at
+809.488 and 809.507 ms. Both
 made the 810 ms SUMO update and stopped with 5 cm remaining. Domain
 control applied the command at 812.146 ms via FlexRay. Its first lower
 speed appeared at 830 instead of 820 ms. One extra step at 12 m/s
@@ -31,7 +39,8 @@ With 20 ms of added service the rear travels an extra 24 cm at 12 m/s
 and 36 cm at 18 m/s before slowing. That explains why the third column,
 35 cm above the reference gap, changes outcome between speeds. In the
 eight equal-braking controls no contact occurred, including with outage.
-These counts describe selected simulation inputs, not probabilities.
+These counts describe selected inputs. They cannot establish how
+often contact would occur in traffic.
 
 ## Architecture comparison
 
@@ -65,7 +74,7 @@ All four additional contacts would have been missed at 4 s. Both
 remaining cars stopped with only 1 mm clearance under this zero-minimum-gap
 model. These are sampled gaps, not estimates of a safe threshold.
 
-## Research question
+## How the gap changes the comparison
 
 This follow-up to the [braking study](braking.md) tests whether a warning
 can make the difference between stopping short and overlapping the car
@@ -139,14 +148,19 @@ and requested braking are all 6 m/s². These choices allow a late warning
 to have consequences even with car following enabled. They do not model
 typical drivers or provide real-world safe distances.
 
-SUMO uses a zero minimum-gap collision threshold and continues with a
-warning after contact. Post-contact motion has no impact dynamics.
+SUMO flags an overlap and continues the simulation. It does not
+model the forces of impact.
 Report only first contact and avoid inferring damage from continued motion.
 
 ## Verification and reproduction
 
-Across the [144 main runs](clearance.csv), all 66 trials with a SUMO
-collision also showed negative bumper clearance in the trajectory.
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced both tables and the plot byte for byte. SUMO recorded
+contact in 66 of the [144 main runs](clearance.csv) and 30 of the
+[36 longer runs](extended.csv).
+
+In the main study, all 66 trials with a SUMO collision also showed
+negative bumper clearance in the trajectory.
 The other 78 had neither. In 60 contact trials both records first showed
 contact on the same step. In six trials the trajectory showed up to 1 mm
 of overlap one step earlier. For example, at 18 m/s, 8 m/s² middle
@@ -170,6 +184,7 @@ SUMO 1.25.0, OMNeT++ seed set 0 and SUMO seed 42. From the repository root
 ```sh
 cd examples/automotive/platform
 python3 clearance.py --jobs 6 --results results/clearance
+python3 experiments.py compare clearance results/clearance
 ```
 
 Choose a new results directory for each run. Allow about 300 MB.
@@ -177,6 +192,6 @@ The [runner](clearance.py) generates the routes and configurations,
 checks the logs, scalar files, collision records and trajectories, then
 writes both tables and the plot. Directory numbers are zero-based row
 indices in each table, under `extended/` for the longer runs. Add
-`--reuse` to reanalyze a complete campaign. Verification included
-mismatched settings and a copy with the collision record removed.
-The analysis rejected both types of invalid input.
+`--reuse` to the `clearance.py` command to reanalyze a complete campaign.
+During development the analysis rejected both mismatched settings
+and a copy with the collision record removed.

@@ -4,9 +4,9 @@
 
 ## 11. Identify why yielding can delay both vehicles
 
-**Study a failed offer, then test a rule for withdrawing it.** The broad claim
-that cooperation sometimes makes merging worse already has empirical
-motivation and direct simulation precedents. The useful question is whether
+**Why might a car on an entrance ramp stop even when a car on the
+main road slows to make room?** In RODAS the car on the main road has
+priority. The ramp car can keep yielding while the other car waits. The useful question is whether
 a mainline vehicle can predict when its offer will go unused from the
 messages it actually receives.
 
@@ -35,9 +35,9 @@ messages it actually receives.
   loss sweep alone would add little. Both approaches use richer coordination
   or communication models than the one-way estimate below.
 
-### What the INET case actually shows
+### What the RODAS runs show
 
-![Approach speeds, speed requests and crossing instants for the three existing merge runs](../merge/merge.png)
+![Approach speeds and crossing times for three merge runs](../merge/merge.png)
 
 *Figure 1. Existing [two-car runs](../merge/) with identical starting conditions,
 OMNeT++ seed set 0 and SUMO seed 42. A vertical line marks the first sample
@@ -49,9 +49,10 @@ at or beyond the shared lane. The requested gap is a control input.*
 | 4 s | 15.6 s | 18.4 s | +6.0 / +7.1 s | Mainline |
 | 8 s | 16.0 s | 11.3 s | +6.4 / 0 s | Ramp |
 
-The 8 s offer changes order without advancing the ramp vehicle. The mainline
-car pays 6.4 s. The 4 s offer costs the pair 13.1 extra vehicle-seconds before
-the merge. The ramp car stops. Neither observation establishes an improvement
+The 8 s setting changed the crossing order. It delayed the mainline
+car by 6.4 s and gave the ramp car no time saving. With the 4 s setting,
+the two cars took a combined 13.1 s longer to reach the merge. The ramp
+car stopped. Neither observation establishes an improvement
 in throughput. The topology has a priority junction with one merge point,
 whereas the empirical freeway studies allow drivers to choose a merge location.
 
@@ -63,14 +64,15 @@ flowchart TD
     D -->|Yes| E["Ramp crosses first"]
     D -->|Still yields| F["Ramp slows and estimated arrival moves later"]
     F -->|Fresh moving report| B
-    F -->|Stopped or stale report| G["Withdraw cap and log the cause"]
+    F -->|Stopped or stale report| G["Withdraw speed cap"]
     G --> H["Mainline may cross first"]
 ```
 
-*Figure 2. A plausible feedback loop from the [current controller](../../../src/rodas/applications/its/sumo/CooperativeMergeApp.cc).
-This logic does not establish which condition caused a particular withdrawal.
-A Cooperative Awareness Message (CAM) reports motion, without a commitment
-to cross.*
+*Figure 2. The [controller](../../../src/rodas/applications/its/sumo/CooperativeMergeApp.cc)
+uses a Cooperative Awareness Message (CAM) as a motion report. In the 4 s
+run, the ramp car stopped at 10.1 s. The mainline car withdrew its speed
+cap when it received the zero-speed CAM at 10.186 s. This identifies the
+withdrawal trigger. It leaves open why the ramp car stopped.*
 
 ### What would distinguish a communications problem from a junction problem?
 
@@ -79,7 +81,7 @@ to cross.*
    Record the predicted arrival, actual order, reason for withdrawal and
    applicable priority rule. If the delay survives both controls, stale
    CAMs are insufficient to explain it.
-2. **Change the decision contract.** Compare no offer, the fixed rule, a
+2. **Change how the cars agree to merge.** Compare no offer, the fixed rule, a
    rule that withdraws when projected acceptance becomes unlikely, and an
    explicitly acknowledged offer with a timeout. Match the available
    deceleration. Count extra messages and keep each policy's traffic visible

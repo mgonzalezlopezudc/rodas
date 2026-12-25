@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">Follow a queued CAN frame through arbitration to the receiving filter</title>
+  <defs>
+    <image id="ecu" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/ecu_vl.png"/>
+    <image id="controller" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/controller_vl.png"/>
+    <image id="monitor" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/monitor_vl.png"/>
+    <marker id="arrow5c78a7" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#5c78a7"/></marker>
+    <marker id="arrow389e88" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#389e88"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#fafbfd"/>
+  <rect x="16" y="16" width="243" height="268" rx="14" fill="#e5f1ff"/>
+  <rect x="283" y="16" width="334" height="268" rx="14" fill="#efebfd"/>
+  <rect x="641" y="16" width="243" height="268" rx="14" fill="#e1f7ef"/>
+  <text x="137" y="63" fill="#235aab" font-size="25" font-weight="bold">Queue</text>
+  <text x="450" y="63" fill="#7049ab" font-size="25" font-weight="bold">Arbitration</text>
+  <text x="762" y="63" fill="#087769" font-size="25" font-weight="bold">Filter</text>
+  <use href="#ecu" transform="translate(137 133) scale(1.09)"/>
+  <use href="#controller" transform="translate(450 133) scale(1.03)"/>
+  <use href="#monitor" transform="translate(762 132) scale(0.95)"/>
+  <path d="M214 146H370" stroke="#5c78a7" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow5c78a7)"/>
+  <path d="M528 146H678" stroke="#389e88" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow389e88)"/>
+  <rect x="80" y="192" width="114" height="46" rx="9" fill="#ffffff" stroke="#a1c2e9" stroke-width="1.5"/>
+  <text x="137" y="223" fill="#235aab" font-size="22" font-weight="bold">0x080</text>
+  <rect x="329" y="192" width="114" height="46" rx="9" fill="#ffffff" stroke="#78c7ad" stroke-width="1.5"/>
+  <text x="386" y="223" fill="#087769" font-size="22" font-weight="bold">0x080</text>
+  <rect x="706" y="192" width="114" height="46" rx="9" fill="#ffffff" stroke="#78c7ad" stroke-width="1.5"/>
+  <text x="763" y="223" fill="#087769" font-size="22" font-weight="bold">0x080</text>
+  <rect x="463" y="192" width="115" height="46" rx="9" fill="#fff3e8" stroke="#e7b990" stroke-width="1.5"/>
+  <text x="520" y="223" fill="#a54c13" font-size="22" font-weight="bold">0x100</text>
+  <text x="386" y="267" fill="#087769" font-size="20" font-weight="bold">Wins</text>
+  <text x="520" y="267" fill="#a54c13" font-size="20" font-weight="bold">Waits</text>
+</svg>

@@ -9,18 +9,22 @@ package rodas.physicallayer.wired.can;
 import inet.common.SimpleModule;
 
 //
-// CAN physical-layer transceiver bridging ~CanMac and ~CanBus.
+// Converts between ~CanMac requests and signals on the shared ~CanBus.
 //
-// Computes on-wire CAN bitstreams and bit-stuffed frame durations using
-// `nominalBitrate`, `fdDataBitrate`, `xlDataBitrate`, and `stuffingMode`.
-// Models physical `transceiverLoopDelay`, sample-aligned BRS/CRC-delimiter
-// rate switching (`sampleAlignedBrs`), and Transmitter Delay Compensation
-// (`enableTransmitterDelayCompensation`, `fdSspOffset`, `xlSspOffset`), and can
-// advertise ISO 11898-1:2024 bit-timing configuration (`timeQuanta`, `propSeg`,
-// `phaseSeg1`, `phaseSeg2`, `sjw`, `oscillatorTolerance`) to ~CanBus when
-// `enableBitTimingCheck` is enabled. Also supports deterministic and stochastic
-// fault and overload-frame injection (`frameErrorRate`, `faultModel`,
-// `errorFrameSchedule`, `rxErrorFrameSchedule`, `overloadFrameSchedule`).
+// The transceiver builds the bit stream and computes how long the frame
+// occupies the bus. `stuffingMode` controls how it accounts for inserted bits.
+// `nominalBitrate` applies during arbitration. CAN FD and CAN XL can use
+// separate data rates (`fdDataBitrate` and `xlDataBitrate`).
+//
+// Use `sampleAlignedBrs` to place CAN FD rate changes at the sample points.
+// Model the local delay with `transceiverLoopDelay`. Transmitter delay
+// compensation uses `fdSspOffset` or `xlSspOffset` to position a second sample.
+// With `enableBitTimingCheck` the bus also receives the bit segments,
+// resynchronization limit and oscillator tolerance.
+//
+// For a reproducible fault, select a frame with `errorFrameSchedule`,
+// `rxErrorFrameSchedule` or `overloadFrameSchedule`. Use `frameErrorRate` or
+// `faultModel` for random errors.
 //
 // @see ~ICanPhy, ~CanMac, ~CanBus, ~CanSignal
 //

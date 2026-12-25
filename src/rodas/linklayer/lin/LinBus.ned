@@ -7,11 +7,16 @@ package rodas.linklayer.lin;
 import inet.common.SimpleModule;
 
 //
-// Single-master LIN bus with cyclic schedules. Without a schedule XML
-// document it uses frameIds and dataLengths with equal slot durations.
-// Connect each port directly to a ~LinNode. The bus owns wire timing. It
-// delivers each header to every node and broadcasts the completed frame
-// after its response bytes have occupied the wire.
+// Polls the nodes on a Local Interconnect Network (LIN) and controls timing on
+// the shared wire.
+//
+// Connect each port directly to a ~LinNode. Every node sees the header. The
+// selected publisher supplies the data and checksum. The bus delivers a valid
+// frame after the response bytes have occupied the wire.
+//
+// For a simple repeating schedule use `frameIds` and `dataLengths` with equal
+// slot durations. Supply an XML schedule to choose the individual slots and
+// their durations.
 //
 simple LinBus extends SimpleModule
 {

@@ -3,288 +3,147 @@
 Cooperative Driving Applications and Connected Vehicle Studies
 ==============================================================
 
-Over the preceding chapters, we built an entire connected-vehicle engineering
-stack from the ground up:
-
-- **Inside the vehicle**: 1-wire body clusters (:doc:`ch-lin`), priority-driven
-  CAN/FD/XL and ISO-TP diagnostics (:doc:`ch-can`), fault-tolerant dual-channel
-  FlexRay (:doc:`ch-flexray`), switchless 10BASE-T1S edge Ethernet
-  (:doc:`ch-10base-t1s`), gigabit deterministic TSN backbones
-  (:doc:`ch-automotive-ethernet`, :doc:`ch-tsn`), dynamic SOME/IP middleware
-  (:doc:`ch-someip`), and cross-bus gateways plus fixed-priority real-time ECU
-  schedulers (:doc:`ch-automotive-platform`).
-- **Outside the vehicle**: 5.9 GHz ETSI ITS-G5 wireless networking with
-  three-layer DCC and geographic routing (:doc:`ch-its-g5`), coupled
-  bidirectionally to microscopic road traffic, traffic lights, pedestrians, and
-  3D metallic vehicle obstructions in Eclipse SUMO (:doc:`ch-sumo`).
-
-.. figure:: figures/cooperative_driving_scenario.svg
-   :alt: Connected vehicles coordinate along one corridor: a cooperative platoon travels on the upper viaduct, an emergency brake warning enters a trailing car's onboard network below, and a connected traffic signal coordinates green-wave timing near a pedestrian crossing.
+.. figure:: figures/openings/matched-runs.svg
+   :alt: Two runs start with the same warning. The gap between cars is larger in the illustrated run with the response enabled.
    :align: center
    :width: 100%
 
-   End-to-end cooperative driving combining highway platooning, emergency
-   brake warnings into in-vehicle networks, and smart-intersection crossing
-   awareness.
+   The two gaps illustrate one possible outcome. Compare them at the
+   same time after the warning.
 
-This capstone chapter brings every single layer together. It explains the
-**physical and control-theoretic foundations** behind the four flagship
-**cooperative driving applications** modeled in RODAS — Emergency Electronic
-Brake Lights, Smart Intersections (GLOSA and Emergency Corridor Priority),
-Cooperative Platooning and Highway Merging, and Vulnerable Road User / 3D
-Obstruction Awareness — and concludes with a practical **experimental
-methodology guide** so your own vehicular simulation studies produce rigorous,
-defensible engineering conclusions.
+A following car slows down shortly after receiving a warning. Would
+it have slowed down anyway? SUMO already models following distance,
+signals and lane changes. A useful experiment separates the effect of
+the message from the response of the traffic model.
 
-.. figure:: figures/cooperative_driving_scenarios.svg
-   :align: center
-   :width: 100%
-
-   The four flagship cooperative driving use cases modeled end-to-end in RODAS
-   (A–C) alongside the four methodological pillars required for rigorous
-   automotive and vehicular co-simulation studies (D).
+Start with a run in which the packet arrives and the application acts.
+Repeat it with the same traffic and the response disabled. A third run
+without delivery can help distinguish a radio failure from a decision
+to ignore a received message. A change in the gap between the cars
+also changes the radio path for later messages.
 
 .. _ug:sec:coop:eebl:
 
-Emergency Electronic Brake Lights (EEBL) and Stopping-Margin Physics
---------------------------------------------------------------------
+How far does the vehicle travel while waiting?
+----------------------------------------------
 
-Why 200 Milliseconds Can Separate Safety from a Collision
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-When a lead vehicle on a highway slams on its brakes, a following driver (or
-line-of-sight radar) reacts only after seeing brake lights directly ahead —
-which can be blocked completely by an intervening tall freight truck or delayed
-by 0.8–1.5 seconds of human perception time.
-
-Basic kinematics immediately shows why wireless V2X latency matters in physical
-meters. A vehicle cruising at initial speed :math:`v` with total perception +
-communication + actuation reaction time :math:`t_{\text{react}}` and maximum
-braking deceleration :math:`a_{\max}` travels a total stopping distance of:
+Electronic brake lights let a vehicle announce braking over the radio.
+To relate delay to distance, suppose a car keeps speed :math:`v` for
+:math:`t_{\text{react}}` seconds and then brakes with constant
+deceleration of magnitude :math:`a_{\max}`. Its stopping distance is
 
 .. math::
 
    d_{\text{stop}} = v \cdot t_{\text{react}} + \frac{v^2}{2 a_{\max}}
 
-.. admonition:: Worked Stopping-Margin Calculation
+At 30 m/s, another 100 ms of waiting adds 3 m before braking begins.
+This calculation concerns one vehicle. To measure clearance between
+two vehicles, account for the initial gap and both trajectories.
+A shorter radio delay may leave the first affected SUMO step unchanged.
 
-   At a typical European motorway speed of **108 km/h**
-   (:math:`v = 30\text{ m/s}`), every **100 ms** saved in end-to-end reaction
-   time saves:
+Follow a brake warning
+~~~~~~~~~~~~~~~~~~~~~~
 
-   .. math::
-
-      \Delta d = 30\text{ m/s} \times 0.1\text{ s} = 3.0\text{ meters}
-
-   Cutting reaction delay by **200 ms** (for example, receiving a 5.9 GHz DENM
-   around an occluding truck instead of waiting for line-of-sight brake lights,
-   or preventing a missed 100 ms control boundary under ECU contention) saves
-   **6.0 meters** — more than an entire car length of rear-end clearance!
-
-From Radio Warning to Multi-Event Braking in RODAS
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-RODAS models full closed-loop EEBL across ``inet.applications.its.sumo`` and
-``rodas.applications.automotive.vehicle``:
-
-1. **Sender** (:ned:`EmergencyBrakeApp`): Monitors the lead vehicle's
-   deceleration and triggers an ETSI **DENM** (Cause ``99`` *Dangerous
-   Situation*, SubCause ``1`` *Emergency Electronic Brake Engagement*) over
-   :ned:`DenmService`. Because wireless broadcasts have no link-layer ACK,
-   :ned:`EmergencyBrakeApp` supports **adaptive repetition scheduling** —
-   repeating the DENM within the station's ETSI DCC airtime budget based on
-   local channel load and estimated following-vehicle stopping margin (using
-   incoming CAMs to identify dangerously short headways!).
-2. **Receiver** (:ned:`DenmHazardResponseApp`): Accepts incoming DENMs,
-   filters duplicates by full ETSI **Action ID**
-   ``(originatingStationId, sequenceNumber)``, optionally projects the event
-   onto the vehicle's forward driving corridor, and tracks **multiple
-   overlapping hazards simultaneously** — each with its own validity timer and
-   cancellation state.
-3. **In-Vehicle Propagation and Speed Arbitration**: Either commands
-   :ned:`SumoMobility`'s speed arbiter directly (for pure V2X studies) or
-   encodes the active demand into an **8-byte numbered state snapshot**
-   (:ned:`BrakeCanApp` → CAN / Gateway / ECU / FlexRay or TSN →
-   :ned:`BrakeActuator` / :ned:`BrakeCommandSink` → :ned:`SumoMobility`). If
-   two cars ahead both send warnings and the first later cancels, the second
-   warning's braking demand remains safely active.
+1. :ned:`EmergencyBrakeApp` starts a scripted braking event and asks
+   :ned:`DenmService` to issue a road warning (DENM, cause 99, subcause 1).
+   It can use recent position reports (CAMs) from a designated follower
+   to adjust repetitions on a straight road.
+2. The receiving service identifies each event by the originating station
+   and sequence number. A repetition of one event and a warning from
+   another vehicle have different implications. If two hazards are active,
+   cancelling one can leave the other in force.
+3. For a direct traffic response, :ned:`DenmHazardResponseApp` asks
+   :ned:`SumoMobility` for a speed. The
+   :doc:`platform study <ch-automotive-platform>` follows a separate
+   path through :ned:`BrakeCanApp`, a numbered command, the on-board
+   network and a brake actuator.
 
 .. _ug:sec:coop:intersections:
 
-Smart Intersections: GLOSA and Emergency Corridor Priority
-----------------------------------------------------------
+At a junction, change the speed or the light?
+---------------------------------------------
 
-Urban traffic lights force thousands of unnecessary stop-and-go cycles every
-day, wasting energy (or EV battery range) and creating intersection rear-end
-hazards. Two V2I applications built on ETSI **MAPEM** (lane geometry) and
-**SPATEM** (live signal phase & remaining time) transform how vehicles approach
-signalized junctions:
+**Speed advice** changes the car's approach. :ned:`MapemService` sends
+the lane map. :ned:`SpatemService` sends signal phase and timing.
+:ned:`IntersectionObservationApp` identifies the relevant movement.
+For a fresh red indication it divides the remaining distance by the
+time until the earliest advertised phase change. It requests a speed
+cap if the result is below the configured approach speed. A change of
+phase can still leave this movement at red.
 
-1. **Green Light Optimal Speed Advisory (GLOSA)**:
-   Suppose a vehicle is at longitudinal distance :math:`d` from the stop bar
-   and receives a SPATEM message announcing that its movement's next green
-   phase spans the future interval :math:`[t_{\text{green,start}},\;
-   t_{\text{green,end}}]`. To glide cleanly through the green window without
-   coming to a full stop, the vehicle computes the feasible speed window:
-
-   .. math::
-
-      v_{\min} = \frac{d}{t_{\text{green,end}}}, \qquad
-      v_{\max} = \frac{d}{t_{\text{green,start}}}
-
-   Clamped to legal road limits :math:`[v_{\text{min,road}},\; v_{\text{limit}}]`,
-   choosing a smooth speed inside :math:`[v_{\min}, v_{\max}]` replaces hard
-   braking + idling + full-throttle launch with a gentle coast! In RODAS,
-   :ned:`SumoIntersectionStateProvider` reads live SUMO signal programs and
-   timing predictions into an RSU's :ned:`MapemService` and
-   :ned:`SpatemService`, while :ned:`IntersectionObservationApp` computes
-   advisory speeds and submits them to :ned:`SumoMobility`.
-
-2. **Emergency Vehicle Corridor Priority (Signal Preemption)**:
-   When an ambulance or fire truck approaches a red intersection,
-   :ned:`CorridorPriorityApp` requests an early green phase through the RSU and
-   :ned:`SumoScenarioManager`'s validated ``requestTrafficLightPhase()`` API
-   (which checks that the controller's active program and phase still match
-   before switching, rejecting stale requests). Notice the classic traffic
-   engineering trade-off that co-simulation reveals immediately: giving priority
-   to an emergency corridor can cut the emergency vehicle's trip time by over
-   40%, **while simultaneously adding waiting delay to cross-street vehicles**.
-   Closed-loop SUMO + ITS-G5 lets you measure both sides of that trade-off
-   quantitatively!
+**Emergency priority** changes the signal program's progression.
+:ned:`CorridorPriorityApp` recognizes a designated emergency vehicle's
+position report. It can ask a controller to end the side-road green
+early by entering the existing yellow phase. SUMO retains the clearance
+interval. Measure the emergency vehicle's trip and the extra wait for
+cross traffic. The :doc:`junction studies </showcases/wireless/itsg5/doc/road-studies>`
+show both outcomes.
 
 .. _ug:sec:coop:platooning-merge:
 
-Cooperative Platooning (CACC) and Highway On-Ramp Merging
----------------------------------------------------------
+Following another car and making room to merge
+----------------------------------------------
 
-String Stability: Why Radar Alone Causes Phantom Traffic Jams
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A **platoon** is a line of vehicles traveling together. The **time
+headway** is the interval between consecutive vehicles passing the same
+point. :ned:`CooperativeCruiseControl` uses a predecessor's fresh
+position and speed reports to adjust the follower's target on a straight
+road. SUMO still constrains acceleration and spacing.
 
-If you drive a line of ten cars equipped only with radar-based Adaptive Cruise
-Control (ACC), each car reacts only *after* measuring a distance change from
-the bumper directly in front of it. Because of sensor filtering and actuator
-lag, a tiny 1 m/s tap of the brakes by Car 1 amplifies as it propagates
-backward — Car 2 brakes harder, Car 3 brakes harder still, and by Car 10
-traffic comes to a standstill (**string instability**, the root cause of
-"phantom traffic jams").
+To study **string stability**, introduce a speed disturbance at the
+front and measure whether it grows or shrinks from one follower to the
+next. Check the age of the last report at each vehicle. Receiving a
+message alone tells you little about the stability of the response.
 
-**Cooperative Adaptive Cruise Control (CACC)** eliminates string instability by
-sharing each vehicle's instantaneous speed, position, and acceleration over
-**10 Hz ITS-G5 CAMs**. Because Car 5 receives Car 1's and Car 4's kinematics
-within milliseconds over radio — before physical spacing even changes — every
-platoon member responds in unison, damping braking waves instead of amplifying
-them and allowing tighter, fuel-saving aerodynamic headways.
-
-RODAS models CAM-driven car-following in :ned:`CooperativeCruiseControl` and
-cooperative highway on-ramp gap negotiation in :ned:`CooperativeMergeApp`: when
-a ramp vehicle announces its merge approach, a cooperating mainline vehicle
-temporarily moderates its target speed to open a safe merge gap while SUMO's
-underlying lane-change and right-of-way engine enforces physical collision
-avoidance.
+In ``examples/automotive/merge`` the mainline vehicle uses
+:ned:`CooperativeMergeApp` to delay its arrival behind a designated
+ramp car. The approaches run approximately straight toward increasing
+x. In the recorded ``Cooperate`` run an 8 s target produced a 4.7 s
+separation. Check the actual crossing times, minimum speeds and order.
+SUMO still decides who may change lanes.
 
 .. _ug:sec:coop:vru-shadowing:
 
-Vulnerable Road Users (VRUs) and 3D Vehicular Obstruction Shadowing
--------------------------------------------------------------------
+Pedestrians and moving obstacles
+--------------------------------
 
-Urban intersections mix cars with **Vulnerable Road Users (VRUs)** —
-pedestrians and cyclists who lack heavy metal crumple zones and are easily
-hidden behind parked vans or building corners. RODAS models pedestrians
-natively alongside vehicles via :ned:`SumoPedestrianMobility`, dynamic
-``pedestrian[]`` hosts in :ned:`SumoNodeManager`, zebra crosswalks and
-``WALK``/``WAIT`` signal heads in Qtenv, and roadside observation/awareness
-exchanges.
+A pedestrian icon can represent an unequipped person. To send a beacon,
+the person needs a host and radio. Compare ``PedestrianMarkers``,
+``PedestrianBeacon`` and ``PedestrianBeaconNoDelivery`` in the
+:doc:`crossing example </showcases/mobility/sumo/doc/index>`.
 
-Equally critical for realistic V2X evaluation is **3D vehicular radio
-shadowing**. At 5.9 GHz, the radio wavelength is just **5.1 cm** — meaning
-metallic car roofs and tall freight trucks act as substantial physical
-obstacles that block the first Fresnel zone and introduce 10–20 dB (or total
-NLOS) attenuation. By attaching :ned:`SumoPhysicalEnvironment` (with
-vehicle-type body and cabin geometries) and probing spatial received power with
-:ned:`SumoCoverageProbe`, you can measure exactly how intervening trucks create
-moving radio dead zones and why multi-hop GeoBroadcast relaying or elevated
-RSU placement is essential on busy multi-lane motorways.
+An unequipped vehicle can still obstruct a radio path.
+:ned:`SumoPhysicalEnvironment` updates the geometry of each car and
+:ned:`SumoCoverageProbe` measures received power over a grid. The
+:doc:`coverage study </showcases/wireless/itsg5/doc/road-studies>` separates
+this geometric effect from contention and packet loss.
 
 .. _ug:sec:coop:methodology:
 
-Designing Rigorous Automotive and Vehicular Simulation Studies
---------------------------------------------------------------
+How to compare runs
+-------------------
 
-Co-simulating continuous wireless radios, real-time in-vehicle buses, RTOS
-CPUs, and discrete-step road traffic is extraordinarily powerful — and also
-notoriously easy to misinterpret if an experiment lacks careful controls.
-Before publishing or drawing engineering decisions from a RODAS automotive
-study, apply four core methodological rules:
-
-1. **Always compare against a matched control**:
-   Observing that a following car slowed down after receiving a DENM does
-   *not* by itself prove the radio message caused the slowdown — SUMO's normal
-   car-following model might have braked anyway! Always run a paired control
-   with the **exact same SUMO network, route file, traffic seed, and OMNeT++
-   seed**, toggling *only* the communication, scheduling, or V2X policy under
-   test.
-
-2. **Watch out for SUMO step-boundary quantization**:
-   As we proved in :doc:`ch-sumo`, a coarse 100 ms SUMO step quantizes
-   continuous millisecond bus/radio latencies into discrete 100 ms jumps. A
-   2 ms FlexRay slot delay can appear to have *zero* effect at ``t = 810 ms``
-   and a massive *100 ms* penalty at ``t = 898 ms``! Either **sweep the
-   incident phase** uniformly across the traffic step or reduce SUMO's native
-   ``step-length`` (e.g., to 10 ms or 1 ms) when comparing millisecond-scale
-   in-vehicle architectures.
-
-3. **Distinguish bit-exact reproducibility from statistical generalization**:
-   Running the same configuration twice with the same OMNeT++ and SUMO seeds
-   (including switching between TraCI and embedded ``libsumo``) verifies
-   **determinism** — zero unintended nondeterminism. To make statistical claims
-   about rear-end collision probability, channel congestion, or stopping
-   clearance, vary independent random seeds, traffic realizations, and radio
-   fading/interference episodes and report paired differences with confidence
-   intervals.
-
-4. **Verify causality end-to-end visually before aggregating scalars**:
-   A missing braking event in a summary CSV could stem from a wireless radio
-   collision, a DCC airtime throttle, a CAN acceptance-filter mismatch, an ECU
-   buffer overflow, a gateway outage, or a severed FlexRay star branch. Always
-   spot-check representative runs in Qtenv using
-   :ned:`AutomotiveEventChainCanvasVisualizer`,
-   :ned:`AutomotiveBusCanvasVisualizer`, and
-   :ned:`ItsPacketExchangeCanvasVisualizer` to confirm that every stage of the
-   chain behaves as intended before launching a large parameter sweep.
+* **Pair the inputs.** Keep the routes, starting positions, traffic
+  demand and seed sets fixed while changing one policy. Verify that
+  road users and offered packets match up to the intervention. After
+  a response their trajectories may legitimately differ.
+* **Vary the timing.** Move the incident across a traffic step and a
+  bus cycle. Report radio delay, actuator delay and first speed change
+  separately. A finer SUMO step can also change the traffic itself.
+* **Include failures.** Count generated warnings, transmissions,
+  acceptances and reactions. If a car never reacts, record that outcome
+  separately from delays among cars that do react.
+* **Choose the comparison unit.** For a trip study, compute the change
+  within each matched pair of runs. Vary traffic and radio conditions
+  across independent pairs. Repeating one deterministic run checks
+  reproducibility but gives no estimate of variation across roads.
 
 .. _ug:sec:coop:next:
 
-Continuing Your Journey: Under the Hood in the Developer's Guide
-----------------------------------------------------------------
+Find the responsible module
+---------------------------
 
-.. admonition:: Capstone Check — Putting the Whole Book Together
-
-   1. At 108 km/h (30 m/s), how many meters of stopping clearance does saving
-      **200 ms** of end-to-end reaction latency recover — and which layers in
-      the 7-stage latency budget can consume or save those 200 ms?
-   2. Why does a radar-only ACC platoon suffer **string instability** while a
-      CAM-fed CACC platoon damps braking ripples?
-   3. Suppose a simulation shows a rear vehicle slowing down after receiving a
-      DENM at ``t = 810 ms`` with a 100 ms SUMO step. What two methodological
-      checks must you run before claiming your architecture improved stopping
-      performance?
-
-You have now completed the full user-level journey through in-vehicle and
-vehicular communications in RODAS — from a single 12 V LIN door wire all the way
-to closed-loop cooperative driving across live 5.9 GHz radio and SUMO road
-traffic.
-
-Whenever you are ready to inspect C++ class hierarchies, state machines, packet
-serializers, or write your own custom automotive applications, protocols, or
-SUMO observations, continue in the companion *RODAS Developer's Guide*:
-
-- :doc:`/developers-guide/ch-can` — CAN / CAN FD / CAN XL & ISO-TP C++ pipeline
-  and state machines
-- :doc:`/developers-guide/ch-flexray` — FlexRay 17-state POC machine, clock
-  correction, and event priority ordering
-- :doc:`/developers-guide/ch-automotive-extensions` — LIN, SOME/IP, gateways,
-  real-time ECU scheduler, canvas visualizers, and DBC/LDF/FIBEX Python codecs
-- :doc:`/developers-guide/ch-its-g5` — ETSI ITS-G5 access profiles, DCC
-  admission hooks, GeoNetworking, BTP sockets, and ASN.1 UPER codecs
-- :doc:`/developers-guide/ch-sumo` — TraCI & embedded ``libsumo`` session
-  architecture, step pipeline, and discontinuous mobility integration
+For a missing or late response, trace the
+:doc:`radio path </developers-guide/ch-its-g5>`, then the
+:doc:`in-vehicle command </developers-guide/ch-automotive-extensions>`
+and the :doc:`traffic update </developers-guide/ch-sumo>`.

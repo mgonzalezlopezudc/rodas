@@ -14,16 +14,18 @@ import inet.queueing.contract.IPacketQueue;
 import inet.queueing.contract.ITrafficConditioner;
 
 //
-// CAN network interface composing optional traffic conditioners, a CAN-ID
-// priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.
+// Connects a node's applications to one CAN bus.
 //
-// Outgoing packets arriving on `upperLayerIn` pass through an optional
-// `egressTC` traffic conditioner into `queue` (defaulting to ~PacketQueue
-// ordered by `CanIdPacketComparator` so lower CAN IDs preempt queued frames,
-// or replaceable with ~CanLatestValueQueue for latest-value mailbox overwrite
-// semantics). The `mac` submodule pulls frames from `queue` and exchanges
-// bus signals through `phy`. Accepted incoming frames are delivered to
-// `upperLayerOut` via an optional `ingressTC` traffic conditioner.
+// Outgoing packets enter at `upperLayerIn`, pass through the optional
+// `egressTC` traffic conditioner and wait in `queue`. By default ~PacketQueue
+// uses `CanIdPacketComparator` to select by arbitration priority. A
+// higher-priority arrival can move ahead of waiting frames. It cannot interrupt
+// a frame already on the bus. Choose ~CanLatestValueQueue to replace an older
+// waiting sample with its newest value.
+//
+// The `mac` controller competes for access through the `phy` transceiver. In
+// the reverse direction, accepted frames pass through the optional `ingressTC`
+// conditioner to `upperLayerOut`.
 //
 // @see ~ICanInterface, ~CanMac, ~CanPhy, ~CanLatestValueQueue, ~CanNode
 //

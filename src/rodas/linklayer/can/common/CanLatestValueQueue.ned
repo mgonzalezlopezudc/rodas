@@ -9,16 +9,19 @@ package rodas.linklayer.can.common;
 import inet.queueing.queue.PacketQueue;
 
 //
-// Latest-value overwrite CAN transmit queue modeling bounded ECU mailbox slots.
+// Keeps the newest waiting CAN frame for each arbitration key.
 //
-// Extends ~PacketQueue with key-based frame replacement: when a new packet
-// arrives with the same CAN arbitration key (frame format, CAN ID, and RTR
-// flag, extracted from its ~CanReq tag or leading ~CanFrameHeader) as one or
-// more already-queued packets, those older queued entries are evicted and
-// deleted before the new frame is enqueued. Capacity checks account for the
-// entries about to be superseded so fresh updates are not blocked by stale data.
+// An electronic control unit (ECU) can have a mailbox for the latest sensor
+// value. If two updates arrive before the first leaves the queue, the second
+// replaces the first. A frame already removed from the queue is unaffected.
 //
-// @see ~PacketQueue, ~CanInterface, ~CanMac, ~CanReq, ~CanFrameHeader
+// The key combines the frame format, CAN identifier and remote transmission
+// request (RTR) flag. The queue reads it from ~CanReq or ~CanFrameHeader.
+// A replacement can reuse the space occupied by the older value even when
+// the queue is full. Use a regular ~PacketQueue if every sample must wait
+// for its own turn.
+//
+// @see ~CanInterface, ~CanMac
 //
 simple CanLatestValueQueue extends PacketQueue
 {

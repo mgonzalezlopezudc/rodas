@@ -1,3 +1,3 @@
 FlexRay frame format and serialization
 
-FlexRay frames can be represented as INET packet chunks for inspection and serialization. The codec preserves provisioned header CRCs and supports the distinct frame CRCs for channels A and B.
+You can inspect a FlexRay frame as an INET packet chunk or serialize it to bytes. The encoder keeps the configured header checksum (CRC). The CRC covering the frame depends on whether it travels on channel A or B.

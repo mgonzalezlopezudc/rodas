@@ -1,6 +1,14 @@
 # FlexRay standards profile
 
-> **Kind:** what · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [Derive tests from a standard](../../../guide/derive-tests-from-a-standard.md)
+Use this profile to look up which edition defines a FlexRay behavior.
+The [feature list](features.md) connects each part of the model to the
+relevant statements in the two catalogs. For an example of a complete
+cycle, see [model timing](../../model/flexray/notes.md).
+
+The source links in these records assume the reference PDFs and
+`flexray-sources.md` are in an `inet-standards` directory next to the
+RODAS checkout. You can also use the document names, editions and
+clause numbers to locate the same material in your own copies.
 
 The profile covers distributed time-triggered synchronization (TT-D), independent channels A and B, and passive-bus and active-star operation at 10 Mbit/s. The October 2010 editions govern the checks below. [Source provenance and SHA-256 digests](../../../../../../inet-standards/flexray-sources.md)
 

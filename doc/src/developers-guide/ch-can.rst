@@ -3,156 +3,126 @@
 CAN and ISO-TP Architecture
 ===========================
 
-This chapter explains the C++ architecture of RODAS's Controller Area Network
-(Classical CAN, CAN FD, CAN XL) and ISO-TP (ISO 15765-2) models, their packet
-and signal pipelines, state machines, and extension points. For theoretical
-foundations (wired-AND arbitration, bit-stuffing jitter, fault confinement, and
-ISO-TP flow control) as well as user-facing configuration, see
-:doc:`/users-guide/ch-can`.
+.. figure:: figures/openings/dev-frame-path.svg
+   :alt: The sender queues frame 0x080. It wins arbitration against 0x100 and passes the receiver’s filter.
+   :align: center
+   :width: 100%
+
+Start with a packet on the sending node and decide what to measure.
+An application submission, an arbitration win and a frame accepted by
+the destination are three distinct events. This chapter identifies the
+code and signals for each. See :doc:`/users-guide/ch-can` for CAN frame
+formats and the ISO-TP transport protocol.
 
 .. _dg:sec:can:design-rationale:
 
-Design Rationale: Why Frame-Granularity Discrete Events?
+How RODAS accounts for bits without scheduling every bit
 --------------------------------------------------------
 
-A naive bit-level CAN simulator schedules one OMNeT++ event per bit transition
-— 500,000 events per simulated second on a single 500 kbit/s bus, and 10+
-million events per second on CAN XL! Yet notice that in CAN, bits only interact
-between nodes during **arbitration**, **ACK**, and **error/overload flags**;
-everything else is deterministic wire timing determined solely by the winning
-frame's bitstream and CRC.
+A frame occupies the bus until its bits have gone out, including the
+extra bits inserted to break up long runs of equal values. :cpp:`CanPhy`
+calls :cpp:`CanBitTiming::computeFrameDuration()` for a transmission bid.
+In exact mode, payloads of equal length can therefore take different
+times. For CAN FD and CAN XL, check the nominal and data rates separately.
 
-RODAS therefore models CAN at **frame-phase granularity** (``IDLE`` →
-``ARBITRATION`` → ``DATA`` → ``ERROR_OVERLOAD`` → ``IFS``):
-
-- :cpp:`CanPhy` invokes :cpp:`CanBitTiming::buildFrameBitstream()` once per
-  frame to compute the exact stuffed bit length, CRC, and dual-bitrate duration
-  (``nominalBitrate`` vs ``fdDataBitrate`` / ``xlDataBitrate``), preserving
-  exact payload-dependent jitter at a tiny fraction of bit-level CPU cost.
-- :cpp:`CanBus` resolves exact MSB-first wired-AND priority across all
-  simultaneous ``CAN_SIG_ARB_BID`` signals arriving within the arbitration
-  window, immediately notifying losers with ``ARB_LOST`` and advancing the
-  winner into the ``DATA`` phase.
+:cpp:`CanBus` collects competing bids during the arbitration window.
+It compares arbitration bits most significant first. At the first
+difference a dominant zero wins over a recessive one. The bus schedules
+phase boundaries and handles faults, acknowledgements and intermission.
+The simulation can account for bit positions without creating a separate
+simulation event for every bit on an undisturbed bus.
 
 .. _dg:sec:can:overview:
 
-Architecture and Ownership Boundaries
--------------------------------------
+Where to change the model
+-------------------------
 
-The CAN and ISO-TP stack is organized under ``src/rodas/linklayer/can/``,
-``src/rodas/physicallayer/wired/can/``, ``src/rodas/node/can/``,
-``src/rodas/applications/canapp/``, and ``src/rodas/transportlayer/isotp/``. It
-integrates into INET with **zero edits to core framework files** by registering
-all artifacts through INET's standard registries:
+Start under ``src/rodas/``. The network description in ``node/can/``
+connects four parts.
 
-- Protocols: :cpp:`can::protocol` (``Protocol::LinkLayer``) and
-  :cpp:`isotp::protocol` (``Protocol::TransportLayer``) self-register.
-- Queue comparator: :cpp:`CanIdPacketComparator` via
-  ``Register_Packet_Comparator_Function``.
-- Serializers, dissectors, and printers: :cpp:`CanFrameHeaderSerializer`,
-  :cpp:`IsoTpHeaderSerializer`, :cpp:`CanProtocolDissector`,
-  :cpp:`IsoTpProtocolDissector`, :cpp:`CanProtocolPrinter`, and
-  :cpp:`IsoTpProtocolPrinter`.
-- PCAP export: :cpp:`CanSocketCanPcapRecorderHelper` implementing
-  :cpp:`PcapRecorder::IHelper`.
+* ``applications/canapp/`` creates the payload and addressing tags.
+* ``transportlayer/isotp/`` segments long messages and reassembles them.
+* ``linklayer/can/`` selects queued frames, controls retries and filters
+  arrivals. The MAC owns the transmit and receive error counters.
+* ``physicallayer/wired/can/`` computes wire times, injects faults and
+  decides which nodes share the bus.
 
-No shared mutable MIB is passed across layers. State is strictly partitioned
-into immutable catalog helpers (:cpp:`CanBitTiming`), init-time configuration,
-per-layer control (:cpp:`CanMac` bidding/retry, :cpp:`CanPhy` fault/overload
-injection), and runtime status (:cpp:`MacTxState`, ``TEC``/``REC``,
-:cpp:`BusPhase`, :cpp:`IsoTp` TX/RX state).
+Protocol registration uses ``can::protocol`` and ``isotp::protocol``.
+If a new field appears in memory but is missing in a trace, follow the
+header serializer, protocol dissector and printer. SocketCAN export
+also passes through :cpp:`CanSocketCanPcapRecorderHelper`.
 
 .. _dg:sec:can:pipeline:
 
-Packet and Signal Transformation Pipeline
------------------------------------------
+Trace a frame from application to receiver
+------------------------------------------
 
-.. figure:: figures/dev_can_pipeline.png
+.. figure:: figures/dev_can_pipeline.svg
    :align: center
-   :width: 100%
+   :width: 90%
+   :alt: An application frame or a segment from ISO-TP waits in the same queue before the controller competes on the bus.
 
-   End-to-end C++ packet, tag, and :msg:`CanSignal` transformation pipeline
-   across CAN and ISO-TP layers.
+   A direct CAN request and an ISO-TP segment enter the same queue.
+   The receiver can observe a frame at the MAC before a filter discards it.
 
-1. **Application**: :cpp:`CanApp` (deriving from
-   ``ClockUserModuleMixin<ApplicationBase>``) builds a :cpp:`Packet` with a
-   :cpp:`BytesChunk` payload and attaches :msg:`CanReq`,
-   :msg:`DispatchProtocolReq` (``&can::protocol``), and :msg:`InterfaceReq` —
-   or :msg:`IsoTpReq` and ``&isotp::protocol`` when :par:`useIsoTp` is enabled.
-2. **ISO-TP (optional)**: :cpp:`IsoTp` (deriving from
-   :cpp:`LayeredProtocolBase`) segments SDUs into Single, First, and
-   Consecutive frames, prepends :msg:`IsoTpHeader`, applies padding, and sends
-   each segment downward with :msg:`CanReq`. Non-ISO-TP frames pass through
-   unchanged.
-3. **Queue**: :ned:`PacketQueue` orders pending frames via
-   :cpp:`compareCanPackets` (inspecting :msg:`CanReq` or :msg:`CanFrameHeader`),
-   while :ned:`CanLatestValueQueue` overwrites any queued packet with the same
-   ``(frameFormat, canId, rtr)`` arbitration key.
-4. **MAC TX**: :cpp:`CanMac` (implementing :cpp:`IActivePacketSink`) pulls or
-   peeks the highest-priority packet, strips :msg:`CanReq`, prepends
-   :msg:`CanFrameHeader`, sets :msg:`PacketProtocolTag` (``&can::protocol``),
-   and wraps it in a :msg:`CanSignal` of type ``CAN_SIG_ARB_BID``.
-5. **PHY & Bus**: :cpp:`CanPhy` computes frame timing via
-   :cpp:`CanBitTiming::buildFrameBitstream()` (including dynamic/fixed
-   stuffing and CRCs) and stamps fault metadata. :cpp:`CanBus` resolves
-   MSB-first arbitration, handles collisions and error/overload phases, and
-   delivers ``DATA_FRAME`` signals to all active ports.
-6. **MAC RX**: Receiving :cpp:`CanMac` emits ``packetReceivedFromLower``
-   *before* running :cpp:`CanAcceptanceFilter`, then pops
-   :msg:`CanFrameHeader`, attaches :msg:`CanInd` (including ``acked`` and
-   ``rxBitrate``) and :msg:`InterfaceInd`, and calls :fun:`sendUp()`.
+1. :cpp:`CanApp` adds :msg:`CanReq` to a packet and selects the CAN
+   interface with :msg:`InterfaceReq`. With :par:`useIsoTp`, it supplies
+   :msg:`IsoTpReq` instead. :msg:`DispatchProtocolReq` directs the packet
+   to the appropriate protocol.
+2. :cpp:`IsoTp` uses a Single Frame for a short message. For a longer
+   one it creates a First Frame followed by Consecutive Frames. Each
+   segment has its own :msg:`CanReq` and must win access to the bus.
+3. :ned:`PacketQueue` can order requests by CAN priority.
+   :ned:`CanLatestValueQueue` replaces a waiting value with a newer one
+   for the same frame format, identifier and remote-request flag.
+4. With the default :par:`reselectOnRetry`, :cpp:`CanMac` leaves the
+   original queued while bidding with a copy. It replaces :msg:`CanReq`
+   on that copy with :msg:`CanFrameHeader` and sends ``CAN_SIG_ARB_BID``
+   through :cpp:`CanPhy`. The winner emits ``packetSentToLower``.
+5. The receiving MAC emits ``packetReceivedFromLower`` before checking
+   :cpp:`CanAcceptanceFilter`. An accepted frame goes up with
+   :msg:`CanInd` and :msg:`InterfaceInd`. To count delivered messages,
+   inspect the receiving application after filtering and reassembly.
 
 .. _dg:sec:can:state-machines:
 
-MAC, Bus, and ISO-TP State Machines
------------------------------------
+Interpret the state changes
+---------------------------
 
-:cpp:`CanMac::MacTxState` and :cpp:`CanBus::BusPhase` coordinate through
-typed :msg:`CanSignal` exchanges across :cpp:`CanPhy`:
-
-.. figure:: figures/dev_can_state_machines.png
+.. figure:: figures/dev_can_state_machines.svg
    :align: center
    :width: 100%
+   :alt: The bus selects a winning bid, carries its data and observes an intermission. Losing senders wait until the bus is idle.
 
-   Coupled :cpp:`CanMac::MacTxState` (top) and :cpp:`CanBus::BusPhase`
-   (bottom) state machines coordinating CSMA/CR arbitration, error recovery,
-   and Bus-Off isolation.
+   Follow the MAC of one sender and the shared bus independently.
+   A sender can be waiting while the bus carries someone else's frame.
 
-.. admonition:: Concrete C++ Walkthrough: Tracing One CAN FD Frame Across the Stack
+Suppose two nodes bid together with base identifiers ``0x080`` and
+``0x100``. Both enter ``BIDDING``. The first wins and enters
+``TRANSMITTING``. The other records ``canArbitrationLost`` and enters
+``WAITING_BUS_IDLE``. With queue reselection, a higher-priority arrival
+can take its place at the next opportunity. Losing arbitration does
+not count as a transmission error.
 
-   Suppose ``brakeEcu`` sends an 8-byte CAN FD frame (``canId = 0x080``,
-   ``brs = true``) at ``t = 10.000 ms`` while ``powertrainEcu`` simultaneously
-   submits ``canId = 0x100``:
+To interpret ``canTxDelay``, inspect ``currentFrameStartTime`` at
+``CAN_SIG_TX_ACKED``. With ``reselectOnRetry`` enabled, a lost or
+deferred bid decrements the attempt count. If it returns to zero,
+the next bid starts the timer again. For a frame that lost twice
+before its first transmission, the wait appears in ``queueingTime``.
+See :doc:`the first round in numbers </users-guide/ch-reading-results>`.
 
-   1. Both :cpp:`CanApp` instances create a :cpp:`Packet` carrying a
-      :cpp:`BytesChunk`, attach :msg:`CanReq` + :msg:`DispatchProtocolReq`, and
-      push into their interface's :ned:`PacketQueue` (ordered by
-      :cpp:`compareCanPackets`).
-   2. Each :cpp:`CanMac` transitions ``IDLE → ARBITRATING``, pops :msg:`CanReq`,
-      prepends :msg:`CanFrameHeader`, and sends a ``CAN_SIG_ARB_BID``
-      :msg:`CanSignal` through :cpp:`CanPhy` to :cpp:`CanBus`.
-   3. :cpp:`CanPhy` calls :cpp:`CanBitTiming::buildFrameBitstream()` once,
-      recording the exact nominal arbitration bits, stuffed fast-rate data
-      bits, CRC-17, and total wire duration onto the signal.
-   4. :cpp:`CanBus` enters ``ARBITRATION``, compares the exact MSB-first
-      arbitration vectors of both bids, awards ``ARB_WON`` to ``0x080``
-      (``brakeEcu``), sends ``ARB_LOST`` to ``0x100`` (``powertrainEcu``
-      returns to ``IDLE`` and keeps its frame queued for the next round), and
-      broadcasts ``DATA_FRAME`` at the end of the winning frame's duration.
-   5. Every receiving :cpp:`CanMac` emits ``packetReceivedFromLower`` *before*
-      running :cpp:`CanAcceptanceFilter` (so SocketCAN :ned:`PcapRecorder`
-      captures promiscuous bus traffic cleanly), pops :msg:`CanFrameHeader`,
-      attaches :msg:`CanInd`, and calls :fun:`sendUp()`.
+**After a fault**, inspect the transmit and receive error counters
+(TEC and REC) and ``canErrorState``. A bus-off controller stops
+participating. Once a restart is requested, the MAC counts occurrences
+of eleven recessive bits reported by ``CAN_SIG_RECESSIVE_SEQ``.
+At 128 occurrences it clears the counters, restores active status and
+sends the updated port configuration.
 
-- **Error confinement**: :cpp:`CanMac` tracks ``TEC``, ``REC``, and
-  :cpp:`CanErrorState` (``CAN_ERROR_ACTIVE``, ``CAN_ERROR_PASSIVE``,
-  ``CAN_BUS_OFF``). On entering Bus-Off, it withdraws from the bus via
-  ``CAN_SIG_WITHDRAW`` and waits for 128 × 11 recessive bits signaled via
-  ``CAN_SIG_RECESSIVE_SEQ`` before rejoining with ``CAN_SIG_REJOIN``.
-- **ISO-TP**: :cpp:`IsoTp` runs independent TX (``IDLE`` ↔ ``WAIT_FC`` ↔
-  ``SEND_CF``) and RX (``IDLE`` ↔ ``WAIT_CF``) state machines driven by
-  ``N_Bs`` / ``N_Cr`` timers and Flow Control frames (``CTS``, ``WAIT``,
-  ``OVFLW``).
+**During a segmented transfer**, distinguish ``WAIT_FC`` on the sender
+from ``WAIT_CF`` on the receiver. The first waits for a Flow Control
+frame (timer ``N_Bs``). The second waits for the next Consecutive Frame
+(timer ``N_Cr``). In ``SEND_CF``, the sender also respects the minimum
+separation requested by the receiver.
 
 .. _dg:sec:can:extending:
 
@@ -162,7 +132,9 @@ Writing Custom Applications and Extending Layers
 To write a custom CAN or ISO-TP application, subclass :cpp:`ApplicationBase`
 (or ``ClockUserModuleMixin<ApplicationBase>``), resolve the CAN interface ID
 from :cpp:`IInterfaceTable` at ``INITSTAGE_APPLICATION_LAYER``, and register
-the protocol on your gates:
+the protocol to receive frames. This example sends eight data bytes
+in a base-format CAN FD frame with bit rate switching. It assumes
+the configured interface supports that format.
 
 .. code-block:: c++
 
@@ -171,19 +143,29 @@ the protocol on your gates:
        ApplicationBase::initialize(stage);
        if (stage == INITSTAGE_APPLICATION_LAYER) {
            auto *ift = getModuleFromPar<IInterfaceTable>(par("interfaceTableModule"), this);
-           interfaceId = ift->findInterfaceByName(par("interfaceName"))->getInterfaceId();
+           auto *ie = ift->findInterfaceByName(par("interfaceName").stringValue());
+           if (!ie)
+               throw cRuntimeError("CAN interface not found");
+           interfaceId = ie->getInterfaceId();
            registerProtocol(can::protocol, gate("socketOut"), gate("socketIn"));
        }
    }
 
    void MyCanApp::sendCanFrame(uint32_t id, const std::vector<uint8_t>& bytes)
    {
-       auto *packet = new Packet("MyCanFrame", makeShared<BytesChunk>(bytes));
+       if (id > 0x7ff || bytes.size() != 8)
+           throw cRuntimeError("Expected an 11-bit ID and eight bytes");
+       auto *packet = new Packet("MyCanFrame");
+       packet->insertAtBack(makeShared<BytesChunk>(bytes));
        auto req = packet->addTag<can::CanReq>();
        req->setFrameFormat(can::CAN_FBFF);
        req->setCanId(id);
        req->setBrs(true);
-       packet->addTag<DispatchProtocolReq>()->setProtocol(&can::protocol);
+       req->setDlc(8);
+       auto dispatch = packet->addTag<DispatchProtocolReq>();
+       dispatch->setProtocol(&can::protocol);
+       dispatch->setServicePrimitive(SP_REQUEST);
+       packet->addTag<PacketProtocolTag>()->setProtocol(&can::protocol);
        packet->addTag<InterfaceReq>()->setInterfaceId(interfaceId);
        send(packet, "socketOut");
    }
@@ -191,10 +173,8 @@ the protocol on your gates:
 On receive, inspect :msg:`CanInd` (or :msg:`IsoTpInd` when registering
 :cpp:`isotp::protocol`) on incoming :cpp:`Packet` objects.
 
-To replace or extend lower layers, implement the NED/C++ contracts
-:ned:`IPacketQueue` (``CanInterface.queue.typename``), :ned:`ICanMac`
-(``CanInterface.mac.typename``), :ned:`ICanPhy` (``CanInterface.phy.typename``),
-or :ned:`ICanBus`, preserving the :cpp:`IActivePacketSink` /
-:cpp:`IPassivePacketSource` contract at ``queue ↔ mac`` and the
-:msg:`CanSignal` protocol (including ``CAN_SIG_WITHDRAW`` / ``CAN_SIG_REJOIN``
-for ``ILifecycle``) across ``mac ↔ phy ↔ bus``.
+To change queue selection, replace :ned:`IPacketQueue` and preserve
+the pull contract with the active MAC. For changes to :ned:`ICanMac`,
+:ned:`ICanPhy` or :ned:`ICanBus`, follow :msg:`CanSignal` in both
+directions. Include the port configuration and lifecycle messages
+when checking a replacement.

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">A warning between traffic updates, followed by submission and the next speed check</title>
+  <defs>
+    <image id="roadside" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/roadside_vl.png"/>
+    <linearGradient id="sign" x2="0" y2="1">
+      <stop stop-color="#ff967e"/><stop offset="1" stop-color="#ce4032"/>
+    </linearGradient>
+    <g id="warning" stroke-linejoin="round">
+      <path d="M0-41L46 38H-46Z" fill="url(#sign)" stroke="#aa493b" stroke-width="7"/>
+      <path d="M0-41L46 38H-46Z" fill="none" stroke="url(#sign)" stroke-width="4"/>
+      <path d="M0-25L33 30H-33Z" fill="#fffdf5" stroke="#fffdf5" stroke-width="2"/>
+      <path d="M-4-7H4L3 13H-3Z" fill="#374c60"/><circle cy="21" r="4" fill="#374c60"/>
+    </g>
+    <linearGradient id="rim" x2=".8" y2="1">
+      <stop stop-color="#effaff"/><stop offset=".3" stop-color="#8ba8bf"/><stop offset=".65" stop-color="#4f6880"/><stop offset="1" stop-color="#b3c9dc"/>
+    </linearGradient>
+    <g id="clock">
+      <circle cy="2" r="44" fill="#496580"/>
+      <circle r="44" fill="url(#rim)" stroke="#566d84" stroke-width="1.6"/>
+      <circle r="37" fill="#fbfdff" stroke="#485e72" stroke-width="2"/>
+      <circle r="31" fill="none" stroke="#677f98" stroke-width="5" stroke-dasharray="2.4 13.83"/>
+      <path d="M0-22V0l17 10" fill="none" stroke="#374e67" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M-5 5L18-18" stroke="#e68928" stroke-width="2.6"/>
+      <circle r="4.5" fill="#d9671c"/>
+    </g>
+    <linearGradient id="paper" x2=".15" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#aac9e0"/></linearGradient>
+    <g id="mail" stroke="#4373a4" stroke-width="3.5" stroke-linejoin="round">
+      <rect x="-45" y="-31" width="90" height="62" rx="7" fill="url(#paper)"/>
+      <path d="M-42 28L0-4 42 28M-42-28L0 6 42-28" fill="url(#paper)"/>
+    </g>
+    <image id="vehicle" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/vehicle_vl.png"/>
+    <marker id="arrow8195ac" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#8195ac"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#f9fbfe"/>
+  <rect x="16" y="16" width="268" height="268" rx="14" fill="#ffefea"/>
+  <rect x="316" y="16" width="268" height="268" rx="14" fill="#e4f0ff"/>
+  <rect x="616" y="16" width="268" height="268" rx="14" fill="#e3f7ef"/>
+  <text x="150" y="62" fill="#a54c13" font-size="24" font-weight="bold">Warning</text>
+  <text x="450" y="62" fill="#235aab" font-size="24" font-weight="bold">Submit request</text>
+  <text x="750" y="62" fill="#087769" font-size="24" font-weight="bold">Check speed</text>
+  <use href="#roadside" transform="translate(134 145) scale(1.11)"/>
+  <use href="#warning" transform="translate(180 173) scale(0.63)"/>
+  <use href="#clock" transform="translate(439 144) scale(1.06)"/>
+  <use href="#mail" transform="translate(487 172) scale(0.54)"/>
+  <use href="#vehicle" transform="translate(750 147) scale(1.46)"/>
+  <path d="M235 146H357" stroke="#8195ac" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#arrow8195ac)"/>
+  <path d="M545 146H653" stroke="#8195ac" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#arrow8195ac)"/>
+  <text x="150" y="251" fill="#a54c13" font-size="26" font-weight="bold">135 ms</text>
+  <text x="450" y="251" fill="#235aab" font-size="26" font-weight="bold">200 ms</text>
+  <text x="750" y="251" fill="#087769" font-size="26" font-weight="bold">300 ms</text>
+</svg>

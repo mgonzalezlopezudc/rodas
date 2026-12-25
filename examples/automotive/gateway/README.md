@@ -1,15 +1,16 @@
 # CAN gateway example
 
-This example sends eight-byte Classical CAN frames with identifier 0x100 to a
-gateway. The gateway writes the unchanged payload to channel A, slot 3 of a
-FlexRay cluster, and sends it in an Ethernet frame with experimental EtherType
-0x88B5. The Ethernet receiver binds a socket to that payload protocol.
+Ten input frames produced **ten verified Ethernet payloads** and **37
+observations of FlexRay slot 3** at the first peer. Why do the counts
+differ? Ethernet carries a separate packet for each update. FlexRay
+reserves a place in a repeating schedule and sends the most recent value
+even when it has not changed.
 
-See [Configurable routing and processing](routing.md) to select destinations
-by CAN identifier, use a second FlexRay channel, or measure how queue capacity
-and service time affect delivery.
-The [cycle sensitivity check](cycles.md) compares startup and slot timing
-for 2.5, 5 and 10 ms FlexRay schedules.
+In [this network](AutomotiveGateway.ned), a Controller Area Network (CAN)
+source sends an eight-byte Classical CAN frame with identifier `0x100`
+every 10 ms. The RODAS [CanGateway](../../../src/rodas/applications/automotive/gateway/CanGateway.ned)
+copies the eight bytes to both outputs. A **peer** is another controller
+on the same FlexRay network.
 
 ```mermaid
 flowchart LR
@@ -22,57 +23,73 @@ flowchart LR
     queue -->|100 Mbit/s| sink["Ethernet receiver<br/>verify eight data bytes"]
 ```
 
-The default route accepts traffic after its FlexRay host has issued RUN. It rejects
-other identifiers, frame formats, RTR frames and payload sizes. The FlexRay
-controller keeps only the latest value in each transmit buffer. Multiple writes before
-the slot can replace one another. Ethernet receives a separate packet for each
-accepted CAN frame. Static FlexRay frames pad the payload to the configured
-slot length, which is 16 bytes in this example.
+## Follow an update
 
-`gatewayForwarded` counts completed input frames sent to the two outputs. The receiver
-checks delivery. `gatewayRejected` counts packets rejected by the profile, and
-`gatewayIngressDelay` records source-to-gateway delay when the payload retains
-a creation timestamp. Controller and Ethernet socket signals can be used to
-observe their respective paths.
+1. **CAN input.** The default route begins accepting frames when the
+   gateway host issues the FlexRay `RUN` command. It accepts only eight-byte
+   data frames with the configured 11-bit identifier. Other identifiers,
+   formats, lengths and remote requests are rejected.
+2. **FlexRay output.** `FlexRayController` keeps the latest value in the
+   transmit buffer for slot 3 on channel A. Multiple writes before that
+   slot can replace one another. Each static frame pads the eight bytes to
+   the 16-byte slot payload. The [cluster example](../../flexray/README.md)
+   explains when the peers become ready to receive.
+3. **Ethernet output.** The gateway marks the frame with experimental
+   EtherType `0x88B5`. The receiver's `EthernetSocketIo` selects this
+   protocol and passes the payload to `GatewayPayloadVerifier`. It checks
+   the eight useful bytes and the 38 zero bytes needed to reach the
+   minimum Ethernet payload of 46 bytes.
 
-Enable `AutomotiveGateway` and, for the shaped case, `Ieee8021q`.
-After building the debug INET library and setting up the OMNeT++ environment,
-run the two baseline checks from this directory.
+## Run and compare the paths
+
+After [building RODAS](../../../README.md#build-on-linux), run
+`source setenv` at the repository root. From this directory, simulate
+and check each [configuration](omnetpp.ini).
 
 ```sh
-../../../bin/rodas --debug -u Cmdenv -f omnetpp.ini -c General -r 0
-python3 check_results.py
-../../../bin/rodas --debug -u Cmdenv -f omnetpp.ini -c Outage -r 0
-python3 check_results.py Outage
+for config in General Outage TimeAware
+do
+    rodas --release -u Cmdenv -f omnetpp.ini -c "$config" -r 0
+    python3 check_results.py "$config"
+done
 ```
 
-The receiver checks all eight gateway bytes in the Ethernet payload. Ethernet II
-pads this short frame to 46 payload bytes. The outage configuration drops
-arrivals in the half-open interval [75 ms, 105 ms), and the checks expect three
-drops and seven verified Ethernet payloads. Both configurations also check
-peer slot observations and ingress timing. The FlexRay peer checks do not compare
-payload bytes. The outage drops new updates at the gateway input. Both buses
-and their controllers remain operational.
+The following results cover 240 ms in release run 0, seed set 0.
+`gatewayForwarded` counts input frames that finished processing, once per
+input even when both outputs were selected. `payloadVerified` counts
+Ethernet deliveries. On each FlexRay peer, count the samples with value 3
+in `receivedOnA`.
 
-`GatewayScenario` is a compound module suitable for inclusion in another network.
-Its source is `source.app[0]`, and its gateway host is `gateway.host`. The
-cluster configuration uses a path relative to the scenario's children.
+| Configuration | Forwarded / sent by source | Verified Ethernet payloads | Slot 3 at peers 0 / 1 | First slot 3 at peer 0 |
+|---|---:|---:|---:|---:|
+| `General` | 10 / 10 | 10 | 37 / 36 | 57.146050 ms |
+| `Outage` | 7 / 10 | 7 | 27 / 27 | 107.146050 ms |
+| `TimeAware` | 10 / 10 | 10 | 37 / 36 | 57.146050 ms |
+
+Peer 1 joins one 5 ms cycle later than peer 0. In `General`, the first
+update is already waiting when peer 0 starts receiving. Slot 3 keeps
+repeating after the final CAN release at 140 ms. To identify which value
+was delivered each time, follow the [changing signal example](../signals/dynamic.md).
+
+`Outage` shifts the first release to 74.782 ms. The 218 µs CAN delay
+places arrivals exactly on the boundaries of a gateway input outage.
+The gateway drops the arrivals at 75, 85 and 95 ms and accepts the one at
+105 ms. Both peers have joined by then. The buses and their controllers
+keep running throughout. Look for three `gatewayOutageDropped` events and
+zero `gatewayRejected` events. The latter counts frames that fail the
+normal route checks.
 
 ## Time-aware Ethernet egress
 
-Enable the `Ieee8021q` build feature for the optional `TimeAware` configuration.
-It replaces the gateway's Ethernet queue with an `Ieee8021qTimeAwareShaper`
-using one traffic class. The gate closes for the first 500 µs of each
-millisecond and opens for the second half. The schedule uses simulation time.
+The `TimeAware` configuration replaces the Ethernet queue with INET's
+`Ieee8021qTimeAwareShaper`. A gate controls when frames can leave a
+single traffic class. The gate closes for the first 500 µs of each
+millisecond and opens for the second half, using simulation time.
 
-```sh
-../../../bin/rodas --debug -u Cmdenv -f omnetpp.ini -c TimeAware -r 0
-python3 check_results.py TimeAware
-```
-
-In debug run 0, seed 0, the first CAN frame was released at 50 ms. It reached
-the gateway at 50.218 ms in both configurations. The open link delivered it
-at 50.22476 ms in `General`. The time-aware gate opened at 50.5 ms, and the
+In `General` and `TimeAware`, the source released its first frame at 50 ms.
+The frame reached the gateway at 50.218 ms in both runs. The
+`gatewayIngressDelay` vector measures this interval from the source's
+creation timestamp. The open link delivered the frame at 50.22476 ms in `General`. The time-aware gate opened at 50.5 ms, and the
 receiver observed the frame at 50.50676 ms. The same 282 µs queueing delay
 occurred for all ten frames because the CAN period is an integer multiple of
 the gate cycle. The check compares both queue residence time and socket
@@ -88,3 +105,13 @@ admission at 105 ms, peer 0 observes slot 3 every 5 ms, including cycles with
 no new CAN input. Each tick is a slot observation, so it cannot identify
 which payload was received. To regenerate the figure after running all
 three configurations, run `python3 plot_timing.py` with Matplotlib installed.
+
+## Change the experiment
+
+* [Configurable routing and processing](routing.md) selects destinations by
+  CAN identifier, adds a second FlexRay channel and measures queue overflow.
+* [Cycle sensitivity](cycles.md) compares startup and reception for
+  2.5, 5 and 10 ms FlexRay cycles.
+* To embed the network, use the `GatewayScenario` compound module. The
+  source is `source.app[0]` and the gateway host is `gateway.host`. Cluster
+  configuration paths are relative to the scenario's children.

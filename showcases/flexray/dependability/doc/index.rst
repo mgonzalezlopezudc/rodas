@@ -1,63 +1,71 @@
-FlexRay Dependability and Recovery
-==================================
+When can a second FlexRay channel keep data flowing?
+====================================================
 
-This showcase studies FlexRay dual active-star fault tolerance, single-channel
-link omission and frame corruption, controller passive degradation, permanent
-clock-loss halting, and star branch isolation on an ordinary target ECU.
+ECU 0 sends the same numbered 16-byte sample on channels A and B in
+static slot 3 every 5 ms. If one path breaks, can ECU 2 still receive a
+fresh value? If both paths break, does restoring the wires restore service?
 
-Setup
------
+How the two paths work
+----------------------
 
-``FlexRayDependabilityShowcase`` connects three dual-channel ECUs across
-symmetric ``starA`` and ``starB`` active stars (100 ns forwarding delay and
-75 ns branch delays, ``pDelayCompensationA = pDelayCompensationB = 10``, zero
-calibrated sync residuals). ECU 2 attaches to both stars through scripted
-``FlexRayFaultLink`` elements (``faultLinkA`` and ``faultLinkB``) preserving
-identical 75 ns total branch delay.
+Each channel has a separate ``FlexRayActiveStar``. On ECU 2's branches,
+``FlexRayFaultLink`` can interrupt a link or flip a bit. The two paths have
+the same 75 ns branch delay and 100 ns star forwarding delay.
+``FlexRayController`` checks each copy's frame checksum (CRC). The receiving
+``FlexRayDemoApp`` uses ``latestValue`` to accept a sequence once.
+``FlexRayEventRecorder`` records application events. Compare them with
+``node[2].flexray.controller.controllerState``.
 
-ECU 0 transmits identified redundant 16 B traffic in static slot 3 on both A
-and B every 5 ms with a 5 ms deadline; ECU 2 receives with the ``latestValue``
-policy. Target synchronization bounds are configured with
-``gMaxWithoutClockCorrectionPassive = 1``,
-``gMaxWithoutClockCorrectionFatal = 4``, ``pAllowPassiveToActive = 1``, and
-``pAllowHaltDueToClock = true``.
+What survives a fault?
+----------------------
 
-Calibrated Fault Windows
-------------------------
+Start with ``Reference``. ECU 2 joins at 40.138 ms. Cycle 20 starts at
+100.138 ms. The analysis follows 27 samples generated from 100 ms up to
+235 ms, with a 5 ms deadline and observation through 240 ms. The mean
+**age of information**, the elapsed time since generation of the newest
+accepted sample, is 2.740 ms.
 
-With real coldstart completing for ECU 2 at ``40.138 ms``, reference even cycle
-``k = 20`` starts at ``100.138 ms``:
+* **One interrupted path.** ``ChannelAFault`` disconnects A from 100.130
+  to 120.130 ms. ``StarBranchIsolation`` disables branch 2 at star B
+  over the same interval. In each case the other path carries all 27
+  samples and the mean age stays at 2.740 ms.
+* **One corrupt copy.** In ``CorruptedRedundantCopy``, bit 64 of the A
+  copy changes. Look for one frame CRC rejection and acceptance of
+  sequence 20 on B. The application still receives all 27 samples.
+* **Both paths down for 20 ms.** In ``RecoverableTargetIsolation``,
+  ECU 2 loses synchronization and enters ``NORMAL_PASSIVE`` at 110.138 ms.
+  It can receive in this state. After reconnection at 120.130 ms it
+  accepts data after **0.113 ms** and returns to ``NORMAL_ACTIVE`` after
+  **10.008 ms**. Four samples miss their deadlines.
+* **Both paths down for 50 ms.** In ``FatalTargetIsolation``, ECU 2
+  enters ``HALT`` at 140.138 ms. The links return at 150.130 ms, but the
+  controller stays halted through the end of the run. All 27 samples
+  miss their deadlines.
 
-- ``Reference``: no fault; all nodes remain active with 100% delivery and
-  2.74 ms mean AoI.
-- ``ChannelAFault``: ``faultLinkA`` disabled from ``100.130 ms`` to
-  ``120.130 ms`` (4 complete cycles); channel B preserves continuous delivery.
-- ``RecoverableTargetIsolation``: both ``faultLinkA`` and ``faultLinkB``
-  disabled from ``100.130 ms`` to ``120.130 ms``; ECU 2 degrades to
-  ``NORMAL_PASSIVE`` at ``110.138 ms`` and automatically recovers to
-  ``NORMAL_ACTIVE`` at ``130.138 ms`` (10.008 ms recovery after link restore).
-- ``FatalTargetIsolation``: both links disabled from ``100.130 ms`` to
-  ``150.130 ms``; ECU 2 enters ``HALT`` at ``140.138 ms`` and does not resume
-  even after connectivity returns.
-- ``CorruptedRedundantCopy``: ``faultLinkA`` corrupts bit 64 of the slot 3 A
-  copy at ``100.205 ms`` (applied at ``100.212175 ms``); ECU 2 rejects the
-  frame CRC on A while admitting sequence 20 cleanly on B.
-- ``StarBranchIsolation``: ``starB`` branch 2 is disabled from ``100.130 ms`` to
-  ``120.130 ms`` in quiescent NIT intervals while channel A maintains delivery.
+.. figure:: media/dependability.png
+   :alt: ECU 2 state changes and delivery results for single and dual channel faults.
+
+   Compare the two periods of isolation. Missing clock corrections can
+   keep the controller out of service after the fault ends.
+
+These transition times depend on the clock correction limits in
+:download:`omnetpp.ini <../omnetpp.ini>`. The
+:download:`analysis settings <../experiment.json>` specify the observation
+interval and the fault windows.
 
 Run the configurations
 ----------------------
 
-Run from ``showcases/flexray/dependability``:
+Start in ``showcases/flexray/dependability``.
 
 .. code-block:: sh
 
-   rodas --debug -u Cmdenv -c Reference -r 0
-   rodas --debug -u Cmdenv -c ChannelAFault -r 0
-   rodas --debug -u Cmdenv -c RecoverableTargetIsolation -r 0
-   rodas --debug -u Cmdenv -c FatalTargetIsolation -r 0
-   rodas --debug -u Cmdenv -c CorruptedRedundantCopy -r 0
-   rodas --debug -u Cmdenv -c StarBranchIsolation -r 0
+   rodas --release -u Cmdenv -c Reference -r 0
+   rodas --release -u Cmdenv -c ChannelAFault -r 0
+   rodas --release -u Cmdenv -c RecoverableTargetIsolation -r 0
+   rodas --release -u Cmdenv -c FatalTargetIsolation -r 0
+   rodas --release -u Cmdenv -c CorruptedRedundantCopy -r 0
+   rodas --release -u Cmdenv -c StarBranchIsolation -r 0
 
 Analyze and plot with ``python3 ../analyze.py dependability``.
 

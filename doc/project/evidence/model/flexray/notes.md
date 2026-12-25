@@ -1,16 +1,39 @@
 # FlexRay model timing
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [FlexRay standards profile](../../protocol/flexray/standards.md), [FlexRay ports](../../../design/decisions.md#d-flexray-ports)
+A FlexRay controller measures time in **microticks** from its local
+oscillator. It groups them into **macroticks** to run the shared schedule.
+Clock corrections can change the number of microticks in a macrotick.
+The [model architecture](../../../design/flexray-model-architecture.md)
+shows how the controller adjusts its clock.
 
-Basic Configuration 1a uses a 1 µs nominal macrotick with 40 nominal 25 ns microticks. The 5 ms cycle comprises 85 × 35 µs static slots, 219 × 9 µs dynamic minislots, a 40 µs symbol window and 14 µs of network idle time. Both action-point offsets are 4 macroticks. Odd-cycle correction begins at macrotick 4990. The static payload is 8 words and cycle 63 wraps to cycle 0. [PCTS10 chapter 3, pp. 798–800](../../../../../../inet-standards/flexray-protocol-conformance-3.0.1.pdf#page=798)
+## What fits in one cycle?
 
-Three-ECU timing fixtures use frequency offsets of −100, +100 and 0 ppm. Adjacent passive taps are 125 ns apart on A and 250 ns apart on B. The active star adds 100 ns forwarding to two 75 ns branch paths. The greatest path difference is 375 ns. With 2 microticks of damping and maximum clock deviation 0.0003, the Appendix B estimate is approximately 2.73 µs. The target is a 3 µs maximum phase spread over 16 consecutive cycle starts beginning 16 cycles after active operation or the fixture epoch. [PS10 §§B.4.2.3, B.4.26–B.4.28](../../../../../../inet-standards/flexray-protocol-3.0.1.pdf#page=289)
+In Basic Configuration 1a, 40 nominal 25 ns microticks make one 1 µs
+macrotick. One 5 ms cycle has four parts.
 
-End-of-slot validation accepts a frame whose decoding completes exactly at the boundary. Idle or frame observations at that timestamp run before the MAC boundary. A DTS milestone at the cutoff meets the deadline. A start at the last instant of the star setup window is admitted. A finite transmission ending at the beginning of another contributes no overlap. These model conventions require explicit equality tests because event insertion order can differ between topologies.
+| Part | Duration | How to read it |
+| --- | ---: | --- |
+| Static segment | 85 × 35 µs | Each reserved slot lasts the same time. The configured payload is eight 16-bit words. |
+| Dynamic segment | 219 × 9 µs | Each empty slot costs a minislot. A transmission consumes more of the segment. |
+| Symbol window | 40 µs | Time reserved for protocol symbols. |
+| Network idle time | 14 µs | The bus stays quiet while the controllers can adjust timing. |
 
-The PHY models digital activity and propagation. Electrical pin behavior and transceiver conformance measurements require a different fidelity. [NXP TJA1081 transceiver](https://www.nxp.com/docs/en/data-sheet/TJA1081.pdf) · [NXP TJA1085 coupler](https://www.nxp.com/docs/en/data-sheet/TJA1085.pdf)
+Both action points, where a scheduled transmission can start, have offsets
+of four macroticks. In odd cycles the offset correction starts at macrotick
+4990. Cycle 0 follows cycle 63. See the [standards profile](../../protocol/flexray/standards.md)
+and [PCTS10 chapter 3, pp. 798–800](../../../../../../inet-standards/flexray-protocol-conformance-3.0.1.pdf#page=798).
 
-The extension studies use script times tied to observed cycle starts, slot assembly points and idle intervals. The workload analyzer compares releases with the observed slot assembly time and uses a half-open time window for goodput and wire occupancy. The dependability analyzer checks the controller transitions and received copies against each fault interval. [Workload experiment definitions](../../../../../showcases/flexray/workloads/experiment.json) · [Dependability experiment definitions](../../../../../showcases/flexray/dependability/experiment.json) · [Scripted drift](../../../../../showcases/flexray/synchronization/doc/index.rst)
+## How far apart can the clocks be?
+
+The three electronic control units (ECUs) use frequency offsets of −100, +100 and 0 ppm. Adjacent passive taps are 125 ns apart on A and 250 ns apart on B. The active star adds 100 ns forwarding to two 75 ns branch paths. The greatest path difference is 375 ns. With 2 microticks of damping and maximum clock deviation 0.0003, the Appendix B estimate is approximately 2.73 µs. The target is a 3 µs maximum phase spread over 16 consecutive cycle starts beginning 16 cycles after active operation or the fixture epoch. [PS10 §§B.4.2.3, B.4.26–B.4.28](../../../../../../inet-standards/flexray-protocol-3.0.1.pdf#page=289)
+
+End-of-slot validation accepts a frame whose decoding completes exactly at the boundary. Idle or frame observations at that timestamp run before the MAC boundary. A dynamic trailing sequence (DTS) milestone at the cutoff meets the deadline. A start at the last instant of the star setup window is admitted. A finite transmission ending at the beginning of another contributes no overlap. These model conventions require explicit equality tests because event insertion order can differ between topologies.
+
+The physical layer (PHY) models digital activity and propagation. A measurement of voltage at a pin would require an electrical model. [NXP TJA1081 transceiver](https://www.nxp.com/docs/en/data-sheet/TJA1081.pdf) · [NXP TJA1085 coupler](https://www.nxp.com/docs/en/data-sheet/TJA1085.pdf)
+
+## Reading the showcase measurements
+
+The extension studies time their actions relative to observed cycle starts, slot assembly points and idle intervals. The workload analyzer compares releases with the observed slot assembly time and uses a time window that includes the start and excludes the end when measuring useful throughput and wire occupancy. The dependability analyzer checks the controller transitions and received copies against each fault interval. [Workload experiment definitions](../../../../../showcases/flexray/workloads/experiment.json) · [Dependability experiment definitions](../../../../../showcases/flexray/dependability/experiment.json) · [Scripted drift](../../../../../showcases/flexray/synchronization/doc/index.rst)
 
 ## Timing evidence from the automotive tests
 

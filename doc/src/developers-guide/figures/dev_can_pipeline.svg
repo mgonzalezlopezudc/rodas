@@ -1,71 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="876" viewBox="0 0 1140 876">
-  <defs>
-    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
-    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
-  </defs>
-  <rect x="0" y="0" width="1140" height="876" fill="#ffffff"/>
-  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
-  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">CAN &amp; ISO-TP C++ Packet, Tag &amp; CanSignal Transformation Pipeline</text>
-  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Tracing one payload end-to-end across Application, IsoTp, CanMac, CanPhy, CanBus, and receiving acceptance filters</text>
-
-  <!-- TX Path Container -->
-  <rect x="16" y="94" width="1108" height="362" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="32" y="108" width="779" height="38" rx="19.0" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="421.5" y="133.1" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">TX Path — Transmitting ECU (CanNode): Application → Queue → MAC → PHY</text>
-  <rect x="32" y="160" width="340" height="128" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
-  <image x="46" y="190" width="78" height="68" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/client_vl.png"/>
-  <text x="136" y="194" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#15803d">CanApp / UdsApp</text>
-  <text x="136" y="222" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="136" dy="0">BytesChunk + CanReq</tspan><tspan x="136" dy="23">(or IsoTpReq) +</tspan><tspan x="136" dy="23">DispatchProtocolReq</tspan></text>
-  <line x1="374" y1="224" x2="396" y2="224" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="400" y="160" width="340" height="128" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="570" y="194" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#b45309">IsoTp (optional)</text>
-  <text x="570.0" y="222" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="570.0" dy="0">Segments SDU (SF / FF)</tspan><tspan x="570.0" dy="23">Prepends IsoTpHeader</tspan><tspan x="570.0" dy="23">Attaches CanReq</tspan></text>
-  <line x1="742" y1="224" x2="764" y2="224" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="768" y="160" width="340" height="128" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="938" y="194" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d4ed8">TX Queue</text>
-  <text x="938.0" y="222" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="938.0" dy="0">PacketQueue +</tspan><tspan x="938.0" dy="23">CanIdPacketComparator</tspan><tspan x="938.0" dy="23">or LatestValueQueue</tspan></text>
-  <path d="M 202 288 L 202 313 L 838 313 L 838 292" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr-green)"/>
-  <rect x="328" y="299" width="383" height="26" rx="13" fill="#f8fafc"/>
-  <text x="520" y="318" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">Direct CAN frames bypass IsoTp cleanly</text>
-  <line x1="980" y1="288" x2="980" y2="334" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="586" y="338" width="522" height="104" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <image x="606" y="357" width="96" height="67" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
-  <text x="720" y="371" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#1d4ed8">CanMac (TX)</text>
-  <text x="720" y="398" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="720" dy="0">Pulls via PacketSink · Pops CanReq</tspan><tspan x="720" dy="24">Adds CanFrameHeader → ARB</tspan></text>
-  <line x1="584" y1="390" x2="558" y2="390" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="32" y="338" width="522" height="104" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="56" y="371" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#6d28d9">CanPhy (TX)</text>
-  <text x="56" y="398" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="56" dy="0">CanBitTiming::build · Exact stuffing &amp; CRC</tspan><tspan x="56" dy="24">Optional BER / burst fault injection</tspan></text>
-
-  <!-- Shared Medium & RX Path Container -->
-  <rect x="16" y="510" width="1108" height="350" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="254" y="524" width="840" height="38" rx="19.0" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
-  <text x="674.0" y="549.0" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#b91c1c">Shared Medium &amp; RX Path — Receiving ECU (CanNode): CanBus → PHY → MAC → App</text>
-  <line x1="140" y1="442" x2="140" y2="571" stroke="#ef4444" stroke-width="2.8" marker-end="url(#arr-red)"/>
-  <rect x="164" y="464" width="228" height="34" rx="17.0" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="278.0" y="486.8" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#b91c1c">CanSignal (ARB_BID)</text>
-  <rect x="32" y="576" width="522" height="114" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
-  <text x="56" y="610" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#b91c1c">CanBus (Medium)</text>
-  <text x="56" y="638" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="56" dy="0">MSB-first wired-AND arbitration across ECUs</tspan><tspan x="56" dy="24">Resolves collisions, error / overload phases &amp; IFS</tspan></text>
-  <line x1="556" y1="633" x2="582" y2="633" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="586" y="576" width="522" height="114" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="610" y="610" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#6d28d9">CanPhy (RX)</text>
-  <text x="610" y="638" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="610" dy="0">Receives DATA_FRAME from CanBus</tspan><tspan x="610" dy="24">Injects RX faults · Forwards frame to CanMac</tspan></text>
-  <line x1="847" y1="690" x2="847" y2="714" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="586" y="718" width="522" height="128" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <image x="606" y="748" width="96" height="67" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
-  <text x="720" y="752" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#1d4ed8">CanMac (RX)</text>
-  <text x="720" y="780" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="720" dy="0">Emits packetReceived signal</tspan><tspan x="720" dy="24">Runs AcceptanceFilter on CAN ID</tspan><tspan x="720" dy="24">Pops CanFrameHeader + attaches CanInd</tspan></text>
-  <line x1="584" y1="782" x2="558" y2="782" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <rect x="32" y="718" width="522" height="128" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
-  <image x="56" y="740" width="84" height="83" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/monitor_vl.png"/>
-  <text x="160" y="752" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#15803d">IsoTp / App (RX)</text>
-  <text x="160" y="780" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#334155"><tspan x="160" dy="0">Reassembles multi-frame SDU (IsoTpInd)</tspan><tspan x="160" dy="24">or delivers single-frame CanInd</tspan><tspan x="160" dy="24">directly to receiving CanApp / UdsApp</tspan></text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: can_pipeline Pages: 1 -->
+<svg width="831pt" height="348pt"
+ viewBox="0.00 0.00 831.00 348.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 343.5)">
+<title>can_pipeline</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-343.5 826.88,-343.5 826.88,4 -4,4"/>
+<!-- app -->
+<g id="node1" class="node">
+<title>app</title>
+<path fill="#ecfdf5" stroke="#10b981" d="M114.25,-339.5C114.25,-339.5 12,-339.5 12,-339.5 6,-339.5 0,-333.5 0,-327.5 0,-327.5 0,-305.25 0,-305.25 0,-299.25 6,-293.25 12,-293.25 12,-293.25 114.25,-293.25 114.25,-293.25 120.25,-293.25 126.25,-299.25 126.25,-305.25 126.25,-305.25 126.25,-327.5 126.25,-327.5 126.25,-333.5 120.25,-339.5 114.25,-339.5"/>
+<text xml:space="preserve" text-anchor="middle" x="63.12" y="-326" font-family="Helvetica,sans-Serif" font-size="10.00">CanApp</text>
+<text xml:space="preserve" text-anchor="middle" x="63.12" y="-313.25" font-family="Helvetica,sans-Serif" font-size="10.00">BytesChunk + CanReq</text>
+<text xml:space="preserve" text-anchor="middle" x="63.12" y="-300.5" font-family="Helvetica,sans-Serif" font-size="10.00">(or IsoTpReq)</text>
+</g>
+<!-- isotp -->
+<g id="node2" class="node">
+<title>isotp</title>
+<path fill="#fef3c7" stroke="#d97706" stroke-dasharray="5,2" d="M311.75,-339.5C311.75,-339.5 200.5,-339.5 200.5,-339.5 194.5,-339.5 188.5,-333.5 188.5,-327.5 188.5,-327.5 188.5,-305.25 188.5,-305.25 188.5,-299.25 194.5,-293.25 200.5,-293.25 200.5,-293.25 311.75,-293.25 311.75,-293.25 317.75,-293.25 323.75,-299.25 323.75,-305.25 323.75,-305.25 323.75,-327.5 323.75,-327.5 323.75,-333.5 317.75,-339.5 311.75,-339.5"/>
+<text xml:space="preserve" text-anchor="middle" x="256.12" y="-326" font-family="Helvetica,sans-Serif" font-size="10.00">IsoTp (optional)</text>
+<text xml:space="preserve" text-anchor="middle" x="256.12" y="-313.25" font-family="Helvetica,sans-Serif" font-size="10.00">Segment + IsoTpHeader</text>
+<text xml:space="preserve" text-anchor="middle" x="256.12" y="-300.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ CanReq</text>
+</g>
+<!-- app&#45;&gt;isotp -->
+<g id="edge1" class="edge">
+<title>app&#45;&gt;isotp</title>
+<path fill="none" stroke="#334155" d="M126.59,-316.38C142.66,-316.38 160.11,-316.38 176.86,-316.38"/>
+<polygon fill="#334155" stroke="#334155" points="176.79,-319.88 186.79,-316.38 176.79,-312.88 176.79,-319.88"/>
+<text xml:space="preserve" text-anchor="middle" x="157.38" y="-322.07" font-family="Helvetica,sans-Serif" font-size="9.00">via ISO&#45;TP</text>
+</g>
+<!-- q -->
+<g id="node3" class="node">
+<title>q</title>
+<path fill="#eff6ff" stroke="#3b82f6" d="M213.62,-240.88C213.62,-240.88 104.62,-240.88 104.62,-240.88 98.62,-240.88 92.62,-234.88 92.62,-228.88 92.62,-228.88 92.62,-216.88 92.62,-216.88 92.62,-210.88 98.62,-204.88 104.62,-204.88 104.62,-204.88 213.62,-204.88 213.62,-204.88 219.62,-204.88 225.62,-210.88 225.62,-216.88 225.62,-216.88 225.62,-228.88 225.62,-228.88 225.62,-234.88 219.62,-240.88 213.62,-240.88"/>
+<text xml:space="preserve" text-anchor="middle" x="159.12" y="-226.12" font-family="Helvetica,sans-Serif" font-size="10.00">PacketQueue</text>
+<text xml:space="preserve" text-anchor="middle" x="159.12" y="-213.38" font-family="Helvetica,sans-Serif" font-size="10.00">CanIdPacketComparator</text>
+</g>
+<!-- app&#45;&gt;q -->
+<g id="edge3" class="edge">
+<title>app&#45;&gt;q</title>
+<path fill="none" stroke="#334155" d="M86.86,-292.76C100.78,-279.49 118.4,-262.69 132.76,-249.01"/>
+<polygon fill="#334155" stroke="#334155" points="134.86,-251.84 139.69,-242.4 130.03,-246.77 134.86,-251.84"/>
+<text xml:space="preserve" text-anchor="middle" x="140.87" y="-266.7" font-family="Helvetica,sans-Serif" font-size="9.00">direct CAN</text>
+</g>
+<!-- isotp&#45;&gt;q -->
+<g id="edge2" class="edge">
+<title>isotp&#45;&gt;q</title>
+<path fill="none" stroke="#334155" d="M232.15,-292.76C218.08,-279.49 200.27,-262.69 185.77,-249.01"/>
+<polygon fill="#334155" stroke="#334155" points="188.44,-246.71 178.76,-242.4 183.63,-251.8 188.44,-246.71"/>
+<text xml:space="preserve" text-anchor="middle" x="246.43" y="-266.7" font-family="Helvetica,sans-Serif" font-size="9.00">CAN segments</text>
+</g>
+<!-- mac_tx -->
+<g id="node4" class="node">
+<title>mac_tx</title>
+<path fill="#eff6ff" stroke="#3b82f6" d="M427.88,-246C427.88,-246 308.38,-246 308.38,-246 302.38,-246 296.38,-240 296.38,-234 296.38,-234 296.38,-211.75 296.38,-211.75 296.38,-205.75 302.38,-199.75 308.38,-199.75 308.38,-199.75 427.88,-199.75 427.88,-199.75 433.88,-199.75 439.88,-205.75 439.88,-211.75 439.88,-211.75 439.88,-234 439.88,-234 439.88,-240 433.88,-246 427.88,-246"/>
+<text xml:space="preserve" text-anchor="middle" x="368.12" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">CanMac (TX)</text>
+<text xml:space="preserve" text-anchor="middle" x="368.12" y="-219.75" font-family="Helvetica,sans-Serif" font-size="10.00">Pop CanReq,</text>
+<text xml:space="preserve" text-anchor="middle" x="368.12" y="-207" font-family="Helvetica,sans-Serif" font-size="10.00">Prepend CanFrameHeader</text>
+</g>
+<!-- q&#45;&gt;mac_tx -->
+<g id="edge4" class="edge">
+<title>q&#45;&gt;mac_tx</title>
+<path fill="none" stroke="#334155" d="M226.12,-222.88C244.78,-222.88 265.29,-222.88 284.77,-222.88"/>
+<polygon fill="#334155" stroke="#334155" points="284.58,-226.38 294.58,-222.88 284.58,-219.38 284.58,-226.38"/>
+<text xml:space="preserve" text-anchor="middle" x="261" y="-228.57" font-family="Helvetica,sans-Serif" font-size="9.00">peek or pull</text>
+</g>
+<!-- phy_tx -->
+<g id="node5" class="node">
+<title>phy_tx</title>
+<path fill="#e0e7ff" stroke="#4f46e5" d="M420.38,-152.5C420.38,-152.5 315.88,-152.5 315.88,-152.5 309.88,-152.5 303.88,-146.5 303.88,-140.5 303.88,-140.5 303.88,-118.25 303.88,-118.25 303.88,-112.25 309.88,-106.25 315.88,-106.25 315.88,-106.25 420.38,-106.25 420.38,-106.25 426.38,-106.25 432.38,-112.25 432.38,-118.25 432.38,-118.25 432.38,-140.5 432.38,-140.5 432.38,-146.5 426.38,-152.5 420.38,-152.5"/>
+<text xml:space="preserve" text-anchor="middle" x="368.12" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">CanPhy (TX)</text>
+<text xml:space="preserve" text-anchor="middle" x="368.12" y="-126.25" font-family="Helvetica,sans-Serif" font-size="10.00">CanBitTiming duration,</text>
+<text xml:space="preserve" text-anchor="middle" x="368.12" y="-113.5" font-family="Helvetica,sans-Serif" font-size="10.00">Stuffing &amp; Faults</text>
+</g>
+<!-- mac_tx&#45;&gt;phy_tx -->
+<g id="edge5" class="edge">
+<title>mac_tx&#45;&gt;phy_tx</title>
+<path fill="none" stroke="#334155" d="M368.12,-199.26C368.12,-188.62 368.12,-175.72 368.12,-163.97"/>
+<polygon fill="#334155" stroke="#334155" points="371.63,-164.25 368.13,-154.25 364.63,-164.25 371.63,-164.25"/>
+<text xml:space="preserve" text-anchor="middle" x="409" y="-173.2" font-family="Helvetica,sans-Serif" font-size="9.00">CAN_SIG_ARB_BID</text>
+</g>
+<!-- bus -->
+<g id="node6" class="node">
+<title>bus</title>
+<polygon fill="#fee2e2" stroke="#dc2626" points="645.25,-147.38 499,-147.38 495,-143.38 495,-111.38 641.25,-111.38 645.25,-115.38 645.25,-147.38"/>
+<polyline fill="none" stroke="#dc2626" points="641.25,-143.38 495,-143.38"/>
+<polyline fill="none" stroke="#dc2626" points="641.25,-143.38 641.25,-111.38"/>
+<polyline fill="none" stroke="#dc2626" points="641.25,-143.38 645.25,-147.38"/>
+<text xml:space="preserve" text-anchor="middle" x="570.12" y="-132.62" font-family="Helvetica,sans-Serif" font-size="10.00">CanBus</text>
+<text xml:space="preserve" text-anchor="middle" x="570.12" y="-119.88" font-family="Helvetica,sans-Serif" font-size="10.00">Resolve bids and broadcast</text>
+</g>
+<!-- phy_tx&#45;&gt;bus -->
+<g id="edge6" class="edge">
+<title>phy_tx&#45;&gt;bus</title>
+<path fill="none" stroke="#334155" d="M432.87,-129.38C449.06,-129.38 466.68,-129.38 483.73,-129.38"/>
+<polygon fill="#334155" stroke="#334155" points="483.32,-132.88 493.32,-129.38 483.32,-125.88 483.32,-132.88"/>
+<text xml:space="preserve" text-anchor="middle" x="463.69" y="-135.07" font-family="Helvetica,sans-Serif" font-size="9.00">CanSignal</text>
+</g>
+<!-- mac_rx -->
+<g id="node7" class="node">
+<title>mac_rx</title>
+<path fill="#eff6ff" stroke="#3b82f6" d="M620.5,-59C620.5,-59 519.75,-59 519.75,-59 513.75,-59 507.75,-53 507.75,-47 507.75,-47 507.75,-12 507.75,-12 507.75,-6 513.75,0 519.75,0 519.75,0 620.5,0 620.5,0 626.5,0 632.5,-6 632.5,-12 632.5,-12 632.5,-47 632.5,-47 632.5,-53 626.5,-59 620.5,-59"/>
+<text xml:space="preserve" text-anchor="middle" x="570.12" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00">CanMac (RX)</text>
+<text xml:space="preserve" text-anchor="middle" x="570.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">CanAcceptanceFilter,</text>
+<text xml:space="preserve" text-anchor="middle" x="570.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">Pop CanFrameHeader,</text>
+<text xml:space="preserve" text-anchor="middle" x="570.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Attach CanInd</text>
+</g>
+<!-- bus&#45;&gt;mac_rx -->
+<g id="edge7" class="edge">
+<title>bus&#45;&gt;mac_rx</title>
+<path fill="none" stroke="#334155" d="M570.12,-110.88C570.12,-99.71 570.12,-84.75 570.12,-70.77"/>
+<polygon fill="#334155" stroke="#334155" points="573.63,-70.87 570.13,-60.87 566.63,-70.87 573.63,-70.87"/>
+<text xml:space="preserve" text-anchor="middle" x="617" y="-79.7" font-family="Helvetica,sans-Serif" font-size="9.00">via receiving CanPhy</text>
+</g>
+<!-- app_rx -->
+<g id="node8" class="node">
+<title>app_rx</title>
+<path fill="#ecfdf5" stroke="#10b981" d="M810.88,-47.5C810.88,-47.5 697.38,-47.5 697.38,-47.5 691.38,-47.5 685.38,-41.5 685.38,-35.5 685.38,-35.5 685.38,-23.5 685.38,-23.5 685.38,-17.5 691.38,-11.5 697.38,-11.5 697.38,-11.5 810.88,-11.5 810.88,-11.5 816.88,-11.5 822.88,-17.5 822.88,-23.5 822.88,-23.5 822.88,-35.5 822.88,-35.5 822.88,-41.5 816.88,-47.5 810.88,-47.5"/>
+<text xml:space="preserve" text-anchor="middle" x="754.12" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">IsoTp / CanApp (RX)</text>
+<text xml:space="preserve" text-anchor="middle" x="754.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">Reassemble or Consume</text>
+</g>
+<!-- mac_rx&#45;&gt;app_rx -->
+<g id="edge8" class="edge">
+<title>mac_rx&#45;&gt;app_rx</title>
+<path fill="none" stroke="#334155" d="M632.93,-29.5C646.03,-29.5 660,-29.5 673.64,-29.5"/>
+<polygon fill="#334155" stroke="#334155" points="673.47,-33 683.47,-29.5 673.47,-26 673.47,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="658.94" y="-35.2" font-family="Helvetica,sans-Serif" font-size="9.00">sendUp</text>
+</g>
+</g>
 </svg>

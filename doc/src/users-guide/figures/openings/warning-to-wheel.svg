@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">From a wireless warning to the wheel brake</title>
+  <defs>
+    <image id="vehicle" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/vehicle_vl.png"/>
+    <marker id="arrow4280c9" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#4280c9"/></marker>
+    <linearGradient id="sign" x2="0" y2="1">
+      <stop stop-color="#ff967e"/><stop offset="1" stop-color="#ce4032"/>
+    </linearGradient>
+    <g id="warning" stroke-linejoin="round">
+      <path d="M0-41L46 38H-46Z" fill="url(#sign)" stroke="#aa493b" stroke-width="7"/>
+      <path d="M0-41L46 38H-46Z" fill="none" stroke="url(#sign)" stroke-width="4"/>
+      <path d="M0-25L33 30H-33Z" fill="#fffdf5" stroke="#fffdf5" stroke-width="2"/>
+      <path d="M-4-7H4L3 13H-3Z" fill="#374c60"/><circle cy="21" r="4" fill="#374c60"/>
+    </g>
+    <marker id="arrow43958b" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#43958b"/></marker>
+    <image id="ecu" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/ecu_vl.png"/>
+    <marker id="arrow087769" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#087769"/></marker>
+    <image id="gateway" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/gateway_vl.png"/>
+    <linearGradient id="metal" x1="0" x2="1" y1="0.15" y2="0.85">
+      <stop stop-color="#657d93"/><stop offset=".33" stop-color="#f8fbff"/>
+      <stop offset=".65" stop-color="#98aec3"/><stop offset=".88" stop-color="#dfe9f3"/><stop offset="1" stop-color="#8199ad"/>
+    </linearGradient>
+    <linearGradient id="caliper" x2="1" y2=".6">
+      <stop stop-color="#ff9881"/><stop offset=".42" stop-color="#eb5a44"/><stop offset="1" stop-color="#a82a24"/>
+    </linearGradient>
+    <g id="brake" stroke="#435569" stroke-width="1.5" transform="rotate(-16)">
+      <ellipse cx="4" cy="3" rx="43" ry="48" fill="#72869a"/>
+      <ellipse rx="43" ry="48" fill="url(#metal)"/>
+      <ellipse rx="39" ry="44" stroke="#f8fbff" fill="none"/>
+      <ellipse rx="32" ry="37" fill="none" stroke="#566979" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 10.7"/>
+      <ellipse rx="23" ry="27" fill="#50637b"/>
+      <ellipse cx="-4" cy="-1" rx="21" ry="25" fill="url(#metal)"/>
+      <ellipse cx="-4" cy="-1" rx="14" ry="17" stroke-width="5" stroke-dasharray=".2 15.4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="-4" cy="-1" rx="8" ry="9" fill="#324761"/>
+      <path d="M22-39Q40-35 47-7T41 29L24 25 19 15Q29-6 13-27Z" fill="url(#caliper)" stroke="#8f3028"/>
+      <path d="M19-26Q35-7 25 18M25-34L36-24" fill="none" stroke="#ffa388" stroke-width="2.5"/>
+      <path d="M24-21Q34-7 30 9L40 11Q46-8 32-26Z" fill="#d44532" stroke="#ad3727"/>
+    </g>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#eaf3ff"/>
+  <rect x="401" y="0" width="499" height="300" rx="14" fill="#e6f8f2"/>
+  <text x="198" y="46" fill="#235aab" font-size="26" font-weight="bold">Brake warning</text>
+  <text x="648" y="46" fill="#087769" font-size="26" font-weight="bold">Inside the following car</text>
+  <rect x="18" y="122" width="363" height="95" rx="7" fill="#c7d7e4"/>
+  <path d="M20 130h359" stroke="#f8fcff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M20 209h359" stroke="#f8fcff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <use href="#vehicle" transform="translate(101 169) rotate(180) scale(1.23)"/>
+  <use href="#vehicle" transform="translate(299 169) rotate(180) scale(1.23)"/>
+  <path d="M170 152l12-6M171 169h15M170 186l12 6" stroke="#d85f4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M101 127C124 60 267 60 299 127" stroke="#4280c9" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow4280c9)"/>
+  <use href="#warning" transform="translate(199 80) scale(0.42)"/>
+  <text x="99" y="259" fill="#b23d42" font-size="23" font-weight="bold">Brakes</text>
+  <text x="298" y="259" fill="#235aab" font-size="23" font-weight="bold">Receives</text>
+  <path d="M365 168H428" stroke="#43958b" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="6 6" marker-end="url(#arrow43958b)"/>
+  <use href="#ecu" transform="translate(486 162)"/>
+  <path d="M549 165h42" stroke="#087769" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow087769)"/>
+  <use href="#gateway" transform="translate(650 162) scale(1.01)"/>
+  <path d="M708 165h41" stroke="#087769" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow087769)"/>
+  <use href="#brake" transform="translate(810 160) scale(1.03)"/>
+  <text x="483" y="259" fill="#304660" font-size="22" font-weight="bold">Controller</text>
+  <text x="650" y="259" fill="#304660" font-size="22" font-weight="bold">Gateway</text>
+  <text x="811" y="259" fill="#304660" font-size="22" font-weight="bold">Brake</text>
+</svg>

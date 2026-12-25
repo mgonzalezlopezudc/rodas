@@ -1,15 +1,50 @@
 # ITS-G5 stations on a SUMO road
 
-Enable `ItsG5SumoShowcases` and use the native SUMO dependencies. Run from this directory with `rodas -u Cmdenv -c Profile1`, `Profile2` or `Mixed`. Use `-u Qtenv` to see the sampled vehicles. These three configurations use a 100 ms SUMO step, SUMO seed 42, OMNeT++ seed set 0 and a 4 s time limit.
+Why can a car receive messages from nearby vehicles yet miss a warning?
+This showcase separates radio reception from the decision to deliver a
+warning to a particular area. The [intersection](#signalized-intersection)
+then uses received messages to identify the right traffic light, advise a
+driver on speed and give an emergency vehicle priority.
 
-The roadside station at the origin publishes a 35 m circular DENM. One vehicle is in the area and another is within radio reach outside the circle. A third vehicle arrives and its station is deleted. The surviving vehicles continue to transmit CAMs over BTP-B and GeoNetworking SHB. The profile matrix varies the radio while preserving the SUMO routes.
+Use the [extended RODAS build](../../../../README.md#extended-framework).
+After sourcing `setenv` in the repository root, run from this directory.
+Use `-u Qtenv` to watch the vehicles.
+
+```sh
+for c in Profile1 Profile2 Mixed; do
+    rodas --release -u Cmdenv -c "$c" -r 0
+done
+```
+
+SUMO, the road traffic simulator, advances in 100 ms steps. In RODAS,
+`SumoNodeManager` creates a station for each equipped vehicle and removes
+it when the trip ends. `SumoMobility` updates the station's position.
+At 800 ms the roadside station sends a Decentralized Environmental
+Notification Message (DENM) about a hazard within 35 m of the origin.
+Cars also broadcast their motion in Cooperative Awareness Messages (CAMs).
+
+| Station | Role | CAMs received | DENMs accepted |
+| --- | --- | ---: | ---: |
+| `vehicle[0]` | Inside the warning area | 3 | 1 |
+| `vehicle[1]` | Outside the warning area | 6 | 0 |
+| `vehicle[2]` | Ends its short trip and leaves the simulation | 0 | 0 |
+
+Compare `camReceived:count` and `denmReceived:count` in the scalar results.
+GeoNetworking broadcasts CAMs directly to neighbors in one hop. For a DENM
+it checks the destination area before delivering the warning to the
+application. The six CAMs show that the outside car can hear other
+stations. A DENM count of zero alone cannot diagnose radio loss.
+
+The counts were identical in all three 4 s runs with OMNeT++ seed set 0
+and SUMO seed 42. `Profile1` uses legacy 10 MHz OFDM, `Profile2` uses
+next-generation vehicular (NGV) frames, and `Mixed` pairs a legacy
+roadside station with NGV-capable cars using a compatible frame format.
 
 The base configurations place vehicle antennas at SUMO's front-bumper centre. The 3D configurations below use roof antennas. The flat INET scene uses SUMO's raw X east and Y north coordinates. The road coordinates already include the 15 m east and 10 m south offsets. The WGS84 origin is 0° N, 0° E.
 
 ## 3D views in Qtenv
 
-Build OMNeT++ with Qtenv and OpenSceneGraph, enable `ItsG5SumoOsgShowcases`
-and rebuild RODAS. From the `osg/` directory, launch either scene and select
+Use OMNeT++ with Qtenv and OpenSceneGraph support and the extended build. From the `osg/` directory, launch either scene and select
 the 3D view in the network inspector. Append `-3D` to the corresponding
 configuration name for the other radio profiles.
 
@@ -25,8 +60,8 @@ rodas --release -u Qtenv -f intersection.ini -c CivicSquare
 rodas --release -u Qtenv -f intersection.ini -c WestApproach
 rodas --release -u Qtenv -f intersection.ini -c SouthApproach
 rodas --release -u Qtenv -f intersection.ini -c StreetLevel
-rodas --debug -u Qtenv -c Profile1-3D --result-dir=results/road-3d
-rodas --debug -u Qtenv -f intersection.ini -c Intersection-3D --result-dir=results/intersection-3d
+rodas --release -u Qtenv -c Profile1-3D --result-dir=results/road-3d
+rodas --release -u Qtenv -f intersection.ini -c Intersection-3D --result-dir=results/intersection-3d
 ```
 
 In the 3D intersection the signal heads display the latest SUMO sample.
@@ -93,11 +128,47 @@ netconvert --node-files road.nod.xml --edge-files road.edg.xml \
 
 ## Signalized intersection
 
-Run `rodas -u Cmdenv -f intersection.ini -c Intersection` for legacy 10 MHz OFDM. Use `IntersectionProfile2` or `IntersectionMixed` for the other radio configurations. Select Qtenv with `-u Qtenv`. The 5 s run covers a full fixed-time program and spans a UTC hour boundary.
+A car approaching a junction may see several lights. Which one governs
+its path? Run the 5 s scenario with legacy 10 MHz OFDM, NGV or a mix.
+Each run spans one complete signal cycle and crosses a UTC hour boundary.
 
-The roadside station publishes MAPEM once per second and sends SPATEM from each completed SUMO step. The movement from west to east uses lane pair 1 to 3 and signal group 2. The movement from south to east uses lane pair 2 to 3 and signal group 1. Both messages carry geometry revision 9. Vehicles observe their own movement through the radio and use the incoming phase until it is 300 ms old. A timing bound is the earliest possible change based on SUMO's next controller switch. SUMO drives both vehicles.
+```sh
+for c in Intersection IntersectionProfile2 IntersectionMixed; do
+    rodas --release -u Cmdenv -f intersection.ini -c "$c" -r 0
+done
+```
 
-Open the observer's `movementPhase`, `movementTimingBound` and `movementObservationAge` vectors. The phase values 3, 6 and 8 represent stop, protected movement and protected clearance. The value −1 denotes an unavailable observation. Timing bounds use absolute simulation seconds.
+`SumoIntersectionStateProvider` reads the junction map and the signal
+program. The roadside station broadcasts two complementary messages.
+`MapemService` sends a map (MAPEM) once per second. It connects a pair of
+lanes to a signal group, the set of movements controlled by the same light.
+`SpatemService` reports the state and timing of those groups (SPATEM)
+after each 100 ms traffic step.
+
+```mermaid
+flowchart LR
+    W["West entrance · lane 1"] --> G2["Group 2"]
+    S["South entrance · lane 2"] --> G1["Group 1"]
+    G1 --> E["East exit · lane 3"]
+    G2 --> E
+    P["SPATEM at 0.3 s"] -. "Green" .-> G1
+    P -. "Red" .-> G2
+```
+
+Each car's `IntersectionObservationApp` matches the two messages by
+intersection and map revision (9 here), then looks up the group for its
+lane pair. Inspect `movementPhase` at about 0.3002 s in `Intersection`.
+The car from the south (`vehicle[0]`) sees protected green (6). The car
+from the west (`vehicle[1]`) sees red (3). At about 1.3002 s the south
+approach changes to clearance (8), the yellow interval before conflicting
+traffic can proceed.
+
+Compare `movementObservationAge` with `movementTimingBound`. The first
+measures how old the observation is. The second gives the earliest time
+the phase could change, in absolute simulation seconds. A phase value of
+−1 means the observer has no usable information, for example before the
+first map arrives or once the signal report is 300 ms old. SUMO drives
+both vehicles independently of these observations in this scenario.
 
 The intersection shares node and edge inputs with the native traffic-light showcase. Generate its two-link program from this directory.
 
@@ -148,8 +219,8 @@ still need clearance. This policy cannot guarantee a rolling arrival.
 ### Emergency priority at two signals
 
 Run `CorridorPriority`, `CorridorFixed` and `CorridorUnmatched` in the same
-INI file. A roadside receiver listens for CAMs from the designated emergency
-station 501. One controller checks the reported position, heading and age,
+INI file. The roadside `CamService` receives CAMs from the designated emergency
+station 501. `CorridorPriorityApp` checks the reported position, heading and age,
 then asks each signal up to 90 m ahead to end its side-road green by
 starting the existing 2 s yellow. SUMO checks the expected program and
 phase before applying the queued request. The original controller
@@ -177,13 +248,19 @@ sequenceDiagram
     end
 ```
 
-Both requests can come from the same CAM. The two signals run their
-clearance intervals independently and can be yellow at the same time.
+In `CorridorPriority`, one CAM triggered both entries in `priorityRequested`
+at about 1.0605 s. `SumoScenarioManager` submitted both requests at 1.1 s.
+Both side roads showed yellow from the 1.2 s sample, and the main road
+first showed green at 3.2 s. In `CorridorUnmatched`, the controller
+recorded zero requests. In `CorridorFixed`, the controller is absent,
+so there is no request counter.
 
 This example models one eastbound traversal on a straight road with
 60 m between stop lines. The station ID is an experiment setting. The
 CAM carries ordinary motion data without a priority request field.
-Use only a compatible program with `Gr`, `yr`, `rG`, `ry` in that order.
+The controller expects the sequence `Gr`, `yr`, `rG`, `ry`. The first
+character describes the side road and the second describes the main road.
+Here `G` means green with priority, `y` means yellow and `r` means red.
 The `priorityRequested` vector records controller indices 0 and 1.
 To regenerate the network with SUMO 1.25.0, run
 
@@ -195,20 +272,22 @@ netconvert --node-files priority.nod.xml --edge-files priority.edg.xml \
 
 ### Measured trips and reproduction
 
-The six 15 s configurations show the approaches. For completed journeys,
-run the [comparison script](../../../../tests/misc/sumo/check-intersections.py)
-from the repository root with a debug build and the embedded SUMO backend.
-It extends each run to 60 s and writes `trips.csv` with SUMO trip duration,
-waiting count, waiting time and modeled fuel use for every road user.
+The six 15 s configurations show the approaches. To measure complete
+trips, run the [comparison script](../../../../tests/misc/sumo/check-intersections.py)
+from the repository root with embedded SUMO. It extends the runs to 60 s,
+adds two controls that block radio reception and writes all 20 completed
+trips to `trips.csv`. The figure compares the six original configurations
+(15 trips).
 
-```sh
-python3 tests/misc/sumo/check-intersections.py /tmp/inet-intersections
-python3 showcases/wireless/itsg5/sumo/plot_intersections.py /tmp/inet-intersections \
-  --output showcases/wireless/itsg5/sumo/intersection-results.png
+```bash
+out=$(mktemp -d)
+RODAS_MODE=release python3 tests/misc/sumo/check-intersections.py "$out"
+python3 showcases/wireless/itsg5/sumo/plot_intersections.py "$out" \
+  --output "$out/intersection-results.png"
 ```
 
-In the debug comparison with embedded SUMO 1.25.0, seed set 0 and SUMO
-seed 42, all 15 trips completed in one run per configuration.
+These results use the extended release build, OMNeT++ 6.5.0 seed set 0
+and embedded SUMO 1.25.0 seed 42. Each configuration ran once.
 
 ![Measured approach speeds, west vehicle waiting times and the trip times of the emergency vehicle and two crossing cars](intersection-results.png)
 
@@ -217,8 +296,8 @@ seed 42, all 15 trips completed in one run per configuration.
 shortened the wait at the light while the vehicle still stopped once.
 **C** shows how priority shifted delay to both crossing cars. The
 [Matplotlib script](plot_intersections.py) reads the three approach logs
-and all six sets of trip totals. The table gives each crossing car's
-individual result.
+and the trip totals from the comparison. The last row applies to each
+crossing car separately.
 
 | Vehicle | Control | With intervention | Travel time (s) | Waiting time (s) | Stops |
 |---|---|---|---:|---:|---:|
@@ -227,9 +306,18 @@ individual result.
 | Emergency vehicle | Fixed time | Priority | 35.5 → 20.4 | 12.5 → 0 | 1 → 0 |
 | Cross traffic | Fixed time | Priority | 20.4 → 35.6 | 0 → 13.5 | 0 → 1 |
 
-With the clear radio path the ideal and received timing produced identical
-logged commands at all 90 affected SUMO steps. The west vehicle used
+With a clear radio path the two timing sources gave the same 88 speed
+settings and two withdrawals. The car spent more of its approach moving
+slowly and 2.7 s less waiting. It still crossed on the same green. The west vehicle used
 19.09 g of modeled fuel without advice and 18.41 g with either timing
 source. These numbers depend on the supplied arrivals, light programs and
 SUMO's default vehicle emissions model. Under priority the emergency vehicle
 saved 15.1 s while the two crossing cars together lost 30.4 s.
+
+The extra runs isolate the effect of reception. In
+`IntersectionSpeedAdviceNoDelivery`, the roadside station kept sending
+messages but the cars could not receive them. Both trips matched
+`IntersectionNoAdvice`. In `CorridorPriorityNoDelivery`, the emergency
+vehicle still sent CAMs but the roadside station could not receive them.
+All three trips matched `CorridorFixed`, as they did when the controller
+listened for the wrong station ID.

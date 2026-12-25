@@ -6,6 +6,13 @@ average at all six SUMO steps.** The distribution changed sharply. At
 100 ms resolution 97 showed a tie and three showed a 100 ms delay.
 The [original benchmark](README.md) hit one of those three at 898 ms.
 
+The traffic step is the time between two updates of vehicle motion in
+SUMO. The incident phase is the time of the lead car's brake event
+relative to those updates. Compare the time when the rear car's
+actuator accepts a command with the first recorded speed change. A
+scheduled FlexRay transmission can delay the first event by only a few
+milliseconds and still shift the second by an entire traffic step.
+
 ![Actuation delay by incident time and a heat map of extra time to the first slower speed sample](phase.png)
 
 *Figure 1. Each column represents one incident time. In A the closely
@@ -80,34 +87,20 @@ produces one command and one application. A paired comparison holds
 the incident and SUMO step fixed. Sampling at integer milliseconds leaves
 submillisecond behavior between points unresolved.
 
-## Audit and baseline
+## Why run the whole model for each incident?
 
-The independent review found a comparison risk. Even the CAN transfer
-took different times in the original 810 and 898 ms runs. Payload bits
-can change the serialized length. Replaying a single measured delay at
-100 new timestamps would suppress this variation. The sweep instead
-executes each simulation from startup and checks the measured command,
-processor and actuator events. The review also identified missing defaults
-for module paths and the signal receiver's FlexRay slot. The baseline
-now supplies them. The explicit paths used by the experiment remain
-unchanged.
+The rear car's `BrakeCanApp` encodes the generation time in each
+Controller Area Network (CAN) frame. CAN inserts extra bits into long
+runs of identical bits. The timestamp can therefore change the frame
+duration even when the payload length stays at eight bytes. The 810
+and 898 ms incidents took 236 and 238 µs on CAN. Reusing the delay of
+one frame at every incident time would hide this effect.
 
-The source baseline ends at `e28d81bfdb` and includes four local commits.
-The first covers CAN payload handling and signal conversion, the second
-covers warning lifetimes and SUMO integration, the third introduces the
-in-vehicle networks and ECU scheduler and the fourth adds replay and
-research reports. The builds used OMNeT++ 6.5.0 on Linux. The full
-release build used the optional `AutomotivePlatform` feature, embedded
-SUMO and the existing compatible release objects.
-
-| Reduced build | Check after regenerating the makefile and relinking |
-|---|---|
-| Disable AutomotivePlatform and ConnectedVehicle | The gateway completed its General run. |
-| Also disable AutomotiveGateway, Lin and Someip | The standalone CAN example reached 1 ms. |
-
-The reduced builds reused compatible objects after comparing the generated
-feature defines. These checks cover source exclusion, linking and startup.
-They do not measure clean build time.
+After CAN reception, `AutomotiveEcu` spends 1 ms on the brake command.
+In the domain layout `CanGateway` must then wait for the next assigned
+FlexRay slot. The distributed layout uses a local actuator. The zonal
+layout uses a central processor and scheduled Ethernet links. The
+[platform diagram](README.md#starting-point-and-scope) shows the paths.
 
 ## Timing check
 
@@ -143,15 +136,15 @@ be rechecked for competing controllers or a binding car-following limit.*
 
 ## Reproduce the sweep
 
-Load the SUMO-enabled OMNeT++ and INET environments. Use Python 3.11
-or newer with Matplotlib. From the repository root run
+Follow the [platform prerequisites](README.md#reproduce-the-experiments).
+Use Python 3.11 or newer with Matplotlib. From the repository root run
 
 ```sh
-opp_featuretool enable AutomotivePlatform
-make makefiles
-make MODE=release -j6
+source setenv
+make MODE=release -j4
 cd examples/automotive/platform
 python3 phase_sweep.py --jobs 4 --results results/phase
+python3 experiments.py compare phase results/phase
 ```
 
 [The runner](phase_sweep.py) copies the original SUMO configuration with
@@ -161,33 +154,19 @@ configurations. OMNeT++ seed set 0 and SUMO seed 42 stay fixed. Each
 process handles up to 20 runs to amortize loading the network definitions.
 The output contains the generated inputs, logs, native result files,
 filtered vector exports, two CSV tables and the plot. Allow several GB
-of disk space. Add `--reuse` to reanalyze existing results. Use `--resume`
-after interruption only with the same model, build, configuration and
-seeds. Start a fresh output directory when any of these change.
-
-The initial batch launch encountered a temporary storage limit and
-NED discovery errors when a second build tree briefly appeared under an
-example directory. The reduced build was relocated outside all NED roots.
-All 20 affected batches were rerun in full on disk. A successful
-batch requires the expected count of time-limit completions. Per-run
-checks use the recorded vectors, independently of the console progress.
+of disk space. Add `--reuse` to the `phase_sweep.py` command to analyze
+existing results. After an interruption, use `--resume` only with the
+same model, build, configuration and seeds. Start a fresh output
+directory when any of these change.
 
 ## Verification
 
-All 102 batches completed. The logs matched the 1,800 study runs and
-12 no-warning controls. The analysis checked command counts and recorded
-timestamps and rejected missing or mismatched inputs in separate tests.
-Reanalyzing the saved results reproduced both CSV files and the figure
-byte for byte. This checks the analysis. The simulations ran once each
-in the accepted batches.
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced both CSV files and the figure byte for byte. All 102 batches
+finished, covering 1,800 study runs and 12 no-warning controls. The
+analysis checked command counts and timestamps for each of the 600
+combinations of warning time and step length across all three layouts.
 
-The campaign used an incremental release build. Two reduced feature
-configurations passed smoke tests after relinking existing objects.
-Clean builds of those configurations remain unverified.
-
-The debug protocol suite passed all 55 selected test files in 33 min 46 s.
-These comprised 34 CAN, 14 ITS-G5, three ISO-TP, three LIN and one SOME/IP
-file. The Python checks passed all 13 automotive, seven replay and three
-feature migration tests. The documentation checks rendered 34 Mermaid
-diagrams. Verification excluded the full INET regression suite and
-hardware interoperability.
+Preserve the vector indexes even for the no-warning
+controls, where an empty series confirms that no command arrived.
+See [phase sweep recovery](consolidation.md#phase-sweep-recovery).

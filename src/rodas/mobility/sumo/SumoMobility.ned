@@ -7,17 +7,17 @@ package rodas.mobility.sumo;
 import inet.mobility.base.MobilityBase;
 
 //
-// Mobility model that tracks the pose and kinematics of a bound SUMO vehicle.
+// Tracks one named SUMO vehicle in OMNeT++.
 //
-// Binds to the named vehicle in ~SumoScenarioManager during initialization and
-// updates its Cartesian position (SUMO front-bumper center in metres), yaw
-// orientation (converted from SUMO's clockwise-from-north heading), 3D velocity,
-// and 3D longitudinal acceleration discretely at each SUMO step boundary.
-// Applications can query the live sample or upcoming-signal approach context
-// and queue speed overrides or route changes through this module.
+// At each SUMO step ~SumoScenarioManager supplies the position of the center of
+// the front bumper, heading, velocity and longitudinal acceleration. This
+// module converts the clockwise heading from north into the scene's yaw angle.
+// SUMO already supplies Cartesian coordinates in metres, so
+// `coordinateSystemModule` is empty.
 //
-// The inherited `coordinateSystemModule` parameter is cleared to `""` because
-// SUMO already reports metric Cartesian coordinates.
+// Applications can query the latest sample and the next traffic signal. A speed
+// request or route change is queued through the manager. Read a later sample to
+// observe the effect.
 //
 // @see ~SumoScenarioManager, ~SumoPedestrianMobility, ~SumoNodeManager, ~MobilityBase
 //

@@ -7,13 +7,16 @@ package rodas.linklayer.ieee80211.itsg5;
 import inet.common.SimpleModule;
 
 //
-// Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.
+// Measures the fraction of each 100 ms window occupied by qualifying incoming
+// signals for ITS-G5 profile 1 (ETSI EN 303 797).
 //
-// Implements ETSI EN 303 797 profile 1 channel sensing over periodic 100 ms windows
-// by tracking incoming IEEE 802.11 signals on the configured 10 MHz channel whose
-// received power exceeds the -85 dBm threshold. The connected scalar radio medium
-// must deliver signal arrival events regardless of destination address, reception
-// outcome, or local radio mode. Emits `NaN` when the radio is off or asleep.
+// An IEEE 802.11 signal on the configured 10 MHz channel counts if its received
+// power exceeds -85 dBm. Overlapping signals count only once. Even a frame
+// addressed to another station, or one the radio cannot decode, can occupy the
+// channel. Disable arrival filters on the scalar medium so it reports these
+// signals.
+//
+// When the radio is off or asleep the measurement is unavailable (`NaN`).
 //
 // @see ~ItsG5Interface, ~ItsG5Dcc, ~ItsG5RadioEnvironmentMeasurement
 //

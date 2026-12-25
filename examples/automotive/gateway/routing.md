@@ -1,9 +1,15 @@
 # Configurable CAN gateway
 
-The gateway can send each eight-byte Classical CAN update to FlexRay,
-Ethernet, or both. Its optional processing queue lets a study distinguish
-delay inside the gateway from waiting for a FlexRay slot or an Ethernet gate.
-The [baseline example](README.md) still uses one route and zero service time.
+Which inputs did the gateway accept, and what happened to each one?
+The [baseline example](README.md) copies every accepted Controller Area
+Network (CAN) frame to both FlexRay and Ethernet. Here the RODAS
+`CanGateway` can select either output by CAN identifier. It can also spend
+time processing a frame before forwarding it.
+
+Start with `Routes` to see why four forwarded inputs produce two Ethernet
+packets. Then compare `GatewayQueue` and `GatewayQueueOutage`. The two
+cases lose updates for different reasons. Check the drop counters before
+interpreting the received packets.
 
 ## Step 1. Select the destination by CAN ID
 
@@ -32,14 +38,15 @@ flowchart LR
 ```
 
 **Figure 1.** Each incoming frame follows one admission path. A single
-completion can write both outputs. A FIFO processes frames in arrival order.
+completion can write both outputs. The first-in, first-out (FIFO) queue serves frames in
+arrival order.
 
 * An empty `<routes/>` retains the single `canId` to `gatewaySlot` mapping
   on channel A and Ethernet. A nonempty table replaces that mapping.
 * Use decimal or hexadecimal base CAN identifiers from 0 through 2047.
   Remote requests, extended frames, unmapped identifiers and lengths other
   than eight bytes are rejected. Routes with a FlexRay destination require
-  the host to have issued RUN. Ethernet-only traffic can start earlier.
+  the host to have issued the `RUN` command to start its controller. Ethernet-only traffic can start earlier.
 * Adding `ethernet="true"` to a route with a slot sends one copy to
   Ethernet as well. A slot defaults to channel A. Use `channels="B"` or
   `channels="AB"` only on a cluster wired and scheduled for those channels.
@@ -58,8 +65,9 @@ The `GatewayQueue` configuration chooses a 3 ms service time and a capacity of
 two frames to force a deterministic overflow. These are experimental settings.
 Capacity counts the frame in service and all waiting frames. The default
 `capacity = -1` is unlimited. At `processingTime = 0s` the gateway forwards
-synchronously. With positive service time, a completion frees a place before
-an ordinary input event at the same instant.
+synchronously. When service takes time, the gateway completes the current frame before
+processing a new arrival at the same instant. This frees a place for frame
+4 in the following example.
 
 ```mermaid
 sequenceDiagram
@@ -81,29 +89,30 @@ arrival order. All four payloads have identical data bytes. Frame 4 waits
 
 The checker repeats the three queue scenarios with a counter in the first
 byte of each payload. The Ethernet monitor must see serials 0, 1 and 3 in
-that order, or only 0 during the outage. The repeat uses average CAN bit
-stuffing to hold serialization time constant. Exact stuffing can change
-arrival order relative to service completion when the data bytes change.
+that order, or only 0 during the outage. CAN inserts extra bits into long runs of identical bits. The repeat uses
+the average number of these bits to keep transmission time constant.
+With exact bit stuffing, changing the data can move the arrival just
+before or after a service completion.
 
 An input outage drops new arrivals from `outageStart` inclusive to
 `outageEnd` exclusive. Work admitted earlier still completes. A node stop
-or crash cancels service and clears the queue. If an upstream ECU also models
+or crash cancels service and clears the queue. If an upstream electronic control unit (ECU) already models
 processor execution, keep the gateway service time at zero unless the study
 includes a separate processing stage.
 
 ## Step 3. Check what reached each output
 
-After building INET with the `AutomotiveGateway` feature, activate the
-OMNeT++ and INET environments and run these commands from this directory.
-The first preserves results for inspection. The second runs the checks
-in a temporary directory.
+After [building RODAS](../../../README.md#build-on-linux), run
+`source setenv` at the repository root. In this directory, the first
+command preserves the `Routes` results for inspection. The second runs
+all four configurations and their controls in a temporary directory.
 
 ```sh
-rodas --debug -u Cmdenv -f routing.ini -c Routes -r 0
-python3 check_routing.py --debug
+rodas --release -u Cmdenv -f routing.ini -c Routes -r 0
+python3 check_routing.py
 ```
 
-The following results came from debug run 0 with seed 0 and an 80 ms limit.
+The following results came from release run 0 with seed 0 and an 80 ms limit.
 
 | Configuration | Forwarded | Rejected | Overflow | Outage | Verified Ethernet payloads | Gateway residence times |
 |---|---:|---:|---:|---:|---:|---|
@@ -112,21 +121,26 @@ The following results came from debug run 0 with seed 0 and an 80 ms limit.
 | GatewayQueueOutage | 1 | 0 | 0 | 3 | 1 | 3 ms |
 | GatewayChannelB | 3 | 0 | 1 | 0 | 3 | 3, 5, 6 ms |
 
-In `Routes` the Ethernet receiver observed `0001020304050607` at 2.24076 ms,
-before FlexRay RUN at 12 ms, then `0102030405060708` at 52.24076 ms. The two
-0x100 updates selected only slot 3. An unmapped 0x102 frame and a six-byte
-0x100 frame were rejected. In `GatewayQueueOutage` the first update completed
-at 53.218 ms inside the 51–54 ms outage. `GatewayChannelB` repeats the queue
-case on the [two-channel cluster](dual.xml). Both peers observed
-slot 3 on B alone. In a separate run with `channels="AB"`, both peers observed
-slot 3 on both channels and the monitor still received just three Ethernet frames.
+* **Route selection.** In `Routes`, Ethernet received `0001020304050607`
+  at 2.24076 ms, before FlexRay `RUN` at 12 ms, then `0102030405060708`
+  at 52.24076 ms. Both came from identifier `0x101`. The two valid
+  `0x100` updates went only to slot 3. The gateway rejected an unmapped
+  `0x102` frame and a six-byte `0x100` frame.
+* **Outage.** In `GatewayQueueOutage` the first update completed at
+  53.218 ms, during the 51–54 ms outage. The gateway had already accepted
+  it. All three later frames arrived during the outage and were dropped
+  before entering the queue.
+* **Channel choice.** `GatewayChannelB` repeats the queue experiment on the
+  [two-channel cluster](dual.xml). Both peers observed slot 3 on B alone.
+  A separate run with `channels="AB"` delivered slot 3 on both channels,
+  three times each at peer 0 and twice each at peer 1. Ethernet still
+  received only three frames.
 
 The checker compares gateway counts, residence times, routing decisions,
 Ethernet bytes and slot 3 observations at both FlexRay peers. A slot
 observation alone cannot establish payload identity. The checker also
-requires specific diagnostics for six invalid configurations. The original
-`General`, `Outage` and `TimeAware` runs passed [their timing and reception
-checks](check_results.py) with the default mapping.
+requires specific diagnostics for six invalid configurations. For the default mapping, use the
+[baseline timing and reception checks](check_results.py).
 
 Use `gatewayIngressDelay` for the time from the payload creation tag to
 admission, and `gatewayResidenceTime` for queueing plus service. Each

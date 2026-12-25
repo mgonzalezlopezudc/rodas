@@ -6,12 +6,13 @@ package rodas.linklayer.ieee80211.mgmt;
 import inet.linklayer.ieee80211.mgmt.Ieee80211MgmtAdhoc;
 
 //
-// IEEE 802.11 management module for operation outside the context of a BSS (OCB).
+// Allows direct data exchange on a common channel without scanning for an
+// access point or associating with one.
 //
-// Extends ~Ieee80211MgmtAdhoc by configuring the station MIB to OCB mode during
-// initialization per IEEE Std 802.11 clause 11.18, allowing immediate data frame
-// exchange without scanning, authentication, association, or BSS synchronization.
-// Optional OCB management frames and services are not modeled.
+// The extended INET build selects operation outside a basic service set (OCB)
+// at initialization. Stock INET 4.8 uses its independent data path with a
+// wildcard BSSID, so frame filtering can differ from native OCB. The model
+// omits optional OCB management services.
 //
 // @see ~Ieee80211MgmtAdhoc, ~ItsG5Interface
 //

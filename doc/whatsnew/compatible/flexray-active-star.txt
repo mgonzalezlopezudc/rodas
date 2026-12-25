@@ -1,3 +1,3 @@
 FlexRay active-star topologies
 
-FlexRay channels can use an active star with branch isolation, propagation delay, contention and remote wakeup. A dual-channel cluster can combine a passive bus with an active star.
+An active star connects separate branches of a FlexRay channel and forwards signals between enabled branches. The model accounts for forwarding delay, simultaneous senders, branch isolation and remote wakeup. A two-channel network can use a passive bus on one channel and a star on the other.

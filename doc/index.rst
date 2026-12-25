@@ -6,19 +6,37 @@ RODAS connects wireless communication, in-vehicle networks and SUMO traffic
 simulation so you can trace the warning from the radio to the brakes.
 
 Start with :doc:`README` to build the simulator and run a CAN example.
-For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
+Read the :doc:`users-guide/ch-automotive-overview` to choose a network for
+a particular job. Each showcase pairs a question with a simulation you can
+run. The developer guide follows messages through the code.
 
 .. figure:: rodas-connected-traffic.svg
    :alt: Vehicles exchange messages on a bridge and a car sends a braking warning near a pedestrian crossing and a connected traffic signal.
    :align: center
    :width: 100%
 
+Choose a first experiment
+-------------------------
+
+* **Inside a car** — Watch four controllers compete for a
+  :doc:`shared bus <showcases/can/arbitration/doc/index>`, then see how
+  :doc:`a scheduled slot <showcases/flexray/workloads/doc/index>` changes
+  the time a sample spends waiting.
+* **Between vehicles** — Follow :doc:`one warning across three radio hops
+  <showcases/wireless/itsg5/doc/denm>`. Compare the stations that relay
+  the warning with those that act on it.
+* **On the road** — See when a :doc:`traffic signal advisory
+  <showcases/mobility/sumo/doc/index>` first changes a car's speed.
+  The :doc:`motorway study <showcases/wireless/itsg5/highway/doc/index>`
+  combines traffic, radio coverage and driver response.
+
 .. toctree::
    :caption: Getting started
    :maxdepth: 3
 
    Installation and first run <README>
-   Compatibility with stock INET <COMPATIBILITY>
+   Choosing an INET build <COMPATIBILITY>
+   users-guide/ch-reading-results
 
 .. toctree::
    :caption: User guide
@@ -54,5 +72,14 @@ For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
    developers-guide/ch-flexray
    developers-guide/ch-sumo
    developers-guide/ch-its-g5
+
+API reference
+-------------
+
+* Open `NED and message types <ned/index.html>`_ to look up a module's
+  parameters, connections (gates), signals and recorded statistics.
+  NED is the language OMNeT++ uses to describe the network.
+* Open `C++ classes and files <cpp/index.html>`_ to find the methods that
+  handle events, update state and encode messages.
 
 `RODAS source code on GitHub <https://github.com/mgonzalezlopezudc/rodas>`_

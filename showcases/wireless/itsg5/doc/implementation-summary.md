@@ -1,6 +1,6 @@
 # RODAS ITS-G5 implementation
 
-A car can announce where it is, a roadside unit can send a warning to cars beyond its own radio range, and an equipped car can learn the signal phase for its intended turn. RODAS models all three interactions over a shared 5.900 GHz, 10 MHz channel in the showcases. The synthetic road gives precise control over the radio topology. The SUMO road and intersection add sampled vehicle motion, station creation and removal, and live traffic-light state.
+A car can announce where it is, a roadside unit can send a warning to cars beyond its own radio range, and an equipped car can learn the signal phase for its intended turn. These showcases use one 10 MHz channel centered at 5.900 GHz. Use the [extended INET build](../../../../COMPATIBILITY.md) for the comparisons below. Stock INET 4.8.0 supports a limited profile 1 path. The synthetic road gives precise control over the radio topology. The SUMO road and intersection add sampled vehicle motion, station creation and removal, and live traffic-light state.
 
 ## Architecture
 
@@ -32,9 +32,9 @@ flowchart TB
 | MAP Extended Message (MAPEM) | Intersection geometry, lane connections and signal-group mapping | SHB | 2003 |
 | Signal Phase and Timing Extended Message (SPATEM) | Signal-group phase and a timing bound | SHB | 2004 |
 
-Facilities payloads use modeled Release 2 UPER encodings. BTP writes a four-byte header and demultiplexes by destination port. GeoNetworking writes the delivery type, chooses a MAC destination and maps the traffic class to Wi-Fi user priority. A receiving station reconstructs delivery indications from the transmitted headers. The modeled stack uses unsigned facilities messages. [Facilities sources](../../../../src/rodas/applications/its/) · [BTP](../../../../src/rodas/transportlayer/btp/Btp.cc) · [GeoNetworking](../../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc)
+The services encode their data with the unaligned Packed Encoding Rules (UPER). The Basic Transport Protocol (BTP) adds a four-byte header. The destination port selects the service on reception. GeoNetworking writes the delivery type, chooses a MAC destination and maps the traffic class to Wi-Fi user priority. A receiving station reconstructs delivery indications from the transmitted headers. The modeled stack uses unsigned facilities messages. [Facilities sources](../../../../src/rodas/applications/its/) · [BTP](../../../../src/rodas/transportlayer/btp/Btp.cc) · [GeoNetworking](../../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc)
 
-Both access profiles use outside-the-context-of-a-BSS (OCB) operation. Stations exchange frames directly on the channel without associating. EDCA handles contention. The profile defaults disable aggregation, fragmentation and Block Ack. Unicast can use ordinary ACK and RTS/CTS. [Access interface](../../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned)
+Both profiles let stations exchange frames without joining an access point. This is operation outside the context of a basic service set (OCB). Enhanced distributed channel access (EDCA) handles contention. The profile defaults disable aggregation, fragmentation and Block Ack. Unicast can use ordinary ACK and RTS/CTS. [Access interface](../../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned)
 
 | Access profile | PHY and encapsulation | When to select it |
 |---|---|---|
@@ -75,7 +75,7 @@ classDiagram
     IDataTransmissionAdmission <|.. ItsG5Dcc
 ```
 
-Congestion feedback crosses two boundaries. GeoNetworking exchanges busy-ratio reports in SHB packets and provides a global estimate to optional DCC admission. When CAM feedback is enabled, `CamService` uses the effective ratio reported by DCC to raise its minimum generation interval. Admission controls when a queued packet can transmit. CAM feedback controls how often a new CAM enters the stack. [Congestion feedback and ownership](../../../../doc/project/design/its-g5-model-architecture.md#congestion-measurement-and-admission)
+The channel busy ratio measures how much of a time window the radio observed as busy. GeoNetworking exchanges reports in single-hop broadcasts and provides a global estimate for decentralized congestion control (DCC). When CAM feedback is enabled, `CamService` uses the effective ratio reported by DCC to raise its minimum generation interval. Admission controls when a queued packet can transmit. CAM feedback controls how often a new CAM enters the stack. [Congestion feedback and ownership](../../../../doc/project/design/its-g5-model-architecture.md#congestion-measurement-and-admission)
 
 ## Three interactions to follow
 
@@ -128,7 +128,7 @@ flowchart LR
 
 ## Showcases and runnable examples
 
-Run the synthetic examples from `showcases/wireless/itsg5` with OMNeT++ configured and the INET debug build available. For SUMO, enable `ItsG5SumoShowcases` and install the native SUMO dependencies. [Showcase entry point](index.rst) · [SUMO setup](../sumo/README.md)
+After [building and activating RODAS](../../../../README.md#extended-framework), run the synthetic examples from `showcases/wireless/itsg5`. For the traffic examples use SUMO 1.25.0. [Showcase entry point](index.rst) · [SUMO setup](../sumo/README.md)
 
 | Directory and configuration | What to inspect |
 |---|---|
@@ -142,10 +142,10 @@ Run the synthetic examples from `showcases/wireless/itsg5` with OMNeT++ configur
 
 ```sh
 # From showcases/wireless/itsg5
-rodas --debug -u Cmdenv -c DenmGeoBroadcast -r 0
+rodas --release -u Cmdenv -c DenmGeoBroadcast -r 0
 
 # From showcases/wireless/itsg5/sumo
-rodas --debug -u Cmdenv -f intersection.ini -c Intersection -r 0
+rodas --release -u Cmdenv -f intersection.ini -c Intersection -r 0
 ```
 
 For focused checks, the [end-to-end station fixture](../../../../tests/protocol/itsg5/end-to-end-stations.md) exercises the facilities stack over the simulated radio, and [the SUMO intersection fixture](../../../../tests/misc/sumo/sumo-its-g5-intersection.md) checks phase and timing delivery. The [Vanetza interoperability fixture](../../../../doc/project/design/its-g5-model-architecture.md#vanetza-interoperability) covers the packet boundary with another implementation.
@@ -184,20 +184,20 @@ With feedback enabled, mean CAM transmissions fell from 189 to 155 in profile 1 
 
 ### Measurement provenance
 
-The performance values were checked with the checkout at `edee3a335d` using the existing INET debug build, OMNeT++ 6.5.0 and each configuration's full simulation window. The road and profile figures use one run per configuration. Load uses three matched pairs. The CAM feedback campaign uses 20 runs, five per profile and feedback combination. No warm-up window or exclusions were applied. These measurements describe the configured workloads.
+The measurements use OMNeT++ 6.5.0 with release builds of RODAS and extended INET and cover each full run. The road and profile figures use one run per configuration. Load uses three matched pairs. The CAM feedback campaign uses 20 runs, five per profile and feedback combination. No warm-up window or exclusions were applied. These measurements describe the configured workloads.
 
 The six SUMO road and intersection configurations in the showcase table also reached their scheduled time limits in Cmdenv at OMNeT++ seed set 0 and SUMO seed 42. The performance figures above use the synthetic scenarios.
 
 ```sh
 # From showcases/wireless/itsg5, with the OMNeT++ Python result API available
 for config in CamStationary CamMoving DenmGeoBroadcast Profile1 Profile2 Mixed MixedNgv; do
-    rodas --debug -u Cmdenv -c "$config" -r 0
+    rodas --release -u Cmdenv -c "$config" -r 0
 done
-rodas --debug -u Cmdenv -c Load -r 0..5
-rodas --debug -u Cmdenv -c CamCongestionFeedback -r 0..19
+rodas --release -u Cmdenv -c Load -r 0..5
+rodas --release -u Cmdenv -c CamCongestionFeedback -r 0..19
 python3 plot_itsg5.py
 python3 doc/plot_summary_feedback.py results doc/summary-figures/cam-congestion-feedback.png
-opp_charttool imageexport ItsG5Congestion.anf -f png -d results -o channel-busy-ratio
+opp_charttool imageexport ItsG5Congestion.anf -p "/inet=$INET_ROOT" -f png -d results -o channel-busy-ratio
 ```
 
 The profile figure uses `camReceived:count` and `denmReceived:count` at `receiver`. Load uses the sender and receiver `endpoint` scalars, the sender HCF lifetime-drop count and the maximum of the receiver's `localChannelBusyRatio:vector`. The CAM feedback figure uses `vehicle.cam.camTransmitted:count` and `receiver.cam.camReceived:count`, grouped by the recorded profile, feedback setting and seed set. [Road plotting script](../plot_itsg5.py) · [CAM feedback plotting script](plot_summary_feedback.py)
@@ -216,12 +216,12 @@ The profile figure uses `camReceived:count` and `denmReceived:count` at `receive
 
 *`Intersection-3D` shows SUMO's most recent controller sample on its signal heads. Inspect the vehicle's `movementPhase`, `movementTimingBound` and `movementObservationAge` vectors to see the observations received over the radio.*
 
-These are existing Qtenv exports from the showcase media checkout. To recreate them, build with Qtenv and OpenSceneGraph, enable `ItsG5OsgShowcases` for the synthetic road and `ItsG5SumoOsgShowcases` for the SUMO scenes, and rebuild RODAS. Open the network inspector's 3D view. [Synthetic 3D setup](index.rst) · [SUMO 3D setup](../sumo/README.md#3d-views-in-qtenv)
+These images are earlier Qtenv exports. To recreate them, use OMNeT++ with Qtenv and OpenSceneGraph, enable OpenSceneGraph in INET and rebuild RODAS. Open the network inspector's 3D view. [Synthetic 3D setup](index.rst) · [SUMO 3D setup](../sumo/README.md#3d-views-in-qtenv)
 
 ```sh
 # From showcases/wireless/itsg5/osg
-rodas --debug -u Qtenv -c CamMoving-3D -r 0
+rodas --release -u Qtenv -c CamMoving-3D -r 0
 
 # From showcases/wireless/itsg5/sumo/osg
-rodas --debug -u Qtenv -f intersection.ini -c Intersection-3D -r 0
+rodas --release -u Qtenv -f intersection.ini -c Intersection-3D -r 0
 ```

@@ -4,8 +4,19 @@ package rodas.applications.canapp;
 
 import inet.applications.contract.IApp;
 
-// One ReadDataByIdentifier request or a fixed-value responder over ISO-TP.
-// Use one application per node; rxCanId and txCanId describe opposite directions.
+//
+// Models one Unified Diagnostic Services (UDS) read over ISO-TP.
+//
+// The client sends a ReadDataByIdentifier request (service 0x22) at
+// `requestTime`. A server with the same `dataIdentifier` replies with
+// one configured byte. An unknown identifier produces a negative response.
+// For example, `22 12 34` requests identifier 0x1234.
+//
+// Use one instance per node. Set the client's `txCanId` to the server's
+// `rxCanId` and reverse the pairing for the reply.
+//
+// @see ~IsoTp, ~CanNode
+//
 simple UdsReadDataApp like IApp
 {
     parameters:

@@ -4,7 +4,7 @@
 
 ## 12. How many vehicles need equipment, and where?
 
-**Fleet penetration alone cannot predict who benefits.** Consider six
+**The share of cars equipped with radios (fleet penetration) tells only part of the story.** Consider six
 cars in one lane with three equipped to receive speed advice. Grouping
 the equipped cars leaves just one unequipped car immediately behind the
 group. Alternating the cars creates three such encounters.
@@ -43,6 +43,11 @@ Tighter groups improved average speed and energy use while increasing
 speed fluctuations. Their controllers could cooperate within a platoon.
 Cars receiving roadside signal advice have no such requirement.
 
+In the [single-junction example](../../../showcases/wireless/itsg5/sumo/README.md#measured-trips-and-reproduction),
+the west car spent 2.7 s less waiting but still stopped once and took
+31.6 s to complete its trip. A following driver could respond to the
+slower approach even without receiving any advice.
+
 **Proposed test.** Extend the [signal advice comparison](../../../showcases/wireless/itsg5/sumo/intersection.ini)
 to a stream of vehicles. At 25%, 50% and 75% penetration, compare grouped,
 random and evenly spaced assignments under light and near-capacity demand.
@@ -67,8 +72,9 @@ observed less speed variation around one controlled vehicle in rush-hour
 traffic. That local result came from the [100-vehicle CIRCLES deployment](https://doi.org/10.1109/MCS.2024.3498552).
 It cannot establish how much congestion fell across the whole motorway.
 
-**String stability** asks whether a disturbance grows as successive
-vehicles respond. A platoon of identical cars using commercial adaptive
+**String stability** asks whether a speed change grows as it travels
+down a line of vehicles (a platoon). The desired time gap between cars is
+called the headway. A platoon of identical cars using commercial adaptive
 cruise control amplified a 6 mph speed disturbance to 25 mph in a field
 test ([Gunter et al., 2021](https://doi.org/10.1109/TITS.2020.3000682)).
 Cooperative adaptive cruise control (CACC) adds information from other
@@ -105,8 +111,10 @@ control, then compare their decay at the same density with control enabled.
 ## 14. Who pays for emergency priority, and when do queues recover?
 
 The [two-signal simulation](../../../showcases/wireless/itsg5/sumo/README.md#measured-trips-and-reproduction)
-saved the emergency vehicle 15.1 s and cost each crossing car 15.2 s.
-Those seconds describe one arrival pattern. Adding them assigns equal
+cut the emergency vehicle's trip from 35.5 to 20.4 s. Each of the two
+crossing cars went from 20.4 to 35.6 s. Blocking the roadside receiver
+restored the fixed-signal trip times. The 15.1 s saving and two 15.2 s
+delays describe one arrival pattern. Adding them assigns equal
 weight to every trip, a value judgment that the experiment cannot settle.
 
 The observation window matters. [Teng et al. (2010)](https://oasis.library.unlv.edu/fac_articles/302/)

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 248" role="img" aria-labelledby="title">
+<title id="title">Traffic and packet timing for one signal advisory</title>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435a73"/></marker>
+</defs>
+<style>
+  text { font: 16px "DejaVu Sans", sans-serif; text-anchor: middle; fill: #223b55 }
+  .name { font-weight: bold; font-size: 17px }
+  .note { font-size: 15px }
+  .wire { fill: none; stroke: #435a73; stroke-width: 2; marker-end: url(#arrow) }
+</style>
+<rect width="840" height="248" rx="14" fill="#f7fafc"/>
+<path class="wire" d="M254 58H297"/>
+<path class="wire" d="M538 58H583"/>
+<path class="wire" d="M704 95V152"/>
+<path class="wire" d="M584 190H539"/>
+<path class="wire" d="M298 190H255"/>
+<rect x="19" y="22" width="234" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="136" y="53">100 ms · SUMO</text>
+<text x="136" y="77">Sample signal state</text>
+<rect x="299" y="22" width="238" height="72" rx="9" stroke="#61579c" stroke-width="1.5" fill="#e9e9fa"/>
+<text class="name" x="418" y="53">135 ms · Roadside</text>
+<text x="418" y="77">Broadcast advisory</text>
+<rect x="585" y="22" width="238" height="72" rx="9" stroke="#61579c" stroke-width="1.5" fill="#e9e9fa"/>
+<text class="name" x="704" y="53">≈135.082 ms · Car</text>
+<text x="704" y="77">Queue speed request</text>
+<rect x="585" y="154" width="238" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="704" y="185">200 ms · SUMO</text>
+<text x="704" y="209">Finish traffic step</text>
+<rect x="299" y="154" width="238" height="72" rx="9" stroke="#b44b20" stroke-width="1.5" fill="#ffebdb"/>
+<text class="name" x="418" y="185">200 ms · Manager</text>
+<text x="418" y="209">Submit request</text>
+<rect x="19" y="154" width="234" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="136" y="185">300 ms · SUMO</text>
+<text x="136" y="209">Observe 8.0 m/s</text>
+<text class="note" x="300" y="130">The request can affect the next traffic step.</text>
+</svg>

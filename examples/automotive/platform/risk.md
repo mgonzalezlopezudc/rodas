@@ -1,16 +1,19 @@
 # Can a sender use stopping margin to time a brake warning?
 
-**Adding the stopping estimate reduced contacts from 36 to 27 in 128
-matched episodes.** Fixed 15 ms repetition recorded 26 contacts but used
-more radio time. Keep that fixed policy as a benchmark. The sender
-misclassified nearly half of the available estimates, so the next
-experiment should vary how much it knows about braking capability.
+**Adding a stopping estimate to the [channel-load policy](adaptive.md)
+reduced contacts from 36 to 27 in 128 matched episodes.** Fixed
+15 ms repetition recorded 26 contacts but used more radio time.
 
-This experiment compares a policy based on the estimated time left to
-brake with the [channel-load policy](adaptive.md) and fixed 15, 30 and
-45 ms repetition intervals. The primary comparison is the change in
-rear-end contact when adding the stopping-margin estimate to the
-channel-load policy. Each episode supplies one matched observation.
+The front car's `EmergencyBrakeApp` estimates how long the rear car
+can keep moving at its current speed before it must start braking to
+avoid the middle car. This is the **delay budget**. If the estimate
+is at most 50 ms, the sender asks for another warning every 15 ms.
+Otherwise it chooses 30 or 45 ms according to channel load.
+
+Compare estimated and reference budgets in panel B. Almost half of
+the estimates put the episode on the wrong side of the 50 ms cutoff.
+The [next study](capability.md) checks whether better braking estimates
+improve the outcome.
 
 ![Contact probabilities and estimated versus reference delay budgets](risk.png)
 
@@ -39,14 +42,14 @@ contact. The common delivery cutoff cannot predict each outcome.
 
 Compared with fixed 15 ms, the combined policy saved 22.5% of mean
 sender airtime across the observation window. It avoided two contacts
-and added three. Five discordant pairs give little evidence about the
-difference in contact probability. These data cannot establish
+and added three. Only five pairs of runs had different contact
+outcomes. They give little evidence about the size of the difference. These data cannot establish
 equivalence. Comparisons beyond load alone are exploratory.
 
 ## What the sender knows
 
-The front car brakes and sends a decentralized environmental notification
-message (DENM). The middle car brakes independently at the same time.
+The front car brakes and sends a warning, a Decentralized Environmental
+Notification Message (DENM). The middle car brakes independently at the same time.
 The rear car responds to the warning through the distributed controller
 or follows the middle car through SUMO. The front estimates the gap
 between the other two cars using Cooperative Awareness Messages (CAMs)
@@ -96,9 +99,10 @@ delay budget       = (available distance − required distance) / rear speed
 
 At 12 m/s for both cars and a 5 m gap, the estimated budget is about
 32 ms. Even with a busy channel the sender requests 15 ms repeats.
-Negative values count as urgent. This is a constant-speed reaction
-followed by constant braking approximation. It does not predict whether
-a specific repetition will arrive or model the ECU and network delays.
+Negative values count as urgent. This calculation assumes constant
+speed until braking starts and constant deceleration afterward. It
+leaves out radio losses and the time the rear car needs to deliver
+and process a brake command.
 
 ## Why the estimate can be wrong
 
@@ -111,8 +115,8 @@ Replacing the assumed braking limits as well changed 62. In episode
 100.74 ms budget where the simulated limits gave 18.75 ms. The two
 missing rear reports in episodes 2002 and 2091 triggered the fallback.
 
-Could the mix of intervals alone explain the improvement? In a post hoc
-check, hold the two fallbacks fixed. Within each load level, assign 15 ms
+Could the mix of intervals alone explain the improvement? To check
+this after the experiment, hold the two fallback decisions fixed. Within each load level, assign 15 ms
 to any 31 of the 63 usable episodes and the relaxed interval to the
 other 32. Use the matched fixed runs to count contacts for every such
 assignment. The [analysis](risk.py) counts combinations by the number
@@ -143,7 +147,7 @@ and [vehicle model](resilience.md#scenario-distribution) apply throughout.
 Initial speeds are 12 or 16 m/s. The middle car brakes at 8 or 9 m/s²
 and the rear at 5 or 6 m/s². Their true initial gap equals the difference
 in simultaneous braking distances plus 0.1, 0.3, 0.6, 1, 1.5 or 2 m.
-The sender uses the midpoints of those braking ranges in every run.
+The combined policy uses the midpoint of each braking range.
 The rear car-following action interval is 20 or 100 ms. Radio separation
 is 60 or 160 m. CPU execution takes 1, 4 or 8 ms. The CAN bus has either
 no competing traffic or 300 lower-priority frames at 253.333 µs spacing.
@@ -160,14 +164,16 @@ At 128 episodes, a Wilson interval has a worst-case half-width of about
 
 ## Reproduction and verification
 
-Use the [platform environment](README.md) with SUMO, a release build
-and Matplotlib. Choose a fresh results directory with at least 1.2 GB
-free. To analyze existing output add `--reuse` to the last command.
+Use the [extended INET environment](../../../README.md#extended-framework)
+with SUMO, a release build and Matplotlib.
+Choose a fresh results directory with at least 1.2 GB
+free. To analyze existing output, add `--reuse` to the `risk.py` command.
 
 ```sh
 cd examples/automotive/platform
 python3 check_repetition.py -v
 python3 risk.py --jobs 6 --results results/risk
+python3 experiments.py compare risk results/risk
 ```
 
 The [trial table](risk.csv) extends the [load study](adaptive.md) with
@@ -178,12 +184,18 @@ budgets in milliseconds and the decision. Missing estimates are blank.
 the two traffic levels. The [paired counts](risk-pairs.csv) show changes
 when replacing each reference policy with the combined policy.
 
-All 640 simulations completed. The analysis checked received CAM ages,
-the budget calculation and the selected interval. Every combined run
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all three tables and the plot byte for byte across 640 runs.
+The analysis checked received CAM ages, the budget calculation and the
+selected interval. Every combined run
 matched its selected fixed run on all shared outcome fields. SUMO
 contact records agreed with negative sampled gaps. Every rear car
-without contact stopped by 6 s. Deliberately changing a logged age or
-budget caused the analysis to reject the record.
+without contact stopped by 6 s.
+
+### Checks during development
+
+Deliberately changing a logged age or budget caused the analysis to
+reject the record.
 
 Debug and release builds and the scoped architecture check passed.
 All 12 release application checks passed, including stale, missing and

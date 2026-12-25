@@ -1,12 +1,19 @@
 # Do repeated ITS-G5 warnings prevent rear-end contact?
 
 **Two extra submissions recovered six missed warnings. Three reached the
-rear car in time to prevent contact.** In distributed control the
-observed contact fraction fell from 12/48 to 9/48, a 6.25 percentage
-point reduction. Only three paired outcomes changed and none worsened.
-The exact two-sided paired test gives *p* = 0.25. The experiment leaves
-substantial uncertainty about the size and even the direction of the
-effect in new scenarios.
+rear car in time to prevent contact.** With distributed control, the
+number of scenarios with contact fell from 12 to 9 out of 48. Only
+three paired outcomes changed. This leaves substantial uncertainty
+about the size and even the direction of the effect in new scenarios
+(two-sided exact paired test, *p* = 0.25).
+
+The front car's `EmergencyBrakeApp` asks the ITS-G5 radio service to
+send one warning or to repeat it twice. The service uses the same
+event identifier for all three submissions of the Decentralized
+Environmental Notification Message (DENM). The rear car's `BrakeCanApp`
+acts on the first accepted copy. Count **newly reached cars** and
+**contacts avoided** separately. A late copy can improve reception
+without changing the stopping outcome.
 
 ![Collision estimates with Wilson intervals and contact counts grouped by first successful transmission](resilience.png)
 
@@ -24,8 +31,8 @@ to submission time relative to the original event.*
 
 ### Why reception and collision counts differ
 
-The first warning arrived in all 27 scenarios at 60 m and 12 of 21 at
-160 m. All six recoveries occurred at 160 m. The second transmission
+The first warning reached the rear car in all 27 scenarios with 60 m
+between sender and receiver and in 12 of 21 at 160 m. All six recoveries occurred at 160 m. The second transmission
 recovered four events, preventing contact in episodes 14, 30 and 38.
 The third recovered two more, both followed by contact. Three events
 never arrived. All three layouts avoided contact in the same three
@@ -55,9 +62,9 @@ missing the 810 ms traffic update. That extra 10 ms at 16 m/s cost
 16 cm and the cars made contact. The 8 ms ECU job left little time before
 the update even without competing CAN traffic.
 
-The most useful follow-up would compare shorter repeat intervals with
-fresh seeds and measure added channel occupancy. The two late third
-transmissions here are too few to establish an optimal interval.
+The [adaptive study](adaptive.md) compares shorter intervals with fresh
+seeds and measures channel occupancy. Two late third transmissions here
+are too few to establish an optimal interval.
 
 ## What the simulations compare
 
@@ -151,21 +158,23 @@ preserve the specified gap. Car following remains active after insertion.
 
 ## How to reproduce the experiment
 
-Use the [platform release build](phase-study.md#reproduce-the-sweep)
-with `AutomotivePlatform` and `WirelessNoiseSource` enabled. Rebuild
-after changing the emergency brake app. The original simulations used
-OMNeT++ 6.5.0 and embedded SUMO 1.25.0. With Python and Matplotlib
-available, run from the project root
+Use the [extended INET build](../../../README.md#extended-framework)
+and [RODAS in release mode](README.md#reproduce-the-experiments).
+The original simulations used OMNeT++ 6.5.0 and embedded SUMO 1.25.0.
+With Python and Matplotlib available, run from the project root
 
 ```sh
 cd examples/automotive/platform
 python3 check_repetition.py -v
 python3 resilience.py --jobs 6 --results results/resilience
+python3 experiments.py compare resilience results/resilience
 ```
 
 Choose a fresh output directory and allow about 600 MB. For reanalysis
-only, add `--reuse`. Each subdirectory is named `episode-arm` with
-zero-based indices. Arms 0 and 1 are distributed, 2 and 3 domain, 4 and 5
+only, add `--reuse` to the `resilience.py` command.
+Each subdirectory is named `episode-arm`. The first number identifies
+the scenario, the second the configuration. Both start at zero.
+Configurations 0 and 1 are distributed, 2 and 3 domain, 4 and 5
 zonal, each in single then repeated order. Arm 6 is the distributed
 low-interference control. The runner retains SUMO trajectories and
 collision records, OMNeT++ scalars, generated inputs and console logs.
@@ -194,33 +203,35 @@ test. Only the distributed warning comparison is primary.
 
 ## Verification
 
-The 336 release simulations completed with 336 unique episode and arm
-combinations. Every trial's collision classification matched its vehicle
-positions, and every rear car without contact had stopped by 5 s.
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all three tables and the plot byte for byte across 336
+runs. Each episode ran once in each of seven configurations. Every
+trial's collision classification matched its vehicle positions, and
+every rear car without contact had stopped by 5 s.
 The analysis matched received packets to the original DENM tree IDs
-and checked for missing or duplicate brake commands. It rejected a
+and checked for missing or duplicate brake commands.
+
+### Checks during development
+
+The analysis rejected a
 mismatched configuration and a copy with a collision record removed.
-Reanalysis reproduced all three CSV files and the figure byte for byte.
 The Wilson interval and exact paired calculations agreed with SciPy's
 binomial routines for all event counts at 48 trials and all discordant
 pair counts from 1 through 48, respectively.
 
-The first release run of the existing DENM protocol regression exposed
-a separate timestamp conversion problem. An expiry offset exceeding
-20 billion ms wrapped to a representable future time when scaled to
+An earlier DENM check exposed a timestamp conversion problem. An expiry
+offset exceeding 20 billion ms wrapped to a representable future time when scaled to
 simulation ticks. The [ITS position adapter](../../../src/rodas/networklayer/geonetworking/ItsPosition.cc)
-now rejects out-of-range offsets before scaling. The campaign used the
-same pre-fix release library throughout. Its six-second event lifetimes
-are within range. Repeating eight selected trials with the corrected
-library reproduced every measured field. Those checks covered all three
-layouts in episode 39, all three distributed arms in episode 14, and
-distributed repetition in episodes 3 and 26.
+now rejects out-of-range offsets before scaling. The original campaign
+predated that change. Its six-second event lifetimes are within range.
+The earlier eight-case check and the full rerun with the corrected
+library both reproduced the recorded measurements.
 
 The focused architecture checks passed for the ITS SUMO applications
 and GeoNetworking. Both `DenmDissemination.test` and `ItsPosition.test`
 passed in debug and release builds, including new checks at and beyond
 the representable time limits. The five [application checks](check_repetition.py)
-passed in release mode. They cover default operation, duplicate filtering,
+available then passed in release mode. They cover default operation, duplicate filtering,
 the exclusive repetition window, expiry, cancellation and negative inputs.
 The cancellation check counts sender submissions separately from
 receiver log messages.

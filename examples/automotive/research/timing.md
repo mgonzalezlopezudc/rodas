@@ -2,7 +2,7 @@
 
 [Research review](README.md) · Topics 1 and 2
 
-**Track the identity, age and effect of each command all the way to the consumer.**
+**Follow each command from its sender to the device that acts on it.**
 A transmission can succeed without updating the controller. An update can also
 reach the controller earlier without changing when the traffic simulator acts.
 These are different questions and require different controls.
@@ -14,18 +14,21 @@ These are different questions and require different controls.
 | Evidence | What it establishes | Consequence for this study |
 |---|---|---|
 | [Sommer, German and Dressler, 2011, §3.3](https://www.ccs-labs.org/bib/sommer2011bidirectionally/sommer2011bidirectionally.pdf) and [Plexe, 2014](https://ieeexplore.ieee.org/document/7013309/) | The Veins work explicitly identifies synchronization granularity as a limitation. Plexe couples communication impairments with vehicle models and platoon control. | Coupling traffic, networking and driving is an established method. |
-| [Kalirajan, Mader and Kastner, 2021](https://doi.org/10.4271/2021-26-0490) | The authors simulated an electronic control unit (ECU) to CAN to ECU chain and instrumented a real implementation with synchronized clocks and injected load. | Use stage timestamps and independent timing checks. This benchmark does not validate our actuator. |
-| [Deng et al., 2025](https://doi.org/10.1109/TITS.2025.3598466) | The authors bounded delays across vehicles, coordinated scheduling with cruise control and tested with hardware in the loop. Their design combines an optical vehicle network with cellular V2X. | Even the combination of internal and wireless delay is prior art. A different bus alone makes a weak contribution. |
+| [Kalirajan, Mader and Kastner, 2021](https://doi.org/10.4271/2021-26-0490) | The authors simulated two electronic control units (ECUs) linked by a Controller Area Network (CAN) bus and instrumented a real implementation with synchronized clocks and injected load. | Use stage timestamps and independent timing checks. This benchmark does not validate our actuator. |
+| [Deng et al., 2025](https://doi.org/10.1109/TITS.2025.3598466) | The authors bounded delays across vehicles, coordinated scheduling with cruise control and tested with hardware in the loop. Their design combines an optical vehicle network with cellular vehicle-to-everything (V2X) communication. | Even the combination of internal and wireless delay is prior art. A different bus alone makes a weak contribution. |
 | [Li, Ivanov and Seitz, 2026](https://www.mdpi.com/2076-3417/16/15/7518) and [Fizulin et al., 2026](https://www.mdpi.com/2673-7590/6/6/264) | The first paper separates perception, communication, decisions and actuation in an OMNeT++/Veins/SUMO platform. The second tracks first reception, warning and control separately in NR-V2X simulations, including 140 emergency-vehicle-warning runs. | A stronger test varies physical timing and simulation resolution independently and checks whether a design decision changes. |
 
-### A discriminating test
+### How the traffic step can hide a delay
 
-In the [connected example](../connected/) the rear car queues a direct request
-at 810.248 ms or an onboard request at 812.146 ms. The
+In the [connected example](../connected/) the rear car queues a speed limit
+at 810.248 ms when it acts directly on a radio warning. When it first
+passes a command over CAN and then waits for its assigned time slot on
+the FlexRay bus, the request arrives at 812.146 ms. The
 [scenario manager](../../../src/rodas/mobility/sumo/SumoScenarioManager.cc)
 advances SUMO, publishes the sample and only then submits pending requests.
-Both requests therefore enter the 900 ms submission, with the first observed
-speed decrease at 1,000 ms. This is a result for one phase and one road.
+In both runs the manager submits the limit at 900 ms. The speed first
+falls at 1,000 ms and reaches 10.5 m/s at 1,900 ms. This result depends
+on where the brake event falls within the 100 ms traffic step.
 
 ![Two timing diagrams comparing the observed pair of request times with a synthetic pair that straddles a SUMO boundary](timing.svg)
 
@@ -36,14 +39,14 @@ source event can also change the wait for the FlexRay slot.*
 For a fixed extra delay **d** shorter than a submission interval **T**, two
 requests fall into different intervals over a fraction **d/T** of uniformly
 distributed arrival phases. With 1.898 ms and 100 ms this is **1.898%**.
-This is a check on an idealized sampler, not a measured probability. Synchronized
+This fraction describes an idealized sampler. Synchronized
 sources, time-varying delays, command replacement and exact boundary ties
 break the simple interpretation. A late submission need not change speed.
 
 1. **Check the sampler.** Inject paired requests at fixed offsets on either
    side of a boundary and exactly on it. Record submission and observation
    separately. Report tie handling. Test the analytical fraction away from ties.
-2. **Hold control semantics fixed.** Use the same activation and absolute
+2. **Give both commands the same lifetime.** Use the same activation and absolute
    release time in both paths. The current [direct responder](../../../src/rodas/applications/its/sumo/DenmHazardResponseApp.cc)
    tracks warning expiry while the [actuator](../../../src/rodas/applications/automotive/vehicle/BrakeActuator.cc)
    starts a hold on receipt. Otherwise changing latency also changes the release.
@@ -101,10 +104,13 @@ sequenceDiagram
 the result can be correct. For an event log that must record both transitions
 it is incomplete. An expired command must never be replayed as a new action.*
 
-The [gateway](../gateway/) already repeats slot 3 every 5 ms and sends a
+The [gateway](../gateway/) sends its latest value in slot 3 every 5 ms and sends a
 separate Ethernet frame for each admitted update. A 30 ms ingress outage
-dropped three of ten inputs. The example uses fixed bytes and the peer check
-counts slots. It cannot yet measure consumer freshness.
+dropped three of ten inputs. The fixed payload in that example cannot distinguish a new update
+from a repeat. The [numbered brake commands](../connected/multi-event.md)
+show how to do so. In `MultiOverwrite` two writes arrived before one slot
+and the actuator saw only serial 2. That command represents both warnings.
+A log of individual transitions would still be incomplete.
 
 **Proposed test.** Encode source identity, sequence and generation time.
 Log before ingress, on buffer replacement and at consumption. Vary pulse

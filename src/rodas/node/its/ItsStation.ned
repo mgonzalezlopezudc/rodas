@@ -18,18 +18,21 @@ import rodas.networklayer.geonetworking.ItsPosition;
 import rodas.transportlayer.btp.Btp;
 
 //
-// Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.
+// Models an ITS-G5 station on one radio channel. Use the default passenger car
+// (station type 5) or set `roadsideUnit = true` for a stationary roadside unit
+// (type 15). These stations exchange unsigned messages.
 //
-// Composes an ~IMobility model, ~InterfaceTable, ~ItsPosition, ~ItsG5Interface
-// (`wlan`), ~GeoNetworking (`router`), ~Btp (`btp`), and ETSI ITS facilities
-// services (~CamService and ~DenmService, plus optional ~MapemService,
-// ~SpatemService, ~DenmEventSource, and ~PcapRecorder).
+// Follow a position report from ~CamService through ~Btp, the ~GeoNetworking
+// router and the ~ItsG5Interface radio (`wlan`). A hazard warning from
+// ~DenmService uses the same path but can travel via relays. ~ItsPosition
+// converts the mobility model's coordinates into the position used by the
+// services and the router.
 //
-// Can act as either a passenger vehicle (`roadsideUnit = false`, station type 5)
-// or a stationary roadside unit (`roadsideUnit = true`, station type 15). By
-// default, global congestion reporting between `wlan` and `router` is enabled,
-// while CAM congestion-feedback rate control, MAPEM/SPATEM services, and PCAP
-// capture are opt-in.
+// Neighboring stations share congestion reports by default. To let congestion
+// also change how often the station generates position reports, enable
+// `camCongestionFeedbackEnabled`. For intersections, enable ~MapemService for
+// lane connections and ~SpatemService for traffic signals. To record frames,
+// enable `captureEnabled`.
 //
 // @see ~ItsG5Interface, ~GeoNetworking, ~ItsPosition, ~Btp, ~CamService, ~DenmService, ~MapemService, ~SpatemService
 //

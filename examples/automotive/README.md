@@ -1,73 +1,68 @@
 # Automotive experiments and implementation report
 
-The [platform consolidation report](platform/consolidation.md) inventories
-all twelve studies and shows how to run, recover and compare them.
+A car brakes and sends a warning. A second car receives it within
+a millisecond. Why can another 100 ms pass before the second car
+slows down? Start with [connected braking](connected/) to follow the
+message through a radio link, a vehicle network and the road traffic
+simulator (SUMO). Then use the [vehicle platform](platform/) to change
+where the car processes the command.
 
-The [local congestion study](platform/localbusy.md) tests live
-warning scheduling with randomized competing traffic and false
-burst announcements.
+## Choose an experiment
 
-The [congestion timing study](platform/onset.md) varies when radio
-traffic starts relative to braking. It compares advance notice with
-measured congestion and traces the delay between the two signals.
+| Question | Example | What to compare |
+| --- | --- | --- |
+| Who gets to use a shared bus? | [CAN](../can/) and [LIN](lin/) | Identifier priority on the Controller Area Network (CAN) and scheduled responses on the Local Interconnect Network (LIN) |
+| What if a frame arrives too late for its slot? | [FlexRay](../flexray/), [gateway](gateway/) and [schedule import](fibex/) | Reception times, slot numbers and which update reached the listener |
+| What do individual bytes mean? | [Vehicle signals](signals/) and [diagnostic protocols](signals/protocol-profiles.md) | Encoded values, CAN identifiers and service replies |
+| Can a controller find a service yet receive no reply? | [SOME/IP](someip/) | Discovery offers, calls and timeouts |
+| Can processing delay change a trip? | [Electronic control unit (ECU) scheduling](ecu/) and [vehicle platform](platform/) | Task completion, command delivery and the first lower speed sample |
+| How do cars learn about each other? | [Traffic awareness](awareness/) and [cooperative merging](merge/) | Which objects a message reports and when a driver withdraws a speed request |
+| Who benefits when cars exchange warnings? | [Connected braking](connected/) and [traffic signals](../../showcases/wireless/itsg5/sumo/) | Waiting time and trip duration for each road user |
 
-The [processor queueing study](platform/queueing.md) traces how a
-burst of radio traffic changes when a brake command encounters a
-busy processor. It compares preemption and waiting in matched runs.
+For the wireless driving examples use the [extended RODAS build](../../README.md#extended-framework).
+The individual guides give commands and parameters for each comparison.
+The [interactive replay](../../showcases/wireless/itsg5/replay/#follow-one-warning-through-the-vehicle)
+lets you pause at each step from radio reception to motion.
 
-The [deadline study](platform/deadline.md) tests warning intervals
-under a common radio airtime budget. It uses earlier runs to estimate
-delivery probabilities and 128 fresh episodes to evaluate the policy.
+## Compare three controller layouts
 
-The [braking-capability study](platform/capability.md) compares noisy
-estimates, conservative bounds and known braking limits. It tracks
-how urgency decisions change delivery and contact under interference.
+In the [50-run benchmark](platform/measurements.csv), the same three cars
+use different onboard networks. The distributed layout processes the
+command at the actuator. A domain controller groups related functions,
+such as braking. A zonal layout collects data by physical location and
+forwards it to a central computer.
 
-The [stopping-margin study](platform/risk.md) tests whether the sender
-can identify urgent warnings from vehicle reports. It recorded nine
-fewer contacts than load alone across 128 matched episodes.
-
-The [adaptive warning study](platform/adaptive.md) compares fixed and
-load-dependent repetition across 128 new matched scenarios. It shows
-how channel access affects delivery timing and rear-end contact.
-
-The [repeated-warning study](platform/resilience.md) measures delivery
-and rear-end contact under fading, interference and variable onboard
-load. It includes paired comparisons and 95% confidence intervals.
-
-The [rear-end contact study](platform/clearance.md) shows when a single
-traffic update changes whether two vehicles make contact. It includes
-matched layout comparisons and extended warning-loss trials.
-
-The [braking study](platform/braking.md) compares 288 trials with CAN
-traffic, ECU contention and receiver outage. It shows when a scheduling
-delay adds 15 cm to stopping distance and how far the rear car travels
-when it misses the warning.
-
-The [incident timing study](platform/phase-study.md) compares 600 matched
-triplets of distributed, domain and zonal control. At 100 ms resolution,
-three of 100 incident times exposed the extra domain delay. At 1 ms
-resolution, all 100 did.
-
-Start with the [integrated vehicle platform](platform/README.md) to compare
-distributed, domain and zonal control in the same three-car incident.
-The [50-run benchmark](platform/measurements.csv) measures command delay,
-traffic response, processor load and the effect of losing a delivery path.
-With a warning at 898 ms, two layouts applied the brake before the 900 ms
-SUMO step. The domain controller caught the following step, moving the
-first observed speed change from 1.0 to 1.1 s.
+Read the actuator times against the SUMO update at **900 ms**. When the
+lead car braked at 898 ms, the distributed and zonal commands arrived
+just before that update. The domain controller had to wait for its
+FlexRay transmission slot and missed the update. The first lower speed
+appeared at 1.1 s instead of 1.0 s.
 
 ![Measured actuator timing, speed response, SUMO steps and FlexRay cycles](platform/timing.png)
 
-The [interactive vehicle replay](../../showcases/wireless/itsg5/replay/#follow-one-warning-through-the-vehicle)
-follows one event from radio reception to vehicle motion. The sections
-below document the original experiments and compatibility checks.
+The [study index](platform/consolidation.md) explains how to reproduce
+and resume all twelve campaigns. Use the linked reports for the full
+published comparisons and their traffic assumptions.
+
+| Study | Question |
+| --- | --- |
+| [Incident timing](platform/phase-study.md) | How often does a command miss the next traffic update as braking starts at different points in a cycle? |
+| [Braking under load](platform/braking.md) | How much farther does the rear car travel when it waits for the bus, processor or receiver? |
+| [Rear-end contact](platform/clearance.md) | Can one missed traffic update determine whether the cars touch? |
+| [Repeated warnings](platform/resilience.md) | Can a later copy arrive in time when fading or interference disrupts the first transmission? |
+| [Adaptive repetition](platform/adaptive.md) | How does changing the interval between warnings affect radio access and contact? |
+| [Stopping margin](platform/risk.md) | Can reported speeds and distances identify the most urgent warning? |
+| [Braking capability](platform/capability.md) | What happens when estimates of the cars’ braking limits are inaccurate? |
+| [Delivery deadlines](platform/deadline.md) | Which warning schedule works best for a fixed amount of radio airtime? |
+| [Processor queues](platform/queueing.md) | What changes if a brake task interrupts background work? |
+| [Congestion timing](platform/onset.md) | How quickly does a measured rise in radio traffic reach the sender's scheduling decision? |
+| [Local congestion](platform/localbusy.md) | Can the sender distinguish competing traffic from an inaccurate advance warning about it? |
 
 ## Reading the network diagrams
 
 The [live Qtenv guide](visualization.md) lists configurations, useful pause
 times and the signals behind the arrows and bus panels. It also shows how
-to display exchanges between applications in another INET network.
+to add the RODAS display modules to another network built with INET.
 
 | Qtenv icons | What to follow |
 | --- | --- |
@@ -88,10 +83,12 @@ the same icon names and size tags.
 
 ## Connected vehicle experiment
 
-The connected vehicle experiment follows an electronic brake warning from
-the lead car through a simulated radio link and the receiving car's internal
-network to a SUMO speed change. The direct and detailed paths let the reader
-isolate the extra time spent inside the receiving vehicle.
+The lead car sends a Decentralized Environmental Notification Message
+(DENM), a warning about an event in a particular area. In this example
+the event is emergency braking. The rear car can request a lower speed
+directly or send a command over CAN and then FlexRay. FlexRay gives
+the transmitter a recurring time slot. Compare the time spent waiting
+for that slot with the wait for the next SUMO update.
 
 The [state-of-the-art review](research/README.md) compares 16 research
 questions with published work and identifies experiments that could
@@ -123,56 +120,59 @@ reached the same 100 ms traffic step. Removing the warning or dropping the
 one CAN command produced the same constant speed. Panel C separates each
 action's expiry from cancellation and a timed release. Panel D shows a
 separate run using predecessor speed and position reports. All panels use
-run 0, OMNeT++ seed set 0 and SUMO seed 42. [Run all 13 checks](connected/).
+run 0, OMNeT++ seed set 0 and SUMO seed 42. [Run the 14 configurations](connected/).
 
-Use a debug build of INET with the optional SUMO features for co-simulation.
-These are bounded simulation profiles. The measured timings depend on the
-particular traffic, schedules, rates and seeds.
+The extra 1.898 ms inside the car did not change the first speed sample
+in this run. Compare the 898 ms incident above to see why the position
+of the event within the traffic step matters.
 
 ## 1. Track overlapping hazards and arbitrate speed targets
 
-The starting point was `5b1f140f95`. Inspection found a single hazard flag in
-the vehicle responder and a sequence-only expiry signal in the DENM service.
-Two stations can both originate sequence zero. The service now supplies the
-complete action ID as signal details, retaining the original scalar value.
-Each action gets its own deadline. A shared speed arbiter in SumoMobility
-selects the lowest requested target. SUMO still enforces its vehicle dynamics.
-A speed decrease after a warning alone cannot prove causality. Compare against
-the matched control with the same traffic and seed. The optional direction
-filter projects the event onto the heading at receipt. Its straight corridor
-cannot identify road connectivity, grade separation or bends.
+Two stations can both send a warning with sequence number zero.
+`DenmService` identifies an action by its origin and sequence number.
+In `Overlap` the two warnings expire separately. In `Cancel` the lead car
+cancels its own warning, while the middle car’s remains active. Both runs
+reached the same minimum rear speed of 8.7 m/s.
+[Numbered brake commands](connected/multi-event.md) show how the gateway
+passes this combined state to the actuator.
+
+`SumoMobility` chooses the lowest active speed limit. SUMO still enforces
+the vehicle's acceleration and following constraints. The optional
+direction filter uses the vehicle's heading at reception and assumes
+a straight road. It cannot recognize a bridge crossing another road.
 
 ## 2. Deliver diagnostic and signal data
 
-The initial diagnostic experiment revealed an ISO-TP delivery loop. The
-transport had emitted a reassembled payload as a request. Marking it as an
-indication delivered it to the application. Three ISO-TP protocol checks now
-pass, including application receipt of 5, 100 and 5000 bytes. The two
-[UDS examples and single-frame J1939 profile](signals/protocol-profiles.md)
-passed their debug module tests. The [DBC codec](signals/) passed five
-Python tests. Two receiver captures confirmed the encoded bytes for both
-an ordinary speed and a zero-speed boundary case.
-The [FIBEX importer](fibex/) translates absolute frame timings into an
-existing FlexRay cluster template. All 28,983 samples in the 240 ms
-PassiveBus run matched the reference schedule, seed set 0.
+[Unified Diagnostic Services (UDS)](signals/protocol-profiles.md) lets a
+client read a value from a controller. ISO-TP carries the reply over CAN
+and reassembles messages that span several frames. Compare the CAN
+identifier with the data identifier inside the request. In J1939, part
+of the CAN identifier itself identifies the message group.
+
+The [DBC example](signals/) uses a signal database to encode values into
+bytes. The [FIBEX importer](fibex/) instead describes when frames can be
+sent. In the 240 ms passive-bus comparison, the listener received the
+same 36 frames in slot 3 and five in slot 87 with the imported and
+original schedules.
 
 ## 3. Observe pedestrians and stopped vehicles
 
-The [awareness example](awareness/) exchanges simulated pedestrian and
-perceived-object reports using private BTP payloads. In five six-second
-debug runs, each receiver accepted 12 reports of each kind. The stopped,
-moving, interrupted, clustered and separated controls delivered 1, 0, 0, 2
-and 0 stationary-vehicle warnings. This tests an observation heuristic and
-does not establish ETSI VAM or CPM interoperability.
+The [awareness example](awareness/) compares a pedestrian's own reports
+with an independent roadside sensor. The receiver accepted 12 reports
+of each kind in every 6 s run. In `Stopped` the sensor saw the car 12
+times and the pedestrian five times. A separate detector used vehicle
+motion reports to generate one warning. Two stopped cars triggered two
+warnings when grouped within 15 m and none with a 5 m grouping radius.
+The pedestrian and sensor reports use experimental message formats.
 
 ## 4. Forward CAN frames and interrupt gateway input
 
 The [gateway](gateway/) uses a standard-format eight-byte Classical CAN
-input and fans out to a FlexRay buffer and Ethernet. The first debug run
-forwarded ten frames and measured 218 microseconds to gateway ingress. The
-Ethernet socket preserved padding. The verifier checks the eight useful
-bytes in the 46-byte payload. A 30 ms ingress outage removed three of ten
-updates. Both FlexRay peers still received the continuously repeated slot.
+input. It copies each accepted frame to a FlexRay buffer and an Ethernet
+monitor. In `General`, all ten frames reached the gateway 218 µs after
+release. The Ethernet verifier checks the eight useful bytes inside the
+46-byte padded payload. A 30 ms ingress outage removed three of ten
+updates. Both FlexRay peers still received a frame in each scheduled slot.
 Time-aware shaping delayed each Ethernet packet by 282 microseconds in
 the selected gate schedule.
 
@@ -180,13 +180,14 @@ the selected gate schedule.
 
 ## 5. Compare obstruction models
 
-The existing environment already moved each vehicle with SUMO. An optional
-type map now changes body and cabin geometry. The [coverage study](../../showcases/wireless/itsg5/coverage/)
+SUMO supplies each vehicle's position. A type map selects the size of
+its body and cabin in the radio model. The [coverage study](../../showcases/wireless/itsg5/coverage/)
 sampled the same grid at four instants in four traffic scenarios. All 59,696
 power samples matched across the embedded and TraCI backends. At 850 ms,
 354 of 3,731 paths were attenuated by one car and 1,298 by one truck.
-Configured solid aluminium can produce zero computed power. These are
-propagation samples, without a packet reception or reliability claim.
+The solid aluminium model can reduce computed power to zero. The
+probe measures power at each location. To estimate delivery rates you
+would also need to transmit and decode packets.
 
 ![Received power by traffic density and configured vehicle geometry](../../showcases/wireless/itsg5/coverage/coverage.png)
 
@@ -197,8 +198,9 @@ compared no advice, perfect information and live signal messages. With the
 same approach traffic, red-phase advice reduced waiting from 3.1 to 0.4 s.
 The 31.6 s trip still included one stop. A separate two-light experiment
 reduced the emergency trip from 35.5 to 20.4 s and increased each crossing
-trip from 20.4 to 35.6 s. The cost to crossing traffic matters when choosing
-the priority policy. Both experiments used one deterministic traffic pattern.
+trip from 20.4 to 35.6 s. When reception was blocked, both experiments
+reproduced the trip and waiting times of their respective controls.
+These results describe one arrival pattern.
 
 ![Approach speeds, waiting time and trip durations for the matched traffic simulations](../../showcases/wireless/itsg5/sumo/intersection-results.png)
 
@@ -209,40 +211,30 @@ publisher or corrupting the other publisher's checksum left two valid
 frames. The [SOME/IP](someip/) unicast example completed two echo exchanges
 separated by offer expiry. Missing replies and wrong method IDs each led
 to two timeouts. A mismatched service instance yielded no accepted offers.
-The protocol tests exercise nominal and fault cases with seed set 0.
+Compare the discovery and method counters to tell these failures apart.
 
 ## 8. Close the vehicle control loop
 
-The ETSI ITS common data dictionary V2.4.1 defines dangerous situation 99
-and emergency electronic brake engagement 1. The updated DENM codec
-preserves the original stationary vehicle option. An independent ASN.1
-encoder produced the 54-byte brake vector used by the
-[protocol test](../../tests/protocol/itsg5/DenmDissemination.test). The
-dissemination, event-coordinate and end-to-end station tests passed.
+The [brake source](../../src/rodas/applications/its/sumo/EmergencyBrakeApp.cc)
+encodes an emergency electronic brake warning as cause 99, subcause 1.
+In the [connected example](connected/), the rear car first slowed at
+1.000 s, 190 ms after the event. In `StopActuator` and `CrashActuator`,
+the actuator withdrew its request at 1.05 s. The rear car's minimum speed
+was 14.1 m/s, compared with 10.5 m/s when the actuator remained active.
 
-In the [connected example](connected/) the rear car first slowed at
-1.000 s, 190 ms after the event. The added bus path took 1.898 ms from
-radio delivery through CAN and the FlexRay slot. The two paths could reach
-different SUMO steps with other traffic timing. The overlap case reached
-8.7 m/s, compared with 10.5 m/s for a single warning. A cancellation from
-the first station left the second station's warning active.
-
-Review found that stopping a FlexRay host during its hold could leave the
-brake applied. The actuator now withdraws the target and cancels its timer
-on stop or crash. Both tests interrupted it at 1.05 s. Speed recovered to
-15 m/s by 1.5 s. Both simulations ran beyond the original release deadline.
-The [arbitration test](../../tests/misc/sumo/SumoSpeedControl.md) also checks
-restoration of lower-priority speed requests on the original SUMO API.
+The [speed control guide](../../tests/misc/sumo/SumoSpeedControl.md)
+also covers how a previous request becomes active again when a stricter
+speed limit is withdrawn.
 
 ## 9. Compare cooperative merging policies
 
-The [merge study](merge/) used six 21 s runs on a fixed approach. Without
+The [merge study](merge/) used seven 21 s runs on a fixed approach. Without
 cooperation the mainline and ramp vehicles crossed at 9.6 and 11.3 s.
 A 4 s requested gap delayed both to 15.6 and 18.4 s. An 8 s target let the
 ramp vehicle go first at 11.3 s, delaying the mainline vehicle until 16.0 s.
 The requested gap is a control input. SUMO decides actual right-of-way.
 
-![Approach speeds, control requests and measured merge crossings](merge/merge.png)
+![Approach speeds and measured merge crossings](merge/merge.png)
 
 ## 10. Replay the original motorway and gateway experiments
 
@@ -255,17 +247,34 @@ the highway speed difference.
 
 ![Highway replay and vehicle awareness display](../../showcases/wireless/itsg5/replay/replay.png)
 
-## 11. Check reproducibility and feature selection
+## 11. Reproduce the results
 
-The connected-vehicle comparison ran twice with the same configuration
-and seeds. Each pass checked 13 configurations. The repeated export of
-173 vectors produced a byte-identical four-panel figure. These repetitions
-check determinism. They do not measure variation between traffic populations.
+Use the linked example instructions for the current build. The connected
+comparison exports 190 vectors from 14 configurations and separately
+checks a second `Cancel` run. The merge comparison gave the same crossing
+times with embedded SUMO and the separate TraCI process. Agreement
+under the same conditions cannot tell us how much the result varies
+across different traffic patterns.
 
-The gateway depends on the FlexRay demonstration host. The SOME/IP example
-uses the loopback interface in a standard host. Isolated feature checks
-caught both dependencies. The feature upgrade now leaves the new dependent
-models disabled when a saved profile excludes their prerequisites. Three
+## Historical implementation and verification notes
+
+The original integrated INET work started at `5b1f140f95`. The responder
+used one hazard flag and the expiry signal carried only a sequence number.
+The revised signal kept the scalar value and added the full action ID.
+The original diagnostic work also corrected an ISO-TP loop by identifying
+the reassembled payload as an incoming indication. The [DENM protocol
+test](../../tests/protocol/itsg5/DenmDissemination.test) used a 54-byte
+braking example from an independent ASN.1 encoder.
+
+The following notes describe the earlier **debug build of the integrated
+branch**. Its original connected comparison covered 13 configurations
+and 173 vectors. The current RODAS launcher and the additional
+`HeldPosition` configuration are described above.
+
+The original gateway depended on the FlexRay demonstration host. The SOME/IP
+example used the loopback interface in a standard host. Isolated feature checks
+caught both dependencies. The feature upgrade kept dependent models
+disabled when a saved profile excluded their prerequisites. Three
 upgrade tests passed. Minimal profiles were checked with NED exclusions
 and the full debug library, plus selected syntax-only compilations.
 
@@ -278,9 +287,7 @@ and the full debug library, plus selected syntax-only compilations.
 | Documentation | All 13 Mermaid diagrams rendered to SVG. All local file links checked in the changed guides resolved |
 | Build and structure | Debug library linked. NED syntax and architecture checks passed in all ten changed source areas |
 
-Use the individual guides above for run commands, traffic parameters,
-measurements and model boundaries. The results used OMNeT++ 6.5.0 and
-SUMO 1.25.0 on Linux. Verification covered focused debug builds and runs.
+The historical checks used OMNeT++ 6.5.0 and SUMO 1.25.0 on Linux.
 Release builds, full reduced-feature linking, repository-wide regression
 campaigns and independent interoperability checks for the new protocol
-profiles remain outside the evidence reported here.
+profiles were outside that earlier verification.

@@ -9,19 +9,24 @@ package rodas.physicallayer.wired.can;
 import inet.common.SimpleModule;
 
 //
-// Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR
-// priority arbitration, wired-AND ACK aggregation, and Error/Overload frame
-// superposition without per-bit simulation events.
+// Arbitrates simultaneous transmissions and delivers frames to the CAN
+// transceivers on a shared bus.
 //
-// Collects simultaneous ~CanSignal arbitration bids over `arbitrationWindow`,
-// resolves bitwise CSMA/CR priority (detecting post-arbitration collisions on
-// tied IDs), enforces 3-bit Intermission (IFS), models active/passive error
-// flag superposition and up to two consecutive overload frames, and tracks
-// bus-off / protocol-exception 11-bit recessive integration sequences. Optional
-// high-fidelity physical checks include propagation-segment validation
-// (`enablePropagationDelay`), quantum-grid receiver sampling
-// (`enableNominalSampling`), propagation-aware transmitter ACK pulse sampling
-// (`enableAckTiming`), and per-receiver ACK/EOF trailer validation
+// The bus gathers ~CanSignal bids during `arbitrationWindow`. It compares the
+// arbitration bits as the nodes would observe them on a wire where a dominant
+// zero overrides a one. If the bids tie, the data can still differ and cause a
+// collision. The bus combines acknowledgement pulses and error flags from
+// multiple nodes. It schedules frame events without scheduling an event for
+// every bit.
+//
+// After a frame, the bus accounts for the three-bit intermission and up to two
+// successive overload frames. It reports groups of eleven recessive bits for
+// controllers recovering from bus-off or a protocol exception.
+//
+// To examine timing, enable propagation checks (`enablePropagationDelay`),
+// receiver sampling on the time-quantum grid (`enableNominalSampling`),
+// acknowledgement timing at the sender (`enableAckTiming`) or the
+// acknowledgement and end-of-frame checks at each receiver
 // (`enableReceiverTrailerSampling`).
 //
 // @see ~ICanBus, ~CanPhy, ~CanMac, ~CanSignal

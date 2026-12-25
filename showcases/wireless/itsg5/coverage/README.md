@@ -9,12 +9,13 @@ provides the same trajectory. Only the geometry presented to INET changes.
 
 ## Reproduce the comparison
 
-Enable `ItsG5SumoShowcases` and its dependencies, build RODAS in debug mode
+Use the [extended release build](../../../../README.md#extended-framework)
 and run from this directory. The script uses the OMNeT++ Python environment,
-NumPy and Matplotlib. The default TraCI backend needs a local SUMO executable.
+NumPy and Matplotlib. The default interface to SUMO (TraCI) needs a local
+`sumo` executable.
 
 ```sh
-rodas --debug -u Cmdenv -c General -r 0..3 --result-dir=results
+rodas --release -u Cmdenv -c General -r 0..3 --result-dir=results
 python3 plot.py results
 ```
 
@@ -28,10 +29,19 @@ deterministic run. There is no warm-up or sample exclusion. The grid points
 are spatial measurements within each run. They do not provide independent
 replications for confidence intervals.
 
-The figure was generated with OMNeT++ 6.5.0 and SUMO 1.25.0. Repeating
-all four runs with `'--*.sumoManager.backend="embedded"'` and a separate
-result directory produced the same 59,696 power samples as TraCI. This
-cross-check requires the optional `SumoEmbedded` feature.
+To compare with SUMO running inside OMNeT++, repeat the measurement
+in a separate directory.
+
+```sh
+rodas --release -u Cmdenv -c General -r 0..3 '--*.sumoManager.backend="embedded"' --result-dir=embedded
+python3 plot.py embedded
+diff results/coverage.csv embedded/coverage.csv
+```
+
+With OMNeT++ 6.5.0 and SUMO 1.25.0 the two backends produced identical
+CSV summaries. Comparing the underlying `receivedPower` vectors also
+gave identical times and powers for all 59,696 samples (four runs,
+four snapshots per run and 3,731 positions per snapshot).
 
 | Traffic | Central vehicle | Attenuated at 0.85 s | At 1.65 s | At 2.45 s |
 |---|---|---:|---:|---:|

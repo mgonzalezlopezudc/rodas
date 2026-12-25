@@ -1,45 +1,46 @@
-# Consolidating the vehicle experiments
+# Run, compare and resume the vehicle studies
 
-All twelve studies now use the same campaign runner. The first migration
-covered architecture, deadline scheduling and local sensing. The second
-added the remaining nine studies and checked the effect of visualization
-on the domain controller. Study-specific models, seeds, measurement checks
-and reference files remain in place.
+Start with the 50-case [platform benchmark](README.md). Each study uses
+the same [launcher](experiments.py). It keeps the inputs, raw simulation
+results and derived tables together so you can check a result, repeat an
+analysis or recover an interrupted run.
 
-## Inventory before migration
+## How much space will I need?
 
-The platform's ignored results occupied 8.5 GiB locally. The largest trees
-were onset (1.7 GiB), risk and localbusy (1.1 GiB each). The checkout had
-2.6 GiB free. These are measurements of one checkout. No historical run
-was removed. Keep raw logs, vectors, scalars and SUMO output together.
-A summary alone cannot reproduce the timing and contact checks.
+The full release comparison occupied about 9.5 GiB. The largest directories
+were onset (1.7 GiB), risk and localbusy (1.1 GiB each). Actual space
+depends on the filesystem and recording options. Keep the raw logs,
+vectors, vector indexes, scalars and SUMO output together. The summary
+alone cannot reproduce the timing and contact checks.
 
-| Script | Main cases | Additional cases | Reference table |
+| Study by script | Main cases | Additional cases | Reference table |
 |---|---:|---:|---|
-| check.py | 50 | | measurements.csv |
-| phase_sweep.py | 1800 | 12 no-warning controls | phase.csv |
-| braking.py | 288 | | braking.csv |
-| clearance.py | 144 | 36 extended | clearance.csv |
-| resilience.py | 336 | | resilience.csv |
-| adaptive.py | 640 | | adaptive.csv |
-| risk.py | 640 | | risk.csv |
-| capability.py | 384 | | capability.csv |
-| deadline.py | 512 | 128 calibration checks | deadline.csv |
-| queueing.py | 512 | | queueing.csv |
-| onset.py | 768 | 192 local | onset.csv |
-| localbusy.py | 640 | | localbusy.csv |
+| [check.py](README.md) | 50 | | measurements.csv |
+| [phase_sweep.py](phase-study.md) | 1800 | 12 no-warning controls | phase.csv |
+| [braking.py](braking.md) | 288 | | braking.csv |
+| [clearance.py](clearance.md) | 144 | 36 extended | clearance.csv |
+| [resilience.py](resilience.md) | 336 | | resilience.csv |
+| [adaptive.py](adaptive.md) | 640 | | adaptive.csv |
+| [risk.py](risk.md) | 640 | | risk.csv |
+| [capability.py](capability.md) | 384 | | capability.csv |
+| [deadline.py](deadline.md) | 512 | 128 calibration checks | deadline.csv |
+| [queueing.py](queueing.md) | 512 | | queueing.csv |
+| [onset.py](onset.md) | 768 | 192 local | onset.csv |
+| [localbusy.py](localbusy.md) | 640 | | localbusy.csv |
 
-Counts describe planned simulations. A paired comparison or a summary
-can combine many runs. The architecture table includes the ten step-size
-controls. The local congestion table includes an aligned control for
-each of 64 episodes.
+The table counts simulation runs. An episode is one road and radio
+scenario. Run each policy on that same episode to make a paired
+comparison. The architecture table includes ten runs with shorter
+traffic steps. The local sensing study includes a control in each of
+64 episodes where the competing transmitter starts exactly when the
+first warning is submitted.
 
 ```mermaid
 flowchart LR
-    A[Architecture cases] --> B[Debug runs]
+    A[Architecture cases] --> B[Release or debug runs]
     R[risk.csv] --> C[Calibration]
     C --> D[Deadline policies]
-    C --> E[Local sensing arms]
+    C --> E[Local sensing policies]
     D --> F[Release runs]
     E --> F
     B --> G[Raw evidence and run hashes]
@@ -48,16 +49,47 @@ flowchart LR
     H --> I[Tables and figures]
 ```
 
+## Which results have been reproduced?
+
+**All 7,082 runs across twelve studies reproduced the 37 reference
+tables and 15 plots byte for byte.** The count includes the controls
+and extra recordings listed above. The Qtenv screenshot is separate.
+
+Both release builds used OMNeT++ 6.5.0 and embedded SUMO 1.25.0.
+Stock INET 4.8.0 ran the 50 architecture cases and all 1,812 phase
+cases. The [extended build](../../../README.md#extended-framework)
+ran the other 5,220 cases.
+
+* A separate count from 5,092 SUMO collision files agreed with the trial
+  tables. Repeating 187 illustrative cases also confirmed the individual
+  examples, including all 58 samples of the [burst timing traces](onset-trace.csv).
+  All 16 [warning application checks](check_repetition.py) passed.
+* The [37-run replay](README.md#reproduce-the-experiments) and the
+  [nine-run replay](../../../showcases/wireless/itsg5/replay/#follow-one-warning-through-the-vehicle)
+  both showed the late domain response at 1.1 s and the late zonal
+  response at 1.0 s.
+* Recovery preserved 281 of 512 deadline runs and 147 of 288 braking
+  trials. The runner scheduled only the unfinished cases. For burst
+  timing, all 960 runs had finished before analysis stopped. Recovery
+  verified the recordings and repeated analysis alone.
+
+Repeating a run with the same seeds checks reproducibility. Count
+each scenario only once when estimating how often an effect occurs.
+
 ## Running and comparing studies
 
-Use the [platform build instructions](README.md) with the OMNeT++ and
-INET environments loaded. The current campaign implementation targets
-Linux, Python 3.11 or later, and shared library builds. It uses directory
-locks and `ldd` to identify the linked OMNeT++ and embedded SUMO libraries.
-Build debug for architecture and release for the other eleven studies.
-Use Matplotlib for figures. Run these commands from this directory.
+Use the [platform build instructions](README.md#reproduce-the-experiments).
+Choose the extended INET build for studies with competing radio traffic.
+The runner targets Linux, Python 3.11 or later, and shared library
+builds. It locks the results directory while a campaign is running
+and uses `ldd` to identify the linked OMNeT++ and SUMO libraries.
+The architecture checker defaults to debug. The commands below select
+release to use the same build for all twelve studies. Install Matplotlib
+for the plots. Run from this directory.
 
 ```sh
+export RODAS_MODE=release
+mkdir -p results
 python3 experiments.py inventory results
 python3 experiments.py architecture --results results/architecture --jobs 4 --plot results/architecture/timing.png
 python3 experiments.py compare architecture results/architecture
@@ -101,7 +133,7 @@ Comparison alone does not establish that the raw data passed validation.
 
 ## How recovery works
 
-The [shared runner](../../../python/inet/automotive/campaign.py) writes
+The [shared runner](../../../python/rodas/automotive/campaign.py) writes
 `manifest.json` before starting workers. It records the initial Git revision
 and dirty flag, command, simulation inputs and SHA-256 digests, build mode,
 Python version, run definitions, seeds and calibration where applicable.
@@ -112,8 +144,8 @@ so changing even comments in a hashed script can require a new directory.
 The manifest does not preserve the source of uncommitted edits.
 
 Architecture, phase, braking and clearance use seed set 0.
-Warning studies use 13000 plus the episode
-number, shared by all arms of an episode. SUMO uses seed 42. A worker
+Warning studies use 13000 plus the episode number for every
+configuration of the same episode. SUMO uses seed 42. A worker
 writes `.campaign/<run>.json` atomically after the simulation returns and
 all required files are nonempty. This receipt records the duration and
 file hashes. Architecture requires the log, scalar and vector files.
@@ -153,7 +185,7 @@ below. Both modes rewrite derived products.
 Neither mode changes checked-in references unless explicitly given those
 paths as outputs.
 
-## Verification log
+## Historical checks of the campaign runner
 
 1. Counted the reference rows and measured existing storage before
    migration. The historical deadline, audit and local congestion trees
@@ -176,7 +208,7 @@ paths as outputs.
    `timing.png` byte for byte. The full run started before final edits to
    runner metadata. The final script performed the analysis-only pass.
 5. Ran the automotive Python tests from the repository root with
-   `python3 -m unittest discover -s python/inet/automotive -p 'test_*.py'`.
+   `python3 -m unittest discover -s python/rodas/automotive -p 'test_*.py'`.
    All 21 passed, including eight campaign tests covering interruption,
    corruption, changed inputs, analysis retries, calibration, locking,
    missing receipts and legacy data. Checked invalid job counts and
@@ -191,7 +223,8 @@ The [Qtenv guide](../visualization.md) explains how to inspect the panel
 shown above. The comparison below checks the simulation evidence independently
 of the screenshot.
 
-Ran [the comparison](check_visualization.py) on the merged debug build.
+The [comparison](check_visualization.py) gave the same counts below on
+the original debug build and on a fresh release build with stock INET 4.8.0.
 Each pair used run 0, seed set 0, SUMO seed 42 and two simulated seconds
 in Cmdenv's fake GUI. Both sides used the same redraw settings as the
 event-chain tests. The visualized network adds the scene, exchange and
@@ -211,7 +244,7 @@ establish equivalence for other workloads. To repeat it, run
 `python3 check_visualization.py --jobs 4` in a fresh output directory
 selected with `--results`, then use `--reuse` to recheck the recordings.
 
-## Second migration and verification
+## Historical checks of the other studies
 
 The nine additional studies accounted for 5,752 historical simulations,
 including the phase controls, longer clearance trials and source traces.
@@ -220,10 +253,9 @@ Reanalysis in separate output directories reproduced their 28 tables and
 audit, the total was **37 CSV files and 15 PNG figures**. The domain
 canvas screenshot is separate from the generated study plots.
 
-The fresh checks used the merged release build. For each of the eight
-studies with per-trial folders, measured the selected trials, compared
-each result with the original raw recordings, then moved one log aside
-in the verification copy. Each resume scheduled one trial and preserved
+The original migration used a release build. The recovery check
+compared selected trials with the original recordings, then moved
+one log aside in a verification copy of each study. Each resume scheduled one trial and preserved
 the other results. The subsequent analysis-only pass scheduled none.
 
 | Study | Fresh selection | Trials | Reused after one missing log |
@@ -237,9 +269,9 @@ the other results. The subsequent analysis-only pass scheduled none.
 | Queueing | Episode 4000, all arms | 4 | 3 |
 | Onset | Episode 5000, twelve comparisons and three traces | 15 | 14 |
 
-These are 43 distinct trials. The other results establish repeatability
-of the analysis on historical data. A complete resimulation of all studies
-on the merged build remains outside this check.
+These 43 fresh trials tested recovery during the migration. The remaining
+checks in that migration used historical data. See the [release runs](#which-results-have-been-reproduced)
+for results obtained by repeating the simulations.
 
 ### Phase sweep recovery
 
@@ -281,8 +313,10 @@ seed sets, directory names, matched traces and phase boundaries without
 starting the simulator. The repository-level automotive Python tests also
 cover legacy import and version 1 receipt verification.
 
-All four catalogue tests and 24 automotive Python tests passed. Each of
-the twelve launcher entries advertised recovery, rejected zero workers and
-rejected simultaneous `--resume` and `--reuse`. The original architecture
-campaign passed the version 1 analysis path. The current runner reproduced
-its reference table and timing plot.
+The migration checks passed all four catalogue tests and the 24
+automotive Python tests available then. Each of the twelve launcher
+entries advertised recovery, rejected zero workers and rejected
+simultaneous `--resume` and `--reuse`. The original architecture campaign
+passed the version 1 analysis path. Repeating the unit checks with
+the current suite passed all four catalogue tests and all 31
+automotive Python tests.

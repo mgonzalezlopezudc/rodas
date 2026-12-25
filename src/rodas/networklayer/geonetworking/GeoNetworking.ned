@@ -7,18 +7,23 @@ package rodas.networklayer.geonetworking;
 import inet.common.SimpleModule;
 
 //
-// Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.
+// Routes unsigned packets by geographic position on a single ITS-G5 interface
+// (ETSI TS 103 836-4-1).
 //
-// Implements ETSI TS 103 836-4-1 packet encapsulation and forwarding for
-// Single-Hop Broadcast (SHB), periodic Beacons, and GeoBroadcast (circular,
-// rectangular, and elliptical target areas with greedy and store-carry-forward
-// forwarding). Maintains a location table, enforces area, per-sender data rate,
-// and forwarding-buffer limits, and maps GeoNetworking traffic classes to EDCA
-// user priorities via ~UserPriorityReq and ~TransmissionDeadlineReq tags.
+// Single-Hop Broadcast (SHB) reaches direct neighbors. GeoBroadcast targets a
+// circle, rectangle or ellipse. A relay can select a neighbor closer to the
+// area or, when configured, hold the packet until a forwarding opportunity
+// appears. Beacons announce a station's own position. The location table helps
+// the router distinguish direct neighbors from other known stations.
 //
-// When `congestionEnabled` is true, also implements ETSI TS 103 836-4-2 DCC
-// congestion reporting in SHB media-dependent data and estimates the one-hop
-// and two-hop `globalChannelBusyRatio` signal.
+// The router limits destination area, per-sender data rate and forwarding
+// buffer usage. It maps traffic classes to access priorities with
+// ~UserPriorityReq and passes the remaining lifetime to the MAC using
+// ~TransmissionDeadlineReq.
+//
+// With `congestionEnabled` the router exchanges load measurements in single-hop
+// packets. It combines reports from up to two hops away in
+// `globalChannelBusyRatio` (ETSI TS 103 836-4-2).
 //
 // @see ~ItsPosition, ~Btp, ~ItsG5Interface, ~GeoNetworkingReq, ~GeoNetworkingInd, ~GeoNetworkingBasicHeader
 //

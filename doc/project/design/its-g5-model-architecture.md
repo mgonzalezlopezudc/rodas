@@ -1,8 +1,21 @@
 # ITS-G5 model architecture
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [ITS-G5 anatomy](its-g5-anatomy.md), [IEEE 802.11 model architecture](ieee80211-model-architecture.md), [architecture rules](../rule/architecture.md)
+A car can move between measuring its position and sending that position
+over the radio. To explain the age of a Cooperative Awareness Message
+(CAM), follow three decisions. The **facilities service** decides when
+to generate the report. The GeoNetworking router chooses the destination.
+The medium access control (MAC) layer decides when transmission can start.
+A Decentralized Environmental Notification Message (DENM) follows the
+same layers but identifies an event that may outlive several packets.
 
-When a car generates a CAM, its facilities service decides what to say and when to submit it. The router decides where to send it, and the MAC decides when it can go on air. The radio can start that transmission after the car has already moved. Those decisions use different state, so the model keeps that state with the component that controls the decision. For the modules and packet journeys, see the [ITS-G5 anatomy](its-g5-anatomy.md).
+Start with [station composition](its-g5-anatomy.md), the [user guide](../../src/users-guide/ch-its-g5.rst)
+or the [developer walkthrough](../../src/developers-guide/ch-its-g5.rst).
+The radio and admission details below describe RODAS with the
+[extended framework](../../../README.md#extended-framework).
+The original integrated project kept the shared Wi-Fi code in the same
+source tree. Standalone RODAS now uses the selected INET dependency for
+that code. See [compatibility](../../../COMPATIBILITY.md) before comparing
+with stock INET 4.8.0 runs.
 
 ## State and its owners
 
@@ -16,11 +29,28 @@ When a car generates a CAM, its facilities service decides what to say and when 
 | DENM actions | `DenmService` owns originated and received actions and tracks repetitions, updates, cancellations and expiry. |
 | Congestion and channel access | The measurement module owns channel observations. `GeoNetworking` owns peer reports and the global busy-ratio calculation. `ItsG5Dcc` owns airtime accounting and admission. `Hcf` and the EDCA functions own deferred frames, queues and contention. |
 
+### One warning can travel in several packets
+
 The router looks up neighbors by the MAC portion of their GeoNetworking address. The facilities service uses the station ID carried in a CAM or DENM. A DENM action ID pairs that station ID with an action sequence number. For example, two submissions that repeat the same roadside warning carry the same DENM action ID but receive distinct GeoBroadcast sequence numbers. The router can recognize a duplicate of either packet, and the destination service can recognize both packets as the same warning. [Station identity](../../../src/rodas/node/its/ItsStation.ned), [GeoNetworking address and headers](../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc), [DENM action handling](../../../src/rodas/applications/its/DenmService.cc)
 
 ## Packet and service boundaries
 
-Within a station, packets carry local tags between NED gates. The facilities service requests a BTP port and a GeoNetworking delivery type. BTP writes the port into its header and selects the GeoNetworking next-header value. The router turns the delivery request into network headers and gives the MAC a destination and user priority through `MacAddressReq` and `UserPriorityReq`. A receiving station reconstructs its local indications from the transmitted headers. For example, traffic class 2 stays in the GeoNetworking Common header. Each router maps it to IEEE 802.11 user priority 3 when submitting to its own MAC. [BTP tags](../../../src/rodas/transportlayer/contract/btp/BtpPortTag.msg), [GeoNetworking tags](../../../src/rodas/networklayer/geonetworking/GeoNetworkingReq.msg), [traffic-class mapping](../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc), [queue and frame checks](../../../tests/protocol/itsg5/end-to-end-stations.md)
+A sender uses **tags** to pass instructions between its own modules.
+The receiver gets the fields encoded in the transmitted headers and
+builds its own local tags. Trace the following steps for a packet with
+traffic class 2.
+
+1. The facilities service requests a port from the Basic Transport
+   Protocol (BTP) and selects a GeoNetworking delivery type.
+2. BTP writes the port into its header and tells GeoNetworking which
+   next-header value identifies that BTP format.
+3. The router writes traffic class 2 into the GeoNetworking Common
+   header. It gives the local MAC a destination in `MacAddressReq` and
+   user priority 3 in `UserPriorityReq`.
+4. Each relay reads the same traffic class and makes its own mapping
+   to MAC priority for the next hop.
+
+[BTP tags](../../../src/rodas/transportlayer/contract/btp/BtpPortTag.msg), [GeoNetworking tags](../../../src/rodas/networklayer/geonetworking/GeoNetworkingReq.msg), [traffic-class mapping](../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc), [queue and frame checks](../../../tests/protocol/itsg5/end-to-end-stations.md)
 
 Facilities services use `BtpSocket` to bind a port by direct call to the BTP module at the far end of their output gate. Datagrams travel over the gates. On receive, BTP selects the gate by destination port and attaches the socket ID. The socket calls the service only for a matching indication on an open socket. Rebinding assigns a new ID, so a queued indication for the old binding cannot reach the new callback. [BTP socket](../../../src/rodas/transportlayer/contract/btp/BtpSocket.cc), [transport module](../../../src/rodas/transportlayer/btp/Btp.cc)
 
@@ -77,7 +107,11 @@ classDiagram
 
 ## Congestion measurement and admission
 
-Channel busy ratio describes how much of a measurement window the channel was occupied. Airtime accounting measures how long this station itself transmitted. The DCC policy uses both to determine when the station can start another data exchange.
+Channel busy ratio describes how much of a measurement window the channel was occupied. Airtime accounting measures how long this station itself transmitted. Decentralized congestion control (DCC) uses both to determine when the
+station can start another data exchange. The MAC's hybrid coordination
+function (`Hcf`) manages contention through Enhanced Distributed Channel
+Access (EDCA). Winning access is only one condition for transmission.
+The exchange must also fit within the DCC limits.
 
 ```mermaid
 flowchart TB
@@ -92,15 +126,29 @@ flowchart TB
     hcf -->|Can this exchange start now?| dcc
 ```
 
-`ItsG5LocalBusyRatio` (profile 1) counts time covered by same-channel 10 MHz IEEE 802.11 arrivals above −85 dBm. Overlapping arrivals count once. The scalar medium must deliver qualifying arrivals even during a local transmission, so its arrival filters must be disabled. `ItsG5RadioEnvironmentMeasurement` (profile 2) counts time spent transmitting or reporting a busy or receiving radio state, and reports whole-percent occupancy. Both publish `localChannelBusyRatio` in 100 ms windows and report an unavailable ratio when observation is suspended by sleep or off. [Profile 1 observer](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5LocalBusyRatio.cc), [profile 2 observer](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5RadioEnvironmentMeasurement.cc)
+Both profiles report `localChannelBusyRatio` over 100 ms windows.
+When the radio sleeps or is off, the observation is unavailable. The
+profiles differ in what counts as occupied time.
+
+- **Profile 1.** `ItsG5LocalBusyRatio` measures intervals covered by
+  same-channel 10 MHz IEEE 802.11 signals above −85 dBm. Overlaps count
+  once. Disable arrival filters in the scalar medium so the observer
+  also sees these signals during a local transmission.
+- **Profile 2.** `ItsG5RadioEnvironmentMeasurement` counts time when the
+  radio is transmitting, receiving or reporting a busy channel. It
+  reports occupancy in whole percentages.
+
+[Profile 1 observer](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5LocalBusyRatio.cc), [profile 2 observer](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5RadioEnvironmentMeasurement.cc)
 
 With network congestion reporting enabled, the router puts its local busy ratio, its estimate for one-hop neighbors and transmit power into outgoing single-hop broadcasts (SHBs). It stores incoming reports from direct SHBs that refresh the source position, and each report has its own expiry. Once a previous local sample is available, the router periodically publishes the maximum of that sample and the one- and two-hop estimates as `globalChannelBusyRatio`. `ItsG5Dcc` uses the global value when finite and otherwise uses the local measurement. [SHB receive path](../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc), [congestion reporting](../../../src/rodas/networklayer/geonetworking/GeoNetworkingCongestion.cc), [DCC policy](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc)
 
 `ItsStation.globalCongestionEnabled` configures the reporting path. `wlan.dccEnabled` controls whether the MAC uses the access policy. Both default to enabled. The local measurement module is present in either access profile. [Station wiring](../../../src/rodas/node/its/ItsStation.ned), [interface configuration](../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned)
 
-When `Hcf` prepares a new data exchange, it passes the planned local transmissions to `IDataTransmissionAdmission`. The projection covers all data copies and any local RTS. Peer responses and interframe spaces determine the gaps between those transmissions. `ItsG5Dcc` checks the 4 ms limit for data airtime, the 30 ms airtime budget in a rolling one-second window, and the required off-time after data. `Hcf` drops a frame if its exchange can never meet the limits. When it can fit later, `Hcf` retains the frame and uses its timer and admission-change notifications to decide when to contend again. [Admission contract](../../../src/rodas/linklayer/ieee80211/mac/contract/IDataTransmissionAdmission.h), [HCF implementation](../../../src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc), [DCC policy](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc), [DCC limits](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
+### Can the exchange fit within the airtime budget?
 
-`DataTransmissionExchange` is the proposal `Hcf` builds for the policy. Its interval offsets run from the first proposed PHY transmission. The DCC implementation evaluates that proposal through the same admission interface that `Hcf` uses for any configured policy. [Exchange and policy declarations](../../../src/rodas/linklayer/ieee80211/mac/contract/IDataTransmissionAdmission.h), [HCF declaration](../../../src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.h), [ITS-G5 policy declaration](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
+In the extended build, when `Hcf` prepares a new data exchange, it passes the planned local transmissions to `IDataTransmissionAdmission`. The plan includes every data copy and any local request-to-send (RTS) frame. Peer responses and interframe spaces determine the gaps between those transmissions. `ItsG5Dcc` checks the 4 ms limit for data airtime, the 30 ms airtime budget in a rolling one-second window, and the required off-time after data. `Hcf` drops a frame if its exchange can never meet the limits. When it can fit later, `Hcf` retains the frame and uses its timer and admission-change notifications to decide when to contend again. [Admission contract](../../../src/rodas/linklayer/ieee80211/mac/contract/IDataTransmissionAdmission.h), [DCC policy](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc), [DCC limits](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
+
+`DataTransmissionExchange` is the proposal `Hcf` builds for the policy. Its interval offsets run from the first proposed PHY transmission. The admission policy uses those offsets to determine which transmissions would occupy airtime in the current window. [Exchange and policy declarations](../../../src/rodas/linklayer/ieee80211/mac/contract/IDataTransmissionAdmission.h), [ITS-G5 policy declaration](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.h)
 
 ```mermaid
 classDiagram
@@ -123,9 +171,14 @@ classDiagram
 
 **Example with a deferred data frame.** Suppose a station finishes transmitting data at 200 ms, the busy ratio stays below 62%, and there is room in its rolling budget. The policy's 25 ms minimum off-time makes the next exchange eligible at 225 ms. An EDCA grant at 210 ms is too early, so `Hcf` defers the frame and must gain channel access again before sending. If the station owes an ACK during that wait, it sends the ACK at the response time. The radio reports its completed airtime to `ItsG5Dcc`, which charges it to the rolling budget. [Local airtime checks](../../../tests/protocol/wifi/itsg5/local-dcc-airtime.md), [HCF admission checks](../../../tests/protocol/wifi/itsg5/hcf-data-admission.md)
 
+**Stock INET 4.8.0.** The RODAS [`ItsG5Hcf` adapter](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Hcf.ned)
+checks the required quiet interval before contention and again on a
+grant. It cannot reserve the full proposed exchange or enforce the
+4 ms and 30 ms limits above. Use the extended build for airtime studies.
+
 ## Facilities timing and feedback
 
-**CAM generation and transmission.** Suppose a vehicle samples its motion and submits a CAM at 1.000 s, and the radio starts the transmission at 1.025 s. The interval until another generation is measured from 1.000 s. The reference for the next motion check changes at 1.025 s to the position, speed and heading carried by that CAM. The value comes from the earlier sample, even if the car has moved during the wait. `CamTransmissionTag` carries those values to the local radio notification, and repeated copies share a packet tree ID so the service counts the transmission start once. [CAM scheduling and feedback](../../../src/rodas/applications/its/CamService.cc), [CAM transmission tag](../../../src/rodas/applications/its/CamTransmissionTag.msg)
+**CAM generation and transmission.** Suppose a vehicle samples its motion and submits a CAM at 1.000 s, and the radio starts the transmission at 1.025 s. The next generation interval starts at 1.000 s. Only at 1.025 s does the service use the transmitted position, speed and heading as the reference for the next motion check. The value comes from the earlier sample, even if the car has moved during the wait. `CamTransmissionTag` carries those values to the local radio notification, and repeated copies share a packet tree ID so the service counts the transmission start once. [CAM scheduling and feedback](../../../src/rodas/applications/its/CamService.cc), [CAM transmission tag](../../../src/rodas/applications/its/CamTransmissionTag.msg)
 
 ```mermaid
 sequenceDiagram
@@ -142,9 +195,27 @@ sequenceDiagram
     Note over CAM: Record transmitted motion for future checks
 ```
 
-Vehicle CAM generation uses periodic motion checks and an interval deadline that can fall between checks. A motion trigger must satisfy the configured CAM minimum interval. The roadside service follows its configured periodic interval. The access policy applies to the submitted frame when the MAC tries to send it. [CAM scheduling](../../../src/rodas/applications/its/CamService.cc), [MAC admission](../../../src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc)
+Vehicle CAM generation uses periodic motion checks and an interval deadline that can fall between checks. A motion trigger must satisfy the configured CAM minimum interval. The roadside service follows its configured periodic interval. The access policy applies to the submitted frame when the MAC tries to send it. [CAM scheduling](../../../src/rodas/applications/its/CamService.cc), [admission interface](../../../src/rodas/linklayer/ieee80211/mac/contract/IDataTransmissionAdmission.h)
 
-**DENM action validity.** The sender schedules repeated submissions within both the configured repetition window and the action's validity period. Each submission requests the remaining validity as the GeoNetworking packet lifetime. The router encodes that lifetime and reduces it when releasing a buffered packet. On submission to the access layer, the remaining lifetime limits how long the packet can wait in EDCA. The destination computes when its action record expires from the DENM detection time and validity. It discards expired messages in ITS time before scheduling any receiver timer. It checks detection and reference times when receiving an update, and retains an accepted cancellation until its expiry so a repeated active message cannot reopen the action. [DENM timing](../../../src/rodas/applications/its/DenmService.cc), [GeoNetworking lifetime handling](../../../src/rodas/networklayer/geonetworking/GeoNetworkingForwarding.cc), [EDCA deadline tracking](../../../src/inet/linklayer/ieee80211/mac/lifetime/EdcaTransmitLifetimeHandler.cc)
+### How long does a warning remain valid?
+
+In [`DenmLayers`](../../../examples/automotive/visualization.md), the first
+warning at 0.75 s expires at 2.75 s. A repeat at 1.00 s has only 1.75 s
+left. Resending the packet does not restart the action's lifetime.
+
+1. **Sender.** `DenmService` repeats submissions only within the configured
+   repetition window and the action's validity period. Each packet starts
+   with the remaining lifetime.
+2. **Router and MAC.** GeoNetworking encodes the lifetime and reduces it
+   after buffering. The remaining time also limits how long the frame
+   can wait for channel access.
+3. **Receiver.** The service calculates expiry from the detection time
+   and validity. It discards expired messages, checks detection and
+   reference times on updates, and keeps accepted cancellations until
+   expiry. A delayed copy cannot reopen a cancelled action during that
+   period.
+
+[DENM timing](../../../src/rodas/applications/its/DenmService.cc), [GeoNetworking lifetime handling](../../../src/rodas/networklayer/geonetworking/GeoNetworkingForwarding.cc), [extended framework deadline support](../../../COMPATIBILITY.md)
 
 ## Initialization and lifetime boundaries
 
@@ -168,11 +239,11 @@ sequenceDiagram
     B->>G: Inject bytes with link addresses
     Note over G: BTP delivers to the receiving endpoint
     G->>B: Output newly originated packets
-    B->>F: Write INET packets
+    B->>F: Write RODAS packets
     F-->>V: Read RODAS output
     Note over V: Check delivery and decoded fields
 ```
 
 The exchange checks a BTP-A single-hop broadcast, a BTP-B CAM on port 2001 and a BTP-B DENM on port 2002 addressed to a circle. It checks endpoint delivery and fields such as the CAM station ID and position, the DENM action ID and circle radius, and the congestion word carried by a single-hop broadcast. These cases use shared unsigned GeoNetworking version 1 formats. RODAS's separate protocol fixtures exercise the relay rules, congestion calculation and radio behavior. [Interoperability cases](../../../tests/protocol/itsg5/vanetza-interoperability.md), [GeoBroadcast checks](../../../tests/protocol/itsg5/geonetworking-gbc.md), [network congestion checks](../../../tests/protocol/itsg5/geonetworking-dcc-net.md), [on-air station checks](../../../tests/protocol/itsg5/end-to-end-stations.md)
 
-Vanetza also checks the facilities encoding. The reference-vector script uses `asn1tools` with pinned ETSI ASN.1 schemas to encode CAM and DENM messages. The peer decodes and re-encodes those bytes and supplies a vehicle CAM extension vector for RODAS to round-trip. RODAS's own UPER codec uses integer constraints generated directly from the pinned ETSI schemas by a script in the same test directory. [Reference vectors](../../../tests/protocol/itsg5/vanetza/reference_vectors.py), [Vanetza peer](../../../tests/protocol/itsg5/vanetza/interop_peer.cpp), [constraint generator](../../../tests/protocol/itsg5/vanetza/generate_facilities_constraints.py), [codec experiment](../../../tests/protocol/itsg5/vanetza/codec-experiment.md)
+Vanetza also checks the facilities encoding. The reference-vector script uses `asn1tools` with pinned ETSI ASN.1 schemas supplied separately to encode CAM and DENM messages. The peer decodes and re-encodes those bytes and supplies a vehicle CAM extension vector for RODAS to round-trip. RODAS's own UPER codec uses integer constraints generated directly from the pinned ETSI schemas by a script in the same test directory. [Reference vectors](../../../tests/protocol/itsg5/vanetza/reference_vectors.py), [Vanetza peer](../../../tests/protocol/itsg5/vanetza/interop_peer.cpp), [constraint generator](../../../tests/protocol/itsg5/vanetza/generate_facilities_constraints.py), [codec experiment](../../../tests/protocol/itsg5/vanetza/codec-experiment.md)

@@ -15,17 +15,19 @@ import inet.node.base.NodeBase;
 import inet.protocolelement.contract.IProtocolLayer;
 
 //
-// Lightweight CAN ECU network node combining applications, optional ISO-TP
-// transport, CAN interfaces, and optional SocketCAN PCAP recording.
+// Models an electronic control unit (ECU) with one or more CAN interfaces.
 //
-// Extends ~NodeBase with an ~InterfaceTable, optional ~PcapRecorder instances
-// (writing SocketCAN DLT 227 PCAP traces via `CanSocketCanPcapRecorderHelper`),
-// `numApps` generic ~IApp slots (defaulting to ~CanApp), ~MessageDispatcher
-// layers (`at` and `li`), an optional ~IProtocolLayer `isotp` submodule (such
-// as ~IsoTp), and `numCanInterfaces` ~ICanInterface submodules (defaulting to
-// ~CanInterface). When `isotp` is instantiated (`typename != ""`), traffic
-// between `at` and `li` flows through `isotp`; otherwise `at` connects
-// directly to `li`.
+// Set `numApps` to choose the number of applications (default type ~CanApp) and
+// `numCanInterfaces` to choose the number of interfaces (default type
+// ~CanInterface). Each interface appears in the node's ~InterfaceTable.
+//
+// Follow a message from the application dispatcher `at` to the interface
+// dispatcher `li`. They connect directly unless you set `isotp.typename` to a
+// transport such as ~IsoTp. The transport can split a long message into frames
+// for the bus.
+//
+// Optional ~PcapRecorder modules use `CanSocketCanPcapRecorderHelper` to record
+// frames as SocketCAN captures (link type 227).
 //
 // @see ~CanInterface, ~CanApp, ~IsoTp, ~CanBus
 //

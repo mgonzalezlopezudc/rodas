@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="512" viewBox="0 0 840 512"
+     role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif"
+     text-anchor="middle" font-size="26" fill="#15233e">
+  <title id="title">When does the rear car first slow after the 898 ms warning?</title>
+  <desc id="description">Read down each column. Distributed and zonal commands arrive just before 900 ms. Their first lower speed sample is at 1,000 ms. The domain command arrives at 902.146 ms. Its first lower speed sample is at 1,100 ms. Rows show event order and are not drawn to scale.</desc>
+  <defs>
+    <g id="clock">
+      <circle r="19" fill="#ffbf30" stroke="#15233e" stroke-width="4"/>
+      <path d="M0-12V0l10 6" fill="none" stroke="#15233e" stroke-width="4"/>
+    </g>
+    <g id="arrow" fill="#284be1">
+      <path d="M-4 0h8v28h10L0 44l-14-16h10z"/>
+    </g>
+    <g id="first">
+      <rect x="-144" y="-38" width="288" height="76" rx="8" fill="#65d9c2"/>
+      <text y="-7">First lower speed</text>
+    </g>
+  </defs>
+
+  <path fill="#fff6df" d="M0 0h840v512H0z"/>
+  <path fill="#15233e" d="M0 0h840v59H0z"/>
+  <g font-size="28" fill="white" font-weight="bold">
+    <text x="169" y="39">Distributed / zonal</text>
+    <text x="420" y="39">SUMO</text>
+    <text x="671" y="39">Domain</text>
+  </g>
+
+  <!-- The time between adjacent rows is intentionally nonuniform. -->
+  <path d="M420 62V472" stroke="#15233e" stroke-width="5"/>
+  <g stroke="#15233e" stroke-width="2" stroke-dasharray="6 6">
+    <path d="M6 203H834M6 354H834M6 463H834"/>
+  </g>
+  <g fill="#fff6df">
+    <path d="M342 171h156v78H342zM342 322h156v78H342zM342 431h156v78H342z"/>
+  </g>
+  <use href="#clock" x="420" y="195"/>
+  <use href="#clock" x="420" y="346"/>
+  <use href="#clock" x="420" y="455"/>
+  <g font-weight="bold">
+    <text x="420" y="240">900 ms</text>
+    <text x="420" y="391">1,000 ms</text>
+    <text x="420" y="500">1,100 ms</text>
+  </g>
+
+  <!-- The two early commands share a traffic update. -->
+  <text x="169" y="94">Actuator receives</text>
+  <text x="169" y="125" font-weight="bold">899.486 / 899.507 ms</text>
+  <use href="#arrow" transform="translate(169 132) scale(.8)"/>
+  <rect x="25" y="169" width="288" height="68" rx="8" fill="#284be1"/>
+  <g fill="white">
+    <text x="169" y="196">Sample 15 m/s</text>
+    <text x="169" y="226" font-weight="bold">Submit request</text>
+  </g>
+  <use href="#arrow" transform="translate(169 251) scale(1.2)"/>
+  <use href="#first" x="169" y="354"/>
+  <text x="169" y="378" font-weight="bold">14.955 m/s</text>
+  <path d="M25 439h288v48H25z" fill="#fff6df"/>
+  <text x="169" y="472">14.505 m/s</text>
+
+  <!-- The scheduled FlexRay delivery falls just after the 900 ms step. -->
+  <text x="671" y="94">Waiting for the next</text>
+  <text x="671" y="125" font-weight="bold">FlexRay slot</text>
+  <rect x="527" y="169" width="288" height="68" rx="8" fill="#ffbf30"/>
+  <text x="671" y="196">Sample 15 m/s</text>
+  <text x="671" y="226" font-weight="bold">No request yet</text>
+  <text x="671" y="269">Actuator receives</text>
+  <text x="671" y="299" font-weight="bold">902.146 ms</text>
+  <rect x="527" y="320" width="288" height="68" rx="8" fill="#284be1"/>
+  <g fill="white">
+    <text x="671" y="347">Sample 15 m/s</text>
+    <text x="671" y="377" font-weight="bold">Submit request</text>
+  </g>
+  <use href="#arrow" transform="translate(671 392) scale(.68)"/>
+  <use href="#first" x="671" y="463"/>
+  <text x="671" y="487" font-weight="bold">14.550 m/s</text>
+</svg>

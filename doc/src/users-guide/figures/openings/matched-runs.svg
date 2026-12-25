@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">Compare the gap between vehicles with the application response on and off</title>
+  <defs>
+    <linearGradient id="sign" x2="0" y2="1">
+      <stop stop-color="#ff967e"/><stop offset="1" stop-color="#ce4032"/>
+    </linearGradient>
+    <g id="warning" stroke-linejoin="round">
+      <path d="M0-41L46 38H-46Z" fill="url(#sign)" stroke="#aa493b" stroke-width="7"/>
+      <path d="M0-41L46 38H-46Z" fill="none" stroke="url(#sign)" stroke-width="4"/>
+      <path d="M0-25L33 30H-33Z" fill="#fffdf5" stroke="#fffdf5" stroke-width="2"/>
+      <path d="M-4-7H4L3 13H-3Z" fill="#374c60"/><circle cy="21" r="4" fill="#374c60"/>
+    </g>
+    <image id="vehicle" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/vehicle_vl.png"/>
+    <marker id="arrow087769" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#087769"/></marker>
+    <marker id="arrow235aab" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#235aab"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#f9fbfe"/>
+  <rect x="14" y="18" width="872" height="126" rx="14" fill="#e0f6ee"/>
+  <text x="106" y="77" fill="#087769" font-size="22" font-weight="bold">Response</text>
+  <text x="106" y="105" fill="#087769" font-size="23" font-weight="bold">on</text>
+  <rect x="272" y="35" width="596" height="92" rx="7" fill="#c7d7e4"/>
+  <path d="M274 43h592" stroke="#f8fcff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M274 119h592" stroke="#f8fcff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <use href="#warning" transform="translate(222 81) scale(0.57)"/>
+  <use href="#vehicle" transform="translate(363 81) scale(1.15)"/>
+  <use href="#vehicle" transform="translate(780 81) scale(1.15)"/>
+  <path d="M712 67l-14-6m14 20h-16m16 14-14 6" stroke="#d85f4f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M433 93H677" stroke="#087769" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#arrow087769)" marker-start="url(#arrow087769)"/>
+  <text x="555" y="76" fill="#087769" font-size="21" font-weight="bold">Gap</text>
+  <rect x="14" y="156" width="872" height="126" rx="14" fill="#e1edfc"/>
+  <text x="106" y="215" fill="#235aab" font-size="22" font-weight="bold">Response</text>
+  <text x="106" y="243" fill="#235aab" font-size="23" font-weight="bold">off</text>
+  <rect x="272" y="173" width="596" height="92" rx="7" fill="#c7d7e4"/>
+  <path d="M274 181h592" stroke="#f8fcff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M274 257h592" stroke="#f8fcff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <use href="#warning" transform="translate(222 219) scale(0.57)"/>
+  <use href="#vehicle" transform="translate(484 219) scale(1.15)"/>
+  <use href="#vehicle" transform="translate(780 219) scale(1.15)"/>
+  <path d="M712 205l-14-6m14 20h-16m16 14-14 6" stroke="#d85f4f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M554 231H677" stroke="#235aab" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#arrow235aab)" marker-start="url(#arrow235aab)"/>
+  <text x="615.5" y="214" fill="#235aab" font-size="21" font-weight="bold">Gap</text>
+</svg>

@@ -7,16 +7,23 @@ package rodas.linklayer.flexray;
 import inet.common.SimpleModule;
 
 //
-// Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.
+// Runs the FlexRay schedule for one node and controls one or two ~FlexRayPhy
+// modules.
 //
-// Connects a host endpoint (~IFlexRayHost) to up to two ~FlexRayPhy channel
-// modules using an ~OscillatorBasedClock driven by a 25 ns
-// ~ConstantDriftOscillator. Executes the 17-state Protocol Operation Control
-// (POC) state machine covering host configuration (~FlexRayCommandReq),
-// channel wakeup, TT-D coldstart and follower integration startup, static TDMA
-// and independent per-channel dynamic FTDMA scheduling, fault-tolerant midpoint
-// (FTM) offset and rate clock correction in the Network Idle Time (NIT), and
-// transmit buffer snapshotting (~FlexRayReq) and payload delivery (~FlexRayInd).
+// The host issues ~FlexRayCommandReq commands for configuration, wakeup and
+// startup. The controller can initiate a schedule with other startup nodes or
+// join one already running. Its protocol operation control (POC) state machine
+// manages these transitions.
+//
+// The host writes a value with ~FlexRayReq. At slot assembly the controller
+// takes a snapshot of the buffer. A later write must wait for another
+// opportunity. Static slots have fixed times. Dynamic slots advance separately
+// on each channel according to the traffic there. A received frame reaches the
+// host with a ~FlexRayInd tag.
+//
+// The controller uses an ~OscillatorBasedClock with a nominal 25 ns tick. It
+// compares synchronization frame arrivals with the schedule and combines the
+// measurements using a fault-tolerant midpoint to correct offset and rate.
 //
 // @see ~FlexRayInterface, ~FlexRayClusterConfiguration, ~FlexRayPhy, ~IFlexRayHost, ~FlexRayReq, ~FlexRayInd, ~FlexRayCommandReq, ~FlexRayStatusInd
 //

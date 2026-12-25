@@ -2,20 +2,19 @@
 
 **State of the art reviewed on 19 December 2026** · [Methods and review log](review-log.md) · [Local experiments](../README.md)
 
-**Start with two questions. Does a scheduling delay still change braking
-when the traffic simulation step shrinks? Can a sender's congestion policy
-make a follower abandon control even when every broadcast arrives?**
-Both questions combine a specific implementation choice with an outcome
-that a realistic competing explanation could overturn.
+Two observations from RODAS motivate this review. A braking command
+took an extra 1.898 ms inside a car, yet the traffic simulator recorded
+the same speed curve. In a separate merge, a car slowed down to let
+another enter first and **both cars arrived later**. Which part of the
+model explains each result, and would it persist on another road?
 
-The [existing experiments](../README.md) establish behaviour under selected
-settings. The literature below changes what is worth testing next. This
-is a targeted review of 16 topics, including field experiments, analytical
-results, simulations and current manuscripts. No new simulations were run.
-The proposed studies are candidates for investigation. The search cannot
-establish priority for an unpublished result.
+Start with the [connected braking comparison](../connected/) and the
+[two-car merge](../merge/) to reproduce the measurements. The 16 topics
+below compare these and other local examples with field studies,
+analytical results and simulations. Sections marked **Proposed test**
+describe follow-up work. Their predictions remain open questions.
 
-## How the evidence changes the first four papers
+## Four proposed studies and the evidence they need
 
 | Candidate | Closest challenge to the original claim | Recommendation |
 |---|---|---|
@@ -24,7 +23,7 @@ establish priority for an unpublished result.
 | The Cooperative Merging Paradox | The [FHWA I-66 study](https://highways.dot.gov/sites/fhwa.dot.gov/files/FHWA-HRT-21-050.pdf#page=59) reports that excessive gap creation can worsen traffic. | **Test why offers fail.** Separate radio staleness from junction priority. Only recommend withdrawal rules that transfer to a second road layout. |
 | How Much Detail Is Enough? | [Karner et al.](https://past.date-conference.com/proceedings-archive/2010/DATE10/PDFFILES/05.4_4.PDF) switch FlexRay models within a frame. [Biglari and Denil](https://doi.org/10.1016/j.simpat.2026.103369) already use decision agreement for model switching. | **Start with fixed approximations.** Add runtime switching only after measuring which histories of congestion, pending commands and timers change policy selection. |
 
-## A second experiment with a concrete prediction
+## Can a follower lose its speed target even if every packet arrives?
 
 The [congestion study](awareness.md#9-when-congestion-control-interrupts-vehicle-following)
 and the [loss study](radio.md#7-does-clustering-losses-change-control-at-the-same-delivery-rate)
@@ -36,12 +35,12 @@ percentage cannot distinguish the two causes.
 ![Calculated minimum generation interval for optional CAM feedback, showing the intersection with a 600 ms controller timeout](cam-interval.svg)
 
 *Figure 1. With [generation feedback](../../../src/rodas/applications/its/CamService.cc)
-enabled and sustained effective channel occupancy of 85%, the minimum interval
-between Cooperative Awareness Messages is about 645 ms. The
+enabled, a sustained effective channel busy ratio of 85% raises the
+minimum interval between Cooperative Awareness Messages to about 645 ms. The
 [cruise controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc)
-withdraws a target 600 ms after message generation by default. This is a
-calculation for these parameters. Feedback defaults to off. Neither a gap
-in actual traffic nor a change in vehicle motion has been demonstrated here.*
+withdraws a target by default when the position in the latest report is
+600 ms old. The resulting 45 ms lapse is a prediction for these settings.
+Feedback defaults to off. The effect on vehicle motion remains to be tested.*
 
 First impose the interval on a lossless link. Then compare a faster sender
 with selected losses that produce the same received update times. Finally,
@@ -85,7 +84,7 @@ Each link opens the relevant comparison, assumptions and proposed test.
    comparison](timing.md) with explicit sequence numbers. Neither requires
    a full zonal architecture.
 3. **Reserve independent scenarios for confirmation.** Pair treatments by
-   arrival pattern, route, exogenous radio conditions and event phase. Use
+   arrival pattern, route, external interference and event timing. Use
    independent traffic encounters or runs for uncertainty. Packets, map
    cells and repeated samples within one run share causes. Select practical
    margins before comparing policies, size repetitions from pilot variation

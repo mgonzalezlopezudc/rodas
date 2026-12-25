@@ -59,11 +59,13 @@ class IntersectionLane
 }
 
 //
-// ETSI TS 103 301 Map Data Extended Message (MAPEM) PDU chunk.
+// A Map Data Extended Message (MAPEM) describes which lanes connect at an
+// intersection. Use `intersection` and `geometryRevision` to find the
+// corresponding signal timing in ~SpatemPacket.
 //
-// Wraps a UPER-serializable `inet::its::Mapem` intersection topology for
-// ~MapemService over BTP-B (port 2003) and exposes read-only descriptor fields
-// reflecting the encoded MAPEM values.
+// The read-only fields expose the contents of `inet::its::Mapem`. ~MapemService
+// uses BTP-B port 2003 and unaligned Packed Encoding Rules (UPER) under ETSI TS
+// 103 301.
 //
 // @see ~MapemService, ~SpatemPacket, ~IntersectionReference, ~IntersectionLane
 //

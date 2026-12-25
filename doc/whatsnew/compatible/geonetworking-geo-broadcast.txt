@@ -1,3 +1,3 @@
 Circular GeoBroadcast over ITS-G5
 
-GeoNetworking supports unsigned circular GeoBroadcast with greedy forwarding, in-area broadcast, and optional store-carry-forward over ITS-G5.
+A station can send an unsigned warning to a circular area. Outside the area, each relay selects a neighbor closer to the center. Inside it, stations broadcast to other neighbors. Optional store-carry-forward keeps the packet while the relay waits for a suitable next hop.

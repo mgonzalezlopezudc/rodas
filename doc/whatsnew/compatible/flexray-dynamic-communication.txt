@@ -1,3 +1,3 @@
 FlexRay dynamic-slot communication
 
-FlexRay can send dynamic-slot traffic. Each channel advances through its own minislots as it observes bus activity, and a single-shot payload that runs out of time before being sent remains available for another cycle.
+Each channel advances through its own dynamic slots. An empty slot takes one short interval called a minislot. An occupied slot takes longer, so the same slot number can start at different times on channels A and B. A single-shot value that misses its last chance to start remains available for a later cycle.

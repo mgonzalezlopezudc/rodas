@@ -7,12 +7,13 @@ package rodas.linklayer.ieee80211.itsg5;
 import inet.common.SimpleModule;
 
 //
-// Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.
+// Measures channel use for an ITS-G5 profile 2 station (IEEE 802.11-2024,
+// 6.5.27 and 31.6).
 //
-// Implements IEEE Std 802.11-2024 clauses 6.5.27 and 31.6 channel measurement for
-// ITS-G5 profile 2 by accumulating time spent in active radio transmission or
-// reception states over each 100 ms observation period. Emits both the integer
-// percentage (0 to 100) and the normalized ratio in [0, 1].
+// Over each 100 ms window, count time when the radio is transmitting, receiving
+// or sensing a busy channel. The result is an integer percentage and the same
+// value divided by 100. For instance, 35 ms gives 35 and 0.35. This measure
+// includes the station's own transmissions.
 //
 // @see ~ItsG5Interface, ~ItsG5Dcc, ~ItsG5LocalBusyRatio
 //

@@ -44,11 +44,17 @@ enum CanSignalType
 };
 
 //
-// Physical-layer control and data signal exchanged between ~CanPhy and ~CanBus.
+// Represents one exchange between ~CanPhy and ~CanBus. Check `signalType`
+// before interpreting the other fields.
 //
-// Carries arbitration bids (encapsulating the CAN frame packet), bus control
-// notifications, fault-injection attributes, and per-port bit-timing and
-// capability parameters.
+// For example, an arbitration bid carries a frame. A notification of a lost bid
+// tells the controller to wait. A configuration signal instead describes a
+// port's capabilities and bit timing. Several signals can refer to one
+// transmission.
+//
+// Use `frameDuration` for time through the end of the frame and `ifsDuration`
+// for the gap that follows it. The C++ helpers `assignWireBits()` and
+// `copyWireBits()` transfer the encoded bits as a group.
 //
 // @see ~CanSignalType, ~CanPhy, ~CanBus, ~CanMac
 //

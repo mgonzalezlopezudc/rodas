@@ -1,7 +1,12 @@
-# Cooperative merging using received CAMs
+# How a car uses motion reports to make room at a merge
 
-The mainline vehicle can let a ramp vehicle enter first by slowing down
-before their lanes converge. In this experiment an 8 s target gap reversed
+Two cars approach a shared lane. The car already on the main road
+(the mainline) has priority. It can slow down to let the car on the
+entrance ramp enter first. A Cooperative Awareness Message (CAM) carries
+the ramp car's position and speed. It makes no promise that the car
+will take the offered gap.
+
+Compare **crossing order** with **time to cross**. In this experiment an 8 s target gap reversed
 the crossing order and delayed the mainline vehicle by 6.4 s. The ramp
 vehicle crossed at the same time as in the control. A smaller 4 s target
 delayed both vehicles and the ramp vehicle came to a stop.
@@ -11,7 +16,7 @@ delayed both vehicles and the ramp vehicle came to a stop.
 Each line ends at the last speed sample before the front bumper crosses
 the start of the shared lane. Vertical lines mark the first SUMO sample
 at or beyond the crossing, 161.8 m along the X axis. Both vehicles start
-at 15 m/s. The road assigns priority to the mainline vehicle.
+at 15 m/s. SUMO samples the positions every 100 ms.
 
 | Configuration | Mainline crossing | Ramp crossing | Mainline minimum speed | Ramp minimum speed |
 | --- | ---: | ---: | ---: | ---: |
@@ -33,22 +38,35 @@ flowchart LR
 ```
 
 [CooperativeMergeApp](../../../src/rodas/applications/its/sumo/CooperativeMergeApp.cc)
-listens to the local CAM service. A Cooperative Awareness Message (CAM)
-from the designated ramp vehicle supplies the distance and speed for a
-constant-speed arrival estimate. The mainline vehicle divides its own
-remaining distance by the estimated time to the peer's arrival plus the
-configured gap. It caps the requested speed at its current speed. SUMO
+listens to `CamService` on the mainline car. It calculates the ramp
+car's distance to the junction from the reported position, divides by
+the reported speed and adjusts for the age of the position at the last
+traffic sample. To arrive later, the mainline car adds the desired gap
+to that time and divides its own remaining distance by the result.
+It caps the requested speed at its current speed. SUMO
 still applies acceleration, car-following and priority rules.
 
-For example, with 120 m left on each approach and both vehicles moving
-at 15 m/s, the peer is about 8 s away. An 8 s target gap gives a mainline
+For example, with a fresh report, 120 m left on each approach and both cars
+moving at 15 m/s, the peer is about 8 s away. An 8 s target gap gives a mainline
 target of 7.5 m/s. Actual separation can differ. The app withdraws its
 request when the peer passes the merge point, stops or sends no fresh
-report. In the 4 s case the ramp vehicle stopped while yielding at the
-junction. The mainline vehicle then regained speed and crossed first.
-The measured 8 s case produced 4.7 s of separation at the crossing.
+report.
 
-Both gap settings are illustrative sensitivity choices for these short,
+Look at `mergeApproachSpeed` on the ramp and `mergeTarget` on the mainline.
+The distinction between the requested cap and the measured speed explains
+why the three curves differ.
+
+- In **Control**, the mainline application accepted 34 reports but made
+  no speed requests. It crossed first.
+- In **ShortGap**, the ramp speed reached zero at 10.1 s. The next report
+  advertised 0 m/s. At 10.186 s the mainline application received it and
+  recorded −1, withdrawing the cap. The mainline car regained speed and
+  crossed first. Compared with Control the cars took 6.0 and 7.1 s longer
+  to cross, respectively.
+- In **Cooperate**, the ramp car crossed first. The achieved gap was
+  16.0 − 11.3 = 4.7 s, even though the controller aimed for 8 s.
+
+These two settings explore sensitivity to the requested gap on short,
 nearly straight approaches toward increasing X. The model assumes a known
 peer, a common time origin and one merge point. It estimates distances
 in the horizontal plane. It does not negotiate a reservation or choose
@@ -57,22 +75,26 @@ a generally preferable gap.
 
 ## Reproduce the comparison
 
-Enable `ItsG5SumoShowcases` and `SumoEmbedded`, build INET in debug mode
-and run the following in this directory with the INET environment loaded.
+Use the [extended RODAS build](../../../README.md#extended-framework).
+Source `setenv` at the repository root, then run in this directory.
 
 ```sh
-rodas --debug -u Cmdenv -c Cooperate -r 0 '--*.sumoManager.backend="embedded"'
-python3 check.py /tmp/auto-merge --plot merge.png
+rodas --release -u Cmdenv -c Cooperate -r 0 '--*.sumoManager.backend="embedded"'
+RODAS_MODE=release python3 check.py "$(mktemp -d)" --plot merge.png
 ```
 
 The check runs seven 21 s configurations with seed set 0 and SUMO seed 42.
 The recorded comparison used embedded SUMO 1.25.0 and OMNeT++ 6.5.0.
-The INI defaults to TraCI for installations without the embedded library.
-Use `--backend traci` with the check script for that configuration.
+The INI defaults to TraCI, which runs SUMO in a separate process.
+The commands above use the embedded library. Add `--backend traci` to
+the Python command to use the separate process.
 The figure uses Matplotlib. Omit `--plot` to run the assertions alone.
-The additional configurations probe rejection of stale CAMs
-(`Stale`), rejection of another station's CAMs (`WrongPeer`), and withdrawal
-180 ms after generation despite interleaved radio delivery (`Expire`).
+
+`Stale` rejects reports that are too old. `WrongPeer` expects a different
+sender. Both reproduced the control speeds and crossing times. In
+`Expire`, the application withdraws the target 180 ms after the position
+sample. Both `Expire` and `HeldPosition` gave crossings at 16.2 s for the
+mainline car and 19.3 s for the ramp car.
 In `HeldPosition`, the ramp vehicle samples its position every 37 ms.
 The first CAM carries the 1.073 s fix at about 1.086 s. The mainline
 vehicle withdraws its initial advice at 1.253 s. The

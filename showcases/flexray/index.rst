@@ -1,10 +1,14 @@
-FlexRay
-========
+FlexRay timing and fault recovery
+=================================
 
-These showcases use three electronic control units (ECUs) to demonstrate
-FlexRay's distributed time-triggered operation. They follow the cluster from
-wakeup through normal communication and compare the timing effects of
-topology, oscillator drift, and bus traffic.
+Imagine three electronic control units (ECUs) sharing a timetable. Each
+uses its own oscillator. They first need to wake up, agree on the start of
+a cycle and keep their clocks aligned. Then a sender can use its assigned
+**slot**, a recurring opportunity to transmit.
+
+The first three studies explain how this group of nodes (the **cluster**)
+gets a common time base. The last three show what happens when another
+sender uses an earlier slot, a link fails or a sample arrives too late.
 
 .. toctree::
    :maxdepth: 1
@@ -19,16 +23,23 @@ topology, oscillator drift, and bus traffic.
 Running the showcases
 ---------------------
 
-Build RODAS with ``FlexRayShowcases`` enabled. It depends on
-``FlexRayExamples``, which supplies the three-ECU cluster, host application,
-and XML schedules. The showcases configure the shared cluster through
-:download:`cluster.inc <cluster.inc>` and their own INI files.
+Use the stock INET release build in :doc:`/README`. In the first four
+studies, :download:`cluster.inc <cluster.inc>` selects a schedule from
+``examples/flexray``. The last two use their own cluster files. All
+use run 0, seed set 0 and 1 fs time resolution.
 
-Run the commands on each page from the indicated showcase directory after
-setting up the OMNeT++, INET and RODAS environments. To inspect the controllers in
-Qtenv, replace ``-u Cmdenv`` with ``-u Qtenv``. Every reported result is from
-run 0, seed 0, with 1 fs simulation time resolution. The debug and release
-libraries produced identical selected vector timestamps and values.
+Cmdenv can report unused entries from ``cluster.inc``. For example,
+the passive bus has no star on channel A, so the display settings
+for ``starA`` have no effect. If a warning names a clock or a start
+time, check which configuration overrides the common setting before
+interpreting the timing plot.
+
+Inside a ``FlexRayNode``, the host (``FlexRayDemoApp``) issues commands and
+writes data. ``FlexRayController`` reads the shared schedule and acts on
+local clock events. Each ``FlexRayPhy`` puts one channel's signal on the
+wire. A **passive bus** connects the nodes directly. An **active star**
+receives a signal on one branch and forwards it to the others. In Qtenv,
+follow channel A in blue and B in green.
 
 Reproducing the figures
 -----------------------
@@ -39,7 +50,7 @@ for the A star, and ``SequentialWakeup`` for the mixed topology. Export the
 module rectangle of ``FlexRayShowcase`` from the canvas before advancing
 the simulation. The blue paths are channel A and the green paths are B.
 
-To regenerate the four performance plots after running the named configurations,
+To regenerate all seven plots after running the named configurations,
 run the following from the RODAS root. The script reads the vector files with
 OMNeT++'s Python result-analysis API and uses Matplotlib to render the figures.
 
@@ -48,5 +59,6 @@ OMNeT++'s Python result-analysis API and uses Matplotlib to render the figures.
    python3 showcases/flexray/analyze.py all
 
 The figures are written to ``showcases/flexray/results/``. Replace ``all``
-with ``wakeup``, ``startup``, ``synchronization``, or ``scheduling`` to plot
+with ``wakeup``, ``startup``, ``synchronization``, ``synchronization-steps``, ``scheduling``,
+``dependability`` or ``workloads`` to plot
 one study. :download:`Analysis script <analyze.py>`.

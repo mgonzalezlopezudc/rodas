@@ -1,18 +1,23 @@
 # FlexRay cycle sensitivity
 
-The gateway can repeat slot 3 every 2.5, 5 or 10 ms with the same CAN
-traffic, Ethernet link, FlexRay bit rate, payload size and slot duration.
-All three single-channel schedules reached active operation in a 240 ms
-run. The slower cycle also delayed startup. For a comparison of steady
-operation, release commands after the last peer has joined the cluster.
+How does the FlexRay cycle length affect the first update a receiver
+can use? In the [gateway example](README.md), the source publishes one
+Controller Area Network (CAN) frame every 10 ms. The `CanGateway` host
+writes the bytes to a buffer. The FlexRay controller can send that buffer
+once per cycle in slot 3. A peer can use the frame only after it joins the
+cluster.
+
+The last peer joined at about 42, 62 and 102 ms for cycles of 2.5, 5 and
+10 ms respectively. The first update came at 50 ms. Only the shortest
+cycle had all receivers ready by then. The CAN traffic, Ethernet link,
+FlexRay bit rate, payload size and individual slot duration stayed the same.
 
 ## Step 1. Fit each cycle to the supported schedule
 
 The [cluster parser](../../../src/rodas/linklayer/flexray/FlexRayClusterConfiguration.cc)
 requires 1 µs macroticks, the shared time units for scheduling. It accepts
 8–16,000 macroticks per cycle, 2–1,023 static slots, 0–7,988 minislots
-and 1–805 macroticks of network idle time. These individual limits do
-not guarantee a valid combination. The four segment lengths must sum
+and 1–805 macroticks of network idle time. Check the limits together. The four segment lengths must sum
 exactly to the cycle duration. The controller also needs enough idle time
 for clock correction.
 
@@ -38,17 +43,18 @@ experimental choices for this example.
 Changing only `gMacroPerCycle` would leave 5,000 µs of configured segments
 and fail validation. For the shorter cycle, the default static segment alone
 would exceed the entire budget. These schedules change only unused slots
-after the three assigned slots. They retain the 4 µs action point offset,
+after the three assigned slots. Transmission still starts 4 µs into an assigned static slot. All three schedules retain
 the eight-word static payload and all node delay corrections. With additional
 transmitters, check slot availability again before reusing them.
 
 ## Step 2. Check startup and repeated reception
 
-From the gateway directory, with the debug INET library built and the
-OMNeT++ and INET environments active, run
+After [building RODAS](../../../README.md#build-on-linux) and running
+`source setenv` at the repository root, run the following command from
+the gateway directory.
 
 ```sh
-python3 check_routing.py --debug --cycles
+python3 check_routing.py --cycles
 ```
 
 The check launches run 0 of each configuration from [routing.ini](routing.ini)
@@ -56,10 +62,11 @@ in a temporary result directory. It requires each controller to enter and
 stay in `NORMAL_ACTIVE`, verifies every observed interval between successive
 slot 3 receptions at both peers, and checks delivery of all ten Ethernet
 payloads. For a separate run with retained vectors, use
-`rodas --debug -u Cmdenv -f routing.ini -c Cycle2500 -r 0`.
+`rodas --release -u Cmdenv -f routing.ini -c Cycle2500 -r 0`.
 
-The following observations use seed 0, the same wakeup commands and the
-same ten CAN frames sent every 10 ms from 50 ms through 140 ms.
+Each release run used seed set 0, the same wakeup commands and ten CAN
+frames sent every 10 ms from 50 ms through 140 ms. The counts cover the
+full 240 ms run. Times are measured from simulation start.
 
 | Cycle | Gateway active (ms) | Peer 0 active (ms) | Peer 1 active (ms) | First slot 3 at peer 1 (ms) | Slot 3 count at peers 0 / 1 |
 |---|---:|---:|---:|---:|---:|
@@ -86,10 +93,12 @@ Time (ms)   112.146075   114.646075   117.146075   119.646075   122.146075
 **Figure 2.** Measured reception instants in a 10 ms window. All three
 cycles align at the endpoints. A frame admitted at 110.218 ms has the same
 next slot observation at 112.146075 ms in all three runs. The intervening
-opportunities matter when the input arrives later. For example, a write
-at 113 ms would have a different next opportunity for each cycle.
+opportunities matter when the input arrives later. For example, if the
+gateway wrote a new value at 113 ms, the next receptions would be at
+114.646075, 117.146075 and 122.146075 ms respectively, assuming no further
+writes. This is a timing example based on the observed schedule.
 
-For the integrated single-channel domain example, select
+For the [integrated vehicle example](../platform/README.md) with one FlexRay channel, select
 `*.onboard.configuration.schedule = xmldoc("../gateway/cycle2500.xml")`
 or `xmldoc("../gateway/cycle10000.xml")` from the platform directory.
 Vary command phase relative to the cycle or report it alongside delay.

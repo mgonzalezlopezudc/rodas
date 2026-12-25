@@ -1,6 +1,10 @@
 # FlexRay release verification
 
-> **Kind:** measurement · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [FlexRay protocol checks](checks.md), [FlexRay model timing](../../model/flexray/notes.md)
+This is a record of the original verification runs. The build, revision
+and selected features matter when interpreting the results. For the
+expected behavior, see the [protocol checks](checks.md) and
+[model timing](../../model/flexray/notes.md). For measurements from
+the standalone examples, use the [example results](../../model/flexray/results.md).
 
 The verified profile uses FlexRay Consortium v3.0.1 at a nominal 10 Mbit/s with distributed TT-D timing, independent A/B channels and passive buses or one active star per channel. The fixtures use synthetic traffic and clocks. They exercise wire events, host indications and controller timing. The PCTS10 adaptations omit test-bench electrical observations such as `TxEN`, differential voltage and transceiver pin timing. [Standards profile](standards.md)
 

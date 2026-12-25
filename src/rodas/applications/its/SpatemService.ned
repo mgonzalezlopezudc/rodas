@@ -7,13 +7,13 @@ package rodas.applications.its;
 import inet.common.SimpleModule;
 
 //
-// ETSI ITS facilities service for publishing and receiving SPATEM signal states.
+// Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended
+// Message (SPATEM). A vehicle uses the lane connections in a matching map from
+// ~MapemService to find the signal group for its turn.
 //
-// Encodes intersection signal phase and timing snapshots into UPER-compressed
-// ~SpatemPacket payloads and transmits each snapshot once per `publish()` call
-// over BTP-B (port 2004) and ~GeoNetworking Single-Hop Broadcast (SHB). Incoming
-// SPATEMs received via BTP-B are decoded and emitted on `spatemReceived` for
-// local subscribers such as ~IntersectionObservationApp.
+// Each `publish()` call encodes and sends one ~SpatemPacket by BTP-B port 2004
+// and ~GeoNetworking Single-Hop Broadcast. A receiving service emits
+// `spatemReceived` for local observers such as ~IntersectionObservationApp.
 //
 // @see ~SpatemPacket, ~MapemService, ~IntersectionObservationApp, ~SumoIntersectionStateProvider, ~Btp
 //

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">The same slot returns on both channels of a five-millisecond cycle</title>
+  <defs>
+    <image id="controller" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/controller_vl.png"/>
+    <linearGradient id="rim" x2=".8" y2="1">
+      <stop stop-color="#effaff"/><stop offset=".3" stop-color="#8ba8bf"/><stop offset=".65" stop-color="#4f6880"/><stop offset="1" stop-color="#b3c9dc"/>
+    </linearGradient>
+    <g id="clock">
+      <circle cy="2" r="44" fill="#496580"/>
+      <circle r="44" fill="url(#rim)" stroke="#566d84" stroke-width="1.6"/>
+      <circle r="37" fill="#fbfdff" stroke="#485e72" stroke-width="2"/>
+      <circle r="31" fill="none" stroke="#677f98" stroke-width="5" stroke-dasharray="2.4 13.83"/>
+      <path d="M0-22V0l17 10" fill="none" stroke="#374e67" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M-5 5L18-18" stroke="#e68928" stroke-width="2.6"/>
+      <circle r="4.5" fill="#d9671c"/>
+    </g>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#f5f9ff"/>
+  <rect x="16" y="16" width="189" height="268" rx="14" fill="#eee9fc"/>
+  <use href="#controller" transform="translate(110 127) scale(1.26)"/>
+  <use href="#clock" transform="translate(159 163) scale(0.61)"/>
+  <text x="110" y="235" fill="#7049ab" font-size="23" font-weight="bold">Controller</text>
+  <path d="M350 79V56H644V79" stroke="#68849f" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <text x="497" y="41" fill="#235aab" font-size="24" font-weight="bold">5 ms cycle</text>
+  <text x="251" y="129" fill="#304660" font-size="23" font-weight="bold">A</text>
+  <rect x="280.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="329.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="378.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="427.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="476.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="525.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="328" y="93.5" width="44" height="55" rx="7" fill="#91ddc7" stroke="#168973" stroke-width="1.5"/>
+  <path d="M338 121h24m-10-10 10 10-10 10" stroke="#087769" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  <rect x="574.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="623.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="672.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="721.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="770.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="819.5" y="98" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="622" y="93.5" width="44" height="55" rx="7" fill="#91ddc7" stroke="#168973" stroke-width="1.5"/>
+  <path d="M632 121h24m-10-10 10 10-10 10" stroke="#087769" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  <text x="251" y="200" fill="#304660" font-size="23" font-weight="bold">B</text>
+  <rect x="280.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="329.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="378.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="427.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="476.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="525.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="328" y="164.5" width="44" height="55" rx="7" fill="#91ddc7" stroke="#168973" stroke-width="1.5"/>
+  <path d="M338 192h24m-10-10 10 10-10 10" stroke="#087769" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  <rect x="574.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="623.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="672.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="721.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="770.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="819.5" y="169" width="41" height="46" rx="7" fill="#e1edfc" stroke="#a2bad8" stroke-width="1.5"/>
+  <rect x="622" y="164.5" width="44" height="55" rx="7" fill="#91ddc7" stroke="#168973" stroke-width="1.5"/>
+  <path d="M632 192h24m-10-10 10 10-10 10" stroke="#087769" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  <path d="M350 229v28h35M644 229v28h-35" stroke="#087769" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <text x="497" y="265" fill="#087769" font-size="24" font-weight="bold">Reserved slot</text>
+</svg>

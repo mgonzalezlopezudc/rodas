@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">A roadside warning travels via a relay to vehicles in the target area</title>
+  <defs>
+    <image id="roadside" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/roadside_vl.png"/>
+    <image id="vehicle" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/vehicle_vl.png"/>
+    <marker id="arrow3d79bf" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#3d79bf"/></marker>
+    <linearGradient id="sign" x2="0" y2="1">
+      <stop stop-color="#ff967e"/><stop offset="1" stop-color="#ce4032"/>
+    </linearGradient>
+    <g id="warning" stroke-linejoin="round">
+      <path d="M0-41L46 38H-46Z" fill="url(#sign)" stroke="#aa493b" stroke-width="7"/>
+      <path d="M0-41L46 38H-46Z" fill="none" stroke="url(#sign)" stroke-width="4"/>
+      <path d="M0-25L33 30H-33Z" fill="#fffdf5" stroke="#fffdf5" stroke-width="2"/>
+      <path d="M-4-7H4L3 13H-3Z" fill="#374c60"/><circle cy="21" r="4" fill="#374c60"/>
+    </g>
+    <marker id="arrow168779" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#168779"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#eaf8f3"/>
+  <path d="M25 219h850" fill="none" stroke="#bfd3e1" stroke-width="103"/>
+  <path d="M28 178H872m-844 82H872" stroke="#f7fbff" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M28 219H872" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" fill="none" stroke-dasharray="20 17"/>
+  <ellipse cx="733" cy="152" rx="146" ry="134" fill="#ffcdc1" fill-opacity="0.45" stroke="#cf7968" stroke-width="2.6" stroke-dasharray="8 7"/>
+  <use href="#roadside" transform="translate(99 112) scale(1.08)"/>
+  <use href="#vehicle" transform="translate(395 218) scale(1.32)"/>
+  <use href="#vehicle" transform="translate(731 218) scale(1.32)"/>
+  <text x="100" y="48" fill="#235aab" font-size="23" font-weight="bold">Warning</text>
+  <text x="399" y="132" fill="#087769" font-size="24" font-weight="bold">Relay</text>
+  <text x="731" y="89" fill="#b23d42" font-size="23" font-weight="bold">Target area</text>
+  <path d="M153 81Q298 55 382 169" stroke="#3d79bf" stroke-width="3.6" stroke-linecap="round" fill="none" marker-end="url(#arrow3d79bf)"/>
+  <use href="#warning" transform="translate(247 78) scale(0.55)"/>
+  <path d="M414 169Q540 40 698 168" stroke="#168779" stroke-width="3.6" stroke-linecap="round" fill="none" marker-end="url(#arrow168779)"/>
+</svg>

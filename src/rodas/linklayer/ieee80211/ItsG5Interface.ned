@@ -10,18 +10,18 @@ import rodas.linklayer.ieee80211.itsg5.ItsG5Dcc;
 import rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement;
 
 //
-// ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.
+// Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band
+// (ETSI EN 303 797 V2.1.1). Stations exchange frames directly without
+// associating with an access point. Use a scalar medium such as
+// ~Ieee80211ScalarRadioMedium.
 //
-// Extends ~Ieee80211Interface for operation outside the context of a BSS (OCB)
-// in the 5.9 GHz band using ~Ieee80211MgmtOcb (with no management agent) and
-// ~Ieee80211ScalarRadio configured for a 10 MHz channel. Use with a compatible
-// scalar IEEE 802.11 radio medium such as ~Ieee80211ScalarRadioMedium.
+// The extended INET build supports profile 1 (IEEE 802.11p) and profile 2 (IEEE
+// 802.11bd, next-generation vehicular or NGV). The MAC asks ~ItsG5Dcc whether
+// the proposed exchange fits in the airtime budget before sending it.
 //
-// RODAS with the extended INET build supports profile 1 (IEEE 802.11p) and profile 2
-// (IEEE 802.11bd NGV). HCF submits projected exchanges to ~ItsG5Dcc.
-//
-// RODAS with stock INET 4.8 supports profile 1 only. Its compatibility module ~ItsG5Hcf
-// observes the DCC off-time without reserving the projected exchange airtime.
+// Stock INET 4.8 supports profile 1 through a compatibility path. ~ItsG5Hcf
+// observes the required pause between exchanges. It cannot reserve the
+// projected airtime of the next exchange.
 //
 // @see ~ItsG5Dcc, ~ItsG5Llc, ~ItsG5Mac, ~ItsG5LocalBusyRatio, ~ItsG5RadioEnvironmentMeasurement, ~ItsStation
 //

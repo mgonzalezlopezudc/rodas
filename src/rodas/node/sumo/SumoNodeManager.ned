@@ -7,15 +7,16 @@ package rodas.node.sumo;
 import inet.common.SimpleModule;
 
 //
-// Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+// Adds and removes network hosts as road users enter and leave SUMO.
 //
-// Subscribes to `stepCompleted` on ~SumoScenarioManager and manages `vehicle[]`
-// and `pedestrian[]` submodule vectors on its parent module as road users
-// enter and leave the SUMO simulation. Vehicles can be filtered by explicit ID,
-// initial SUMO vehicle type, and deterministic per-vehicle `equipmentRate`
-// sampling (seeded by `equipmentSeed` combined with the vehicle ID so selection
-// does not depend on entry order). Pedestrian host creation requires
-// `observePedestrians = true` on ~SumoScenarioManager.
+// On each `stepCompleted` from ~SumoScenarioManager, the manager updates the
+// parent's `vehicle[]` and `pedestrian[]` submodules. A road user without a
+// host can still be present in SUMO.
+//
+// Select vehicles by ID, initial vehicle type and `equipmentRate`. The sample
+// uses `equipmentSeed` and the vehicle ID, so changing entry order preserves
+// the selection. To create pedestrian hosts, also enable `observePedestrians`
+// on ~SumoScenarioManager.
 //
 // @see ~SumoScenarioManager, ~SumoMobility, ~SumoPedestrianMobility
 //

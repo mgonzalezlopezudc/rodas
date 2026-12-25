@@ -10,25 +10,30 @@ import inet.linklayer.base.MacProtocolBase;
 import rodas.linklayer.can.contract.ICanMac;
 
 //
-// CAN MAC controller implementing ISO 11898-1:2024 CSMA/CR arbitration,
-// retransmission, hardware acceptance filtering, and fault confinement.
+// Controls when one CAN interface can transmit and which frames reach its
+// applications.
 //
-// Pulls prioritized frames from the interface transmit queue (`upperLayerIn`),
-// encapsulates ~CanReq metadata into a ~CanFrameHeader, and bids for bus
-// access through ~CanPhy (`lowerLayerOut`). Supports Classical CAN, CAN FD, and
-// CAN XL controller capabilities (`controllerCapability`), one-shot or bounded
-// retries (`oneShotMode`, `retransmissionLimit`), priority re-evaluation on
-// retry (`reselectOnRetry`), internal/external loopback (`loopbackMode`),
-// bus-monitoring and restricted-operation modes (`listenOnlyMode`,
-// `restrictedOperation`), and optional CAN XL error-signalling disablement
-// (`errorSignalling`).
+// The controller takes a candidate from the transmit queue, builds a
+// ~CanFrameHeader from ~CanReq and bids through ~CanPhy. A lost bid makes it
+// wait for the next opportunity. With `reselectOnRetry` it can choose a
+// different waiting frame. After a transmission error, `oneShotMode` and
+// `retransmissionLimit` determine whether to retry.
 //
-// Implements the ISO 11898-1:2024 Clause 8.1.4 TEC/REC state machine
-// (`CAN_ERROR_ACTIVE`, `CAN_ERROR_PASSIVE`, `CAN_BUS_OFF`) with 8-bit Suspend
-// Transmission and optional automatic 128x11-bit recessive bus-off recovery
-// (`automaticBusOffRestart`). Accepted incoming frames are tagged with ~CanInd
-// and either forwarded immediately or buffered in a bounded RX FIFO
-// (`rxBufferCapacity`, `rxDrainInterval`, `rxOverflowPolicy`).
+// For an incoming frame, the acceptance filter controls delivery to the
+// application. An accepted frame gets a ~CanInd tag and goes up immediately or
+// through a bounded receive queue. Use `rxBufferCapacity`, `rxDrainInterval`
+// and `rxOverflowPolicy` to model a slow reader.
+//
+// The transmit and receive error counters (TEC and REC) determine whether a
+// node is error active, error passive or bus-off (ISO 11898-1:2024, 8.1.4). A
+// passive transmitter observes an additional eight bit times of suspension. A
+// bus-off controller stops participating. With `automaticBusOffRestart` it can
+// recover after 128 groups of eleven recessive bits.
+//
+// Choose `controllerCapability` for Classical CAN, CAN FD or CAN XL. Use
+// `loopbackMode` to observe local transmissions. The parameters
+// `listenOnlyMode`, `restrictedOperation` and `errorSignalling` determine which
+// signals a controller may drive on the bus.
 //
 // @see ~ICanMac, ~CanInterface, ~CanPhy, ~CanBus, ~CanFrameHeader, ~CanReq, ~CanInd, ~CanErrorInd
 //
@@ -38,7 +43,7 @@ simple CanMac extends MacProtocolBase like ICanMac
         @class(CanMac);
         double bitrate @unit(bps) = default(500kbps); // nominal CAN arbitration bit rate advertised on NetworkInterface
         string acceptanceFilter = default(""); // comma-separated "id/mask" (or "id/mask@vcid/mask:af/mask" for XL); empty accepts all frames
-        bool oneShotMode = default(false); // disable retransmission after errors or arbitration loss (equivalent to retransmissionLimit = 0)
+        bool oneShotMode = default(false); // Disable retries after a transmission error. A frame that loses arbitration can still bid again.
         int retransmissionLimit = default(-1); // maximum error-induced retransmission attempts before dropping (-1 permits unlimited retries)
         bool reselectOnRetry = default(true); // re-evaluate the transmit queue head on retry so higher-priority frames can preempt
         string loopbackMode @enum("none","internal","external") = default("none"); // loopback mode ("none", "internal" without bus TX, or "external" with bus TX)
@@ -61,7 +66,7 @@ simple CanMac extends MacProtocolBase like ICanMac
         @signal[canArbitrationLost](type=long); // emitted (value 1) when an arbitration bid loses to a higher-priority ID
         @signal[canArbitrationAttempt](type=long); // emitted (value 1) whenever an arbitration bid is submitted
         @signal[canArbitrationWon](type=long); // emitted (value 1) when an arbitration bid wins access to the bus
-        @signal[canTxDelay](type=simtime_t); // emitted with queueing-to-ACK delay upon successful transmission
+        @signal[canTxDelay](type=simtime_t); // Time from the recorded transmission attempt to confirmation. With queue reselection, a lost initial bid leaves the waiting time in the queue.
         @signal[canRetransmissions](type=long); // emitted (value 1) on each retransmission attempt
         @signal[canTransmissionConfirmed](type=long); // Packet tree ID after ACK or successful internal loopback.
         @signal[canPayloadBytesSent](type=long); // emitted with payload byte length on each acknowledged transmission
@@ -76,7 +81,7 @@ simple CanMac extends MacProtocolBase like ICanMac
         @statistic[canArbitrationLost](title="CAN arbitration losses"; record=count; interpolationmode=none); // total count of lost arbitration bids
         @statistic[canArbitrationAttempt](title="CAN arbitration attempts"; record=count; interpolationmode=none); // total count of arbitration bid attempts
         @statistic[canArbitrationWon](title="CAN arbitration wins"; record=count; interpolationmode=none); // total count of won arbitration bids
-        @statistic[canTxDelay](title="CAN TX delay"; record=mean,max,histogram,vector; unit=s; interpolationmode=none); // queueing-to-ACK transmit latency statistics
+        @statistic[canTxDelay](title="CAN TX delay"; record=mean,max,histogram,vector; unit=s; interpolationmode=none); // Delay recorded by the MAC on success. Inspect queueingTime on the queue for the wait before dequeue.
         @statistic[canRetransmissions](title="CAN retransmissions"; record=count; interpolationmode=none); // total count of CAN frame retransmissions
         @statistic[canPayloadBytesSent](title="CAN effective payload bytes sent"; record=sum; unit=B; interpolationmode=none); // cumulative effective payload bytes transmitted successfully
         @statistic[canErrorState](title="CAN error state"; source=canErrorStateChanged; record=vector; interpolationmode=sample-hold); // sample-hold vector of controller CanErrorState

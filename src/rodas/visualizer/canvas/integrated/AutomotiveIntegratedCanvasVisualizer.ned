@@ -7,6 +7,13 @@ import rodas.visualizer.contract.IPacketExchangeVisualizer;
 import rodas.visualizer.contract.IAutomotiveBusVisualizer;
 import rodas.visualizer.contract.IAutomotiveEventChainVisualizer;
 
+//
+// Adds optional automotive displays to the INET canvas. Set the `typename`
+// of a submodule to display packet deliveries, bus activity or the stages
+// of a brake command. An empty type leaves that display out of the network.
+//
+// @see ~AutomotiveIntegratedMultiCanvasVisualizer
+//
 module AutomotiveIntegratedCanvasVisualizer extends IntegratedCanvasVisualizer
 {
     parameters:

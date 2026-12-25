@@ -8,10 +8,16 @@ import inet.common.SimpleModule;
 import inet.applications.contract.IApp;
 
 //
-// One SOME/IP 1.0 service instance, directed or multicast discovery and a 32-bit echo method
-// over IPv4 UDP. A client selects the first matching provider, calls the advertised
-// endpoint once per availability period and repeats discovery after expiration. Only one
-// call can be outstanding. The provider can suppress replies to model failure.
+// Discovers a SOME/IP service and calls a 32-bit echo method over UDP and IPv4.
+//
+// Use one instance as a provider and another as a client. Discovery can use a
+// directed request or multicast. The client selects the first matching offer,
+// calls its advertised endpoint once per period of availability and resumes
+// discovery when the offer expires. It can wait for only one reply at a time.
+//
+// Compare `serviceAvailable` with `rpcRoundTripTime` and `rpcTimeout`. A
+// provider with `suppressResponse` enabled still advertises its service but
+// leaves calls unanswered.
 //
 simple SomeIpApp extends SimpleModule like IApp
 {

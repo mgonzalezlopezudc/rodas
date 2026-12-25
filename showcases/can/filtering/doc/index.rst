@@ -1,53 +1,69 @@
-CAN XL Virtual Channels and Hardware Acceptance Filtering
-=========================================================
+Which CAN frames reach each application?
+========================================
 
-Goals
------
+A radar application and an entertainment system share the same cable.
+Each sees the same traffic at its controller. How much data reaches the
+software if the controller selects just the frames it needs?
 
-Modern zonal automotive backbones multiplex multiple functional domains onto a
-single high-speed CAN XL bus alongside legacy Classical CAN traffic.
-ISO 11898-1:2024 adds an 8-bit **Virtual CAN Network ID** (``VCID``) and a
-32-bit **Acceptance Field** (``AF``) to CAN XL frames so MAC hardware filters
-can discard unrelated domains before interrupting the host ECU.
+``CanMac`` counts incoming frames before applying ``CanAcceptanceFilter``.
+For CAN XL, the filter can inspect a virtual channel identifier (VCID)
+and an acceptance field (AF) as well as the frame identifier. For example,
+the radar rule below ignores the identifier, requires VCID ``0x10`` and
+checks only the top byte of AF for ``0xA1``. A mask bit of one means
+“compare this bit”.
 
-This showcase demonstrates RODAS's ``CanAcceptanceFilter``
-(``id/mask@vcid/vcidMask:af/afMask``) isolating three CAN XL virtual channels
-and one Classical CAN stream on a shared 500 kbps / 10 Mbps backbone.
+See the `rodas/showcases/can/filtering <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/filtering>`__ directory for the complete setup.
 
-| Source files location: `rodas/showcases/can/filtering <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/filtering>`__
+How the nodes interact
+----------------------
 
-The Model
----------
+The gateway (``gatewayEcu``) sends four streams on the same ``CanBus``.
+Each of the four receiving electronic control units (ECUs) needs a
+different stream.
 
-The network ``CanFilteringShowcase`` connects a central ``gatewayEcu`` and
-four domain ECUs to a shared ``CanBus``:
+.. list-table:: Traffic from the gateway in 200 ms
+   :header-rows: 1
 
-- ``gatewayEcu`` transmits four concurrent streams over 0.2 s (190 frames /
-  117,920 payload bytes total):
-  - CAN XL ``VCID=0x10``, ``AF=0xA1000001`` (ADAS radar, 512 B every 4 ms)
-  - CAN XL ``VCID=0x20``, ``AF=0xB2000002`` (Powertrain, 256 B every 5 ms)
-  - CAN XL ``VCID=0x30``, ``AF=0xC3000003`` (Infotainment, 1024 B every 2.5 ms)
-  - Classical CAN ``ID=0x110`` (Legacy chassis status, 8 B every 10 ms)
-- Each domain ECU configures ``can[0].mac.acceptanceFilter`` in
-  ``VirtualChannelFiltering`` (and leaves it empty in
-  ``UnfilteredComparison``).
+   * - Data
+     - Frame selection
+     - Payload
+     - Period
+   * - Driver assistance radar
+     - XL, VCID ``0x10``, AF ``0xA1000001``
+     - 512 B
+     - 4 ms
+   * - Powertrain
+     - XL, VCID ``0x20``, AF ``0xB2000002``
+     - 256 B
+     - 5 ms
+   * - Entertainment
+     - XL, VCID ``0x30``, AF ``0xC3000003``
+     - 1,024 B
+     - 2.5 ms
+   * - Chassis
+     - Classical, ID ``0x110``
+     - 8 B
+     - 10 ms
+
+In ``VirtualChannelFiltering``, each receiver has its own
+``can[0].mac.acceptanceFilter``. In ``UnfilteredComparison`` all four
+leave the filter empty.
 
 .. figure:: media/topology.png
    :align: center
    :width: 85%
+   :alt: One gateway sends to four controllers, each interested in a different stream.
 
    Network topology of ``CanFilteringShowcase`` in Qtenv.
-
-.. literalinclude:: ../CanFilteringShowcase.ned
-   :language: ned
 
 Results
 -------
 
-In ``UnfilteredComparison``, every ECU's application receives all 190 bus
-frames (117,920 B). Enabling hardware acceptance filtering in
-``VirtualChannelFiltering`` delivers only each ECU's subscribed virtual
-channel or legacy ID:
+In ``UnfilteredComparison`` each receiving application gets all 190
+frames (117,920 B). In ``VirtualChannelFiltering`` start with the radar
+controller, ``adasEcu``. Its MAC still sees 190 frames but only the
+50 radar frames reach the application. Check the count by dividing
+the 200 ms observation period by the radar's 4 ms send interval.
 
 .. list-table:: Per-ECU hardware acceptance filtering results (0.2 s run)
    :header-rows: 1
@@ -84,39 +100,45 @@ channel or legacy ID:
      - 160 B
 
 For ``legacyEcu``, MAC filtering removes **89.5%** of frames and **99.86%** of
-payload bytes (117,920 B down to 160 B) before upper-layer dispatch.
+payload bytes (117,920 B down to 160 B) before they reach the application.
+All 190 frames still occupy the bus. The rejected frames are deliberate
+filter decisions, so counting them as transmission failures would give
+the wrong loss rate.
 
 .. figure:: media/filtering_isolation.png
    :align: center
    :width: 95%
+   :alt: Each controller sees 190 frames. The radar application accepts 50, powertrain 40, entertainment 80 and chassis 20.
 
    Per-ECU MAC-filtered vs. delivered frame counts (left) and upper-layer
    payload volume comparison (right).
 
-SocketCAN DLT 227 PCAP Dissection
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Check the four streams in a capture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``gatewayEcu`` records the mixed CAN XL + Classical CAN backbone to
-``results/canxl_backbone.pcap``, which dissects cleanly in ``tshark``:
+Open ``results/canxl_backbone.pcap`` in Wireshark or use TShark as
+shown below. The first three frames use CAN XL. Match their VCIDs and
+payload lengths to the table above. The fourth uses Classical CAN, so
+look for its identifier instead.
 
 .. code-block:: text
 
    1   0.000000  →  CANXL 524  Priority: 256 (0x100), VCID: 16 (0x10), Length: 512
-   2   0.000531  →  CANXL 1036 Priority: 768 (0x300), VCID: 48 (0x30), Length: 1024
-   3   0.001513  →  CANXL 268  Priority: 512 (0x200), VCID: 32 (0x20), Length: 256
+   2   0.000535  →  CANXL 1036 Priority: 768 (0x300), VCID: 48 (0x30), Length: 1024
+   3   0.001520  →  CANXL 268  Priority: 512 (0x200), VCID: 32 (0x20), Length: 256
    4   0.002000  →  CAN 16     ID: 272 (0x110), Length: 8
 
-Reproducing the Results
------------------------
+Run the experiment
+------------------
 
 .. code-block:: bash
 
    cd showcases/can/filtering
-   rodas -u Cmdenv -c VirtualChannelFiltering
-   rodas -u Cmdenv -c UnfilteredComparison
+   rodas --release -u Cmdenv -r 0 -c VirtualChannelFiltering
+   rodas --release -u Cmdenv -r 0 -c UnfilteredComparison
    tshark -r - -c 6 < results/canxl_backbone.pcap
    python3 plot_results.py
 
-Sources: :download:`omnetpp.ini <../omnetpp.ini>`,
+Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanFilteringShowcase.ned <../CanFilteringShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`

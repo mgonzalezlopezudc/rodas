@@ -9,18 +9,21 @@ package rodas.applications.canapp;
 import inet.applications.contract.IApp;
 
 //
-// Configurable CAN and ISO-TP traffic generator and sink application supporting
-// periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
-// and end-to-end deadline monitoring.
+// Generates and receives CAN traffic. Use periodic sends to model a sensor or
+// schedule individual frames for a specific event.
 //
-// Generates Classical CAN (`cbff`, `ceff`), CAN FD (`fbff`, `feff`), or CAN XL
-// (`xl`) frames directly over ~CanMac (`useIsoTp = false`), or sends and receives
-// segmented SDUs through ~IsoTp (`useIsoTp = true`). Supports multiple payload
-// patterns (`constant`, `alternating`, `worstCaseStuffing`, `counter`, `prbs`),
-// optional trailing freshness counters, explicit DLC overrides, and latency
-// deadline checks against `CreationTimeTag`. When `autoReplyRtr` is enabled,
-// incoming Classical CAN RTR frames matching `canId` trigger an automatic data
-// frame response after `rtrReplyDelay`.
+// With `useIsoTp = false`, each send produces a Classical CAN (`cbff`, `ceff`),
+// CAN FD (`fbff`, `feff`) or CAN XL (`xl`) frame. With `useIsoTp = true`,
+// ~IsoTp can divide one application message across several frames and
+// reassemble it at the receiver.
+//
+// To study bit stuffing, keep the payload length fixed and change its pattern
+// (`constant`, `alternating`, `worstCaseStuffing`, `counter` or `prbs`). You
+// can also add a freshness counter or override the data length code. The
+// receiver uses `CreationTimeTag` to check the end-to-end deadline.
+//
+// For Classical CAN polling, enable `autoReplyRtr`. A matching remote request
+// for `canId` triggers a data frame after `rtrReplyDelay`.
 //
 // @see ~CanNode, ~CanMac, ~IsoTp, ~CanReq, ~CanInd, ~IsoTpReq, ~IsoTpInd
 //

@@ -8,21 +8,17 @@ import inet.common.SimpleModule;
 import rodas.linklayer.flexray.contract.IFlexRayHost;
 
 //
-// Host application for FlexRay passive bus and active star simulations.
+// Drives one FlexRay controller from a host application.
 //
-// Implements ~IFlexRayHost to configure controller wakeup channels, transition
-// ~FlexRayController to run mode, write payloads to configured static and
-// dynamic transmit buffers via ~FlexRayReq, and validate incoming frames
-// carrying ~FlexRayInd.
+// The host selects wakeup channels, asks ~FlexRayController to run and writes
+// values into static or dynamic transmit buffers using ~FlexRayReq. On
+// reception it checks the delivered frame and its ~FlexRayInd metadata.
 //
-// Two mutually exclusive traffic modes are supported:
-//
-// - Structured XML `<stream>` definitions in `traffic` and `reception`
-//   (supporting `counter` and `identified` payload formats, `periodic` or
-//   `sporadic` transmission, and `independent` or `latestValue` reception
-//   policies).
-// - Legacy periodic buffer writes configured via `staticSlot` and
-//   `dynamicSlot`.
+// Choose one way to generate traffic. Use `staticSlot` and `dynamicSlot` for
+// simple periodic writes. For several streams, use the XML stream entries in
+// `traffic` and `reception`. Each stream can send periodically or at chosen
+// times, encode a counter or a message identity, and process received copies
+// independently or keep the latest value.
 //
 // @see ~IFlexRayHost, ~FlexRayNode, ~FlexRayController, ~FlexRayClusterConfiguration, ~FlexRayEventRecorder
 //

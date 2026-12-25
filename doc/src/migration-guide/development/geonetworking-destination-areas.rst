@@ -1,17 +1,29 @@
 GeoNetworking destination areas
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Construct a ``GeoNetworkingArea`` for a GeoNetworking request or a DENM event.
-For a circle, set ``distanceA`` to the radius and leave the default circle shape,
-``distanceB = 0`` and ``angle = 0``. Read the corresponding fields in
-``GeoNetworkingInd`` when inspecting a received destination.
+A hazard warning can target a section of road. The destination area tells
+GeoNetworking which stations are inside that section. The radio range
+determines which neighbors can hear a particular transmission.
 
-For a rectangle or ellipse, set the shape and both half-axes in metres. Use an
-azimuth in whole degrees clockwise from geographic north. The geographic centre
-uses the existing 1/10 microdegree units. At the packet layer, the Common Header
-subtype identifies the shape and the GBC Extended Header exposes the individual
-wire fields, including ``distanceA`` in place of the old circle radius member.
+In C++, pass a ``GeoNetworkingArea`` in the request or the event for a
+Decentralized Environmental Notification Message (DENM). Enter latitude
+and longitude in units of 10⁻⁷ degrees. For a circle, put the radius in
+``distanceA`` and keep the defaults for shape, ``distanceB = 0`` and
+``angle = 0``. On reception, read these fields from ``GeoNetworkingInd``.
 
-The ``DenmEventSource.radius`` parameter still sets the circle radius. Use
-``destinationShape``, ``distanceA``, ``distanceB`` and ``azimuth`` for an oriented
-area.
+In ``DenmEventSource``, enter coordinates in degrees. Existing circular
+destinations still use ``radius``. For a rectangle or ellipse, choose
+``destinationShape`` and give **half** the long and short dimensions in
+``distanceA`` and ``distanceB``. Set ``azimuth`` to the direction of
+the long axis, measured clockwise from geographic north.
+
+For example, to cover a straight 220 m stretch of road running east to
+west in a strip 30 m wide, center the event at the midpoint. Choose
+``"rectangle"``, ``distanceA = 110m``, ``distanceB = 15m`` and
+``azimuth = 90deg``. An ellipse with the same dimensions leaves the
+corners outside the area. Neither shape follows a bend in the road.
+
+When reading packet headers, look for the shape in the Common Header
+subtype. The GeoBroadcast Extended Header carries the dimensions and
+``angle`` in whole degrees from 0 to 359. Code that read the former
+circle radius field should now read ``distanceA``.

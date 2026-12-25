@@ -7,15 +7,18 @@ package rodas.applications.flexray.measurement;
 import inet.common.SimpleModule;
 
 //
-// Experiment-side recorder that captures FlexRay application, buffer, wire, and rejection events to TSV traces and a JSON manifest.
+// Records the events needed to follow a FlexRay update from its application
+// buffer to the wire and the receiving host.
 //
-// When `enabled` is `true`, subscribes to the configured application, controller,
-// ~FlexRayPhy (`wireSources`), and frame-rejection modules during initialization
-// and writes `<outputPrefix>-application-events.tsv`,
-// `<outputPrefix>-buffer-events.tsv`, `<outputPrefix>-wire-events.tsv`, and
-// `<outputPrefix>-manifest.json` under `outputDir`. Existing output files are
-// never overwritten, and monitored ~FlexRayPhy nodes require `hasStatus = true`
-// so `NodeStatus` operational interruptions are recorded in the manifest.
+// With `enabled = true`, the recorder subscribes to the selected applications,
+// controllers, physical layers (`wireSources`) and frame rejection sources. Set
+// `hasStatus = true` on monitored ~FlexRayPhy nodes so the manifest records
+// intervals when a node was down.
+//
+// In `outputDir` look for `outputPrefix` followed by `-application-events.tsv`,
+// `-buffer-events.tsv`, `-wire-events.tsv` or `-manifest.json`. Use a new
+// prefix or directory for each run. The recorder refuses to overwrite a
+// previous trace.
 //
 // @see ~FlexRayDemoApp, ~FlexRayController, ~FlexRayPhy
 //

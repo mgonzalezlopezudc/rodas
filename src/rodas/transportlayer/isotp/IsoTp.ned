@@ -10,18 +10,26 @@ import inet.common.SimpleModule;
 import rodas.transportlayer.isotp.contract.IIsoTp;
 
 //
-// ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
-// reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.
+// Carries application messages across one or more CAN frames using ISO
+// 15765-2:2024 (ISO-TP).
 //
-// Segments upper-layer SDUs exceeding a single CAN frame (`txDl`) into First
-// Frame (FF) and Consecutive Frame (CF) sequences governed by receiver Flow
-// Control (FC) frames (`CTS`, `WAIT`, `OVFLW`, `BS`, `STmin`), enforcing
-// `N_Bs` and `N_Cr` protocol timeouts and `nWftMax` wait limits. Supports
-// Classical CAN (8 B), CAN FD (up to 64 B with SF/FF escape lengths and optional
-// `brs`), experimental CAN XL (`txDl` up to 2048 B), Normal and Extended
-// addressing (`extendedAddressing`, `targetAddress`), and DLC padding.
-// Non-ISO-TP CAN packets carrying ~CanReq or ~CanInd pass through
-// transparently between upper and lower layers.
+// If the message fits, it travels in a Single Frame. Otherwise the sender
+// announces the length in a First Frame. The receiver answers with a Flow
+// Control frame. It can allow transmission, ask the sender to wait or report
+// overflow. The sender then sends Consecutive Frames according to the allowed
+// block size and minimum separation time.
+//
+// `N_Bs` limits the wait for Flow Control. `N_Cr` limits the receiver's wait
+// for the next Consecutive Frame. `nWftMax` limits repeated wait requests.
+//
+// Set `txDl` to the frame data length. Classical CAN carries up to 8 bytes and
+// CAN FD up to 64, including transport headers. The experimental CAN XL
+// extension supports up to 2048. Options include CAN FD rate switching (`brs`),
+// length escape fields, padding and extended addressing (`extendedAddressing`,
+// `targetAddress`).
+//
+// Ordinary CAN traffic tagged with ~CanReq or ~CanInd passes through without
+// segmentation.
 //
 // @see ~IIsoTp, ~IsoTpHeader, ~IsoTpReq, ~IsoTpInd, ~IsoTpErrorInd, ~IsoTpResult, ~CanNode, ~CanApp
 //

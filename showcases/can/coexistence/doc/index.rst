@@ -1,66 +1,59 @@
-Safety-Critical Control vs. Background Traffic (Non-Preemptive Blocking)
-========================================================================
+How background traffic delays a high-priority CAN frame
+=======================================================
 
-Goals
------
+A controller releases a command every millisecond. Suppose a large
+background frame starts just before the command becomes ready. CAN lets
+the command win the next arbitration, but the current frame must finish
+first. This wait is called **non-preemptive blocking**.
 
-On a CAN bus, CSMA/CR arbitration guarantees that the lowest-numbered CAN ID
-always wins the next arbitration round. However, once a lower-priority frame
-wins the bus, transmission is **non-preemptive**: even the highest-priority
-safety-critical frame must wait until the currently active frame finishes on
-the wire.
+Compare a quiet bus with two diagnostic transfers and a stream of large
+CAN XL frames. ``CanMac`` gives the command priority at arbitration.
+``CanPhy`` determines how long each winning frame occupies ``CanBus``.
+Look for the largest delay as well as the average.
 
-This showcase quantifies non-preemptive blocking experienced by a 1 ms
-safety-critical control loop (``ID 0x080``) when sharing a 500 kbps nominal
-bus with three different background workloads:
+See the `rodas/showcases/can/coexistence <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/coexistence>`__ directory for the complete setup.
 
-1. **ISO-TP over Classical CAN** (1024 B diagnostic download in 8 B frames at
-   500 kbps)
-2. **ISO-TP over CAN FD + BRS** (1024 B diagnostic download in 64 B frames at
-   2 Mbps data phase)
-3. **CAN XL bulk streaming** (2048 B frames at 10 Mbps data phase)
+How the nodes interact
+----------------------
 
-| Source files location: `rodas/showcases/can/coexistence <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/coexistence>`__
+The five ``CanNode`` modules in ``CanCoexistenceShowcase`` share one
+``CanBus``. All contend at 500 kbit/s. The data phase can run at
+2 Mbit/s for CAN FD or 10 Mbit/s for CAN XL.
 
-The Model
----------
-
-The network ``CanCoexistenceShowcase`` connects five ``CanNode`` ECUs to a
-shared ``CanBus`` (500 kbps nominal, 2 Mbps CAN FD, 10 Mbps CAN XL):
-
-- ``safetyEcu``: sends 8-byte Classical CAN frames (ID ``0x080``) every 1 ms
-  throughout the 0.25 s run.
-- ``diagTester`` and ``targetEcu``: exchange a 1024-byte ISO-TP transfer
-  (``0x7E0`` / ``0x7E8``, ``BS = 4``, ``STmin = 1 ms``).
-- ``bulkEcu``: transmits 2048-byte CAN XL frames (ID ``0x300``) every 3.1 ms
-  in ``ControlWithCanXlBulk``.
-- ``monitorEcu``: records a SocketCAN DLT 227 PCAP capture used to measure the
-  exact wire-level blocking delay of every ``0x080`` frame.
+- ``safetyEcu`` sends an eight-byte Classical CAN frame (``0x080``)
+  every millisecond during the 0.25 s run.
+- ``diagTester`` and ``targetEcu`` exchange a 1,024-byte
+  :doc:`diagnostic message <../../isotp/doc/index>` on IDs ``0x7E0``
+  and ``0x7E8``. Each block contains up to four frames, with at
+  least 1 ms between consecutive data frames.
+- In ``ControlWithCanXlBulk``, ``bulkEcu`` sends a 2,048-byte
+  CAN XL frame (``0x300``) every 3.1 ms.
+- ``monitorEcu`` records completed frames in a SocketCAN capture.
 
 .. figure:: media/topology.png
    :align: center
    :width: 85%
+   :alt: A control sender shares the bus with diagnostic endpoints, a bulk sender and a monitor.
 
    Network topology of ``CanCoexistenceShowcase`` in Qtenv.
-
-.. literalinclude:: ../CanCoexistenceShowcase.ned
-   :language: ned
 
 Results
 -------
 
-Comparing the actual arrival time of each ``0x080`` frame against its ideal
-uncontended 1 ms schedule reveals how strongly frame duration governs
-worst-case blocking:
+Find the first ``0x080`` reception in each capture. Predict the next one
+1 ms later, the third 2 ms later, and so on. The table shows how late
+each reception was relative to this schedule. A delayed frame can also
+hold up a subsequent command. This measure includes that backlog and
+excludes any delay common to the first reception.
 
-.. list-table:: Non-preemptive blocking on safety control loop ``0x080`` (249 frames)
+.. list-table:: Arrival delay for control frame ``0x080`` (249 frames)
    :header-rows: 1
 
    * - Configuration
      - Background Workload
-     - Mean Blocking
+     - Mean delay
      - 99th Percentile
-     - Max Blocking
+     - Maximum delay
    * - ``ControlAlone``
      - None (baseline)
      - 0.0 µs
@@ -68,47 +61,45 @@ worst-case blocking:
      - 0.0 µs
    * - ``ControlWithIsoTpCanFd``
      - 1024 B ISO-TP (CAN FD 64 B @ 2 Mbps)
-     - 2.3 µs
-     - 129.0 µs
-     - 135.0 µs
+     - 3.9 µs
+     - 225 µs
+     - 225 µs
    * - ``ControlWithIsoTpClassical``
      - 1024 B ISO-TP (Classical 8 B @ 500 kbps)
-     - 10.8 µs
-     - 150.0 µs
-     - 156.0 µs
+     - 18.6 µs
+     - 130 µs
+     - 150 µs
    * - ``ControlWithCanXlBulk``
      - 2048 B CAN XL bulk (@ 10 Mbps)
-     - 645.2 µs
-     - 1783.0 µs
-     - 1783.0 µs
+     - 647.4 µs
+     - 1786 µs
+     - 1786 µs
 
-Two results stand out:
-
-- Switching background ISO-TP diagnostics from Classical CAN to **CAN FD + BRS**
-  not only finishes the 1024-byte transfer much faster, it also *reduces*
-  mean blocking on ``0x080`` by **4.7×** (from 10.8 µs to 2.3 µs).
-- By contrast, mixing **2048-byte CAN XL** frames onto the same bus introduces
-  up to **1.78 ms** of non-preemptive blocking — exceeding the 1 ms control
-  period even though ``0x080`` has strictly higher arbitration priority.
+The FD transfer uses fewer frames. Its mean delay is lower, yet its
+largest observed delay is **225 µs**, compared with **150 µs** for
+Classical CAN. With CAN XL, a command can arrive **more than one period
+late** despite winning the next arbitration. These maxima depend on when
+the background traffic starts.
 
 .. figure:: media/coexistence_blocking.png
    :align: center
    :width: 95%
+   :alt: The command arrives on schedule on an idle bus. With large CAN XL frames the largest observed extra delay reaches 1,786 microseconds.
 
    Per-frame blocking delay timeline and mean/worst-case summary for ``0x080``
    across all four coexistence scenarios.
 
-Reproducing the Results
------------------------
+Run the experiment
+------------------
 
 .. code-block:: bash
 
    cd showcases/can/coexistence
    for c in ControlAlone ControlWithIsoTpClassical ControlWithIsoTpCanFd ControlWithCanXlBulk; do
-       rodas -u Cmdenv -c "$c"
+       rodas --release -u Cmdenv -r 0 -c "$c"
    done
    python3 plot_results.py
 
-Sources: :download:`omnetpp.ini <../omnetpp.ini>`,
+Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanCoexistenceShowcase.ned <../CanCoexistenceShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`

@@ -7,18 +7,23 @@ package rodas.applications.its;
 import inet.common.SimpleModule;
 
 //
-// ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).
+// Shares a station's position and motion in Cooperative Awareness Messages
+// (CAMs) under ETSI TS 103 900 Release 2.
 //
-// Periodically evaluates vehicle kinematics via ~ItsPosition and generates
-// ~CamPacket messages over BTP-B (port 2001) and ~GeoNetworking Single-Hop
-// Broadcast (SHB, 1 s lifetime). In vehicle mode (`roadsideUnit = false`),
-// CAMs are triggered by heading (> 4 deg), position (> 4 m), or speed (> 0.5 m/s)
-// changes relative to the last CAM whose PHY transmission actually started
-// (tracked via ~CamTransmissionTag), bounded by `dccMinimumInterval` and a 1 s
-// maximum interval. When `congestionSourceModule` is set, the effective channel
-// busy ratio above 0.62 dynamically scales `dccMinimumInterval` toward 1 s.
-// In RSU mode (`roadsideUnit = true`), CAMs are generated at the fixed
-// `roadsideInterval`.
+// A vehicle periodically checks ~ItsPosition. Changes of more than 4 degrees in
+// heading, 4 m in position or 0.5 m/s in speed can trigger a report. The
+// reference is the last CAM that started radio transmission.
+// ~CamTransmissionTag identifies that packet even if newer reports are already
+// waiting.
+//
+// A timer also triggers reports. The vehicle respects `dccMinimumInterval` and
+// a maximum interval of 1 s. If `congestionSourceModule` supplies a busy ratio
+// above 0.62, congestion feedback increases the minimum toward 1 s. A roadside
+// unit instead uses `roadsideInterval`.
+//
+// ~CamPacket travels on BTP-B port 2001 using ~GeoNetworking Single-Hop
+// Broadcast with a 1 s lifetime. Generating a report and starting its radio
+// transmission are separate events.
 //
 // @see ~CamPacket, ~CamTransmissionTag, ~ItsPosition, ~ItsG5Dcc, ~Btp, ~GeoNetworking
 //

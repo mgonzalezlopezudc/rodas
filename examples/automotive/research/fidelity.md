@@ -2,9 +2,10 @@
 
 [Research review](README.md) · Topics 3 and 16
 
-**Choose a decision before choosing a cheaper model.** For example, would a
-vehicle designer choose the same gateway policy to meet a deadline, given the
-same traffic and fault population? A faster simulator that preserves mean
+**Choose a decision before simplifying the model.** A gateway forwards
+commands from one vehicle network to another. Would a designer pick the
+same buffering policy to meet a deadline if the model replaced the
+gateway with a fixed delay? A faster simulator that preserves mean
 latency can still change this answer. First isolate the effects of fixed
 approximations. Then ask what is lost at the instant a simulation changes models.
 
@@ -16,6 +17,11 @@ approximations. Then ask what is lost at the instant a simulation changes models
 | [Wu et al., 2022](https://www.mdpi.com/1424-8220/22/23/9330) | They fit a physical-layer abstraction using packet error curves and a scenario-specific implementation loss, then evaluate IEEE 802.11p and LTE-V2X. Transfer across environments and preservation of time-correlated losses require separate tests. |
 | [Xu et al., 2026](https://www.mdpi.com/2076-3417/16/7/3264) | They model the cost of SUMO, Veins and OMNeT++ runs and optimize experimental settings subject to comparison constraints. Model substitution should also pay for initialization, synchronization and analysis. |
 | [Le Dirach, Boyer and Lochin, online article, January 2027 issue](https://doi.org/10.1016/j.adhoc.2026.104417) | In ns-3 urban mobile ad hoc networks, changing propagation assumptions can reverse routing protocol rankings. This is adjacent evidence, with routing protocols as the alternatives. It does not demonstrate a reversal between driving policies. |
+
+In [MultiOverwrite](../connected/multi-event.md), two commands reached
+the gateway before the same scheduled transmission on the FlexRay bus.
+Only the later command reached the actuator. A model that forwards every
+command after the average delay would deliver both.
 
 **Proposed test.** Compare two policies under the detailed reference.
 Use [CAN timing](vehicle.md) to compare release offsets for a deadline,
@@ -94,8 +100,10 @@ flowchart TD
 negative control. The detailed run supplies a reference trace for scoring
 and a separate diagnostic replay.*
 
-A vehicle may enter a detailed region already holding an old CAM, with a
-brake warning waiting for channel access and a CAN frame pending. Starting
+A vehicle may enter a region simulated in more detail while it still
+holds an old Cooperative Awareness Message (CAM) about the car ahead.
+It may also have a brake warning waiting for radio access and a command
+queued on its Controller Area Network (CAN) bus. Starting
 with an idle channel and empty buffers could remove precisely the delay
 being studied. Recreate this condition around a [highway](../../../showcases/wireless/itsg5/highway/omnetpp.ini)
 hazard. Compare full detail, a fixed approximation, distance-based promotion

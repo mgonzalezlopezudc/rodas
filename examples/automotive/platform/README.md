@@ -1,85 +1,43 @@
-# Integrated vehicle platform and implementation report
+# From a wireless warning to a slower car
 
-Run `rodas --debug -u Qtenv -c DomainVisualized -r 0` here and pause at
-813 ms. Both followers accept the lead car's warning. The panel follows the
-rear car's command through the ECU and gateway. The Ethernet monitor
-verifies a parallel copy before the FlexRay actuator accepts its own.
+Three cars travel at 15 m/s. The front car brakes and sends a radio
+warning to both followers. This example follows the **rear** car. How
+much of its reaction time comes from communication inside the car, and
+how much comes from the way the traffic simulator updates speed?
 
-Compare `DomainOutageVisualized` and `DomainCutSingleVisualized` at the
-same time. The outage drops the command at the gateway. With the FlexRay
-branch cut, the monitor can still verify the payload while the actuator
-row stays empty. The [Qtenv guide](../visualization.md) explains how the
-panel matches events. The original `Domain` experiment omits the panel.
+**At 898 ms, a 2.66 ms difference in delivery time delayed the first
+visible speed change by 100 ms.** The distributed and zonal layouts
+delivered the brake command just before the 900 ms traffic update.
+The domain controller delivered it just after. Move the warning to
+810 ms and all three layouts meet the same update. Compare
+[the six runs](#when-does-the-communication-delay-matter) before
+interpreting the other [measurements](measurements.csv).
 
-The [shared launcher](experiments.py) supports all twelve studies.
-See the [consolidation report](consolidation.md) for storage requirements,
-campaign manifests, recovery commands and the visualization comparison.
+## Follow one command
 
-The [local congestion study](localbusy.md) tests a live override
-using the sender's own radio measurement. It includes a synchronized
-control, randomized packet phases and false announcements.
+With [RODAS built and activated](#reproduce-the-experiments), run
+`rodas --release -u Qtenv -c DomainVisualized -r 0` here. Pause at
+813 ms. Both followers have accepted the warning, but only the rear
+car's controller drives the brake command in the panel. Pause again
+at 900 and 1,000 ms to see the difference between submitting a speed
+request and observing its effect. The [Qtenv guide](../visualization.md)
+explains how the panel matches events. For a browser view, use the
+[interactive replay](../../../showcases/wireless/itsg5/replay/#follow-one-warning-through-the-vehicle).
 
-The [congestion timing study](onset.md) tests six burst start times.
-It compares the deadline scheduler with an ideal schedule announcement
-and checks how much a local radio measurement can reveal.
-
-The [processor queueing study](queueing.md) crosses two competing
-radio loads with two ECU scheduling rules. Its timing diagram follows
-one command from warning submission to actuation and contact.
-
-The [deadline study](deadline.md) combines the estimated stopping
-margin with radio delivery probabilities and processor delay. It
-compares four live policies with three warning submissions each.
-
-The [braking-capability study](capability.md) combines 384 live runs
-with a replay of five estimation error levels. It checks whether
-better estimates of stopping distance lead to fewer contacts.
-
-The [stopping-margin study](risk.md) adds an optional decision based on
-received vehicle reports. It compares five policies in 640 simulations
-and checks how often the sender correctly identifies a short margin.
-
-The [adaptive warning study](adaptive.md) compares five policies in
-640 runs. It measures first delivery, contact, sender airtime and the
-rear vehicle's channel busy ratio.
-
-The [336-run warning study](resilience.md) compares one and three
-ITS-G5 warning submissions across 48 matched scenarios. It measures
-how often a recovered warning arrived in time to prevent contact.
-
-The [rear-end contact study](clearance.md) compares short gaps, unequal
-braking capability, command delay and warning loss in 144 main trials
-and 36 longer checks. It traces six cases where the layout changed
-whether the rear car stopped short.
-
-The [288-run braking study](braking.md) measures stopping distance,
-clearance and collisions under CAN traffic, ECU contention and loss of
-the rear warning. It traces two delays across the SUMO update boundary.
-
-The [1,800-run timing study](phase-study.md) extends this benchmark to
-100 incident times across six SUMO steps. It explains how the same
-3 ms mean delay can arise from many small differences or three large ones.
-
-**The incident time determined whether a few milliseconds of onboard delay
-changed the observed response.** With a warning at 810 ms, the rear car
-first slowed at 1.000 s in all three layouts. With a warning at 898 ms,
-the distributed and zonal layouts still responded at 1.000 s. The domain
-layout responded at 1.100 s. Its scheduled FlexRay slot fell just after a
-traffic update.
-
-Use the [50-run measurements](measurements.csv) to compare the stages,
-or [reproduce the experiments](#reproduce-the-experiments) and open the
-interactive replay. The comparison keeps the road, drivers and warning
-source fixed within each group.
+Now compare `DomainOutageVisualized` and `DomainCutSingleVisualized` at
+813 ms. The first run loses the command before the gateway makes either copy.
+In the second, the Ethernet monitor still receives its copy but the
+FlexRay link to the actuator is cut. Look for the last successful stage
+on each branch.
 
 ## Starting point and scope
 
-The [earlier experiment](../connected/) used one packet of eight identical
-bytes, a single gateway route and a one-shot actuator. It measured 1.898 ms
-of additional delay inside the vehicle. The first observable deceleration
-fell at the same 100 ms traffic step with both paths. The original cases
-serve as compatibility controls. All three new layouts use the same
-numbered command and deceleration controller.
+The [earlier experiment](../connected/) used a fixed eight-byte payload
+and a one-shot actuator. Here each message describes the current brake
+request. The three layouts put the electronic control unit (ECU) in
+different places. A distributed layout places the ECU by the actuator.
+A domain controller groups related functions, here braking. A zonal
+layout groups devices by location and sends their data to a central computer.
 
 ```mermaid
 flowchart TD
@@ -88,7 +46,9 @@ flowchart TD
     C --> D["Distributed brake ECU"]
     C --> G["Domain controller"]
     C --> Z["Front zone"]
-    G --> F["Scheduled FlexRay slot"]
+    G --> H["CanGateway"]
+    H --> F["Scheduled FlexRay slot"]
+    H --> E["Ethernet monitor only"]
     Z --> U["Ethernet uplink"]
     U --> P["Central computer"]
     P --> T["Time-aware Ethernet egress"]
@@ -97,62 +57,49 @@ flowchart TD
     F --> A
     A --> S["SUMO command submission"]
     S --> M["Next observed motion"]
-    L["LIN body activity"] -. competing work .-> P
+    L["Optional LIN body traffic"] -. competing work .-> P
 ```
 
 *Figure 1. The three alternative command paths. Only one layout drives the
 rear vehicle in a run. LIN activity can compete for processor time.*
 
-### Initial investigation
+### How the RODAS modules work together
 
-The receiving service filters duplicate and outdated warnings using the
-originating station and sequence number. The direct application already
-keeps separate actions. The original CAN sender stops after one command.
-The FlexRay buffer retains only the latest write, so a sequence of activation
-and cancellation messages could lose a transition between slots. The
-new design sends the current requested state and records the originating
-events separately. This distinction also matters when interpreting a replay.
-
-The [literature review](../research/) motivates independent tests of
-command age, traffic step size and scheduling phase. The measured outcome
-is a simulated vehicle response, with no inference about real stopping
-distances.
-
-## Implementation and observations
-
-1. **Keep the command meaningful across hops.** The [multi-event
-   actuator](../connected/multi-event.md) uses a serial number, generation
-   time, remaining validity and brake demand in eight bytes.
-   The high bit of the final byte flags withdrawal of an action. Its
-   remaining bits encode the demand in tenths of a metre per second squared.
-   Cancelling one of two warnings can therefore leave a positive demand.
-   A [gateway route](../gateway/routing.md) chooses the output slot,
-   channels and Ethernet copy. The gateway can queue or reject the packet.
-   The original one-shot example remains available.
-2. **Generate body traffic.** [Scheduled LIN](../lin/) adds timed tables,
-   updated signals, collisions and their resolution, delayed responses,
-   sleep and wakeup. In the loaded comparison two body clusters each
+1. **Turn the radio warning into a brake request.** The warning is a
+   Decentralized Environmental Notification Message (DENM) sent over
+   ITS-G5, the vehicle radio link. The rear DENM service uses the
+   originating station and sequence number to identify each event.
+   `BrakeCanApp` combines the active requests into one eight-byte
+   command on the Controller Area Network (CAN). Suppose two warnings
+   are active and one is cancelled. The cancellation bit is set but the
+   requested deceleration remains positive. A FlexRay buffer can replace
+   an older command before its slot. The [multi-event actuator](../connected/multi-event.md)
+   can recover the current demand from the latest command even if it missed
+   an intervening change.
+2. **Add background work.** Door and mirror signals use the
+   [Local Interconnect Network (LIN)](../lin/), a scheduled bus.
+   In the loaded comparison two LIN clusters each
    completed 200 door and mirror frames in 2 s. The same 400 frame
    completions release work in each layout.
-3. **Check signal values on the wire.** The [signal
-   experiment](../signals/dynamic.md) exercises six samples with DBC
-   definitions for CAN and an LDF extract for LIN. It checks bytes at
-   receivers, including two copies on FlexRay per sample. The platform
-   brake payload has its own explicit definition independent of that
-   mapping example.
-4. **Account for computation.** The [ECU model](../ecu/) schedules
+3. **Check the command bytes.** The [brake payload](../../../src/rodas/applications/automotive/vehicle/BrakeCommand.h)
+   defines its own fields. For a separate example of mapping physical
+   values to bits using CAN and LIN signal databases, see the
+   [signal experiment](../signals/dynamic.md).
+4. **Account for computation.** [`AutomotiveEcu`](../ecu/) schedules
    foreground and background tasks on one processor. A deadline miss
    records lateness and processing continues. A full input or output
    buffer can instead lose the job. The model tracks those outcomes
    separately. Here the foreground job needs 1 ms by default and has a
    2 ms relative CPU deadline.
-5. **Replace the vehicle electronics.** [VehiclePlatform.ned](VehiclePlatform.ned)
-   reuses the same three cars and warning service for all layouts. The
-   distributed actuator computes locally after CAN reception. The domain
-   controller runs before a gateway that writes FlexRay and mirrors the
-   payload to Ethernet. The zonal computer sits between a front CAN
-   ingress and a second front zone containing the actuator. Two rear
-   zones carry LIN body data when enabled.
+5. **Route the command.** [VehiclePlatform.ned](VehiclePlatform.ned)
+   keeps the same road, cars and warning service for all layouts.
+   In `Distributed`, `VehicleCommandAdapter` extracts the CAN payload,
+   and the local ECU passes its result to `BrakeCommandSink`. In
+   `Domain`, the ECU feeds [`CanGateway`](../gateway/routing.md).
+   `BrakeActuator` listens to FlexRay slot 3. The Ethernet copy goes
+   only to `GatewayPayloadVerifier`. In `Zonal`, two adapters send the
+   command first to the central ECU and then to `BrakeCommandSink`
+   over Ethernet. A gate controls when the second link can transmit.
 6. **Follow one warning end to end.** The [interactive
    replay](../../../showcases/wireless/itsg5/replay/#follow-one-warning-through-the-vehicle)
    joins a warning by packet identity and action, then tracks the command
@@ -191,8 +138,8 @@ complete powertrain.*
 For the two other layouts, each LIN frame releases the same amount of work
 at local completion. In the zonal layout it releases work upon Ethernet
 reception. With 1 ms per job the 401 completions in each loaded case
-consumed 401 ms of CPU time, or 20.05% of the 2 s run. The two simultaneous
-LIN releases test queuing. Their phase in this scenario leaves the CPU
+consumed 401 ms of CPU time, or 20.05% of the 2 s run. The LIN jobs arrive in pairs. One
+waits while the processor runs the other. The processor happens to be
 idle at the instant of the brake command.
 
 ### Trace one event
@@ -200,8 +147,10 @@ idle at the instant of the brake command.
 In `Domain` a warning at 810 ms reached the rear radio at 810.248334 ms.
 The recorded application bytes were `01 0000032a 03e8 2d`. They represent
 serial 1, generation time 810 ms, 1000 ms remaining and 4.5 m/s² demand.
-The time field is truncated to milliseconds. The end-to-end delay uses
-the original event timestamps at full simulator resolution.
+Read the multibyte fields most significant byte first. The high bit of
+the last byte marks a withdrawal. The other seven bits give the demand
+in steps of 0.1 m/s². The time field is truncated to milliseconds. To
+measure end-to-end delay, use the original simulation timestamps.
 
 ```mermaid
 sequenceDiagram
@@ -242,10 +191,11 @@ C varies the traffic step in the distributed layout. D uses the same
 
 ### When does the communication delay matter?
 
-The SUMO manager samples motion before submitting the pending speed
-requests. The first possible effect is therefore at the following sample.
-With 100 ms steps an actuator at 899.5 ms makes the 900 ms submission,
-while an actuator at 902.1 ms waits until 1000 ms. This accounts for a
+SUMO simulates road traffic. Its RODAS manager samples motion before
+submitting the pending speed requests. The earliest possible effect is
+therefore at the following sample.
+With 100 ms steps a command that arrives at 899.5 ms makes the 900 ms
+submission. One that arrives at 902.1 ms waits until 1,000 ms. This accounts for a
 100 ms difference in the observed reaction to the later incident.
 
 | Vehicle layout | Time to actuator, 810 ms event | Time to actuator, 898 ms event | Time to first slower sample, 810 / 898 ms event |
@@ -253,6 +203,18 @@ while an actuator at 902.1 ms waits until 1000 ms. This accounts for a
 | Distributed | 1.484 ms | 1.486 ms | 190 / 102 ms |
 | Domain | 2.146 ms | 4.146 ms | 190 / 202 ms |
 | Zonal | 1.507 ms | 1.507 ms | 190 / 102 ms |
+
+To verify the difference in the replay, stop at 1.000 s. The rear
+speed in `DistributedLate` and `ZonalLate` is 14.955 m/s. In
+`DomainLate` it is still 15 m/s. At 1.100 s the domain car has also
+slowed, to 14.550 m/s. The table gives elapsed delays. Add the incident
+time to recover those clock readings.
+
+![The 898 ms warning reaches the distributed and zonal actuators before 900 ms. The domain command reaches the actuator at 902.146 ms, so the first lower speed sample arrives one traffic step later.](../../../doc/src/users-guide/figures/automotive_brake_update_timing.svg)
+
+*Figure 6. Follow one column down the diagram. Blue marks the first
+speed request submitted to SUMO and green marks the first slower sample.
+The rows show event order. The clock labels show simulation time.*
 
 At a fixed 810 ms incident, the distributed actuator delay stayed at
 1.484 ms across the six traffic steps. For steps of 1, 5, 10, 20, 50 and
@@ -294,7 +256,8 @@ to 415.666 µs in all layouts. The domain path retained the original slot.
 | `ZonalSurvivor` | Link 0 disabled, link 1 receives a copy | Once at 811.507 ms |
 | `ZonalReplicated` | Both receiver sockets deliver a copy | Once at 811.507 ms |
 
-The two active stars also run fault-free in `DomainDual`. The arrival
+A FlexRay star connects each node to a separate branch. Channels A
+and B each have their own star in `DomainDual`. Both run fault-free. The arrival
 time equals the surviving B path. The dual-star cluster has different
 startup timing from the passive single-channel cluster. Compare the cut
 cases with their own healthy controls. The Ethernet copies use independent
@@ -322,39 +285,123 @@ These spacings are longitudinal position differences including the length
 of the car ahead. The experiment cannot establish real braking performance
 or collision risk.
 
-## Reproduce the experiments
+## Choose a follow-up study
 
-Load OMNeT++ and INET with the embedded SUMO library available. From the
-repository root, use a debug build and Python 3.11 or newer. Matplotlib
-is only required for the figure.
+Use the [campaign guide](consolidation.md) to compare saved tables,
+estimate disk use or resume an interrupted study. The linked reports
+describe their own simulation conditions. In particular, the short-gap
+studies make the middle car brake independently.
 
-```sh
-opp_featuretool enable AutomotivePlatform
-make makefiles
-make MODE=debug -j6
-cd examples/automotive/platform
-rodas --debug -u Cmdenv -c Distributed -r 0
-python3 check.py --jobs 4 --results results --plot timing.png --replay results/connected.html
-python3 check_sink.py
+| Question | Study and comparison |
+|---|---|
+| How often does a missed update matter? | [Timing](phase-study.md) varies the warning time across 100 offsets and six traffic step sizes. |
+| How far does the rear car travel? | [Braking](braking.md) adds CAN traffic, CPU contention and warning loss. |
+| When do the cars touch? | [Clearance](clearance.md) varies the initial gap and braking strength. |
+| Does repeating a warning help? | [Repetition](resilience.md) compares one and three submissions for the same road and radio conditions. |
+| Can the radio guide repeat timing? | [Adaptive scheduling](adaptive.md) compares fixed spacing with a choice based on channel occupancy. |
+| Can position reports predict urgency? | [Stopping margin](risk.md) estimates how long the rear car can wait before braking. |
+| Does knowing the brakes help? | [Braking capability](capability.md) compares estimated and known deceleration limits. |
+| How should the sender use a delivery deadline? | [Deadline scheduling](deadline.md) combines delivery measurements with the estimated time left. |
+| Does an earlier warning find a busy processor? | [Queueing](queueing.md) varies radio traffic and whether braking can interrupt another job. |
+| How quickly does the sender sense congestion? | [Burst timing](onset.md) moves the competing transmissions across the warning time. |
+| Can local measurements replace a forecast? | [Local sensing](localbusy.md) varies packet timing and includes false alerts. |
+
+The [research notes](../research/) explain the choice of timing and
+traffic variables. The results describe these models and settings.
+They do not predict real stopping distances.
+
+## Reading the warning studies
+
+In the studies from [braking](braking.md) onward, the middle car
+brakes independently of the radio. This lets you compare the rear
+car's response while keeping the motion of the car immediately ahead
+the same. The rear car can slow down even when the radio warning is lost.
+
+```mermaid
+flowchart TD
+    F["Front car brakes"] --> W["EmergencyBrakeApp requests a warning"]
+    W --> R{"Rear car accepts a copy?"}
+    R -->|Yes| E["BrakeCanApp sends a command to the ECU"]
+    E --> A["Actuator requests lower speed"]
+    M["Middle car brakes independently"] --> C["SUMO car following"]
+    R -->|No| C
+    A --> S["Rear car motion"]
+    C --> S
+    S --> G["Measure clearance to the middle car"]
+    M --> G
 ```
 
-Open `results/connected.html` locally. The replay includes the 37 cases
-that share a 2 s duration and a 100 ms traffic step. Select `DomainLate`
-and compare its speed with `ZonalLate` at 1 s to inspect the missed
-traffic step. Add `--reuse` to the benchmark command to repeat analysis
-without simulation. After interruption, use `--resume` with the same
-results directory. A fresh run refuses to overwrite existing evidence.
-The output folder contains
-a log per case, SUMO configurations for the step sweep,
-`results/*.sca`, `results/*.vec`, the filtered `observations.csv` and
-the compact `summary.csv` reproduced here as [measurements.csv](measurements.csv).
-The checker saves an export receipt in `observations.csv.json`. It reuses the CSV
-only when the ordered result files, vector indexes and timestamps, filter,
-exporter build and CSV still match. Remove the receipt to force a fresh export.
-The campaign still checks the raw evidence first and repeats the measurements.
+*Follow both paths to the rear car. Car following remains active when
+a warning arrives. A contact is an overlap between the rear and middle
+cars in the traffic model.*
+
+An **episode** specifies the vehicles, radio conditions and timing for
+a matched set of runs. A **policy** tells the sender when to submit
+another copy of the warning. A submission can wait for radio access,
+and a transmission can still be lost. Compare these observations in
+order.
+
+1. Did the receiver accept any copy? In the [repetition table](resilience.csv)
+   a blank `attempt` means no copy reached the rear application.
+2. Did the actuator get the command in time? Compare `accepted_ms` and
+   `applied_ms` with `slower_ms`. The first two can be empty even when
+   SUMO records a slowdown from car following.
+3. Did changing the policy change contact? Compare runs for the same
+   episode. If both policies made contact, better delivery alone did
+   not avert it. Include missing warnings in the contact count.
+
+For example, the [deadline policy](deadline.md) prevented three contacts
+and added none compared with the threshold policy. The net reduction is
+3 ÷ 128, or 2.34 percentage points. The other 125 episodes tell you
+how often the two policies agreed. Only those three changed outcomes
+tell you which policy won a direct comparison. The paired test
+(McNemar's test) uses those changes to assess how much evidence there
+is for a difference.
+
+Uncertainty intervals in these studies describe variation across the
+simulated scenarios. They cannot account for inaccuracies in the road,
+driver or radio models. Multiple policies on the same road incident
+still contribute just one independent episode.
+
+## Reproduce the experiments
+
+Follow the [Linux build instructions](../../../README.md#build-on-linux)
+for OMNeT++ 6.5.0, INET and embedded SUMO. Stock INET 4.8.0 works for
+this 50-run comparison. Use the [extended build](../../../README.md#extended-framework)
+for studies with competing radio traffic. In the same Bash session,
+start at the RODAS root with Python 3.11 or newer and Matplotlib for
+the plot.
+
+```sh
+source setenv
+make MODE=release -j4
+export RODAS_MODE=release
+cd examples/automotive/platform
+out=$(mktemp -d)
+python3 check.py --jobs 4 --results "$out/architecture" \
+    --plot "$out/architecture/timing.png" --replay "$out/architecture/connected.html"
+python3 experiments.py compare architecture "$out/architecture"
+python3 check_sink.py
+echo "$out/architecture/connected.html"
+```
+
+Open the printed file locally. The replay contains the 37 cases that
+share a 2 s duration and a 100 ms traffic step. Compare `DomainLate`
+and `ZonalLate` at 1 s. The benchmark saves a log per case, SUMO
+configurations for the step sweep, native results in `results/`, a
+filtered `observations.csv` and `summary.csv`. The comparison checks the
+summary against [measurements.csv](measurements.csv) byte for byte.
+
+Repeat the `check.py` command with `--reuse` to reanalyze the same
+recordings or with `--resume` after an interruption. Keep the same
+output directory. A fresh run refuses to overwrite existing evidence.
+
+The checker saves an export receipt in `observations.csv.json`. It
+reuses the CSV only when the ordered result files, vector indexes and
+timestamps, filter, exporter build and CSV still match. Remove the
+receipt to force a fresh export. The campaign still checks the raw
+evidence first and repeats the measurements.
 Keep the log prefix and module levels in [omnetpp.ini](omnetpp.ini).
-The [four lifecycle checks](../connected/multi-event.md#what-survives-a-restart)
-also stop the CAN application or actuator with traffic in flight.
 
 Each of the 50 conditions uses run 0, OMNeT++ seed set 0, SUMO seed 42
 and no warm-up. Forty-seven cases last 2 s and three sustained-stop cases
@@ -366,43 +413,10 @@ samples would be needed for uncertainty estimates.
 
 ## Verification record
 
-Verification used OMNeT++ 6.5.0 and SUMO 1.25.0 on Linux, with the INET
-debug library. Both passes through the 50 conditions produced identical
-measurement CSVs and timing PNGs. The second pass used the corrected
-lifecycle and LIN code. Each pass exported 1,020 scalars and 787 vectors.
-The quantities in the table below count different kinds of checks and
-should not be added into one simulation total.
-
-| Area | Checks completed |
-|---|---|
-| Brake path | 13 original connected configurations, nine multi-event cases, four shutdown and restart cases and the brake command unit fixture |
-| Gateway | Three original configurations, four routing and buffering cases, six rejected configurations and three cluster periods |
-| LIN | Three protocol files with five runs, five examples and four setup rejection checks |
-| Signals | 13 Python tests and eight fixed or time-varying simulations, including two rejected inputs |
-| Computation | 12 scheduling cases and two invalid parameter checks |
-| Integration | Three CAN and three ITS-G5 protocol files, two SUMO test files including the TraCI and embedded speed-control cases, and three feature migration tests |
-| Replay | Seven parser tests and a Firefox check of the 37-run page, including seeking, switching the comparison, fault labels and narrow-window layout |
-| Documentation and source | 33 Mermaid diagrams rendered, local links checked, NED syntax validated and scoped architecture checks passed for the vehicle applications, CAN applications, LIN and SUMO mobility |
-
-Review exposed four boundary conditions worth retaining in future tests.
-
-- Late deliveries to a stopped actuator and unrelated CAN traffic during
-  sender downtime used to abort the simulation. The stopped applications
-  now discard those packets. The independent warning service can still
-  withdraw a pending request while the sender is down. Its next snapshot
-  contains only current actions.
-- A master-published LIN value must survive a change from a sporadic
-  schedule to an unconditional poll. Retaining the value separately from
-  its pending flag removed two missing responses in the
-  [cross-table test](../../../tests/protocol/lin/schedules.md#master-polling-across-tables).
-- The LDF encoder now fills unused bits with ones. The first body sample
-  changed from `7e bc 0a 01` to `7e bc fa 01`. CAN padding remains zero.
-  The [signal guide](../signals/dynamic.md) gives the bit positions and
-  specification reference.
-- CAN signal encoding can reject a sample. Packing before packet
-  allocation avoids leaving an owned packet behind on that error path.
-  An offset and scale test also checks that floating-point cancellation
-  does not reject a representable physical value.
-
-The verification scope excludes release builds, complete reduced-feature
-linking, the repository-wide regression suite and hardware interoperability.
+A release run with OMNeT++ 6.5.0, stock INET 4.8.0 and SUMO 1.25.0
+reproduced the 50-row table and timing figure byte for byte. The checker
+exported 1,020 scalars and 787 vectors and generated the 37-run replay.
+The four [lifecycle checks](../connected/multi-event.md#what-survives-a-restart)
+also passed. The [visualization comparison](consolidation.md#post-merge-visualization-check)
+found the same timings and motion with the panels enabled and disabled.
+For the follow-up studies, see the [scope of the reruns](consolidation.md#which-results-have-been-reproduced).

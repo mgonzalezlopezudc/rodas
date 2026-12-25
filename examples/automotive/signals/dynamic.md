@@ -1,19 +1,29 @@
 # Time-varying signals across CAN, LIN, FlexRay and Ethernet
 
-The [dynamic check](check_dynamic.py) sends three physical samples through
-three networks. They share the same field names and values. The CAN message
-uses eight bytes, while the LIN cluster splits the fields between two
-publishers. The gateway preserves the eight CAN bytes on FlexRay and Ethernet.
+A receiver can see the same value several times, and two buses can encode
+that value differently. The [dynamic check](check_dynamic.py) follows three
+sets of measurements through three separate simulations.
+
+* On the Controller Area Network (CAN), a single eight-byte frame contains
+  all four fields.
+* On the Local Interconnect Network (LIN), the door and mirror controllers
+  publish different parts of the sample when the bus master polls them.
+* In the [gateway](../gateway/README.md), `CanGateway` copies the eight
+  CAN bytes to Ethernet and to a FlexRay buffer. Ethernet sends each update
+  once. FlexRay sends the current buffer contents in every scheduled slot.
+
+Compare **decoded values** between CAN and LIN. Compare **bytes and repeat
+counts** on the two gateway outputs.
 
 ## Reproduce the checks
 
-Enable the `CanExamples`, `Lin` and `AutomotiveGateway` features and build
-INET with debug logging. Load the OMNeT++ and INET environments and run
-these commands from the repository root.
+After [building RODAS](../../../README.md#build-on-linux), run these
+commands at the repository root.
 
 ```sh
-PYTHONPATH=python python3 -m unittest rodas.automotive.test_dbc rodas.automotive.test_runtime -v
-PYTHONPATH=python python3 examples/automotive/signals/check_dynamic.py --debug
+source setenv
+python3 -m unittest rodas.automotive.test_dbc rodas.automotive.test_runtime -v
+python3 examples/automotive/signals/check_dynamic.py
 ```
 
 All simulations use run 0 and seed set 0. The checker creates a temporary
@@ -24,11 +34,12 @@ run independently.
 
 ## 1. Describe the data
 
-Both [gateway.dbc](gateway.dbc) and [body.ldf](body.ldf) become
-[`Message` and `Signal` objects](../../../python/inet/automotive/dbc.py).
+The importer reads the CAN database [gateway.dbc](gateway.dbc) and the LIN
+description file [body.ldf](body.ldf) into
+[`Message` and `Signal` objects](../../../python/rodas/automotive/dbc.py).
 Each signal defines the bit positions in increasing order of significance,
 its signedness, scale and offset. A physical value equals the raw integer
-times the scale plus the offset. The fixtures use these boundary cases
+times the scale plus the offset. The examples include extreme values
 to expose sign, scaling and bit-order errors. The values are synthetic.
 
 | Counter | Speed (km/h) | Temperature (°C) | Status | CAN 0x100 | LIN 0x12 | LIN 0x23 |
@@ -66,10 +77,10 @@ flowchart TB
     M --> V
 ```
 
-This snippet creates parameter expressions for a CAN sender, a LIN master
-and the door publisher. Use the same imports and working directory as the
-checker. Supply the returned expressions to the respective modules in an
-INI file or as OMNeT++ command-line overrides.
+This shorter example shows how to generate two updates for a CAN sender
+and the LIN door publisher. Run it at the repository root. Supply the
+returned expressions to the corresponding modules in an INI file or on
+the OMNeT++ command line. The checker uses all three samples in the table.
 
 ```python
 from pathlib import Path
@@ -85,7 +96,9 @@ schedule_xml = cluster.schedule_xml()
 door = cluster.publisher_parameters("Motion", [(0, {"Speed": 123.4}), (20, {"Speed": 0})])
 ```
 
-**CAN.** Set both application types to `rodas.applications.canapp.CanSignalApp`.
+### CAN
+
+Set both application types to `rodas.applications.canapp.CanSignalApp`.
 The sender samples the newest complete map at or before each release time.
 The sample timestamps above are absolute simulation times in milliseconds.
 Changing the mutable `signalValues` map overrides the timed data until the
@@ -93,39 +106,42 @@ map is cleared. Arbitration and retransmission use the packed bytes.
 A receiver with `sendCount = 0` decodes matching data frames and emits one
 double signal per field, such as `signalReceivedSpeed`.
 
-**LIN.** Write `schedule_xml` to a file, load it with `xmldoc()` in the
+### LIN
+
+Write `schedule_xml` to a file, load it with `xmldoc()` in the
 master's `schedule` parameter and set its bitrate to `cluster.bitrate` in
 bits per second. The first schedule, `Display`, polls Motion every 20 ms
 and State 8 ms later. The alternative `Poll` requests only Motion. The
 importer precomputes each publisher's initial bytes and `dataUpdates`.
 The publisher selects the latest response on receipt of its header.
 Pairing the two frames reconstructs a sample here because the source holds
-both values for 20 ms. Separate LIN frames do not guarantee atomic updates.
+both values for 20 ms. If the underlying values changed between
+polls, the reconstructed sample could mix readings from different times.
 
 ## 3. Verify the received data
 
-| Run | Simulation time | Checks at the receiver |
+| Run | Simulation time | Measurements at the receiver |
 |---|---:|---|
-| [CAN](omnetpp.ini) | 60 ms | Six captured frames starting from releases at 1 ms, 24 decoded field values |
+| [CAN](omnetpp.ini) | 60 ms | Six captured frames from releases at 1, 11, 21, 31, 41 and 51 ms. All 24 field values matched. |
 | [LIN](../lin/omnetpp.ini) | 60 ms | Three Motion and three State frames, reconstructed into three complete samples |
 | [Gateway](../gateway/omnetpp.ini) | 120 ms | Six Ethernet payloads and twelve FlexRay slot payloads, with all four fields checked in each |
 
-The gateway source starts at 60 ms and releases every 10 ms. The Ethernet
-socket gets two copies of each sample. The FlexRay controller repeats its
-latest value every 5 ms, giving the peer four copies of each sample. The
-checker decodes the first eight bytes at each output, excluding link
-padding. These counts apply to this schedule and observation window.
-An initial run starting at 50 ms yielded eleven FlexRay observations because
-the peer first reported slot 3 at 57.14605 ms. Moving the first release to
-60 ms avoids mixing cluster startup with the steady-state comparison.
+The gateway source starts at 60 ms and releases every 10 ms. Each sample
+lasts 20 ms, so the Ethernet socket gets two copies. The FlexRay controller
+repeats its latest value every 5 ms, giving peer 0 four copies per sample.
+`SignalFlexRayReceiver` recorded the payloads in slot 3 of cycles 8–19.
+The checker decoded the first eight bytes at each output, excluding link
+padding.
 
-Three additional CAN runs exercise the mutable map and failure paths.
-A map override of −39.9 °C with scale 0.1 and offset −40 must produce raw
-byte `01`. This case exposed a rounding error when the encoder compared
-raw values after subtracting the offset. It now checks the reconstructed
-physical value. The other runs require an error for a missing first sample
-and for a speed that would require a fractional raw value. A failed
-release must leave no packet allocated.
+The start time matters. Shifting the 60 ms traffic window to 50–110 ms gave
+only eleven FlexRay observations. Peer 0 first reported slot 3 at 57.14605 ms,
+so the first sample appeared three times. Starting at 60 ms keeps all twelve
+observations after this peer has joined the cluster.
+
+Three further CAN runs explore input handling. A live map setting of
+−39.9 °C overrode the stored value. A scale of 0.1 and offset of −40 gave
+the expected raw byte `01`. The sender rejected both a missing first sample
+and a speed of 0.01 km/h, which would need a fraction of a 0.1 km/h step.
 
 ## Supported inputs
 
@@ -135,7 +151,7 @@ release must leave no packet allocated.
   Python validates exact representability against the raw integer range.
   The C++ encoder allows double-precision rounding error when reconstructing
   a physical value and rejects ambiguous steps.
-- The [LDF importer](../../../python/inet/automotive/ldf.py) reads a bounded
+- The [LDF importer](../../../python/rodas/automotive/ldf.py) reads a bounded
   extract in the section order shown in `body.ldf`. It supports LIN 2.2
   node names and timing, unsigned scalar signals of 1–16 bits, initial
   values, unconditional frames 0–59 with 1–8 bytes, named schedules and

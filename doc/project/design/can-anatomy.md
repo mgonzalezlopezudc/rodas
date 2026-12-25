@@ -1,20 +1,38 @@
-# What the RODAS CAN model is made of
+# How a CAN frame travels through RODAS
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [node-anatomy.md](node-anatomy.md), [protocol-anatomy.md](protocol-anatomy.md), [packet-anatomy.md](packet-anatomy.md)
+A Controller Area Network (CAN) connects electronic control units (ECUs)
+on a shared bus. To trace a missing frame, check three events separately.
+Did the application submit it? Did the controller win access to the bus?
+Did the receiving controller pass the frame to its application?
 
-This document maps the parts of the RODAS Controller Area Network (CAN) model, the responsibility of each part, and how those parts communicate at run time, during initialization, and during node lifecycle operations. It covers Classical CAN (CBFF and CEFF), CAN FD (FBFF and FEFF), and CAN XL per ISO 11898-1:2024 as implemented in the repository. It is a developer reference to the codebase rather than a user tutorial.
+Use the [user guide](../../src/users-guide/ch-can.rst) to configure a
+network and the [developer guide](../../src/developers-guide/ch-can.rst) to
+choose a measurement point. The [architecture](can-model-architecture.md)
+explains state ownership. The [CAN conformance audit](../evidence/model/can/conformance.md)
+is a dated record of clause coverage and limitations.
 
-The [CAN conformance audit](../evidence/model/can/conformance.md) maps the standard's clauses to tests and model limits.
+The tables use these paths relative to `src/rodas/`. C++ names such as
+`inet::can` refer to the namespace used by the RODAS implementation.
 
-The scope covers four subtrees: `src/rodas/node/can/`, `src/rodas/applications/canapp/`, `src/rodas/linklayer/can/`, and `src/rodas/physicallayer/wired/can/`. `CanNode` also exposes an optional `isotp` protocol-layer slot backed by `src/inet/transportlayer/isotp/` and `src/inet/transportlayer/contract/isotp/`; this document describes the CAN side of that boundary and does not inventory ISO-TP internals.
+| Abbreviation | Source directory |
+|---|---|
+| `node/` | `node/can/` |
+| `app/` | `applications/canapp/` |
+| `common/`, `contract/`, `mac/` | The corresponding directories under `linklayer/can/` |
+| `phy/` | `physicallayer/wired/can/` |
 
-**Path conventions.** `node/` means `src/rodas/node/can/`. `app/` means `src/rodas/applications/canapp/`. `common/` means `src/rodas/linklayer/can/common/`. `contract/` means `src/rodas/linklayer/can/contract/`. `mac/` means `src/rodas/linklayer/can/mac/`. `phy/` means `src/rodas/physicallayer/wired/can/`. A *module* is a NED module with a C++ class. An *object* or *helper* is a plain C++ class owned by a module or registered with an INET registry. Interface names start with `I`.
+The optional ISO-TP transport layer splits long application messages into
+CAN frames. Its implementation and tags live in `transportlayer/isotp/`
+and `transportlayer/contract/isotp/`.
 
 ## 1. The node, interface, and bus at a glance
 
-A CAN network connects one or more `CanNode` compound modules (`node/CanNode.ned`) to a shared `CanBus` module (`phy/CanBus.ned`) through bidirectional `cang` and `phys` gates. Rather than simulating individual bit-level voltage transitions across a wired-AND cable, RODAS models the shared bus as a central event-driven `CanBus` module that resolves priority arbitration, ACK aggregation, and error/overload superposition at frame-event granularity while preserving exact ISO 11898-1:2024 bit-level arbitration order and stuffed frame durations.
-
-Each `CanNode` holds an `InterfaceTable`, optional `PcapRecorder` instances, generic `IApp` slots defaulting to `CanApp`, two `MessageDispatcher` modules (`at` and `li`), an optional `isotp` layer between them, and one or more `CanInterface` compound modules (`src/rodas/linklayer/can/CanInterface.ned`). Inside `CanInterface`, optional traffic conditioners surround a priority `PacketQueue`, `CanMac`, and `CanPhy`.
+Follow one outgoing packet from `CanApp` through the two INET message
+dispatchers to a `CanInterface`. Its queue selects a candidate frame.
+The medium access controller (`CanMac`) competes for the bus through the
+physical layer (`CanPhy`). All nodes attach to a shared `CanBus`, which
+resolves arbitration, acknowledgements and errors. It schedules significant
+events while accounting for the timing of individual bits.
 
 ```mermaid
 flowchart TD
@@ -62,7 +80,7 @@ flowchart TD
 | --- | --- | --- | --- |
 | `interfaceTable` | `InterfaceTable` | no | Holds the node's `NetworkInterface` entries so apps and dispatchers resolve `can0`, `can1`, and so on by name or ID. |
 | `pcapRecorder[]` | `PcapRecorder` | no (count `numPcapRecorders`, defaults to `1` when `recordPcap` is true) | Subscribes to `packetSentToLower` and `packetReceivedFromLower` on `can[*]` and writes LINKTYPE_CAN_SOCKETCAN (DLT 227) captures via `CanSocketCanPcapRecorderHelper`. |
-| `app[]` | `CanApp` | yes (`like IApp`) | Generates periodic or burst CAN traffic, replies to matching RTR frames when enabled, or targets ISO-TP. |
+| `app[]` | `CanApp` | yes (`like IApp`) | Generates periodic or burst CAN traffic, replies to matching remote transmission requests (RTR) when enabled, or targets ISO-TP. |
 | `at` | `MessageDispatcher` | no | Dispatches packets between applications and `isotp` (or directly to `li` when `isotp` is omitted) by `DispatchProtocolReq` and protocol registrations. |
 | `isotp` | omitted (`""`) | yes (`like IProtocolLayer`) | Optional ISO 15765-2 transport layer inserted between `at` and `li` when its `typename` is non-empty. |
 | `li` | `MessageDispatcher` | no | Dispatches link-layer packets between `at`/`isotp` and the `can[]` interfaces by `DispatchProtocolReq` and `InterfaceReq`. |
@@ -75,24 +93,27 @@ flowchart TD
 | `egressTC` | omitted (`""`) | yes (`like ITrafficConditioner`) | Optional egress conditioning ahead of `queue`. |
 | `ingressTC` | omitted (`""`) | yes (`like ITrafficConditioner`) | Optional ingress conditioning after `mac`. |
 | `queue` | `PacketQueue` | yes (`like IPacketQueue`) | Buffers outbound packets in strict on-wire CAN arbitration priority order using `inet::can::CanIdPacketComparator` (`packetCapacity = 1000`). |
-| `mac` | `CanMac` | yes (`like ICanMac`) | Encapsulates/decapsulates `CanFrameHeader`, drives CSMA/CR arbitration bidding and retries, applies `CanAcceptanceFilter`, and runs ISO 11898-1:2024 Clause 8.1.4 error confinement. |
-| `phy` | `CanPhy` | yes (`like ICanPhy`) | Stamps nominal/FD/XL bitrates and frame/IFS durations onto `CanSignal` messages, handles optional TX/RX fault and overload schedules, and bridges `mac` to `CanBus`. |
+| `mac` | `CanMac` | yes (`like ICanMac`) | Encapsulates/decapsulates `CanFrameHeader`, bids for access to the bus and manages retries, applies `CanAcceptanceFilter`, and runs ISO 11898-1:2024 Clause 8.1.4 error confinement. |
+| `phy` | `CanPhy` | yes (`like ICanPhy`) | Records rates, frame duration and interframe space (IFS) onto `CanSignal` messages, handles optional TX/RX fault and overload schedules, and bridges `mac` to `CanBus`. |
 
-Parameter fan-out keeps interface configuration aligned without repeating settings in every submodule: `CanNode` sets `*.interfaceTableModule = default(absPath(".interfaceTable"))` and configures `pcapRecorder[*]` for protocol `"can"` and helper `"inet::can::CanSocketCanPcapRecorderHelper"`. `CanInterface` fans out `*.interfaceTableModule` and propagates its `bitrate` parameter (default `500kbps`) to both `mac.bitrate` and `phy.nominalBitrate`.
+Set `CanInterface.bitrate` once. By default it supplies both `mac.bitrate`
+and `phy.nominalBitrate` (500 kbit/s). The node also supplies the path to
+the shared interface table and configures the capture helper for CAN.
 
 ## 2. The means of communication
 
-The CAN model uses seven communication mechanisms. Unlike the IEEE 802.11 model, CAN has no shared MIB module and no callback interfaces between MAC submodules; layer boundaries rely on packets with tags, the queueing pull contract, and `CanSignal` messages.
+The first three rows describe the packet path. The rest explain how a
+module locates its peers, reports events or schedules future work.
 
 | Means | In the code | Used for |
 | --- | --- | --- |
-| **Packet on a gate** | `send(packet, ...)` with tags (`CanReq`, `CanInd`, `DispatchProtocolReq`, `InterfaceReq`, `InterfaceInd`, `PacketProtocolTag`) ([D-TAGS](decisions.md#d-tags)) | `CanApp` ↔ `at` ↔ (`isotp`) ↔ `li` ↔ `CanInterface` (`egressTC`/`queue`/`mac`/`ingressTC`) |
-| **Queueing pull contract** | `CanMac` implements `IActivePacketSink`; `PacketQueue` notifies `handleCanPullPacketChanged` and `CanMac` pulls with `txQueue->pullPacket(...)` ([D-QUEUEING](decisions.md#d-queueing)) | `queue` → `CanMac` |
+| **Packet on a gate** | `send(packet, ...)` with tags (`CanReq`, `CanInd`, `DispatchProtocolReq`, `InterfaceReq`, `InterfaceInd`, `PacketProtocolTag`) | `CanApp` ↔ `at` ↔ (`isotp`) ↔ `li` ↔ `CanInterface` (`egressTC`/`queue`/`mac`/`ingressTC`) |
+| **Queueing pull contract** | `CanMac` implements `IActivePacketSink`. `PacketQueue` notifies `handleCanPullPacketChanged` and `CanMac` pulls with `txQueue->pullPacket(...)` | `queue` → `CanMac` |
 | **`CanSignal` packet on a gate** | `CanSignal` (`phy/CanSignal.msg`) carrying `CanSignalType`, timing fields, fault flags, and optionally an encapsulated `Packet` | `CanMac` ↔ `CanPhy` ↔ `CanBus` |
-| **Direct typed call** | `IInterfaceTable::findInterfaceByName`, `CanBitTiming::*` static helpers, `CanAcceptanceFilter::accepts` ([D-DIRECT](decisions.md#d-direct)) | Interface lookup in `CanApp`, timing/CRC/priority calculations in `CanApp`/`CanIdPacketComparator`/`CanMac`/`CanPhy`/`CanBus`, filtering in `CanMac` |
+| **Direct typed call** | `IInterfaceTable::findInterfaceByName`, `CanBitTiming::*` static helpers, `CanAcceptanceFilter::accepts` | Interface lookup in `CanApp`, timing/CRC/priority calculations in `CanApp`/`CanIdPacketComparator`/`CanMac`/`CanPhy`/`CanBus`, filtering in `CanMac` |
 | **Protocol registration** | `registerProtocol` (`CanApp`) and `registerService` (`CanMac`) via `IProtocolRegistrationListener` | Wiring `at` and `li` `MessageDispatcher` tables without hardcoded gate indices |
-| **Signal** | `emit` on `@signal` declarations ([D-OBSERVE](decisions.md#d-observe)) | Statistics collection (`canArbitrationLost`, `canErrorStateChanged`, `canTecChanged`, `canRecChanged`, packet counts) and `PcapRecorder` capture (`packetSentToLower`, `packetReceivedFromLower`) |
-| **Self-message timer** | `scheduleAt` / `scheduleAfter` on module-owned `cMessage` / `ClockEvent` instances | `CanApp::sendTimer` and RTR reply timers, `CanMac::suspendTimer` and `rxDrainTimer`, `CanPhy::overloadBurstTimer`, and `CanBus`'s seven phase/recovery timers (`arbTimer`, `ackSlotTimer`, `frameEndTimer`, `errorAbortTimer`, `errorEndTimer`, `ifsTimer`, `idleRecessiveTimer`) plus cancellable `arbLostTimers` |
+| **Signal** | `emit` on `@signal` declarations | Statistics collection (`canArbitrationLost`, `canErrorStateChanged`, `canTecChanged`, `canRecChanged`, packet counts) and `PcapRecorder` capture (`packetSentToLower`, `packetReceivedFromLower`) |
+| **Self-message timer** | A module schedules its own `cMessage` or `ClockEvent`. | Application releases and replies, MAC receive and suspension timers, PHY overload bursts, bus arbitration, acknowledgements and recovery. |
 
 ## 3. The parts and their responsibilities
 
@@ -123,9 +144,9 @@ classDiagram
         -bool rtr
         -bool autoReplyRtr
         -bool useIsoTp
-        -cMessage* sendTimer
+        -ClockEvent* sendTimer
         +handleMessageWhenUp(msg)
-        #sendCanFrame(overrideRtr, rtrVal)
+        #sendCanFrame(overrideRtr, rtrVal, overrideLen, overrideDlc, overrideFormat)
     }
 
     class CanMac {
@@ -134,7 +155,7 @@ classDiagram
         -int tec
         -int rec
         -CanErrorState errorState
-        -bool oneShotMode
+        -int retransmissionLimit
         -cMessage* suspendTimer
         -int busOffRecessiveSeqCount
         -cMessage* rxDrainTimer
@@ -158,7 +179,7 @@ classDiagram
         -double frameErrorRate
         -cMessage* overloadBurstTimer
         #handleMessage(msg)
-        #shouldInjectError() bool
+        #evaluateFault(nNomBits, nDataBits, outBitPos, isTx) bool
     }
 
     class CanBus {
@@ -211,9 +232,10 @@ classDiagram
 | `can::protocol` | `common/CanProtocol.{h,cc}` | Self-registers `const Protocol protocol("can", "CAN", Protocol::LinkLayer)` in `inet::Protocol` without editing core `Protocol.h`. |
 | `CanFrameHeader` | `common/CanFrameHeader.msg` | `FieldsChunk` (`8 B` for Classical CAN and CAN FD, `12 B` for CAN XL) storing `CanFrameFormat`, `canId`, flags (`rtr`, `ide`, `fdf`, `brs`, `esi`, `err`, `xlf`, `sec`, `rrs`), CAN XL fields (`sdt`, `vcid`, `af`), `dlc`, `payloadLength`, `headerCrc`, and `crc`. Also defines `CanFrameFormat` and `CanErrorState`. |
 | `CanTag` | `common/CanTag.msg` | Defines `CanErrorType`, `CanTag`, `CanReq` (upper → MAC), `CanInd` (MAC → upper, adding `acked` and `rxBitrate`), and `CanErrorInd` (declared for controller/bus error reporting). |
-| `CanBitTiming` | `common/CanBitTiming.{h,cc}` | Stateless helper class implementing ISO 11898-1:2024 DLC↔length mapping, MSB-first arbitration bit sequences and priority comparison (`CanArbitrationKey`), dynamic and fixed bit stuffing, CRC-15 / CRC-17 / CRC-21 / PCRC-13 / FCRC-32, wire-bit construction through FCRC or FCP (`CanFrameBitstream`), bit-offset timing, and analytical or exact frame duration computation (`CanFrameDuration`, `CanStuffingMode`). |
+| `CanBitTiming` | `common/CanBitTiming.{h,cc}` | Converts data length codes (DLC) to byte counts, compares arbitration keys, computes checksums (CRCs), builds the stuffed bitstream and calculates bit offsets and frame duration. |
+| `CanLatestValueQueue` | `common/CanLatestValueQueue.{ned,h,cc}` | Replaces queued updates with the same arbitration priority when a newer value arrives. |
 | `CanIdPacketComparator` | `common/CanIdPacketComparator.{h,cc}` | Registers `compareCanPackets` with `Register_Packet_Comparator_Function`. Extracts `CanArbitrationKey` from `CanReq` (or an already-encapsulated `CanFrameHeader`) and delegates to `CanBitTiming::compareArbitrationPriority` so `PacketQueue` dequeues the highest-priority frame first. |
-| `CanFrameHeaderSerializer` | `common/CanFrameHeaderSerializer.{h,cc}` | Registers with `ChunkSerializerRegistry`. Serializes and deserializes `CanFrameHeader` to/from SocketCAN DLT 227 wire format (`8 B` CC/FD header or `12 B` CAN XL header, including `len8_dlc` for Classical CAN). |
+| `CanFrameHeaderSerializer` | `common/CanFrameHeaderSerializer.{h,cc}` | Registers with `ChunkSerializerRegistry`. Serializes and deserializes `CanFrameHeader` to/from SocketCAN DLT 227 capture format (`8 B` CC/FD header or `12 B` CAN XL header, including `len8_dlc` for Classical CAN). |
 | `CanProtocolDissector` | `common/CanProtocolDissector.{h,cc}` | Registers for `&can::protocol`. Pops `CanFrameHeader`, visits it, and hands remaining payload bytes to `&Protocol::unknown`. |
 | `CanProtocolPrinter` | `common/CanProtocolPrinter.{h,cc}` | Registers for `&can::protocol`. Formats frame variant, hex ID, payload length, and active flags (`RTR`, `BRS`, `ESI`, `vcid`, `sdt`) for packet logs and Qtenv. |
 | `CanSocketCanPcapRecorderHelper` | `common/CanSocketCanPcapRecorderHelper.{h,cc}` | Registers with `Register_Class` for `PcapRecorder`. Maps `can::protocol` to `LINKTYPE_CAN_SOCKETCAN` and converts frames by padding Classical CAN records to `16 B` (`struct can_frame`), CAN FD records to `72 B` (`struct canfd_frame`), and leaving CAN XL records at `12 + payloadLength` bytes. |
@@ -319,14 +341,26 @@ classDiagram
     CanSocketCanPcapRecorderHelper ..> CanFrameHeader : pads for SocketCAN
 ```
 
-**How arbitration priority works across formats.** `CanBitTiming::compareArbitrationPriority` does not compare integer `canId` values directly; instead, it builds each frame's MSB-first on-wire arbitration bit sequence (`0` = dominant wins over `1` = recessive) per ISO 11898-1:2024 Clauses 6.6.17.4 and 6.6.17.5. For example, when four frames share the same 11-bit base ID prefix `0x100`, their on-wire priority order is:
+**How arbitration priority works across formats.** The model compares the
+bits in transmission order, most significant first. At the first
+difference a dominant zero wins over a recessive one. Comparing the
+integer identifiers alone misses the extra format and request bits.
 
-1. **CBFF Data (`0x100`, `RTR=0`)**: `[0x100] 0 (RTR) 0 (IDE) 0 (r0)` — wins over all three below.
-2. **FBFF (`0x100`)**: `[0x100] 0 (RRS) 0 (IDE) 1 (FDF) 0 (res)` — loses to CBFF Data at the `r0`/`FDF` bit, but beats CAN XL at `res`/`XLF`.
-3. **CAN XL (`0x100`)**: `[0x100] 0 (RRS) 0 (IDE) 1 (FDF) 1 (XLF)` — beats CBFF Remote and Extended frames because `RRS=0` beats `RTR=1` and `SRR=1`.
-4. **CBFF Remote (`0x100`, `RTR=1`)**: `[0x100] 1 (RTR) 0 (IDE) 0 (r0)` — beats an Extended frame with base bits `0x100` (such as CEFF `0x04000001`, whose upper 11 bits are `0x100`) at the `IDE` bit (`0` vs `1`).
+Consider these frames with the same 11-bit prefix, `0x100`. The table
+lists them from highest to lowest priority, following
+`CanBitTiming::compareArbitrationPriority`.
 
-Both `CanIdPacketComparator` (inside `PacketQueue`) and `CanBus::resolveArbitration` (on the shared medium) call this exact function, so local queue dequeue order always matches on-wire bus priority.
+| Frame | Next bits compared | Why it precedes the next row |
+|---|---|---|
+| Classical base data (`CBFF`) | `0 0 0` | The reserved bit is zero where FD sets its format bit. |
+| FD base data (`FBFF`) | `0 0 1 0` | The fourth bit is zero where XL identifies its format. |
+| CAN XL | `0 0 1 1` | The first zero wins against a remote request. |
+| Classical base remote request | `1 0 0` | The second bit indicates a base frame. |
+| Extended frame, e.g. `CEFF` identifier `0x04000001` | `1 1` followed by the remaining identifier bits | Further bits decide between extended frames. |
+
+The default queue comparator and `CanBus::resolveArbitration` use the
+same rule. The queue applies it to one node's waiting packets. The bus
+applies it to the bids from different nodes.
 
 ### 3.3 Interface and MAC
 
@@ -334,17 +368,26 @@ Both `CanIdPacketComparator` (inside `PacketQueue`) and `CanBus::resolveArbitrat
 | --- | --- | --- |
 | `CanInterface` | `src/rodas/linklayer/can/CanInterface.ned`, `contract/ICanInterface.ned` | Compound `NetworkInterface` wiring optional `egressTC`/`ingressTC`, `queue`, `mac`, and `phy`. |
 | `CanAcceptanceFilter` | `mac/CanAcceptanceFilter.{h,cc}` | Plain C++ object owned by `CanMac`. Parses comma/semicolon-separated `id/mask` or CAN XL `id/mask@vcid/vcidMask:af/afMask` rules and evaluates SocketCAN mask matching `(rxId & mask) == (id & mask)`. An empty rule list accepts every frame (promiscuous). |
-| `CanMac` | `mac/CanMac.{ned,h,cc}`, `contract/ICanMac.ned` | Extends `MacProtocolBase`, implements `IMacProtocol` and `IActivePacketSink`. Pulls (or peeks under `reselectOnRetry`) frames from `txQueue`, encapsulates `CanReq` into `CanFrameHeader`, coordinates arbitration bidding and retransmission (unless `oneShotMode` is true), preserves requested `ESI` while synchronizing CAN FD `ESI` with `errorState` on retries, supports `controllerCapability` (`canClassic`, `canFdTolerant`, `canFd`, `canXl`), `listenOnlyMode`, internal/external `loopbackMode`, bounded RX FIFO (`rxBufferCapacity`), acceptance filtering, TEC/REC error confinement (`CAN_ERROR_ACTIVE`, `CAN_ERROR_PASSIVE`, `CAN_BUS_OFF`), 8-bit Suspend Transmission (`suspendTimer` starting at `CAN_SIG_BUS_IDLE` after IFS), and bus-driven 128 × 11-recessive-bit Bus-Off recovery (`CAN_SIG_RECESSIVE_SEQ`). |
+| `CanMac` | `mac/CanMac.{ned,h,cc}`, `contract/ICanMac.ned` | Builds the frame header, bids for the bus, handles transmission errors, filters incoming frames and manages receive buffering. |
+
+The MAC implements `IActivePacketSink` and extends `MacProtocolBase`.
+Set `controllerCapability` to `canClassic`, `canFdTolerant`, `canFd` or
+`canXl` to select the formats it understands. `listenOnlyMode` and
+`loopbackMode` control whether and where the MAC transmits. The receive
+queue uses `rxBufferCapacity`, `rxDrainInterval` and `rxOverflowPolicy`.
 
 **Acceptance filter examples.** `CanMac.acceptanceFilter` accepts a list of rules where a frame passes if *any* rule matches. For example, `"0x200/0x7F0, 0x305"` accepts Classical or FD frames with IDs `0x200` through `0x20F` as well as exact ID `0x305` (an omitted mask defaults to `0x1FFFFFFF`). For CAN XL frames, `"0x100/0x7FF@0x02/0xFF:0x12340000/0xFFFF0000"` requires Priority ID `0x100`, `vcid == 0x02`, and upper 16 bits of the 32-bit Acceptance Field equal to `0x1234`.
 
-`CanMac` tracks two coupled state machines: the transmit state (`MacTxState`) and the ISO 11898-1:2024 Clause 8.1.4 error confinement state (`CanErrorState`).
+Read the two state machines together. `MacTxState` tracks the current
+attempt. `CanErrorState` tracks longer-term error confinement using the
+transmit and receive error counters (TEC and REC). An error passive
+controller can still communicate. A bus-off controller is isolated.
 
 ```mermaid
 stateDiagram-v2
     state "CanMac TX State (MacTxState)" as TxSM {
         [*] --> IDLE
-        IDLE --> BIDDING: tryStartArbitration() pulls frame & sends ARB_BID
+        IDLE --> BIDDING: tryStartArbitration() sends ARB_BID
         BIDDING --> TRANSMITTING: CAN_SIG_ARB_WON
         BIDDING --> WAITING_BUS_IDLE: CAN_SIG_ARB_LOST or CAN_SIG_ARB_DEFERRED
         BIDDING --> IDLE: BUS_OFF
@@ -358,7 +401,7 @@ stateDiagram-v2
         [*] --> CAN_ERROR_ACTIVE
         CAN_ERROR_ACTIVE --> CAN_ERROR_PASSIVE: TEC >= 128 or REC >= 128
         CAN_ERROR_PASSIVE --> CAN_ERROR_ACTIVE: TEC < 128 and REC < 128
-        CAN_ERROR_PASSIVE --> CAN_BUS_OFF: TEC > 255 (send WITHDRAW, arm 128x11 bit timer)
+        CAN_ERROR_PASSIVE --> CAN_BUS_OFF: TEC > 255 (report state with PORT_CONFIG)
         CAN_BUS_OFF --> CAN_ERROR_ACTIVE: 128 x 11 recessive bits via CAN_SIG_RECESSIVE_SEQ (TEC=0, REC=0)
     }
 ```
@@ -368,16 +411,36 @@ stateDiagram-v2
 | Part | Files | Responsibility |
 | --- | --- | --- |
 | `CanSignal` | `phy/CanSignal.msg` | OMNeT++ `packet` carrying `CanSignalType`, arbitration metadata, nominal/FD/XL bitrates, computed `frameDuration` and `ifsDuration`, error/fault metadata, and optionally an encapsulated `Packet`. |
-| `CanPhy` | `phy/CanPhy.{ned,h,cc}`, `phy/ICanPhy.ned` | Extends `SimpleModule`. Owns `nominalBitrate`, `fdDataBitrate`, `xlDataBitrate`, `stuffingMode`, `sampleAlignedBrs`, fault injection (`frameErrorRate`, `faultModel` = `none`/`ber`/`burst`, `injectedErrorType`, `faultScope` = `bus`/`local`), deterministic 1-based TX/RX fault schedules (`errorFrameSchedule`, `rxErrorFrameSchedule`), `overloadFrameSchedule` / `overloadBurstCount`, and opt-in bit-timing parameters (`enableBitTimingCheck`, `timeQuanta`, `propSeg`, `phaseSeg1`, `phaseSeg2`, `sjw`, `oscillatorTolerance`). On egress `CAN_SIG_ARB_BID`, computes `frameDuration` and `ifsDuration` via `CanBitTiming::computeFrameDuration` and evaluates TX faults. On ingress `CAN_SIG_FRAME_START`, emits `CAN_SIG_RX_ERROR_IND` to `CanMac` on `rxErrorFrameSchedule` or local BER/burst faults. On ingress `CAN_SIG_DATA_FRAME`, optionally triggers `CAN_SIG_OVERLOAD_FRAME` bursts toward `CanBus` spaced by 14 nominal bit times. |
-| `CanBus` | `phy/CanBus.{ned,h,cc}`, `phy/ICanBus.ned` | Extends `SimpleModule`. Event-driven shared wired CAN bus (`port[]`) without per-bit events. Collects simultaneous `CAN_SIG_ARB_BID` messages during `arbitrationWindow`, resolves CSMA/CR priority with `CanBitTiming::compareArbitrationPriority`, detects post-arbitration bitstream mismatches among tied co-winners using `CanBitTiming::buildFrameBitstream` and `computeBitOffsetTime`, enforces `controllerCapability` / Protocol Exception and opt-in propagation-delay / bit-timing checks, aggregates wired-AND ACKs at the ACK slot across eligible receivers (`countEligibleAckReceivers`), handles deterministic active/passive error and overload flag superposition (up to 12 dominant bits + 8 delimiter bits), enforces the 2-consecutive-overload limit, drives 11-recessive-bit notifications (`CAN_SIG_RECESSIVE_SEQ`) for Bus-Off ports, and broadcasts `CAN_SIG_BUS_IDLE` after the 3-bit Intermission (IFS). |
+| `CanPhy` | `phy/CanPhy.{ned,h,cc}`, `phy/ICanPhy.ned` | Calculates frame and intermission durations and applies transmit, receive or overload fault schedules. |
+| `CanBus` | `phy/CanBus.{ned,h,cc}`, `phy/ICanBus.ned` | Collects bids, resolves arbitration and ties, determines eligible acknowledgements and controls bus timing during errors and recovery. |
 
-**Bit-stuffing modes and dual-bitrate timing in `CanPhy`.** Because CAN inserts a complement stuff bit after 5 consecutive identical bits, a frame's exact wire duration depends on its payload bytes. `CanPhy.stuffingMode` selects how `CanBitTiming::computeFrameDuration` accounts for dynamic stuff bits: `"exact"` (default) builds the full on-wire bitstream including CRC and counts every dynamic and fixed stuff bit; `"average"` estimates dynamic stuff bits as `round(rawLen / 20)`; `"worst-case"` uses the analytical upper bound `floor((rawLen - 1) / 4)`; and `"none"` omits dynamic stuff bits (fixed stuff bits in CAN FD CRC and CAN XL data phases are still included).
+**Bit stuffing and transmission time.** In regions that use dynamic bit
+stuffing, the sender inserts a complementary bit after five equal bits.
+`CanPhy.stuffingMode` selects how `CanBitTiming` counts them. The default
+`exact` mode uses the encoded bits, including the CRC. `average` and
+`worst-case` estimate the number of extra bits. `none` omits dynamic
+stuff bits but retains fixed bits in the FD checksum and XL data phase.
 
-| Format | Arbitration & trailer bitrate | Data-phase bitrate | Stuffing in data phase | Example payload & wire timing (`500 kbps` / `2 Mbps` / `10 Mbps`, `none` dynamic stuffing) |
-| --- | --- | --- | --- | --- |
-| **Classical CAN (`CBFF`/`CEFF`)** | `nominalBitrate` | `nominalBitrate` (no switch) | Dynamic (5-bit rule) | 8 B CBFF: `47 + 64 = 111` nominal bits = `222 us` |
-| **CAN FD (`FBFF`/`FEFF`, `BRS=1`)** | `nominalBitrate` | `fdDataBitrate` | Dynamic in ESI..Data; fixed (every 4 bits) in StuffCount+CRC | 64 B FBFF: `30` nominal bits (`60 us`) + `549` data bits (`274.5 us`) = `334.5 us` |
-| **CAN XL (`XL`)** | `nominalBitrate` | `xlDataBitrate` | Fixed only (every 10 bits) | 128 B XL: `32` nominal bits (`64 us`) + `1255` data bits (`125.5 us`) = `189.5 us` |
+The [bit stuffing showcase](../../../showcases/can/bitstuffing/doc/index.rst)
+measures from the application release at 1 ms to the first recorded
+reception. These intervals exclude the following intermission. For example,
+in `ClassicalNone` the first release is at 1 ms. The receiver accepts
+the frame at 1.214 ms, after the penultimate end-of-frame bit. At
+500 kbit/s the final bit takes 2 µs and the three-bit intermission takes
+6 µs. The next queued frame therefore starts at 1.222 ms and reaches the
+receiver at 1.436 ms. The interval between receptions is 222 µs.
+
+| Frame | Nominal / data rate | `none` | `exact` with `0xaa` | `exact` with `0x00` |
+|---|---|---:|---:|---:|
+| Classical base, 8 bytes | 500 / 500 kbit/s | 214 µs | 218 µs | 244 µs |
+| FD base, 64 bytes with bit rate switching | 500 kbit/s / 2 Mbit/s | 325 µs | 329 µs | 380 µs |
+| XL, 2,048 bytes | 500 kbit/s / 10 Mbit/s | 1,874 µs | 1,878 µs | 1,878 µs |
+
+For a different schedule check `sampleAlignedBrs` and the data sample
+point as well as both rates. For repeatable faults, choose the one-based
+frame numbers in `errorFrameSchedule`, `rxErrorFrameSchedule` or
+`overloadFrameSchedule`. The [PHY parameters](../../../src/rodas/physicallayer/wired/can/CanPhy.ned)
+also describe random faults, timing checks and transmitter delay compensation.
 
 ```mermaid
 stateDiagram-v2
@@ -386,8 +449,8 @@ stateDiagram-v2
     ARBITRATION --> IDLE: arbTimer with no remaining bids
     ARBITRATION --> DATA: resolveArbitration() picks winner(s)
     ARBITRATION --> ERROR_OVERLOAD: external CAN_SIG_ERROR_FRAME
-    DATA --> IFS: frameEndTimer with active peers > 0 (deliver DATA_FRAME, TX_ACKED)
-    DATA --> ERROR_OVERLOAD: frameEndTimer with 0 peers (ACK_ERROR)
+    DATA --> IFS: successful frame ends
+    DATA --> ERROR_OVERLOAD: active error flag after missing ACK
     DATA --> ERROR_OVERLOAD: errorAbortTimer (tied mismatch or injected TX bit error)
     DATA --> ERROR_OVERLOAD: active CAN_SIG_ERROR_FRAME from receiver
     DATA --> IDLE: last active winner sends CAN_SIG_WITHDRAW (broadcast BUS_IDLE)
@@ -415,11 +478,34 @@ flowchart LR
     A --> Q --> M1 --> P1 --> B --> M2 --> A2
 ```
 
-**Egress.** `CanApp` constructs a `Packet` with a `BytesChunk` payload (omitted for RTR frames or zero length) tagged with `CreationTimeTag`. In direct CAN mode it attaches `CanReq`, `DispatchProtocolReq(&can::protocol)`, and `InterfaceReq(interfaceId)` and sends on `socketOut` to `at`, which forwards to `li` and into `can[i].upperLayerIn`. When `useIsoTp` is true, `CanApp` instead attaches `IsoTpReq` and `DispatchProtocolReq(&isotp::protocol)`, so `at` routes the packet to `isotp`, which segments it into CAN frames tagged with `CanReq` and sends them down through `li` to `can[i]`.
+**Sending.** `CanApp` tags its payload with the creation time. Direct CAN
+traffic carries `CanReq`, a protocol request for CAN and the outgoing
+interface ID. A remote request carries no data. With `useIsoTp`, the
+application sends `IsoTpReq` to the transport layer. `IsoTp` then supplies
+a separate `CanReq` for each CAN frame.
 
-Inside `CanInterface`, the packet traverses optional `egressTC` and enters `queue` (`PacketQueue`). `PacketQueue` orders stored packets via `CanIdPacketComparator`, which reads `CanReq` (or `CanFrameHeader` if already encapsulated) and compares on-wire arbitration priority. When `queue` becomes non-empty, it calls `CanMac::handleCanPullPacketChanged`. If `CanMac` is `OPERATING`, not `busBusy`, not `CAN_BUS_OFF`, not `inSuspendTransmission`, and neither `BIDDING` nor `TRANSMITTING`, `tryStartArbitration` pulls the highest-priority packet from `txQueue`, calls `encapsulate` (which strips `CanReq`, validates payload length and the ISO 11898-1:2024 rule forbidding RTR on CAN FD/XL, prepends `CanFrameHeader`, and sets `PacketProtocolTag(&can::protocol)`), and sends a `CAN_SIG_ARB_BID` carrying a duplicate of `currentTxFrame` to `CanPhy`. If a packet is pushed directly into `CanMac::upperLayerIn` without a queue, `handleUpperPacket` accepts it into `currentTxFrame` when idle or drops it with `QUEUE_OVERFLOW` when busy.
+Packets enter the interface through the optional outgoing traffic
+conditioner and wait in the priority queue. When the bus is available,
+`tryStartArbitration` prepares a bid. With the default
+`reselectOnRetry = true`, it examines the head of the queue, encapsulates
+a copy and submits the bid. On a win it pulls the original packet. On
+a loss it can select a different packet next time. With reselection
+disabled, the MAC pulls the original before bidding and retains it in
+`currentTxFrame`.
 
-**Ingress.** When `CanBus` delivers `CAN_SIG_DATA_FRAME` through `CanPhy` to `CanMac`, `CanMac` records `onRxSuccess`, emits `packetReceivedFromLower`, and tests `CanAcceptanceFilter::accepts` against the `CanFrameHeader`. Rejected frames are deleted. Accepted frames have `CanFrameHeader` popped, receive `CanInd` (including `acked = true` and `rxBitrate` chosen from nominal, FD data, or XL data bitrate), `PacketProtocolTag(&can::protocol)`, `DispatchProtocolReq(&can::protocol)`, and `InterfaceInd(interfaceId)`, and leave via `sendUp` through optional `ingressTC` to `li`. `li` dispatches by `can::protocol` to `isotp` (when present and registered) or through `at` to every `CanApp` that called `registerProtocol(can::protocol, ...)`.
+A lost bid leaves the frame eligible to compete again. A transmission
+that fails after winning arbitration consumes the error retry budget.
+`oneShotMode = true` sets `retransmissionLimit` to zero, so that a failed
+transmission is discarded. The [one-shot comparison](../../../showcases/can/rtroneshot/doc/index.rst)
+shows why this setting leaves the lost-bid count unchanged.
+
+**Receiving.** The MAC reports `packetReceivedFromLower` before applying
+`CanAcceptanceFilter`. For an accepted frame, it removes `CanFrameHeader`,
+attaches `CanInd` and the interface and dispatch tags, and passes the
+payload up through the optional receive buffer and traffic conditioner.
+The `li` dispatcher routes the packet to the registered receiver. A direct
+CAN application gets a frame payload. An ISO-TP application gets a
+reassembled message.
 
 ### 4.2 MAC, PHY, and Bus
 
@@ -427,27 +513,39 @@ All traffic between `CanMac`, `CanPhy`, and `CanBus` travels as `CanSignal` mess
 
 | Signal type | Direction | Payload / key fields | Effect |
 | --- | --- | --- | --- |
-| `CAN_SIG_PORT_CONFIG` | `CanPhy` → `CanBus` | `nominalBitrate`, `hasRxFaultSchedule` | Opts a bus port into receiving `CAN_SIG_FRAME_START` notifications when `rxErrorFrameSchedule` is non-empty. |
-| `CAN_SIG_ARB_BID` | `CanMac` → `CanPhy` → `CanBus` | Encapsulated `Packet`; `CanPhy` adds bitrates, frame bits, duration and fault information | Enters arbitration on `CanBus` or is deferred if the bus is busy. |
+| `CAN_SIG_PORT_CONFIG` | `CanMac` via `CanPhy`, or `CanPhy` → `CanBus` | Controller capabilities, error state, restart request, PHY rates and timing options | Reports how this port may participate, including whether it needs local fault notifications. |
+| `CAN_SIG_ARB_BID` | `CanMac` → `CanPhy` → `CanBus` | Encapsulated `Packet`. `CanPhy` adds bitrates, frame bits, duration and fault information | Enters arbitration on `CanBus` or is deferred if the bus is busy. |
 | `CAN_SIG_ARB_WON` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate` | Moves `CanMac` to `TRANSMITTING`, sets `busBusy = true`, and emits `packetSentToLower`. |
 | `CAN_SIG_ARB_LOST` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate` | Records lost arbitration and keeps the frame for re-arbitration after IFS. |
 | `CAN_SIG_ARB_DEFERRED` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate` | Keeps the frame pending until the bus is idle. |
-| `CAN_SIG_FRAME_START` | `CanBus` → `CanPhy` | `frameFormat`, `canId`, `nominalBitrate` | Sent only to ports with `portHasRxFaultSchedule`; `CanPhy` increments `rxStartCount` and may send `CAN_SIG_RX_ERROR_IND` to `CanMac`. |
-| `CAN_SIG_RX_ERROR_IND` | `CanPhy` → `CanMac` | `errorType` (`CAN_ERR_BIT`) | `CanMac` runs `onRxError()`, sets `localRxErrorReported`, and transmits `CAN_SIG_ERROR_FRAME` with `activeErrorFlag = (errorState == CAN_ERROR_ACTIVE)`. |
-| `CAN_SIG_DATA_FRAME` | `CanBus` → `CanPhy` → `CanMac` | Encapsulated `Packet` and bitrates | Delivered to all error-free active receiver ports; `CanPhy` may also trigger an Overload burst on `CanBus`. |
-| `CAN_SIG_TX_ACKED` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate` | Deletes `currentTxFrame`, sets `IDLE`, runs `onTxSuccess()` (and arms 8-bit `suspendTimer` if Error Passive). |
+| `CAN_SIG_FRAME_START` | `CanBus` → `CanPhy` | `frameFormat`, `canId`, `nominalBitrate` | Sent only to ports with `portHasRxFaultSchedule`. `CanPhy` increments `rxStartCount` and may send `CAN_SIG_RX_ERROR_IND` to `CanMac`. |
+| `CAN_SIG_RX_ERROR_IND` | `CanPhy` or `CanBus` via `CanPhy` → `CanMac` | Error type and detector | The receiver accounts for a local error and signals it according to its mode and error state. |
+| `CAN_SIG_DATA_FRAME` | `CanBus` → `CanPhy` → `CanMac` | Encapsulated `Packet` and bitrates | Delivered to eligible, error-free receiver ports. `CanPhy` may also trigger an Overload burst on `CanBus`. |
+| `CAN_SIG_TX_ACKED` | `CanBus` → `CanPhy` → `CanMac` | Transmission result | Completes the send, updates the error counter and emits `canTransmissionConfirmed`. If suspension is required, the eight-bit wait starts after intermission. |
 | `CAN_SIG_ACK_ERROR` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate`, error flag state | Sent upon leaving an unacknowledged ACK slot. The transmitter applies the configured retry limit, suspend transmission and error-confinement rules. |
-| `CAN_SIG_ERROR_FRAME` | `CanMac` ↔ `CanPhy` ↔ `CanBus` | `errorType`, `activeErrorFlag`, `isErrorDetector` | Aborts ongoing frame on `CanBus` (unless passive flag from a receiver, which only suppresses that port's delivery); superposes active flags up to 12 dominant bits; triggers `onTxError(false)` on transmitters and `onRxError()` on non-detector receivers. |
-| `CAN_SIG_OVERLOAD_FRAME` | `CanPhy` → `CanBus` → `CanPhy` → `CanMac` | `activeErrorFlag`, `nominalBitrate` | Accepted by `CanBus` during `IFS` (up to 2 consecutive) or superposed during an overload flag; sets `busBusy = true` in `CanMac` without altering TEC/REC. |
-| `CAN_SIG_BUS_IDLE` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate` | Broadcast at end of IFS (or when last active winner withdraws); clears `busBusy` and triggers `tryStartArbitration()`. |
-| `CAN_SIG_WITHDRAW` | `CanMac` → `CanPhy` → `CanBus` | — | Marks `portActive[i] = false` on `CanBus`, removes any pending bid, and aborts `DATA` if the last active winner withdrew. Sent on `CAN_BUS_OFF`, stop, or crash. |
-| `CAN_SIG_REJOIN` | `CanMac` → `CanPhy` → `CanBus` | — | Marks `portActive[i] = true` on `CanBus` and arms `idleRecessiveTimer` if a Bus-Off port is present. Sent on operational start (`handleStartOperation`). |
+| `CAN_SIG_ERROR_FRAME` | `CanMac` ↔ `CanPhy` ↔ `CanBus` | Error type, detector and flag type | An active flag can abort the transfer. A passive receiver flag excludes that receiver from delivery. |
+| `CAN_SIG_OVERLOAD_FRAME` | `CanPhy` → `CanBus` → `CanPhy` → `CanMac` | `activeErrorFlag`, `nominalBitrate` | Accepted by `CanBus` during `IFS` (up to 2 consecutive) or overlaid on an existing overload flag. This sets `busBusy = true` in `CanMac` without altering TEC/REC. |
+| `CAN_SIG_BUS_IDLE` | `CanBus` → `CanPhy` → `CanMac` | `nominalBitrate` | Broadcast at end of IFS (or when last active winner withdraws). It clears `busBusy` and triggers `tryStartArbitration()`. |
+| `CAN_SIG_WITHDRAW` | `CanMac` → `CanPhy` → `CanBus` | Port | Stops participation on stop or crash. The bus drops pending bids from that port and aborts a frame if its last sender withdraws. |
+| `CAN_SIG_REJOIN` | `CanMac` → `CanPhy` → `CanBus` | Port | Restores participation on operational start, subject to the controller's current mode and error state. |
+| `CAN_SIG_BUS_BUSY` | `CanBus` → `CanPhy` → `CanMac` | Bus state | Prevents a new bid until the bus is idle. |
+| `CAN_SIG_RECESSIVE_SEQ` | `CanBus` → `CanPhy` → `CanMac` | `recessiveOccurrences`, `busBusy` | Reports one or more runs of eleven recessive bits for bus-off recovery. |
+| `CAN_SIG_DOMINANT_AFTER_FLAG` | `CanBus` → `CanPhy` → `CanMac` | Observation after an error flag | A participating receiver with error signalling enabled adds eight to REC. |
 
 ### 4.3 Protocol registration, PCAP capture, and signals
 
 `CanProtocol.cc` self-registers `inet::can::protocol` at static initialization. At `INITSTAGE_LINK_LAYER`, `CanMac` calls `registerService(can::protocol, gate(upperLayerInGateId), gate(upperLayerOutGateId))` so `li` knows which interface serves `can::protocol`. At `INITSTAGE_APPLICATION_LAYER`, each `CanApp` with `receiveEnabled` calls `registerProtocol` for either `isotp::protocol` or `can::protocol` on `socketOut`/`socketIn`.
 
-Every OMNeT++ `simsignal_t` declared in the CAN modules is strictly observational—no CAN module subscribes to another CAN module's signals to drive control flow. `CanNode`'s optional `PcapRecorder` subscribes to `packetSentToLower` and `packetReceivedFromLower` emitted by `CanMac` (while `CanFrameHeader` is still at the front of the packet) and converts records via `CanSocketCanPcapRecorderHelper`. Because `packetReceivedFromLower` is emitted before `CanAcceptanceFilter`, a PCAP trace captures every valid frame received from the bus even if the local filter drops it. All other signals (`packetSent`, `packetReceived`, `packetSentToUpper`, `packetDropped`, `canArbitrationLost`, `canErrorStateChanged`, `canTecChanged`, `canRecChanged`) feed `@statistic` declarations only.
+For packet captures, `PcapRecorder` listens to `packetSentToLower` at
+arbitration win and `packetReceivedFromLower` before local filtering.
+`CanSocketCanPcapRecorderHelper` converts those packets to SocketCAN
+records. A frame in the receiver's capture can be absent from the
+application's statistics if the acceptance filter rejected it.
+
+A successful transmission or internal loopback also emits
+`canTransmissionConfirmed`. `IsoTp` matches the packet tree ID to its
+pending frame. This tells the transport layer when to start a timeout
+or the minimum separation interval between two Consecutive Frames.
 
 ## 5. Services offered and used
 
@@ -466,37 +564,48 @@ Every OMNeT++ `simsignal_t` declared in the CAN modules is strictly observationa
 
 ## 6. Initialization
 
-The stages that matter for CAN are `INITSTAGE_LOCAL` (0), `INITSTAGE_NETWORK_INTERFACE_CONFIGURATION`, `INITSTAGE_LINK_LAYER`, `INITSTAGE_APPLICATION_LAYER`, and `INITSTAGE_LAST`. Modules that do not override `numInitStages()` (`CanPhy`, `CanBus`) run at stage 0 only.
+INET initializes each layer in stages. This makes the interface and its
+registered service available before the application sends traffic.
 
-| Stage | What happens in the CAN model |
-| --- | --- |
-| `LOCAL` | **`CanNode` / `InterfaceTable` / `NetworkInterface`:** creates gates and interface table references. **`CanApp`:** parses all NED parameters (`frameFormat`, `canId`, `rtr`, `brs`, `vcid`, `sdt`, `af`, `payloadLength`, `fillByte`, timing, `useIsoTp`, `interfaceName`) and allocates `sendTimer`. **`CanMac`:** reads `bitrate`, `oneShotMode`, parses `acceptanceFilter`, resolves `txQueue` from `upperLayerIn`, and allocates `suspendTimer` and `busOffRecoveryTimer`. **`CanPhy`:** reads bitrates, `stuffingMode`, `bitErrorRate`, `overloadBurstCount`, parses fault/overload schedules, allocates `overloadBurstTimer`, and if `rxErrorFrameSchedule` is non-empty sends `CAN_SIG_PORT_CONFIG` to `CanBus`. **`CanBus`:** reads `arbitrationWindow` and `nominalBitrate`, sizes `portActive` (all `true`) and `portHasRxFaultSchedule` (all `false`), and allocates its five phase timers. |
-| `NETWORK_INTERFACE_CONFIGURATION` | **`CanInterface` (`NetworkInterface`):** registers itself in `InterfaceTable`. **`CanMac` (`MacProtocolBase`):** calls `configureNetworkInterface()`, setting `datarate = bitrate`, `mtu = 2048`, `broadcast = true`, `multicast = true`, `pointToPoint = false`. |
-| `LINK_LAYER` | **`CanMac`:** calls `registerService(can::protocol, upperLayerIn, upperLayerOut)`; `OperationalMixin` sets initial operational state (`isInitializeStage`) and invokes `handleStartOperation(nullptr)` when the node is `UP`, sending `CAN_SIG_REJOIN` and calling `tryStartArbitration()`. |
-| `APPLICATION_LAYER` | **`CanApp`:** resolves `interfaceId` by `interfaceName` from `IInterfaceTable`, registers `isotp::protocol` or `can::protocol` if `receiveEnabled`, and `OperationalMixin` invokes `handleStartOperation(nullptr)` to schedule `sendTimer` when `sendCount != 0`. |
-| `LAST` | **`NetworkInterface`:** completes final interface initialization. |
+| Stage | What to check |
+|---|---|
+| `INITSTAGE_LOCAL` | `CanApp` creates its send timer. `CanMac` locates its queue and creates its suspension and receive-drain timers. `CanPhy` configures faults and timing. `CanBus` prepares per-port state and timers. |
+| `INITSTAGE_NETWORK_INTERFACE_CONFIGURATION` | The interface registers with the node. The MAC sets the data rate, a 2,048-byte maximum transmission unit and the broadcast and multicast flags. |
+| `INITSTAGE_LINK_LAYER` | The MAC registers the CAN service and reports the port configuration. An operational controller attached to the bus requests to join. |
+| `INITSTAGE_APPLICATION_LAYER` | `CanApp` looks up the interface, registers its receive protocol if needed and schedules traffic when enabled. |
 
-Two ordering properties matter. First, `CanPhy` sends `CAN_SIG_PORT_CONFIG` at `INITSTAGE_LOCAL`, which is queued in the OMNeT++ FES and processed by `CanBus::handleMessage` at `t = 0` after `CanBus::initialize()` has already sized `portHasRxFaultSchedule`. Second, `CanMac::registerService` runs at `INITSTAGE_LINK_LAYER` before `CanApp` resolves `interfaceId` and starts sending at `INITSTAGE_APPLICATION_LAYER`.
+The PHY can send a port configuration during initialization for a local
+fault schedule or a timing check. OMNeT++ queues that message for
+simulation time zero. By the time the bus processes it, its per-port
+arrays have been initialized.
 
 ## 7. Lifecycle operations
 
-`LifecycleController` drives `ModuleStartOperation`, `ModuleStopOperation`, and `ModuleCrashOperation` across `ILifecycle` modules.
+A start, stop or crash is a node operation. A bus-off transition is an
+error state of a running controller. The difference matters when
+diagnosing why a controller has fallen silent.
 
-| Part | Stage | Start | Stop | Crash |
-| --- | --- | --- | --- | --- |
-| `CanInterface` (`NetworkInterface`) | `LINK_LAYER` | sets state `UP`, carrier on | sets state `DOWN`, carrier off | same as stop |
-| `CanMac` | `LINK_LAYER` | resets `busBusy = false`, `txState = IDLE`, `inSuspendTransmission = false`; sends `CAN_SIG_REJOIN` if `errorState != CAN_BUS_OFF`; calls `tryStartArbitration()` | cancels `suspendTimer` and `busOffRecoveryTimer`, clears `inSuspendTransmission`, sends `CAN_SIG_WITHDRAW`, deletes `currentTxFrame`, resets `txState = IDLE` and `busBusy = false` | same as stop |
-| `CanApp` | `APPLICATION_LAYER` | schedules `sendTimer` at `max(simTime(), startTime)` if `sendCount != 0` and within `stopTime` | cancels `sendTimer` | cancels `sendTimer` |
-| `CanPhy` | — | none (no `ILifecycle`) | none | none |
-| `CanBus` | — | none (no `ILifecycle`); reacts to `CAN_SIG_REJOIN` by setting `portActive[i] = true` | none; reacts to `CAN_SIG_WITHDRAW` by setting `portActive[i] = false`, deleting pending bid, and aborting `DATA` if last winner withdrew | same as stop |
-| `PacketQueue` | — | none | retains queued packets unless externally cleared | retains queued packets |
-| `PcapRecorder` | — | none | none | none |
+| Module | Start | Stop or crash |
+|---|---|---|
+| `CanInterface` | Brings the network interface up. | Brings the interface down. |
+| `CanMac` | Sends `CAN_SIG_REJOIN` and the port configuration. If already bus-off, requests recovery and starts the count again. | Cancels `suspendTimer` and `rxDrainTimer`, clears receive and attempt state, withdraws the port and discards the current transmit frame. |
+| `CanApp` | Schedules a release on the local clock if the send count and time window permit it, including any release jitter. | Cancels the send timer and pending remote replies. |
+| `CanPhy` and `CanBus` | Process the MAC's port messages. | The bus removes the withdrawn port from contention and acknowledgements. Neither module directly implements `ILifecycle`. |
+
+The transmit queue is separate from the MAC's current frame. The MAC
+does not flush the queue when it discards that frame.
 
 ## 8. Core flows
 
 ### 8.1 Contended CSMA/CR arbitration and delivery
 
-Suppose Node A wants to send a Classical Base frame with ID `0x100` at the same instant Node B bids with ID `0x200` on a `500 kbps` bus. Both `CAN_SIG_ARB_BID` messages arrive within `arbitrationWindow`. When `arbTimer` fires, `CanBus::resolveArbitration` compares their arbitration bit sequences MSB-first (`0x100` wins over `0x200`). Node B immediately receives `CAN_SIG_ARB_LOST` and enters `WAITING_BUS_IDLE` (keeping its frame in `currentTxFrame`). Node A receives `CAN_SIG_ARB_WON` and occupies the bus for `frameDuration - ifsDuration - arbitrationWindow`. At `frameEndTimer`, `CanBus` delivers `CAN_SIG_DATA_FRAME` to Node B and `CAN_SIG_TX_ACKED` to Node A, waits 3 nominal bit times (`6 us`) for IFS, and broadcasts `CAN_SIG_BUS_IDLE`, prompting Node B to automatically re-bid ID `0x200`.
+Nodes A and B have Classical base frames ready at the same time. Both
+bids enter `arbitrationWindow`. The first differing identifier bit is
+dominant for A (`0x100`) and recessive for B (`0x200`), so A wins.
+B waits for the bus to become idle and can receive A's frame in the
+meantime. After the three-bit intermission (6 µs at 500 kbit/s), B can
+bid again. With default reselection, it competes with the highest
+priority packet then in its queue.
 
 ```mermaid
 sequenceDiagram
@@ -529,14 +638,35 @@ sequenceDiagram
     PhyB->>MacB: CAN_SIG_BUS_IDLE -> tryStartArbitration() retries ID 0x200
 ```
 
-If two co-winners have identical arbitration keys (same format, ID, and RTR), `CanBus` builds both full stuffed bitstreams via `CanBitTiming::buildFrameBitstream`. If their bitstreams are identical, both succeed as co-winners; if they differ at bit index `diffIdx`, `CanBus` schedules `errorAbortTimer` at the exact bit offset of `diffIdx` (minus `arbitrationWindow`) and flags the recessive-sending co-winners as error detectors.
+If two bids tie in arbitration, `CanBus` compares the encoded frames.
+Matching frames can proceed together, subject to acknowledgement from
+an eligible receiver. For differing frames the bus calculates when the
+first differing bit reaches the wire and schedules the error at that
+offset. The senders transmitting a recessive bit detect the mismatch.
 
 ### 8.2 Error detection, error confinement, and Bus-Off recovery
 
-Consider two contrasting error confinement scenarios on a `500 kbps` bus:
+**Repeated active errors.** A scheduled receive fault makes the PHY report
+`CAN_SIG_RX_ERROR_IND`. The receiving MAC updates REC and, if error active,
+signals the error with a dominant flag. This aborts the transmission.
+Overlapping error flags can extend the dominant interval from six to
+twelve bits. The delimiter adds another eight bits.
 
-- **Active receiver fault leading to Bus-Off.** A receiver configured with `rxErrorFrameSchedule` receives `CAN_SIG_FRAME_START`, reports `CAN_SIG_RX_ERROR_IND` to its `CanMac`, increments `REC` by 1, and transmits an Active Error Flag (`activeErrorFlag = true`). `CanBus` aborts `DATA` into `ERROR_OVERLOAD` (6 dominant bits + 8 recessive delimiter bits = 14 nominal bit times; a second active flag during the dominant phase extends the dominant portion up to 12 bits, for 20 bits total). The transmitter increments `TEC` by 8 on each aborted attempt (`TEC = 8, 16, ...`). At `TEC = 128`, it enters `CAN_ERROR_PASSIVE` (and thereafter waits an 8-bit `suspendTimer` starting at `CAN_SIG_BUS_IDLE` after every successful transmission). Once `TEC > 255` (at `TEC = 264`), it enters `CAN_BUS_OFF`, notifies `CanBus` via `CAN_SIG_PORT_CONFIG`, drops `currentTxFrame`, and counts 128 occurrences of 11 consecutive recessive bits delivered by `CanBus` via `CAN_SIG_RECESSIVE_SEQ`. When the count reaches 128, `CanMac` resets `TEC = 0`, `REC = 0`, and `errorState = CAN_ERROR_ACTIVE`, sends `CAN_SIG_PORT_CONFIG`, and resumes bidding.
-- **Lone transmitter ACK error (ISO 11898-1:2024 Clause 8.1.4.2 c), Exception 1).** If a node transmits when no eligible ACK receiver is on the bus (`countEligibleAckReceivers() == 0`), `CanBus` sends `CAN_SIG_ACK_ERROR` at the ACK slot. Each attempt adds 8 to `TEC` until `TEC = 128`, where the node enters `CAN_ERROR_PASSIVE`. Thereafter `CanMac::onTxError(true, CAN_ERR_ACK, false)` skips incrementing `TEC`, so a lone node remains `CAN_ERROR_PASSIVE` rather than going `CAN_BUS_OFF`.
+For a series of failures that each add eight to TEC, starting at zero,
+the sender reaches 128 after 16 and **256 after 32**. At 128 it becomes
+error passive. At 256 it goes bus-off, drops the current frame and
+reports the state to the bus. With the default `automaticBusOffRestart`,
+the controller requests recovery immediately. It counts 128 sequences
+of eleven consecutive recessive bits, clears TEC and REC, then resumes
+normal operation when the bus permits it. The
+[error confinement showcase](../../../showcases/can/errorconfinement/doc/index.rst)
+uses injected transmit errors to cross the same thresholds.
+
+**No acknowledgement.** A lone transmitter has no eligible receiver to
+acknowledge a frame. Once it becomes error passive, an acknowledgement
+error leaves TEC unchanged if the sender sees no dominant bit during its
+passive error flag. This exception explains why repeated missing
+acknowledgements alone can leave a node at TEC 128.
 
 ```mermaid
 sequenceDiagram
@@ -555,28 +685,40 @@ sequenceDiagram
     Note over Bus: Abort DATA -> ERROR_OVERLOAD (6 dom + 8 del bits)
     Bus->>PhyTx: CAN_SIG_ERROR_FRAME (isErrorDetector = false)
     Bus->>PhyRx: CAN_SIG_ERROR_FRAME (isErrorDetector = true)
-    PhyTx->>MacTx: CAN_SIG_ERROR_FRAME -> onTxError(false) (TEC += 8)
+    PhyTx->>MacTx: CAN_SIG_ERROR_FRAME -> onTxError (TEC += 8)
     PhyRx->>MacRx: CAN_SIG_ERROR_FRAME (clears localRxErrorReported, no double REC)
     alt TEC > 255 (CAN_BUS_OFF)
         MacTx->>PhyTx: CAN_SIG_PORT_CONFIG (errorState = CAN_BUS_OFF)
         PhyTx->>Bus: CAN_SIG_PORT_CONFIG (portErrorState[tx] = CAN_BUS_OFF)
         Note over MacTx: Drop currentTxFrame, count 128 x 11 recessive bits
-        Bus->>PhyTx: CAN_SIG_RECESSIVE_SEQ (x128)
+        Bus->>PhyTx: CAN_SIG_RECESSIVE_SEQ (128 sequences in total)
         PhyTx->>MacTx: CAN_SIG_RECESSIVE_SEQ -> TEC=0, REC=0, ERROR_ACTIVE
         MacTx->>PhyTx: CAN_SIG_PORT_CONFIG (errorState = CAN_ERROR_ACTIVE)
         PhyTx->>Bus: CAN_SIG_PORT_CONFIG
     end
 ```
 
-When a receiver is already in `CAN_ERROR_PASSIVE`, its `CAN_SIG_ERROR_FRAME` carries `activeErrorFlag = false`. `CanBus` does not abort the ongoing `DATA` phase for a receiver's passive error flag; it adds the port to `erroredRxPorts` so only that receiver misses the frame while other active peers still receive and acknowledge it.
+When a receiver is error passive, it sends `activeErrorFlag = false`.
+The bus adds that port to `erroredRxPorts` and continues the data
+phase. Other eligible receivers can still accept and acknowledge the frame.
 
 ### 8.3 Remote frame auto-reply and optional ISO-TP path
 
-When `CanApp` has `receiveEnabled = true` (the default) and `autoReplyRtr = true`, receiving a packet whose `CanInd` tag has `rtr == true` and `canId == this->canId` causes `CanApp::handleMessageWhenUp` to immediately invoke `sendCanFrame(true, false)` and transmit a matching Data frame with `rtr = false`. When `CanNode.isotp.typename` is configured (for example `"IsoTp"`) and `CanApp.useIsoTp` is true, `CanApp` registers and dispatches on `isotp::protocol` instead of `can::protocol`, while `CanMac` and `CanInterface` remain unchanged.
+With `receiveEnabled` and `autoReplyRtr` enabled, `CanApp` answers a
+Classical remote request matching its `canId`. The data frame uses
+the requested format and length. A positive `rtrReplyDelay` defers
+the response. Otherwise the application submits it immediately.
+
+To send a diagnostic message, set the node's `isotp.typename` to
+`"IsoTp"` and enable `useIsoTp` on the application. This changes the
+application's dispatch protocol to ISO-TP. The MAC still sends and
+receives ordinary CAN frames. Compare the
+[polling](../../../showcases/can/rtroneshot/doc/index.rst) and
+[diagnostic](../../../showcases/can/isotp/doc/index.rst) captures.
 
 ## 9. Points to check
 
-The current implementation carries the following bounded limitations:
+Keep the following limits in mind when interpreting a trace.
 
 1. **Unused `CanErrorInd` tag.** `CanTag.msg` defines `CanErrorInd`, but `CanMac` currently exposes controller error state and counters through `canErrorStateChanged`, `canTecChanged`, and `canRecChanged` signals rather than attaching `CanErrorInd` to packets.
 2. **No `ILifecycle` on `CanPhy` or `CanBus`.** Both extend `SimpleModule` directly. Bus withdrawal/rejoin is driven by `CanMac`, so `CanPhy::overloadBurstTimer` is not cancelled if a node stops or crashes mid-burst.

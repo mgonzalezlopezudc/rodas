@@ -47,11 +47,14 @@ struct RelativePosition
 }
 
 //
-// ETSI TS 103 831 Release 2 Decentralized Environmental Notification Message (DENM) PDU chunk.
+// A Decentralized Environmental Notification Message (DENM) describes a traffic
+// event. Use `actionId` to follow the same event across repetitions, updates
+// and cancellation. `detectionTime` marks when the event was detected.
+// `referenceTime` identifies the version of the report.
 //
-// Wraps a UPER-serializable `inet::its::Denm` payload for ~DenmService over
-// BTP-B (port 2002) and exposes read-only descriptor fields reflecting the
-// encoded DENM values.
+// The read-only fields expose the contents of `inet::its::Denm`. ~DenmService
+// sends the encoded message on BTP-B port 2002 using unaligned Packed Encoding
+// Rules (UPER), per ETSI TS 103 831 Release 2.
 //
 // @see ~DenmService, ~DenmEventSource, ~DenmActionId, ~ReferencePosition, ~RelativePosition
 //

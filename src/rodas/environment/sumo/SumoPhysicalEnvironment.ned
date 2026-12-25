@@ -7,23 +7,23 @@ package rodas.environment.sumo;
 import inet.environment.common.PhysicalEnvironment;
 
 //
-// Extends ~PhysicalEnvironment with dynamic vehicle obstacles from the active SUMO snapshot.
+// Makes moving vehicles available to radio propagation models as obstacles. A
+// vehicle can obstruct a path even when it carries no radio and the simulation
+// runs without a graphical display.
 //
-// Exposes each live vehicle from ~SumoScenarioManager alongside any static XML
-// environment objects so radio obstacle loss and line-of-sight models account
-// for moving traffic without requiring a GUI. Each passenger car is represented
-// by an aluminium lower body cuboid (4.5 m x 1.82 m x 0.90 m) and a glass upper
-// cabin cuboid (2.85 m x 1.55 m x 0.62 m) aligned to the vehicle's front-bumper
-// position and heading. The vehicle list is refreshed whenever the snapshot time
-// advances, and `objectCache` must remain unset because these objects move.
+// At each new snapshot from ~SumoScenarioManager, the module updates the
+// vehicles alongside any fixed objects in ~PhysicalEnvironment. Leave
+// `objectCache` unset because the vehicles move.
 //
-// `vehicleGeometry` may provide `<vehicle>` elements keyed by SUMO `type`.
-// Each element specifies `bodyLength`, `bodyWidth`, `bodyHeight`, `bodyOffset`,
-// `cabinLength`, `cabinWidth`, `cabinHeight`, and `cabinOffset`, in metres.
-// Offsets are signed longitudinal distances from the front bumper; the cabin
-// sits on top of the body. The body uses aluminium and the cabin glass. Types
-// without an entry retain the default passenger-car geometry. These configured
-// shapes are approximations, not dimensions read from SUMO.
+// The default car consists of an aluminium body (4.5 m by 1.82 m by 0.90 m) and
+// a glass cabin on top (2.85 m by 1.55 m by 0.62 m). Both boxes follow the
+// front bumper and heading. These dimensions are model assumptions.
+//
+// To change the shape, give `vehicleGeometry` a vehicle entry keyed by SUMO
+// `type`. Specify `bodyLength`, `bodyWidth`, `bodyHeight`, `bodyOffset`,
+// `cabinLength`, `cabinWidth`, `cabinHeight` and `cabinOffset` in metres. The
+// offsets measure signed longitudinal distances from the front bumper. Unlisted
+// types retain the default shape.
 //
 // @see ~PhysicalEnvironment, ~SumoScenarioManager
 //

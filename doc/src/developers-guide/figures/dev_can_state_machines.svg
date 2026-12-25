@@ -1,78 +1,177 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="790" viewBox="0 0 1140 790">
-  <defs>
-    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
-    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
-  </defs>
-  <rect x="0" y="0" width="1140" height="790" fill="#ffffff"/>
-  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
-  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Coupled CAN C++ State Machines: CanMac::MacTxState ↔ CanBus::BusPhase</text>
-  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">How frame-phase discrete events coordinate CSMA/CR arbitration, data transfer, error recovery, and Bus-Off withdrawal</text>
-
-  <!-- Section A: Per-ECU CanMac::MacTxState -->
-  <rect x="16" y="94" width="1108" height="330" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" filter="url(#shadow)"/>
-  <rect x="32" y="108" width="884" height="38" rx="19.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="474.0" y="133.3" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">A. Per-ECU State Machine: CanMac::MacTxState (plus TEC / REC Fault Confinement)</text>
-  <image x="1008" y="102" width="92" height="64" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
-  <rect x="32" y="176" width="192" height="114" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
-  <text x="128" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#334155">IDLE</text>
-  <text x="128.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="128.0" dy="0">No frame pending</tspan><tspan x="128.0" dy="24">(waiting on queue)</tspan></text>
-  <rect x="306" y="176" width="196" height="114" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="404" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b45309">ARBITRATING</text>
-  <text x="404.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="404.0" dy="0">Sent ARB_BID</tspan><tspan x="404.0" dy="24">Awaiting verdict</tspan></text>
-  <rect x="604" y="176" width="202" height="114" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
-  <text x="705" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#15803d">TRANSMITTING</text>
-  <text x="705.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="705.0" dy="0">Won arbitration!</tspan><tspan x="705.0" dy="24">DATA in flight</tspan></text>
-  <rect x="906" y="176" width="202" height="114" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
-  <text x="1007" y="212" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b91c1c">BUS_OFF</text>
-  <text x="1007.0" y="244" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="1007.0" dy="0">TEC &gt; 255</tspan><tspan x="1007.0" dy="24">128×11 rec → REJOIN</tspan></text>
-  <line x1="226" y1="233" x2="302" y2="233" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr-amber)"/>
-  <text x="263" y="221" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">TX pull</text>
-  <line x1="504" y1="233" x2="600" y2="233" stroke="#22c55e" stroke-width="2.4" marker-end="url(#arr-green)"/>
-  <text x="551" y="221" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">ARB_WON</text>
-  <line x1="808" y1="233" x2="902" y2="233" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
-  <text x="854" y="221" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b91c1c">TEC &gt; 255</text>
-  <path d="M 494 290 L 494 338 L 106 338 L 106 294" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
-  <rect x="121" y="324" width="358" height="26" rx="13" fill="#f8fafc"/>
-  <text x="300" y="343" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">ARB_LOST → re-queue &amp; retry after IFS</text>
-  <path d="M 705 290 L 705 392 L 62 392 L 62 294" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
-  <rect x="210" y="378" width="349" height="26" rx="13" fill="#f8fafc"/>
-  <text x="384" y="397" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">TX_DONE / oneShot drop (TEC −= 1)</text>
-
-  <!-- Section B: Shared Wire Coordinator CanBus::BusPhase -->
-  <rect x="16" y="442" width="1108" height="332" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6" filter="url(#shadow)"/>
-  <rect x="32" y="456" width="911" height="38" rx="19.0" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="487.5" y="481.3" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b91c1c">B. Shared Wire Coordinator: CanBus::BusPhase (Deterministic Wired-AND Resolution)</text>
-  <rect x="32" y="514" width="174" height="114" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
-  <text x="119" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">BUS_IDLE</text>
-  <text x="119.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="119.0" dy="0">Bus recessive</tspan><tspan x="119.0" dy="24">Next BID starts</tspan></text>
-  <rect x="238" y="514" width="188" height="114" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="332" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b45309">ARBITRATION</text>
-  <text x="332.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="332.0" dy="0">Collects ARB_BIDs</tspan><tspan x="332.0" dy="24">Lowest ID wins</tspan></text>
-  <rect x="458" y="514" width="198" height="114" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="557" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">TRANSMITTING</text>
-  <text x="557.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="557.0" dy="0">Broadcasts DATA</tspan><tspan x="557.0" dy="24">Checks RX faults</tspan></text>
-  <rect x="716" y="514" width="182" height="114" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
-  <text x="807" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b91c1c">ERROR / OVLD</text>
-  <text x="807.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="807.0" dy="0">Active / Passive</tspan><tspan x="807.0" dy="24">Error delimiter</tspan></text>
-  <rect x="930" y="514" width="178" height="114" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
-  <text x="1019" y="550" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#15803d">IFS (3 bits)</text>
-  <text x="1019.0" y="582" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="1019.0" dy="0">Interframe space</tspan><tspan x="1019.0" dy="24">→ BUS_IDLE</tspan></text>
-  <line x1="208" y1="571" x2="234" y2="571" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr-amber)"/>
-  <line x1="428" y1="571" x2="454" y2="571" stroke="#3b82f6" stroke-width="2.4" marker-end="url(#arr-blue)"/>
-  <line x1="658" y1="571" x2="712" y2="571" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
-  <text x="686" y="559" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b91c1c">Fault</text>
-  <line x1="900" y1="571" x2="926" y2="571" stroke="#22c55e" stroke-width="2.4" marker-end="url(#arr-green)"/>
-  <path d="M 557 628 L 557 676 L 986 676 L 986 632" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
-  <rect x="615" y="662" width="314" height="26" rx="13" fill="#ffffff"/>
-  <text x="772" y="681" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">Valid ACK + EOF (no error) → IFS</text>
-  <path d="M 1054 628 L 1054 732 L 119 732 L 119 632" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
-  <rect x="245" y="718" width="682" height="26" rx="13" fill="#ffffff"/>
-  <text x="586" y="737" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#334155">IFS expires → BUS_IDLE (pending ECUs immediately re-bid on next SOF!)</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: can_state_machines Pages: 1 -->
+<svg width="676pt" height="475pt"
+ viewBox="0.00 0.00 676.00 475.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 470.75)">
+<title>can_state_machines</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-470.75 672.36,-470.75 672.36,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_mac</title>
+<path fill="none" stroke="#3b82f6" stroke-dasharray="5,2" d="M20,-102.5C20,-102.5 305,-102.5 305,-102.5 311,-102.5 317,-108.5 317,-114.5 317,-114.5 317,-446.75 317,-446.75 317,-452.75 311,-458.75 305,-458.75 305,-458.75 20,-458.75 20,-458.75 14,-458.75 8,-452.75 8,-446.75 8,-446.75 8,-114.5 8,-114.5 8,-108.5 14,-102.5 20,-102.5"/>
+<text xml:space="preserve" text-anchor="middle" x="162.5" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00">CanMac::MacTxState</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_bus</title>
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M337,-8C337,-8 589,-8 589,-8 595,-8 601,-14 601,-20 601,-20 601,-446.75 601,-446.75 601,-452.75 595,-458.75 589,-458.75 589,-458.75 337,-458.75 337,-458.75 331,-458.75 325,-452.75 325,-446.75 325,-446.75 325,-20 325,-20 325,-14 331,-8 337,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="463" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00">CanBus::BusPhase</text>
+</g>
+<!-- m_idle -->
+<g id="node1" class="node">
+<title>m_idle</title>
+<ellipse fill="#dcfce7" stroke="#16a34a" cx="150" cy="-412" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="150" y="-408.88" font-family="Helvetica,sans-Serif" font-size="10.00">IDLE</text>
+</g>
+<!-- m_bid -->
+<g id="node2" class="node">
+<title>m_bid</title>
+<ellipse fill="#eff6ff" stroke="#3b82f6" cx="71" cy="-317.5" rx="35.95" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="71" y="-314.38" font-family="Helvetica,sans-Serif" font-size="10.00">BIDDING</text>
+</g>
+<!-- m_idle&#45;&gt;m_bid -->
+<g id="edge1" class="edge">
+<title>m_idle&#45;&gt;m_bid</title>
+<path fill="none" stroke="#334155" d="M124,-406.69C106.19,-402.25 83.77,-393.4 72.25,-376 66.72,-367.65 65.34,-357.03 65.69,-347.19"/>
+<polygon fill="#334155" stroke="#334155" points="69.17,-347.58 66.68,-337.28 62.2,-346.89 69.17,-347.58"/>
+<text xml:space="preserve" text-anchor="middle" x="108.62" y="-367.45" font-family="Helvetica,sans-Serif" font-size="9.00">pull/peek queue</text>
+<text xml:space="preserve" text-anchor="middle" x="108.62" y="-356.2" font-family="Helvetica,sans-Serif" font-size="9.00">send ARB_BID</text>
+</g>
+<!-- m_tx -->
+<g id="node3" class="node">
+<title>m_tx</title>
+<ellipse fill="#fef9c3" stroke="#ca8a04" cx="233" cy="-223" rx="55.68" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-219.88" font-family="Helvetica,sans-Serif" font-size="10.00">TRANSMITTING</text>
+</g>
+<!-- m_bid&#45;&gt;m_tx -->
+<g id="edge2" class="edge">
+<title>m_bid&#45;&gt;m_tx</title>
+<path fill="none" stroke="#334155" d="M75.52,-299.2C79.77,-286.29 87.4,-269.2 100,-259 103.27,-256.35 143.24,-246.02 178.52,-237.25"/>
+<polygon fill="#334155" stroke="#334155" points="178.93,-240.76 187.8,-234.96 177.25,-233.96 178.93,-240.76"/>
+<text xml:space="preserve" text-anchor="middle" x="122.5" y="-267.32" font-family="Helvetica,sans-Serif" font-size="9.00">ARB_WON</text>
+</g>
+<!-- m_wait -->
+<g id="node4" class="node">
+<title>m_wait</title>
+<ellipse fill="#ffedd5" stroke="#ea580c" cx="233" cy="-128.5" rx="68.07" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-125.38" font-family="Helvetica,sans-Serif" font-size="10.00">WAITING_BUS_IDLE</text>
+</g>
+<!-- m_bid&#45;&gt;m_wait -->
+<g id="edge3" class="edge">
+<title>m_bid&#45;&gt;m_wait</title>
+<path fill="none" stroke="#334155" d="M59.42,-300.33C44.48,-277.3 22.67,-234.57 42.75,-205 68.81,-166.63 117.75,-147.76 159.47,-138.48"/>
+<polygon fill="#334155" stroke="#334155" points="160.17,-141.91 169.26,-136.46 158.76,-135.05 160.17,-141.91"/>
+<text xml:space="preserve" text-anchor="middle" x="105.38" y="-220.07" font-family="Helvetica,sans-Serif" font-size="9.00">ARB_LOST / ARB_DEFERRED</text>
+</g>
+<!-- m_tx&#45;&gt;m_idle -->
+<g id="edge4" class="edge">
+<title>m_tx&#45;&gt;m_idle</title>
+<path fill="none" stroke="#334155" d="M212.73,-239.95C196.65,-253.84 175.09,-275.48 164,-299.5 151.81,-325.89 149.07,-359.34 148.9,-382.69"/>
+<polygon fill="#334155" stroke="#334155" points="145.4,-382.41 149,-392.37 152.4,-382.34 145.4,-382.41"/>
+<text xml:space="preserve" text-anchor="middle" x="212" y="-320.2" font-family="Helvetica,sans-Serif" font-size="9.00">TX_ACKED / BUS_OFF</text>
+<text xml:space="preserve" text-anchor="middle" x="212" y="-308.95" font-family="Helvetica,sans-Serif" font-size="9.00">or retry limit</text>
+</g>
+<!-- m_tx&#45;&gt;m_wait -->
+<g id="edge5" class="edge">
+<title>m_tx&#45;&gt;m_wait</title>
+<path fill="none" stroke="#334155" d="M233,-204.6C233,-191.55 233,-173.4 233,-158.21"/>
+<polygon fill="#334155" stroke="#334155" points="236.5,-158.33 233,-148.33 229.5,-158.33 236.5,-158.33"/>
+<text xml:space="preserve" text-anchor="middle" x="261.5" y="-178.45" font-family="Helvetica,sans-Serif" font-size="9.00">ACK/TX error</text>
+<text xml:space="preserve" text-anchor="middle" x="261.5" y="-167.2" font-family="Helvetica,sans-Serif" font-size="9.00">(retry)</text>
+</g>
+<!-- m_wait&#45;&gt;m_idle -->
+<g id="edge6" class="edge">
+<title>m_wait&#45;&gt;m_idle</title>
+<path fill="none" stroke="#334155" d="M270.75,-143.82C279.74,-149 288.36,-155.79 294,-164.5 312.49,-193.09 312.32,-210.11 298,-241 292.8,-252.23 283.13,-248.4 276.75,-259 258.8,-288.82 279.43,-306.63 260,-335.5 240.99,-363.75 207.54,-384.45 182.5,-396.96"/>
+<polygon fill="#334155" stroke="#334155" points="181.23,-393.69 173.72,-401.16 184.25,-400 181.23,-393.69"/>
+<text xml:space="preserve" text-anchor="middle" x="298.88" y="-267.32" font-family="Helvetica,sans-Serif" font-size="9.00">BUS_IDLE</text>
+</g>
+<!-- b_idle -->
+<g id="node5" class="node">
+<title>b_idle</title>
+<ellipse fill="#dcfce7" stroke="#16a34a" cx="456" cy="-412" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="456" y="-408.88" font-family="Helvetica,sans-Serif" font-size="10.00">IDLE</text>
+</g>
+<!-- b_arb -->
+<g id="node6" class="node">
+<title>b_arb</title>
+<ellipse fill="#eff6ff" stroke="#3b82f6" cx="416" cy="-317.5" rx="50.17" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="416" y="-314.38" font-family="Helvetica,sans-Serif" font-size="10.00">ARBITRATION</text>
+</g>
+<!-- b_idle&#45;&gt;b_arb -->
+<g id="edge7" class="edge">
+<title>b_idle&#45;&gt;b_arb</title>
+<path fill="none" stroke="#334155" d="M442.19,-396.3C437.3,-390.38 432.16,-383.25 428.75,-376 424.53,-367.02 421.67,-356.59 419.76,-347.1"/>
+<polygon fill="#334155" stroke="#334155" points="423.21,-346.5 418.06,-337.24 416.31,-347.69 423.21,-346.5"/>
+<text xml:space="preserve" text-anchor="middle" x="458.38" y="-361.82" font-family="Helvetica,sans-Serif" font-size="9.00">first ARB_BID</text>
+</g>
+<!-- b_data -->
+<g id="node7" class="node">
+<title>b_data</title>
+<ellipse fill="#fef9c3" stroke="#ca8a04" cx="408" cy="-223" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="408" y="-219.88" font-family="Helvetica,sans-Serif" font-size="10.00">DATA</text>
+</g>
+<!-- b_arb&#45;&gt;b_data -->
+<g id="edge8" class="edge">
+<title>b_arb&#45;&gt;b_data</title>
+<path fill="none" stroke="#334155" d="M412.05,-299.14C410.94,-293.54 409.87,-287.28 409.25,-281.5 408.26,-272.18 407.82,-261.96 407.67,-252.76"/>
+<polygon fill="#334155" stroke="#334155" points="411.18,-252.91 407.62,-242.92 404.18,-252.94 411.18,-252.91"/>
+<text xml:space="preserve" text-anchor="middle" x="448.62" y="-272.95" font-family="Helvetica,sans-Serif" font-size="9.00">arbTimer expires</text>
+<text xml:space="preserve" text-anchor="middle" x="448.62" y="-261.7" font-family="Helvetica,sans-Serif" font-size="9.00">(winner selected)</text>
+</g>
+<!-- b_err -->
+<g id="node8" class="node">
+<title>b_err</title>
+<ellipse fill="#fee2e2" stroke="#dc2626" cx="400" cy="-128.5" rx="66.69" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="400" y="-125.38" font-family="Helvetica,sans-Serif" font-size="10.00">ERROR_OVERLOAD</text>
+</g>
+<!-- b_data&#45;&gt;b_err -->
+<g id="edge10" class="edge">
+<title>b_data&#45;&gt;b_err</title>
+<path fill="none" stroke="#334155" d="M385.52,-212.44C375.07,-206.71 363.65,-198.31 357.75,-187 353.12,-178.14 353.5,-173.55 357.75,-164.5 359.76,-160.23 362.57,-156.31 365.79,-152.75"/>
+<polygon fill="#334155" stroke="#334155" points="367.91,-155.57 372.8,-146.17 363.11,-150.47 367.91,-155.57"/>
+<text xml:space="preserve" text-anchor="middle" x="427.88" y="-178.45" font-family="Helvetica,sans-Serif" font-size="9.00">collision / active ERROR_FRAME</text>
+<text xml:space="preserve" text-anchor="middle" x="427.88" y="-167.2" font-family="Helvetica,sans-Serif" font-size="9.00">/ ACK_ERROR</text>
+</g>
+<!-- b_ifs -->
+<g id="node9" class="node">
+<title>b_ifs</title>
+<ellipse fill="#f1f5f9" stroke="#64748b" cx="499" cy="-34" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="499" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00">IFS</text>
+</g>
+<!-- b_data&#45;&gt;b_ifs -->
+<g id="edge9" class="edge">
+<title>b_data&#45;&gt;b_ifs</title>
+<path fill="none" stroke="#334155" d="M432.78,-215.21C456.27,-208.29 489.24,-197.15 498,-187 523.16,-157.84 492.97,-132.4 517.25,-102.5 523.96,-94.24 533.26,-101.46 539,-92.5 544.4,-84.08 543.13,-79.11 539,-70 536.33,-64.12 532.13,-58.84 527.44,-54.27"/>
+<polygon fill="#334155" stroke="#334155" points="529.72,-51.61 519.83,-47.81 525.19,-56.95 529.72,-51.61"/>
+<text xml:space="preserve" text-anchor="middle" x="552.12" y="-131.2" font-family="Helvetica,sans-Serif" font-size="9.00">frameEndTimer</text>
+<text xml:space="preserve" text-anchor="middle" x="552.12" y="-119.95" font-family="Helvetica,sans-Serif" font-size="9.00">(ACK OK)</text>
+</g>
+<!-- b_err&#45;&gt;b_ifs -->
+<g id="edge11" class="edge">
+<title>b_err&#45;&gt;b_ifs</title>
+<path fill="none" stroke="#334155" d="M369.78,-112.18C362.57,-106.98 355.79,-100.43 351.75,-92.5 347.21,-83.59 345.55,-77.85 351.75,-70 365.14,-53.05 422.05,-43.44 461.07,-38.73"/>
+<polygon fill="#334155" stroke="#334155" points="461.24,-42.23 470.78,-37.62 460.45,-35.28 461.24,-42.23"/>
+<text xml:space="preserve" text-anchor="middle" x="391.88" y="-83.95" font-family="Helvetica,sans-Serif" font-size="9.00">errorEndTimer</text>
+<text xml:space="preserve" text-anchor="middle" x="391.88" y="-72.7" font-family="Helvetica,sans-Serif" font-size="9.00">(14..20 nom bits)</text>
+</g>
+<!-- b_ifs&#45;&gt;b_idle -->
+<g id="edge13" class="edge">
+<title>b_ifs&#45;&gt;b_idle</title>
+<path fill="none" stroke="#334155" d="M521.19,-44.66C542.57,-55.33 573.59,-74.76 587,-102.5 595.51,-120.11 590.95,-127.35 587,-146.5 575.77,-200.9 518.16,-329.36 488,-376 485.21,-380.32 481.88,-384.61 478.43,-388.63"/>
+<polygon fill="#334155" stroke="#334155" points="476.05,-386.05 471.9,-395.8 481.22,-390.77 476.05,-386.05"/>
+<text xml:space="preserve" text-anchor="middle" x="618.48" y="-225.7" font-family="Helvetica,sans-Serif" font-size="9.00">3 nom bits</text>
+<text xml:space="preserve" text-anchor="middle" x="618.48" y="-214.45" font-family="Helvetica,sans-Serif" font-size="9.00">(broadcast BUS_IDLE)</text>
+</g>
+<!-- b_ifs&#45;&gt;b_err -->
+<g id="edge12" class="edge">
+<title>b_ifs&#45;&gt;b_err</title>
+<path fill="none" stroke="#334155" d="M481.42,-48.11C473.18,-54.47 463.36,-62.37 455,-70 443.92,-80.11 432.34,-91.99 422.69,-102.32"/>
+<polygon fill="#334155" stroke="#334155" points="420.32,-99.73 416.1,-109.45 425.46,-104.48 420.32,-99.73"/>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-83.95" font-family="Helvetica,sans-Serif" font-size="9.00">OVERLOAD_FRAME</text>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-72.7" font-family="Helvetica,sans-Serif" font-size="9.00">(≤ 2 consecutive)</text>
+</g>
+</g>
 </svg>

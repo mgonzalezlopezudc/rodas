@@ -1,11 +1,18 @@
 # Can delivery forecasts improve brake warning timing?
 
-**Keep fixed 15 ms spacing as the benchmark for this budget.** The
-deadline scheduler recorded 32 contacts in 128 fresh episodes, compared
-with 35 for the stopping threshold and 30 for fixed 15 ms. The
-deadline rule avoided three contacts and added none relative to the
-threshold. The reduction of 2.34 percentage points fell short of the
-five-point target (two-sided exact McNemar p = 0.25).
+**With three warning submissions, fixed 15 ms spacing recorded 30
+contacts in 128 episodes. The deadline rule recorded 32 and the
+stopping threshold recorded 35.** In the paired comparison with the
+threshold, the deadline rule avoided three contacts and added none.
+The reduction of 2.34 percentage points fell short of the five-point
+target (two-sided exact McNemar *p* = 0.25).
+
+The sender's `EmergencyBrakeApp` estimates when braking must start and
+subtracts the time the rear car will need to process a warning. A
+table of earlier deliveries then helps it choose between 15 and 30 ms
+spacing. Compare the receipt and actuation columns. Receipt within 50 ms
+can still leave too little time for the brake actuator. The reference
+deadline uses the simulated gap and braking limits for each episode.
 
 | Live policy | Contacts | Received by 50 ms | Actuated by reference deadline | 15 ms selections |
 |---|---:|---:|---:|---:|
@@ -37,14 +44,14 @@ fixed 15 ms. In episode 3098 the 30 ms schedule delivered no warning,
 while 15 ms spacing delivered one after 50.74 ms against a reference
 budget of 166.67 ms.
 
-The load-only replay produced 35 contacts. Removing the processing
-allowance changed one selection and no contacts. In episode 3068 the
+Choosing an interval solely from channel load produced 35 contacts
+in the replay. Omitting the processing allowance from the deadline
+calculation changed one selection and no contacts. In episode 3068 the
 allowance moved the estimate from 70.02 to 65.79 ms, across a table
 boundary. The first submission reached the rear car in either case.
 This experiment offers little evidence about larger processor delays.
-The next useful test is to vary both processor queueing and channel
-access delay around the same radio deadline while holding the number
-of submissions fixed.
+The [queueing study](queueing.md) varies processor wait times and
+channel access delay while keeping the three-submission budget.
 
 ## Decision before testing
 
@@ -58,9 +65,10 @@ actual sender radio time separately, including other traffic.
 
 The primary outcome is rear-end contact by 6 s. A reduction of five
 percentage points at the same warning cost would justify a larger
-study. Count discordant pairs and report two-sided exact McNemar
-probabilities. The 128 fresh episodes give a worst-case 95% Wilson
-half-width of 8.5 percentage points for a single contact rate. Treat
+study. Use a two-sided exact McNemar test on pairs where the policies
+produce different contact outcomes. With 128 episodes, a 95% Wilson
+interval for one contact rate can extend about 8.5 percentage points
+on either side of its center. Treat
 smaller effects and secondary comparisons cautiously.
 
 Use only episodes 2000–2127 for calibration. Freeze the resulting
@@ -150,18 +158,22 @@ The [runner](deadline.py) retains the [earlier scenario distribution](risk.md#ex
 Each episode uses Python seed 127000 plus the episode number and
 OMNeT++ seed set 13000 plus that number. SUMO seed 42 stays fixed.
 The four policies share each draw. Each traffic level has 64 episodes.
-Pilot episodes 2900–2902 are excluded. Use a release build with SUMO
+Pilot episodes 2900–2902 are excluded. Use the
+[extended release build](../../../README.md#extended-framework) with SUMO
 and Matplotlib and a fresh output directory with 1 GB free.
 
 ```sh
 cd examples/automotive/platform
 python3 check_repetition.py -v
 python3 deadline.py --jobs 6 --results results/deadline
+python3 experiments.py compare deadline results/deadline
 python3 deadline.py --audit --jobs 6 --results results/deadline-audit
+python3 experiments.py compare deadline-audit results/deadline-audit
 ```
 
-Add `--reuse` to validate and analyze existing runs. The [live trials](deadline.csv)
-record the stopping classification (`decision`), time remaining for radio
+Add `--reuse` to either `deadline.py` command to analyze the corresponding
+saved runs. The [live trials](deadline.csv) record the stopping
+classification (`decision`), time remaining for radio
 delivery in milliseconds and the zero-based slot. The stopping classification
 is diagnostic for the deadline policy. Only the threshold policy uses
 it directly. The `timely` field counts actuator commands applied by the
@@ -170,7 +182,7 @@ The [summary](deadline-summary.csv) reports this separately from receipt
 within 50 ms. The [paired comparisons](deadline-pairs.csv) count contacts
 avoided and added by the deadline policy.
 
-The last command checks the calibration approximation in a separate
+The audit checks the calibration approximation in a separate
 directory. It reruns the original 128 fixed 15 ms episodes with the
 cap in place. The [calibration check](deadline-audit.csv) compares
 delivery counts at each deadline and the corresponding interval
@@ -179,14 +191,21 @@ the frozen table.
 
 ## Verification
 
-All 512 evaluation runs completed. Three episodes required the fallback.
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced the four evaluation tables, the audit table and the plot
+byte for byte. Of the 128 episodes in the 512 evaluation runs, three
+required the fallback.
 Both adaptive policies matched their selected fixed runs on every
 shared outcome. All contact records agreed with sampled bumper overlap.
 Every rear vehicle without contact had stopped by 6 s.
 
 The 128 capped calibration runs reproduced the original first-three
 receipt counts at all 22 combinations of channel load and deadline.
-Every table selection stayed the same. Reanalyzing the earlier 640
+Every table selection stayed the same.
+
+### Checks during development
+
+Reanalyzing the earlier 640
 stopping-margin runs reproduced the original tables and figure byte
 for byte after the shared runner changes.
 

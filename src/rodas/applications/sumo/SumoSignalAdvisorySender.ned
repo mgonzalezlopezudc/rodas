@@ -7,14 +7,13 @@ package rodas.applications.sumo;
 import inet.applications.udpapp.UdpBasicApp;
 
 //
-// Roadside UDP application that periodically broadcasts ~SumoSignalAdvisory messages for one traffic light.
+// Broadcasts the state and next scheduled change of one SUMO traffic light over
+// UDP.
 //
-// Extends ~UdpBasicApp and replaces its payload generation to sample the live
-// signal state string and next phase-switch time of `controllerId` from
-// ~SumoScenarioManager (which must include `controllerId` in `trafficLightIds`
-// and set `observeTrafficLightTiming = true`). Each send event emits a
-// ~SumoSignalAdvisory packet whenever both the state and switch time are
-// available in the current snapshot.
+// Add `controllerId` to `trafficLightIds` on ~SumoScenarioManager and enable
+// `observeTrafficLightTiming`. At each send time the application reads the
+// latest snapshot. It sends a ~SumoSignalAdvisory only if both the signal state
+// and the time of the next change are available.
 //
 // @see ~UdpBasicApp, ~SumoSignalAdvisory, ~SumoSignalAdvisoryReceiver, ~SumoScenarioManager
 //

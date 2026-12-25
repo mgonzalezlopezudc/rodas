@@ -4,9 +4,10 @@
 
 ## 1. Establish what needs explaining
 
-The [automotive report](../README.md) records bounded experiments. I checked the
-workspace at `5b1f140f95` including the local automotive extensions. Four
-observations set the scope of the search.
+The literature search began with four observations in the
+[automotive examples](../README.md). The original review used the integrated
+INET checkout at `5b1f140f95` with local automotive extensions. The linked
+RODAS examples give the current reproduction instructions.
 
 | Observation in the examples | Question for the literature | Limit on the inference |
 |---|---|---|
@@ -15,9 +16,10 @@ observations set the scope of the search.
 | Both cars cross later for a [4 s merge target](../merge/) than with no cooperation | Have other studies identified conditions that make yielding counterproductive? | The 8 s target changes order but does not reduce the ramp car's crossing time against the control. |
 | A [truck changes the simulated coverage map](../../../showcases/wireless/itsg5/coverage/) | Which measurements and propagation models make a useful benchmark? | The grid contains correlated power samples. It provides no packet or traffic effect estimate. |
 
-I kept the original 16 topic numbers, including both questions on fidelity.
-Topic 3 asks about error under a fixed abstraction. Topic 16 asks whether a
-simulator can change abstraction during a run without changing the decision.
+Two topics address model fidelity, the amount of detail the simulation
+retains. Topic 3 asks about errors when the same simplified model is used
+throughout. Topic 16 asks whether changing models during a run can affect
+the decision.
 The four candidate papers are hypotheses to challenge against prior work.
 
 ## 2. Search for results that narrow the claims
@@ -55,9 +57,9 @@ effect and what would be required to evaluate it independently.
 
 ## 4. Check the report and distinguish calculations from measurements
 
-I checked the manager's submission order, the actuator's hold semantics,
-the generation interval formula and the controller's expiry rule against
-the local code. Three independent arithmetic checks help reproduce the
+The calculations depend on when the traffic simulator accepts commands,
+how long the actuator holds a speed limit, how often the sender can
+generate a report and when the receiver discards it. Three independent arithmetic checks help reproduce the
 figures and tables.
 
 - Offsetting a pair of requests separated by 1,898 µs across 100,000
@@ -70,16 +72,9 @@ figures and tables.
   the two DBC samples gives 170 and 176 µs including intermission. The
   eight-byte gateway fixture occupies 226 µs at the same bit rate.
 
-The nine Markdown files cover all 16 numbered questions. Markdown rendering
-and link checks found 12 tables, 88 local link and image references and
-86 distinct external URLs. The URL count includes specifications, software
-documentation and multiple records of the same study. It is not a count
-of papers. The checks resolved local destinations and heading anchors.
-I rendered all seven review diagrams with Mermaid and inspected the two
-new SVG figures. External access varies by publisher. The review does
-not certify that every full text is openly accessible.
-
-No automotive simulation or implementation changed during the review.
-The numerical observations are from the existing examples or the cited
-studies. The separate skill-suite validator and tests named in the workspace
-instructions could not run because their paths are absent in this INET checkout.
+The RODAS [braking](../connected/), [merge](../merge/),
+[awareness](../awareness/) and [traffic signal](../../../showcases/wireless/itsg5/sumo/README.md#measured-trips-and-reproduction)
+examples were rerun with the extended release build and OMNeT++ 6.5.0.
+The driving scenarios used SUMO 1.25.0. These runs check the local
+observations that motivate the questions. The proposed follow-up studies
+and results attributed to external authors remain separate.

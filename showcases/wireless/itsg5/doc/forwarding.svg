@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 254" role="img" aria-labelledby="title">
+<title id="title">A warning reaches two services after three radio hops</title>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435a73"/></marker>
+</defs>
+<style>
+  text { font: 16px "DejaVu Sans", sans-serif; text-anchor: middle; fill: #223b55 }
+  .name { font-weight: bold; font-size: 17px }
+  .note { font-size: 15px }
+  .wire { fill: none; stroke: #435a73; stroke-width: 2; marker-end: url(#arrow) }
+</style>
+<rect width="840" height="254" rx="14" fill="#f7fafc"/>
+<path class="wire" d="M186 70H223"/>
+<path class="wire" d="M394 70H431"/>
+<path class="wire" d="M610 70H642"/>
+<path class="wire" d="M521 107V161"/>
+<path class="wire" d="M734 107V161"/>
+<rect x="17" y="34" width="168" height="72" rx="9" stroke="#2263a4" stroke-width="1.5" fill="#def1ff"/>
+<text class="name" x="101" y="65">Roadside</text>
+<text x="101" y="89">0 m · sends</text>
+<rect x="225" y="34" width="168" height="72" rx="9" stroke="#b44b20" stroke-width="1.5" fill="#ffebdb"/>
+<text class="name" x="309" y="65">Relay</text>
+<text x="309" y="89">60 m · forwards</text>
+<rect x="433" y="34" width="176" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="521" y="65">Vehicle</text>
+<text x="521" y="89">120 m · forwards</text>
+<rect x="644" y="34" width="180" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="734" y="65">Receiver</text>
+<text x="734" y="89">180 m · receives</text>
+<rect x="433" y="163" width="176" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="521" y="194">DenmService</text>
+<text x="521" y="218">Accepts once</text>
+<rect x="644" y="163" width="180" height="72" rx="9" stroke="#007f75" stroke-width="1.5" fill="#d7f5eb"/>
+<text class="name" x="734" y="194">DenmService</text>
+<text x="734" y="218">Accepts once</text>
+<text class="note" x="205" y="23">Unicast</text>
+<text class="note" x="413" y="23">Unicast</text>
+<text class="note" x="627" y="23">Broadcast</text>
+<text class="note" x="213" y="178">Outside the warning area</text>
+<text class="note" x="213" y="201">No local warning at the relay</text>
+<text class="note" x="627" y="136">Inside area</text>
+</svg>

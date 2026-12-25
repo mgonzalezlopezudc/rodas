@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">An urgent brake command arrives while the switch port is sending video</title>
+  <defs>
+    <linearGradient id="housing" x2=".2" y2="1">
+      <stop stop-color="#a7bed2"/><stop offset=".28" stop-color="#667e97"/><stop offset="1" stop-color="#2f4154"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".28" r=".7">
+      <stop stop-color="#bffbff"/><stop offset=".28" stop-color="#459ec9"/>
+      <stop offset=".58" stop-color="#184775"/><stop offset=".88" stop-color="#1b2548"/><stop offset="1" stop-color="#41748b"/>
+    </radialGradient>
+    <g id="camera" stroke="#334359" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-43-31L-20-45 44-37Q50-36 50-28V22L29 37-45 28Z" fill="url(#housing)"/>
+      <path d="M-43-31L-20-45 44-37 25-24Z" fill="#97aec2"/>
+      <path d="M-35-32L-18-41 34-36 22-28Z" fill="#657f97" stroke="#b8cfdf"/>
+      <path d="M-44-31L26-24Q32-23 32-16V31Q32 38 25 37L-44 29Q-49 28-49 22V-25Q-49-32-44-31Z" fill="url(#housing)"/>
+      <circle cx="19" cy="-13" r="3.3" fill="#7cfabd"/>
+      <ellipse cx="-9" cy="2" rx="28" ry="29" fill="#2f4055"/>
+      <ellipse cx="-14" cy="4" rx="27" ry="29" fill="url(#housing)" stroke="#22344d"/>
+      <ellipse cx="-15" cy="4" rx="23" ry="25" fill="#243647" stroke="#c6d9e7"/>
+      <ellipse cx="-15" cy="4" rx="18" ry="20" fill="url(#lens)" stroke="#0f243d"/>
+      <path d="M-28 1q2-9 10-11" stroke="#d7f6ff" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="-8" cy="13" r="2.8" fill="#a4ebf6" stroke="none"/>
+      <path d="M39-18V19m5-40V16" stroke="#314459" stroke-width="2.4"/>
+    </g>
+    <image id="controller" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/controller_vl.png"/>
+    <marker id="arrow4179be" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#4179be"/></marker>
+    <marker id="arrowcf733f" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#cf733f"/></marker>
+    <image id="gateway" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/gateway_vl.png"/>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#eff6fc"/>
+  <rect x="16" y="16" width="254" height="126" rx="14" fill="#e1efff"/>
+  <rect x="16" y="158" width="254" height="126" rx="14" fill="#ffecdf"/>
+  <use href="#camera" transform="translate(78 78) scale(0.97)"/>
+  <use href="#controller" transform="translate(78 222) scale(0.95)"/>
+  <text x="196" y="86" fill="#235aab" font-size="22" font-weight="bold">Camera</text>
+  <text x="194" y="214" fill="#a54c13" font-size="21" font-weight="bold">Brake</text>
+  <text x="194" y="241" fill="#a54c13" font-size="21" font-weight="bold">command</text>
+  <path d="M264 78H289Q310 78 328 118" stroke="#4179be" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow4179be)"/>
+  <path d="M268 222H289Q310 222 328 183" stroke="#cf733f" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrowcf733f)"/>
+  <use href="#gateway" transform="translate(391 146) scale(1.01)"/>
+  <text x="391" y="248" fill="#304660" font-size="23" font-weight="bold">Switch</text>
+  <path d="M445 124H485Q542 124 584 139H853" stroke="#4179be" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow4179be)"/>
+  <path d="M445 170H498Q545 170 576 157" stroke="#cf733f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M590 151v29m10-29v29" stroke="#bd652d" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <text x="528" y="214" fill="#a54c13" font-size="22" font-weight="bold">Waits</text>
+  <rect x="629" y="105" width="154" height="68" rx="6" fill="#c6def9" stroke="#3873b4" stroke-width="2"/>
+  <path d="M643 114.5h126M643 163.5h126" stroke="#6999c8" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="2 15.5"/>
+  <text x="706" y="147" fill="#235aab" font-size="22" font-weight="bold">Video</text>
+  <text x="705" y="73" fill="#235aab" font-size="24" font-weight="bold">Busy port</text>
+</svg>

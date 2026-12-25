@@ -1,12 +1,18 @@
 # Does advance notice of congestion improve brake warnings?
 
-**Keep fixed 15 ms repetition as the benchmark.** With perfect notice,
-the sender chose 15 ms in all 320 cases where the burst overlapped the
-warning window. That schedule recorded 153 contacts compared with 160
-using measured congestion. The estimated reduction was 2.19 percentage
-points (paired 95% bootstrap interval −0.31 to +5.63). It fell short
-of the five-point target and remains uncertain. This comparison cannot
-show that advance notice adds value over always using 15 ms.
+**When the competing transmissions overlapped the warning window,
+advance notice reduced contacts from 160 to 153 in 320 comparisons.**
+The estimated reduction of 2.19 percentage points fell short of the
+five-point target. The paired 95% bootstrap interval (−0.31 to +5.63
+points) includes both a small increase and a larger reduction.
+
+The front car's `EmergencyBrakeApp` chooses the spacing of three
+warnings when braking starts. The measured policy uses the latest
+estimate of channel occupancy. The announced policy also knows when
+the other transmitter will be active. It chose 15 ms in all 320
+overlapping cases, so the comparison cannot show an advantage over
+always choosing 15 ms. A negative start time in the table means the
+competing traffic began before braking.
 
 | Burst start | Busy at decision | Interval changed | Contacts, measured | Contacts, announced |
 |---|---:|---:|---:|---:|
@@ -25,7 +31,7 @@ The primary interval above uses matched outcomes across offsets.*
 
 Advance notice avoided 11 contacts and added four. Only six episodes
 contributed a nonzero net difference across the five overlapping
-offsets. In episode 5003 earlier repeats prevented contact at four
+offsets. In episode 5003, earlier repeats prevented contact at four
 offsets. In episode 5017 they prevented contact at −200 ms but added
 one at −20 ms, where first receipt shifted from 30.25 to 51.25 ms.
 
@@ -34,9 +40,9 @@ simultaneous starts, only seven rear vehicles received the first
 submission. With a 20 ms delay, 52 did. All tested offsets are multiples
 of the competitor's 4 ms packet spacing. Whenever the burst had already
 started, a competing packet was scheduled exactly at brake onset.
-The jump may depend on that alignment. The next test should randomize
-packet phase within each 4 ms period and include bursts that never
-occur to measure the cost of false announcements.
+The jump may depend on that alignment. The [local sensing study](localbusy.md) shifts
+packet timing within each 4 ms period and measures what happens when
+an announced burst never occurs.
 
 ## Experiment design
 
@@ -169,15 +175,17 @@ unchanged. At offset zero the competitor and the warning source
 schedule their first submissions at the same simulation time. The
 medium access model determines the transmission times.
 
-With the [platform environment](README.md), SUMO, a release build
-and Matplotlib, choose a fresh directory with at least 2 GB free.
+Use the [extended INET environment](../../../README.md#extended-framework)
+with a release build, SUMO and Matplotlib. Choose a fresh results
+directory with at least 2 GB free.
 
 ```sh
 cd examples/automotive/platform
 python3 onset.py --jobs 6 --results results/onset
+python3 experiments.py compare onset results/onset
 ```
 
-Add `--reuse` to validate and analyze the saved runs. The
+Add `--reuse` to the `onset.py` command to analyze the saved runs. The
 [trial table](onset.csv) measures `detection_ms` from the start of
 the burst to the first effective busy ratio at or above 20% within
 500 ms. A blank means no crossing in that window. This records the
@@ -197,6 +205,13 @@ and [signal traces](onset-trace.csv) document the follow-up check.
 
 ## Verification
 
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all seven tables and both plots byte for byte. All 768
+main runs completed. Each of the 192 extra recordings matched its
+measured run across all shared outcome fields. The effective ratio
+agreed with the last global sample in all 192 cases. All 64 control
+pairs at +100 ms matched. Every rear car without contact stopped by 6 s.
+
 The analysis checks the competitor's start time, packet spacing and
 transmission count. It reconstructs the sender's decision from the
 latest available channel measurement and the received vehicle reports.
@@ -204,15 +219,12 @@ It checks the warning submissions and radio transmission durations,
 the ECU job sequence and the brake command. SUMO collision records
 must agree with sampled bumper overlap.
 
+### Checks during development
+
 Deliberately assigning the wrong burst time to episode 5000 or
 treating its measured run as announced caused rejection. Reading
 the global signal from a run without the extra recording also
 triggered the missing-data check.
 
-All 768 main runs completed. Each of the 192 extra recordings matched
-its measured run across all shared outcome fields. The effective
-ratio agreed with the last global sample in all 192 cases.
-An independent check of the configured
-tables, processing allowances and SUMO collision records reproduced
-the primary reduction. All 64 control pairs at +100 ms matched.
-Every rear vehicle without contact had stopped by 6 s.
+An independent check of the configured tables, processing allowances
+and SUMO collision records reproduced the primary reduction.

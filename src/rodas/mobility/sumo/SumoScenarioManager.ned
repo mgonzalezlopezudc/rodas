@@ -7,23 +7,26 @@ package rodas.mobility.sumo;
 import inet.common.SimpleModule;
 
 //
-// Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+// Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 //
-// Opens one SUMO session per process (using either an out-of-process TraCI
-// connection or the optional in-process embedded backend), checks that SUMO
-// starts at t=0 with a positive whole-millisecond step length, and advances
-// SUMO at every step boundary. On each step, it validates incoming states,
-// collects any enabled pedestrian, vehicle type, traffic light, and detector
-// observations, commits an immutable snapshot, updates bound ~SumoMobility and
-// ~SumoPedestrianMobility modules, emits `stepCompleted`, and submits queued
-// vehicle speed, reroute, and traffic light phase commands.
+// Use TraCI to run SUMO as a separate process or the embedded backend to run it
+// in this process. The manager opens one session per process. SUMO must start
+// at zero and use a positive step length in whole milliseconds.
+//
+// At each boundary the manager advances SUMO, checks the observations and saves
+// one snapshot. It updates ~SumoMobility and ~SumoPedestrianMobility, emits
+// `stepCompleted` and then submits queued speed, route and signal commands. A
+// speed request submitted at this boundary can first affect a later snapshot.
+//
+// Enable the observations needed by your application, such as pedestrians,
+// vehicle types, lanes, traffic lights or detectors.
 //
 // @see ~SumoMobility, ~SumoPedestrianMobility, ~SumoNodeManager, ~SumoPhysicalEnvironment
 //
 simple SumoScenarioManager extends SimpleModule
 {
     parameters:
-        string backend @enum("traci","embedded") = default("traci"); // SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature
+        string backend @enum("traci","embedded") = default("traci"); // "traci" starts a separate SUMO process. "embedded" runs SUMO in the simulator process via libsumo.
         string sumoExecutable = default("sumo"); // Headless SUMO executable path or name for the TraCI backend (resolved via PATH if no directory is given)
         string sumoConfiguration; // Path to the SUMO .sumocfg file, resolved relative to the simulation working directory
         int sumoSeed = default(42); // Random seed passed to SUMO

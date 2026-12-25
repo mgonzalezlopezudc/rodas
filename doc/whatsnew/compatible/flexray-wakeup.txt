@@ -1,3 +1,3 @@
 FlexRay channel wakeup
 
-FlexRay hosts can request wakeup on a selected channel. Sleeping bus drivers report remote wakeup after qualifying a pattern, and the initiating controller reports the result of its listen, send or collision-detection phase.
+The host can ask its controller to wake a selected FlexRay channel. A sleeping bus driver reports a wakeup when it detects the required signal pattern. The initiating controller reports what happened while listening, sending or checking for a collision.

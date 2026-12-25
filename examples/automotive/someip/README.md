@@ -1,44 +1,36 @@
 # SOME/IP discovery and echo
 
-The client can discover a provider by multicast or contact a configured unicast address. It learns the remote method port from the provider's IPv4 endpoint option. The two hosts use UDP over 100 Mbit/s Ethernet. Enable the `Someip` feature and run from this directory after a debug build.
+Can a vehicle controller find a service and still fail to use it? Compare
+`Echo`, `WrongInstance` and `WrongMethod`. The client needs to find the
+right **instance** (a particular provider of a service) before it can call a
+**method** (an operation that provider implements). Only the last step tests
+whether the provider will actually answer the call.
 
-```sh
-rodas --debug -u Cmdenv -c Echo -r 0
-rodas --debug -u Cmdenv -c Multicast -r 0
-rodas --debug -u Cmdenv -c NoReply -r 0
-rodas --debug -u Cmdenv -c WrongInstance -r 0
-rodas --debug -u Cmdenv -c WrongMethod -r 0
-rodas --debug -u Cmdenv -c ExpireDuringCall -r 0
-rodas --debug -u Cmdenv -c Restart -r 0
-```
+SOME/IP is an automotive protocol for exchanging service messages over IP.
+In [this network](SomeIpNetwork.ned) two INET `StandardHost` nodes run the
+RODAS [SomeIpApp](../../../src/rodas/applications/someip/SomeIpApp.ned)
+over UDP and 100 Mbit/s Ethernet. One acts as the client and the other as
+the provider. A remote procedure call (RPC) asks the provider to echo the
+32-bit value `0x12345678`.
 
-Each run uses seed 0 and lasts 1.2 s except for the 500 ms restart case. Read the client's `rpcRoundTripTime`, `rpcTimeout` and `serviceAvailable` statistics.
+## Discovery, call and expiry
 
-| Configuration | Expected outcome |
-|---|---|
-| Echo | Two replies echo the unsigned 32-bit argument. The one-second offer expires once, triggering rediscovery. |
-| Multicast | Two Finds precede the first matching Offer. Repeated and cyclic Offers keep the service available. One echo completes. |
-| NoReply | Both discoveries succeed. Both method calls time out after 50 ms. |
-| WrongInstance | Twelve FindService messages at 100 ms intervals. No offers or calls. |
-| WrongMethod | Both discoveries succeed. The provider ignores the unsupported method, so both calls time out. |
-| ExpireDuringCall | The one-second offer expires before the two-second RPC deadline. The client times out the pending request and discovers the service again. |
-| Restart | Shutdown at 30 ms cancels the first timeout and withdraws the offer. Startup at 100 ms schedules a new discovery. Only RPC session 2 times out. |
-
-## Figure 1. Discovery, call and expiry
-
-The client's discovery and method sockets have different local ports. Discovery uses UDP port 30490 on both hosts. The call goes to port 30501 learned from the offer.
+Both nodes use UDP port 30490 for service discovery. The offer tells the
+client which IPv4 address and UDP port to use for the method. Its time to
+live (TTL) limits how long the client can use that information. The client
+makes one call each time the service becomes available.
 
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant D as Server discovery socket
-    participant M as Server method socket
+    participant D as Provider discovery port 30490
+    participant M as Provider method port 30501
     C->>D: FindService 0x1234, instance 1
     alt WrongInstance
-        Note over C,D: Retry FindService after 100 ms
+        Note over C,D: No offer. Retry after 100 ms.
     else Matching service
         D-->>C: OfferService, endpoint UDP 30501, TTL 1 s
-        C->>M: Request method 1, session 1, argument 0x12345678
+        C->>M: Method 1, session 1, argument 0x12345678
         alt Echo
             M-->>C: Response with matching session and argument
             Note over C: Record round-trip time
@@ -50,14 +42,71 @@ sequenceDiagram
     end
 ```
 
+## Run and interpret the results
+
+After [building RODAS](../../../README.md#build-on-linux) and running
+`source setenv` at the repository root, run these commands from this directory.
+
+```sh
+for config in Echo Multicast NoReply WrongInstance WrongMethod ExpireDuringCall Restart
+do
+    rodas --release -u Cmdenv -c "$config" -r 0
+done
+```
+
+Read the vectors on `client.app[0]`. Each transition to 1 in
+`serviceAvailable` starts an availability period. A refresh during that
+period keeps the service available. A successful response records
+`rpcRoundTripTime` in seconds. A timeout records the **session number** in
+`rpcTimeout`. Count these samples to count failed calls.
+
+These [configurations](omnetpp.ini) used run 0, seed set 0 and a 1.2 s time
+limit, except for `Restart` (500 ms).
+
+| Configuration | Finds / offers | Calls / replies | Timeouts | What explains the result |
+|---|---:|---:|---:|---|
+| `Echo` | 2 / 2 | 2 / 2 | 0 | The first offer expired after 1 s. Rediscovery led to a second call. Each echo took 11.94 µs. |
+| `Multicast` | 2 / 5 | 1 / 1 | 0 | The first offer arrived at 145.937 ms. Four refreshes kept the same availability period open. The echo took 23.56 µs. |
+| `NoReply` | 2 / 2 | 2 / 0 | 2 | The provider advertised the service but suppressed replies. Each call timed out after 50 ms. |
+| `WrongInstance` | 12 / 0 | 0 / 0 | 0 | The provider has instance 2. The client kept looking for instance 1 every 100 ms and never started a call. |
+| `WrongMethod` | 2 / 2 | 2 / 0 | 2 | Discovery succeeded. The provider implements method 2 and ignored calls to method 1. |
+| `ExpireDuringCall` | 2 / 2 | 2 / 0 | 1 | Offer expiry ended session 1 at 1010.02836 ms, before the 2 s RPC deadline. Session 2 was still pending at the time limit. |
+| `Restart` | 2 / 2 | 2 / 0 | 1 | Stopping the client at 30 ms cancelled session 1. After restart at 100 ms, session 2 timed out at 160.01674 ms. |
+
+The multicast call took longer because INET had to resolve the provider's
+Ethernet address with ARP while the request waited. In `Echo`, unicast
+discovery had already resolved it. To see the order, add
+`--cmdenv-express-mode=false` and look for `Starting ARP resolution` and
+`Sending app packet`. The latter lines also give the message counts above.
+For a graphical view, use `EchoVisualized` or `NoReplyVisualized` in Qtenv.
+
 ## Multicast timers
 
-Set `discoveryAddress` to the same IPv4 group on both applications and select `multicastInterface` (default `eth0`). The client sends a Find after `startDelay`. The provider waits for its own `startDelay` before announcing the service. In this example the client sends twice before the provider starts offering. The client then learns the provider's unicast endpoint and stops sending Finds.
+Set `discoveryAddress` to the same IPv4 group on both applications and
+select `multicastInterface` (default `eth0`). Here the client waits 10–20 ms
+and the provider waits 140–150 ms. The client therefore sends two Finds
+before the provider starts offering. It stops sending Finds on learning
+the unicast endpoint.
 
-Both applications use `findInterval` as the base delay for `repetitionsMax` additional multicast messages. With the defaults, the gaps are 100 and 200 ms. Zero repetitions skips this phase. Set `cyclicOfferDelay` below the service lifetime to keep refreshing availability. Zero disables cyclic announcements. A multicast Find received after the initial wait triggers a unicast Offer after `responseDelay`. Both `startDelay` and `responseDelay` accept a new random draw on each use.
+Both applications use `findInterval` as the base delay for `repetitionsMax`
+additional multicast messages. The default gaps are 100 and 200 ms. Set
+`repetitionsMax = 0` to skip this phase. After the repetitions, the provider
+announces the service every `cyclicOfferDelay` (300 ms here). Choose a
+delay below the TTL to refresh availability or zero to disable cyclic offers.
+A multicast Find received after the initial wait triggers a unicast Offer
+after `responseDelay`. Both `startDelay` and `responseDelay` support a new
+random draw on each use.
 
 ## Wire format and limits
 
-The model uses the [AUTOSAR SOME/IP header and message types](https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf#page=24) and the [SOME/IP-SD single-service entry and IPv4 endpoint formats](https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf#page=21). One client searches for one exact instance at version 1.0, sends one request per availability period and matches the peer address, advertised port, service, method, client, session and echo argument. An outstanding transaction ends at the earlier of the RPC deadline and offer expiry.
+The model uses the [AUTOSAR SOME/IP header and message types](https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf#page=24)
+and the [SOME/IP-SD single-service entry and IPv4 endpoint formats](https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf#page=21).
+One client looks for one instance at version 1.0. It accepts a reply only
+when the peer address, advertised port, service, method, client, session and
+echo argument match. A pending call can time out at the RPC deadline or at
+offer expiry, whichever comes first.
 
-Directed discovery uses fixed retries and immediate replies. The multicast profile uses the basic unicast response policy. Both profiles omit subscriptions, StopOffer, provider failover, reboot detection, RPC error replies, TCP and segmentation. See the [wire and timer checks](../../../tests/protocol/someip/discovery.md).
+Directed discovery uses fixed retries and immediate replies. The multicast
+profile uses the basic unicast response policy. Both profiles omit
+subscriptions, StopOffer, provider failover, reboot detection, RPC error
+replies, TCP and segmentation. See the [wire and timer checks](../../../tests/protocol/someip/discovery.md).

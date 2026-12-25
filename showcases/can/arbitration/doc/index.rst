@@ -1,71 +1,53 @@
-CAN Priority Arbitration and Frame Format Scaling
-=================================================
+Which CAN frame goes first?
+===========================
 
-Goals
------
+At 1 ms, four electronic control units (ECUs) all have a frame ready.
+The brake controller wins. What happens to the other three frames?
 
-Controller Area Network (CAN) uses non-destructive bitwise arbitration
-(CSMA/CR) on a shared serial bus so that lower-numbered identifiers always win
-medium access without wasting bus time on collisions. Over three protocol
-generations — Classical CAN (8-byte payload), CAN FD (up to 64-byte payload
-with optional Bit Rate Switch), and CAN XL (up to 2048-byte payload at up to
-10 Mbps data phase) — the same arbitration discipline scales to multi-megabit
-automotive backbones.
+Each ``CanApp`` supplies a frame to its interface. ``CanMac`` offers a
+candidate through ``CanPhy``. The shared ``CanBus`` compares identifiers
+from the most significant bit. A dominant zero overrides a recessive one.
+For these equal-length identifiers the smallest number wins. The others
+wait and compete again. A second experiment uses one sender to measure
+how many payload bits reach the monitor per second.
 
-This showcase demonstrates two fundamental aspects of RODAS's CAN bus model:
+See the `rodas/showcases/can/arbitration <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/arbitration>`__ directory for the complete setup.
 
-1. **Priority-ordered CSMA/CR arbitration** among four contending ECUs sharing
-   a 500 kbps Classical CAN bus.
-2. **Payload goodput scaling** across Classical CAN, CAN FD (without and with
-   BRS), and CAN XL using ISO 11898-1:2024 exact bit-stuffing frame timing.
+How the nodes interact
+----------------------
 
-| Source files location: `rodas/showcases/can/arbitration <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/arbitration>`__
+Four transmitters and one listener share a ``CanBus``. The brake
+controller uses identifier ``0x080``, the powertrain ``0x100``, the body
+controller ``0x200`` and the telemetry sender ``0x300``. The listener,
+``monitorEcu``, accepts every identifier.
 
-The Model
----------
+The transmitting controllers use ``acceptanceFilter = "0x7FF/0x7FF"``.
+None of the four identifiers matches that rule. A controller can
+acknowledge a valid frame on the wire and still keep it out of its
+application. This leaves the monitor as the place to count deliveries.
 
-The network ``CanArbitrationShowcase`` connects five ``CanNode`` ECUs to a
-shared ``CanBus`` medium configured for a 500 kbps nominal arbitration phase,
-2 Mbps CAN FD data phase, and 10 Mbps CAN XL data phase:
-
-- ``brakeEcu`` (ID ``0x080``, highest priority)
-- ``powertrainEcu`` (ID ``0x100``)
-- ``bodyEcu`` (ID ``0x200``)
-- ``telemetryEcu`` (ID ``0x300``, lowest priority)
-- ``monitorEcu`` (receive-only sink accepting all CAN IDs)
-
-Non-monitor ECUs configure ``can[0].mac.acceptanceFilter = "0x7FF/0x7FF"`` so
-their MAC controllers participate in bus-level acknowledgement while rejecting
-unrelated broadcast frames before upper-layer dispatch. All PHYs use
-``stuffingMode = "exact"`` to compute exact bit-stuffed frame durations per
-ISO 11898-1:2024.
+All nodes use ``stuffingMode = "exact"``. The physical layer calculates
+the extra bits required by each frame's bit pattern. Arbitration runs
+at 500 kbit/s. CAN FD can switch to 2 Mbit/s for data, and CAN XL uses
+10 Mbit/s for data.
 
 .. figure:: media/topology.png
    :align: center
    :width: 85%
+   :alt: Four sending controllers and a monitor connect to a common CAN bus.
 
    Network topology of ``CanArbitrationShowcase`` in Qtenv.
 
-.. literalinclude:: ../CanArbitrationShowcase.ned
-   :language: ned
+The five :download:`configurations <../omnetpp.ini>` each last 200 ms.
+In ``PriorityArbitration`` all four senders release their first eight-byte
+Classical CAN frames at 1 ms. The brake and powertrain controllers then
+send every 2 ms, the body controller every 1 ms and the telemetry sender
+every 0.5 ms.
 
-Five configurations in :download:`omnetpp.ini <../omnetpp.ini>` drive the
-experiments over a 0.2 s simulation window (active traffic from ``t = 1 ms``
-to ``t = 200 ms``):
-
-- **PriorityArbitration**: all four transmitting ECUs start simultaneously at
-  ``t = 1 ms`` with 8-byte Classical CAN frames (``brakeEcu`` and
-  ``powertrainEcu`` every 2 ms, ``bodyEcu`` every 1 ms, ``telemetryEcu`` every
-  0.5 ms), creating recurring multi-node contention.
-- **FormatClassical**: ``brakeEcu`` transmits 8-byte CBFF frames at 500 kbps
-  every 0.25 ms.
-- **FormatCanFdNoBrs**: ``brakeEcu`` transmits 64-byte FBFF frames at 500 kbps
-  with ``brs = false`` every 1.25 ms.
-- **FormatCanFdBrs**: ``brakeEcu`` transmits 64-byte FBFF frames with
-  ``brs = true`` (500 kbps arbitration / 2 Mbps data phase) every 0.40 ms.
-- **FormatCanXl**: ``brakeEcu`` transmits 2048-byte CAN XL frames
-  (500 kbps arbitration / 10 Mbps data phase, ``vcid = 0x2A``, ``sdt = 0x03``,
-  ``af = 0x11223344``) every 2.0 ms.
+In the other four runs only the brake controller generates traffic.
+The intervals between releases are 0.25 ms for Classical CAN, 1.25 ms
+for CAN FD without bit rate switching, 0.40 ms for CAN FD with switching
+and 2 ms for CAN XL.
 
 Results
 -------
@@ -73,12 +55,12 @@ Results
 Priority Arbitration under Contention
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In ``PriorityArbitration``, ``monitorEcu`` receives 796 valid 8-byte frames
-(6,368 payload bytes). Because CSMA/CR resolves every simultaneous transmission
-attempt deterministically in favor of the numerically lowest CAN ID, contention
-falls strictly in priority order:
+Follow ``powertrainEcu`` first. It loses once to the brake frame every
+2 ms and waits 226 µs each time. The queue measurement ends when the
+controller takes the packet for transmission. Compare ``queueingTime``
+with ``canArbitrationLost``, which counts lost bids.
 
-.. list-table:: Per-ECU CSMA/CR arbitration metrics (0.2 s run at 500 kbps)
+.. list-table:: Access to the shared bus in 200 ms at 500 kbit/s
    :header-rows: 1
 
    * - ECU
@@ -98,39 +80,45 @@ falls strictly in priority order:
      - 2.0 ms
      - 100
      - 100
-     - 0 µs / 0 µs
+     - 226 µs / 226 µs
    * - ``bodyEcu``
      - ``0x200``
      - 1.0 ms
      - 199
-     - 300
-     - 0 µs / 0 µs
+     - 200
+     - 292 µs / 452 µs
    * - ``telemetryEcu``
      - ``0x300``
      - 0.5 ms
      - 398
      - 399
-     - 154 µs / 404 µs
+     - 381 µs / 678 µs
 
-``brakeEcu`` never loses arbitration and incurs zero queueing delay.
-``powertrainEcu`` loses once per 2 ms cycle to ``brakeEcu`` and immediately
-transmits after the winning frame finishes, while ``telemetryEcu`` (lowest
-priority, highest arrival rate) absorbs the remaining bus contention with up to
-404 µs MAC queueing delay.
+The lowest-priority controller, ``telemetryEcu``, sends most often and
+waits longest. The four MAC send counts sum to 797. The monitor records
+796 completed frames (6,368 payload bytes) by the 200 ms cutoff. A send
+and its reception can fall on opposite sides of the cutoff.
 
 .. figure:: media/arbitration_priority.png
    :align: center
    :width: 95%
+   :alt: The brake controller wins every time it competes. The other senders record lost bids and queueing delays.
 
    Transmitted frame counts, arbitration loss counts, and per-ECU MAC queueing
    delays in ``PriorityArbitration``.
 
-Frame Format Goodput Scaling
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+How much payload reaches the monitor?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Keeping the nominal arbitration bitrate fixed at 500 kbps while stepping up
-payload size and data-phase bitrate yields a 31.8× increase in achieved
-application payload goodput at ``monitorEcu``:
+Goodput counts useful payload only. Divide the payload bits received at
+``monitorEcu.app[0]`` by 0.199 s, the interval from the first release to
+the end of the run. For example, 6,368 × 8 / 0.199 gives 256,000 bit/s. Bit rate
+switching (BRS) lets CAN FD send the data portion faster while keeping
+arbitration at 500 kbit/s.
+
+Read the 31.8-fold gain as a comparison of these workloads. The payload
+size, data rate **and send interval** change across the four runs.
+These values describe achieved goodput under the configured loads.
 
 .. list-table:: Payload goodput across CAN protocol generations (0.199 s active window)
    :header-rows: 1
@@ -143,28 +131,28 @@ application payload goodput at ``monitorEcu``:
      - Achieved Goodput
      - Speedup
    * - ``FormatClassical``
-     - CBFF @ 500 kbps
+     - Classical, 500 kbit/s
      - 8 B
      - 796
      - 6,368 B
      - 256.0 kbps
      - 1.0×
    * - ``FormatCanFdNoBrs``
-     - FBFF @ 500 kbps (BRS=0)
+     - FD, 500 kbit/s
      - 64 B
      - 159
      - 10,176 B
      - 409.1 kbps
      - 1.6×
    * - ``FormatCanFdBrs``
-     - FBFF @ 500k / 2 Mbps (BRS=1)
+     - FD, 2 Mbit/s data
      - 64 B
      - 497
      - 31,808 B
      - 1.279 Mbps
      - 5.0×
    * - ``FormatCanXl``
-     - CAN XL @ 500k / 10 Mbps
+     - XL, 10 Mbit/s data
      - 2048 B
      - 99
      - 202,752 B
@@ -174,24 +162,25 @@ application payload goodput at ``monitorEcu``:
 .. figure:: media/format_throughput.png
    :align: center
    :width: 95%
+   :alt: Measured payload rate rises from 256 kbit/s in the Classical run to 8.151 Mbit/s in the XL run with a larger payload.
 
    Achieved application payload goodput and speedup relative to Classical CAN
    across all four frame format configurations.
 
-Reproducing the Results
------------------------
+Run the experiment
+------------------
 
 Run all five configurations and regenerate the figures from the recorded
-``.sca`` and ``.vec`` files:
+``.sca`` and ``.vec`` files.
 
 .. code-block:: bash
 
    cd showcases/can/arbitration
    for c in PriorityArbitration FormatClassical FormatCanFdNoBrs FormatCanFdBrs FormatCanXl; do
-       rodas -u Cmdenv -c "$c"
+       rodas --release -u Cmdenv -r 0 -c "$c"
    done
    python3 plot_results.py
 
-Sources: :download:`omnetpp.ini <../omnetpp.ini>`,
+Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanArbitrationShowcase.ned <../CanArbitrationShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`

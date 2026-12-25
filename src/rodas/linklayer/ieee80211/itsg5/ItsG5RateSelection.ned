@@ -7,12 +7,16 @@ package rodas.linklayer.ieee80211.itsg5;
 import inet.linklayer.ieee80211.mac.rateselection.QosRateSelection;
 
 //
-// Rate selection module for ITS-G5 profile 2 supporting legacy 10 MHz and NGV modes.
+// Chooses a transmission mode for ITS-G5 profile 2.
 //
-// Extends ~QosRateSelection by inspecting ~ItsG5TransmissionReq tags on outgoing
-// data frames (and RTS frames protecting them). Selects the configured legacy
-// IEEE 802.11p 10 MHz mode for `ITS_G5_NON_NGV_10` requests, or selects an IEEE
-// 802.11bd NGV mode matching the base MCS and the requested `midamblePeriodicity`.
+// When ~ItsG5TransmissionReq specifies `ITS_G5_NON_NGV_10` the sender uses the
+// configured legacy 10 MHz data mode. In the extended build, a request-to-send
+// (RTS) frame protecting that data also uses a legacy format so the same peer
+// can decode it.
+//
+// For a next-generation vehicular (NGV) request, the module keeps the chosen
+// modulation and coding scheme and applies `midamblePeriodicity`. This sets the
+// spacing of training symbols within the transmission.
 //
 // @see ~ItsG5TransmissionReq, ~ItsG5Interface, ~ItsG5Mac, ~QosRateSelection
 //

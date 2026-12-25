@@ -7,15 +7,13 @@ package rodas.mobility.sumo;
 import inet.mobility.base.MobilityBase;
 
 //
-// Mobility model that tracks the pose and velocity of a bound SUMO pedestrian.
+// Tracks one named pedestrian in SUMO. Enable `observePedestrians` on
+// ~SumoScenarioManager.
 //
-// Binds to the named person in ~SumoScenarioManager (which must enable
-// `observePedestrians`) and updates its Cartesian position, yaw orientation
-// (converted from SUMO's clockwise-from-north heading), and 3D walking velocity
-// discretely at each SUMO step boundary. Acceleration is reported as zero.
-//
-// The inherited `coordinateSystemModule` parameter is cleared to `""` because
-// SUMO already reports metric Cartesian coordinates.
+// Each traffic step supplies Cartesian coordinates in metres, a heading and a
+// walking velocity. The module converts the clockwise heading from north into
+// the scene's yaw angle. It reports zero acceleration. SUMO already supplies
+// the scene coordinates, so `coordinateSystemModule` is empty.
 //
 // @see ~SumoScenarioManager, ~SumoMobility, ~SumoNodeManager, ~MobilityBase
 //

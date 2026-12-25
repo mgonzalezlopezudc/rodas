@@ -1,14 +1,57 @@
-# SUMO traffic lights
+# Which paths through a junction share a traffic light?
 
-The south-to-east movement uses signal index 0. The west-to-north and
-west-to-east movements share index 1. At 0.5 s the south movement is priority
-green and the west movements are red. At 1.2 s the south movement is yellow.
-At 1.8 s the south movement is red and both west movements are permissive green.
+A **movement** is one route through a junction, from an incoming lane to
+an outgoing lane. This example has three movements but only two signal
+indices. Both routes from the west follow the same signal, so their lights
+change together.
 
-Run `General` in Qtenv to display these permissions. `NoSignalOverlay`
-runs the same traffic with the collection and display of signal states disabled.
+```mermaid
+flowchart LR
+    S["From south"] --> A["Signal 0"] --> E["Exit east"]
+    W["From west"] --> B["Signal 1"]
+    B --> E
+    B --> N["Exit north"]
+```
 
-Regenerate the checked-in network from this directory with Eclipse SUMO 1.25.0.
+With the [extended RODAS build](../../../../README.md#extended-framework)
+active, run from this directory. Open the 2D canvas and pause at the
+times in the table.
+
+```sh
+rodas --release -u Qtenv -c General -r 0
+rodas --release -u Qtenv -c NoSignalOverlay -r 0
+```
+
+`SumoScenarioManager` samples the light called `crossing` every 100 ms.
+`SumoTrafficLightCanvasVisualizer` uses each connection's `linkIndex` in
+[roads.net.xml](roads.net.xml) to select a character from the sampled
+state. Index 0 selects the first character and index 1 the second.
+
+| Simulation time | SUMO state | From south to east | From west to north or east |
+| --- | --- | --- | --- |
+| 0.5 s | `Gr` | Green with priority | Red |
+| 1.2 s | `yr` | Yellow | Red |
+| 1.8 s | `rg` | Red | Green, yield to conflicting traffic |
+
+These samples come from the 3.2 s `General` run with seed set 0.
+Compare upper-case `G` and lower-case `g` to see which movements have
+priority. In `NoSignalOverlay` the manager stops collecting the light
+states and the visualizer hides them. SUMO still controls traffic with
+the same program.
+
+For a text trace, use this command and look for `SUMO signal crossing`.
+
+```sh
+rodas --release -u Cmdenv -c General -r 0 --cmdenv-express-mode=false \
+    --cmdenv-event-banners=false '--cmdenv-log-prefix=%t|%M|' \
+    '--*.sumoManager.cmdenv-log-level=detail'
+```
+
+## Rebuild the road network
+
+The example includes the generated network. To recreate it with SUMO
+1.25.0, use the following command. The `--tls.group-signals` option lets
+the two movements from the west share index 1.
 
 ```sh
 netconvert --node-files roads.nod.xml --edge-files roads.edg.xml \

@@ -89,7 +89,7 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
     MacTxState txState = MacTxState::IDLE;                             ///< Current MAC transmitter state.
     bool busBusy = false;                                              ///< Tracked bus busy state.
     long biddingQueuePacketId = -1;                                    ///< Queue packet ID currently bidding under `reselectOnRetry` (-1 if none).
-    simtime_t currentFrameStartTime = SIMTIME_ZERO;                    ///< Timestamp of first transmission attempt for the active frame.
+    simtime_t currentFrameStartTime = SIMTIME_ZERO;                    ///< Start of the tracked attempt. With queue reselection, the next bid resets this time if no attempts remain counted.
     int currentFrameAttempts = 0;                                      ///< Total arbitration attempts made for the active frame.
     std::map<long, std::pair<simtime_t, int>> txAttemptInfo;           ///< Per-packet `(firstAttemptTime, attemptCount)` tracking across retries.
     std::deque<Packet *> rxBuffer;                                     ///< Bounded RX buffer when `rxBufferCapacity > 0`.
@@ -114,7 +114,7 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
     static simsignal_t canArbitrationLostSignal;                       ///< Emitted (1) when an arbitration bid loses to a higher-priority frame.
     static simsignal_t canArbitrationAttemptSignal;                    ///< Emitted (1) on each arbitration bid submitted.
     static simsignal_t canArbitrationWonSignal;                        ///< Emitted (1) when an arbitration bid wins the bus.
-    static simsignal_t canTxDelaySignal;                               ///< Emitted with queueing-to-ACK latency upon successful transmission.
+    static simsignal_t canTxDelaySignal;                               ///< Time from currentFrameStartTime to successful transmission confirmation.
     static simsignal_t canRetransmissionsSignal;                       ///< Emitted (1) on each retry attempt after an initial failure.
     static simsignal_t canTransmissionConfirmedSignal;                 ///< Tree ID after acknowledgement or internal loopback.
     static simsignal_t canPayloadBytesSentSignal;                      ///< Emitted with payload byte length upon successful transmission.

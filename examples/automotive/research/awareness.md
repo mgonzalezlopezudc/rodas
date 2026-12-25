@@ -2,7 +2,7 @@
 
 [Research review](README.md) · Topics 9 and 15
 
-**A receiver can lose track of a vehicle or pedestrian even when every transmitted packet arrives promptly.** Congestion control can postpone the next report. An object selector can also leave a particular pedestrian out of a succession of reports. Both mechanisms require following the information available to the receiver between packets.
+**A receiver can lose track of a vehicle or pedestrian even when every transmitted packet arrives promptly.** Congestion control can postpone the next report. An object selector can also leave a particular pedestrian out of a succession of reports. To distinguish them, record when each object was last reported and when the receiver stopped using that information.
 
 ## 9. When congestion control interrupts vehicle following
 
@@ -19,7 +19,7 @@ Decentralized congestion control (DCC) lets each ITS-G5 station limit its use of
 
 [Ploeg et al., 2015](https://doi.org/10.1109/TITS.2014.2349498) already studied a switch to an estimate based on onboard sensing when communication deteriorates. [Ibrahim et al., 2022](https://publications.tno.nl/publication/34639727/bfDpYL/ibrahim-2022-delay-aware.pdf) studied predictive platoon control across delay, headway and congestion-limited message rates. Both provide stronger alternatives to a controller that simply withdraws its target. The RODAS question is whether the sender's rate policy can itself force withdrawals on an otherwise lossless link.
 
-### A test of controller expiry
+### When the follower stops using a report
 
 [ETSI TS 103 900 V2.3.1, §6.1.2](https://www.etsi.org/deliver/etsi_ts/103900_103999/103900/02.03.01_60/ts_103900v020301p.pdf#page=13) bounds vehicle CAM generation intervals between 100 and 1,000 ms. [RODAS’s optional feedback](../../../src/rodas/node/its/ItsStation.ned) defaults to off. When enabled, [CamService](../../../src/rodas/applications/its/CamService.cc) raises the minimum linearly from its default 100 ms at an effective channel busy ratio of 0.62 to 1,000 ms at 1. This interpolation is a model choice.
 
@@ -33,7 +33,9 @@ flowchart LR
 
 *Hypothetical timing with the default [controller deadline](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.ned). For a sustained effective busy ratio r between 0.62 and 1, the minimum interval in milliseconds is 100 + 900 × (r − 0.62) / 0.38. It crosses 600 ms at about 0.831. At 0.85 the shortest lapse is about 45 ms, even with perfect delivery. Motion checks and access delays can extend it. The threshold is sufficient for a lapse in this calculation. A quieter channel can also have long gaps between reports.*
 
-Extend [Platoon](../connected/omnetpp.ini) with competing traffic. With the [DCC transmission gate](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc) always enabled, switch generation feedback on and off across matched seeds and braking events. Test whether feedback lowers packet latency yet increases time without a cruise target and the 95th percentile of absolute spacing error. Sweep the deadline across the predicted interval and include light traffic. Measure spacing directly from SUMO at every step because [the controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc) records errors only on usable updates. If target lapses increase but spacing is unchanged, the evidence stops at controller availability.
+In the [connected driving example](../connected/), shortening the age limit to 80 ms made `CooperativeCruiseControl` drop its speed target between reports. In `HeldPosition`, a report arrived at about 1.086 s with a position sampled at 1.073 s. The target expired at 1.153 s. The sender's sampling time matters even on a fast radio link.
+
+**Proposed test.** Extend [Platoon](../connected/omnetpp.ini) with competing traffic. With the [DCC transmission gate](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc) always enabled, switch generation feedback on and off across matched seeds and braking events. Test whether feedback lowers packet latency yet increases time without a cruise target and the 95th percentile of absolute spacing error. Sweep the deadline across the predicted interval and include light traffic. Measure spacing directly from SUMO at every step because [the controller](../../../src/rodas/applications/its/sumo/CooperativeCruiseControl.cc) records errors only on usable updates. If target lapses increase but spacing is unchanged, the evidence stops at controller availability.
 
 ## 15. Which objects to report under congestion
 
@@ -50,6 +52,6 @@ Extend [Platoon](../connected/omnetpp.ini) with competing traffic. With the [DCC
 
 ### A test of missed pedestrian reports
 
-The [awareness example](../awareness/) uses an ideal sensor and [private payloads](../../../src/rodas/applications/its/PerceptionService.cc) with sender-local object IDs. It sends every in-range target and lacks ETSI encoding, occlusion and receiver tracking.
+In the [awareness example](../awareness/), the roadside sensor sent 12 CPMs. In `Stopped` only the last five contained the pedestrian, who entered sensor range between samples. The sensor reports every configured target within range, with no obstruction or measurement error. The [private payloads](../../../src/rodas/applications/its/PerceptionService.cc) use IDs assigned by each sender. Combining reports into a track for one pedestrian would require matching those IDs across sources.
 
 Add a crossing with a blocked view, competing vehicle tracks and a pedestrian who waits before stepping out. Disable pedestrian self-reports to isolate roadside perception. Compare prediction error ranking, an ETSI-inspired class and time rule, and prediction ranking with a reserved pedestrian refresh. Match packet sizes, send opportunities and traffic seeds. Drop the first pedestrian report in one paired condition. Test whether refresh reduces the fraction of crossings with no pedestrian track before curb departure without increasing vehicle tracking error. Count never-detected pedestrians and check false tracks under sensor noise. Use ground truth only for scoring. A gain confined to perfect sensing would limit the result to that model.

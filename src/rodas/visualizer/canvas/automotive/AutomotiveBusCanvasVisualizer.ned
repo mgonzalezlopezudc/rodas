@@ -5,7 +5,14 @@ package rodas.visualizer.canvas.automotive;
 import inet.visualizer.base.VisualizerBase;
 import rodas.visualizer.contract.IAutomotiveBusVisualizer;
 
-// Passive display of bus events emitted by the selected part of the network.
+//
+// Displays activity on a CAN, LIN or FlexRay bus in Qtenv.
+//
+// Set `displayBus` to true, choose the `busType` and limit `moduleFilter`
+// to the network of interest. For example, follow the CAN bus feeding a
+// gateway separately from its FlexRay output. Each panel observes signals
+// from the chosen modules without sending traffic.
+//
 simple AutomotiveBusCanvasVisualizer extends VisualizerBase like IAutomotiveBusVisualizer
 {
     parameters:

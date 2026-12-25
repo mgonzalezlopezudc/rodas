@@ -1,17 +1,20 @@
 # How much does knowledge of braking capability help?
 
-**Keep the fixed 15 ms and midpoint policies as benchmarks.** Accounting
-for bounded estimation error avoided three contacts and added one
-compared with the point estimate. That net reduction of 1.56 percentage
-points fell short of the five-point target and cost 25.7% more sender
-airtime. Knowing the exact braking limits improved classification but
-produced the most contacts among the three new policies.
+**Knowing the exact braking limits improved urgency classification
+but gave the most contacts of the three new policies.** On the same
+128 [stopping-margin episodes](risk.md), using a conservative estimate
+instead of taking each estimate at face value prevented three contacts
+and added one. The net reduction of 1.56 percentage points fell short of the
+five-point target and cost 25.7% more sender airtime.
 
-This follow-up reuses the 128 [stopping-margin episodes](risk.md).
-Each episode holds the vehicles, radio seed, interference and onboard
-workload fixed across policies. Three new live simulations per episode
-compare the same CAM observations under different braking assumptions.
-Since the first study motivated this comparison, it is exploratory.
+The front car receives position and speed reports called Cooperative
+Awareness Messages (CAMs) from the two cars behind it. To estimate
+how long the rear car can wait before braking, `EmergencyBrakeApp` also
+needs braking limits. The experiment changes those assumptions while
+keeping the vehicles, radio seed, interference and onboard workload
+fixed. Compare the selected repeat interval with actual receipt in
+[episode 2031](#what-goes-wrong-with-a-precise-estimate). The experiment
+is exploratory because the earlier results motivated this comparison.
 
 ## Decision and design
 
@@ -21,7 +24,7 @@ fixed 15 ms would warrant independent confirmation. Conservative
 estimates could prevent late warnings, or simply spend more airtime
 on vehicles that would stop anyway. Count every fallback and require
 all 128 pairs. At this size the worst-case 95% Wilson half-width for
-one contact rate is 8.5 percentage points. Report discordant pairs.
+one contact rate is 8.5 percentage points. Count pairs in which only one policy led to contact.
 
 The cars cruise at constant speed before onset. Their CAMs reveal
 speed and position but cannot identify maximum braking capability.
@@ -132,23 +135,25 @@ bounded policy selected 15 ms in 126 episodes on the initial draw.
 Larger uncertainty effectively pushes this policy toward fixed fast
 repetition.
 
-The next experiment should estimate the probability of delivery before
-the braking deadline under each interval. Compare that rule against
-fixed 15 ms and the earlier midpoint policy on fresh episodes with a
-common airtime budget. The main question is whether the sender can
-recognize when a slower interval risks losing every warning.
+The [deadline study](deadline.md) estimates how often a warning arrives
+before the braking deadline for each choice of interval. It uses fresh
+episodes and gives every policy the same three submissions. This
+separates the effect of spacing from the number of chances to deliver
+the warning.
 
 ### Running the study
 
-Use the [platform environment](README.md) with SUMO, a release build,
-Matplotlib and a fresh results directory with at least 1 GB free.
+Use the [extended INET environment](../../../README.md#extended-framework)
+with a release build, SUMO and Matplotlib. Choose a fresh results
+directory with at least 1 GB free.
 
 ```sh
 cd examples/automotive/platform
 python3 capability.py --jobs 6 --results results/capability
+python3 experiments.py compare capability results/capability
 ```
 
-Add `--reuse` to validate and analyze existing simulation output.
+Add `--reuse` to the `capability.py` command to analyze existing results.
 The [trial table](capability.csv) adds effective braking assumptions
 in m/s² to the original fields. The [summary](capability-summary.csv)
 includes 95% Wilson intervals and counts of 15 ms selections (`fast`).
@@ -159,11 +164,17 @@ draw from the distribution of contact counts on redraws.
 
 ### Verification
 
-All 384 runs completed. Each run matched its selected fixed control on
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all four tables and the plot byte for byte across 384 runs.
+Each run matched the fixed control with the same interval on all
 shared outcomes, including contact, latency and sender airtime. The
 recorded gap and report ages matched the earlier midpoint run. All
 rear vehicles without contact stopped by 6 s. Replay matched every
-live decision at zero and ±0.5 m/s². An independent calculation using
+live decision at zero and ±0.5 m/s².
+
+### Checks during development
+
+An independent calculation using
 the difference in stopping distances reproduced both redraw means at
 ±0.5 m/s². Presenting the point run as the known-limits case triggered
 the expected parameter mismatch. A fresh midpoint run for episode 2000

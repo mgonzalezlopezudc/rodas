@@ -7,13 +7,16 @@ package rodas.applications.its;
 import inet.common.SimpleModule;
 
 //
-// ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.
+// Distributes warnings using Decentralized Environmental Notification Messages
+// (DENMs) under ETSI TS 103 831 Release 2.
 //
-// Manages the lifecycle of ~DenmPacket hazard notifications over BTP-B (port 2002)
-// and ~GeoNetworking GeoBroadcast. Supports programmatic event origination,
-// updates, and cancellations (e.g., driven by ~DenmEventSource), scheduled
-// repetitions, validity expiration tracking, and duplicate/obsolete filtering
-// of incoming DENM actions.
+// An event source such as ~DenmEventSource starts a warning. The service can
+// repeat it, update its details or cancel it. A ~DenmPacket travels on BTP-B
+// port 2002 using ~GeoNetworking GeoBroadcast to reach the destination area.
+//
+// The receiver tracks each event by its action identifier, filters duplicate
+// and outdated reports, and removes expired warnings. Several received packets
+// can therefore describe one event.
 //
 // @see ~DenmEventSource, ~DenmPacket, ~ItsPosition, ~Btp, ~GeoNetworking
 //

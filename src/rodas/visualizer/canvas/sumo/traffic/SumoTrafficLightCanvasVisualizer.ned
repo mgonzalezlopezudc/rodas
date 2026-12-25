@@ -7,17 +7,21 @@ package rodas.visualizer.canvas.sumo.traffic;
 import inet.visualizer.base.VisualizerBase;
 
 //
-// Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.
+// Shows which movements a traffic signal permits in the current SUMO step.
 //
-// Reads signalized `<connection>` elements from `roadNetwork` for traffic
-// light controllers listed in `trafficLightIds` on ~SumoScenarioManager, and
-// updates their visual aspects from the live `trafficLights` snapshot on each
-// display refresh. By default, renders colored stop-line-to-exit movement
-// arrows. When `displaySignalHeads` is true, approaches with a single common
-// signal state render as compact three-lamp vehicle signal heads or `WALK`/`WAIT`
-// pedestrian indicators, while multi-signal approaches remain arrows.
+// A movement connects an incoming lane to an outgoing lane. The `linkIndex`
+// of its `<connection>` in `roadNetwork` selects a character in the
+// controller's state string. Include that controller in `trafficLightIds`
+// on ~SumoScenarioManager. The display reads the latest snapshot on refresh.
 //
-// @see ~SumoTrafficLightOsgVisualizer, ~SumoRoadNetworkCanvasVisualizer, ~SumoTrafficCanvasVisualizer, ~SumoScenarioManager
+// By default, an arrow shows each movement from the stop line to its exit.
+// With `displaySignalHeads`, movements sharing one state on an approach
+// can use a three-lamp signal or a pedestrian `WALK`/`WAIT` indicator.
+// Separate arrows remain visible when different turns have different states.
+// The display reads the controller directly. A vehicle relying on radio
+// messages may have older information.
+//
+// @see ~SumoTrafficLightOsgVisualizer, ~SumoRoadNetworkCanvasVisualizer, ~SumoTrafficCanvasVisualizer
 //
 simple SumoTrafficLightCanvasVisualizer extends VisualizerBase
 {

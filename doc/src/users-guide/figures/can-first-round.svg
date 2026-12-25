@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 286" role="img" aria-labelledby="round-title">
+  <title id="round-title">First CAN round, with simulation time in milliseconds</title>
+  <style>
+    text {font:16px "DejaVu Sans",sans-serif; fill:#213c53;text-anchor:middle}
+    .name {font-weight:bold;text-anchor:end}
+    .data {font-weight:bold}
+    .axis {stroke:#7a94a9;stroke-dasharray:4 4}
+  </style>
+  <rect width="840" height="286" rx="14" fill="#f7fafc"/>
+  <text x="470" y="30" class="data">Simulation time (ms)</text>
+  <g class="axis">
+    <path d="M155 68V249 M354 68V249 M553 68V249 M787 68V249"/>
+  </g>
+  <text x="155" y="57">1.000</text><text x="354" y="57">1.226</text>
+  <text x="553" y="57">1.452</text><text x="787" y="57">1.718</text>
+  <g class="name">
+    <text class="name" x="139" y="105">Powertrain</text>
+    <text class="name" x="139" y="167">Body</text>
+    <text class="name" x="139" y="229">Diagnostic</text>
+  </g>
+  <path fill="#ffe4ce" stroke="#cb6628" d="M155 139h199v44H155Z M155 201h398v44H155Z"/>
+  <path fill="#bceade" stroke="#0a8276" d="M155 77h194v44H155Z M354 139h194v44H354Z M553 201h234v44H553Z"/>
+  <text class="data" x="252" y="105">Send · 220 µs</text>
+  <text x="254" y="167">Wait · 226 µs</text>
+  <text class="data" x="451" y="167">Send · 220 µs</text>
+  <text x="354" y="229">Wait in queue · 452 µs</text>
+  <text class="data" x="670" y="229">Send · 266 µs</text>
+  <text x="470" y="271">Diagnostic message · 718 µs from release to confirmation</text>
+</svg>

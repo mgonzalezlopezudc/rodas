@@ -6,7 +6,13 @@ package rodas.visualizer.common;
 
 import rodas.visualizer.contract.IPacketExchangeVisualizer;
 
-// Canvas-only exchange display, usable when the canvas feature is optional.
+//
+// Places a packet exchange display on the canvas when a compatible
+// visualizer is available. The subject selects the modules to observe.
+// The target selects the canvas on which to draw the exchanges.
+//
+// @see ~PacketExchangeCanvasVisualizer
+//
 module PacketExchangeVisualizer like IPacketExchangeVisualizer
 {
     parameters:

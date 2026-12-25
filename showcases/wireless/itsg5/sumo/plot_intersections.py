@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot the six matched runs produced by tests/misc/sumo/check-intersections.py."""
+"""Plot the six main runs from the SUMO intersection comparison."""
 
 import argparse
 import csv
@@ -31,6 +31,12 @@ def read_trips(directory):
             trips[key] = (travel, wait)
     expected = {(config, car) for config in ADVICE for car in ("west", "south")}
     expected.update((config, car) for config in PRIORITY for car in ("emergency", "ordinary1", "ordinary2"))
+    # Older exports contain just the six runs in the figure. Newer exports
+    # add two controls with reception blocked, covering five more trips.
+    blocked = {(config + "NoDelivery", car) for config, car in expected
+               if config in ("IntersectionSpeedAdvice", "CorridorPriority")}
+    if trips.keys() & blocked:
+        expected.update(blocked)
     if trips.keys() != expected:
         raise ValueError(f"Unexpected or missing trips {trips.keys() ^ expected}")
     return trips

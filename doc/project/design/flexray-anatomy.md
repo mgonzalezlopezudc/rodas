@@ -1,12 +1,32 @@
 # FlexRay anatomy
 
-> **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [FlexRay interface decision](decisions.md#d-flexray-ports), [FlexRay standards profile](../evidence/protocol/flexray/standards.md)
+A FlexRay cluster is a group of electronic control units (ECUs) that share
+a transmission schedule. The host application writes data into a buffer.
+Its controller chooses the buffer when the assigned slot opens. The
+physical layer (PHY) then sends the frame on the selected channel.
 
-An RODAS FlexRay cluster is a group of electronic control units (ECUs) that use the same configured schedule. Each ECU runs the schedule on its own oscillator and learns the timing of the other ECUs from received frames. The host writes data into a transmit buffer. The controller selects that buffer when its slot comes up and sends the frame on the assigned channel. A dual-channel ECU has one controller and separate physical paths for A and B. [FlexRay node](../../../src/rodas/node/flexray/FlexRayNode.ned) · [FlexRay interface decision](decisions.md#d-flexray-ports)
+Every ECU runs the schedule on its own oscillator. It learns where other
+ECUs place their cycle boundaries by observing their frames. This is
+why a cluster needs both a common configuration and a startup procedure.
+
+For a first run see the [user guide](../../src/users-guide/ch-flexray.rst).
+To trace the timing in code, see the
+[developer guide](../../src/developers-guide/ch-flexray.rst). The
+[standards profile](../evidence/protocol/flexray/standards.md) describes
+which digital behavior the model covers.
 
 ## From an ECU to the cluster
 
-This example shows `node[0]` in the mixed topology. The other ECUs attach to the same passive bus on A and the same active star on B. The dashed lines show local clock dependencies and the controller's configuration lookup. The solid lines carry messages or wire activity.
+In the [mixed example](../../../examples/flexray/FlexRayCluster.ned),
+all three nodes attach to a shared wire on A and an active star on B.
+The diagram shows the inside of `node[0]`. One controller operates both
+channels. Dashed arrows show where modules read the configuration and
+the local clock. Solid lines carry messages or wire activity.
+
+RODAS supplies the FlexRay modules. INET supplies the clock, dispatchers
+and the passive `WireJunction` used for taps along the bus. In the INET
+checkout its implementation is in
+`src/inet/physicallayer/wired/common/WireJunction.cc`.
 
 ```mermaid
 flowchart LR
@@ -31,19 +51,24 @@ flowchart LR
 
 | Part | What it does |
 | --- | --- |
-| `FlexRayClusterConfiguration` | Loads and validates the XML schedule. Stores the cycle geometry and each node's channel, timing, and transmit assignments. Its getters supply configuration to the controllers. [Configuration module](../../../src/rodas/linklayer/flexray/FlexRayClusterConfiguration.cc) |
+| `FlexRayClusterConfiguration` | Loads and validates the XML schedule. Stores the segment lengths and each node's channels, timing and transmit slots. Its getters supply configuration to the controllers. [Configuration module](../../../src/rodas/linklayer/flexray/FlexRayClusterConfiguration.cc) |
 | `FlexRayNode` | Composes a local clock, an optional FlexRay host, an interface table, a message dispatcher, and the FlexRay interface. [Node wiring](../../../src/rodas/node/flexray/FlexRayNode.ned) |
 | `FlexRayInterface` | Connects the host side to one controller and instantiates a `FlexRayPhy` for each enabled wire port. Channel A uses controller gate index `0` and B uses `1`. [Interface wiring](../../../src/rodas/linklayer/flexray/FlexRayInterface.ned) |
 | `FlexRayController` | Owns the host buffers and the local cycle. Assembles frames, handles slot timing and validation, and implements wakeup, startup, and clock synchronization. [Controller state](../../../src/rodas/linklayer/flexray/FlexRayController.h) |
 | `FlexRayPhy` and `FlexRayWire` | The PHY encodes frames, drives symbols, and recognizes activity and decoded frames on one channel. It supplies the transmission duration. The wire channel supplies propagation delay. [PHY](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc) · [Wire](../../../src/rodas/physicallayer/wired/flexray/FlexRayWire.ned) |
-| `WireJunction` or `FlexRayActiveStar` | Passive taps propagate activity along a bus. An active star selects ingress activity and forwards it to the other enabled branches after a delay. A sleeping star can recognize wakeup on an enabled branch and start forwarding after its reaction time. Both topologies carry transmission-shortening updates. [Passive junction](../../../src/inet/physicallayer/wired/common/WireJunction.cc) · [Active star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) |
+| `WireJunction` or `FlexRayActiveStar` | Passive taps propagate activity along a bus. An active star selects a signal from one branch and forwards it to the other enabled branches after a delay. A sleeping star can recognize wakeup on an enabled branch and start forwarding after its reaction time. If a transmitter stops early, both topologies propagate the new end time. [Bus wiring](../../../examples/flexray/FlexRayCluster.ned) · [Active star](../../../src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.cc) |
 | `FlexRayDemoApp` | Generates configured periodic and sporadic streams. Identified payloads let a receiver consolidate redundant copies and accept the latest sequence for a stream. [Demo application](../../../src/rodas/applications/flexray/FlexRayDemoApp.cc) |
 | `FlexRayFaultLink` | Inserts a scripted omission or encoded-bit error on a two-port link in a controlled experiment. [Fault link](../../../src/rodas/physicallayer/wired/flexray/FlexRayFaultLink.cc) |
 | `FlexRayEventRecorder` | Subscribes to application, controller-buffer and wire observations and writes TSV traces with a JSON manifest for offline analysis. [Event recorder](../../../src/rodas/applications/flexray/measurement/FlexRayEventRecorder.ned) |
 
 ## One communication cycle
 
-An **action point** is a scheduled instant inside a static slot or dynamic minislot at which a transmission can start. A **macrotick** is the unit of the controller's communication schedule. The sequence below shows the example cluster's nominal 5 ms cycle. Each controller maps the same configured macroticks to its own oscillator time. [Model timing](../evidence/model/flexray/notes.md) · [FlexRay examples](../../../examples/flexray/README.md)
+In the [example cluster](../../../examples/flexray/README.md), each
+communication cycle lasts a nominal 5 ms. The controller measures the
+schedule in **macroticks** of nominally 1 µs. A transmission can start
+at the **action point**, four macroticks after the start of the assigned
+slot or minislot. The [timing notes](../evidence/model/flexray/notes.md)
+explain how local oscillator time maps to the schedule.
 
 ```mermaid
 flowchart LR
@@ -61,11 +86,35 @@ flowchart LR
 
 ### The same dynamic slot can start earlier on B
 
-In the scheduling showcase, ECU 1 has a slot 87 buffer on each channel. When slot 86 is empty on both channels, the slot 87 copies start together. Filling ECU 0's slot 86 buffer on A makes that slot occupy several minislots, so in cycle 8 the A copy of slot 87 starts about 27 µs later and reaches ECU 2 about 27 µs later. The start and delivery times on B and the start of static slot 3 are identical across the two runs. [Scheduling showcase](../../../showcases/flexray/scheduling/doc/index.rst) · [Mixed XML schedule](../../../examples/flexray/mixed.xml)
+In the [scheduling showcase](../../../showcases/flexray/scheduling/doc/index.rst),
+ECU 1 has a transmit buffer for slot 87 on each channel. When slot 86
+is empty on both channels, the slot 87 copies start together. ECU 0 can
+also use slot 86 on A, as in the [mixed schedule](../../../examples/flexray/mixed.xml).
+That transfer takes several minislots. The table shows the effect on
+cycle 8, measured relative to ECU 0's cycle start.
+
+| Slot 86 on A | Slot 87 starts on A | Slot 87 starts on B | Slot 87 reaches ECU 2 on A |
+|---|---:|---:|---:|
+| Empty | 2,988.142 µs | 2,988.142 µs | 3,020.120 µs |
+| Occupied | 3,015.139 µs | 2,988.142 µs | 3,047.120 µs |
+
+Only A moved. The extra traffic delayed its copy by about 27 µs. Static
+slot 3 still started at 74.007 µs in both runs.
 
 ## Follow a static payload
 
-Suppose the host writes two bytes for its configured static slot 3 on A. The controller uses the slot ID, channel, cycle repetition, and cycle offset in `FlexRayReq` to select the buffer. At the slot boundary the controller snapshots the value and pads it to the configured static size, 16 bytes in the example cluster. The frame carries a five-byte `FlexRayHeader`, the payload, and a three-byte `FlexRayTrailer`. Assembly copies the configured header CRC and computes the frame CRC for the transmitting channel. The PHY turns the serialized bytes into an encoded transmission with framing sequences. The request tag remains host-side metadata. [Host tags](../../../src/rodas/linklayer/flexray/FlexRayReq.msg) · [Frame chunks](../../../src/rodas/linklayer/flexray/FlexRayHeader.msg) · [Frame assembly](../../../src/rodas/linklayer/flexray/FlexRayController.cc) · [Frame codec](../../../src/rodas/linklayer/flexray/FlexRayFrameSerializer.cc)
+Suppose a host writes two bytes for static slot 3 on channel A. The
+[`FlexRayReq` tag](../../../src/rodas/linklayer/flexray/FlexRayReq.msg)
+names a buffer by slot, channel, cycle repetition and cycle offset.
+The last two fields select the cycles in which it may transmit.
+
+At the slot boundary the [controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
+copies the current value and pads it to 16 bytes. It builds a frame with
+a five-byte header, the padded payload and a three-byte trailer. It
+copies the configured header checksum (CRC) and computes the frame CRC
+for the transmitting channel. The [frame codec](../../../src/rodas/linklayer/flexray/FlexRayFrameSerializer.cc)
+and PHY turn the assembled frame into an encoded transmission.
+The request tag stays on the host side.
 
 ```mermaid
 sequenceDiagram
@@ -84,11 +133,30 @@ sequenceDiagram
     C->>D: At slot end, deliver payload with FlexRayInd
 ```
 
-The receive PHY checks coding and reconstructs packet bytes. The controller checks the CRCs and the frame's contents for its local slot and cycle. It delivers each accepted non-null frame at slot end in normal active or normal passive operation. `FlexRayInd` identifies the observed channel, slot, and cycle. Redundant copies may therefore produce two host indications, one for each channel. In the example above, the host receives the padded static payload. [Controller receive path](../../../src/rodas/linklayer/flexray/FlexRayController.cc) · [Dual-channel fixture](../../../tests/protocol/flexray/FlexRayStaticDualChannel.test)
+The receiving PHY checks the coding and reconstructs the bytes. Its
+[controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
+checks the CRCs, slot and cycle. In normal active or normal passive
+operation, the controller delivers each accepted frame containing data
+at slot end. The application receives the padded payload and a
+`FlexRayInd` tag identifying the channel, slot and cycle.
+
+With two channels a host may receive two indications for one update.
+[Dual-channel delivery](../../../tests/protocol/flexray/FlexRayStaticDualChannel.test)
+exercises that path. The [workload showcase](../../../showcases/flexray/workloads/doc/index.rst)
+shows how the receiving application can use sequence numbers to
+suppress duplicate values.
 
 ### Packet and wire classes
 
-`Packet` serves three roles along this path. A host write carries `FlexRayReq`, the assembled frame contains `FlexRayHeader` and `FlexRayTrailer` chunks, and a delivered payload carries `FlexRayInd`. The diagram shows the possible contents across those different packet instances. The transmitting PHY wraps the assembled packet in `FlexRayWireSignal` and puts the encoded bits on that signal. A driven-low signal carries no frame packet. [Host tags](../../../src/rodas/linklayer/flexray/FlexRayReq.msg) · [Frame chunks](../../../src/rodas/linklayer/flexray/FlexRayHeader.msg) · [Wire signal](../../../src/rodas/physicallayer/wired/flexray/FlexRayWireSignal.h) · [PHY](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc)
+The diagram shows three different uses of an INET `Packet`. The host
+write carries `FlexRayReq`, the assembled frame contains
+[`FlexRayHeader` and `FlexRayTrailer`](../../../src/rodas/linklayer/flexray/FlexRayHeader.msg),
+and the delivered payload carries `FlexRayInd`. The
+[transmitting PHY](../../../src/rodas/physicallayer/wired/flexray/FlexRayPhy.cc)
+wraps the assembled packet in a
+[`FlexRayWireSignal`](../../../src/rodas/physicallayer/wired/flexray/FlexRayWireSignal.h)
+and attaches the encoded bits. A signal that only drives the line low
+carries no frame packet.
 
 ```mermaid
 classDiagram

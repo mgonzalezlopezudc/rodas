@@ -1,31 +1,53 @@
 # RODAS CAN Implementation Summary
 
-This document provides a human-readable overview of the **Controller Area Network (CAN)** and **ISO-TP (ISO 15765-2)** implementation in RODAS. It covers the layered architecture, class structure, runtime interactions, ready-to-run examples, and all seven quantitative showcases—complete with Qtenv topology captures and performance charts.
+A Controller Area Network (CAN) lets several computers in a vehicle share
+one bus. Each computer, or electronic control unit (ECU), can broadcast a
+frame. The frame identifier helps receivers decide which messages to
+accept. It also helps determine who gets the bus when several senders start
+together.
 
-> **Standards coverage:** [ISO 11898-1:2024](https://www.iso.org/standard/86384.html) (**Classical CAN** `CBFF`/`CEFF`, **CAN FD** `FBFF`/`FEFF` with Bit Rate Switch `BRS` and Error State Indicator `ESI`, and **CAN XL** with up to 2048 B payloads, `VCID`, `SDT`, and `AF`), **ISO 15765-2:2024** (ISO-TP segmentation, reassembly, and Flow Control), and **SocketCAN PCAP** (`LINKTYPE_CAN_SOCKETCAN`, DLT 227).
-
----
+Start with [the example network](../examples/can/CanBusExample.ned) to
+follow one packet. The [seven showcases](../showcases/can/index.rst)
+measure contention, faults, mixed traffic, filtering, transmission time,
+diagnostic transfers and polling. The diagrams below connect those
+measurements to the modules that produce them.
 
 ## 1. At a Glance
 
-RODAS models a shared CAN bus at **frame-event granularity** rather than scheduling a simulation event per bit. A central `CanBus` module arbitrates simultaneous bids using exact ISO 11898-1:2024 MSB-first bit priority, detects post-arbitration collisions among tied co-winners, aggregates wired-AND acknowledgements, and enforces error/overload superposition—while `CanPhy` computes exact dynamic and fixed bit-stuffed frame durations.
+RODAS simulates CAN at frame boundaries and other significant events.
+`CanBus` collects requests to transmit, called **bids**, and compares the
+arbitration bits in the order they would appear on the wire. At the first
+difference, a dominant zero wins over a recessive one. A sender that loses
+can bid again. If senders tie and their later bits disagree, the bus
+models a collision. `CanPhy` calculates how long the frame occupies the
+bus, including any extra bits inserted by the configured stuffing model.
 
-| Protocol Generation | Formats | Max Payload | Arbitration / Data Bitrate (Typical) | Data-Phase Stuffing | Key Features in RODAS |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| **Classical CAN** | `CBFF` (11-bit), `CEFF` (29-bit) | 8 B | 500 kbps / 500 kbps | Dynamic (5-bit rule) | CSMA/CR arbitration, Remote Frames (`RTR`), `oneShotMode`, error confinement |
-| **CAN FD** | `FBFF` (11-bit), `FEFF` (29-bit) | 64 B | 500 kbps / 2 Mbps (`BRS=1`) | Dynamic (data) + Fixed (CRC) | Dual-rate `BRS`, automatic `ESI` reflection, CRC-17 / CRC-21 |
-| **CAN XL** | `XL` (11-bit Priority ID) | 2048 B | 500 kbps / 10 Mbps | Fixed only (every 10 bits) | 8-bit `VCID`, 8-bit `SDT`, 32-bit `AF`, hardware virtual-channel filtering, zero payload-dependent timing jitter |
-| **ISO-TP** | Over CC, FD, or XL | 65,535 B SDU | Inherits link layer | Inherits link layer | SF / FF / CF / FC (`CTS`, `WAIT`, `OVFLW`), `BS`, `STmin`, `N_Bs`/`N_Cr` timers, Normal & Extended addressing |
+The [ISO 11898-1:2024](https://www.iso.org/standard/86384.html) frame
+formats below use the rates from the examples. The nominal rate applies
+during arbitration. CAN FD (Flexible Data-Rate) can switch rates for the
+data phase using the bit rate switch (BRS). CAN XL allows larger payloads.
+
+| Frame family | Base / extended format | Maximum payload | Example nominal / data rate | What changes |
+|---|---|---:|---|---|
+| Classical CAN | `CBFF` (11 bits) / `CEFF` (29 bits) | 8 B | 500 / 500 kbit/s | A remote frame can request data from another node. |
+| CAN FD | `FBFF` (11 bits) / `FEFF` (29 bits) | 64 B | 500 kbit/s / 2 Mbit/s | A larger frame can carry more data. The error state indicator (ESI) reports whether the sender is error passive. |
+| CAN XL | 11-bit priority identifier | 2,048 B | 500 kbit/s / 10 Mbit/s | A virtual channel identifier (VCID), service data unit type (SDT) and acceptance field (AF) describe the traffic. |
+
+ISO-TP (ISO 15765-2) is a transport protocol above CAN. It splits a long
+application message into frames and reassembles them at the receiver.
+For example, the diagnostic showcase transfers 256 bytes using either
+Classical CAN or CAN FD. The RODAS `IsoTp` module also accepts XL and
+defaults to a 65,535-byte receive buffer (`rxMaxBufferSize`).
 
 ### Source Tree Map
 
 | Subsystem | Location | Key Modules / Classes |
 | :--- | :--- | :--- |
-| **ECU Node** | `src/inet/node/can/` | `CanNode` |
-| **Application** | `src/inet/applications/canapp/` | `CanApp` |
-| **Transport (ISO-TP)** | `src/inet/transportlayer/isotp/` & `contract/isotp/` | `IsoTp`, `IsoTpHeader`, `IsoTpReq`/`IsoTpInd`, `IsoTpHeaderSerializer`, `IsoTpProtocolDissector` |
-| **Link Layer & MAC** | `src/inet/linklayer/can/` | `CanInterface`, `CanMac`, `CanAcceptanceFilter`, `CanBitTiming`, `CanIdPacketComparator`, `CanLatestValueQueue`, `CanFrameHeader`, `CanReq`/`CanInd`, `CanSocketCanPcapRecorderHelper` |
-| **Physical Layer & Bus** | `src/inet/physicallayer/wired/can/` | `CanPhy`, `CanBus`, `CanSignal` |
+| **ECU Node** | `src/rodas/node/can/` | `CanNode` |
+| **Application** | `src/rodas/applications/canapp/` | `CanApp` |
+| **Transport (ISO-TP)** | `src/rodas/transportlayer/isotp/` and `src/rodas/transportlayer/contract/isotp/` | `IsoTp`, `IsoTpHeader`, `IsoTpReq`/`IsoTpInd`, `IsoTpHeaderSerializer`, `IsoTpProtocolDissector` |
+| **Link Layer & MAC** | `src/rodas/linklayer/can/` | `CanInterface`, `CanMac`, `CanAcceptanceFilter`, `CanBitTiming`, `CanIdPacketComparator`, `CanLatestValueQueue`, `CanFrameHeader`, `CanReq`/`CanInd`, `CanSocketCanPcapRecorderHelper` |
+| **Physical Layer & Bus** | `src/rodas/physicallayer/wired/can/` | `CanPhy`, `CanBus`, `CanSignal` |
 | **Examples & Showcases** | `examples/can/`, `showcases/can/` | `CanBusExample` (5 configs) and 7 showcases |
 | **Verification Tests** | `tests/protocol/can/`, `tests/module/can_*.test` | ISO 11898-1:2024 protocol suites, lifecycle, and SocketCAN PCAP tests |
 
@@ -33,10 +55,18 @@ RODAS models a shared CAN bus at **frame-event granularity** rather than schedul
 
 ## 2. System Architecture
 
-The CAN stack follows two strict INET design principles:
+Follow the arrows from `CanApp` through the dispatchers. A short message
+can go straight to the CAN interface. A diagnostic transfer can go through
+`IsoTp` first. The interface queue orders waiting packets. The medium access
+control module (`CanMac`) selects the next packet, builds a frame and
+asks the physical layer (`CanPhy`) to bid for the shared bus. With the
+default `reselectOnRetry = true`, the MAC
+bids using a copy and pulls the original packet from the queue when it wins.
 
-1. **No shared mutable MIB across layers.** Each component owns its state and communicates with neighbours exclusively through narrow contracts: INET `Packet` + metadata tags (`CanReq`/`CanInd`) above the MAC, the `IActivePacketSink` / `IPassivePacketSource` pull contract between `PacketQueue` and `CanMac`, and typed `CanSignal` messages across `CanMac ↔ CanPhy ↔ CanBus`.
-2. **Zero-feedback observability.** All OMNeT++ `simsignal_t` notifications (`packetSentToLower`, `packetReceivedFromLower`, `canArbitrationLost`, `canTecChanged`, `canRecChanged`, `canErrorStateChanged`, etc.) are strictly observational. Attaching or removing statistics recorders or `PcapRecorder` never alters arbitration, timing, or error confinement.
+The modules exchange INET packets with metadata tags above the MAC and
+`CanSignal` messages below it. Statistics recorders observe events such
+as `canArbitrationLost`. The optional `PcapRecorder` captures the selected
+frames for later inspection.
 
 ### 2.1 Node, Interface, and Shared Bus Topology
 
@@ -82,22 +112,22 @@ flowchart TD
 
 ### 2.2 State Ownership Boundaries
 
-State across the stack falls into four clean categories:
+Use the following table to find the module responsible for a decision or a counter.
 
 | State Category | Purpose | Owner(s) |
 | :--- | :--- | :--- |
-| **Catalog (immutable)** | ISO 11898-1:2024 DLC tables, MSB-first arbitration bit layouts, CRC polynomials (`CRC-15`/`17`/`21`, `PCRC-13`, `FCRC-32`), stuffing rules, protocol IDs | `CanBitTiming`, `can::protocol`, `isotp::protocol` |
+| **Catalog (immutable)** | Data length code (DLC) tables, arbitration bits in transmission order, CRC polynomials (`CRC-15`/`17`/`21`, `PCRC-13`, `FCRC-32`), stuffing rules, protocol IDs | `CanBitTiming`, `can::protocol`, `isotp::protocol` |
 | **Configuration (init-time)** | Bitrates, `stuffingMode`, `acceptanceFilter`, `oneShotMode`, `controllerCapability`, `arbitrationWindow`, fault/overload schedules | `CanInterface`, `CanMac`, `CanAcceptanceFilter`, `CanPhy`, `CanBus`, `IsoTp` |
-| **Control (decisions)** | Egress priority ordering, TX bidding & retry vs. one-shot drop, Bus-Off withdrawal/rejoin, fault/overload injection | `PacketQueue` + `CanIdPacketComparator`, `CanMac`, `CanPhy` |
+| **Control (decisions)** | Queue order, bids, retries, bus isolation and rejoining, fault and overload injection | `PacketQueue` + `CanIdPacketComparator`, `CanMac`, `CanPhy` |
 | **Status (runtime)** | `MacTxState`, `busBusy`, `TEC`/`REC`/`errorState`, `inSuspendTransmission`, `BusPhase`, `portActive`, `pendingBids`, `activeFrame` | `CanMac`, `CanBus`, `CanPhy` |
 
 ### 2.3 Protocol Extension Without Core Edits
 
-CAN integrates into INET purely through registry self-registration—requiring no CAN-specific branches in core `src/inet/common/`:
+RODAS uses INET registries to add CAN protocol and packet handling.
 
 - `can::protocol` and `isotp::protocol` self-register in `inet::Protocol`.
 - `CanIdPacketComparator` registers `compareCanPackets` so `PacketQueue` dequeues strictly in on-wire arbitration order.
-- `CanFrameHeaderSerializer` registers in `ChunkSerializerRegistry` for SocketCAN DLT 227 wire framing.
+- `CanFrameHeaderSerializer` registers in `ChunkSerializerRegistry` for SocketCAN capture encoding.
 - `CanProtocolDissector` and `CanProtocolPrinter` power packet inspection in Cmdenv logs and Qtenv.
 - `CanSocketCanPcapRecorderHelper` converts captured frames into standard Linux SocketCAN PCAP records (`16 B` Classical CAN, `72 B` CAN FD, `12 + L B` CAN XL) readable directly by Wireshark and `tshark`.
 
@@ -106,6 +136,10 @@ CAN integrates into INET purely through registry self-registration—requiring n
 ## 3. Class Diagram & Protocol Artifacts
 
 ### 3.1 Active Modules and Helpers
+
+Start with `CanMac` in the diagram. It owns the receive filter and pulls
+outgoing packets from a queue. The controller and the shared bus use the
+same `CanBitTiming` helper to compare priorities.
 
 ```mermaid
 classDiagram
@@ -135,7 +169,7 @@ classDiagram
         -bool useIsoTp
         -simtime_t deadline
         +handleMessageWhenUp(msg)
-        #sendCanFrame(overrideRtr, rtrVal)
+        #sendCanFrame(overrideRtr, rtrVal, overrideLen, overrideDlc, overrideFormat)
     }
 
     class IsoTp {
@@ -149,7 +183,7 @@ classDiagram
     }
 
     class CanLatestValueQueue {
-        +enqueuePacket(packet)
+        +pushPacket(packet, gate)
     }
 
     class CanMac {
@@ -158,7 +192,7 @@ classDiagram
         -int tec
         -int rec
         -CanErrorState errorState
-        -bool oneShotMode
+        -int retransmissionLimit
         -int busOffRecessiveSeqCount
         #tryStartArbitration()
         #encapsulate(packet)
@@ -179,7 +213,7 @@ classDiagram
         -CanStuffingMode stuffingMode
         -double frameErrorRate
         #handleMessage(msg)
-        #shouldInjectError() bool
+        #evaluateFault(nNomBits, nDataBits, outBitPos, isTx) bool
     }
 
     class CanBus {
@@ -221,6 +255,11 @@ classDiagram
 ```
 
 ### 3.2 Headers, Tags, Signals, and Packet Tooling
+
+`CanReq` records what the sender wants to transmit. `CanFrameHeader`
+describes the resulting frame. `CanInd` tells the recipient what arrived.
+The capture helper converts frames to the SocketCAN representation,
+including any padding required by that format.
 
 ```mermaid
 classDiagram
@@ -313,20 +352,36 @@ classDiagram
 
 ### 3.3 Key Algorithmic Details
 
-- **Cross-format MSB-first arbitration (`CanBitTiming::compareArbitrationPriority`)**: Both `CanIdPacketComparator` (in `PacketQueue`) and `CanBus::resolveArbitration` compare actual on-wire arbitration bit sequences (`0` = dominant wins over `1` = recessive) per ISO 11898-1:2024 Clauses 6.6.17.4 and 6.6.17.5. For frames sharing base ID `0x100`, wire priority is strictly:
-  1. `CBFF` Data (`RTR=0, IDE=0, r0=0`)
-  2. `FBFF` (`RRS=0, IDE=0, FDF=1, res=0`)
-  3. `CAN XL` (`RRS=0, IDE=0, FDF=1, XLF=1`)
-  4. `CBFF` Remote (`RTR=1, IDE=0, r0=0`)
-  5. Extended frames (`IDE=1`) with base prefix `0x100`
-- **Hardware acceptance filtering (`CanAcceptanceFilter`)**: Evaluates comma/semicolon-separated rules of the form `id/mask` (Classical/FD) or `id/mask@vcid/vcidMask:af/afMask` (CAN XL). A frame passes if *any* rule matches `(rx & mask) == (target & mask)`; an empty filter string is promiscuous.
-- **Mailbox overwrite queueing (`CanLatestValueQueue`)**: Optional drop-in replacement for `PacketQueue` that overwrites any already-queued frame sharing the same arbitration key `(format, canId, rtr)` to model bounded hardware TX mailboxes.
+**Arbitration.** The queue comparator and `CanBus::resolveArbitration`
+both use `CanBitTiming::compareArbitrationPriority`. With a shared 11-bit
+prefix of `0x100`, the model compares format and request bits as well.
+The following list goes from highest to lowest priority.
+
+1. Classical base data frame (`CBFF`)
+2. FD base data frame (`FBFF`)
+3. XL frame
+4. Classical base remote request
+5. Extended frames with the same base prefix
+
+**Acceptance.** `CanAcceptanceFilter` accepts a frame if any configured
+rule matches. Use `id/mask` or include XL fields with
+`id/mask@vcid/vcidMask:af/afMask`. Each mask selects the bits to compare,
+so `0x110/0x7ff` checks all 11 base identifier bits. Separate rules with
+a comma or semicolon. An empty filter accepts all frames.
+
+**Queued updates.** `CanLatestValueQueue` replaces a waiting frame when a
+new one has the same arbitration key. For example, an unsent speed
+measurement can give way to a newer reading. A frame already in the MAC
+is outside this queue.
 
 ---
 
 ## 4. Runtime Interactions & State Machines
 
 ### 4.1 Packet Transformation Pipeline
+
+The direct CAN path below uses TX for transmission and RX for reception.
+The interframe space (IFS) separates successive frames.
 
 ```mermaid
 flowchart LR
@@ -341,9 +396,13 @@ flowchart LR
     A --> Q --> M1 --> P1 --> B --> M2 --> A2
 ```
 
-### 4.2 Contended CSMA/CR Arbitration and Delivery
+### 4.2 Contention, arbitration and delivery
 
-When Node A (`0x100`) and Node B (`0x200`) bid within `arbitrationWindow`, `CanBus` resolves priority deterministically without wasting bus time on collisions. Node B enters `WAITING_BUS_IDLE` and automatically retries once `CAN_SIG_BUS_IDLE` arrives after the 3-bit Intermission (IFS).
+Node A and node B both see an idle bus and bid within `arbitrationWindow`.
+Their base identifiers are `0x100` and `0x200`. At the first differing bit
+A sends zero, so it wins. B listens to the winning frame and can acknowledge
+it. After the three-bit intermission B can compete again. Losing arbitration
+does not count as a transmission error.
 
 ```mermaid
 sequenceDiagram
@@ -378,7 +437,14 @@ sequenceDiagram
 
 ### 4.3 Error Detection, Confinement, and Bus-Off Recovery
 
-Each transmit error increments `TEC` by `+8` (and receiver `REC` by `+1`). Reaching `TEC >= 128` transitions the controller to `CAN_ERROR_PASSIVE` (enabling the 8-bit Suspend Transmission timer and setting `ESI=1` on CAN FD frames). Exceeding `TEC > 255` isolates the node in `CAN_BUS_OFF` until `CanBus` delivers 128 occurrences of 11 consecutive recessive bits (`CAN_SIG_RECESSIVE_SEQ`).
+Each controller keeps transmit and receive error counters (TEC and REC).
+In the error injection shown below, TEC rises by eight on the sender and
+REC by one on the detecting receiver. Other errors have different counting
+rules. If either counter reaches 128, the controller becomes **error
+passive**. It limits how it reports errors and can incur an extra eight-bit
+wait before sending again. If TEC exceeds 255, the controller goes
+**bus-off** and stops participating. With automatic recovery enabled, it rejoins after
+observing 128 sequences of 11 consecutive recessive bits.
 
 ```mermaid
 sequenceDiagram
@@ -403,7 +469,7 @@ sequenceDiagram
         MacTx->>PhyTx: CAN_SIG_PORT_CONFIG (CAN_BUS_OFF)
         PhyTx->>Bus: CAN_SIG_PORT_CONFIG (isolate port)
         Note over MacTx: Drop currentTxFrame, wait for 128 x 11 recessive bits
-        Bus->>PhyTx: CAN_SIG_RECESSIVE_SEQ (x128)
+        Bus->>PhyTx: CAN_SIG_RECESSIVE_SEQ (128 sequences in total)
         PhyTx->>MacTx: CAN_SIG_RECESSIVE_SEQ -> TEC=0, REC=0, ERROR_ACTIVE
         MacTx->>PhyTx: CAN_SIG_PORT_CONFIG (CAN_ERROR_ACTIVE)
         PhyTx->>Bus: CAN_SIG_PORT_CONFIG (rejoin bus)
@@ -411,6 +477,10 @@ sequenceDiagram
 ```
 
 ### 4.4 Controller and Bus State Machines
+
+Read the three diagrams as concurrent decisions. A controller can wait for
+the bus while its own error state stays unchanged and the bus finishes
+another controller's frame.
 
 ```mermaid
 stateDiagram-v2
@@ -430,7 +500,7 @@ stateDiagram-v2
         [*] --> CAN_ERROR_ACTIVE
         CAN_ERROR_ACTIVE --> CAN_ERROR_PASSIVE: TEC >= 128 or REC >= 128
         CAN_ERROR_PASSIVE --> CAN_ERROR_ACTIVE: TEC < 128 and REC < 128
-        CAN_ERROR_PASSIVE --> CAN_BUS_OFF: TEC > 255 (withdraw from bus)
+        CAN_ERROR_PASSIVE --> CAN_BUS_OFF: TEC > 255 (report bus-off via PORT_CONFIG)
         CAN_BUS_OFF --> CAN_ERROR_ACTIVE: 128 x 11 recessive bits (TEC=0, REC=0)
     }
 
@@ -449,76 +519,83 @@ stateDiagram-v2
 
 ### 4.5 Initialization and Lifecycle
 
-- **Multi-stage initialization:** `CanBus`, `CanPhy`, `CanMac`, and `CanApp` parse parameters at `INITSTAGE_LOCAL`; `CanInterface` registers in `InterfaceTable` at `INITSTAGE_NETWORK_INTERFACE_CONFIGURATION`; `CanMac` registers `can::protocol` and joins the bus (`CAN_SIG_REJOIN`) at `INITSTAGE_LINK_LAYER`; `CanApp` resolves its interface and arms timers at `INITSTAGE_APPLICATION_LAYER`.
-- **Node lifecycle (`ILifecycle`):** `CanApp` and `CanMac` respond to `LifecycleController` start/stop/crash operations. Stopping or crashing a node causes `CanMac` to emit `CAN_SIG_WITHDRAW` so `CanBus` immediately excludes that port from ACK aggregation and aborts an in-flight frame if the sole transmitter crashed.
+At startup, each module reads its parameters. The interface registers with
+the interface table, the MAC registers the CAN protocol and joins the bus,
+and the application resolves its interface before scheduling traffic.
+
+A stop or crash causes `CanMac` to send `CAN_SIG_WITHDRAW`. The bus no
+longer counts acknowledgements from that port. If the sole transmitter
+crashes during a frame, the bus aborts that transmission. A later startup
+lets the MAC rejoin the bus.
 
 ---
 
 ## 5. Examples (`examples/can/`)
 
-The starter example [CanBusExample.ned](../examples/can/CanBusExample.ned) connects three automotive ECUs (`powertrainEcu`, `bodyEcu`, `diagEcu`) to a shared `CanBus` (`500 kbps` nominal, `2 Mbps` CAN FD, `10 Mbps` CAN XL):
-
-```ned
-network CanBusExample
-{
-    submodules:
-        bus: CanBus { @display("p=350,240"); }
-        powertrainEcu: CanNode { @display("p=150,100"); }
-        bodyEcu: CanNode       { @display("p=350,100"); }
-        diagEcu: CanNode       { @display("p=550,100"); }
-    connections:
-        powertrainEcu.cang[0] <--> bus.port++;
-        bodyEcu.cang[0]       <--> bus.port++;
-        diagEcu.cang[0]       <--> bus.port++;
-}
-```
-
-Five configurations in [examples/can/omnetpp.ini](../examples/can/omnetpp.ini) exercise every layer of the stack:
-
-| Configuration | Protocol / Feature Demonstrated | Highlights |
-| :--- | :--- | :--- |
-| `ClassicalCanArbitration` | Classical CAN (`CBFF` + `CEFF`) CSMA/CR | Three ECUs (`0x100`, `0x200`, `0x10000001`) contend simultaneously every 10 ms on a 500 kbps bus |
-| `CanFdMixedRate` | CAN FD + Bit Rate Switch (`FBFF`, `BRS=1`) | 64-byte payloads at 500 kbps arbitration / 2 Mbps data phase every 5 ms |
-| `CanXlHighPayload` | CAN XL high-payload backbone | 2048-byte payloads at 500 kbps / 10 Mbps with `vcid=0x2A`, `sdt=0x03`, `af=0x11223344` |
-| `ErrorConfinementAndBusOff` | Clause 8.1.4 fault confinement & recovery | 32 scheduled TX errors push `powertrainEcu` through Error Passive → Bus-Off → recovery while `bodyEcu` keeps communicating |
-| `IsoTpDiagnostics` | ISO 15765-2 over CAN FD + SocketCAN PCAP | 512-byte diagnostic transfer (`0x7E0`/`0x7E8`, `BS=4`, `STmin=2 ms`) recorded by `bodyEcu` to `results/isotp_diag.pcap` |
-
-Run any example configuration in Cmdenv or interactively in Qtenv:
+The [example network](../examples/can/CanBusExample.ned) connects the
+powertrain, body and diagnostic controllers to one bus. After
+[building RODAS](../README.md#build-on-linux), run the following commands
+from the repository root. Replace `Cmdenv` with `Qtenv` to watch a run.
 
 ```bash
+source setenv
 cd examples/can
-inet -u Cmdenv -c ClassicalCanArbitration
-inet -u Qtenv  -c IsoTpDiagnostics
+for config in ClassicalCanArbitration CanFdMixedRate CanXlHighPayload \
+              ErrorConfinementAndBusOff IsoTpDiagnostics
+do
+    rodas --release -u Cmdenv -c "$config" -r 0
+done
 ```
 
----
+All [five configurations](../examples/can/omnetpp.ini) ran for 100 ms with
+seed set 0. Read `packetReceived:count` at each application and
+`canArbitrationLost:count` on its MAC.
+
+| Configuration | What happens | What to look for |
+|---|---|---|
+| `ClassicalCanArbitration` | All three senders start at 1 ms and repeat every 10 ms. | Powertrain, body and diagnostic controllers lose 0, 10 and 20 bids respectively. Each still receives 20 frames from the other two. |
+| `CanFdMixedRate` | The powertrain controller sends 64 bytes every 5 ms, switching from 500 kbit/s to 2 Mbit/s for data. | Each other application receives 20 frames. |
+| `CanXlHighPayload` | The same sender releases 2,048 bytes every 10 ms with a 10 Mbit/s data phase. | Each other application receives ten frames. Inspect VCID `0x2a`, SDT `0x03` and AF `0x11223344`. |
+| `ErrorConfinementAndBusOff` | The first 32 transmit attempts fail. The powertrain controller goes bus-off and recovers. | The diagnostic controller receives ten frames from the body controller. The failed powertrain frame is discarded. |
+| `IsoTpDiagnostics` | The diagnostic application transfers 512 bytes over CAN FD. | The powertrain application receives one message. The body controller observes eleven frames in `results/isotp_diag.pcap`, including flow control. |
 
 ## 6. Showcases, Qtenv Captures & Performance Results
 
-Seven dedicated showcases under [showcases/can/](../showcases/can/index.rst) demonstrate and benchmark the implementation end-to-end.
+The [seven showcases](../showcases/can/index.rst) use separate networks.
+The measurements below are from release run 0, seed set 0, on OMNeT++
+6.5.0 and INET 4.8.0. The Qtenv captures illustrate the topologies.
+Follow the linked studies to reproduce the measurements in Cmdenv.
 
 ### 6.1 Priority Arbitration & Frame Format Scaling (`showcases/can/arbitration`)
 
-Five ECUs (`brakeEcu` `0x080`, `powertrainEcu` `0x100`, `bodyEcu` `0x200`, `telemetryEcu` `0x300`, and `monitorEcu`) share a 500 kbps nominal bus with exact ISO 11898-1:2024 bit stuffing.
+In the [arbitration study](../showcases/can/arbitration/doc/index.rst),
+four controllers send while a fifth listens. `CanBus` decides each contest,
+and `CanMac` records each lost bid. Follow the powertrain traffic. Every
+2 ms it loses once to a brake frame and waits 226 µs.
 
 ![CanArbitrationShowcase Qtenv topology](../showcases/can/arbitration/doc/media/topology.png)
 
-*Qtenv capture of `CanArbitrationShowcase` showing four contending ECUs, the 120 Ω-terminated CAN bus, and the passive bus monitor.*
-
-#### Contended CSMA/CR Arbitration (`PriorityArbitration`, 0.2 s run at 500 kbps)
+#### Contention (`PriorityArbitration`, 0.2 s run at 500 kbps)
 
 | ECU | CAN ID | Period | Frames Sent | Arbitration Losses | Mean / Max Queueing Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `brakeEcu` | `0x080` | 2.0 ms | 100 | 0 | 0 µs / 0 µs |
 | `powertrainEcu` | `0x100` | 2.0 ms | 100 | 100 | 226 µs / 226 µs |
-| `bodyEcu` | `0x200` | 1.0 ms | 199 | 300 | 292 µs / 452 µs |
+| `bodyEcu` | `0x200` | 1.0 ms | 199 | 200 | 292 µs / 452 µs |
 | `telemetryEcu` | `0x300` | 0.5 ms | 398 | 399 | 381 µs / 678 µs |
+
+The MACs started 797 transmissions. The monitor recorded 796 completed
+frames before 200 ms. The last transmission crossed the time limit. Each
+lost bid adds waiting time. The frame can compete again.
 
 ![Priority arbitration counts and queueing delays](../showcases/can/arbitration/doc/media/arbitration_priority.png)
 
 #### Payload Goodput Scaling Across CAN Generations
 
-Keeping nominal arbitration fixed at 500 kbps while scaling payload size and data-phase bitrate delivers a **31.8×** goodput increase:
+Divide the useful payload bits received at the monitor by the 199 ms
+from the first release to the time limit. This gives **goodput**. The
+31.8-fold gain compares specific workloads. Frame size, data rate and
+send interval all change while arbitration stays at 500 kbit/s.
 
 | Configuration | Format & Data Rate | Payload | Frames Received | Achieved Goodput | Speedup |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -533,14 +610,20 @@ Keeping nominal arbitration fixed at 500 kbps while scaling payload size and dat
 
 ### 6.2 Error Confinement & Bus-Off Recovery (`showcases/can/errorconfinement`)
 
-Three ECUs (`faultyEcu`, `healthyEcu`, and `observerEcu`) validate ISO 11898-1:2024 Clause 8.1.4 TEC/REC dynamics.
+The [fault study](../showcases/can/errorconfinement/doc/index.rst)
+uses `CanPhy` to inject errors. Follow the sender's TEC and the observer's
+REC alongside the error state on each `CanMac`.
 
 ![CanErrorConfinementShowcase Qtenv topology](../showcases/can/errorconfinement/doc/media/topology.png)
 
-*Qtenv capture of `CanErrorConfinementShowcase` with the faulty transmitter (`0x100`), healthy peer (`0x200`/`0x222`), and REC observer.*
-
-- **`BusOffIsolationAndRecovery`:** 32 injected TX errors drive `faultyEcu` through Error Passive (`TEC = 128`) into Bus-Off (`TEC > 255`). While isolated, `healthyEcu` continues delivering all 15 scheduled frames uninterrupted. After observing 128 × 11 recessive bits (**3.64 ms** under active peer traffic), `faultyEcu` resets `TEC = 0`, returns to Error Active, and resumes transmitting.
-- **`ErrorPassiveRecovery`:** 16 injected TX errors push a CAN FD transmitter to `TEC = 128` (`ESI = 1`) while `observerEcu`'s `REC` reaches `16`. Subsequent error-free frames decrement both counters by `-1` per frame.
+* In `BusOffIsolationAndRecovery`, 32 errors drive the sender to TEC 256
+  at 6.458 ms. Recovery at 9.498 ms follows **3.040 ms** of isolation.
+  The healthy controller also uses the bus, so counting the required idle
+  sequences takes longer than the 2.816 ms possible on a quiet bus. The
+  observer receives 28 valid frames, including all 15 from the healthy node.
+* In `ErrorPassiveRecovery`, 16 errors raise TEC to 128 and REC to 16.
+  The next successful transmission reduces TEC to 127 at 2.7885 ms.
+  This returns the sender to error active well before TEC reaches zero.
 
 ![TEC and REC evolution through Error Passive and Bus-Off recovery](../showcases/can/errorconfinement/doc/media/tec_error_state.png)
 
@@ -548,32 +631,39 @@ Three ECUs (`faultyEcu`, `healthyEcu`, and `observerEcu`) validate ISO 11898-1:2
 
 ### 6.3 Mixed-Workload Coexistence & Non-Preemptive Blocking (`showcases/can/coexistence`)
 
-Because CAN frame transmission is **non-preemptive**, a high-priority safety loop (`ID 0x080`, 1 ms period) must wait for any lower-priority frame already on the wire to finish.
+The [coexistence study](../showcases/can/coexistence/doc/index.rst)
+sends a high-priority control frame every 1 ms. A frame already on the wire
+must finish before the next arbitration. The monitor's packet capture shows
+how far each of 249 arrivals falls behind the 1 ms schedule anchored at the
+first reception. This includes delays carried over from earlier commands.
 
 ![CanCoexistenceShowcase Qtenv topology](../showcases/can/coexistence/doc/media/topology.png)
 
-*Qtenv capture of `CanCoexistenceShowcase` mixing a 1 ms safety ECU (`0x080`), ISO-TP diagnostic endpoints, a 2048 B CAN XL bulk sender, and a PCAP monitor.*
+| Configuration | Background traffic | Mean arrival delay | Maximum arrival delay |
+|---|---|---:|---:|
+| `ControlAlone` | None | 0 µs | 0 µs |
+| `ControlWithIsoTpClassical` | 1,024 B via Classical CAN | 18.6 µs | 150 µs |
+| `ControlWithIsoTpCanFd` | 1,024 B via CAN FD | 3.9 µs | 225 µs |
+| `ControlWithCanXlBulk` | 2,048 B CAN XL frames | 647.4 µs | 1,786 µs |
 
-| Configuration | Background Workload | Mean Blocking on `0x080` | Max Blocking on `0x080` |
-| :--- | :--- | :---: | :---: |
-| `ControlAlone` | None (baseline) | 0 µs | 0 µs |
-| `ControlWithIsoTpClassical` | 1024 B ISO-TP (`CBFF` 8 B @ 500 kbps) | 39 µs | 222 µs |
-| `ControlWithIsoTpCanFd` | 1024 B ISO-TP (`FBFF` 64 B @ 2 Mbps) | 95 µs | 336 µs |
-| `ControlWithCanXlBulk` | 2048 B CAN XL bulk (@ 10 Mbps) | 645 µs | **1783 µs** |
+CAN FD reduced the mean delay but increased the maximum compared with
+Classical CAN. With CAN XL, some commands arrived more than one period
+late despite having the highest priority.
 
-Mixing 2048-byte CAN XL bulk frames onto the same bus introduces up to **1.78 ms** of non-preemptive blocking—exceeding the 1 ms safety control period despite `0x080` having strictly higher arbitration priority.
-
-![Non-preemptive blocking delay on 0x080 across background workloads](../showcases/can/coexistence/doc/media/coexistence_blocking.png)
+![Control frame arrival delay on 0x080 across background workloads](../showcases/can/coexistence/doc/media/coexistence_blocking.png)
 
 ---
 
 ### 6.4 CAN XL Virtual Channels & Hardware Acceptance Filtering (`showcases/can/filtering`)
 
-A central `gatewayEcu` transmits 190 frames (117,920 payload bytes) across three CAN XL virtual channels (`VCID 0x10`, `0x20`, `0x30`) and one legacy Classical CAN stream (`ID 0x110`). Each domain ECU configures `can[0].mac.acceptanceFilter` to discard unrelated traffic in the MAC before upper-layer dispatch.
+In the [filtering study](../showcases/can/filtering/doc/index.rst),
+a central `gatewayEcu` transmits 190 frames (117,920 payload bytes) across three CAN XL virtual channels (`VCID 0x10`, `0x20`, `0x30`) and one legacy Classical CAN stream (`ID 0x110`). Each domain ECU configures `can[0].mac.acceptanceFilter` to discard unrelated traffic in the MAC before upper-layer dispatch.
 
 ![CanFilteringShowcase Qtenv topology](../showcases/can/filtering/doc/media/topology.png)
 
-*Qtenv capture of `CanFilteringShowcase` showing the central gateway and four domain ECUs with VCID/AF and legacy ID filters.*
+Compare `VirtualChannelFiltering` with `UnfilteredComparison`. Every
+controller sees all 190 frames on the bus. The receive filter reduces
+the work passed to applications. It leaves bus occupancy unchanged.
 
 | ECU | `acceptanceFilter` Rule | MAC RX | App RX | MAC Dropped | App Payload |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -588,59 +678,105 @@ A central `gatewayEcu` transmits 190 frames (117,920 payload bytes) across three
 
 ### 6.5 Bit-Stuffing Sensitivity & Worst-Case Timing (`showcases/can/bitstuffing`)
 
-Sweeping `CanPhy.stuffingMode` (`none`, `exact` with `0xAA` vs. `0x00`, and `worst-case`) across all three protocol generations highlights why CAN XL replaces dynamic stuffing with fixed stuff bits in its data phase:
+The [bit stuffing study](../showcases/can/bitstuffing/doc/index.rst)
+compares the time from the 1 ms release to the first recorded reception.
+`CanPhy` inserts extra bits according to `stuffingMode`. With dynamic
+stuffing, runs of equal bits require extra transitions.
 
 | Format | `none` | `exact` (`0xAA`) | `exact` (`0x00`) | `worst-case` |
-| :--- | :---: | :---: | :---: | :---: |
-| Classical CAN (8 B @ 500 kbps) | 216 µs | 220 µs (+1.9%) | 246 µs (+13.9%) | 264 µs (+22.2%) |
-| CAN FD + BRS (64 B @ 500k / 2 Mbps) | 328 µs | 333 µs (+1.5%) | 383 µs (+16.8%) | 401 µs (+22.3%) |
-| CAN XL (2048 B @ 500k / 10 Mbps) | 1873 µs | 1877 µs (+0.2%) | 1877 µs (+0.2%) | 1881 µs (+0.4%) |
+|---|---:|---:|---:|---:|
+| Classical CAN (8 B) | 214 µs | 218 µs | 244 µs | 262 µs |
+| CAN FD with BRS (64 B) | 325 µs | 329 µs | 380 µs | 397 µs |
+| CAN XL (2,048 B) | 1,874 µs | 1,878 µs | 1,878 µs | 1,880 µs |
 
-CAN XL exhibits **0.0% payload-dependent timing variation** (`1877 µs` for both `0xAA` and `0x00`), whereas Classical CAN and CAN FD fluctuate by up to **+22.3%**.
+Compare the two exact columns to isolate the payload effect. Zeros added
+26 µs for Classical CAN and 51 µs for FD. XL uses fixed stuffing in the
+data phase, so the two patterns took equal time. The final column is a
+model estimate for comparison.
 
-![Bit-stuffing overhead and absolute wire durations across CAN generations](../showcases/can/bitstuffing/doc/media/bitstuffing_overhead.png)
+**Why are consecutive Classical CAN receptions 222 µs apart when the first
+one takes only 214 µs?** With `ClassicalNone`, the receive controller
+accepts the frame at the end of the penultimate end-of-frame bit. One
+bit still remains on the bus. At 500 kbit/s this adds 2 µs before the
+three-bit intermission (6 µs). The next frame is already queued.
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant B as CAN bus
+    participant R as Receiver
+    S->>B: 1.000 ms · release frame 1
+    B->>R: 1.214 ms · frame 1 accepted
+    Note over B: 2 µs final bit and 6 µs intermission
+    S->>B: 1.222 ms · start queued frame 2
+    B->>R: 1.436 ms · frame 2 accepted
+```
+
+![Bit-stuffing overhead and first reception times across CAN generations](../showcases/can/bitstuffing/doc/media/bitstuffing_overhead.png)
 
 ---
 
 ### 6.6 ISO-TP (ISO 15765-2) Diagnostics (`showcases/can/isotp`)
 
-`diagTester` (`0x7E0`) transfers a 256-byte diagnostic SDU to `engineEcu` (`0x7E8`, `BS = 4`, `STmin = 2 ms`) while `busSniffer` writes standard SocketCAN DLT 227 PCAP traces.
+In the [diagnostic study](../showcases/can/isotp/doc/index.rst),
+`diagTester` sends 256 bytes on identifier `0x7e0`. The engine controller's
+`IsoTp` module returns Flow Control frames on `0x7e8`. It allows four
+Consecutive Frames per block (`BS`) with a minimum 2 ms separation
+(`STmin`). The bus monitor records each frame in a SocketCAN capture.
 
 ![CanIsoTpShowcase Qtenv topology](../showcases/can/isotp/doc/media/topology.png)
 
-*Qtenv capture of `CanIsoTpShowcase` with OBD-II diagnostic tester, engine ECU, and SocketCAN PCAP sniffer.*
-
-| Metric (256 B SDU, `BS = 4`, `STmin = 2 ms`) | Classical CAN (`txDl = 8 B`) | CAN FD + BRS (`txDl = 64 B`) | Improvement |
+| Metric (256 B message, `BS = 4`, `STmin = 2 ms`) | Classical CAN (`txDl = 8 B`) | CAN FD + BRS (`txDl = 64 B`) | Improvement |
 | :--- | :---: | :---: | :---: |
 | First Frame (FF) | 1 (6 B data) | 1 (62 B data) | — |
 | Consecutive Frames (CF) | 36 | 4 | **9.0× fewer** |
 | Flow Control (FC) frames | 9 | 1 | **9.0× fewer** |
 | Total CAN frames on wire | 46 | 6 | **7.7× fewer** |
-| Total wire transfer time | 58.09 ms | 6.22 ms | **9.3× faster** |
+| First to last capture timestamp | 78.272 ms | 7.216 ms | **10.8× shorter span** |
 
-Standard `tshark` dissects the captured `LINKTYPE_CAN_SOCKETCAN` frames directly:
+Read the capture timestamps relative to the first recorded frame. On
+CAN FD, the first two Consecutive Frames completed at 0.449 and 2.780 ms.
+Their 2.331 ms spacing includes the required gap and transmission time.
+The span above excludes the time leading up to the first recorded frame.
 
-```text
-1   0.000000  →  CANFD 72 ID: 2016 (0x7e0), Length: 64   # FF (62 B data)
-2   0.000113  →  CANFD 72 ID: 2024 (0x7e8), Length: 8    # FC (CTS, BS=4, STmin=2ms)
-3   0.000452  →  CANFD 72 ID: 2016 (0x7e0), Length: 64   # CF #1 (63 B data)
-4   0.002446  →  CANFD 72 ID: 2016 (0x7e0), Length: 64   # CF #2 (63 B data)
-5   0.004446  →  CANFD 72 ID: 2016 (0x7e0), Length: 64   # CF #3 (63 B data)
-6   0.006220  →  CANFD 72 ID: 2016 (0x7e0), Length: 8    # CF #4 (5 B data, padded to 8 B)
-```
+![Diagnostic segmentation and capture times](../showcases/can/isotp/doc/media/isotp_comparison.png)
 
 ---
 
 ### 6.7 On-Demand RTR Polling & MAC One-Shot Mode (`showcases/can/rtroneshot`)
 
-The showcase compares on-demand Remote Transmission Requests with periodic streaming. Its contention configurations illustrate that both controller modes re-arbitrate after losing arbitration. `oneShotMode` sets the retry limit to zero after an unsuccessful transmission. [Showcase](../showcases/can/rtroneshot/doc/index.rst)
+In the [polling study](../showcases/can/rtroneshot/doc/index.rst),
+`CanApp` requests each reading with a Remote Transmission Request (RTR).
+The monitor sees nine requests and nine replies in 100 ms. Periodic
+streaming delivers 99 readings in the same time. The 100th release is at
+the run boundary. Compare the number of readings as well as the frame count.
+
+In `NormalRetryMode` and `OneShotMode`, the sensor MAC loses 50 bids and
+starts 100 transmissions in each run. A lost bid allows another attempt in
+both modes. One-shot mode limits retries after a transmission error, and
+neither run injects such an error.
+
+![Completed frames and arbitration losses](../showcases/can/rtroneshot/doc/media/rtr_oneshot.png)
 
 ---
 
 ## 7. Verification & Current Scope Notes
 
-- **Automated test coverage:** Protocol compliance suites live under [tests/protocol/can/](../tests/protocol/can/) (Classical CAN, CAN FD DLC/ESI/BRS, CAN XL payload/VCID/priority, `CanApp` features, error confinement) alongside module tests [tests/module/can_lifecycle.test](../tests/module/can_lifecycle.test) and [tests/module/can_pcap_socketcan.test](../tests/module/can_pcap_socketcan.test).
-- **Known bounded limitations** (documented in [can-anatomy.md](project/design/can-anatomy.md)):
-  1. `CanErrorInd` is declared in `CanTag.msg`, while runtime error state and counters are currently exposed via `simsignal_t` (`canErrorStateChanged`, `canTecChanged`, `canRecChanged`).
-  2. `CanPhy` and `CanBus` do not implement `ILifecycle` directly; bus withdrawal/rejoin is driven by `CanMac`.
-  3. `CanFrameHeader.headerCrc` and `crc` remain `0` on packets (SocketCAN DLT 227 does not carry wire CRCs), while `CanBitTiming::buildFrameBitstream` computes CRCs during exact bitstream/stuffing timing.
+The example measurements describe the supplied workloads. The following
+references cover the separate protocol and module checks.
+
+The [protocol checks](../tests/protocol/can/) cover selected Classical
+CAN, FD, XL and error confinement behavior. The [lifecycle](../tests/module/can_lifecycle.test)
+and [SocketCAN capture](../tests/module/can_pcap_socketcan.test) checks
+exercise the corresponding modules.
+
+Keep three limits in mind when reading [the model reference](project/design/can-anatomy.md).
+
+1. `CanTag.msg` declares `CanErrorInd`. To observe the current controller
+   state and counters, use `canErrorStateChanged`, `canTecChanged` and
+   `canRecChanged`.
+2. `CanMac` controls withdrawal and rejoining. `CanPhy` and `CanBus`
+   have no direct `ILifecycle` implementation.
+3. SocketCAN captures omit wire CRCs. The packet header retains zero in
+   `headerCrc` and `crc`. In exact timing mode, `CanBitTiming` computes
+   checksum bits while building the encoded bitstream.

@@ -7,8 +7,12 @@ package rodas.linklayer.lin;
 import inet.common.SimpleModule;
 
 //
-// LIN responder with one optional unconditional frame, an optional
-// event identifier and a subscription to all valid frames on its ~LinBus.
+// Publishes a value or monitors traffic on a ~LinBus.
+//
+// Set `frameId` for the frame this node answers when polled. An optional
+// `eventId` lets it respond to a shared poll only when it has new data. With
+// `frameId = -1` the node listens without publishing. The node records all
+// valid completed frames, including its own.
 //
 simple LinNode extends SimpleModule
 {

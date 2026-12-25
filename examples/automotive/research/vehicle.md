@@ -59,7 +59,7 @@ the stuffing explanation.
 
 ## 5. Distributed, domain and zonal electrical/electronic architectures
 
-**A shorter wiring harness can coexist with a longer control path.** A
+**Using less wire can still make a brake command take longer to arrive.** A
 distributed design assigns functions to dedicated electronic control units
 (ECUs). Domain controllers consolidate related functions such as chassis
 control. Zone controllers aggregate physically nearby connections. A
@@ -102,6 +102,9 @@ decisions, the trip to the central processor cannot fully explain it.
 ## 6. Joint scheduling of ECU tasks and network transmissions
 
 **A small change in task completion time can cost an entire bus cycle.**
+For example, a gateway is a device that receives a message on one network
+and prepares it for another. Finishing that work just after the assigned
+transmission slot starts can leave a new command waiting for the next cycle.
 The [gateway](../gateway/) sends the latest buffered value in slot 3 every
 5 ms. Its [FlexRay controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
 selects the buffer version at slot start. The diagram assumes an existing
@@ -142,6 +145,7 @@ Compare independent, task-only, slot-only and joint schedules under equal
 compute budgets and slot counts. Freeze each schedule before testing unseen
 release jitter and clock offsets. Trace each sample through the selected
 buffer version to its first actuation. Count overwritten samples and measure
-the age of the value actually used. Extend the [one-shot brake actuator](../connected/)
-to follow the assigned slot and distinguish successive commands. Repeated
-slot receptions alone cannot establish freshness.
+the age of the value actually used. Use the
+[numbered brake commands](../connected/multi-event.md) to distinguish
+updates from repeated transmissions. Log which command the actuator
+actually uses after each scheduled slot.

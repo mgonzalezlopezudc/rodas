@@ -9,11 +9,14 @@ speed reduction takes the rear car from 15 to 8.745 m/s.
 ## Follow one run
 
 Each Decentralized Environmental Notification Message (DENM) carries an
-action ID made of the originating station and its sequence number. The
-[CAN sender](../../../src/rodas/applications/automotive/vehicle/BrakeCanApp.cc)
+action ID made of the originating station and its sequence number. For example, `10/0` and `11/0` identify different warnings even though
+both have sequence number zero. The
+[Controller Area Network (CAN) sender](../../../src/rodas/applications/automotive/vehicle/BrakeCanApp.cc)
 tracks each accepted brake action separately. On activation, update or
-cancellation it sends the combined state. The gateway writes the latest
-value to FlexRay slot 3 on channel A. Times below are simulation milliseconds
+cancellation it sends the combined state as one numbered command.
+Each number (serial) identifies a new snapshot of all active warnings.
+The gateway writes the latest snapshot to the buffer for FlexRay slot 3,
+a recurring opportunity to transmit on channel A. Times below are simulation milliseconds
 rounded to three decimals.
 
 ```mermaid
@@ -74,9 +77,10 @@ identity after release, so a delayed older command cannot reapply braking.
 ## Reproduce the checks
 
 After the [connected example setup](README.md#reproduce-the-figure-and-checks),
-run from this directory with the debug build and embedded SUMO.
+run from this directory with the extended release build and embedded SUMO.
 
 ```sh
+export RODAS_MODE=release
 python3 check_multi.py --results results/multi
 python3 check_multi.py --results results/multi --reuse
 ```
@@ -99,10 +103,12 @@ snapshots, delayed commands and serial wrap.
 | MultiExpired | Gateway takes 1.050 s, no braking | 15.000 |
 | MultiStop and MultiCrash | Both withdraw the request at 1.050 s | 14.145 |
 
-For `MultiOverwrite` the middle station's radio rate limiter initially
-delayed the second warning until 835.802 ms, after the first slot. Disabling
-that limiter only for this case puts both writes before one slot, isolating
-the gateway's replacement behavior.
+Compare `MultiOverwrite` and `MultiLostCancel` in the gateway logs.
+In `MultiOverwrite` the middle station's radio rate limiter is disabled
+so both commands arrive before one FlexRay slot. The gateway accepts
+serials 1 and 2 at 810.484 and 811.484 ms. Only serial 2 reaches the
+actuator, and it describes both actions. In `MultiLostCancel` the gateway
+drops the cancellation, so the actuator must rely on the original expiry.
 
 ## What survives a restart
 
@@ -112,11 +118,14 @@ nothing by itself. Its next brake event produces a complete current snapshot.
 The actuator keeps the previous deadline until a replacement arrives. A
 stopped or crashed CAN or Ethernet actuator discards incoming commands.
 
-Run `python3 ../platform/check_sink.py` from this directory to check the
-[four lifecycle cases](../platform/sink.ini). With the sender down from
-950 to 1100 ms, the bus still delivers a background frame at 990.220 ms.
-The rear DENM service accepts a cancellation at 1010.232 ms.
-The next command contains one action expiring at 2210 ms. Without tracking
-that cancellation the old request incorrectly extended the deadline to
-2810 ms. The two sink tests stop or crash the actuator at 811 ms, before
-delivery at 811.484 ms on CAN and 811.507 ms on Ethernet.
+Run `RODAS_MODE=release python3 ../platform/check_sink.py` here to check
+the [four lifecycle cases](../platform/sink.ini).
+
+- In `SenderRestart`, the sender is down from 950 to 1100 ms. The bus
+  still delivers a background frame at 990.220 ms. The rear DENM service
+  accepts a cancellation at 1010.232 ms. After restart the next command
+  contains one action expiring at 2210 ms.
+- In `SenderActivation`, a warning arrives while the sender is stopped.
+  The next command contains both actions and expires at 2810 ms.
+- `SinkStop` and `SinkCrash` interrupt the actuator at 811 ms, before
+  delivery at 811.484 ms on CAN and 811.507 ms on Ethernet respectively.

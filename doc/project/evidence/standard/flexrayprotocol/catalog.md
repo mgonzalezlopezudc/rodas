@@ -1,6 +1,17 @@
 # FlexRay Protocol Specification v3.0.1
 
-> **Kind:** what · **Status:** current · **Seal:** none · **Owns:** `PS10-*` · **Stands on:** [FlexRay standards profile](../../protocol/flexray/standards.md)
+Use the statement identifier to move between the
+[feature list](../../protocol/flexray/features.md) and the corresponding
+clause in the [protocol specification](../../protocol/flexray/standards.md).
+The following abbreviations describe the signal around a frame.
+
+* TSS and FSS are the transmission and frame start sequences. BSS marks
+  the start of each byte. FES marks the end of the frame.
+* DTS is the dynamic trailing sequence used at the end of a transmission
+  in the dynamic segment.
+* CAS is the collision avoidance symbol used during startup. TT-D means
+  that several controllers supply timing information for distributed
+  time-triggered synchronization.
 
 | Statement | Requirement | Source |
 | --- | --- | --- |

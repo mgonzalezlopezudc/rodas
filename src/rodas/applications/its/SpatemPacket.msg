@@ -32,11 +32,14 @@ class SignalMovement
 }
 
 //
-// ETSI TS 103 301 Signal Phase and Timing Extended Message (SPATEM) PDU chunk.
+// A Signal Phase and Timing Extended Message (SPATEM) reports the signal states
+// at one intersection. First match `intersection` and `geometryRevision` with
+// ~MapemPacket. Then look up the signal group for the desired movement. Its
+// earliest end time, when present, gives a lower bound on the next change.
 //
-// Wraps a UPER-serializable `inet::its::Spatem` signal-state snapshot for
-// ~SpatemService over BTP-B (port 2004) and exposes read-only descriptor fields
-// reflecting the encoded SPATEM values.
+// The read-only fields expose the contents of `inet::its::Spatem`.
+// ~SpatemService uses BTP-B port 2004 and unaligned Packed Encoding Rules
+// (UPER) under ETSI TS 103 301.
 //
 // @see ~SpatemService, ~MapemPacket, ~IntersectionReference, ~SignalMovement
 //

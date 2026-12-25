@@ -7,27 +7,34 @@ to inspect a larger road network and a separate gateway experiment.
 
 ## Follow one warning through the vehicle
 
-In the [vehicle platform](../../../../examples/automotive/platform/) example,
-the front car sends a warning at 810 ms. In `Domain`, the actuator receives
-the command at 812.146 ms. The controller queues nine speed targets before
-SUMO takes them at 900 ms. The rear speed is still 15 m/s at that step
-and falls to 14.595 m/s at 1000 ms. The earlier Ethernet observation
-confirms delivery to a monitor on a parallel path.
+Why can the rear car receive a warning in less than a millisecond
+and still travel at its original speed 90 ms later? The [vehicle
+platform](../../../../examples/automotive/platform/) replay follows
+one message through the radio, the car's own networks and the road
+traffic simulator (SUMO). Start with **Domain** and compare these
+four stages on the replay clock.
+
+| Time | Recorded event | What to look for |
+|---|---|---|
+| 810 ms | The front car brakes and sends a warning. | Both followers accept the radio message. Only the rear car feeds this command timeline. |
+| 811.491 ms | The Ethernet monitor sees a copy. | `BrakeCanApp` sent the command over the Controller Area Network (CAN). After 1 ms of work in `AutomotiveEcu`, `CanGateway` produced two copies. |
+| 812.146 ms | `BrakeActuator` receives the FlexRay copy. | The actuator waits for its scheduled slot, then starts requesting lower speeds every 10 ms. |
+| 900 and 1,000 ms | SUMO processes nine requests together at 900 ms. | SUMO has already sampled 15 m/s at 900 ms. The next sample shows 14.595 m/s. |
 
 ![Interactive vehicle replay with measured positions, a CAN to FlexRay brake command, and rear speed compared with the no-warning control](connected.png)
 
-Run from this directory with the platform's debug build, the OMNeT++ and
-INET environments loaded and Python 3.11 or newer. Keep the platform's
-Cmdenv log prefix and module log levels. Include just `Domain` for one run
-or record several conditions for comparison.
+Use the [platform release build](../../../../examples/automotive/platform/#reproduce-the-experiments)
+and Python 3.11 or newer. From this replay directory in the same shell,
+record the runs below. Keep the platform's Cmdenv log prefix and module
+log levels. For a shorter recording, keep just `Domain` and `NoWarning`.
 
 ```sh
 out=$(mktemp -d)
 (
     cd ../../../../examples/automotive/platform || exit 1
-    for config in Domain DomainOutage Distributed Zonal NoWarning DomainCut DomainCutSingle
+    for config in Domain DomainOutage Distributed Zonal NoWarning DomainCut DomainCutSingle DomainLate ZonalLate
     do
-        ../../../bin/rodas --debug -u Cmdenv -c "$config" -r 0 --cmdenv-express-mode=false \
+        ../../../bin/rodas --release -u Cmdenv -c "$config" -r 0 --cmdenv-express-mode=false \
             --result-dir="$out/results" > "$out/$config.log" || exit 1
     done
 )
@@ -38,9 +45,10 @@ echo "$out/connected.html"
 Open the printed file in a browser. Choose **Domain** and a warning.
 Select a stage or an event time to move the shared cursor. At **0.001×**
 you can follow the submillisecond network events. At **0.25×** watch the
-traffic response. Gold marks show the sender's position at the generation
-of each latest cooperative awareness message (CAM) received by the rear car.
-They use the recorded SUMO sample, before any radio encoding or rounding.
+traffic response. For each sender, the gold mark shows where it
+generated the latest Cooperative Awareness Message (CAM) received by
+the rear car. The mark uses the recorded SUMO position before radio
+encoding or rounding.
 
 The orange arrows follow the selected warning. Choose **front** to see
 submission, then **middle** and **rear** to see each acceptance. In the
@@ -64,6 +72,12 @@ flowchart LR
 *The domain example joins packet observations across layers. The dotted
 edge marks the next sample. Car following can also change the measured speed.*
 
+Compare **ZonalLate** and **DomainLate** at 1.000 s. The front car
+brakes at 898 ms in both. The zonal command reached the actuator before
+the 900 ms update, so the rear speed is 14.955 m/s. The domain command
+arrived at 902.146 ms. That car is still at 15 m/s at 1.000 s and slows
+to 14.550 m/s at 1.100 s.
+
 Choose **DomainOutage** to see an explicit drop. In **DomainCut** the
 recorded isolation of branch 2 on channel A precedes delivery on B. In
 **DomainCutSingle** the gateway sends on A alone and the actuator has no
@@ -72,9 +86,10 @@ and configured Ethernet link failures. Each vector file must match its
 log's run ID and the example seeds. Omit the option for a log-only replay.
 Absent records alone cannot identify a fault.
 
-**NoWarning** is a speed reference. The comparison checks the three
-initial vehicle samples and reports speed differences only at matching
-sample times. Use the same road, seeds and run number throughout. A single
+**NoWarning** keeps the front car's 810 ms brake event and disables
+the broadcast. Use it as the speed reference for the 810 ms cases. The
+comparison checks the three initial vehicle samples and reports speed
+differences only at matching sample times. Use the same road, seeds and run number throughout. A single
 pair shows the response for that traffic realization.
 
 Run `python3 -m unittest -v test_connected.py` here to check the joins,
@@ -92,10 +107,12 @@ the effect of a gateway outage.
 
 ## Generate the replay
 
-Use the debug build with the [highway](../highway) features, embedded SUMO
-and the [CAN gateway](../../../../examples/automotive/gateway) enabled. Load the
-OMNeT++ and INET environments and run from this directory with Python 3.11
-or newer. Choose a new output directory for each comparison.
+The recording script selects debug mode. Use the
+[extended INET build](../../../../README.md#extended-framework)
+with its debug library and build RODAS with `make MODE=debug` from
+the repository root. After `source setenv` in that directory, return
+here and run the script with Python 3.11 or newer. Choose a new
+directory for each comparison.
 
 ```sh
 python3 replay.py /tmp/inet-motorway
@@ -116,9 +133,9 @@ report two unused PCAP filenames. The replay uses the logs and vectors.
 
 ## What the recording shows
 
-The figure uses the debug build based on `5b1f140f95` with the automotive
-changes in this checkout. Both highway runs delivered the warning to six
-vehicles. The first acceptance was at 4.250663 s. SUMO applied the six
+The image shows an earlier recording. The counts and speeds below
+come from a fresh run of the recording script with OMNeT++ 6.5.0 and
+SUMO 1.25.0. Both highway runs delivered the warning to six vehicles. The first acceptance was at 4.250663 s. SUMO applied the six
 requests at 4.3 s. By 10 s all six vehicles travelled at 16.67 m/s, while
 the same vehicles in the control travelled at 34.807 to 38.000 m/s. The
 counts below describe the full runs, including vehicles that later left.
@@ -133,7 +150,10 @@ counts below describe the full runs, including vehicles that later left.
 | Normal | 10 | 0 | 10 | 33 |
 | Outage | 10 | 3 | 7 | 27 |
 
-The first three gateway arrivals coincide with the outage. Slot 3 first
+The gateway runs use a separate clock. `CanGateway` receives data on
+the Controller Area Network (CAN), sends a copy to an Ethernet verifier
+and writes a buffer for the next eligible FlexRay slot. The first three
+gateway arrivals coincide with the outage. Slot 3 first
 carries a non-null payload 30 ms later than in the normal run. This accounts
 for the six fewer observations with a 5 ms FlexRay cycle.
 

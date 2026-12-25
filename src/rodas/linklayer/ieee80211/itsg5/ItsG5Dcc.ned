@@ -7,15 +7,17 @@ package rodas.linklayer.ieee80211.itsg5;
 import inet.common.SimpleModule;
 
 //
-// Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.
+// Decides when the station can start another exchange under decentralized
+// congestion control (DCC).
 //
-// Implements ETSI EN 303 797 channel-occupancy limits and adaptive post-transmission
-// off-time spacing for independently initiated data frame exchanges. Tracks completed
-// radio transmissions in a 1 s sliding window against a 30 ms airtime budget and
-// provides a 4 ms exchange limit for callers that supply projected intervals.
-// The RODAS adapter for stock INET enforces only the off-time. When `globalBusyRatioModule` is
-// configured and emits a finite value, that global ratio takes precedence over the
-// local channel busy ratio; otherwise the local measurement drives the off-time.
+// A busy channel can increase the pause after a transmission. If
+// `globalBusyRatioModule` supplies a finite value, it takes precedence over the
+// local busy ratio. Otherwise the controller uses the local measurement.
+//
+// The controller also tracks completed radio transmissions over the last
+// second. A caller that supplies the expected exchange intervals can check the
+// 4 ms limit per exchange and the 30 ms airtime budget in that window. The
+// stock INET adapter can enforce only the pause.
 //
 // @see ~ItsG5Interface, ~ItsG5LocalBusyRatio, ~ItsG5RadioEnvironmentMeasurement, ~GeoNetworking
 //

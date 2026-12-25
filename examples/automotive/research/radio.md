@@ -4,7 +4,8 @@
 
 ## 7. Does clustering losses change control at the same delivery rate?
 
-**The controller's response to silence can determine the outcome.** On
+**Two links can deliver the same fraction of packets and leave a
+following car with very different gaps between speed reports.** On
 highways, [Renda et al., 2016](https://doi.org/10.1016/j.comcom.2015.06.003)
 measured only weak correlation between the fraction of IEEE 802.11p
 beacons delivered and the time between receptions. Long gaps tended to
@@ -37,6 +38,12 @@ flowchart TD
 *Illustration with zero delivery delay and the default 600 ms limit.
 Live [CAM generation](../../../src/rodas/applications/its/CamService.cc)
 also depends on motion and channel load.*
+
+The [three-car run](../connected/) shows what to measure. In `Platoon`
+the rear car's minimum sampled speed was 13.15 m/s. In `Stale` a shorter
+age limit made the target expire between reports and the minimum rose
+to 14.55 m/s. This comparison changes the timeout. A test of burst loss
+must keep the timeout fixed within each pair of runs.
 
 **Proposed test.** Extend [Platoon](../connected/) and first impose a
 fixed reporting schedule with current vehicle states. For each link, pair
@@ -86,7 +93,7 @@ Sweep [brake onset](../connected/) through entry, full obstruction and
 clearance. Test whether the solid model overstates the fraction of
 warnings missing a predefined response deadline. Count nonarrivals as
 misses. Compare first accepted warning, first deceleration and minimum gap
-to the immediate leader, with a silent sender as control. Estimate
+to the immediate leader, with a run in which the lead car brakes silently as a control. Estimate
 uncertainty across independent encounters. Without validation, report
 sensitivity to the propagation model and avoid estimating real crash risk.
 

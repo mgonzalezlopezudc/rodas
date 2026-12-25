@@ -1,210 +1,200 @@
-.. important::
-
-   This chapter describes the original automotive branch. RODAS with stock
-   RODAS supports profile 1 with limitations. Profile 2 and full airtime
-   admission require additional framework support. See COMPATIBILITY.md
-   in the RODAS repository before selecting a configuration.
-
 .. _dg:cha:its-g5:
 
 ETSI ITS-G5 Architecture
 ========================
 
-This chapter describes the C++ architecture of RODAS's ETSI ITS-G5 Release 2
-implementation, spanning the IEEE 802.11p/802.11bd access layer, DCC admission
-control, GeoNetworking, Basic Transport Protocol (BTP), and Facilities
-services. For vehicular wireless theory (Doppler spread, 10 MHz OCB, NGV
-midambles, ETSI EN 303 797 DCC duty-cycle fairness, and GeoBroadcast routing)
-and user-level configuration, see :doc:`/users-guide/ch-its-g5` and
-:doc:`/users-guide/ch-cooperative-driving`.
+.. figure:: figures/openings/dev-delivery.svg
+   :alt: A station inside the target area can forward a received warning and also deliver it to a local service.
+   :align: center
+   :width: 100%
+
+A radio transmission can succeed without an application acting on it.
+The receiving station might be a relay outside the target area, or its
+application might already know about the event. Follow one warning from
+the service that creates it to the service that accepts it.
+
+See :doc:`/users-guide/ch-its-g5` for radio settings and
+:doc:`/users-guide/ch-cooperative-driving` for the traffic response.
+
+.. important::
+
+   The radio path below uses the :doc:`extended framework </COMPATIBILITY>`.
+   Stock INET 4.8.0 supports a limited profile 1 path. It lacks the
+   profile 2 radio and the admission checks for a projected exchange.
 
 .. _dg:sec:itsg5:design-rationale:
 
-Design Rationale: Polymorphic Access Profiles and Clean DCC Hooks
------------------------------------------------------------------
+Choose a point to inspect
+-------------------------
 
-Rather than duplicating INET's entire IEEE 802.11 MAC/PHY codebase to support
-both Profile 1 (IEEE 802.11p) and Profile 2 (IEEE 802.11bd NGV), RODAS injects
-ITS-G5 behavior through three narrow, composable C++ contracts:
+In :ned:`ItsStation`, a facilities service interprets a message for
+an application, the Basic Transport Protocol (BTP) identifies the
+service by port, and GeoNetworking routes the packet by position.
+The radio interface decides how and when to transmit it.
 
-- :cpp:`IDataTransmissionAdmission` (implemented by :cpp:`ItsG5Dcc`): Allows
-  :cpp:`Hcf` to query ``isAvailable()``, ``canEverAdmit()``, and
-  ``getEarliestStart()`` before starting EDCA channel access — cleanly
-  decoupling ETSI EN 303 797 airtime/off-time congestion control from core
-  802.11 contention logic.
-- :cpp:`IIeee80211LlcProtocolSelector` (implemented by :cpp:`ItsG5Llc`): Lets a
-  Profile 2 station dynamically switch per packet between native NGV **EPD**
-  framing and backwards-compatible **LLC/SNAP** framing (``NON_NGV_10``)
-  without altering upper layers.
-- :cpp:`IDataTransmissionRepetition` (implemented by :cpp:`ItsG5Tx`): Injects
-  0–3 SIFS-spaced group-frame repetitions in Profile 2 while :cpp:`ItsG5Mac`
-  suppresses duplicates using :msg:`ItsG5RepetitionTag`.
+* If the wrong station acts on a warning, check the destination area
+  and event identity before changing radio range.
+* If the station never transmits, compare service submissions with
+  channel access decisions and packet captures.
+* If a mixed network loses contact, check both the radio format and
+  the link-layer header used for that particular packet.
 
 .. _dg:sec:itsg5:overview:
 
-Layered C++ Architecture
-------------------------
-
-The ITS-G5 stack spans ``src/rodas/linklayer/ieee80211/itsg5/``,
-``src/rodas/linklayer/ieee80211/mgmt/``,
-``src/rodas/physicallayer/wireless/ieee80211/mode/``,
-``src/rodas/networklayer/geonetworking/``, ``src/rodas/transportlayer/btp/``,
-and ``src/rodas/applications/its/``.
+Follow one warning through the code
+-----------------------------------
 
 .. figure:: figures/dev_itsg5_architecture.svg
    :align: center
    :width: 100%
+   :alt: Services send via BTP and GeoNetworking to the radio. A feedback path returns congestion measurements to the sender.
 
-   C++ layered architecture, protocol groups, BTP sockets, polymorphic
-   802.11p/802.11bd contracts, and three-layer closed-loop DCC feedback inside
-   :ned:`ItsStation`.
+   Outgoing data travels toward the radio. Congestion measurements can
+   also travel back to the service generating position reports.
 
-.. admonition:: Concrete C++ Walkthrough: Tracing One Multi-Hop DENM Through :ned:`ItsStation`
+1. In ``src/rodas/applications/its/``, :cpp:`DenmService::submit()`
+   creates a packet for a Decentralized Environmental Notification
+   Message (DENM). Repeated submissions can describe the same event.
+   Use the **action ID** to follow that event and the packet tree ID
+   to follow one submission.
+2. :cpp:`BtpSocket::prepareDatagram()` adds a request tag for port 2002.
+   :cpp:`DenmService` adds :msg:`GeoNetworkingReq` with the destination,
+   traffic class and remaining lifetime. :cpp:`Btp::submit()` inserts
+   the four-byte BTP-B header and sets the next-header field.
+3. :cpp:`GeoNetworking` adds 4 bytes of Basic Header, 8 bytes of
+   Common Header and a 44-byte GeoBroadcast extended header. These
+   56 bytes precede BTP. A station outside the target area can forward
+   toward it without handing the warning to its own application.
+4. :ned:`ItsG5Interface` selects a link format and contends for access.
+   At an in-area receiver the packet can pass up through :cpp:`Btp`
+   to :cpp:`DenmService` and also be eligible for further forwarding.
 
-   1. :cpp:`DenmService` UPER-encodes a hazard event (Cause 99 / SubCause 1),
-      prepends the 4-byte BTP-B header (port ``2002``) via
-      :cpp:`BtpSocket::prepareDatagram()`, attaches :msg:`GeoNetworkingReq`
-      (``geoBroadcast = true``, ``trafficClass = 0``), and sends down to
-      :cpp:`Btp`.
-   2. :cpp:`GeoNetworking` queries :cpp:`ItsPosition` for the current WGS84
-      pose, prepends Basic + Common + GBC headers (44 B), checks whether the
-      station is outside the target area (selecting the closest neighbor MAC
-      from its ``LocationTable`` for greedy unicast), maps ``trafficClass = 0``
-      to ``UserPriorityReq(7)`` (``AC_VO``), and sends down with EtherType
-      ``0x8947``.
-   3. Inside :ned:`ItsG5Interface`, :cpp:`ItsG5Llc` chooses EPD or LLC/SNAP
-      framing, and :cpp:`Hcf` queries :cpp:`ItsG5Dcc::canEverAdmit()` and
-      :cpp:`getEarliestStart()` before contending via EDCA ``AC_VO``.
-   4. On Profile 2 (802.11bd), :cpp:`ItsG5Tx` emits 0–3 SIFS-spaced copies
-      tagged with :msg:`ItsG5RepetitionTag`, while receiving :cpp:`ItsG5Mac`
-      suppresses duplicates before delivering once upward to
-      :cpp:`GeoNetworking` → :cpp:`Btp` → :cpp:`DenmService`.
+For a concrete trace compare the captures and receiver counts in
+:doc:`/showcases/wireless/itsg5/doc/denm`.
 
 .. _dg:sec:itsg5:access:
 
-Access Layer Profiles and DCC Admission
+Decide which frames can share a channel
 ---------------------------------------
 
-Both profiles share :cpp:`Ieee80211MgmtOcb` (which sets
-``mib->mode = Ieee80211Mib::OCB``) and EDCA QoS inside :cpp:`Hcf`.
+Both profiles in the extended build use :cpp:`Ieee80211MgmtOcb` to
+communicate without joining an access point. The MAC's hybrid
+coordination function (:cpp:`Hcf`) manages priority-based contention.
+Look in ``src/rodas/linklayer/ieee80211/itsg5/`` for profile-specific
+decisions.
 
-- **Profile 1 (IEEE 802.11p)**: uses standard :cpp:`Ieee80211LlcLpd`,
-  :cpp:`Ieee80211Mac`, :cpp:`QosRateSelection`, and
-  :cpp:`ItsG5LocalBusyRatio` (which listens to ``signalArrivalStartedSignal``
-  on the scalar medium and merges intervals above −85 dBm over 100 ms windows).
-- **Profile 2 (IEEE 802.11bd NGV)**: introduces:
+**Profile 1 (IEEE 802.11p)** sends legacy 10 MHz frames. Follow
+:cpp:`Ieee80211LlcLpd` and :cpp:`QosRateSelection`. The local busy
+ratio estimator merges intervals above its power threshold. Overlap
+therefore counts once.
 
-  - :cpp:`Ieee80211NgvMode` (:cpp:`Ieee80211NgvDataMode`,
-    :cpp:`Ieee80211NgvHeaderMode`, :msg:`Ieee80211NgvPhyHeader`) under mode
-    set ``"bd"``.
-  - :cpp:`ItsG5Llc` (implementing :cpp:`IIeee80211LlcProtocolSelector`): selects
-    :msg:`Ieee802EpdHeader` for native NGV frames and LLC/SNAP for
-    ``NON_NGV_10`` frames (controlled by :msg:`ItsG5TransmissionReq` or
-    :par:`legacyEtherType`).
-  - :cpp:`ItsG5RateSelection`: chooses 10 MHz OFDM for ``NON_NGV_10`` and
-    :cpp:`Ieee80211NgvMode` (MCS + midamble periodicity 4/8/16) for NGV.
-  - :cpp:`ItsG5Tx` (implementing :cpp:`IDataTransmissionRepetition`) and
-    :cpp:`ItsG5Mac`: transmit 0--3 SIFS-spaced group copies and suppress
-    duplicate receptions using :msg:`ItsG5RepetitionTag`.
-  - :cpp:`ItsG5RadioEnvironmentMeasurement`: samples 100 ms radio busy/TX
-    states quantized to whole percentages.
+**Profile 2 (IEEE 802.11bd)** can select a legacy transmission or the
+next-generation vehicular (NGV) format for each packet.
 
-**DCC admission** (:cpp:`ItsG5Dcc`): implements
-:cpp:`IDataTransmissionAdmission` (``isAvailable()``, ``canEverAdmit()``,
-``getEarliestStart()``), which :cpp:`Hcf` queries before starting a channel
-access exchange. :cpp:`ItsG5Dcc` subscribes to ``transmissionEndedSignal`` (to
-enforce the 30 ms rolling 1 s airtime budget and 4 ms per-exchange limit),
-``localChannelBusyRatio``, and optional ``globalChannelBusyRatio``, emitting
-``dataTransmissionAdmissionChangedSignal`` and
-``effectiveChannelBusyRatioSignal`` (consumed by :cpp:`CamService` when
-congestion feedback is enabled).
+* :cpp:`ItsG5Llc` selects the legacy LLC/SNAP header for
+  ``NON_NGV_10`` or an EtherType protocol discrimination (EPD)
+  header for native NGV. Inspect :msg:`ItsG5TransmissionReq` and
+  :par:`legacyEtherType`.
+* :cpp:`ItsG5RateSelection` chooses the corresponding mode. NGV can
+  insert training symbols (midambles) every 4, 8 or 16 symbols.
+* :cpp:`ItsG5Tx` can send up to three additional copies of a group
+  frame separated by short interframe spaces. :cpp:`ItsG5Mac` uses
+  :msg:`ItsG5RepetitionTag` to suppress duplicates. These copies belong
+  to one MAC exchange. Repeated DENM submissions start higher up.
+
+**Decentralized congestion control (DCC)** regulates airtime. Follow
+:cpp:`IDataTransmissionAdmission` from :cpp:`Hcf` to :cpp:`ItsG5Dcc`.
+``isAvailable()`` checks for a usable measurement. ``canEverAdmit()``
+checks whether an exchange can fit. ``getEarliestStart()`` determines
+when it can start. The 4 ms limit for one exchange and the 30 ms
+allowance in a rolling second answer different questions.
+
+Compare ``localChannelBusyRatio`` with ``effectiveChannelBusyRatio``
+when global feedback is enabled. With CAM feedback, :cpp:`CamService`
+also adjusts how often it generates Cooperative Awareness Messages
+(CAMs). Count generated, transmitted and accepted messages separately,
+as in :doc:`/showcases/wireless/itsg5/doc/congestion`.
 
 .. _dg:sec:itsg5:geonet-btp:
 
-GeoNetworking, Protocol Groups, and BTP Sockets
------------------------------------------------
+Locate a forwarding or delivery decision
+----------------------------------------
 
-- **Protocol registration**: :cpp:`GeoNetworking::protocol`
-  (``"geonetworking"``) registers in ``ProtocolGroup::getEthertypeProtocolGroup()``
-  at ``0x8947``. Upper-layer next headers register in
-  :fun:`GeoNetworking::getNextHeaderProtocolGroup()` (mapping
-  ``GEO_NETWORKING_BTP_A``, ``GEO_NETWORKING_BTP_B``, and
-  ``GEO_NETWORKING_IPV6``).
-- **Headers and tags**: :msg:`GeoNetworkingBasicHeader` (4 B),
-  :msg:`GeoNetworkingCommonHeader` (8 B), :msg:`GeoNetworkingBeaconHeader`
-  (24 B), :msg:`GeoNetworkingShbHeader` (28 B), and
-  :msg:`GeoNetworkingGbcHeader` (44 B), serialized by
-  :cpp:`GeoNetworkingHeaderSerializer`. Requests and indications cross the
-  network boundary via :msg:`GeoNetworkingReq` and :msg:`GeoNetworkingInd`.
-- **Forwarding**: Outside a GBC target area, :cpp:`GeoNetworking` performs
-  greedy unicast forwarding to the neighbor closest to the area center (with
-  optional store-carry-forward buffering). Inside the area, it delivers locally
-  to :cpp:`Btp` and broadcasts via simple forwarding with duplicate sequence
-  filtering and per-source rate limiting.
-- **BTP socket layer**: :cpp:`Btp` implements :cpp:`IBtpSocketService`
-  (``bindSocket``, ``closeSocket``) and maps BTP-B ports to dissectable payload
-  protocols via :fun:`BtpProtocol::getBtpBPortProtocolGroup()` (``2003`` →
-  ``InfrastructureProtocol::mapem``, ``2004`` → ``InfrastructureProtocol::spatem``).
-  Facilities modules own a :cpp:`BtpSocket` and implement
-  :cpp:`BtpSocket::ICallback` (:fun:`socketDataArrived()`).
+In ``src/rodas/networklayer/geonetworking/``, EtherType ``0x8947``
+identifies GeoNetworking. Its next-header field identifies the protocol
+inside, such as BTP-A or BTP-B. The extended header depends on the
+delivery method. A beacon adds 24 bytes, a single-hop broadcast 28 bytes
+and a GeoBroadcast 44 bytes. :cpp:`GeoNetworkingHeaderSerializer`
+handles the wire fields. :msg:`GeoNetworkingReq` and
+:msg:`GeoNetworkingInd` carry metadata between modules.
+
+Outside the destination, greedy forwarding seeks a neighbor closer
+to its center. When no such neighbor exists, inspect the setting for
+storing and carrying a packet until forwarding becomes possible.
+Inside the area check the sequence history, remaining hop limit and
+rate limits before expecting a rebroadcast.
+
+In ``src/rodas/transportlayer/btp/``, :cpp:`Btp` matches ports to
+gate pairs. A received packet reaches the service through
+:cpp:`BtpSocket::ICallback`. Port registration for a dissector tells
+the inspector how to interpret the payload. Socket binding determines
+which service receives it.
 
 .. _dg:sec:itsg5:facilities:
 
-Facilities Services and UPER Codecs
------------------------------------
+Read the service payload
+------------------------
 
-:cpp:`CamService`, :cpp:`DenmService`, :cpp:`MapemService`, and
-:cpp:`SpatemService` encode and decode ASN.1 UPER payloads using
-``CamCodec.cc``, ``DenmCodec.cc``, ``MapemCodec.cc``, ``SpatemCodec.cc``, and
-``Uper.h`` alongside :cpp:`ItsFacilitiesPacketSerializer`. :cpp:`CamService`
-and :cpp:`DenmService` attach :msg:`CamPacket` / :msg:`DenmPacket` chunks
-directly, whereas :cpp:`MapemService` and :cpp:`SpatemService` transmit
-:cpp:`BytesChunk` payloads reinterpreted by
-:cpp:`InfrastructureProtocolDissector`.
+The facilities codecs use the unaligned Packed Encoding Rules (UPER)
+for ASN.1 data. Start with ``CamCodec.cc`` or ``DenmCodec.cc`` for
+position reports and warnings. Their typed :msg:`CamPacket` and
+:msg:`DenmPacket` chunks use :cpp:`ItsFacilitiesPacketSerializer`.
+
+The intersection map (MAPEM, port 2003) and signal phase and timing
+(SPATEM, port 2004) services use ``MapemCodec.cc`` and ``SpatemCodec.cc``.
+They send :cpp:`BytesChunk` payloads. :cpp:`InfrastructureProtocolDissector`
+interprets those bytes for inspection.
 
 .. _dg:sec:itsg5:extending:
 
-Adding a Facilities Service or Extending GeoNetworking
-------------------------------------------------------
+Add a service to a station
+--------------------------
 
-To add a new ETSI Facilities service (for example, IVIM or CPM):
-
-1. Create a :cpp:`SimpleModule` owning a :cpp:`BtpSocket` and implementing
-   :cpp:`BtpSocket::ICallback`.
-2. Bind the socket at ``INITSTAGE_LAST`` and attach :msg:`GeoNetworkingReq`
-   when transmitting:
+Use :cpp:`CamService` as a starting point for single-hop broadcasts.
+Create a simple module with :gate:`lowerLayerOut` and :gate:`lowerLayerIn`,
+a :cpp:`BtpSocket` member and a :cpp:`BtpSocket::ICallback` implementation.
+Connect the gates to a matching pair on :ned:`Btp` and add the port at
+the **same index** in :par:`localPorts`. In this example ``port`` is an
+unused port chosen consistently for sender and receiver.
 
 .. code-block:: c++
 
    void MyItsService::initialize(int stage)
    {
        if (stage == INITSTAGE_LAST) {
-           socket.setOutputGate(gate("btpOut"));
+           socket.setOutputGate(gate("lowerLayerOut"));
            socket.setCallback(this);
-           socket.bind(2005); // BTP-B port
+           socket.bind(port);
        }
    }
 
    void MyItsService::sendShbMessage(const Ptr<const Chunk>& payload)
    {
        auto *packet = new Packet("MyItsMsg", payload);
-       socket.prepareDatagram(packet, 2005, 0); // BTP-B
-       auto gnReq = packet->addTag<GeoNetworkingReq>();
-       gnReq->setNextHeader(GEO_NETWORKING_BTP_B);
-       gnReq->setTrafficClass(2);
-       gnReq->setLifetime(1.0);
-       gnReq->setGeoBroadcast(false);
+       socket.prepareDatagram(packet, port);
+       auto geo = packet->addTag<GeoNetworkingReq>();
+       geo->setTrafficClass(2);
+       geo->setLifetime(SimTime(1));
        socket.send(packet);
    }
 
-3. Optionally define a :cpp:`FieldsChunk`, :cpp:`FieldsChunkSerializer`, and
-   :cpp:`Protocol` registered in :fun:`BtpProtocol::getBtpBPortProtocolGroup()`.
-4. Add the submodule, gate pair, and port entry to :par:`btp.localPorts` in
-   :ned:`ItsStation` (or a custom station compound module).
+Return ``NUM_INIT_STAGES`` from ``numInitStages()`` so the module
+reaches ``INITSTAGE_LAST``. Pass incoming socket messages to
+``socket.processMessage()``, handle the packet in ``socketDataArrived()``
+and close the socket at teardown. For packet inspection, register the
+payload protocol in the BTP-B port protocol group.
 
-To extend :cpp:`GeoNetworking` (for example, adding GeoUnicast or
-Contention-Based Forwarding), add the new header type and chunk in
-``src/rodas/networklayer/geonetworking/``, update
-:cpp:`GeoNetworkingHeaderSerializer`, dissector/printer, and extend
-:fun:`processRequest()`, :fun:`processReceivedPacket()`, and
-``GeoNetworkingForwarding.cc``.
+A new geographic forwarding method also needs a network header, a
+serializer, a dissector and a printer. Follow outgoing requests in
+:fun:`processRequest()`, incoming packets in :fun:`processReceivedPacket()`
+and forwarding decisions in ``GeoNetworkingForwarding.cc``.

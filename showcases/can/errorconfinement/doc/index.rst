@@ -1,64 +1,49 @@
-CAN Error Confinement and Bus-Off Recovery
-==========================================
+How a CAN controller isolates a faulty transmitter
+==================================================
 
-Goals
------
+Can the healthy controller still send while its neighbor repeatedly
+fails? Follow ``faultyEcu`` through two runs. Its physical layer (``CanPhy``)
+injects errors on selected attempts. Its controller (``CanMac``) counts
+transmit errors (TEC) and each receiver counts receive errors (REC).
 
-ISO 11898-1:2024 Clauses 8.1.4.2–8.1.4.4 define error counting and
-fault-confinement state transitions.
-Every CAN controller maintains a Transmit Error Counter (TEC) and a Receive
-Error Counter (REC) that drive transitions between **Error Active**,
-**Error Passive**, and **Bus-Off**. A malfunctioning ECU whose transmitter
-repeatedly corrupts the bus is automatically isolated into Bus-Off so that
-healthy ECUs can continue communicating. After a restart request, bus
-re-integration uses 128 occurrences of the idle condition, each consisting
-of 11 consecutive recessive bits, as specified in Clauses 6.6.7.5 and 8.1.4.4.
+The first 16 injected errors move the sender from **error active** to
+**error passive**. It can still send, but its error flag no longer drives
+the bus dominant. Another 16 errors take it **bus-off**, where it stops
+participating. Compare the time needed to return from each state.
+The rules modeled here are described in ISO 11898-1:2024, clauses
+6.6.7.5 and 8.1.4.2–8.1.4.4.
 
-This showcase demonstrates RODAS's CAN error-confinement state machine in two
-scenarios:
+See the `rodas/showcases/can/errorconfinement <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/errorconfinement>`__ directory for the complete setup.
 
-1. **Bus-Off isolation and recovery**: 32 consecutive injected transmit errors
-   drive a faulty ECU through Error Passive into Bus-Off while a healthy ECU
-   continues delivering frames uninterrupted, followed by RODAS's automatic
-   128 × 11-bit Bus-Off recovery.
-2. **Error Passive transition and gradual recovery**: 16 injected transmit
-   errors push a CAN FD transmitter to the Error Passive boundary
-   (``TEC = 128``, setting the ``ESI`` bit), after which error-free frames
-   decrement both the transmitter's ``TEC`` and the receiver's ``REC``.
+How the nodes interact
+----------------------
 
-| Source files location: `rodas/showcases/can/errorconfinement <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/errorconfinement>`__
+Three controllers share a 500 kbit/s ``CanBus``. The faulty sender
+transmits identifier ``0x100``. The ``errorFrameSchedule`` parameter
+on its ``CanPhy`` selects the attempts that fail. A second sender
+(``healthyEcu``) uses ``0x222``. The listener (``observerEcu``) records
+all valid frames.
 
-The Model
----------
-
-The network ``CanErrorConfinementShowcase`` connects three ``CanNode`` ECUs to
-a 500 kbps ``CanBus``:
-
-- ``faultyEcu``: transmits periodic frames (ID ``0x100``) and uses
-  ``can[0].phy.errorFrameSchedule`` to inject deterministic transmit errors on
-  scheduled transmission attempts.
-- ``healthyEcu``: transmits periodic Classical CAN frames (ID ``0x222``) every
-  2 ms in ``BusOffIsolationAndRecovery``.
-- ``observerEcu``: receives all valid frames and records its own ``REC``
-  evolution alongside ``faultyEcu``'s ``TEC`` and ``canErrorState`` vectors.
+Follow ``canTec`` and ``canErrorState`` at the faulty sender. Compare
+them with ``canRec`` at the listener to see how the same fault affects
+the two controllers differently.
 
 .. figure:: media/topology.png
    :align: center
    :width: 80%
+   :alt: A faulty transmitter, a healthy transmitter and an observer share a CAN bus.
 
    Network topology of ``CanErrorConfinementShowcase`` in Qtenv.
 
-.. literalinclude:: ../CanErrorConfinementShowcase.ned
-   :language: ned
+Both :download:`configurations <../omnetpp.ini>` run for 30 ms.
+In ``BusOffIsolationAndRecovery``, the first 32 transmit attempts fail.
+Meanwhile the healthy controller sends an eight-byte Classical CAN
+frame every 2 ms.
 
-Two configurations are defined in :download:`omnetpp.ini <../omnetpp.ini>`:
-
-- **BusOffIsolationAndRecovery**: injects 32 transmit errors on ``faultyEcu``
-  (``errorFrameSchedule = "1,2,...,32"``) while ``healthyEcu`` sends 8-byte
-  frames every 2 ms over a 30 ms simulation.
-- **ErrorPassiveRecovery**: injects 16 transmit errors on ``faultyEcu`` sending
-  16-byte CAN FD BRS frames every 1 ms, then allows normal error-free
-  transmissions for the remainder of the 30 ms run.
+In ``ErrorPassiveRecovery`` the faulty controller releases a 16-byte
+CAN FD frame every millisecond and switches to a faster rate for the
+data. Only the first 16 attempts fail. Look for the first successful
+transmission after the burst.
 
 Results
 -------
@@ -66,56 +51,54 @@ Results
 Bus-Off Isolation and 128 × 11-Bit Recovery
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In ``BusOffIsolationAndRecovery``, each injected transmit error increments
-``faultyEcu``'s ``TEC`` by ``+8`` (and increments ``REC`` by ``+1`` on
-receiving nodes):
+In ``BusOffIsolationAndRecovery`` each injected error adds eight to
+the transmit error counter (``TEC``) at ``faultyEcu`` and one to
+the receive error counter (``REC``) at each receiver.
 
 - At the 16th error (``TEC = 128``), ``faultyEcu`` transitions from
   **Error Active (0)** to **Error Passive (1)**.
-- At the 32nd error (``TEC = 256 > 255``), ``faultyEcu`` enters **Bus-Off (2)**
-  and disconnects its transmitter from the bus.
-- After observing 128 × 11 recessive bits (``2.816 ms`` at 500 kbps),
-  ``faultyEcu`` resets ``TEC = 0`` and returns to **Error Active (0)** at
-  ``t = 8.390 ms``, resuming normal frame transmission.
-- Throughout the fault burst and isolation period, ``healthyEcu`` transmits all
-  15 of its scheduled ``0x222`` frames, and ``observerEcu`` receives 28 valid
-  frames (15 from ``healthyEcu`` and 13 post-recovery frames from
-  ``faultyEcu``).
+- At the 32nd error (``TEC = 256``), the sender enters **Bus-Off (2)**
+  at 6.458 ms. It returns to **Error Active (0)** at 9.498 ms.
+- The controller must count 128 runs of 11 recessive bits. On a
+  continuously idle 500 kbit/s bus these take 2.816 ms. Here the healthy
+  node also uses the bus, and the measured interval is **3.040 ms**.
+- The observer receives 28 valid frames during the run, including all
+  15 scheduled healthy frames. The healthy sender can still face delays.
 
 Error Passive and Counter Decrement
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In ``ErrorPassiveRecovery``, ``faultyEcu`` reaches ``TEC = 128`` (**Error
-Passive**) after its 16th injected error, while ``observerEcu``'s ``REC`` rises
-to ``16``. Once the scheduled fault burst ends:
+After 16 errors in ``ErrorPassiveRecovery``, the sender is error
+passive (``TEC = 128``) and the observer has ``REC = 16``.
+Watch what happens at **2.7885 ms**. The first successful CAN FD
+transmission takes the sender's counter down to 127. That single
+success is enough to return to the error active state.
 
-- The very next error-free CAN FD transmission decrements ``faultyEcu``'s
-  ``TEC`` from ``128`` to ``127``, returning ``faultyEcu`` to **Error Active**
-  at ``t = 2.786 ms``.
-- Subsequent successful frames decrement ``TEC`` by ``-1`` per frame (reaching
-  ``99`` at ``t = 29.138 ms``) and decrement ``observerEcu``'s ``REC`` by
-  ``-1`` per received frame back to ``0`` at ``t = 16.138 ms``.
+Each subsequent success reduces the sender's counter by one. It
+reaches 99 at 29.1365 ms. The observer counts down once per valid
+frame received and reaches zero at 16.1345 ms.
 
 .. figure:: media/tec_error_state.png
    :align: center
    :width: 95%
+   :alt: The 32-error burst isolates the transmitter for 3.04 ms. After 16 errors, the next successful transmission restores active operation.
 
-   Top: ``TEC`` ramp, Bus-Off isolation window (2.82 ms), and automatic
-   recovery in ``BusOffIsolationAndRecovery``. Bottom: ``TEC`` and ``REC``
-   evolution across the Error Passive boundary in ``ErrorPassiveRecovery``.
+   In the upper plot, measure the interval between entering and leaving
+   bus-off. In the lower plot, find the first success after the 16th
+   error and watch the sender cross the error passive threshold.
 
-Reproducing the Results
------------------------
+Run the experiment
+------------------
 
-Run both configurations and regenerate the error-counter figure:
+Run both configurations and regenerate the error-counter figure.
 
 .. code-block:: bash
 
    cd showcases/can/errorconfinement
-   rodas -u Cmdenv -c BusOffIsolationAndRecovery
-   rodas -u Cmdenv -c ErrorPassiveRecovery
+   rodas --release -u Cmdenv -r 0 -c BusOffIsolationAndRecovery
+   rodas --release -u Cmdenv -r 0 -c ErrorPassiveRecovery
    python3 plot_results.py
 
-Sources: :download:`omnetpp.ini <../omnetpp.ini>`,
+Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanErrorConfinementShowcase.ned <../CanErrorConfinementShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`

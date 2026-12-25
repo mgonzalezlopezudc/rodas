@@ -13,13 +13,15 @@ import inet.networklayer.common.InterfaceTable;
 import inet.node.base.NodeBase;
 
 //
-// FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message dispatcher, host application, and FlexRay interface.
+// Models one electronic control unit (ECU) on a FlexRay network.
 //
-// Extends ~NodeBase with an ~OscillatorBasedClock driven by a
-// ~ConstantDriftOscillator (25 ns nominal microtick), an ~InterfaceTable, a
-// ~MessageDispatcher, an optional host application implementing ~IFlexRayHost
-// (`host`), and a ~FlexRayInterface (`flexray`) supporting Channel A,
-// Channel B, or dual-channel operation.
+// The `host` application implements ~IFlexRayHost. A ~MessageDispatcher
+// connects it to ~FlexRayInterface, which can use channel A, channel B or both.
+// The interface appears in the node's ~InterfaceTable.
+//
+// Each ECU has its own ~OscillatorBasedClock. The ~ConstantDriftOscillator uses
+// a nominal 25 ns tick. Give the nodes different oscillator drifts to see how
+// their controllers keep the same schedule.
 //
 // @see ~FlexRayInterface, ~FlexRayController, ~FlexRayClusterConfiguration, ~IFlexRayHost, ~FlexRayDemoApp, ~OscillatorBasedClock, ~ConstantDriftOscillator
 //

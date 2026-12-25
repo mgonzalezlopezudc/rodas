@@ -7,15 +7,17 @@ package rodas.linklayer.flexray;
 import inet.common.SimpleModule;
 
 //
-// Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and per-channel transmit schedule.
+// Reads the XML schedule shared by a group of FlexRay nodes.
 //
-// Reads an XML `<cluster>` specification at initialization, enforces FlexRay
-// Protocol Specification v3.0.1 timing constraints (10 Mbit/s bit rate, 25 ns
-// microtick, 1 us macrotick, TT-D synchronization, and internal clock
-// correction), verifies segment extents and static frame duration bounds,
-// checks key-slot uniqueness and non-overlapping `<transmit>` assignments across
-// all `<node>` entries, and serves the validated configuration to
-// ~FlexRayController and ~FlexRayDemoApp modules.
+// At initialization the module checks that each segment fits in the cycle, a
+// static frame fits in its slot, key slots have unique owners and transmit
+// assignments do not overlap. Both ~FlexRayController and ~FlexRayDemoApp use
+// this schedule.
+//
+// The supported timing profile uses 10 Mbit/s, a nominal 25 ns oscillator tick
+// (microtick) and a 1 µs schedule tick (macrotick). Several nodes contribute to
+// distributed time-triggered synchronization (TT-D). Each controller corrects
+// its own clock.
 //
 // @see ~FlexRayController, ~FlexRayNode, ~FlexRayDemoApp
 //

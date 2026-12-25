@@ -7,17 +7,19 @@ package rodas.applications.sumo;
 import inet.applications.udpapp.UdpSink;
 
 //
-// Vehicle UDP sink application that acts on ~SumoSignalAdvisory messages for an upcoming green phase.
+// Checks whether a vehicle could reach the stop line before the current green
+// phase ends. Enable `observeVehicleLanes` and `observeTrafficLightTiming` on
+// ~SumoScenarioManager.
 //
-// Extends ~UdpSink and coordinates with ~SumoMobility (requiring
-// `observeVehicleLanes = true` and `observeTrafficLightTiming = true` on
-// ~SumoScenarioManager). When `respondToAdvisory` is true and no override timer
-// is active, an incoming ~SumoSignalAdvisory triggers a temporary speed request
-// at `advisorySpeed` if the advisory is within `maximumAge`, `nextSwitch` is in
-// the future, the vehicle's upcoming signal matches `controllerId` with priority
-// green (`'G'`), and the remaining stop-line distance can be cleared before
-// `nextSwitch` at `advisorySpeed`. Speed control is released back to SUMO after
-// `holdTime` or when the node stops or crashes.
+// The UDP receiver compares each ~SumoSignalAdvisory with the next signal
+// reported by ~SumoMobility. The controller ID must match, the indication must
+// be priority green (`G`), the advice must be within `maximumAge` and
+// `nextSwitch` must still be in the future.
+//
+// With `respondToAdvisory` enabled and no active override, the receiver
+// requests `advisorySpeed` only if that speed would cover the remaining
+// distance in time. SUMO regains speed control after `holdTime` or when the
+// node stops or crashes.
 //
 // @see ~UdpSink, ~SumoSignalAdvisory, ~SumoSignalAdvisorySender, ~SumoMobility
 //

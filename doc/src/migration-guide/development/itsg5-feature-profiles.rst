@@ -1,17 +1,18 @@
-Saved feature selections and ITS-G5
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Saved ITS-G5 feature selections
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-OMNeT++ may report missing dependencies when it opens a saved feature
-profile that predates the ITS-G5 station and showcase features. This can
-happen if the profile has Wi-Fi, wireless PHY support, mobility, or the
-wireless showcases disabled.
+This note applies to projects saved with the original INET automotive
+branch. Standalone RODAS uses a separate library. Select the INET
+checkout with ``INET_ROOT`` and rebuild RODAS. Its ``setenv`` and
+``make`` commands leave saved project features alone.
 
-In a configured OMNeT++ shell, run ``source setenv`` or ``make`` from the
-RODAS directory. RODAS disables the ITS-G5 features whose prerequisites are
-disabled and preserves the other selections. If the IDE is open, refresh
-the project and reopen the Project Features dialog to see the corrected
-selections.
+In an older integrated project, the IDE may enable a new ITS-G5 feature
+even though the saved profile disables one of its dependencies, such as
+Wi-Fi or mobility. Open **Project Features** and check the dependencies
+of the ITS-G5 station before enabling the showcases.
 
-The same migration enables the shared ``SumoOsgVisualization`` feature
-for profiles that already enable ``SumoOsgShowcases``. Both the standalone
-SUMO and the ITS-G5 3D showcases use these live renderers.
+The integrated branch's migration helper reads ``.oppfeatures`` and
+``.oppfeaturestate``. It disables stations and showcases whose prerequisites
+are missing. For projects that already use ``SumoOsgShowcases``, it
+enables ``SumoOsgVisualization``, which supplies the shared 3D renderers.
+Refresh the project and reopen **Project Features** to see those changes.

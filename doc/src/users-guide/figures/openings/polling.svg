@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"
+     font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title">
+  <title id="title">A switch press waits for the next door poll</title>
+  <defs>
+    <image id="door" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/door_vl.png"/>
+    <image id="mirror" x="-50" y="-50" width="100" height="100" href="../../../../../images/automotive/realistic/mirror_vl.png"/>
+    <marker id="arrow7691aa" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#7691aa"/></marker>
+    <marker id="arrowc8792e" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#c8792e"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="18" fill="#f9fbfe"/>
+  <rect x="16" y="16" width="222" height="193" rx="14" fill="#e6f1ff"/>
+  <rect x="339" y="16" width="222" height="193" rx="14" fill="#f3edff"/>
+  <rect x="658" y="16" width="222" height="193" rx="14" fill="#e0f6ee"/>
+  <text x="131" y="61" fill="#235aab" font-size="25" font-weight="bold">Door poll</text>
+  <text x="450" y="61" fill="#7049ab" font-size="25" font-weight="bold">Mirror poll</text>
+  <text x="769" y="61" fill="#087769" font-size="25" font-weight="bold">Door reports</text>
+  <use href="#door" transform="translate(131 141) scale(1.06)"/>
+  <use href="#mirror" transform="translate(450 141) scale(1.17)"/>
+  <use href="#door" transform="translate(769 141) scale(1.06)"/>
+  <path d="M62 233H844" stroke="#7691aa" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrow7691aa)"/>
+  <path d="M131 205v28" stroke="#4178bd" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle cx="131" cy="233" r="8" fill="#4178bd" stroke="white" stroke-width="3"/>
+  <path d="M450 205v28" stroke="#8e70c1" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle cx="450" cy="233" r="8" fill="#8e70c1" stroke="white" stroke-width="3"/>
+  <path d="M769 205v28" stroke="#20897d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle cx="769" cy="233" r="8" fill="#20897d" stroke="white" stroke-width="3"/>
+  <text x="288" y="108" fill="#a54c13" font-size="21" font-weight="bold">Switch</text>
+  <text x="288" y="135" fill="#a54c13" font-size="21" font-weight="bold">pressed</text>
+  <path d="M288 152v50" stroke="#c8792e" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+  <path d="M288 185v34" stroke="#c8792e" stroke-width="3.3" stroke-linecap="round" fill="none" marker-end="url(#arrowc8792e)"/>
+  <circle cx="288" cy="233" r="7" fill="#e18d30" stroke="#fff" stroke-width="2.5"/>
+  <path d="M288 247v16H473M579 263H769v-16" stroke="#a76426" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <text x="526" y="271" fill="#a54c13" font-size="23" font-weight="bold">Wait</text>
+</svg>

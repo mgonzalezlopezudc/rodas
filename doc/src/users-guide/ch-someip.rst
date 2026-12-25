@@ -3,186 +3,140 @@
 SOME/IP Service-Oriented Middleware
 ===================================
 
-Every bus we studied so far — LIN, CAN, and FlexRay — operates on a
-**signal-oriented** philosophy: sensors broadcast fixed numeric signals
-(wheel speed, steering angle, door latch) cyclically onto the wire, whether or
-not any ECU currently needs them. That model works wonderfully for small
-control loops, yet it starts creaking loudly in modern **Software-Defined
-Vehicles (SDVs)** equipped with Ethernet backbones, surround-view cameras,
-navigation apps, and over-the-air (OTA) software updates.
-
-Suppose a rear-view parking camera streams 50 Mbit/s of video, or an ADAS path
-planner occasionally queries a map-matching microservice. Broadcasting every
-possible data stream cyclically to everyone would saturate even a gigabit
-backbone, and hard-coding static frame tables across 100 ECUs makes software
-updates painfully brittle.
-
-**SOME/IP (Scalable service-Oriented MiddlewarE over IP)** — standardized by
-AUTOSAR — brings **Service-Oriented Architecture (SOA)** into the vehicle over
-standard IP/UDP and IP/TCP. Instead of static frame tables, ECUs **offer**
-named services, **discover** each other dynamically at runtime using
-**SOME/IP Service Discovery (SOME/IP-SD)**, and exchange data only when a
-client requests a method or subscribes to an event. This chapter explains the
-theory behind SOME/IP and SOME/IP-SD and shows how to simulate service
-discovery and RPC transactions in RODAS. For C++ implementation details, see
-:doc:`/developers-guide/ch-automotive-extensions`.
-
-.. figure:: figures/someip_service_scenario.svg
-   :alt: An emerald electric crossover reverses toward a parking bollard at sunset; the head unit discovers and calls the rear parking camera service over IP on demand while an unused map service remains silent.
+.. figure:: figures/openings/find-and-call.svg
+   :alt: The display first discovers the camera service and its address. It then sends a request and receives a reply.
    :align: center
    :width: 100%
 
-   On-demand service discovery and data exchange over IP: clients connect
-   to needed services while unused services generate no traffic.
+Suppose the display in a car needs a parking camera service. It knows
+which service to ask for. How does it learn where to send the request?
+SOME/IP (Scalable service-Oriented Middleware over IP) separates **finding
+a service** from **calling a method** on that service.
+Discovery traffic can continue even when nobody calls a method.
+
+The RODAS example uses a small echo request so you can follow both
+exchanges in a capture. The camera illustrates a use for discovery.
+The example sends a four-byte value and models no video stream.
 
 .. _ug:sec:someip:theory:
 
-Theoretical Foundations of SOME/IP
+What does the client need to know?
 ----------------------------------
 
-Signal-Oriented vs. Service-Oriented Communication
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+On a CAN bus, a receiver might know that bits 0–11 of a certain frame
+carry speed. A SOME/IP client instead knows a service identifier,
+instance and version. Service discovery (SOME/IP-SD) tells it which
+IP address and port currently provide that instance.
 
-Understanding the leap from CAN/FlexRay to SOME/IP comes down to three
-architectural differences:
+In the RODAS example a **remote procedure call** (RPC) has two parts.
+The ``REQUEST`` names the service and method and carries the argument.
+The ``RESPONSE`` repeats the client ID and session ID so the client can
+match the reply to its call.
 
-- **Loose coupling**: In a signal-oriented bus, every sender and receiver is
-  tightly bound to static frame IDs and bit offsets in a DBC or FIBEX file. In
-  SOME/IP, a client only needs to know a logical **Service ID**, **Instance
-  ID**, and **Interface Version** — it learns the provider's current IP address
-  and UDP/TCP port dynamically at boot time.
-- **On-demand bandwidth**: Data travels across the Ethernet backbone only when
-  a client calls a method or holds an active subscription.
-- **Structured communication patterns**: SOME/IP standardizes four clean
-  interaction styles on top of a compact binary **16-byte header**:
-
-  1. **Request / Response (RPC Method)**: A client sends a ``REQUEST`` carrying
-     serialized arguments to a specific ``(Service ID, Method ID)`` and awaits a
-     matching ``RESPONSE`` carrying the same ``(Client ID, Session ID)``.
-  2. **Fire & Forget**: A one-way ``REQUEST_NO_RETURN`` command when the sender
-     does not need a reply.
-  3. **Events (Publish / Subscribe)**: Clients subscribe to an *Eventgroup*
-     (e.g., detected radar objects); the server pushes ``NOTIFICATION`` packets
-     only to active subscribers.
-  4. **Fields**: State variables exposed by a service combining a *Getter*
-     (RPC), an optional *Setter* (RPC), and a *Notifier* (event on change).
-
-.. admonition:: Why SOME/IP Instead of HTTP/JSON or gRPC?
-
-   A software engineer coming from cloud networking naturally asks: *once a car
-   has Ethernet and IP, why invent SOME/IP instead of using REST/JSON or gRPC?*
-   Three automotive constraints answer that question:
-
-   1. **Tiny microcontroller footprint**: Classic AUTOSAR ECUs often have only
-      a few hundred kilobytes of RAM and cannot afford HTTP/2 stacks, TLS
-      handshakes on every microservice, or text JSON parsers with dynamic
-      garbage collection. SOME/IP uses a **16-byte fixed binary header** and
-      direct C-struct binary serialization with deterministic memory usage.
-   2. **Sub-second ignition-to-ready boot time**: Drivers expect the rear-view
-      camera and parking radar within 1–2 seconds of pressing the start button.
-      SOME/IP-SD discovers all endpoints over UDP in milliseconds without
-      waiting for DNS servers or heavy broker handshakes.
-   3. **Large-payload segmentation over UDP (SOME/IP-TP)**: When a radar or
-      camera object list exceeds Ethernet's 1,400-byte UDP payload limit,
-      AUTOSAR defines **SOME/IP-TP** segmentation without forcing real-time
-      sensor streams onto TCP's retransmission/head-of-line-blocking semantics.
+Other SOME/IP exchanges include one-way commands that require no reply,
+subscriptions to groups of events, and fields that clients can read,
+write or monitor for changes. The example uses only request and response.
 
 .. figure:: figures/someip_architecture_and_sd.png
    :align: center
    :width: 100%
+   :alt: A client discovers an endpoint and calls a method. The response carries the request identifier.
 
-   Why vehicles adopt Service-Oriented Architecture (A), the SOME/IP-SD
-   unicast discovery, RPC echo, and TTL-expiry lifecycle modeled by
-   :ned:`SomeIpApp` (B), and the standard 16-byte AUTOSAR SOME/IP header (C).
+   Panel A shows the service and its clients. In panel B follow discovery,
+   the echo call and the offer's expiry. Use panel C to match the request
+   and response in a capture.
 
-Wire Header Anatomy and Service Discovery (SOME/IP-SD)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+How to read a capture
+~~~~~~~~~~~~~~~~~~~~~
 
-Every SOME/IP packet begins with a compact **16-byte big-endian header**
-(Panel C above):
+Each SOME/IP message starts with a 16-byte header. Read it in four
+groups of four bytes, most significant byte first, as in panel C.
 
-- **Message ID (32 bits)**: ``Service ID`` (16 bits) + ``Method / Event ID``
-  (16 bits).
-- **Length (32 bits)**: Byte length from the Client ID field through the end
-  of the payload (``8 + payloadBytes``).
-- **Request ID (32 bits)**: ``Client ID`` (16 bits) + ``Session ID`` (16 bits,
-  incremented per call to match replies to outstanding requests and reject
-  stale or out-of-order responses).
-- **Protocol / Interface / Message Type / Return Code (32 bits)**: Protocol
-  version (``0x01``), interface major version, message type (``REQUEST = 0x00``,
-  ``RESPONSE = 0x80``, ``NOTIFICATION = 0x02``, ``ERROR = 0x81``), and return
-  code (``E_OK = 0x00``).
+#. The **message ID** identifies the service and its method or event.
+   Each ID occupies two bytes.
+#. The **length** counts the bytes from the client ID to the end of
+   the payload. Add eight to the payload size to get this field.
+#. The **request ID** pairs the two-byte client ID with a two-byte
+   session ID. The client changes the session ID on each call.
+#. The last four bytes give the protocol version, the interface's major
+   version, the message type and the return code. For example, a request
+   uses type ``0x00`` and a successful response uses type ``0x80`` with
+   return code ``0x00``. Other types include notifications (``0x02``)
+   and errors (``0x81``).
 
-**SOME/IP-SD** is itself just a well-known SOME/IP service (``Service ID =
-0xFFFF``, ``Method ID = 0x8100``, typically on UDP port ``30490``). It uses
-control entries and endpoint options to manage service availability without
-static IP/port tables:
+To find discovery messages, look for service ``0xFFFF`` and method
+``0x8100`` on UDP port 30490. Follow the exchange in this order.
 
-- A client sends a **FindService** entry naming the desired ``(Service ID,
-  Instance ID, Major Version)``.
-- A matching provider replies with an **OfferService** entry carrying a finite
-  **Time-To-Live (TTL)** in seconds and an **IPv4 Endpoint Option** advertising
-  its transport protocol (UDP/TCP) and **Method Port** (e.g., UDP ``30501``).
-- Once the offer's TTL expires (or the server stops), the client marks the
-  service unavailable and triggers rediscovery — cleanly recovering if a
-  zonal computer reboots or migrates to a backup IP/port.
+#. A **FindService** entry names the service, instance and major
+   version the client wants.
+#. The provider answers with **OfferService**. An IPv4 endpoint option
+   gives the address, transport protocol and port for the call. For
+   example, the server below accepts calls on UDP port 30501.
+#. The offer's **time to live** (TTL) says how many seconds the client
+   may use that information. In ``Multicast`` a new offer for the same
+   endpoint refreshes the timer. If the timer expires, the client marks
+   the service unavailable and restarts discovery. A server that goes
+   silent can therefore remain listed until expiry.
 
-In full AUTOSAR deployments, SOME/IP-SD providers cycle through an *Initial
-Wait Phase* (randomized jitter so 50 ECUs booting at ignition do not flood the
-switch simultaneously), a *Repetition Phase* (doubling offer intervals for fast
-startup), and a *Main Phase* (periodic cyclic offers).
+When many controllers start at once, they can flood the network with
+announcements. The discovery sequence in panel B spreads out the first
+announcements with a random wait, repeats them at increasing intervals,
+then switches to periodic offers.
 
 .. figure:: figures/someip_patterns_and_sd_phases.png
    :align: center
    :width: 100%
+   :alt: SOME/IP supports calls, one-way messages, events and fields. Discovery uses a sequence of startup phases.
 
-   Top (A): The four AUTOSAR SOME/IP communication patterns (RPC, Fire &
-   Forget, Publish/Subscribe Events, and Fields). Bottom (B): Full SOME/IP-SD
-   boot phases preventing ignition-time offer storms, alongside SOME/IP-TP
-   segmentation for multi-kilobyte UDP payloads.
+   Find the request and its reply in panel A. The other patterns
+   include sending without a reply, publishing events and accessing
+   fields. Panel B shows how a full implementation can spread out
+   service announcements at startup and divide a large message into
+   smaller UDP packets. The echo example uses a single small request.
 
-.. admonition:: Worked Wire Example: Reading a 20-Byte SOME/IP Request in Hex
+.. admonition:: Read a 20-byte SOME/IP request
 
-   Suppose a diagnostic client (``Client ID = 0x0001``, ``Session = 0x0001``)
-   invokes ``Service 0x1234``, ``Method 0x0001`` with a 4-byte argument
-   ``0x12345678``. On the UDP payload wire (big-endian), the 20 bytes read:
+   A client calls method 1 on service ``0x1234`` with a four-byte
+   argument. The UDP payload contains these bytes.
 
    ``12 34 00 01 | 00 00 00 0C | 00 01 00 01 | 01 01 00 00 | 12 34 56 78``
 
-   - ``12 34 00 01``: Service ID ``0x1234`` + Method ID ``0x0001``
-   - ``00 00 00 0C``: Length = ``12`` bytes (``8`` remaining header bytes + ``4`` payload bytes)
-   - ``00 01 00 01``: Client ID ``1`` + Session ID ``1``
-   - ``01 01 00 00``: Protocol v1, Interface v1, Type ``REQUEST (0x00)``, Return ``E_OK (0x00)``
-   - ``12 34 56 78``: 4-byte serialized method argument!
+   - ``12 34 00 01`` selects service ``0x1234`` and method 1.
+   - ``00 00 00 0C`` counts 12 remaining bytes, eight in the header
+     and four in the argument.
+   - ``00 01 00 01`` identifies client 1 and session 1.
+   - ``01 01 00 00`` specifies protocol and interface version 1,
+     a request and return code zero.
+   - ``12 34 56 78`` carries the argument.
 
-   The matching server reply simply flips Message Type from ``0x00`` to
-   ``RESPONSE (0x80)``, keeping the exact same Service, Method, Client, and
-   Session IDs so the client matches the reply unambiguously.
+   The echo server changes the message type to ``0x80`` and returns
+   the same argument. Match the service, method, client and session
+   IDs to the request. The RODAS client also checks the sender's
+   address and port and the returned argument before recording the
+   round-trip time.
 
 .. _ug:sec:someip:inet-model:
 
 SOME/IP Modeling in RODAS
 -------------------------
 
-RODAS's SOME/IP model is enabled by the ``Someip`` feature and lives under
-``inet.applications.someip``. It provides :ned:`SomeIpApp` (implementing
-:ned:`IApp` with full node lifecycle support), modeling a
-SOME/IP 1.0 service instance with unicast SOME/IP-SD discovery and a 32-bit
-request/response echo RPC over IPv4 UDP.
+The client and provider in ``examples/automotive/someip`` both use
+``rodas.applications.someip.SomeIpApp``. They exchange IPv4 UDP packets.
+Try ``Echo`` with a configured server address, then ``Multicast`` with
+the group ``239.255.0.1``. The provider advertises one instance at
+version 1.0. Even with multicast discovery, the call itself goes to the
+provider's unicast endpoint.
 
-Each :ned:`SomeIpApp` manages two distinct UDP sockets:
+Each :ned:`SomeIpApp` opens two UDP sockets. Discovery uses
+:par:`discoveryPort` (default 30490). Calls use :par:`localPort`
+(default 30500). The server advertises its method port in the offer.
+The client sends a call from its own method port to that endpoint.
 
-- A **discovery socket** bound to :par:`discoveryPort` (default ``30490``) for
-  ``FindService`` and ``OfferService`` messages.
-- A **method socket** bound to :par:`localPort` (default ``30500``) — the
-  server advertises this port in its IPv4 Endpoint Option, and the client sends
-  RPC calls from its own local port to the server's advertised endpoint.
+Configure a client and server
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Configuring a SOME/IP Client and Server
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Drop :ned:`SomeIpApp` onto any IPv4-capable :ned:`StandardHost` (or
-:ned:`TsnDevice` / Ethernet ECU) connected over Ethernet or 10BASE-T1S:
+For two IPv4 hosts named ``server`` and ``client``, these settings use
+port 30490 for discovery. The server advertises port 30501 for calls.
 
 .. code-block:: ini
 
@@ -218,59 +172,43 @@ Drop :ned:`SomeIpApp` onto any IPv4-capable :ned:`StandardHost` (or
 Failure Modes, Lifecycle, and Statistics
 ----------------------------------------
 
-Because automotive SOA networks must gracefully handle silent servers,
-mismatched versions, expired offers, and ECU reboots, :ned:`SomeIpApp` lets you
-exercise all five classic fault conditions cleanly:
+An offer proves the client found a matching service. It can still fail
+to complete the call. Compare ``serviceAvailable``, ``rpcRoundTripTime``
+and ``rpcTimeout`` at the client.
 
-1. **Nominal discovery & TTL renewal**: The client finds the server, completes
-   an echo RPC, records ``rpcRoundTripTime``, waits until the ``ttlSeconds``
-   offer expires (emitting ``serviceAvailable = false``), and automatically
-   rediscovers the service.
-2. **Silent provider** (``suppressResponse = true``): Discovery succeeds
-   (``serviceAvailable = true``), proving the provider is alive on port 30490,
-   yet the RPC call times out after :par:`rpcTimeout` (recording ``rpcTimeout``).
-3. **Instance or method mismatch**: A wrong :par:`instanceId` yields no offer
-   (client retries ``FindService`` every :par:`findInterval`); a wrong
-   :par:`methodId` passes discovery but times out on the RPC.
-4. **Offer expiry mid-call**: If an offer's TTL expires *before*
-   :par:`rpcTimeout`, the client aborts the pending call immediately at offer
-   expiry rather than waiting for a dead endpoint.
-5. **Lifecycle shutdown & restart**: Stopping or crashing the server via
-   :ned:`ScenarioManager` closes both sockets cleanly; restarting the client
-   cancels pending timeouts, withdraws availability, and starts fresh discovery.
+Run these configurations in ``examples/automotive/someip`` with
+``rodas --release -u Cmdenv -c Echo -r 0``, replacing ``Echo`` with
+the name of each comparison. Inspect the client over the full run.
 
-.. note::
+* **Echo** — The first offer expires after one second. The client
+  discovers the service again. Both calls succeed in 11.94 µs each.
+* **Multicast** — Five offers keep the service available. The first
+  starts a call, the next four extend the lifetime. The single call
+  takes 23.56 µs. The client still needs to resolve the provider's
+  Ethernet address after discovering it by multicast.
+* **NoReply** — The provider advertises the service but suppresses replies.
+  Both calls time out after 50 ms.
+* **WrongInstance** and **WrongMethod** — In the first case none of
+  twelve searches finds a matching provider. In the second the client
+  learns a valid endpoint twice, but both calls time out.
+* **ExpireDuringCall** — The offer expires before the two-second call
+  deadline. The client counts the first call as a timeout. The second is
+  still pending when the run stops at 1.2 s.
+* **Restart** — Stopping the client at 30 ms cancels its pending call.
+  After restart at 100 ms it discovers the service again. Only the
+  second call times out.
 
-   **Current modeling scope**: :ned:`SomeIpApp` focuses on unicast IPv4 UDP
-   discovery, exact single-instance version 1.0 matching, and one outstanding
-   request/response echo per offer. Multicast SD phases, cyclic periodic offers,
-   eventgroup publish/subscribe, TCP transport, and SOME/IP-TP segmentation are
-   not yet modeled by this profile.
-
-In Qtenv, attach :ned:`PacketExchangeCanvasVisualizer` watching ``packetSent``
-and ``packetReceived`` on ``**.app[0]`` to draw live colored arcs between the
-client laptop and server rack — and inspect the packet names to distinguish
-SOME/IP-SD discovery offers from RPC requests and replies.
+The ``rpcTimeout`` signal records the session number. Count its samples
+to count timeouts. In Qtenv, use ``EchoVisualized`` or
+``NoReplyVisualized`` to see the discovery and method packets separately.
+For the timer implementation see :doc:`/developers-guide/ch-automotive-extensions`.
 
 .. _ug:sec:someip:next:
 
-Where to Go Next
-----------------
+Diagnose a missing reply
+------------------------
 
-.. admonition:: Chapter Check — Make Sure You Can Explain
-
-   1. Why do modern Software-Defined Vehicles add **SOME/IP** on top of
-      Automotive Ethernet instead of broadcasting every camera and ADAS signal
-      cyclically — and why choose SOME/IP over HTTP/JSON?
-   2. What are the roles of **Service ID**, **Method ID**, **Client ID**, and
-      **Session ID** in the 16-byte SOME/IP header?
-   3. How does **OfferService TTL** let a client recover cleanly when a zonal
-      server reboots or migrates to a backup IP/port?
-
-You now know every individual in-vehicle communication layer in RODAS: LIN,
-CAN/FD/XL + ISO-TP, FlexRay, 10BASE-T1S, Ethernet TSN, and SOME/IP. In a real
-car, however, these networks do not live in isolation — an emergency command
-crosses **gateways**, competes for **CPU time on real-time ECUs**, carries
-**DBC/LDF-encoded physical signals**, and connects to the outside world.
-Chapter :doc:`ch-automotive-platform` brings all the pieces together into a
-complete connected vehicle architecture.
+Run ``WrongInstance`` and ``WrongMethod``. Both produce zero replies.
+Only the second produces an offer and a method request. To investigate
+delays inside a provider or a forwarding device, see
+:doc:`ch-automotive-platform`.

@@ -1,11 +1,19 @@
 # Choosing an emergency warning interval from channel load
 
-**Keep 30 ms as the comparison baseline.** Switching to 15 ms under
-light load and 45 ms under heavy load produced the same total number of
-contacts as fixed 30 ms, with 25.8% more sender airtime. The adaptive
-policy delivered six more warnings within 50 ms, but its advantage
-depended on that cutoff. The simulations do not establish an optimal
-interval.
+**The adaptive sender delivered six more warnings within 50 ms than
+a sender repeating every 30 ms. Both recorded 32 contacts in 128
+episodes.** The adaptive policy also used 25.8% more sender airtime.
+The 50 ms cutoff makes the adaptive rule look more effective than
+several other cutoffs do. Keep fixed 30 ms spacing as a comparison
+when evaluating a new rule.
+
+The front car's `EmergencyBrakeApp` reads the fraction of time the
+radio channel was busy. It asks for another warning every 15 ms in
+light traffic and every 45 ms in heavy traffic. The radio can defer a
+transmission. Follow the first successful delivery, the resulting
+[onboard brake command](README.md#how-the-rodas-modules-work-together)
+and the gap to the middle car. Figure 2 shows why the time of delivery
+matters.
 
 ![Rear contact, timely reception and actual sender airtime by policy and competing load](adaptive.png)
 
@@ -65,7 +73,8 @@ available for each vehicle to stop.
   applied the command at 834.635 ms and the cars made contact.
 - In episode 1032 the adaptive sender submitted six times, but the
   radio started those transmissions at 802.000, 827.248, 852.496,
-  877.744, 902.992 and 928.240 ms. The [DCC admission logic](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc)
+  877.744, 902.992 and 928.240 ms. The
+  [decentralized congestion control (DCC) module](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Dcc.cc)
   enforces at least 25 ms after the preceding data transmission ends.
   Only the sixth submission reached the rear, 126.489 ms after onset.
   Contact followed. The third fixed 30 ms submission arrived after
@@ -81,7 +90,7 @@ fixed branches and a single submission.
 
 ```mermaid
 flowchart TD
-    B[Brake onset] --> D[Read sender DCC effective channel busy ratio]
+    B[Brake onset] --> D[Read sender channel busy ratio]
     D -->|Below 20% or unavailable| F[15 ms interval]
     D -->|At least 20%| S[45 ms interval]
     F --> W[Submit within a 90 ms window]
@@ -101,7 +110,8 @@ congestion control module (DCC) once at brake onset. DCC uses its latest
 finite global estimate, falling back to the local observation. The app
 keeps the normal interval when neither estimate is available. The
 optional module path is empty by default, preserving the existing policy.
-The DENM service schedules repetitions of the same event. This policy
+The Decentralized Environmental Notification Message (DENM) service
+schedules repetitions of the same event. This policy
 does not use receiver feedback or change the event after submission.
 
 A pilot revealed that the profile 1 busy ratio monitor counts incoming
@@ -129,8 +139,8 @@ offers one packet every 20 ms in 64 episodes and every 4 ms in the other
 pattern, propagation seeds, initial positions and vehicle parameters
 fixed within an episode. Different policies may subsequently consume
 different random draws. Use the episode as the statistical unit.
-At 128 independent trials a Wilson interval has a worst-case half-width
-of about 8.5 percentage points. The balanced load mixture defines the
+With 128 independent episodes, a 95% Wilson interval for one contact
+rate can extend about 8.5 percentage points on either side of its center. The balanced load mixture defines the
 population of interest. Small differences in contact probability may
 remain unresolved.
 
@@ -149,9 +159,11 @@ OMNeT++ seed sets 14000–14127 drive the simulations and SUMO uses seed
 Count first rear-to-middle contact by 5 s. Check SUMO collision records
 against bumper overlap. Measure latency from brake onset to first DENM
 acceptance at the rear. Report acceptance within 50 ms across **all**
-episodes alongside latency conditional on delivery. The 50 ms cutoff is
-a comparison point, not a safety requirement. Reject missing or mismatched
-runs instead of treating them as delivery failures.
+episodes. Calculate latency only for delivered warnings. The study
+uses 50 ms to compare the policies. It establishes no safety threshold.
+If a run is incomplete or inconsistent, resolve the problem before
+comparing policies. A recorded packet loss still counts as a delivery
+failure.
 
 Measure the front radio's total transmitting time in [800, 1100) ms.
 Use the same window for the rear radio's local busy fraction, averaging
@@ -163,20 +175,21 @@ deferred transmissions.
 
 ## Reproduce and inspect the results
 
-Use the [previous release environment](resilience.md#how-to-reproduce-the-experiment)
-with the ITS-G5 showcases available and rebuild after updating the brake
-app. The campaign used OMNeT++ 6.5.0 and embedded SUMO 1.25.0. From the
+Use the [extended release environment](resilience.md#how-to-reproduce-the-experiment).
+The campaign used OMNeT++ 6.5.0 and embedded SUMO 1.25.0. From the
 repository root, with Python and Matplotlib available, run
 
 ```sh
 cd examples/automotive/platform
 python3 check_repetition.py -v
 python3 adaptive.py --jobs 6 --results results/adaptive
+python3 experiments.py compare adaptive results/adaptive
 ```
 
 Choose a fresh output directory with at least 1.2 GB free. Add
-`--reuse` to validate and analyze existing runs. The [runner](adaptive.py)
-writes each run under its episode number and policy name.
+`--reuse` to the `adaptive.py` command to validate and analyze existing
+runs. The [runner](adaptive.py) writes each run under its episode
+number and policy name.
 
 - The [trial table](adaptive.csv) extends the [original fields](resilience.md#how-to-reproduce-the-experiment)
   with competing packet interval (`load_ms`), selected repetition interval
@@ -191,10 +204,16 @@ writes each run under its episode number and policy name.
 
 ## Verification
 
-All 640 runs completed. Every adaptive run matched its selected fixed
-branch across all recorded outcomes. Every collision classification
-agreed with sampled bumper overlap. Every no-contact rear vehicle had
-stopped at 5 s. An independent export with `opp_scavetool` reproduced
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced all three tables and both plots byte for byte across 640
+runs. Every adaptive run matched the fixed policy with the same
+interval on all recorded outcomes. Every collision classification
+agreed with sampled bumper overlap. Every rear car without contact had
+stopped at 5 s.
+
+### Checks during development
+
+An independent export with `opp_scavetool` reproduced
 airtime and occupancy for episodes 1000 and 1001. The analysis rejected
 a deliberate policy mismatch.
 

@@ -3,149 +3,136 @@
 Eclipse SUMO Integration Architecture
 =====================================
 
-This chapter explains the C++ architecture of RODAS's Eclipse SUMO
-co-simulation layer: session backends, step execution ordering, snapshot
-ownership, dynamic node management, discontinuous mobility handling in
-:cpp:`RadioMedium`, and how to write closed-loop controllers or extend
-observations. For co-simulation theory (discrete-event vs. time-stepped
-coupling, step-boundary quantization, and coordinate mapping), user-level
-configuration, and cooperative driving methodology, see
-:doc:`/users-guide/ch-sumo` and :doc:`/users-guide/ch-cooperative-driving`.
+.. figure:: figures/openings/dev-step.svg
+   :alt: At each step the manager publishes the new traffic snapshot, then submits requests made before that step boundary.
+   :align: center
+   :width: 100%
+
+A network event can occur between two SUMO traffic updates. To explain
+the delay between a packet and a change of speed, record when the
+application requested the change, when RODAS submitted it and when SUMO
+first reported a new speed. Those times can fall in three different
+traffic steps.
+
+See :doc:`/users-guide/ch-sumo` for configuration and
+:doc:`/users-guide/ch-cooperative-driving` for a braking example.
 
 .. _dg:sec:sumo:design-rationale:
 
-Design Rationale: Backend Parity, Safety, and Strict Causality
---------------------------------------------------------------
+Choose the traffic backend
+--------------------------
 
-Co-simulating an external traffic engine inside OMNeT++ introduces three subtle
-engineering risks that RODAS's C++ layer prevents by construction:
+:cpp:`SumoTraCISession` launches a separate ``sumo`` process and sends
+commands over the Traffic Control Interface (TraCI). On Linux it uses
+``pidfd_open`` and ``pidfd_getfd`` to check that the loopback socket
+belongs to the child before connecting. Check these permissions first
+if a restricted environment prevents startup.
 
-1. Identical results across TraCI and embedded ``libsumo``: Both
-   :cpp:`SumoTraCISession` and :cpp:`SumoEmbeddedSession` share the exact same
-   templated observation readers in ``SumoObservationReader.h`` and implement
-   one abstract :cpp:`SumoSession` interface. Switching from TraCI to embedded
-   ``libsumo`` therefore accelerates large parameter campaigns while producing
-   byte-identical snapshots and packet deliveries.
-2. **Safe local TraCI handshakes**: When :cpp:`SumoTraCISession` spawns a
-   headless ``sumo`` child via ``posix_spawnp``, it uses Linux
-   ``pidfd_open`` / ``pidfd_getfd`` to confirm that the listening loopback
-   socket belongs to *its own child process* before connecting, eliminating
-   port-race ambiguity in parallel CI runs.
-3. **Strict step causality and atomic snapshots**: Executing ``stepTimer`` at
-   priority ``-1`` guarantees updated poses before priority-``0`` packets;
-   validating all mobility bounds inside ``commitSnapshot()`` *before* swapping
-   the active snapshot prevents half-updated states on error; and submitting
-   queued speed/route/phase requests only when ``requestedAt < snapshot.time``
-   ensures closed-loop commands never take effect instantaneously in the same
-   step that triggered them.
+:cpp:`SumoEmbeddedSession` runs SUMO in the simulator process via
+``libsumo``. The two backends implement :cpp:`SumoSession` and share
+observation readers in ``SumoObservationReader.h``. The standalone
+build links both libraries. When comparing backends, keep SUMO input,
+version, seed and step size fixed and compare the observations used
+by the application.
 
 .. _dg:sec:sumo:classes:
 
-Class Hierarchy and Session Ownership
--------------------------------------
-
-The SUMO integration lives under ``src/rodas/mobility/sumo/``,
-``src/rodas/node/sumo/``, ``src/rodas/environment/sumo/``,
-``src/rodas/applications/sumo/``, and ``src/rodas/visualizer/{base,canvas,osg}/sumo/``.
+Who owns the traffic state?
+---------------------------
 
 .. figure:: figures/dev_sumo_classes.png
    :align: center
    :width: 100%
+   :alt: The scenario manager owns a SUMO session. Vehicle and pedestrian mobility modules consume its observations.
 
-   Class hierarchy, single-session ownership, TraCI/embedded ``libsumo``
-   backend parity, dynamic host management, and discontinuous mobility hooks in
-   :cpp:`RadioMedium`.
+   The manager owns the traffic session. Each mobility module follows
+   one SUMO identifier. The radio cache behavior shown here applies to
+   the extended framework.
 
-- :cpp:`SumoSession` (abstract, deriving from :cpp:`cObject`): defines the
-  backend contract (``advance()``, optional observation readers, and speed,
-  route, and traffic-light phase commands) and enforces at most **one active
-  session per OMNeT++ process** via ``claimSession()`` / ``releaseSession()``.
-- :cpp:`SumoTraCISession`: spawns a headless ``sumo`` child via
-  ``posix_spawnp``, verifies the child's listening socket using ``pidfd_open`` /
-  ``pidfd_getfd`` before connecting over ``127.0.0.1``, guards against
-  ``SIGPIPE``, and calls ``libtraci::*`` under a watchdog timeout.
-- :cpp:`SumoEmbeddedSession`: lives in the optional ``SumoEmbedded`` feature
-  and registers via ``Register_Class(SumoEmbeddedSession)``.
-  :cpp:`SumoScenarioManager` instantiates it dynamically through
-  ``cObjectFactory::find("inet::SumoEmbeddedSession")`` so ``SumoTraCI``
-  builds without linking ``libsumocpp``. Both backends share the templated
-  observation readers in ``SumoObservationReader.h``.
-- :cpp:`SumoScenarioManager`: owns ``std::unique_ptr<SumoSession> session``
-  and the single latest ``Snapshot``, and keeps non-owning binding maps
-  (``vehicleId -> SumoMobility*`` and ``personId -> SumoPedestrianMobility*``).
-  Mobility modules bind at ``INITSTAGE_LOCAL`` and unbind in their destructor.
+* :cpp:`SumoSession` permits one active session per simulator process.
+  It provides ``advance()``, observation readers and commands for
+  speed, route and traffic signal phase.
+* :cpp:`SumoScenarioManager` owns the session and the latest
+  ``Snapshot``. A snapshot holds the observations for one step.
+  Copy values you need for later comparison before the next update.
+* :cpp:`SumoMobility` and :cpp:`SumoPedestrianMobility` bind by vehicle
+  or person ID. The manager keeps references to these modules. The
+  modules remove their bindings on destruction.
+* :cpp:`SumoNodeManager` can create and remove hosts as traffic enters
+  and leaves. Trace this separately from a radio losing contact with a
+  host that is still present.
+
+Start in ``src/rodas/mobility/sumo/`` for session and step handling.
+See ``node/sumo/`` for hosts, ``environment/sumo/`` for obstacles and
+``applications/sumo/`` for consumers of the observations.
 
 .. _dg:sec:sumo:step-sequence:
 
-Single-Step Execution Pipeline
-------------------------------
+Follow a step and the requests it can submit
+--------------------------------------------
 
-:cpp:`SumoScenarioManager` schedules its self-message ``stepTimer`` at
-multiples of SUMO's native millisecond ``stepLength`` with scheduling
-priority ``-1`` so every traffic update completes before priority-``0``
-network events at the same timestamp:
+The manager schedules ``stepTimer`` at priority −1. A regular priority
+zero event at the same time therefore sees the new traffic state.
 
 .. figure:: figures/dev_sumo_step_sequence.svg
    :align: center
    :width: 100%
+   :alt: The manager advances traffic, publishes the snapshot, signals completion and sends queued commands.
 
-   Seven-stage atomic execution pipeline of one SUMO traffic step in
-   :cpp:`SumoScenarioManager` running at OMNeT++ scheduling priority ``−1``.
+   A step advances traffic, checks and publishes the observations, then
+   submits eligible commands for subsequent traffic updates.
 
-.. admonition:: Why Atomic Validation & ``requestedAt < snapshot.time`` Matter
+``commitSnapshot()`` checks the speed and position bounds of the bound
+mobility modules before replacing the current snapshot. If one vehicle
+exceeds its limits, other hosts do not advance to a partly validated
+traffic state.
 
-   Imagine a misconfigured simulation where vehicle ``veh2`` exceeds
-   ``maxSpeed`` or drives outside ``constraintAreaMax`` at ``t = 500 ms``.
-   Because ``commitSnapshot()`` checks *every* bound mobility module before
-   swapping ``snapshot``, the simulation throws a clean diagnostic error
-   without leaving half the vehicles at ``500 ms`` and half at ``400 ms``.
-   Likewise, enforcing ``requestedAt < snapshot.time`` when dispatching queued
-   commands guarantees that an application reacting inside a ``stepCompleted``
-   listener at ``t = 200 ms`` cannot mutate SUMO *during* the ``200 ms`` step —
-   preserving strict physical causality across both TraCI and embedded
-   ``libsumo``.
+After ``stepCompleted``, ``submitTrafficRequests()`` processes commands
+with ``requestedAt < snapshot.time``. Consider a 100 ms traffic step.
 
-Notice two key invariants:
+.. list-table::
+   :header-rows: 1
 
-1. **Atomic validation**: ``commitSnapshot()`` validates ``maxSpeed`` and
-   ``constraintAreaMin/Max`` across all bound mobility modules *before*
-   mutating ``snapshot``.
-2. **Request timing**: Queued ``SpeedRequest``, ``RouteRequest``, and
-   ``PhaseRequest`` entries are submitted only when
-   ``requestedAt < snapshot.time``. A request queued at ``135 ms`` is submitted
-   at the end of the ``200 ms`` step and first appears in the ``300 ms``
-   snapshot; a request queued inside a ``stepCompleted`` listener at
-   ``200 ms`` waits until the ``300 ms`` step.
+   * - Application requests a speed
+     - Manager can submit it
+     - First later sample to inspect
+   * - 135 ms, between steps
+     - 200 ms
+     - 300 ms
+   * - 200 ms, in a ``stepCompleted`` listener
+     - 300 ms
+     - 400 ms
+
+The strict inequality also covers requests made inside the listener.
+The last column gives the earliest observation opportunity. The
+vehicle may need several steps to reach the target.
 
 .. _dg:sec:sumo:discontinuous:
 
-Discontinuous Mobility and RadioMedium
---------------------------------------
+Account for position jumps at the radio
+---------------------------------------
 
-Because SUMO poses jump discretely at each step, both :cpp:`SumoMobility` and
-:cpp:`SumoPedestrianMobility` override:
+Between SUMO updates the last position is held. A vehicle can cross a
+spatial cache boundary in one update. Both SUMO mobility classes report
+``isPositionContinuous() == false``.
 
-.. code-block:: c++
-
-   virtual bool isPositionContinuous() const override { return false; }
-
-In :cpp:`RadioMedium`
-(``src/inet/physicallayer/wireless/common/medium/RadioMedium.cc``),
-:fun:`addRadio()` tracks such radios in ``discontinuouslyMovingRadios``. When
-this set is non-empty, :fun:`sendToAffectedRadios()` bypasses the spatial
-``neighborCache`` range filter and evaluates candidate radios directly so a
-step jump across a cache cell boundary can never drop a reception.
+In the extended framework :cpp:`RadioMedium` tracks these radios in
+``discontinuouslyMovingRadios``. While the set is nonempty,
+:fun:`sendToAffectedRadios()` bypasses the neighbor cache and evaluates
+candidate radios directly. Stock INET 4.8.0 does not use this flag.
+Disable the neighbor cache for abrupt position changes as described in
+:doc:`/COMPATIBILITY`.
 
 .. _dg:sec:sumo:extending:
 
-Writing Closed-Loop Controllers and Extending Observations
-----------------------------------------------------------
+Write a controller
+------------------
 
-**Custom vehicle or RSU applications**: resolve :cpp:`SumoMobility` or
-:cpp:`SumoScenarioManager` via ``ModuleRefByPar``, read
-:fun:`manager->getSnapshot()` or :fun:`mobility->getApproach()`, subscribe to
-``SumoScenarioManager::stepCompletedSignal`` for per-step logic, and queue
-control requests:
+Resolve the mobility module or manager, for example with
+``ModuleRefByPar``. Read ``manager->getSnapshot()`` for the traffic
+state, or ``mobility->getApproach()`` for the vehicle's approach to
+an intersection. Subscribe to ``SumoScenarioManager::stepCompletedSignal``
+if the controller should run once per traffic step.
 
 .. code-block:: c++
 
@@ -155,20 +142,27 @@ control requests:
            mobility->requestSpeed(targetSpeedMps);
    }
 
-   void MySignalController::forcePhase(const std::string& tlsId,
+   void MySignalController::requestPhase(const std::string& tlsId,
        const std::string& programId, int currentPhase, int nextPhase)
    {
        sumoManager->requestTrafficLightPhase(tlsId, programId, currentPhase, nextPhase);
    }
 
-**Adding new observations or commands**:
+A phase request names the signal program and phase observed by the
+controller. The manager discards it if either has changed by submission
+time. It also discards additional requests for the same signal within
+that step. Check the manager log before attributing an unchanged light
+to a lost packet.
+
+Add a new observation or command
+--------------------------------
 
 1. Extend the plain-data structs in ``SumoSession.h`` and
    ``SumoScenarioManager::Snapshot`` in ``SumoScenarioManager.h``.
 2. Add the virtual reader or command method to :cpp:`SumoSession`.
-3. Implement it identically in :cpp:`SumoTraCISession` (via ``libtraci::*``),
-   :cpp:`SumoEmbeddedSession` (via ``libsumo::*``), and — where possible — the
-   shared templates in ``SumoObservationReader.h``.
+3. Implement the same units and semantics in :cpp:`SumoTraCISession` (via ``libtraci::*``),
+   :cpp:`SumoEmbeddedSession` (via ``libsumo::*``), and share common code in
+   the templates in ``SumoObservationReader.h``.
 4. Populate the new field in
    :fun:`SumoScenarioManager::readOptionalObservations()` or dispatch the new
    command in :fun:`SumoScenarioManager::submitTrafficRequests()`.

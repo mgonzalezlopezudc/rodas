@@ -1,10 +1,18 @@
 # Import a FlexRay transmit schedule
 
-The [FIBEX example](passive.fibex.xml) assigns slot 3 to the sender every
-cycle and slot 87 to the responder every eighth cycle. The importer resolves
-the output ports by ID, checks that key slots 1 and 2 have owners in every
-cycle, and writes the four transmit buffers used by the
-[passive cluster](../../flexray/README.md).
+A FlexRay schedule tells each electronic control unit (ECU) when it may
+send. A Field Bus Exchange Format (FIBEX) file can describe that schedule
+as a series of references. This example shows how the
+[RODAS importer](../../../python/rodas/automotive/fibex.py) turns those
+references into transmit buffers, then checks whether the listener sees
+the same frames as in the [passive bus example](../../flexray/README.md).
+
+In [passive.fibex.xml](passive.fibex.xml), the sender and responder own
+key slots 1 and 2. These slots carry startup and synchronization frames
+each cycle. The sender also uses slot 3 every cycle. The responder uses
+slot 87 every eighth cycle. Each output port points to a **frame
+triggering**, the FIBEX record that associates a frame with a channel and
+its allowed transmission times.
 
 ```mermaid
 flowchart LR
@@ -18,34 +26,46 @@ flowchart LR
     B --> I["RODAS cluster XML"]
 ```
 
-Run from the RODAS root in a configured environment with a debug library
-and the FlexRay and FlexRayExamples features enabled.
+## Compare the two schedules
+
+After [building RODAS](../../../README.md#build-on-linux), run the
+following commands at the repository root. The first simulation reads the
+original XML. The second uses a copy with all four transmit buffers rebuilt
+from FIBEX.
 
 ```sh
+source setenv
 output="$(mktemp -d)"
-PYTHONPATH=python python3 -m rodas.automotive.fibex \
+python3 -m rodas.automotive.fibex \
     examples/automotive/fibex/passive.fibex.xml examples/flexray/passive.xml \
     "$output/imported.xml" --channel bus A --ecu sender 'node[0]' \
     --ecu responder 'node[1]' --ecu listener 'node[2]'
-PYTHONPATH=python python3 -m unittest rodas.automotive.test_fibex -v
+python3 -m unittest rodas.automotive.test_fibex -v
 (
     cd examples/flexray
-    rodas --debug -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/reference"
-    rodas --debug -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/imported" \
+    rodas --release -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/reference"
+    rodas --release -u Cmdenv -c PassiveBus -r 0 --result-dir="$output/imported" \
         "--**.configuration.schedule=xmldoc(\"$output/imported.xml\")"
 )
 ```
 
-The second run overrides the original `passive.xml` assignment. Cmdenv
-reports that assignment as unused. Compare the `receivedOnA` vectors of
-`node[2].host` in the two runs. At 240 ms with seed set 0 the reference and
-imported schedules both delivered 36 frames in slot 3 and five in slot 87.
+The command-line override in the second run takes precedence over the
+`passive.xml` assignment. Cmdenv may report that original assignment as
+unused. Compare `FlexRayCluster.node[2].host.receivedOnA` in the two
+`PassiveBus-#0.vec` files under `$output`. The time of each sample tells
+you when the listener received the frame. The value identifies its slot.
+
+In run 0, seed set 0, both schedules delivered 36 frames in slot 3 and
+five in slot 87 over 240 ms. The listener first saw slot 3 at 62.150900 ms
+and slot 87 at 65.066125 ms. The full sequence of reception times and
+slot IDs agreed. These counts include only frames received after the
+listener joined the cluster.
 
 ## What the importer reads
 
 Supply one `--channel ID A` or `--channel ID B` per channel and one
 `--ecu ID NODE` per ECU, including receive-only ECUs. Each ID comes from
-the XML `ID` attribute. The [importer](../../../python/inet/automotive/fibex.py)
+the XML `ID` attribute. The [importer](../../../python/rodas/automotive/fibex.py)
 follows each complete-frame output port's triggering reference to its
 channel, absolute timings and referenced frame length. See
 [Öztürk, §3.3.3, figures 3-14 through 3-17](https://etd.lib.metu.edu.tr/upload/12615568/index.pdf#page=47)
@@ -53,15 +73,15 @@ for the XML relationships. For each timing, slot ID, base cycle and cycle
 repetition select the transmit opportunities. A base of 3 and repetition
 of 8 select cycles 3, 11, 19 and so on until the cycle counter wraps.
 
-The RODAS template supplies the physical channels, timing geometry, key
-slots and controller settings. All template transmit entries are replaced.
+The RODAS template supplies the physical channels, cycle and slot lengths,
+key slots and controller settings. All template transmit entries are replaced.
 Use even byte lengths up to 254, matching the template payload length in
 static slots. The importer computes the header CRC using the key-slot
 flags set by [FlexRayController](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
-and the [FlexRay v3.0.1 protocol](../../../standards/flexray-sources.md)
+and the [FlexRay v3.0.1 protocol](../../../doc/project/evidence/protocol/flexray/standards.md)
 §§4.2.8 and 4.5.2, PDF pages 114 and 119.
 
-This is a schedule excerpt, without a complete FIBEX project or schema
+The importer reads a schedule excerpt and skips full FIBEX schema
 validation. Use one FlexRay cluster, a single output port per triggering,
 explicit base cycle and repetition, and continuous transmit mode.
 The importer ignores receiver filtering, controller descriptions, signal

@@ -2,8 +2,16 @@
 
 package rodas.applications.canapp;
 
-// Single-frame Classical CAN traffic with a J1939 identifier. PDU1 PGNs
-// require a zero low byte and use destinationAddress; PDU2 PGNs are global.
+//
+// Sends one Classical CAN frame per J1939 message using a 29-bit identifier.
+//
+// The parameter group number (`pgn`) identifies the type of data. For an
+// addressed message (PDU1), leave the low byte of `pgn` zero. The destination
+// address occupies that byte in the transmitted identifier. For a global
+// message (PDU2), the byte is part of the group number.
+//
+// @see ~CanApp
+//
 simple J1939App extends CanApp
 {
     parameters:

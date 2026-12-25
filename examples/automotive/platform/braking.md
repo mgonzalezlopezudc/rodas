@@ -1,9 +1,17 @@
 # Does contention change stopping distance?
 
-**Yes, by 15 cm when a delay moved the command across a 10 ms traffic
-update.** Losing the warning had a larger effect. By 5 s the rear car
-had travelled 28.67–28.82 m farther in each matched outage case and was
-still moving. SUMO recorded no collisions in the 288 trials.
+**At 15 m/s, missing one 10 ms traffic update added 15 cm to
+stopping distance.** Losing the warning had a larger effect. By 5 s
+the rear car had travelled 28.67–28.82 m farther in each matched outage
+case and was still moving. SUMO recorded no collisions in the 288 trials.
+
+Two kinds of work can delay the same [brake command](README.md#how-the-rodas-modules-work-together).
+A lower-priority frame already on the Controller Area Network (CAN)
+must finish before the brake frame can start. At the electronic
+control unit (ECU), a higher-priority brake job can interrupt a running
+job only if preemption is enabled. Compare the actuator time with the
+next SUMO update to tell whether either delay changed the stopping
+distance.
 
 ![Extra travel by layout, CAN burst, ECU policy and incident time, with rear clearance by reception](braking.png)
 
@@ -118,8 +126,8 @@ milliseconds except for ECU latency, which is a duration. For each
 incident, interpolate the rear position from its 800 ms sample at 15 m/s.
 Subtract this position from the position at the first zero speed to obtain
 stopping distance, including reaction time. Missing stop times and
-distances indicate censoring. Clearance uses rounded console positions,
-so submillimetre differences should be ignored. SUMO writes a separate
+distances mean the rear car had not stopped by 5 s. Clearance uses
+rounded console positions, so ignore submillimetre differences. SUMO writes a separate
 collision XML file for each trial.
 
 The first check assumed a constant CAN command duration. The scalar
@@ -128,29 +136,32 @@ includes a timestamp and CAN inserts stuff bits depending on the data.
 The analysis now compares busy time for the same incident with and
 without the burst.
 
-All 288 trials passed the timing, reception and completion checks. The
-middle vehicle's recorded trajectory was identical across runs. Three
-separate zonal probes reproduced their corresponding rows. Reanalysis
-produced byte-identical CSV and PNG files. Negative checks rejected
+The [release build](consolidation.md#which-results-have-been-reproduced)
+reproduced the table and plot byte for byte. All 288 trials passed the
+timing, reception and completion checks. The middle car followed the
+same trajectory at all 500 sample times in every run.
+
+During development, three separate zonal trials reproduced their
+corresponding rows. The analysis rejected
 mismatched settings, a missing position, an incorrect run ID and a
 truncated log. A synthetic XML record exercised the collision counter
 separately from the simulation results.
 
 ## Reproduce the study
 
-Use a SUMO-enabled INET release build with AutomotivePlatform enabled
-as described in the [timing study](phase-study.md#reproduce-the-sweep).
+Use the [RODAS release build](README.md#reproduce-the-experiments).
 The campaign used OMNeT++ 6.5.0 and embedded SUMO 1.25.0. With Python
 and Matplotlib on the environment path, run from the repository root
 
 ```sh
 cd examples/automotive/platform
 python3 braking.py --jobs 6 --results results/braking
+python3 experiments.py compare braking results/braking
 ```
 
 Choose a fresh results directory for each campaign. Allow about 500 MB
-for generated inputs, logs and scalar results. Add `--reuse` to validate
-and analyze an existing campaign without running simulations. The runner
+for generated inputs, logs and scalar results. Add `--reuse` to the
+`braking.py` command to validate and analyze saved results. The runner
 writes `braking.csv` and `braking.png` under that directory. Subfolder
 numbers are zero-based data row indices in the CSV. A case overrides
 the inherited 810 ms incident, so Cmdenv may flag that inherited setting

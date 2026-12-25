@@ -1,8 +1,18 @@
 # CAN conformance evidence for ISO 11898-1:2024
 
-> **Kind:** report · **Status:** snapshot 2026-12-23 · **Seal:** none · **Owns:** — · **Stands on:** ISO 11898-1:2024, [CAN model anatomy](../../../design/can-anatomy.md)
+This report records the model as reviewed on 23 December 2026. Start with
+[CAN anatomy](../../../design/can-anatomy.md) for a tour of the modules.
+Use the clause table below to find the observation for a particular
+requirement and read the last column for the limits of that evidence.
 
-This audit covers the Classical CAN, CAN FD and CAN XL model starting from d89316617d, including the subsequent receiver timing, ACK and transmitter monitoring changes. The standard is the third edition of ISO 11898-1. The model schedules frame events on a common bus. Its encoder emits bits through FCRC for Classical CAN and CAN FD, and through FCP for CAN XL. The bus represents the trailer, ACK, intermission and recovery with timed events.
+The audit covers Classical CAN, CAN FD and CAN XL against the third edition
+of ISO 11898-1. It starts at `d89316617d` and includes the subsequent changes
+to receiver timing, acknowledgement (ACK) and transmitter monitoring.
+
+The model schedules events on a common bus. For Classical CAN and CAN FD,
+the encoder produces the bits through the frame checksum (FCRC). For CAN XL,
+it continues through the format check pattern (FCP). The bus schedules the
+trailer, acknowledgement, gap between frames and recovery as timed events.
 
 ## Reading the observations
 
@@ -23,7 +33,7 @@ The [malformed-frame case](../../../../../tests/protocol/can/Iso11898MalformedFr
 | 6.6.18–6.6.20 — MAC consistency, restricted operation and monitoring | Packet copies provide a stable frame for the modeled transmit attempt. [Controller modes](../../../../../tests/protocol/can/Iso11898ControllerModes.test) verifies restricted reception as the sole ACK source without starting a queued frame. [Mixed generation](../../../../../tests/protocol/can/Iso11898MixedGenerationAndAck.test) verifies listen-only reception and lack of an ACK. | Restricted time-provider transmission and monitoring's internal dominant-bit feedback have no matching conformance test. |
 | 5.16–5.17 and 7 — physical layer, PCS timing, attachment interfaces and PWM | [Nominal sampling](../../../../../tests/protocol/can/can-nominal-sampling.md) checks Classical CAN receiver clocks, SOF synchronization and SJW-limited edge corrections. [Data-phase sampling](../../../../../tests/protocol/can/can-data-phase-sampling.md) covers FD's BRS and CRC delimiter sample-point transitions and XL's ADS and DAS bit-boundary transitions. [Timing violations](../../../../../tests/protocol/can/Iso11898BitTimingViolations.test) also covers the analytical compatibility checks. [Transmitter delay compensation](../../../../../tests/protocol/can/can-transmitter-delay-compensation.md) checks local FD and XL feedback with and without the SSP. [Simultaneous transmitter monitoring](../../../../../tests/protocol/can/can-co-winner-transmitter-delay.md) checks independent loop delays and active and passive transmitter faults. | Sampled timing is opt-in and uses the known transmit format and field boundaries. Transceiver-mode delays, PCS/PMA symbols and PWM are outside that path. Transmitter delay compensation uses a constant loop delay and prescaler one. Simultaneous transmitter monitoring uses the common waveform of identical transmissions. |
 | 8.1 and 8.2 — fault confinement, startup and bus failures | [Error confinement](../../../../../tests/protocol/can/Iso11898ErrorConfinement.test), [suspend and error exceptions](../../../../../tests/protocol/can/Iso11898SuspendAndExceptions.test), [saturated bus-off recovery](../../../../../tests/protocol/can/Iso11898SaturatedBusOffRecovery.test) and [controller modes](../../../../../tests/protocol/can/Iso11898ControllerModes.test) cover TEC/REC transitions, suspend, automatic recovery and explicit restart. | Counter events and recessive sequences are derived from bus events. Continuous dominant-bit counting, interactions among all Clause 8.1.4.2 exceptions and the PMA bus failures in 8.2 have no full conformance evidence. |
-| Annex A — CAN FD Light responder | No responder capability is offered by the [controller](../../../../../src/inet/linklayer/can/mac/CanMac.ned). The ordinary FBFF vectors can be reused for parts of responder frame coding. | Annex A requires commander-driven responses, responder-specific protocol exception handling and operation without error/overload flags or Clause 8 fault confinement. Ordinary CAN FD and FD-tolerant controllers do not exercise that contract. |
+| Annex A — CAN FD Light responder | No responder capability is offered by the [controller](../../../../../src/rodas/linklayer/can/mac/CanMac.ned). The ordinary FBFF vectors can be reused for parts of responder frame coding. | Annex A requires commander-driven responses, responder-specific protocol exception handling and operation without error/overload flags or Clause 8 fault confinement. Ordinary CAN FD and FD-tolerant controllers do not exercise that contract. |
 
 Clauses 1–4 establish scope, references, terms and abbreviations. Clauses 5.1 and 6.1–6.3 describe the layer boundaries and introduce the data-link protocol covered in the table. Annexes B and C are informative. Configuration parameters and implementation options are tracked with the behavior they control in the rows above.
 
@@ -31,7 +41,7 @@ Clauses 1–4 establish scope, references, terms and abbreviations. Clauses 5.1 
 
 Clause 6.6.12.3 specifies a protocol exception for recessive resXL when that reaction is enabled. Before the correction, a diagnostic variant of the malformed-frame fixture flipped resXL in the XL transmission at 5 ms. REC rose from 0 to 1 after the reserved bit at 5.038 ms with the receiver's protocol exception setting both enabled and disabled.
 
-The [bus](../../../../../src/inet/physicallayer/wired/can/CanBus.cc) now applies the configured reaction per receiver at the end of resXL. In the [regression](../../../../../tests/protocol/can/Iso11898XlResXlException.test), the receiver with exception handling disabled increments REC after 34 µs. With exception handling enabled, REC stays unchanged and the transmitter detects the missing ACK after 59.4 µs. On a mixed bus the receiver entering re-integration also keeps REC unchanged when its peer flags the frame. All three scenarios deliver the clean retry.
+The [bus](../../../../../src/rodas/physicallayer/wired/can/CanBus.cc) now applies the configured reaction per receiver at the end of resXL. In the [regression](../../../../../tests/protocol/can/Iso11898XlResXlException.test), the receiver with exception handling disabled increments REC after 34 µs. With exception handling enabled, REC stays unchanged and the transmitter detects the missing ACK after 59.4 µs. On a mixed bus the receiver entering re-integration also keeps REC unchanged when its peer flags the frame. All three scenarios deliver the clean retry.
 
 ## Vector derivation and verification
 

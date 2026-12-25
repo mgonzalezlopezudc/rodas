@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 208" role="img" aria-labelledby="gate-title">
+  <title id="gate-title">One millisecond gate cycle on an Ethernet switch</title>
+  <style>
+    text {font:16px "DejaVu Sans",sans-serif; fill:#233e58; text-anchor:middle}
+    .name {font-weight:bold; text-anchor:end}
+    .open {fill:#bceade;stroke:#0a8276}
+    .closed {fill:#e2e8f0;stroke:#8998ab}
+    .guard {fill:#ffe4ce;stroke:#cb6628}
+    .duration {font-weight:bold}
+  </style>
+  <rect width="840" height="208" rx="14" fill="#f7fafc"/>
+  <g stroke-width="1.5">
+    <rect class="open" x="125" y="46" width="136" height="48"/>
+    <rect class="closed" x="261" y="46" width="461" height="48"/>
+    <rect class="closed" x="125" y="102" width="136" height="48"/>
+    <rect class="open" x="261" y="102" width="461" height="48"/>
+    <rect class="guard" x="722" y="46" width="83" height="104"/>
+  </g>
+  <text x="125" y="32">0</text><text x="261" y="32">200</text>
+  <text x="722" y="32">878</text><text x="805" y="32">1,000</text>
+  <text class="name" x="106" y="76">Queue 1</text>
+  <text class="name" x="106" y="132">Queue 0</text>
+  <text class="duration" x="193" y="76">Open</text>
+  <text x="491" y="76">Closed</text>
+  <text x="193" y="132">Closed</text>
+  <text class="duration" x="491" y="132">Open</text>
+  <text x="764" y="82">Both</text><text x="764" y="103">closed</text>
+  <text x="764" y="132">122 µs</text>
+  <text x="465" y="185">Time from the start of a cycle (µs)</text>
+</svg>

@@ -7,13 +7,14 @@ package rodas.applications.its;
 import inet.common.SimpleModule;
 
 //
-// ETSI ITS facilities service for publishing and receiving MAPEM lane topologies.
+// Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
+// The map tells a vehicle which signal group controls a movement from an
+// incoming lane to an outgoing lane.
 //
-// Encodes an intersection topology into UPER-compressed ~MapemPacket payloads
-// and periodically transmits it over BTP-B (port 2003) and ~GeoNetworking
-// Single-Hop Broadcast (SHB) every `repeatInterval`. Incoming MAPEMs received
-// via BTP-B are decoded and emitted on `mapemReceived` for local observers such
-// as ~IntersectionObservationApp.
+// The publisher encodes the layout in ~MapemPacket and sends it every
+// `repeatInterval` by BTP-B port 2003 and ~GeoNetworking Single-Hop Broadcast.
+// On reception it emits `mapemReceived`. An ~IntersectionObservationApp can
+// combine this map with the current signal state from ~SpatemService.
 //
 // @see ~MapemPacket, ~SpatemService, ~IntersectionObservationApp, ~SumoIntersectionStateProvider, ~Btp
 //
