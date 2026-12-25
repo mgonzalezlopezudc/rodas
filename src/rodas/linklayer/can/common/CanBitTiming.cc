@@ -618,12 +618,13 @@ namespace {
 struct SamplingClock
 {
     simtime_t quantum;
-    int timeQuanta;
+    simtime_t sampleOffset;
+    simtime_t bitDuration;
     int phaseSeg2;
     int sjw;
 
     SamplingClock(bps rate, int timeQuanta, int phaseSeg2, int sjw) :
-        timeQuanta(timeQuanta), phaseSeg2(phaseSeg2), sjw(sjw)
+        phaseSeg2(phaseSeg2), sjw(sjw)
     {
         if (rate <= bps(0) || phaseSeg2 <= 0 || phaseSeg2 >= timeQuanta ||
             sjw <= 0 || sjw > std::min(phaseSeg2, timeQuanta - phaseSeg2 - 1))
@@ -631,6 +632,8 @@ struct SamplingClock
         quantum = SimTime(1.0 / (rate.get() * timeQuanta));
         if (quantum <= SIMTIME_ZERO)
             throw cRuntimeError("Simulation time resolution is too coarse for CAN sampling");
+        sampleOffset = quantum * (timeQuanta - phaseSeg2);
+        bitDuration = quantum * timeQuanta;
     }
 };
 
@@ -642,13 +645,37 @@ class FrameSampler
 {
     const std::vector<uint8_t>& levels;
     const std::vector<simtime_t>& bitStarts;
-    std::vector<simtime_t> fallingEdges;
-    size_t nextEdge = 0;
     size_t nextBit = 0;
     simtime_t gridStart = SIMTIME_ZERO;
     simtime_t lastSample = SIMTIME_ZERO;
     uint8_t lastLevel = 0; // SOF already hard-synchronized the receiver
     const std::function<void(int, int, int, simtime_t)>& observer;
+
+    int synchronize(const SamplingClock& clock, EdgeSynchronization synchronization, simtime_t& sample)
+    {
+        if (synchronization == EdgeSynchronization::NONE || lastLevel != 1)
+            return 0;
+
+        // Only the first falling edge after the previous sample can resync.
+        // SOF already synchronized the receiver at boundary zero.
+        for (size_t i = std::max<size_t>(1, nextBit); i < levels.size() && bitStarts[i] <= sample; ++i) {
+            if (levels[i - 1] != 1 || levels[i] != 0)
+                continue;
+            const auto raw = (bitStarts[i] - gridStart).raw();
+            const auto tq = clock.quantum.raw();
+            const auto edgeQuantum = raw / tq + (raw % tq > 0);
+            const auto edge = gridStart + clock.quantum * edgeQuantum;
+            if (edge > sample)
+                return 0;
+            const auto error = (edge - bitStart).raw() / tq;
+            const auto correction = synchronization == EdgeSynchronization::HARD ?
+                error : std::clamp<int64_t>(error, -clock.sjw, clock.sjw);
+            bitStart += clock.quantum * correction;
+            sample += clock.quantum * correction;
+            return correction;
+        }
+        return 0;
+    }
 
   public:
     simtime_t bitStart = SIMTIME_ZERO;
@@ -661,46 +688,31 @@ class FrameSampler
     {
         samples.reserve(levels.size());
         bitEnds.reserve(levels.size());
-        for (size_t i = 1; i < levels.size(); ++i)
-            if (levels[i - 1] == 1 && levels[i] == 0)
-                fallingEdges.push_back(bitStarts[i]);
     }
 
     uint8_t read(const SamplingClock& clock, EdgeSynchronization synchronization = EdgeSynchronization::RESYNC)
     {
-        auto sample = bitStart + clock.quantum * (clock.timeQuanta - clock.phaseSeg2);
+        auto sample = bitStart + clock.sampleOffset;
         int appliedCorrection = 0;
-        while (nextEdge < fallingEdges.size() && fallingEdges[nextEdge] <= lastSample)
-            ++nextEdge;
-
-        if (synchronization != EdgeSynchronization::NONE && lastLevel == 1 &&
-            nextEdge < fallingEdges.size() && fallingEdges[nextEdge] <= sample) {
-            const auto raw = (fallingEdges[nextEdge++] - gridStart).raw();
-            const auto tq = clock.quantum.raw();
-            const auto edgeQuantum = raw / tq + (raw % tq > 0);
-            const auto edge = gridStart + clock.quantum * edgeQuantum;
-            if (edge <= sample) {
-                const auto error = (edge - bitStart).raw() / tq;
-                const auto correction = synchronization == EdgeSynchronization::HARD ?
-                    error : std::clamp<int64_t>(error, -clock.sjw, clock.sjw);
-                appliedCorrection = correction;
-                bitStart += clock.quantum * correction;
-                sample += clock.quantum * correction;
-            }
+        // A transition at the receiver bit start needs no correction. Check
+        // both boundaries because the two clocks can drift apart mid-frame.
+        if (nextBit < levels.size() && bitStarts[nextBit] == bitStart && sample < bitStarts[nextBit + 1])
+            lastLevel = levels[nextBit++];
+        else {
+            appliedCorrection = synchronize(clock, synchronization, sample);
+            // Keep the first boundary strictly after the sample. A sample on a
+            // boundary sees the new bit, including recessive idle after the frame.
+            while (nextBit > 0 && bitStarts[nextBit - 1] > sample)
+                --nextBit;
+            while (nextBit < bitStarts.size() && bitStarts[nextBit] <= sample)
+                ++nextBit;
+            lastLevel = nextBit == bitStarts.size() ? 1 : levels[nextBit - 1];
         }
-
-        // Keep the first boundary strictly after the sample. A sample on a
-        // boundary sees the new bit, including recessive idle after the frame.
-        while (nextBit > 0 && bitStarts[nextBit - 1] > sample)
-            --nextBit;
-        while (nextBit < bitStarts.size() && bitStarts[nextBit] <= sample)
-            ++nextBit;
-        lastLevel = nextBit == bitStarts.size() ? 1 : levels[nextBit - 1];
         lastSample = sample;
         if (observer)
             observer(samples.size(), lastLevel, appliedCorrection, sample);
         samples.push_back(lastLevel);
-        bitStart += clock.quantum * clock.timeQuanta;
+        bitStart += clock.bitDuration;
         bitEnds.push_back(bitStart);
         return lastLevel;
     }

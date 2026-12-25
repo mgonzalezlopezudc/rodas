@@ -105,3 +105,30 @@ All pairs favored the new loop. Only the XL sweep cleared 10% in both modes. A t
 Run selections, verdicts, sorted scalar and statistic records, and recorded vector event numbers, times and values matched across all ten executions per fixture and mode. A separate local comparison matched error type, bit index and the recessive reserved-bit flag against the baseline for 117,152 inputs. It covered all payload lengths from 1 through 2,048 bytes, varied the number of recessive bits before DL1, and included truncated, extended, flipped, nonbinary and multiple-error inputs. The same cases passed with AddressSanitizer and UndefinedBehaviorSanitizer enabled for the validator and comparison driver.
 
 In separate debug profiles, validation accounted for 17.0% of 725 XL sweep samples and 7.6% of 876 fault-injection samples. Frame sampling remained the largest CAN timing cost in fault injection at 49.7%. These shares include callees.
+
+## CAN receiver sampling
+
+In a fresh debug profile of `d09bb53`, `sampleFrame` accounted for 49.3% of 896 fault-injection CPU samples, including callees. Three changes reduce repeated work inside that function.
+
+- Each receiver clock computes the sample offset and bit duration once from its rounded time quantum. The nominal and data clocks keep separate values.
+- The receiver finds falling edges between the previous and current sample as needed. This removes the per-frame list of falling edges.
+- When the next wire bit starts exactly at the receiver's bit start and the sample is strictly inside that bit, the receiver reads its level directly. A transition at that instant needs zero correction. The condition is checked again for every bit. A sample exactly on the next boundary takes the general path, which selects the new level.
+
+### Timing and equivalence
+
+Both fixtures ran concurrently on the same machine with OMNeT++ 6.5.0 and extended INET tree `a89dc9f`. Each mode used the default run selections, a warmup per build and four pairs in alternating order against `d09bb53`. Times are medians of simulation phases summed across each fixture's runs. Compilation and startup are excluded.
+
+| Fixture | Debug seconds | Release seconds |
+| --- | ---: | ---: |
+| Iso11898FaultInjection | 7.625 → 5.377 | 1.130 → 0.859 |
+| Iso11898XlBerSweep | 5.714 → 5.884 | 1.254 → 1.274 |
+
+Fault injection improved in all eight pairs. The median fell by 29.5% in debug and 24.0% in release. An earlier trial with on-demand edge detection and precomputed clock intervals alone reduced the medians by 10.7% and 8.5%. The aligned-bit check cleared the 10% target in both modes. In a separate debug profile the sampler appeared in 33.5% of 716 CPU samples, including callees.
+
+The XL sweep is a control. Its bus leaves nominal sampling, ACK timing and receiver trailer sampling disabled. The fault-injection networks enable ACK timing and exercise the sampler. With both fixtures running concurrently, the XL sweep medians rose by 3.0% in debug and 1.7% in release. A separate four-pair repeat of the sweep alone gave 5.649 → 5.667 seconds in debug and 1.248 → 1.265 seconds in release, increases of 0.3% and 1.3%. These small differences remain unexplained. The measurements support a gain for fault injection only.
+
+Across both workloads, run selections, protocol verdicts, sorted scalar and statistic records, and recorded vector event numbers, times and values matched, including warmups.
+
+A separate local driver compared 22,400 frame cases with the baseline at 1 ps and 1 ns resolution. It covered Classical CAN and CAN FD with both identifier widths, FD with and without bit rate switching, and CAN XL. The receiver-to-transmitter rate ratios were 0.4, 0.87, 0.999, 1, 1.001, 1.13 and 2.1. The extreme ratios stress boundary handling. They do not represent expected hardware drift.
+
+The driver compared the index, level, correction and timestamp for each of 4,421,509 samples. It also checked the error type, bit index, reserved-bit flag, error flag time and ACK start time for every frame. All records matched. The comparison also passed with AddressSanitizer and UndefinedBehaviorSanitizer enabled for the sampling code and driver.
