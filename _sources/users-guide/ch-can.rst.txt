@@ -18,7 +18,7 @@ CAN**, **CAN FD**, and **CAN XL** — paired with **ISO-TP (ISO 15765-2)** for
 multi-kilobyte diagnostics. This chapter explains the communication theory
 behind CAN's physical bus, bitwise arbitration, bit-stuffing jitter, fault
 confinement, and diagnostic transport, and shows how to build and analyze CAN
-networks in INET. For C++ internals, state machines, and extension hooks, see
+networks in RODAS. For C++ internals, state machines, and extension hooks, see
 :doc:`/developers-guide/ch-can`.
 
 .. _ug:sec:can:theory:
@@ -173,7 +173,7 @@ preserving the core wired-AND arbitration concept:
    (**AF**) handle addressing and higher-layer multiplexing. Protected by a
    13-bit Preamble CRC and 32-bit Frame CRC with **fixed stuff bits only**.
 
-.. list-table:: Comparison of supported CAN frame formats in INET
+.. list-table:: Comparison of supported CAN frame formats in RODAS
    :header-rows: 1
    :widths: 18 14 14 22 32
 
@@ -210,10 +210,10 @@ preserving the core wired-AND arbitration concept:
 
 .. _ug:sec:can:overview:
 
-INET's CAN and ISO-TP Architecture
-----------------------------------
+RODAS's CAN and ISO-TP Architecture
+-----------------------------------
 
-INET's CAN model implements ISO 11898-1:2024 link-layer and physical-layer
+RODAS's CAN model implements ISO 11898-1:2024 link-layer and physical-layer
 semantics at **event-driven frame granularity** — avoiding the huge CPU cost of
 simulating individual bit transitions while still computing exact MSB-first
 CSMA/CR arbitration priority, exact bitstream stuffing and CRC durations,
@@ -245,7 +245,7 @@ modules include:
    :align: center
    :width: 100%
 
-   Structure of an INET :ned:`CanNode` connected alongside peer ECUs, a
+   Structure of an RODAS :ned:`CanNode` connected alongside peer ECUs, a
    diagnostic tester, and a bus sniffer on a shared wired-AND :ned:`CanBus`.
 
 .. _ug:sec:can:topology:
@@ -417,7 +417,7 @@ itself from the wire after just 32 consecutive failures:
    showing how asymmetric error counters quarantine a faulty ECU before it can
    cripple healthy peers.
 
-In INET, you can inject bit, stuff, CRC, form, and ACK faults directly through
+In RODAS, you can inject bit, stuff, CRC, form, and ACK faults directly through
 :ned:`CanPhy` using :par:`frameErrorRate`, :par:`faultModel` (``"ber"`` or
 Gilbert-Elliott ``"burst"``), or deterministic schedules
 (:par:`errorFrameSchedule`, :par:`rxErrorFrameSchedule`,
@@ -427,7 +427,7 @@ Gilbert-Elliott ``"burst"``), or deterministic schedules
    :align: center
    :width: 88%
 
-   Measured ``TEC`` and ``REC`` trajectories in INET through Error Passive
+   Measured ``TEC`` and ``REC`` trajectories in RODAS through Error Passive
    (``TEC = 128``), Bus-Off isolation (``TEC > 255``), and automatic recovery
    after observing ``128 × 11`` consecutive recessive bits.
 
@@ -471,7 +471,7 @@ over Classical CAN, CAN FD, or CAN XL:
   sequence numbers ``0..15`` while the receiver guards against lost frames with
   its ``N_Cr`` timeout.
 
-To use ISO-TP in INET, instantiate :ned:`IsoTp` inside :ned:`CanNode` and set
+To use ISO-TP in RODAS, instantiate :ned:`IsoTp` inside :ned:`CanNode` and set
 :par:`useIsoTp = true` on :ned:`CanApp` (ordinary non-ISO-TP CAN frames still
 pass through untouched):
 
@@ -497,7 +497,7 @@ pass through untouched):
 :par:`nWftMax`), padding (:par:`paddingEnabled`, :par:`paddingByte`), and
 protocol timers (:par:`nBsTimeout`, :par:`nCrTimeout`).
 
-Beyond raw :ned:`CanApp` traffic, INET includes three specialized higher-layer
+Beyond raw :ned:`CanApp` traffic, RODAS includes three specialized higher-layer
 CAN applications:
 
 - :ned:`UdsReadDataApp`: Implements a UDS ``ReadDataByIdentifier`` (service
@@ -511,7 +511,7 @@ CAN applications:
 - :ned:`CanSignalApp` (and :ned:`CanDataApp`): Packs and decodes physical
   vehicle signals (e.g., speed in km/h, coolant temperature in °C) using
   ``raw * factor + offset`` bit layouts imported directly from industry
-  **.dbc** databases via ``python/inet/automotive/dbc.py`` (detailed in
+  **.dbc** databases via ``python/rodas/automotive/dbc.py`` (detailed in
   :doc:`ch-automotive-platform`).
 
 .. _ug:sec:can:results:

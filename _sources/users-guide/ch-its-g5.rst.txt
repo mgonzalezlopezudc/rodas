@@ -1,7 +1,7 @@
 .. important::
 
    This chapter describes the original automotive branch. RODAS with stock
-   INET 4.8 supports profile 1 with limitations. Profile 2 and full airtime
+   RODAS supports profile 1 with limitations. Profile 2 and full airtime
    admission require additional framework support. See COMPATIBILITY.md
    in the RODAS repository before selecting a configuration.
 
@@ -28,7 +28,7 @@ networking principles that make vehicular wireless uniquely challenging —
 Doppler spread, OCB mode, NGV midambles, Decentralized Congestion Control
 (DCC), geographic routing (**GeoNetworking**), **BTP**, and cooperative
 **Facilities** services — and shows how to configure and experiment with
-INET's ETSI ITS-G5 Release 2 stack. For C++ architecture, packet formats, and
+RODAS's ETSI ITS-G5 Release 2 stack. For C++ architecture, packet formats, and
 extension APIs, see :doc:`/developers-guide/ch-its-g5`.
 
 .. _ug:sec:itsg5:theory:
@@ -110,7 +110,7 @@ ETSI ITS-G5 prevents channel collapse through **Decentralized Congestion
 Control (DCC)** driven by the **Channel Busy Ratio (CBR)** — the fraction of
 each 100 ms window during which the radio detects channel energy above
 −85 dBm (or transmits locally). Because congestion is a neighborhood problem
-(including hidden terminals two hops away), INET implements **three
+(including hidden terminals two hops away), RODAS implements **three
 coordinated DCC layers**:
 
 .. figure:: figures/itsg5_dcc_mechanism.png
@@ -163,7 +163,7 @@ of the hazard**, even if the hazard is beyond your own single-hop radio range.
 with **position-based geographic routing**. Every station maintains a
 **Location Table** of nearby neighbors' coordinates (refreshed by periodic
 beacons and Single-Hop Broadcast headers) and supports two key dissemination
-modes in INET:
+modes in RODAS:
 
 - **Single-Hop Broadcast (SHB)**: Broadcasts directly to all 1-hop radio
   neighbors (used for CAM, MAPEM, and SPATEM).
@@ -205,7 +205,7 @@ position, speed, heading, and timestamp CAM fits in roughly **50–100 bytes**
 (finishing on air in under 0.3 ms before highway Doppler changes the channel!).
 In real public deployments, ETSI TS 103 097 also attaches digital ECDSA
 signatures and rotating **pseudonym certificates** so receivers verify message
-authenticity without letting eavesdroppers track individual drivers; INET's
+authenticity without letting eavesdroppers track individual drivers; RODAS's
 current :ned:`ItsStation` models the unsigned Release 2 protocol profile.
 
 - **CAM (Cooperative Awareness Message, port 2001)**: *"Here I am!"* —
@@ -234,10 +234,10 @@ current :ned:`ItsStation` models the unsigned Release 2 protocol profile.
 
 .. _ug:sec:itsg5:overview:
 
-ETSI ITS-G5 Modeling in INET
-----------------------------
+ETSI ITS-G5 Modeling in RODAS
+-----------------------------
 
-An ITS-G5 station in INET is modeled by the :ned:`ItsStation` compound node,
+An ITS-G5 station in RODAS is modeled by the :ned:`ItsStation` compound node,
 which acts as either a vehicle **On-Board Unit (OBU)**
 (``roadsideUnit = false``) or a **Roadside Unit (RSU)**
 (``roadsideUnit = true``). It connects Facilities services over :ned:`Btp` and
@@ -261,7 +261,7 @@ optional ``ItsG5Showcases``, ``ItsG5OsgShowcases``, ``ItsG5SumoShowcases``, and
    :width: 82%
    :alt: A roadside mast followed by the relay, sending vehicle and receiver on a straight road.
 
-   Qtenv view of an ITS-G5 road scenario using INET's realistic icons: the
+   Qtenv view of an ITS-G5 road scenario using RODAS's realistic icons: the
    roadside unit (left) overlooks the relay car, sending vehicle, and receiver
    sharing ``radioMedium`` and ``coordinateSystem``.
 
@@ -292,7 +292,7 @@ fragmentation disabled by default. Channels ``0..6`` map to 10 MHz channels
 starting at 5.855 GHz (default :par:`channelNumber = 4`, 5.900 GHz). Select
 between Profile 1 and Profile 2 via :par:`profile`:
 
-.. list-table:: Comparison of ITS-G5 access profiles in INET
+.. list-table:: Comparison of ITS-G5 access profiles in RODAS
    :header-rows: 1
    :widths: 15 21 20 22 22
 
@@ -323,7 +323,7 @@ automatic duplicate suppression in :ned:`ItsG5Mac`.
    :align: center
    :width: 100%
 
-   Top (A): European 5.9 GHz ITS-G5 10 MHz channel allocation mapped in INET
+   Top (A): European 5.9 GHz ITS-G5 10 MHz channel allocation mapped in RODAS
    (with Channel 4 at 5.900 GHz as default safety Control Channel). Bottom (B):
    IEEE 802.11 EDCA Access Categories mapping Traffic Classes ``0..3`` so
    urgent DENMs (``AC_VO``) jump ahead of routine CAMs (``AC_BE``) on the air.
@@ -359,7 +359,7 @@ All three DCC layers can be toggled and observed independently:
    :align: center
    :width: 86%
 
-   Empirical INET measurement across five random seeds comparing Profile 1
+   Empirical RODAS measurement across five random seeds comparing Profile 1
    (802.11p) and Profile 2 (802.11bd NGV) under sustained background load:
    enabling Facilities CAM congestion feedback cleanly trims routine CAM
    transmissions (~190 → ~155 over 25 s) at the source, preserving wireless
@@ -421,7 +421,7 @@ Coupling ITS-G5 with Eclipse SUMO and Cooperative Driving Applications
 ITS-G5 stations come alive when driven by real microscopic road traffic from
 **Eclipse SUMO** (detailed next in :doc:`ch-sumo`). Replace :ned:`ItsStation`'s
 mobility submodule with :ned:`SumoMobility` (or spawn vehicles dynamically via
-:ned:`SumoNodeManager`), and add INET's cooperative driving applications under
+:ned:`SumoNodeManager`), and add RODAS's cooperative driving applications under
 ``inet.applications.its.sumo``:
 
 - :ned:`EmergencyBrakeApp` and :ned:`DenmHazardResponseApp`: Trigger an

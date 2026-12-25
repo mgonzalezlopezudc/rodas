@@ -14,12 +14,12 @@ healthy ECUs can continue communicating. After a restart request, bus
 re-integration uses 128 occurrences of the idle condition, each consisting
 of 11 consecutive recessive bits, as specified in Clauses 6.6.7.5 and 8.1.4.4.
 
-This showcase demonstrates INET's CAN error-confinement state machine in two
+This showcase demonstrates RODAS's CAN error-confinement state machine in two
 scenarios:
 
 1. **Bus-Off isolation and recovery**: 32 consecutive injected transmit errors
    drive a faulty ECU through Error Passive into Bus-Off while a healthy ECU
-   continues delivering frames uninterrupted, followed by INET's automatic
+   continues delivering frames uninterrupted, followed by RODAS's automatic
    128 × 11-bit Bus-Off recovery.
 2. **Error Passive transition and gradual recovery**: 16 injected transmit
    errors push a CAN FD transmitter to the Error Passive boundary

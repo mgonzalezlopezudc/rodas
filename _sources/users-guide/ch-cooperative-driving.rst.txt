@@ -20,7 +20,7 @@ stack from the ground up:
 
 This capstone chapter brings every single layer together. It explains the
 **physical and control-theoretic foundations** behind the four flagship
-**cooperative driving applications** modeled in INET — Emergency Electronic
+**cooperative driving applications** modeled in RODAS — Emergency Electronic
 Brake Lights, Smart Intersections (GLOSA and Emergency Corridor Priority),
 Cooperative Platooning and Highway Merging, and Vulnerable Road User / 3D
 Obstruction Awareness — and concludes with a practical **experimental
@@ -31,7 +31,7 @@ defensible engineering conclusions.
    :align: center
    :width: 100%
 
-   The four flagship cooperative driving use cases modeled end-to-end in INET
+   The four flagship cooperative driving use cases modeled end-to-end in RODAS
    (A–C) alongside the four methodological pillars required for rigorous
    automotive and vehicular co-simulation studies (D).
 
@@ -72,10 +72,10 @@ braking deceleration :math:`a_{\max}` travels a total stopping distance of:
    or preventing a missed 100 ms control boundary under ECU contention) saves
    **6.0 meters** — more than an entire car length of rear-end clearance!
 
-From Radio Warning to Multi-Event Braking in INET
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+From Radio Warning to Multi-Event Braking in RODAS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-INET models full closed-loop EEBL across ``inet.applications.its.sumo`` and
+RODAS models full closed-loop EEBL across ``inet.applications.its.sumo`` and
 ``rodas.applications.automotive.vehicle``:
 
 1. **Sender** (:ned:`EmergencyBrakeApp`): Monitors the lead vehicle's
@@ -125,7 +125,7 @@ signalized junctions:
 
    Clamped to legal road limits :math:`[v_{\text{min,road}},\; v_{\text{limit}}]`,
    choosing a smooth speed inside :math:`[v_{\min}, v_{\max}]` replaces hard
-   braking + idling + full-throttle launch with a gentle coast! In INET,
+   braking + idling + full-throttle launch with a gentle coast! In RODAS,
    :ned:`SumoIntersectionStateProvider` reads live SUMO signal programs and
    timing predictions into an RSU's :ned:`MapemService` and
    :ned:`SpatemService`, while :ned:`IntersectionObservationApp` computes
@@ -166,7 +166,7 @@ within milliseconds over radio — before physical spacing even changes — ever
 platoon member responds in unison, damping braking waves instead of amplifying
 them and allowing tighter, fuel-saving aerodynamic headways.
 
-INET models CAM-driven car-following in :ned:`CooperativeCruiseControl` and
+RODAS models CAM-driven car-following in :ned:`CooperativeCruiseControl` and
 cooperative highway on-ramp gap negotiation in :ned:`CooperativeMergeApp`: when
 a ramp vehicle announces its merge approach, a cooperating mainline vehicle
 temporarily moderates its target speed to open a safe merge gap while SUMO's
@@ -180,7 +180,7 @@ Vulnerable Road Users (VRUs) and 3D Vehicular Obstruction Shadowing
 
 Urban intersections mix cars with **Vulnerable Road Users (VRUs)** —
 pedestrians and cyclists who lack heavy metal crumple zones and are easily
-hidden behind parked vans or building corners. INET models pedestrians
+hidden behind parked vans or building corners. RODAS models pedestrians
 natively alongside vehicles via :ned:`SumoPedestrianMobility`, dynamic
 ``pedestrian[]`` hosts in :ned:`SumoNodeManager`, zebra crosswalks and
 ``WALK``/``WAIT`` signal heads in Qtenv, and roadside observation/awareness
@@ -204,7 +204,7 @@ Designing Rigorous Automotive and Vehicular Simulation Studies
 Co-simulating continuous wireless radios, real-time in-vehicle buses, RTOS
 CPUs, and discrete-step road traffic is extraordinarily powerful — and also
 notoriously easy to misinterpret if an experiment lacks careful controls.
-Before publishing or drawing engineering decisions from an INET automotive
+Before publishing or drawing engineering decisions from a RODAS automotive
 study, apply four core methodological rules:
 
 1. **Always compare against a matched control**:
@@ -261,13 +261,13 @@ Continuing Your Journey: Under the Hood in the Developer's Guide
       performance?
 
 You have now completed the full user-level journey through in-vehicle and
-vehicular communications in INET — from a single 12 V LIN door wire all the way
+vehicular communications in RODAS — from a single 12 V LIN door wire all the way
 to closed-loop cooperative driving across live 5.9 GHz radio and SUMO road
 traffic.
 
 Whenever you are ready to inspect C++ class hierarchies, state machines, packet
 serializers, or write your own custom automotive applications, protocols, or
-SUMO observations, continue in the companion *INET Developer's Guide*:
+SUMO observations, continue in the companion *RODAS Developer's Guide*:
 
 - :doc:`/developers-guide/ch-can` — CAN / CAN FD / CAN XL & ISO-TP C++ pipeline
   and state machines

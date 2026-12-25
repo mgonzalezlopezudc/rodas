@@ -2,7 +2,7 @@ CAN Bus Showcases
 =================
 
 These showcases demonstrate the Controller Area Network (Classical CAN, CAN FD,
-CAN XL) and ISO-TP (ISO 15765-2) models in the INET Framework:
+CAN XL) and ISO-TP (ISO 15765-2) models in RODAS:
 
 .. toctree::
    :maxdepth: 1

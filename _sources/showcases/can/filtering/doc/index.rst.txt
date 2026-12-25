@@ -10,7 +10,7 @@ ISO 11898-1:2024 adds an 8-bit **Virtual CAN Network ID** (``VCID``) and a
 32-bit **Acceptance Field** (``AF``) to CAN XL frames so MAC hardware filters
 can discard unrelated domains before interrupting the host ECU.
 
-This showcase demonstrates INET's ``CanAcceptanceFilter``
+This showcase demonstrates RODAS's ``CanAcceptanceFilter``
 (``id/mask@vcid/vcidMask:af/afMask``) isolating three CAN XL virtual channels
 and one Classical CAN stream on a shared 500 kbps / 10 Mbps backbone.
 

@@ -3,7 +3,7 @@
 FlexRay Architecture
 ====================
 
-This chapter documents the C++ design of INET's FlexRay v3.0.1 digital model:
+This chapter documents the C++ design of RODAS's FlexRay v3.0.1 digital model:
 module decomposition, the Protocol Operation Control (POC) state machine,
 clock synchronization, event priority ordering, message/tag contracts, and
 extension points. For theoretical foundations (hybrid TDMA/FTDMA cycles,
@@ -17,7 +17,7 @@ Design Rationale: Clock Grids, ``txUpdate``, and Scheduling Priorities
 ----------------------------------------------------------------------
 
 Implementing FlexRay faithfully in a discrete-event simulator poses three
-classic modeling hazards that directly shaped INET's architecture:
+classic modeling hazards that directly shaped RODAS's architecture:
 
 1. **Drifting local clocks vs. global macroticks**: Each :ned:`FlexRayNode`
    runs on its own :ned:`OscillatorBasedClock` (``25ns`` nominal microtick,
@@ -55,7 +55,7 @@ and ``src/inet/applications/flexray/``.
    :width: 100%
 
    C++ components, clock bindings, dual-channel PHYs, active stars, and
-   strictly ordered scheduling priorities (−20 wire → +10 MAC) in INET's
+   strictly ordered scheduling priorities (−20 wire → +10 MAC) in RODAS's
    FlexRay model.
 
 Key classes and responsibilities:

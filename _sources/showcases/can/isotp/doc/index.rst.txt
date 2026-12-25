@@ -10,7 +10,7 @@ frame. **ISO-TP (ISO 15765-2:2024)** provides segmentation, reassembly, and
 Flow Control (block size ``BS`` and minimum separation time ``STmin``) above
 the CAN data link layer.
 
-This showcase demonstrates INET's ``IsoTp`` transport module and SocketCAN PCAP
+This showcase demonstrates RODAS's ``IsoTp`` transport module and SocketCAN PCAP
 capture (``LINKTYPE_CAN_SOCKETCAN``, DLT 227) by comparing an identical
 256-byte diagnostic transfer over:
 

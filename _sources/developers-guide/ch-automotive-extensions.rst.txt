@@ -4,7 +4,7 @@ LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers
 ==================================================================
 
 This chapter documents the C++ architecture and Python companion tooling for
-INET's additional automotive subsystems: the **LIN 2.2A** master-slave sub-bus,
+RODAS's additional automotive subsystems: the **LIN 2.2A** master-slave sub-bus,
 **SOME/IP** service discovery and RPC middleware, **cross-bus gateways**,
 **fixed-priority real-time ECU processors**, **connected vehicle brake
 adapters**, **automotive Qtenv canvas visualizers**, and **DBC / LDF / FIBEX** database codecs. For theoretical
@@ -13,11 +13,11 @@ background and user-level network assembly, see :doc:`/users-guide/ch-lin`,
 :doc:`/users-guide/ch-automotive-platform`, and
 :doc:`/users-guide/ch-cooperative-driving`.
 
-.. figure:: figures/dev_automotive_extensions.png
+.. figure:: figures/dev_automotive_extensions.svg
    :align: center
    :width: 100%
 
-   Architectural map of INET's LIN, SOME/IP, Automotive Gateway/ECU/Vehicle,
+   Architectural map of RODAS's LIN, SOME/IP, Automotive Gateway/ECU/Vehicle,
    Canvas Visualizer, and Python database-importer subsystems.
 
 All four subsystems integrate cleanly through INET's standard protocol, signal,
@@ -30,7 +30,7 @@ LIN Sub-Bus Architecture (``src/inet/linklayer/lin/``)
 ------------------------------------------------------
 
 Unlike CAN (which simulates distributed wired-AND arbitration across peers), a
-LIN cluster is strictly single-master. INET reflects that ownership cleanly in
+LIN cluster is strictly single-master. RODAS reflects that ownership cleanly in
 three classes:
 
 - :cpp:`LinBus`: Acts simultaneously as the shared single-wire medium and the
@@ -127,7 +127,7 @@ Automotive Canvas Visualizers (``src/inet/visualizer/canvas/automotive/``)
 --------------------------------------------------------------------------
 
 All three automotive canvas visualizers extend :cpp:`VisualizerBase` and obey
-INET's strict **passive observer** rule — enabling or disabling a visualizer
+RODAS's strict **passive observer** rule — enabling or disabling a visualizer
 never alters simulation events, RNG streams, or timings:
 
 - :cpp:`AutomotiveBusCanvasVisualizer`: Subscribes to CAN, LIN, or FlexRay
@@ -145,11 +145,11 @@ never alters simulation events, RNG streams, or timings:
 
 .. _dg:sec:autoext:python:
 
-Python Signal and Schedule Tooling (``python/inet/automotive/``)
-----------------------------------------------------------------
+Python Signal and Schedule Tooling (``python/rodas/automotive/``)
+-----------------------------------------------------------------
 
 The companion Python package translates industry automotive description files
-into INET configurations and verifies wire captures:
+into RODAS configurations and verifies wire captures:
 
 - ``dbc.py``: Parses CAN ``BO_`` / ``SG_`` definitions (Intel little-endian and
   Motorola big-endian bit layouts, signed/unsigned integers, linear
@@ -158,7 +158,7 @@ into INET configurations and verifies wire captures:
 - ``ldf.py``: Parses LIN Description Files (LDF) and packs physical signal
   values into LIN frames using LIN 2.2A's ``1``-filled unused-bit convention.
 - ``fibex.py``: Resolves FIBEX ECU output ports, frame triggerings, base
-  cycles, and repetitions against an INET cluster template XML, automatically
+  cycles, and repetitions against an RODAS cluster template XML, automatically
   computing compliant 11-bit FlexRay header CRCs.
 
 .. admonition:: Architectural Invariant: Zero Edits to Core INET

@@ -15,14 +15,14 @@ For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
 
 .. toctree::
    :caption: Getting started
-   :maxdepth: 1
+   :maxdepth: 3
 
    Installation and first run <README>
    Compatibility with stock INET <COMPATIBILITY>
 
 .. toctree::
    :caption: User guide
-   :maxdepth: 1
+   :maxdepth: 3
 
    users-guide/ch-automotive-overview
    users-guide/ch-can
@@ -37,7 +37,7 @@ For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
 
 .. toctree::
    :caption: Showcases
-   :maxdepth: 2
+   :maxdepth: 4
 
    showcases/can/index
    showcases/flexray/index
@@ -47,7 +47,7 @@ For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
 
 .. toctree::
    :caption: Developer guide
-   :maxdepth: 1
+   :maxdepth: 3
 
    developers-guide/ch-automotive-extensions
    developers-guide/ch-can

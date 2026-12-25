@@ -1,7 +1,7 @@
 .. important::
 
    This chapter describes the original automotive branch. RODAS with stock
-   INET 4.8 supports profile 1 with limitations. Profile 2 and full airtime
+   RODAS supports profile 1 with limitations. Profile 2 and full airtime
    admission require additional framework support. See COMPATIBILITY.md
    in the RODAS repository before selecting a configuration.
 
@@ -10,7 +10,7 @@
 ETSI ITS-G5 Architecture
 ========================
 
-This chapter describes the C++ architecture of INET's ETSI ITS-G5 Release 2
+This chapter describes the C++ architecture of RODAS's ETSI ITS-G5 Release 2
 implementation, spanning the IEEE 802.11p/802.11bd access layer, DCC admission
 control, GeoNetworking, Basic Transport Protocol (BTP), and Facilities
 services. For vehicular wireless theory (Doppler spread, 10 MHz OCB, NGV
@@ -24,7 +24,7 @@ Design Rationale: Polymorphic Access Profiles and Clean DCC Hooks
 -----------------------------------------------------------------
 
 Rather than duplicating INET's entire IEEE 802.11 MAC/PHY codebase to support
-both Profile 1 (IEEE 802.11p) and Profile 2 (IEEE 802.11bd NGV), INET injects
+both Profile 1 (IEEE 802.11p) and Profile 2 (IEEE 802.11bd NGV), RODAS injects
 ITS-G5 behavior through three narrow, composable C++ contracts:
 
 - :cpp:`IDataTransmissionAdmission` (implemented by :cpp:`ItsG5Dcc`): Allows

@@ -3,7 +3,7 @@
 Eclipse SUMO Integration Architecture
 =====================================
 
-This chapter explains the C++ architecture of INET's Eclipse SUMO
+This chapter explains the C++ architecture of RODAS's Eclipse SUMO
 co-simulation layer: session backends, step execution ordering, snapshot
 ownership, dynamic node management, discontinuous mobility handling in
 :cpp:`RadioMedium`, and how to write closed-loop controllers or extend
@@ -18,7 +18,7 @@ Design Rationale: Backend Parity, Safety, and Strict Causality
 --------------------------------------------------------------
 
 Co-simulating an external traffic engine inside OMNeT++ introduces three subtle
-engineering risks that INET's C++ layer prevents by construction:
+engineering risks that RODAS's C++ layer prevents by construction:
 
 1. Identical results across TraCI and embedded ``libsumo``: Both
    :cpp:`SumoTraCISession` and :cpp:`SumoEmbeddedSession` share the exact same
