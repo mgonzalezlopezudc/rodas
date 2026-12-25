@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car" vClass="passenger" maxSpeed="10" speedFactor="1" speedDev="0" sigma="0"/>
+    <!-- Avenida de Rubine, Praza de Pontevedra, then south on Rúa Juana de Vega. -->
+    <route id="acrossSquare" edges="250414447 55199641 167246074 1418343312 1418343315 1380318688 -636037692 636037696 342388040"/>
+    <vehicle id="probe" type="car" route="acrossSquare" depart="0" departPos="5" departSpeed="8"/>
+</routes>
