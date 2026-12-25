@@ -1,10 +1,18 @@
 """Build the standalone RODAS manual with the original INET chapter paths."""
+import argparse
+import os
 import re
+import subprocess
 import shutil
 import tempfile
 from pathlib import Path
 
-from sphinx.cmd.build import main
+from sphinx.cmd.build import main as sphinx_main
+
+if __package__:
+    from .src.tools.render_svg_figures import inline_relative_images
+else:
+    from src.tools.render_svg_figures import inline_relative_images
 
 DOC = Path(__file__).resolve().parent
 ROOT = DOC.parent
@@ -17,6 +25,11 @@ def stage(src):
     shutil.copy(DOC / "src" / "rodas-connected-traffic.svg", src)
     for guide in ("users-guide", "developers-guide"):
         shutil.copytree(DOC / "src" / guide, src / guide)
+        # Browsers cannot load external icons inside an SVG shown as an image.
+        # Resolve them against the original directory before Sphinx moves the SVG.
+        for figure in (DOC / "src" / guide / "figures").rglob("*.svg"):
+            staged = src / figure.relative_to(DOC / "src")
+            staged.write_text(inline_relative_images(figure.read_text(), figure.parent))
     shutil.copytree(ROOT / "showcases", src / "showcases", symlinks=True, ignore=shutil.ignore_patterns("results"))
     for name in ("README.md", "COMPATIBILITY.md"):
         text = (ROOT / name).read_text()
@@ -79,10 +92,78 @@ def stage_inet_reference(inet, reference):
     visualizer.write_text(text)
 
 
-if __name__ == "__main__":
-    with tempfile.TemporaryDirectory() as tmp:
-        stage(Path(tmp))
-        output = DOC / "_build/html"
+def build_api(work, output, inet):
+    if not (inet / "src/inet").is_dir() or not (inet / ".project").is_file():
+        raise SystemExit(f"INET_ROOT must point to an INET checkout: {inet}")
+    neddoc = os.environ.get("OPP_NEDDOC", "opp_neddoc")
+    for command in (neddoc, "doxygen", "dot"):
+        if not shutil.which(command):
+            raise SystemExit(f"Missing documentation tool: {command}")
+
+    reference = work / "inet"
+    stage_inet_reference(inet, reference)
+    subprocess.run([
+        neddoc, "--raster-images", "--no-automatic-hyperlinks", "-r", str(reference),
+        "-l", "inet=https://inet.omnetpp.org/docs/4.8/api/types",
+        "-o", str(work), str(ROOT),
+    ], cwd=ROOT, check=True)
+    generated = work / "rodas/doc/neddoc"
+    if not (generated / "index.html").is_file():
+        raise SystemExit("NED reference was not generated; check the OMNeT++ IDE and display")
+    # OMNeT++ emits legacy MSG filenames for external INET links; the INET
+    # 4.8 Sphinx reference uses msg-prefixed names with doubled hyphens.
+    external = "https://inet.omnetpp.org/docs/4.8/api/types/"
+    for page in generated.glob("*.html"):
+        text = page.read_text()
+        text = re.sub(rf"{re.escape(external)}(inet-[\w-]+)\.html",
+                      lambda match: external + "msg-" + match[1].replace("-", "--") + ".html", text)
+        # OMNeT++ nests the header in the scrolling content. Material Design
+        # Lite requires a direct child for fixed headers and otherwise throws
+        # while installing the navigation drawer.
+        if '<main class="mdl-layout__content">\n    <header' in text:
+            text = text.replace("mdl-layout--fixed-drawer mdl-layout--fixed-header", "mdl-layout--fixed-drawer", 1)
+        text = text.replace('<nav id="side-nav"',
+                            '<a href="../index.html">RODAS documentation</a><nav id="side-nav"', 1)
+        page.write_text(text)
+    shutil.copytree(generated, output / "ned")
+
+    warnings = DOC / "_build/cpp-warnings.log"
+    env = dict(os.environ, RODAS_DOC_CPP_DIR=str(output / "cpp"), RODAS_DOC_WARNINGS=str(warnings))
+    subprocess.run(["doxygen", "doc/Doxyfile"], cwd=ROOT, env=env, check=True)
+    if not (output / "cpp/index.html").is_file():
+        raise SystemExit("Doxygen did not generate the C++ reference")
+    if warnings.exists() and warnings.stat().st_size:
+        print(f"Doxygen warnings: {warnings}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build the RODAS manual and API references")
+    parser.add_argument("--manual-only", action="store_true", help="skip NED and C++ API generation")
+    args = parser.parse_args()
+    output = DOC / "_build/html"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    inet = Path(os.environ.get("INET_ROOT", ROOT.parent / "inet")).resolve()
+    with tempfile.TemporaryDirectory(prefix="rodas-doc-") as tmp:
+        work = Path(tmp)
+        source = work / "source"
+        source.mkdir()
+        stage(source)
+        result = work / "html"
+        status = main_sphinx_build(source, result, work / "doctrees")
+        if status:
+            return status
+        if not args.manual_only:
+            build_api(work, result, inet)
         if output.exists():
             shutil.rmtree(output)
-        raise SystemExit(main(["-W", "-j", "4", "-d", tmp + "/.cache", "-c", str(DOC), tmp, str(output)]))
+        shutil.move(result, output)
+    print(f"Open {output / 'index.html'}")
+    return 0
+
+
+def main_sphinx_build(source, output, doctrees):
+    return sphinx_main(["-W", "-j", "4", "-d", str(doctrees), "-c", str(DOC), str(source), str(output)])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

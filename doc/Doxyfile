@@ -1,0 +1,24 @@
+PROJECT_NAME           = "RODAS C++ API"
+OUTPUT_DIRECTORY       = $(RODAS_DOC_CPP_DIR)
+HTML_OUTPUT            = .
+INPUT                  = src/rodas
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.cc
+EXCLUDE_PATTERNS       = *_m.h *_m.cc
+STRIP_FROM_PATH        = src/
+EXTRACT_ALL            = YES
+EXTRACT_ANON_NSPACES   = YES
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = INET_API=
+GENERATE_LATEX         = NO
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_LOGFILE           = $(RODAS_DOC_WARNINGS)
+QUIET                  = YES
+INCLUDE_GRAPH          = NO
+INCLUDED_BY_GRAPH      = NO

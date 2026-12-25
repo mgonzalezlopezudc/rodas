@@ -48,3 +48,7 @@ check-focused:
 	    tests/unit/BrakeCommand_1.test tests/module/FlexRayBufferRecording_1.test \
 	    tests/protocol/can/Iso11898AcceptanceFilter.test tests/protocol/lin/LinUnconditional.test \
 	    tests/protocol/wifi/itsg5/ItsG5Profile1.test
+
+.PHONY: docs
+docs:
+	INET_ROOT="$(INET_ROOT)" python3 doc/build.py

@@ -1,55 +1,93 @@
 # RODAS documentation
 
-From the repository root, use Python 3.13 or newer with a virtual environment.
+Run the following commands from the repository root to build the manual, the
+OMNeT++ module and message reference (NED and MSG), and the C++ reference.
+Use Python 3.13 or newer, an INET checkout, and an OMNeT++ installation with
+its IDE (the IDE supplies `opp_neddoc`). Install Doxygen and Graphviz, and
+make an X display available to the NED generator. Select the same INET version
+used with RODAS. The example below uses INET 4.8.0.
 
 ```bash
+source ~/omnetpp-6.5.0/setenv
+export OPP_NEDDOC="$(command -v opp_neddoc)"
 python3 -m venv doc/_build/venv
 source doc/_build/venv/bin/activate
 python -m pip install -r doc/requirements.txt
-python doc/build.py
+INET_ROOT="$HOME/workspace/inet-4.8.0" make docs
 python -m http.server --directory doc/_build/html 8000
 ```
 
-Open [the local manual](http://localhost:8000/). The build treats Sphinx warnings as errors.
-It stages the guides and showcases in a temporary directory to preserve their relative paths.
-The original INET branch provides two additional Ethernet chapters.
-
-The showcase figures are stored alongside the documentation. The
-[FlexRay plots](https://github.com/mgonzalezlopezudc/media/tree/3406e74bd6b9725e051fa090049eef1940708cd2/showcases/flexray)
-and [ITS-G5 figures](https://github.com/mgonzalezlopezudc/media/tree/67843ae8e5cdcd0fd52c0f4fd5a0307916a67e8b/showcases/wireless/itsg5/doc)
-come from the original INET simulations.
-
-GitHub Pages serves the root of the `gh-pages` branch. Publish the contents of
-`doc/_build/html/`, including `.nojekyll`, after checking the build.
-
-## Preview the NED layouts
+Open [the local manual](http://localhost:8000/). The left navigation links to
+`ned/` and `cpp/`. The build reads the project's `.nedfolders` (including
+examples and showcases), resolves framework types against `INET_ROOT`, and
+links them to the INET 4.8 API reference. C++ documentation covers
+`src/rodas`. The NED and message reference covers the message types, so
+Doxygen skips the C++ files generated from them. Doxygen warnings, when present, are
+saved in `doc/_build/cpp-warnings.log`.
 
 The NED reference shows optional components together and prints full vector
 expressions. For these diagrams, the build spaces out inherited INET components
 in a temporary copy. The IDE and Qtenv use the original INET files.
 
-Run the following from the repository root with an X display available.
-Adjust the OMNeT++ and INET paths for your installation. Open
-`doc/_build/preview/rodas/doc/neddoc/index.html` to inspect the diagrams.
+If OMNeT++ 6.5.0 reports `SWTException: Invalid thread access` while starting
+`opp_neddoc`, prefix the `make docs` command with
+`OMNETPP_DISABLE_DEADLOCK_DETECTION=1`. This prevents the IDE's background
+deadlock detector from opening the display before the NED generator starts.
+
+## Previewing changes
+
+For a quick preview, run `python doc/build.py --manual-only` with the virtual
+environment active. This replaces the output directory with just the manual.
+Run `make docs` again to restore the API links before publishing.
+
+The full build looks for `opp_neddoc` on `PATH` unless you set `OPP_NEDDOC`.
+It treats Sphinx warnings as errors and checks that both API indexes were
+generated. The guides and showcases build in a temporary directory, so
+a failed build leaves the previous output intact. The links to the 10BASE-T1S
+and TSN chapters point to source files on the original INET branch.
+
+## Where to make changes
+
+* Edit the [user](src/users-guide/) and [developer](src/developers-guide/)
+  chapters in `doc/src/`. Edit the [installation](../README.md) and
+  [compatibility](../COMPATIBILITY.md) pages at the repository root.
+* Each [showcase](../showcases/) keeps its configuration, instructions
+  and figures together. Run the configurations specified on its page before
+  regenerating figures. Use a clean results directory so that a previous
+  run cannot contribute samples to a new plot.
+* The [automotive examples](../examples/automotive/) include experiments
+  with gateway routing, connected braking and traffic control. The
+  [design notes](project/design/) explain how the modules implement these
+  behaviors. The [FlexRay measurements](project/evidence/model/flexray/results.md)
+  give timing definitions and the commands for exporting the data.
+* For the API reference, edit the comments on NED, MSG and C++ declarations
+  in [the source tree](../src/rodas/). The build replaces the generated HTML.
+
+## Earlier versions
+
+The [migration notes](src/migration-guide/development/) and
+[release fragments](whatsnew/) describe changes made while the automotive
+models were part of INET. In particular, feature profiles and changes
+to framework classes depend on the checkout. See the
+[compatibility table](../COMPATIBILITY.md) for standalone RODAS.
+
+The original [FlexRay plots](https://github.com/mgonzalezlopezudc/media/tree/3406e74bd6b9725e051fa090049eef1940708cd2/showcases/flexray)
+and [ITS-G5 figures](https://github.com/mgonzalezlopezudc/media/tree/67843ae8e5cdcd0fd52c0f4fd5a0307916a67e8b/showcases/wireless/itsg5/doc)
+remain available for comparison. The showcase pages describe the runs
+and measurement windows used for their results.
+
+## Publishing
+
+GitHub Pages serves the root of the `gh-pages` branch. After a full build,
+prepare a copy in a new directory. The script keeps the public page URLs
+and puts the API diagrams, stylesheets and scripts under `_static/`.
 
 ```bash
-source ~/omnetpp-6.5.0/setenv
-doc/_build/venv/bin/python - <<'PYTHON'
-import subprocess
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from doc.build import stage_inet_reference
-
-with TemporaryDirectory() as work:
-    reference = Path(work) / "inet"
-    stage_inet_reference(Path.home() / "workspace/inet-4.8.0", reference)
-    subprocess.run(["opp_neddoc", "--raster-images", "--no-automatic-hyperlinks",
-                    "-r", reference, "-l", "inet=https://inet.omnetpp.org/docs/4.8/api/types",
-                    "-o", Path.cwd() / "doc/_build/preview", Path.cwd()], check=True)
-PYTHON
+preview=$(mktemp -d)
+python3 doc/stage_pages.py "$preview/site"
+python3 -m http.server --directory "$preview/site" 8000
 ```
 
-If OMNeT++ 6.5.0 reports `SWTException: Invalid thread access` while starting
-`opp_neddoc`, prefix the Python command with `OMNETPP_DISABLE_DEADLOCK_DETECTION=1`.
-This prevents the IDE's background deadlock detector from opening the display
-before the NED generator starts.
+Check the manual, a NED diagram and a C++ search result at
+[localhost](http://localhost:8000/). Publish the contents of
+`$preview/site`, including `.nojekyll` and `.buildinfo`, to `gh-pages`.
