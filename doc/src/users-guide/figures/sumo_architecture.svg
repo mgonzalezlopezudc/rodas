@@ -13,9 +13,9 @@
   <!-- Canvas & Header -->
   <rect x="0" y="0" width="1140" height="1012" fill="#ffffff"/>
   <rect x="0" y="0" width="1140" height="100" fill="#182436"/>
-  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Closed-Loop Traffic &amp; Network Co-Simulation: SUMO + INET Framework</text>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Closed-Loop Traffic &amp; Network Co-Simulation: SUMO + RODAS</text>
   <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Bidirectional coupling: SUMO drives road-user poses, obstacles, and traffic signals</text>
-  <text x="20" y="86" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">while INET packets steer vehicle speed, routes, and traffic-light phases</text>
+  <text x="20" y="86" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">while RODAS applications steer vehicle speed, routes, and traffic-light phases</text>
 
   <!-- TOP LEFT: Eclipse SUMO Engine -->
   <rect x="16" y="114" width="444" height="290" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2" filter="url(#shadow)"/>

@@ -102,14 +102,14 @@ sequenceDiagram
         N-->>M: Return after removing and creating hosts
     end
     M->>S: Submit eligible traffic requests
-    Note over M: Return to the INET event loop
+    Note over M: Return to the OMNeT++ event loop
 ```
 
 The manager rejects a clock mismatch, an invalid sample, a teleport start, or a vehicle that disappears without a corresponding arrival. For existing bindings, the sample must also satisfy the mobility module's position limits and `maxSpeed`. All of those checks run before the manager stores the snapshot or updates the poses. For example, the mobility test gives car `b` an out-of-bounds position at 300 ms. The manager rejects the whole snapshot, so car `a` keeps its position from 200 ms. [Validation code](../../../src/rodas/mobility/sumo/SumoScenarioManager.cc) · [Synchronization check](../../../tests/misc/sumo/SumoSynchronization.test) · [Mobility check](../../../tests/misc/sumo/SumoMobility.test)
 
 All existing bindings receive the new pose and motion values before the first `mobilityStateChanged` notification. The manager then emits `stepCompleted` even in scenarios with only predefined hosts. `SumoNodeManager` creates and removes hosts inside its callback. Another listener can read the current snapshot during the signal, but which dynamic hosts exist at that point depends on listener order. By the time the timer event returns, the host set for that step is ready. [Snapshot commit and signal](../../../src/rodas/mobility/sumo/SumoScenarioManager.cc) · [Node manager callback](../../../src/rodas/node/sumo/SumoNodeManager.cc)
 
-For a comparison with standalone SUMO output, match vehicles and steps as well as timestamps. The basic showcase checker aligns the first SUMO floating car data timestamp at `0.00 s` with the first INET snapshot at `0.10 s`, when `lead` is at `(20, 10, 0)` m. The checker uses that one-step offset for this fixture. [Standalone trace procedure](../../../tests/misc/sumo/README.md) · [Trace alignment](../../../tests/misc/sumo/check-showcase.py)
+For a comparison with standalone SUMO output, match vehicles and steps as well as timestamps. The basic showcase checker aligns the first SUMO floating car data timestamp at `0.00 s` with the first RODAS snapshot at `0.10 s`, when `lead` is at `(20, 10, 0)` m. The checker uses that one-step offset for this fixture. [Standalone trace procedure](../../../tests/misc/sumo/README.md) · [Trace alignment](../../../tests/misc/sumo/check-showcase.py)
 
 ## Host and session lifetimes
 
@@ -121,7 +121,7 @@ The node manager uses usable samples for the lifetime of hosts in `pedestrian[]`
 
 Removing a host unbinds its mobility, calls its finish hooks and deletes its module tree. The radio destructor unregisters the radio from the medium. The dynamic-host test starts reception just before 200 ms and removes one host at the 200 ms step. With the sender removed, the surviving receiver can finish reception with the channel information retained by the transmission. With the receiver removed, that host delivers no packet. [Radio cleanup](../../../src/inet/physicallayer/wireless/common/radio/packetlevel/Radio.cc) · [Transmission channel snapshot](../../../src/inet/physicallayer/wireless/ieee80211/packetlevel/Ieee80211Transmission.cc) · [Dynamic host check](../../../tests/misc/sumo/SumoDynamicHost.test)
 
-The manager closes the session at finish and releases the adapter if opening or handling a step fails. A step failure after publication, such as a failure while initializing a dynamic host, ends the run with the snapshot already published. On shutdown the TraCI adapter closes its client and reaps its child. On startup it checks that the child owns the listening socket before connecting over IPv4 loopback, with time limits for waiting on the listener and completing the handshake. The embedded adapter opens and closes the simulation inside the INET process. [Scenario manager](../../../src/rodas/mobility/sumo/SumoScenarioManager.cc) · [TraCI lifecycle](../../../src/rodas/mobility/sumo/SumoTraCISession.cc) · [Embedded lifecycle](../../../src/rodas/mobility/sumo/embedded/SumoEmbeddedSession.cc)
+The manager closes the session at finish and releases the adapter if opening or handling a step fails. A step failure after publication, such as a failure while initializing a dynamic host, ends the run with the snapshot already published. On shutdown the TraCI adapter closes its client and reaps its child. On startup it checks that the child owns the listening socket before connecting over IPv4 loopback, with time limits for waiting on the listener and completing the handshake. The embedded adapter opens and closes the simulation inside the simulation process. [Scenario manager](../../../src/rodas/mobility/sumo/SumoScenarioManager.cc) · [TraCI lifecycle](../../../src/rodas/mobility/sumo/SumoTraCISession.cc) · [Embedded lifecycle](../../../src/rodas/mobility/sumo/embedded/SumoEmbeddedSession.cc)
 
 ## Speed feedback
 

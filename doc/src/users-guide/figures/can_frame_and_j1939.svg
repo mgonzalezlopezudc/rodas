@@ -93,5 +93,5 @@
   <rect x="219.5" y="646" width="771.0" height="36" rx="18.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
   <text x="605.0" y="669.8" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#1d4ed8">18-bit Parameter Group Number (PGN) — e.g. PGN 61444 (EEC1 Engine Speed)</text>
   <rect x="30" y="696" width="1080" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="570" y="725" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#0f172a" font-weight="bold">Example: Priority 3 + PGN 0x0F004 (61444) + SA 0x00 → 29-bit CAN ID = 0x0CF00400  (J1939App in INET)</text>
+  <text x="570" y="725" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#0f172a" font-weight="bold">Example: Priority 3 + PGN 0x0F004 (61444) + SA 0x00 → 29-bit CAN ID = 0x0CF00400  (J1939App in RODAS)</text>
 </svg>

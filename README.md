@@ -56,7 +56,7 @@ make -j4 MODE=release
 
 The current extended build includes [wireless corrections](_scripts/inet-wireless.patch) for OFDM response timing, NGV padding and CRC error reporting. If you have an earlier prepared tree, use a fresh destination in the commands above and rebuild both INET and RODAS. The generated PHY header has changed.
 
-The script takes an optional second argument pointing to a local repository with the `inet-automotive` branch. It leaves the framework changes staged on a detached base and enables `VisualizationOsg`. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects `libRODAS` for stock INET and `libRODAS_ext` for the extended framework. Check the path with `rodas --release --print-library`. See [compatibility](COMPATIBILITY.md) for the revisions and behavior.
+The script takes an optional second argument pointing to a local repository containing the original automotive branch. It leaves the framework changes staged on a detached base and enables `VisualizationOsg`. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects `libRODAS` for stock INET and `libRODAS_ext` for the extended framework. Check the path with `rodas --release --print-library`. See [compatibility](COMPATIBILITY.md) for the revisions and behavior.
 
 ## Run the first example
 

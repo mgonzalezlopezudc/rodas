@@ -165,7 +165,7 @@ The five classic functional domains are:
 
 Over the past three decades, vehicle E/E architectures have evolved through
 three distinct generations — all of which you can build and compare directly
-in INET:
+in RODAS:
 
 .. figure:: figures/automotive_ee_evolution.png
    :align: center
@@ -205,7 +205,7 @@ battle-tested control buses in the middle; and deterministic high-speed links
 in the backbone — plus wireless V2X connecting the vehicle to the surrounding
 road environment.
 
-.. figure:: figures/automotive_protocol_landscape.png
+.. figure:: figures/automotive_protocol_landscape.svg
    :align: center
    :width: 100%
 
@@ -345,7 +345,7 @@ icon set (``images/automotive/realistic/``, alongside alternative ``prism``
 and ``original`` sets sharing the same names and size suffixes ``_vs``,
 ``_s``, ``_l``, ``_vl``):
 
-.. figure:: figures/automotive_icon_legend.png
+.. figure:: figures/automotive_icon_legend.svg
    :align: center
    :width: 100%
 

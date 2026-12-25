@@ -6,9 +6,9 @@ This document maps the parts of the RODAS Controller Area Network (CAN) model, t
 
 The [CAN conformance audit](../evidence/model/can/conformance.md) maps the standard's clauses to tests and model limits.
 
-The scope covers four subtrees: `src/inet/node/can/`, `src/inet/applications/canapp/`, `src/inet/linklayer/can/`, and `src/inet/physicallayer/wired/can/`. `CanNode` also exposes an optional `isotp` protocol-layer slot backed by `src/inet/transportlayer/isotp/` and `src/inet/transportlayer/contract/isotp/`; this document describes the CAN side of that boundary and does not inventory ISO-TP internals.
+The scope covers four subtrees: `src/rodas/node/can/`, `src/rodas/applications/canapp/`, `src/rodas/linklayer/can/`, and `src/rodas/physicallayer/wired/can/`. `CanNode` also exposes an optional `isotp` protocol-layer slot backed by `src/inet/transportlayer/isotp/` and `src/inet/transportlayer/contract/isotp/`; this document describes the CAN side of that boundary and does not inventory ISO-TP internals.
 
-**Path conventions.** `node/` means `src/inet/node/can/`. `app/` means `src/inet/applications/canapp/`. `common/` means `src/inet/linklayer/can/common/`. `contract/` means `src/inet/linklayer/can/contract/`. `mac/` means `src/inet/linklayer/can/mac/`. `phy/` means `src/inet/physicallayer/wired/can/`. A *module* is a NED module with a C++ class. An *object* or *helper* is a plain C++ class owned by a module or registered with an INET registry. Interface names start with `I`.
+**Path conventions.** `node/` means `src/rodas/node/can/`. `app/` means `src/rodas/applications/canapp/`. `common/` means `src/rodas/linklayer/can/common/`. `contract/` means `src/rodas/linklayer/can/contract/`. `mac/` means `src/rodas/linklayer/can/mac/`. `phy/` means `src/rodas/physicallayer/wired/can/`. A *module* is a NED module with a C++ class. An *object* or *helper* is a plain C++ class owned by a module or registered with an INET registry. Interface names start with `I`.
 
 ## 1. The node, interface, and bus at a glance
 

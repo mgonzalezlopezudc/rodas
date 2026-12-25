@@ -9,7 +9,7 @@
 
   <!-- Header Banner -->
   <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
-  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff">Automotive &amp; Vehicular Protocol Landscape in INET</text>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff">Automotive &amp; Vehicular Protocol Landscape in RODAS</text>
   <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Choosing the right communication technology by data rate, real-time determinism, wiring cost, and domain</text>
 
   <!-- Main Log-Rate vs Determinism Plot Container -->
@@ -129,5 +129,5 @@
   <text x="674" y="907" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="674" dy="0">Closed-loop microscopic mobility,</tspan><tspan x="674" dy="22">signals, pedestrians &amp; 3D shadowing</tspan></text>
 
   <!-- Footer Note -->
-  <text x="570" y="980" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-style="italic" fill="#475569">All protocols shown are implemented as native INET modules with Qtenv visualization and deterministic test suites.</text>
+  <text x="570" y="980" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-style="italic" fill="#475569">All protocols shown are implemented as native RODAS or INET modules with Qtenv visualization and deterministic test suites.</text>
 </svg>

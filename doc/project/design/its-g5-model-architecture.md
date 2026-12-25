@@ -169,7 +169,7 @@ sequenceDiagram
     Note over G: BTP delivers to the receiving endpoint
     G->>B: Output newly originated packets
     B->>F: Write INET packets
-    F-->>V: Read INET output
+    F-->>V: Read RODAS output
     Note over V: Check delivery and decoded fields
 ```
 

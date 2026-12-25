@@ -47,10 +47,10 @@ Class and Module Architecture
 -----------------------------
 
 All FlexRay C++ classes live in ``namespace inet::flexray`` across
-``src/inet/linklayer/flexray/``, ``src/inet/physicallayer/wired/flexray/``,
-and ``src/inet/applications/flexray/``.
+``src/rodas/linklayer/flexray/``, ``src/rodas/physicallayer/wired/flexray/``,
+and ``src/rodas/applications/flexray/``.
 
-.. figure:: figures/dev_flexray_architecture.png
+.. figure:: figures/dev_flexray_architecture.svg
    :align: center
    :width: 100%
 

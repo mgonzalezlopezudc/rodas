@@ -9,7 +9,7 @@ provides the same trajectory. Only the geometry presented to INET changes.
 
 ## Reproduce the comparison
 
-Enable `ItsG5SumoShowcases` and its dependencies, build INET in debug mode
+Enable `ItsG5SumoShowcases` and its dependencies, build RODAS in debug mode
 and run from this directory. The script uses the OMNeT++ Python environment,
 NumPy and Matplotlib. The default TraCI backend needs a local SUMO executable.
 

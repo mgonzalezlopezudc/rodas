@@ -22,7 +22,7 @@ opp_scavetool export -F CSV-R \
 
 ## Extension studies
 
-The `inet-automotive` debug build with OMNeT++ 6.5 ran each configuration once at seed set 0 with signal checking enabled. The synchronization analyzer measured a maximum cycle-start spread of 0.025000 µs in the nominal reference and 1.025605 µs in both drift cases. ECU 0's final rate correction was 8 microticks with the permanent step and zero after restoring the oscillator. The wire trace around the two scripted times showed idle intervals on ECU 0's channel A PHY. [Scripted drift configurations](../../../../../showcases/flexray/synchronization/doc/index.rst#scripted-runtime-drift-steps)
+The original automotive branch debug build with OMNeT++ 6.5 ran each configuration once at seed set 0 with signal checking enabled. The synchronization analyzer measured a maximum cycle-start spread of 0.025000 µs in the nominal reference and 1.025605 µs in both drift cases. ECU 0's final rate correction was 8 microticks with the permanent step and zero after restoring the oscillator. The wire trace around the two scripted times showed idle intervals on ECU 0's channel A PHY. [Scripted drift configurations](../../../../../showcases/flexray/synchronization/doc/index.rst#scripted-runtime-drift-steps)
 
 In the six dependability runs, the reference, A-channel fault, corrupted redundant copy and star branch isolation configurations delivered every logical application message in the analysis window. The recoverable target isolation missed four of 27 and recovered normal active operation 10.008 ms after link restoration. The fatal isolation missed all 27 and the ECU stayed halted. [Dependability configurations and reporting window](../../../../../showcases/flexray/dependability/doc/index.rst)
 

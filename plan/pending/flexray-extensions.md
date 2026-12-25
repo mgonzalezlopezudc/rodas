@@ -2,7 +2,7 @@
 
 **Revision 10 — Synchronization correctness, dependability and performance evaluation**
 
-Revision 10 resolved design gates G1–G3 using the local FlexRay v3.0.1 specification and an OMNeT++ 6.5 kernel experiment. The 20 implementation commits through `f8f1ed4d7f` are integrated in `inet-automotive` at `dff1f47123`. Section 14 records the implementation and verification status. The subsequent roadmap remains separate.
+Revision 10 resolved design gates G1–G3 using the local FlexRay v3.0.1 specification and an OMNeT++ 6.5 kernel experiment. The 20 implementation commits through `f8f1ed4d7f` are integrated in the original automotive branch at `dff1f47123`. Section 14 records the implementation and verification status. The subsequent roadmap remains separate.
 
 ## 1. Metadata and objective
 
@@ -15,7 +15,7 @@ Revision 10 resolved design gates G1–G3 using the local FlexRay v3.0.1 specifi
 | Plan path | `plan/pending/flexray-extensions.md` |
 | Human companion summary | `plan/pending/flexray-extensions-summary.md` |
 | Revision | 10 |
-| Disposition | Implementation integrated into `inet-automotive`. Closeout authorized on 2026-12-13. |
+| Disposition | Implementation integrated into the original automotive branch. Closeout authorized on 2026-12-13. |
 | Protocol specification (PS10) | `standards/flexray-protocol-3.0.1.pdf` (v3.0.1, Oct 2010; SHA-256 `416c9396c3105740878887cf50d338b2d614cbc51c341b0f759ffd147bf6bd35`) |
 | Electrical specification (EPL10) | `standards/flexray-epl-3.0.1.pdf` (v3.0.1; SHA-256 `b1c695cf72a3b5d0f408c1928cd9f38dbbcb5fbeee3ba436e244afff1d3f19eb`) |
 | Conformance specification (PCTS10) | `standards/flexray-protocol-conformance-3.0.1.pdf` (v3.0.1; SHA-256 `8aee8305c21f8674a81603c8f9b3ea9b8e05f81864a43afd5fe3e330385f244e`) |
@@ -735,4 +735,4 @@ Protocol completeness deferred to separate standards-grounded plans: `DEFAULT_CO
 
 - **Contract & commit-boundary polish**: Required emitting `snapshotResolved` strictly before `bufferCleared(singleShotConsumed)` in `C12` `commitTransmission()` (matching `C12a`'s consistency invariant); split `FlexRayApplicationEvent::Kind` cleanly between `C9` (4 kinds) and `C14` (2 suppression kinds); clarified `C16` controller vector scope (`controllerState`, `cycleStarted`, `syncMeasured` — independent of `C15a`); replaced `C17` `SparseSingleShot`'s unrecorded `nonNull` claim with the exact recorded `buffer`/`wire`/`application` TSV chain; specified `k+10` link restore in `C16` `FatalTargetIsolation`; aligned the network name across `C10`'s `experiment.json` example.
 - The integrated checkout registers the application and buffer event payload classes with OMNeT++ and uses those types in the NED signal declarations. The event data and recorded expectations are unchanged.
-- The [integration verification](../../doc/project/evidence/protocol/flexray/verification.md#extension-verification-on-inet-automotive) records 80 passing tests, 21 debug showcase runs and their analyzers, the release workload repeat, and the feature matrix. The shared wired control matched `tplx` in both modes with FlexRay enabled and disabled. This toolchain rejected its other two stored fingerprint ingredients, and the store contains no FlexRay scenario entries.
+- The [integration verification](../../doc/project/evidence/protocol/flexray/verification.md#extension-verification-on-the-original-automotive-branch) records 80 passing tests, 21 debug showcase runs and their analyzers, the release workload repeat, and the feature matrix. The shared wired control matched `tplx` in both modes with FlexRay enabled and disabled. This toolchain rejected its other two stored fingerprint ingredients, and the store contains no FlexRay scenario entries.

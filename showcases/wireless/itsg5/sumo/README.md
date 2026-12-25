@@ -9,7 +9,7 @@ The base configurations place vehicle antennas at SUMO's front-bumper centre. Th
 ## 3D views in Qtenv
 
 Build OMNeT++ with Qtenv and OpenSceneGraph, enable `ItsG5SumoOsgShowcases`
-and rebuild INET. From the `osg/` directory, launch either scene and select
+and rebuild RODAS. From the `osg/` directory, launch either scene and select
 the 3D view in the network inspector. Append `-3D` to the corresponding
 configuration name for the other radio profiles.
 

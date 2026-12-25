@@ -13,7 +13,7 @@ import inet.common.SimpleModule;
 // off-time spacing for independently initiated data frame exchanges. Tracks completed
 // radio transmissions in a 1 s sliding window against a 30 ms airtime budget and
 // provides a 4 ms exchange limit for callers that supply projected intervals.
-// The stock INET adapter enforces only the off-time. When `globalBusyRatioModule` is
+// The RODAS adapter for stock INET enforces only the off-time. When `globalBusyRatioModule` is
 // configured and emits a finite value, that global ratio takes precedence over the
 // local channel busy ratio; otherwise the local measurement drives the off-time.
 //

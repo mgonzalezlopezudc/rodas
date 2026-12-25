@@ -14,8 +14,7 @@ This showcase demonstrates RODAS's ``CanAcceptanceFilter``
 (``id/mask@vcid/vcidMask:af/afMask``) isolating three CAN XL virtual channels
 and one Classical CAN stream on a shared 500 kbps / 10 Mbps backbone.
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/filtering <https://github.com/inet-framework/inet/tree/master/showcases/can/filtering>`__
+| Source files location: `rodas/showcases/can/filtering <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/filtering>`__
 
 The Model
 ---------

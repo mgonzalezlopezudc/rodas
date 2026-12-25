@@ -17,10 +17,10 @@ import rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement;
 // ~Ieee80211ScalarRadio configured for a 10 MHz channel. Use with a compatible
 // scalar IEEE 802.11 radio medium such as ~Ieee80211ScalarRadioMedium.
 //
-// The extended INET build supports profile 1 (IEEE 802.11p) and profile 2
+// RODAS with the extended INET build supports profile 1 (IEEE 802.11p) and profile 2
 // (IEEE 802.11bd NGV). HCF submits projected exchanges to ~ItsG5Dcc.
 //
-// Stock INET 4.8 supports profile 1 only. Its compatibility module ~ItsG5Hcf
+// RODAS with stock INET 4.8 supports profile 1 only. Its compatibility module ~ItsG5Hcf
 // observes the DCC off-time without reserving the projected exchange airtime.
 //
 // @see ~ItsG5Dcc, ~ItsG5Llc, ~ItsG5Mac, ~ItsG5LocalBusyRatio, ~ItsG5RadioEnvironmentMeasurement, ~ItsStation

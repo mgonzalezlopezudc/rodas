@@ -3,7 +3,7 @@
 > **Kind:** reference · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [flexray-extensions.md](flexray-extensions.md)
 
 **Source plan:** [flexray-extensions.md](flexray-extensions.md) (Revision 10, base branch `inet-flexray` at `cdb9c77d010b`).
-The 20 implementation commits through `f8f1ed4d7f` are integrated into `inet-automotive`. The [plan's closeout](flexray-extensions.md#14-approval-gates-verification-checks-and-completion) records verification and calibration.
+The 20 implementation commits through `f8f1ed4d7f` are integrated into the original automotive branch. The [plan's closeout](flexray-extensions.md#14-approval-gates-verification-checks-and-completion) records verification and calibration.
 
 ---
 

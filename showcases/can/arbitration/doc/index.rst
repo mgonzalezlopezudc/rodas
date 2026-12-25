@@ -19,8 +19,7 @@ This showcase demonstrates two fundamental aspects of RODAS's CAN bus model:
 2. **Payload goodput scaling** across Classical CAN, CAN FD (without and with
    BRS), and CAN XL using ISO 11898-1:2024 exact bit-stuffing frame timing.
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/arbitration <https://github.com/inet-framework/inet/tree/master/showcases/can/arbitration>`__
+| Source files location: `rodas/showcases/can/arbitration <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/arbitration>`__
 
 The Model
 ---------

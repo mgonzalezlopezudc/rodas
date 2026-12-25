@@ -9,7 +9,7 @@ import inet.common.SimpleModule;
 //
 // Experimental VAM (vulnerable road user awareness) and CPM (collective
 // perception) traffic for a common Cartesian simulation scene. Each instance
-// binds one private BTP-B port. The application bytes use an INET-specific
+// binds one private BTP-B port. The application bytes use a RODAS-specific
 // layout, incompatible with ETSI VAM and CPM encodings.
 //
 // VAM reports the local pedestrian or cyclist. CPM reports visible targets

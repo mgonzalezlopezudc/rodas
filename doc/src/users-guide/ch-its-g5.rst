@@ -319,7 +319,7 @@ encapsulation. Profile 2 also models NGV midamble periodicity (4, 8, or 16
 symbols) and 0–3 SIFS-spaced group-frame repetitions via :ned:`ItsG5Tx` with
 automatic duplicate suppression in :ned:`ItsG5Mac`.
 
-.. figure:: figures/itsg5_edca_and_v2x_channels.png
+.. figure:: figures/itsg5_edca_and_v2x_channels.svg
    :align: center
    :width: 100%
 

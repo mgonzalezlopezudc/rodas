@@ -39,9 +39,9 @@ RODAS therefore models CAN at **frame-phase granularity** (``IDLE`` →
 Architecture and Ownership Boundaries
 -------------------------------------
 
-The CAN and ISO-TP stack is organized under ``src/inet/linklayer/can/``,
-``src/inet/physicallayer/wired/can/``, ``src/inet/node/can/``,
-``src/inet/applications/canapp/``, and ``src/inet/transportlayer/isotp/``. It
+The CAN and ISO-TP stack is organized under ``src/rodas/linklayer/can/``,
+``src/rodas/physicallayer/wired/can/``, ``src/rodas/node/can/``,
+``src/rodas/applications/canapp/``, and ``src/rodas/transportlayer/isotp/``. It
 integrates into INET with **zero edits to core framework files** by registering
 all artifacts through INET's standard registries:
 

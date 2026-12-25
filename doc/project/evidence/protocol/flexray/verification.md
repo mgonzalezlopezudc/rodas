@@ -59,7 +59,7 @@ The changed packages passed scoped architecture and naming checks. The series pa
 
 Raw build logs, test reports, the direct-use selection and the example vectors were saved under `/tmp/inet-flexray-verification` during implementation. The unit and protocol case paths, fixture inputs and assertions are preserved in the repository.
 
-## Extension verification on `inet-automotive`
+## Extension verification on the original automotive branch
 
 The OMNeT++ 6.5 debug run uses the 20 FlexRay extension commits through `f8f1ed4d7f`, the merge at `dff1f47123`, and the registered signal payload types. Before registration, the default showcase runs stopped when OMNeT++ resolved `applicationEvent` or `bufferEvent`. All 21 study runs completed with normal signal checking. Four application, buffer and wire TSV files from `ChannelAFault` and `RedundantABFault` matched the pre-fix runs with signal checking disabled byte for byte. [Measured results](../../model/flexray/results.md)
 

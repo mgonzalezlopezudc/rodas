@@ -27,7 +27,7 @@ Obstruction Awareness — and concludes with a practical **experimental
 methodology guide** so your own vehicular simulation studies produce rigorous,
 defensible engineering conclusions.
 
-.. figure:: figures/cooperative_driving_scenarios.png
+.. figure:: figures/cooperative_driving_scenarios.svg
    :align: center
    :width: 100%
 

@@ -32,7 +32,7 @@ flowchart TB
 | MAP Extended Message (MAPEM) | Intersection geometry, lane connections and signal-group mapping | SHB | 2003 |
 | Signal Phase and Timing Extended Message (SPATEM) | Signal-group phase and a timing bound | SHB | 2004 |
 
-Facilities payloads use modeled Release 2 UPER encodings. BTP writes a four-byte header and demultiplexes by destination port. GeoNetworking writes the delivery type, chooses a MAC destination and maps the traffic class to Wi-Fi user priority. A receiving station reconstructs delivery indications from the transmitted headers. The modeled stack uses unsigned facilities messages. [Facilities sources](../../../../src/inet/applications/its/) · [BTP](../../../../src/rodas/transportlayer/btp/Btp.cc) · [GeoNetworking](../../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc)
+Facilities payloads use modeled Release 2 UPER encodings. BTP writes a four-byte header and demultiplexes by destination port. GeoNetworking writes the delivery type, chooses a MAC destination and maps the traffic class to Wi-Fi user priority. A receiving station reconstructs delivery indications from the transmitted headers. The modeled stack uses unsigned facilities messages. [Facilities sources](../../../../src/rodas/applications/its/) · [BTP](../../../../src/rodas/transportlayer/btp/Btp.cc) · [GeoNetworking](../../../../src/rodas/networklayer/geonetworking/GeoNetworking.cc)
 
 Both access profiles use outside-the-context-of-a-BSS (OCB) operation. Stations exchange frames directly on the channel without associating. EDCA handles contention. The profile defaults disable aggregation, fragmentation and Block Ack. Unicast can use ordinary ACK and RTS/CTS. [Access interface](../../../../src/rodas/linklayer/ieee80211/ItsG5Interface.ned)
 

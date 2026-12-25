@@ -26,8 +26,7 @@ scenarios:
    (``TEC = 128``, setting the ``ESI`` bit), after which error-free frames
    decrement both the transmitter's ``TEC`` and the receiver's ``REC``.
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/errorconfinement <https://github.com/inet-framework/inet/tree/master/showcases/can/errorconfinement>`__
+| Source files location: `rodas/showcases/can/errorconfinement <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/errorconfinement>`__
 
 The Model
 ---------

@@ -8,7 +8,7 @@ package rodas.applications.canapp;
 // Samples physical values at each ~CanApp release and decodes matching
 // received data frames. Bit positions are ordered from the least to the
 // most significant raw bit. The physical value is raw * factor + offset.
-// The DBC and LDF helpers in python/inet/automotive produce this layout.
+// The DBC and LDF helpers in python/rodas/automotive produce this layout.
 //
 // A nonempty signalValues map overrides the timed samples until cleared.
 // Set sendCount to zero to use the module only as a receiver.

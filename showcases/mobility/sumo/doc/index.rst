@@ -78,7 +78,7 @@ Two cars approach a four-way junction from perpendicular roads.
 :ned:`SumoTrafficLightCanvasVisualizer` draws three-lamp signals by the road
 approaches and WALK or WAIT indicators by the crosswalks. Watch the
 eastbound car stop around 4.4 s.
-Its light turns green at the 13.1 s INET step, and the car proceeds through
+Its light turns green at the 13.1 s simulation step, and the car proceeds through
 the intersection.
 
 The SUMO route file also contains a pedestrian named ``walker``.
@@ -150,7 +150,7 @@ Viewing the crossing in 3D
 --------------------------
 
 Build OMNeT++ with Qtenv and OpenSceneGraph support (``WITH_QTENV=yes`` and
-``WITH_OSG=yes``). From the INET root, enable ``SumoOsgShowcases`` and rebuild.
+``WITH_OSG=yes``). From the RODAS root, enable ``SumoOsgShowcases`` and rebuild.
 Use the ``3D scene`` button on the network inspector's toolbar to open the
 3D view and the ``Module`` button to return to the canvas.
 
@@ -173,7 +173,7 @@ and signals. The 3D renderers read the snapshots and leave traffic and
 wireless communication unchanged.
 
 For a build without SUMO libraries, leave ``SumoTraCI`` disabled and enable
-``VisualizationOsgShowcases``. Rebuild INET, then run ``rodas -u Qtenv`` from
+``VisualizationOsgShowcases``. Rebuild RODAS, then run ``rodas -u Qtenv`` from
 ``showcases/visualizer/osg/sumoroads`` to view the network XML.
 
 Regenerating the inputs
@@ -196,7 +196,7 @@ environment. To regenerate them with SUMO 1.25.0, run the following from
 
 Edit the node, edge, and connection inputs to modify the SUMO network.
 The generated files contain the lane geometry and signal link indices
-used by the INET visualizers.
+used by the RODAS visualizers.
 
 Related configurations
 ----------------------

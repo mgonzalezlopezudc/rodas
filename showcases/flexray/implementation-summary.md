@@ -1,6 +1,6 @@
-# FlexRay in INET
+# FlexRay in RODAS
 
-FlexRay gives electronic control units (ECUs) a repeating schedule for exchanging data. In INET, each ECU runs that schedule on its own oscillator and uses received frames to align its cycle with the cluster. A control value can have a fixed slot every cycle. Less frequent traffic can use the dynamic segment, where activity on one channel can delay later slots on that channel. The model covers distributed time-triggered synchronization (TT-D), wakeup and coldstart, and digital signaling at a nominal 10 Mbit/s over passive buses and active stars. Its scope is the digital behavior of the FlexRay Consortium v3.0.1 profile. Electrical waveforms, cascaded stars, and wakeup during normal operation are outside the modeled profile. [Standards profile](../../doc/project/evidence/protocol/flexray/standards.md)
+FlexRay gives electronic control units (ECUs) a repeating schedule for exchanging data. In RODAS, each ECU runs that schedule on its own oscillator and uses received frames to align its cycle with the cluster. A control value can have a fixed slot every cycle. Less frequent traffic can use the dynamic segment, where activity on one channel can delay later slots on that channel. The model covers distributed time-triggered synchronization (TT-D), wakeup and coldstart, and digital signaling at a nominal 10 Mbit/s over passive buses and active stars. Its scope is the digital behavior of the FlexRay Consortium v3.0.1 profile. Electrical waveforms, cascaded stars, and wakeup during normal operation are outside the modeled profile. [Standards profile](../../doc/project/evidence/protocol/flexray/standards.md)
 
 ## Architecture
 
@@ -129,7 +129,7 @@ In the 100 ms `EarlierSlotEmpty` and `EarlierSlotOccupied` runs, use ECU 0's cyc
 
 ## Reproduce the charts
 
-Set up the matching OMNeT++ and INET environments, then run this from the INET root. The existing analyzer reads the result vectors through `omnetpp.scave.results`, checks that each configuration contributes exactly one run with the expected run and seed, and writes four PNGs. It uses host and controller state events for wakeup and startup, controller cycle starts for synchronization, and PHY transmission starts and host deliveries for scheduling. [Analyzer](analyze.py)
+Set up the matching OMNeT++, INET and RODAS environments, then run this from the RODAS root. The existing analyzer reads the result vectors through `omnetpp.scave.results`, checks that each configuration contributes exactly one run with the expected run and seed, and writes four PNGs. It uses host and controller state events for wakeup and startup, controller cycle starts for synchronization, and PHY transmission starts and host deliveries for scheduling. [Analyzer](analyze.py)
 
 ```bash
 result_dir=$(mktemp -d)

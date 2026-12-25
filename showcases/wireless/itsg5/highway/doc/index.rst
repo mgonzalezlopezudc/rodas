@@ -1,7 +1,7 @@
 ETSI ITS-G5 3D SUMO Highway Showcase
 ====================================
 
-This showcase demonstrates the complete ``inet-automotive`` V2X simulation
+This showcase demonstrates the complete RODAS V2X simulation
 stack in a sunlit European motorway interchange rendered in 3D with
 OpenSceneGraph (OSG) and coupled bidirectionally to Eclipse SUMO. A two-by-three
 lane mainline, metered on-ramp, concrete overpass, steel VMS hazard gantry,
@@ -31,7 +31,7 @@ operate simultaneously.
    Panoramic 3D view (``ViewOverview``) at ``t ≈ 4.250857 s`` during multi-hop
    GeoBroadcast DENM dissemination across the motorway overpass.
 
-Every major subsystem provided by ``inet-automotive`` is represented in one
+Every major subsystem provided by RODAS is represented in one
 network (:download:`ItsG5Highway <../ItsG5Highway.ned>`) and ten reproducible
 configurations (:download:`omnetpp.ini <../omnetpp.ini>`):
 

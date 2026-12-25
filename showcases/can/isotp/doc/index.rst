@@ -17,8 +17,7 @@ capture (``LINKTYPE_CAN_SOCKETCAN``, DLT 227) by comparing an identical
 1. **Classical CAN** (``txDl = 8 B`` at 500 kbps)
 2. **CAN FD with Bit Rate Switch** (``txDl = 64 B`` at 500 kbps / 2 Mbps)
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/isotp <https://github.com/inet-framework/inet/tree/master/showcases/can/isotp>`__
+| Source files location: `rodas/showcases/can/isotp <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/isotp>`__
 
 The Model
 ---------

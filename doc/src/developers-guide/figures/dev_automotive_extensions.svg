@@ -17,7 +17,7 @@
   <rect x="16" y="96" width="544" height="464" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8" filter="url(#shadow)"/>
   <image x="34" y="109" width="68" height="45" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/controller_vl.png"/>
   <text x="116" y="128" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#6d28d9">1. LIN Sub-Bus</text>
-  <text x="116" y="152" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">src/inet/linklayer/lin/</text>
+  <text x="116" y="152" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">src/rodas/linklayer/lin/</text>
   <line x1="28" y1="164" x2="548" y2="164" stroke="#c4b5fd" stroke-width="1.5"/>
 
   <rect x="28" y="176" width="520" height="92" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
@@ -40,7 +40,7 @@
   <rect x="580" y="96" width="544" height="464" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
   <image x="598" y="106" width="58" height="50" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/server_vl.png"/>
   <text x="670" y="128" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8">2. SOME/IP Middleware</text>
-  <text x="670" y="152" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">src/inet/applications/someip/</text>
+  <text x="670" y="152" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">src/rodas/applications/someip/</text>
   <line x1="592" y1="164" x2="1112" y2="164" stroke="#93c5fd" stroke-width="1.5"/>
 
   <rect x="592" y="176" width="520" height="108" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
@@ -63,7 +63,7 @@
   <rect x="16" y="576" width="544" height="464" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8" filter="url(#shadow)"/>
   <image x="38" y="584" width="48" height="55" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/gateway_vl.png"/>
   <text x="102" y="608" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#15803d">3. Gateway, ECU &amp; Vehicle</text>
-  <text x="102" y="632" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">src/inet/applications/automotive/</text>
+  <text x="102" y="632" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">src/rodas/applications/automotive/</text>
   <line x1="28" y1="644" x2="548" y2="644" stroke="#86efac" stroke-width="1.5"/>
 
   <rect x="28" y="656" width="520" height="88" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
@@ -86,7 +86,7 @@
   <rect x="580" y="576" width="544" height="464" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8" filter="url(#shadow)"/>
   <image x="598" y="586" width="52" height="52" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/monitor_vl.png"/>
   <text x="664" y="608" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f766e">4. Visualizers &amp; Python</text>
-  <text x="664" y="632" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">visualizer/... &amp; python/inet/automotive/</text>
+  <text x="664" y="632" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">visualizer/... &amp; python/rodas/automotive/</text>
   <line x1="592" y1="644" x2="1112" y2="644" stroke="#5eead4" stroke-width="1.5"/>
 
   <rect x="592" y="656" width="520" height="88" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
@@ -98,7 +98,7 @@
   <text x="606" y="828" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155"><tspan x="606" dy="0">Tracks DENM→ECU→Gateway→Actuator/Monitor by serial;</tspan><tspan x="606" dy="21">CAM/DENM/MAPEM/SPATEM arcs</tspan></text>
 
   <rect x="592" y="874" width="520" height="90" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
-  <text x="606" y="901" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b45309">python/inet/automotive/</text>
+  <text x="606" y="901" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b45309">python/rodas/automotive/</text>
   <text x="606" y="926" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155"><tspan x="606" dy="0">dbc.py: DBC ↔ CanSignalApp · ldf.py: LDF ↔ LinBus/LinNode</tspan><tspan x="606" dy="21">fibex.py: FIBEX → FlexRay XML · campaign.py / runtime.py</tspan></text>
 
   <text x="852" y="998" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#0f766e"><tspan x="852" dy="0">Zero edits to core INET kernel:</tspan><tspan x="852" dy="22">standard protocols, signals &amp; tags!</tspan></text>

@@ -20,8 +20,7 @@ bus with three different background workloads:
    2 Mbps data phase)
 3. **CAN XL bulk streaming** (2048 B frames at 10 Mbps data phase)
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/coexistence <https://github.com/inet-framework/inet/tree/master/showcases/can/coexistence>`__
+| Source files location: `rodas/showcases/can/coexistence <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/coexistence>`__
 
 The Model
 ---------
