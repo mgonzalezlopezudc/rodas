@@ -10,6 +10,8 @@ Use the GitHub CLI from this checkout to compare successful first attempts of th
 _scripts/ci-turnaround 51770565283 51770692236 51770806816
 ```
 
+The script fetches up to four run records concurrently and prints them in argument order. Across eight local invocations covering five stock or five extended runs each, median time fell from 6.34 s to 2.53 s. The order of the serial and concurrent trials was reversed for the two suites. Output was byte-identical for each set of run IDs. This improves the time to inspect completed runs. It has no effect on the hosted workflow.
+
 GitHub reports whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. Setup covers package installation, concurrent source fetches and all restores during installation, counting overlapping work once. Restores sum all cache restore steps, including those already counted in setup. Checks cover feature migration, smoke and native fixtures. Compare the columns separately.
 
 Total measures elapsed time from workflow creation to its final update. Runner seconds sum the job durations, including work running in parallel. Use this sum to compare resource use. It excludes queue time and billing rounding.
@@ -96,13 +98,66 @@ Keep the full INET debug library in the cache. The [compression trial](https://g
 
 Compressing the debug sections with Zstandard saved only 1.7 MB in the archive. Compressing the original library directly at levels 8 and 12 with a 128 MiB window produced 253.4 and 242.7 MB files in 7.02 and 16.28 s. Both unpacked to byte-identical copies of the original library. Using these levels would require a separate packaging step and unpacking the library on each hit. All five warm extended debug restores finished at least 3.7 s before the package wait ended at `1ea66b3`.
 
-A separate [debug information check](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51851317873) compared all nine debug sections after a Zstandard round trip. Every byte matched. GNU `addr2line` resolved `inet::Packet::trimFront()` to `Packet.cc` line 293 in both versions. Ubuntu GDB 17.1 failed an internal `get_section_for_ref` assertion on the original and compressed libraries, including with worker threads disabled. This leaves interactive debugging on that runner unverified.
+A separate [debug information check](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51851317873) compared all nine debug sections after a Zstandard round trip. Every byte matched. GNU `addr2line` resolved `inet::Packet::trimFront()` to `Packet.cc` line 293 in both versions. Ubuntu GDB 17.1 failed an internal `get_section_for_ref` assertion on the original and compressed libraries, including with worker threads disabled. The following check isolates the failure.
+
+### Reading INET debug information with GDB
+
+Use LLDB for an existing LLDB-oriented build. On a local extended INET library, LLDB 21.1.8 resolved both the class and the source line without recompiling.
+
+```sh
+lldb --no-lldbinit --batch \
+    -o "target create --no-dependents $INET_ROOT/src/libINET_dbg.so" \
+    -o 'image lookup -v -n inet::Packet::trimFront' \
+    -o 'image lookup -t inet::Packet'
+```
+
+[OMNeT++ 6.5](https://github.com/omnetpp/omnetpp/blob/ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f/configure.in#L498-L505) selects `-glldb` when available. With this setting, [Clang can encode the object pointer as a parameter index](https://llvm.googlesource.com/llvm-project/%2B/711f6a8603717a6dc7e6202c614433ea2f9c0967). GDB 17.1 expected a reference and failed an internal assertion. The [hosted reproducer](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853634673) triggered it with one class template and a global variable, without linking INET.
+
+For a separate GDB build, append `-ggdb` to `CFLAGS_EXTRA` when rebuilding the affected debug objects and precompiled headers. This puts the option after `-glldb`. With Clang 21.1.8, GDB then displayed `inet::Packet` and located `trimFront()` at line 293 in `Packet.cc`. The two packet objects had identical `.text` sections. Verbose GDB diagnostics still reported other symbol warnings. The trial covered a single INET translation unit and left the CI build flags unchanged.
 
 ### Runner variation and reporting cost
 
 Five warm runs per suite at `4d89314` gave median workflow times of 84 s for stock and 129 s for extended. The corresponding summed job times were 129 and 203 runner seconds. Compare runs with the same compiler hit rate and CPU model when attributing a change to the simulation. The [Xeon 6975P-C run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51830439994) took 29.13 s for extended native debug checks and transferred the compiler archive at 79.8 MiB/s. The [EPYC 7763 run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51830598280) took 48.47 s for the same checks despite transferring the same archive at 210.8 MiB/s. Both had 196 native compiler hits and zero misses. The cache action reports throughput separately from lookup and extraction. These observations cannot isolate CPU speed from other host load.
 
 Keep the dependent reporting job. The median wait to start it was 6 s for stock and 7 s for extended. Having the Python job wait for both simulation jobs would have left its runner idle for a median of 48 and 93 s respectively, assuming the same job timings. It would also require coordinating failures and cancellations before updating performance history. The current dependency enforces that all checks succeed first.
+
+### Time spent producing the performance report
+
+Keep the reporting job on `ubuntu-26.04`. In five comparisons, both runners read the same verification artifacts and wrote byte-identical performance JSON. The `ubuntu-slim` job finished sooner in two comparisons. Its shorter queue time was partly offset by a longer job.
+
+| Runner | Median wait | Median job | Median time after checks |
+| --- | ---: | ---: | ---: |
+| `ubuntu-26.04` | 6 s | 6 s | 13 s |
+| `ubuntu-slim` | 2 s | 10 s | 12 s |
+
+Each column is a separate median. The last measures the interval from the last successful check to report completion. The [first pair](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853375054) restored the performance history and skipped saving it. The [stock control](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853791984), [stock variant](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853799889), [extended control](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853838427) and [extended variant](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853845959) saved separate experimental cache entries for each runner.
+
+In the ten warm production runs at `1ea66b3`, the interval from starting the Python comparison to starting the artifact upload had a median of 0.13 s. Changing the comparison code alone would save little of the reporting delay.
+
+### Ubuntu package profile
+
+The [package profile](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853291717) and [follow-up](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853479066) timestamped APT output on fresh runners after restoring the same weekly snapshot. Each installed 150 new packages and upgraded eight. Across four ordinary installations the median was 22.85 s, including 15.19 s from the first unpack message to the first trigger. That interval includes configuration work. Output buffering limits the precision of the boundaries.
+
+The manual page index was already disabled. The interval after the `man-db` trigger included other work, such as notifications after installation. Excluding manuals, documentation and translations took 20.16 and 28.86 s. Disabling APT binary cache generation and clearing all post-invocation hooks together took 17.66 and 19.10 s. Clearing the entire list would also suppress any future runner hooks, so the full workflow trial kept them enabled.
+
+### Interleaved package comparison
+
+Keep the existing package installation. The trial compared the default with `Dir::Cache::pkgcache=` and `Dir::Cache::srcpkgcache=`, which suppress writing the two APT binary caches. These settings preserved the weekly package archive and the package list. Both variants used the same compiler and framework caches for each suite and mode.
+
+The [trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51853791984) used commit `9a4a587` and reversed dispatch order on alternating rounds. Each row gives the median of five warm first attempts on fresh runners, in seconds. The first round also ran the reporting comparison above. The standard report column ends when the ordinary reporting job finishes. The workflow column includes any remaining time for the second report and GitHub's final update.
+
+| Suite | APT binary caches | Verified | Through standard report | Workflow |
+| --- | --- | ---: | ---: | ---: |
+| Stock | Default | 61 | 81 | 82 |
+| Stock | Disabled | 69 | 83 | 84 |
+| Extended | Default | 96 | 113 | 113 |
+| Extended | Disabled | 96 | 114 | 114 |
+
+Across the 20 simulation jobs per strategy, median time from installation start through the package wait changed from 26.55 to 26.46 s. Neither suite improved its median workflow time. Both missed the targets of 80 s for stock and 105 s for extended.
+
+All 40 simulation jobs passed their smoke checks. Each mode passed 5 stock fixtures with 9 run checks or 197 extended fixtures with 272 run checks, with zero skips. Each strategy hit all 4,880 compiler calls. Replay hashes, phase inputs and per-fixture run counts agreed with the respective runs at `bec8acb`.
+
+Results include a [137-second stock run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51854066178) with binary caches disabled. Its debug checkout spent 68 s between starting `git checkout` and reporting the first file, before package installation began. Host variation and delays outside the measured change limit the conclusions from small timing differences.
 
 ### Installing packages on disposable runners
 
