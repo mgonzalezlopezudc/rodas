@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="810" viewBox="0 0 1140 810">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1140" height="810" fill="#ffffff"/>
+
+  <!-- Header Banner (2-line title so 25px fits comfortably) -->
+  <rect x="0" y="0" width="1140" height="104" fill="#182436"/>
+  <text x="20" y="34" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">FlexRay Communication Cycle: Hybrid Static TDMA +</text>
+  <text x="20" y="63" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Independent Dynamic Minislotting</text>
+  <text x="20" y="90" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#cbd5e1">Combining strict time-triggered predictability (Static) with flexible event-driven bandwidth (Dynamic) across redundant Channels A &amp; B</text>
+
+  <!-- Top Cycle Span Bar -->
+  <rect x="16" y="118" width="1108" height="38" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="570" y="143" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">One Communication Cycle (cycleCount = 0 .. gCycleCountMax, e.g. 5 ms = 5,000 macroticks)</text>
+
+  <!-- Segment Header Boxes (x=16..1124, total 1108: Static=464, gap=6, Dyn=387, gap=6, SW=96, gap=6, NIT=143) -->
+  <!-- 1. Static Segment Header: x=16, w=464 -->
+  <rect x="16" y="166" width="464" height="78" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="248" y="191" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">1. STATIC SEGMENT (TDMA)</text>
+  <text x="248" y="213" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">gNumberOfStaticSlots × gdStaticSlot</text>
+  <text x="248" y="233" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">Identical boundaries on Ch A &amp; B</text>
+
+  <!-- 2. Dynamic Segment Header: x=486, w=387 -->
+  <rect x="486" y="166" width="387" height="78" rx="9" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="679.5" y="191" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f766e">2. DYNAMIC SEGMENT (FTDMA)</text>
+  <text x="679.5" y="213" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">gNumberOfMinislots</text>
+  <text x="679.5" y="233" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">Independent slot counters on Ch A vs Ch B!</text>
+
+  <!-- 3. SW Header: x=879, w=96 -->
+  <rect x="879" y="166" width="96" height="78" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="927" y="191" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#6d28d9">3. SW</text>
+  <text x="927" y="213" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#334155">gdSymbol</text>
+  <text x="927" y="233" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#334155">Window</text>
+
+  <!-- 4. NIT Header: x=981, w=143 -->
+  <rect x="981" y="166" width="143" height="78" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="1052.5" y="191" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#b45309">4. NIT</text>
+  <text x="1052.5" y="213" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#334155">gdNIT · FTM Clock</text>
+  <text x="1052.5" y="233" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#334155">Offset Correction</text>
+
+  <!-- ==================== CHANNEL A LANE ==================== -->
+  <!-- Channel A Pill Tab -->
+  <rect x="16" y="258" width="212" height="30" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="122" y="279" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">Channel A · 10 Mbit/s</text>
+
+  <!-- Channel A Static Slots (4 x 113 + 3 x 4 = 464, y=294, h=136) -->
+  <!-- Slot 1: x=16, w=113 -->
+  <rect x="16" y="294" width="113" height="136" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="23" y1="298" x2="23" y2="426" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="76" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">Slot 1</text>
+  <text x="76" y="366" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">ECU 1 Key</text>
+  <text x="76" y="392" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">SYNC+START</text>
+
+  <!-- Slot 2: x=133, w=113 -->
+  <rect x="133" y="294" width="113" height="136" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="140" y1="298" x2="140" y2="426" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="193" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">Slot 2</text>
+  <text x="193" y="366" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">ECU 2 Key</text>
+  <text x="193" y="392" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">SYNC+START</text>
+
+  <!-- Slot 3: x=250, w=113 -->
+  <rect x="250" y="294" width="113" height="136" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="257" y1="298" x2="257" y2="426" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="310" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">Slot 3</text>
+  <text x="310" y="366" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">Brake Data</text>
+  <text x="310" y="392" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">(16 B fixed)</text>
+
+  <!-- Slot 4: x=367, w=113 -->
+  <rect x="367" y="294" width="113" height="136" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <line x1="374" y1="298" x2="374" y2="426" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="427" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#334155">Slot 4</text>
+  <text x="427" y="362" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">Null Frame</text>
+  <text x="427" y="386" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">(no new</text>
+  <text x="427" y="406" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">data)</text>
+
+  <!-- Channel A Dynamic Segment (x=486, w=387; 10 minislots: unit=36, gap=3) -->
+  <!-- Dyn Slot 65 (4 minislots): x=486, w=153 -->
+  <rect x="486" y="294" width="153" height="136" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="562.5" y="317" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">Dyn Slot 65</text>
+  <text x="562.5" y="336" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">(Occupied)</text>
+  <text x="562.5" y="359" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">Consumes 4</text>
+  <text x="562.5" y="377" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">minislots</text>
+  <text x="562.5" y="399" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">(variable payload</text>
+  <text x="562.5" y="417" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">+ idle)</text>
+
+  <!-- Minislot 66 (empty): x=642, w=36 -->
+  <rect x="642" y="294" width="36" height="136" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="660" y="368" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">66</text>
+
+  <!-- Slot 67 (3 minislots): x=681, w=114 -->
+  <rect x="681" y="294" width="114" height="136" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="738" y="354" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f766e">Slot 67</text>
+  <text x="738" y="381" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#0f766e">(3 minislots)</text>
+
+  <!-- Minislot 68 (empty): x=798, w=36 -->
+  <rect x="798" y="294" width="36" height="136" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="816" y="368" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">68</text>
+
+  <!-- Minislot 69 (empty): x=837, w=36 -->
+  <rect x="837" y="294" width="36" height="136" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="855" y="368" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">69</text>
+
+  <!-- Channel A SW: x=879, w=96 -->
+  <rect x="879" y="294" width="96" height="136" rx="8" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="927" y="358" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6d28d9">CAS /</text>
+  <text x="927" y="381" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6d28d9">MTS</text>
+
+  <!-- Channel A NIT: x=981, w=143 -->
+  <rect x="981" y="294" width="143" height="136" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="1052.5" y="345" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">FTM Calc +</text>
+  <text x="1052.5" y="368" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">Offset Shift</text>
+  <text x="1052.5" y="394" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">(odd cycles)</text>
+
+  <!-- ==================== CHANNEL B LANE ==================== -->
+  <!-- Channel B Pill Tab -->
+  <rect x="16" y="448" width="212" height="30" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="122" y="469" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">Channel B · 10 Mbit/s</text>
+
+  <!-- Channel B Static Slots (y=484, h=116) -->
+  <!-- Slot 1: x=16, w=113 -->
+  <rect x="16" y="484" width="113" height="116" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="23" y1="488" x2="23" y2="596" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="76" y="514" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">Slot 1</text>
+  <text x="76" y="547" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">ECU 1 Key</text>
+  <text x="76" y="571" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">SYNC+START</text>
+
+  <!-- Slot 2: x=133, w=113 -->
+  <rect x="133" y="484" width="113" height="116" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="140" y1="488" x2="140" y2="596" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="193" y="514" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">Slot 2</text>
+  <text x="193" y="547" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">ECU 2 Key</text>
+  <text x="193" y="571" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">SYNC+START</text>
+
+  <!-- Slot 3: x=250, w=113 -->
+  <rect x="250" y="484" width="113" height="116" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="257" y1="488" x2="257" y2="596" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="310" y="514" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">Slot 3</text>
+  <text x="310" y="547" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">Brake Copy</text>
+  <text x="310" y="571" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">(Redundant!)</text>
+
+  <!-- Slot 4: x=367, w=113 -->
+  <rect x="367" y="484" width="113" height="116" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="374" y1="488" x2="374" y2="596" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="427" y="514" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#b45309">Slot 4</text>
+  <text x="427" y="547" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">ECU 3 Only</text>
+  <text x="427" y="571" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">(Ch B Data)</text>
+
+  <!-- Channel B Dynamic Segment (1 + 3 + 6 = 10 minislots) -->
+  <!-- Minislot 65 (empty): x=486, w=36 -->
+  <rect x="486" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="504" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">65</text>
+
+  <!-- Dyn Slot 66 (3 minislots): x=525, w=114 -->
+  <rect x="525" y="484" width="114" height="116" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="582" y="519" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">Dyn Slot 66</text>
+  <text x="582" y="549" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">Starts early!</text>
+  <text x="582" y="573" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">(3 minislots)</text>
+
+  <!-- Minislots 67..72 (6 empty slots of w=36, gap=3) -->
+  <rect x="642" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="660" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">67</text>
+
+  <rect x="681" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="699" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">68</text>
+
+  <rect x="720" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="738" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">69</text>
+
+  <rect x="759" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="777" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">70</text>
+
+  <rect x="798" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="816" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">71</text>
+
+  <rect x="837" y="484" width="36" height="116" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="855" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#64748b">72</text>
+
+  <!-- Channel B SW: x=879, w=96 -->
+  <rect x="879" y="484" width="96" height="116" rx="8" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="927" y="538" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6d28d9">CAS /</text>
+  <text x="927" y="561" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6d28d9">MTS</text>
+
+  <!-- Channel B NIT: x=981, w=143 -->
+  <rect x="981" y="484" width="143" height="116" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="1052.5" y="525" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">FTM Calc +</text>
+  <text x="1052.5" y="548" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">Offset Shift</text>
+  <text x="1052.5" y="574" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">(odd cycles)</text>
+
+  <!-- ==================== KEY ARCHITECTURAL INSIGHTS ==================== -->
+  <rect x="16" y="618" width="1108" height="176" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="34" y="647" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">Key Architectural Insights:</text>
+  <text x="34" y="675" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#1e293b">
+    <tspan x="34" dy="0">• <tspan font-weight="bold" fill="#1d4ed8">Static Segment:</tspan> Every ECU knows its exact microsecond slot boundary in advance → zero arbitration jitter, ideal for</tspan>
+    <tspan x="46" dy="20">safety-critical steering/braking.</tspan>
+    <tspan x="34" dy="25">• <tspan font-weight="bold" fill="#0f766e">Dynamic Segment:</tspan> Lower slot IDs get priority. An empty slot costs just 1 short minislot (~few µs), so unused bandwidth</tspan>
+    <tspan x="46" dy="20">isn't wasted; Ch A &amp; B advance independently.</tspan>
+    <tspan x="34" dy="25">• <tspan font-weight="bold" fill="#b45309">NIT (Network Idle Time):</tspan> Quiet guard band where each node applies its Fault-Tolerant Midpoint (FTM) clock offset</tspan>
+    <tspan x="46" dy="20">correction before Cycle N+1 begins.</tspan>
+  </text>
+</svg>

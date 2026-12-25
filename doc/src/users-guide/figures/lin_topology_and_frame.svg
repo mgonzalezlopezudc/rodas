@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="998" viewBox="0 0 1140 998">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1140" height="998" fill="#ffffff"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23.5" font-weight="bold" fill="#ffffff">LIN 2.2A: Single-Wire Body Cluster, Frame Format &amp; Schedule Collision Resolution</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Low-cost 19.2 kbps master-slave sub-bus eliminating quartz oscillators in slave ECUs via Sync-byte auto-baud</text>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION A: Single-Wire LIN Cluster Topology (3x2 around shared trunk)  -->
+  <!-- ====================================================================== -->
+  <rect x="16" y="94" width="1108" height="314" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+
+  <!-- Section A Pill -->
+  <rect x="28" y="106" width="386" height="34" rx="17" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="46" y="129" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#7c3aed">A. Single-Wire LIN Cluster Topology</text>
+
+  <!-- Row 1 Cards (y=152, h=82, w=346, gaps=21 -> x=28, 395, 762) -->
+  <!-- Card 1: Master (LinBus) -->
+  <rect x="28" y="152" width="346" height="82" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+  <image x="42" y="167" width="78" height="52" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/controller_vl.png"/>
+  <text x="132" y="187" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Master (LinBus)</text>
+  <text x="132" y="213" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">Owns schedule &amp; headers</text>
+
+  <!-- Card 2: Left Door (LinNode) -->
+  <rect x="395" y="152" width="346" height="82" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <image x="415" y="160" width="64" height="65" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/door_vl.png"/>
+  <text x="492" y="187" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Left Door (LinNode)</text>
+  <text x="492" y="213" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">ID 0x12 · 2 B · Ev 0x20</text>
+
+  <!-- Card 3: Right Door (LinNode) -->
+  <rect x="762" y="152" width="346" height="82" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <image x="782" y="160" width="64" height="65" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/door_vl.png"/>
+  <text x="859" y="187" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Right Door (LinNode)</text>
+  <text x="859" y="213" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">ID 0x13 · 2 B · Ev 0x20</text>
+
+  <!-- Shared Single-Wire LIN Bus Trunk (y=273) & 6 Vertical Taps -->
+  <g stroke="#7c3aed" stroke-width="3">
+    <!-- Top taps -->
+    <line x1="201" y1="234" x2="201" y2="256"/>
+    <line x1="568" y1="234" x2="568" y2="256"/>
+    <line x1="935" y1="234" x2="935" y2="256"/>
+    <!-- Bottom taps -->
+    <line x1="201" y1="290" x2="201" y2="312"/>
+    <line x1="568" y1="290" x2="568" y2="312"/>
+    <line x1="935" y1="290" x2="935" y2="312"/>
+  </g>
+  <rect x="28" y="256" width="1080" height="34" rx="17" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="568" y="279" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#6b21a8">Single-Wire LIN Bus (12 V battery level, max 20 kbps, 19.2 kbps nominal) — Master sends Headers, Slaves supply Responses</text>
+
+  <!-- Row 2 Cards (y=312, h=82) -->
+  <!-- Card 4: Mirror (LinNode) -->
+  <rect x="28" y="312" width="346" height="82" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+  <image x="42" y="328" width="78" height="51" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/mirror_vl.png"/>
+  <text x="132" y="347" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Mirror (LinNode)</text>
+  <text x="132" y="373" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">ID 0x23 · 4 B · Uncond.</text>
+
+  <!-- Card 5: Lamp (LinNode) -->
+  <rect x="395" y="312" width="346" height="82" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <image x="410" y="328" width="78" height="49" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/lamp_vl.png"/>
+  <text x="500" y="347" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Lamp (LinNode)</text>
+  <text x="500" y="373" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">ID 0x15 · Uncond.</text>
+
+  <!-- Card 6: Monitor -->
+  <rect x="762" y="312" width="346" height="82" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <image x="782" y="321" width="64" height="63" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/monitor_vl.png"/>
+  <text x="860" y="347" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Monitor</text>
+  <text x="860" y="373" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">frameId = -1 (all)</text>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION B: Wire-Level LIN Frame Structure (34 + 10(n+1) bits)          -->
+  <!-- ====================================================================== -->
+  <rect x="16" y="422" width="1108" height="236" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+
+  <!-- Section B Pill -->
+  <rect x="28" y="434" width="586" height="34" rx="17" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="46" y="457" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">B. Wire-Level LIN Frame Structure (34 + 10(n+1) bits)</text>
+
+  <!-- Header & Response Group Banners -->
+  <!-- Header Banner: x=26, w=466 (covers Sync Break + Sync Byte + PID) -->
+  <rect x="26" y="478" width="466" height="44" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="259" y="497" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#7c3aed">HEADER — Transmitted by Master</text>
+  <text x="259" y="516" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#6b21a8">(34 nominal bits)</text>
+
+  <!-- Response Banner: x=500, w=614 (covers Resp. Space + Data Bytes + Checksum) -->
+  <rect x="500" y="478" width="614" height="44" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="807" y="497" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#15803d">RESPONSE — Transmitted by Selected Slave (or Master for Sporadic)</text>
+  <text x="807" y="516" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#166534">10 × (n + 1) bits</text>
+
+  <!-- 6 Frame Field Boxes (y=530, h=76) -->
+  <g font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" text-anchor="middle">
+    <!-- 1. Sync Break (x=26, w=134) -->
+    <rect x="26" y="530" width="134" height="76" rx="9" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="93" y="562" font-size="15.5" font-weight="bold" fill="#0f172a">Sync Break</text>
+    <text x="93" y="586" font-size="14.5" font-weight="bold" fill="#6b21a8">≥ 13 dom. bits</text>
+    <text x="93" y="625" font-size="14.5" fill="#475569">Frame start</text>
+    <text x="93" y="644" font-size="14.5" fill="#475569">(14 bits w/ delim.)</text>
+
+    <!-- 2. Sync Byte (x=164, w=154) -->
+    <rect x="164" y="530" width="154" height="76" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="241" y="562" font-size="15.5" font-weight="bold" fill="#0f172a">Sync Byte</text>
+    <text x="241" y="586" font-size="14.5" font-weight="bold" fill="#1d4ed8">0x55 (01010101)</text>
+    <text x="241" y="625" font-size="14.5" fill="#475569">10 bits (UART)</text>
+    <text x="241" y="644" font-size="14.5" fill="#475569">Slave clock sync</text>
+
+    <!-- 3. Protected ID (x=322, w=170) -->
+    <rect x="322" y="530" width="170" height="76" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="407" y="562" font-size="15" font-weight="bold" fill="#0f172a">Protected ID (PID)</text>
+    <text x="407" y="586" font-size="14.5" font-weight="bold" fill="#b45309">ID[0..5] + P0, P1</text>
+    <text x="407" y="625" font-size="14.5" fill="#475569">10 bits (UART)</text>
+    <text x="407" y="644" font-size="14.5" fill="#475569">0..59 signal, 60 sleep</text>
+
+    <!-- 4. Resp. Space (x=500, w=114) -->
+    <rect x="500" y="530" width="114" height="76" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="557" y="562" font-size="15.5" font-weight="bold" fill="#0f172a">Resp.</text>
+    <text x="557" y="586" font-size="15.5" font-weight="bold" fill="#0f172a">Space</text>
+    <text x="557" y="625" font-size="14.5" fill="#475569">responseDelay</text>
+    <text x="557" y="644" font-size="14.5" fill="#475569">(optional)</text>
+
+    <!-- 5. Data Bytes (x=618, w=314) -->
+    <rect x="618" y="530" width="314" height="76" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="775" y="562" font-size="15.5" font-weight="bold" fill="#0f172a">Data Bytes (1 to 8 UART bytes)</text>
+    <text x="775" y="586" font-size="14.5" font-weight="bold" fill="#15803d">10 bits each = Start + 8 Data + Stop</text>
+    <text x="775" y="625" font-size="14.5" fill="#475569">Carried in slot; Event-triggered frames</text>
+    <text x="775" y="644" font-size="14.5" fill="#475569">put own PID in Byte 0</text>
+
+    <!-- 6. Checksum (x=936, w=178) -->
+    <rect x="936" y="530" width="178" height="76" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <text x="1025" y="562" font-size="15" font-weight="bold" fill="#0f172a">Checksum (10 bits)</text>
+    <text x="1025" y="586" font-size="14.5" font-weight="bold" fill="#0f766e">Inverted 8-bit sum</text>
+    <text x="1025" y="625" font-size="14.5" fill="#475569">Enhanced: PID + Data</text>
+    <text x="1025" y="644" font-size="14.5" fill="#475569">Classic: Data only</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION C: Schedule Execution & Event-Triggered Collision Recovery     -->
+  <!-- ====================================================================== -->
+  <rect x="16" y="672" width="1108" height="310" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+
+  <!-- Section C Pill -->
+  <rect x="28" y="684" width="642" height="34" rx="17" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="46" y="707" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f766e">C. Schedule Execution &amp; Event-Triggered Collision Recovery</text>
+
+  <!-- Row 1 of Schedule: Collision + 2 Collision Resolution Slots (y=728, h=66) -->
+  <g font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" text-anchor="middle">
+    <!-- Slot 1: 0 ms: Event 0x20 -->
+    <rect x="28" y="728" width="346" height="66" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="201" y="754" font-size="16.5" font-weight="bold" fill="#b91c1c">0 ms: Event 0x20</text>
+    <text x="201" y="779" font-size="15.5" fill="#1e293b"><tspan font-weight="bold" fill="#dc2626">COLLISION!</tspan> Both doors updated</text>
+
+    <!-- Slot 2: 6 ms: Resolve 0x12 -->
+    <rect x="395" y="728" width="346" height="66" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="568" y="754" font-size="16.5" font-weight="bold" fill="#15803d">6 ms: Resolve 0x12</text>
+    <text x="568" y="779" font-size="15.5" fill="#1e293b">Poll Left Door → 2 B OK</text>
+
+    <!-- Slot 3: 11 ms: Resolve 0x13 -->
+    <rect x="762" y="728" width="346" height="66" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="935" y="754" font-size="16.5" font-weight="bold" fill="#15803d">11 ms: Resolve 0x13</text>
+    <text x="935" y="779" font-size="15.5" fill="#1e293b">Poll Right Door → 2 B OK</text>
+  </g>
+
+  <!-- Red Bracket under Collision Resolution Slots 2 & 3 -->
+  <path d="M 395 802 L 395 812 L 1108 812 L 1108 802" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <text x="746" y="833" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#dc2626">Collision Resolution Table inserted automatically (+12 ms), then resumes Normal Table</text>
+
+  <!-- Row 2 of Schedule: Resumed Normal Table through Sleep (y=848, h=74, 4 boxes w=260, gap=14 -> x=28, 302, 576, 850 -> ends 1110) -->
+  <g font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" text-anchor="middle">
+    <!-- Slot 4: 18 ms: Sporadic -->
+    <rect x="28" y="848" width="260" height="74" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="158" y="872" font-size="16" font-weight="bold" fill="#1d4ed8">18 ms: Sporadic</text>
+    <text x="158" y="894" font-size="15" fill="#1e293b">Master sends</text>
+    <text x="158" y="913" font-size="15" fill="#1e293b">pending update</text>
+
+    <!-- Slot 5: 24 ms: Uncond. 0x15 -->
+    <rect x="302" y="848" width="260" height="74" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="432" y="872" font-size="16" font-weight="bold" fill="#b45309">24 ms: Uncond. 0x15</text>
+    <text x="432" y="894" font-size="15" fill="#1e293b">Poll Lamp</text>
+    <text x="432" y="913" font-size="15" fill="#1e293b">→ OK</text>
+
+    <!-- Slot 6: 32 ms: Event 0x20 -->
+    <rect x="576" y="848" width="260" height="74" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    <text x="706" y="872" font-size="16" font-weight="bold" fill="#1e293b">32 ms: Event 0x20</text>
+    <text x="706" y="894" font-size="15" fill="#1e293b">No updates</text>
+    <text x="706" y="913" font-size="15" fill="#1e293b">(valid silence)</text>
+
+    <!-- Slot 7: 72 ms: Sleep -->
+    <rect x="850" y="848" width="260" height="74" rx="9" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="980" y="872" font-size="16" font-weight="bold" fill="#7c3aed">72 ms: Sleep</text>
+    <text x="980" y="894" font-size="15" fill="#1e293b">ID 60 → Sleep</text>
+    <text x="980" y="913" font-size="15" fill="#1e293b">until wake pulse</text>
+  </g>
+
+  <!-- Bottom Timeline Axis + Sleep/Wake Footnote -->
+  <line x1="28" y1="938" x2="1018" y2="938" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <g stroke="#334155" stroke-width="2">
+    <line x1="28" y1="932" x2="28" y2="944"/>
+    <line x1="302" y1="932" x2="302" y2="944"/>
+    <line x1="576" y1="932" x2="576" y2="944"/>
+    <line x1="850" y1="932" x2="850" y2="944"/>
+  </g>
+  <text x="1028" y="943" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#334155">Time (ms)</text>
+
+  <text x="570" y="968" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">Inactivity &gt; 4–10 s also puts cluster to sleep; any node wakes the bus with a ≥ 250 µs dominant pulse</text>
+</svg>

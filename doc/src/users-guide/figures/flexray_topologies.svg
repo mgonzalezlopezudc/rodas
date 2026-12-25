@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="966" viewBox="0 0 1140 966">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1140" height="966" fill="#ffffff"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">FlexRay Physical Topologies: Passive Bus vs. Dual-Channel Active Star</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Trading wiring simplicity against signal regeneration, fault isolation (babbling-idiot containment), and channel redundancy</text>
+
+  <!-- ==================== PANEL A: PASSIVE BUS TOPOLOGY ==================== -->
+  <rect x="16" y="94" width="1108" height="354" rx="12" fill="#f8fafc" stroke="#3b82f6" stroke-width="2.0" filter="url(#shadow)"/>
+  <rect x="34" y="108" width="388" height="34" rx="17" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="228" y="131" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">A. Passive Bus Topology (Channel A)</text>
+
+  <!-- 3 ECU Cards across full width: x=34 (w=328), x=406 (w=328), x=778 (w=328); centers: 198, 570, 942 -->
+  <!-- FlexRayNode 1 -->
+  <rect x="34" y="156" width="328" height="92" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <image x="52" y="175" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="144" y="196" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">FlexRayNode 1</text>
+  <text x="144" y="222" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Coldstart Sync</text>
+
+  <!-- FlexRayNode 2 -->
+  <rect x="406" y="156" width="328" height="92" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <image x="424" y="175" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="516" y="196" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">FlexRayNode 2</text>
+  <text x="516" y="222" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Coldstart Sync</text>
+
+  <!-- FlexRayNode 3 -->
+  <rect x="778" y="156" width="328" height="92" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+  <image x="796" y="175" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="888" y="196" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">FlexRayNode 3</text>
+  <text x="888" y="222" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Integrator ECU</text>
+
+  <!-- Passive Bus Trunk + Stubs + WireJunctions -->
+  <line x1="116" y1="296" x2="1024" y2="296" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <line x1="198" y1="248" x2="198" y2="296" stroke="#2563eb" stroke-width="3"/>
+  <line x1="570" y1="248" x2="570" y2="296" stroke="#2563eb" stroke-width="3"/>
+  <line x1="942" y1="248" x2="942" y2="296" stroke="#2563eb" stroke-width="3"/>
+  <text x="384" y="284" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">FlexRayWire (10 Mbps)</text>
+
+  <!-- 3 Orange Diamond WireJunctions -->
+  <polygon points="198,282 212,296 198,310 184,296" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="570,282 584,296 570,310 556,296" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="942,282 956,296 942,310 928,296" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+
+  <text x="198" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">WireJunction (tap[0])</text>
+  <text x="570" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">WireJunction (tap[1])</text>
+  <text x="942" y="330" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">WireJunction (tap[2])</text>
+
+  <!-- Characteristics Box -->
+  <rect x="34" y="344" width="1072" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="370" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">Characteristics:</text>
+  <text x="52" y="395" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">
+    <tspan x="52" dy="0">• Cheapest wiring — shared passive trunk + stubs</tspan>
+    <tspan x="560" dy="0">• Limited cable length due to reflections</tspan>
+    <tspan x="52" dy="25">• Single short-circuit or stuck transmitter affects entire bus</tspan>
+  </text>
+
+  <!-- ==================== PANEL B: DUAL-CHANNEL ACTIVE STAR ==================== -->
+  <rect x="16" y="462" width="1108" height="490" rx="12" fill="#f8fafc" stroke="#22c55e" stroke-width="2.0" filter="url(#shadow)"/>
+  <rect x="34" y="476" width="614" height="34" rx="17" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="341" y="499" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#15803d">B. Dual-Channel Active Star (Fault-Tolerant Redundancy)</text>
+
+  <!-- Top 3 Node Cards: x=34 (w=328), x=406 (w=328), x=778 (w=328); centers: 198, 570, 942 -->
+  <!-- Central Gateway -->
+  <rect x="34" y="524" width="328" height="92" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <image x="58" y="535" width="60" height="69" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/gateway_vl.png"/>
+  <text x="134" y="564" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">Central Gateway</text>
+  <text x="134" y="590" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Ch A + Ch B</text>
+
+  <!-- Brake Actuator -->
+  <rect x="406" y="524" width="328" height="92" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <image x="422" y="543" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="514" y="564" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">Brake Actuator</text>
+  <text x="514" y="590" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Ch A + Ch B (Redundant)</text>
+
+  <!-- Sensor Node -->
+  <rect x="778" y="524" width="328" height="92" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+  <image x="796" y="543" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="888" y="564" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">Sensor Node</text>
+  <text x="888" y="590" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Ch A Only</text>
+
+  <!-- Point-to-Point Star Connections (y=616 down to y=734) -->
+  <!-- Central Gateway (170,616) -> Star A (250,734) [Ch A green] -->
+  <line x1="170" y1="616" x2="250" y2="734" stroke="#16a34a" stroke-width="3.2"/>
+  <!-- Central Gateway (218,616) -> Star B (748,734) [Ch B purple] -->
+  <line x1="218" y1="616" x2="748" y2="734" stroke="#8b5cf6" stroke-width="3.2"/>
+  <!-- Sensor Node (942,616) -> Star A (460,734) [Ch A green] -->
+  <line x1="942" y1="616" x2="460" y2="734" stroke="#16a34a" stroke-width="3.2"/>
+  <!-- Brake Actuator (624,616) -> Star B (866,734) [Ch B purple] -->
+  <line x1="624" y1="616" x2="866" y2="734" stroke="#8b5cf6" stroke-width="3.2"/>
+  <!-- Brake Actuator (524,616) -> Star A (340,734) [ISOLATED BRANCH red dashed] -->
+  <line x1="524" y1="616" x2="340" y2="734" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="9,6"/>
+
+  <!-- Isolated Branch Badge + Red X Icon sitting cleanly above purple line -->
+  <circle cx="477" cy="646" r="13" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 472 641 L 482 651 M 482 641 L 472 651" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="496" y="630" width="160" height="32" rx="16" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="576" y="652" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b91c1c">Isolated branch</text>
+
+  <!-- Active Star Boxes -->
+  <!-- FlexRayActiveStar (Ch A) -->
+  <rect x="106" y="734" width="416" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="314" y="765" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#15803d">FlexRayActiveStar (Ch A)</text>
+  <text x="314" y="793" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">setupWindow=500ns · delay=100ns</text>
+
+  <!-- FlexRayActiveStar (Ch B) -->
+  <rect x="618" y="734" width="416" height="76" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="826" y="765" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#6d28d9">FlexRayActiveStar (Ch B)</text>
+  <text x="826" y="793" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Independent redundant star</text>
+
+  <!-- Why Active Stars Matter Box -->
+  <rect x="34" y="826" width="1072" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="852" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">Why Active Stars Matter for Safety (ASIL-D):</text>
+  <text x="52" y="877" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">
+    <tspan x="52" dy="0">• Regenerates signals for longer point-to-point branches with clean impedance</tspan>
+    <tspan x="52" dy="24">• Runtime branch isolation (&lt;set-branch-state&gt;) quarantines a shorted or babbling node</tspan>
+    <tspan x="52" dy="24">• If Ch A fails on Brake Actuator, Channel B delivers the exact same static slot with zero loss!</tspan>
+  </text>
+</svg>

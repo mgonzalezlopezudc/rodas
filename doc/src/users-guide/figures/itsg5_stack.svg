@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1076" viewBox="0 0 1140 1076">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+  </defs>
+
+  <!-- Canvas & Header -->
+  <rect x="0" y="0" width="1140" height="1076" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="100" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">ETSI ITS-G5 Stack &amp; Three-Layer Decentralized Congestion Control (DCC)</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">How an On-Board Unit (OBU) or Roadside Unit (RSU) exchanges CAM, DENM, MAPEM, and SPATEM</text>
+  <text x="20" y="86" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">over 5.9 GHz OCB without overloading the wireless channel</text>
+
+  <!-- Top Section: Full-Width ItsStation Stack -->
+  <rect x="16" y="114" width="1108" height="662" rx="14" fill="#ffffff" stroke="#475569" stroke-width="2" stroke-dasharray="8,5" filter="url(#shadow)"/>
+
+  <!-- ItsStation Header Row -->
+  <image x="34" y="130" width="88" height="51" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <image x="132" y="124" width="42" height="60" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/roadside_vl.png"/>
+  <text x="192" y="152" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">ItsStation (OBU: roadsideUnit=false | RSU: roadsideUnit=true)</text>
+  <text x="192" y="177" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Complete unsigned ETSI ITS-G5 Release 2 stack on 5.900 GHz (10 MHz OCB)</text>
+
+  <!-- Facilities Layer (2x2 Grid) -->
+  <rect x="34" y="196" width="796" height="178" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="52" y="224" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#15803d">Facilities Layer (ASN.1 UPER Encoded Services)</text>
+
+  <!-- Facilities Row 1 -->
+  <rect x="50" y="236" width="374" height="58" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="237" y="261" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">CamService</text>
+  <text x="237" y="283" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Port 2001 (SHB) · 1–10 Hz kinematic</text>
+
+  <rect x="440" y="236" width="374" height="58" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="627" y="261" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">DenmService</text>
+  <text x="627" y="283" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Port 2002 (GBC) · Hazard alerts</text>
+
+  <!-- Facilities Row 2 -->
+  <rect x="50" y="304" width="374" height="58" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="237" y="329" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">MapemService</text>
+  <text x="237" y="351" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Port 2003 (SHB) · Lane geometry</text>
+
+  <rect x="440" y="304" width="374" height="58" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="627" y="329" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">SpatemService</text>
+  <text x="627" y="351" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Port 2004 (SHB) · Signal timing</text>
+
+  <!-- ItsPosition (Right Side of Upper Stack) -->
+  <rect x="866" y="196" width="240" height="352" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="986" y="234" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0f172a">ItsPosition</text>
+  <text x="986" y="272" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#334155">Provides on demand:</text>
+  <text x="892" y="308" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• WGS84 Lat / Lon</text>
+  <text x="892" y="340" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• Speed &amp; Heading</text>
+  <text x="892" y="372" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• ITS Timestamp</text>
+  <line x1="890" y1="408" x2="1082" y2="408" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="986" y="446" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569">Backed by INET or</text>
+  <text x="986" y="474" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1e293b">SumoMobility</text>
+
+  <!-- Dashed Arrows from ItsPosition -> Facilities & GeoNetworking -->
+  <line x1="866" y1="286" x2="834" y2="286" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-slate)"/>
+  <line x1="866" y1="506" x2="834" y2="506" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-slate)"/>
+
+  <!-- BTP Layer -->
+  <line x1="432" y1="376" x2="432" y2="396" stroke="#334155" stroke-width="2.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="34" y="398" width="796" height="44" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <text x="432" y="426" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" fill="#0f766e"><tspan font-weight="bold">Basic Transport Protocol (Btp)</tspan> — Lightweight 4-byte BTP-A / BTP-B Port Multiplexing</text>
+
+  <!-- GeoNetworking Layer -->
+  <line x1="432" y1="444" x2="432" y2="462" stroke="#334155" stroke-width="2.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="34" y="464" width="796" height="84" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <text x="432" y="491" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#b45309">GeoNetworking (EtherType 0x8947)</text>
+  <text x="432" y="516" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">64-bit GN Address · Location Table &amp; Beacons · Single-Hop Broadcast (SHB)</text>
+  <text x="432" y="538" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Greedy &amp; In-Area GeoBroadcast (GBC) · 2-Hop Global CBR</text>
+
+  <!-- Vertical Arrow GeoNetworking <-> ItsG5Interface -->
+  <line x1="192" y1="550" x2="192" y2="574" stroke="#2563eb" stroke-width="2.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+
+  <!-- ItsG5Interface Box (Full Inner Width) -->
+  <rect x="34" y="576" width="1072" height="184" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="570" y="602" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">ItsG5Interface (5.9 GHz, 10 MHz OCB — No Scanning or Association)</text>
+
+  <!-- Top Sub-Row: LLC <-> MAC <-> Radio -->
+  <rect x="50" y="614" width="284" height="54" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="192" y="637" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">LLC Framing</text>
+  <text x="192" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">P1: LLC/SNAP | P2: EPD / SNAP</text>
+
+  <line x1="336" y1="641" x2="364" y2="641" stroke="#2563eb" stroke-width="2.4" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+
+  <rect x="366" y="614" width="388" height="54" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="560" y="637" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">MAC + Ieee80211MgmtOcb (EDCA)</text>
+  <text x="560" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">P1: 802.11p (6 Mbps) | P2: 802.11bd NGV</text>
+
+  <line x1="756" y1="641" x2="784" y2="641" stroke="#2563eb" stroke-width="2.4" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+
+  <rect x="786" y="614" width="304" height="54" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="938" y="637" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Ieee80211ScalarRadio</text>
+  <text x="938" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">band5_9GHz · ch 0..6 (def. 4)</text>
+
+  <!-- Bottom Sub-Row inside ItsG5Interface: ItsG5Dcc <- CBR Observer -->
+  <rect x="50" y="692" width="420" height="54" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="260" y="715" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#b91c1c">ItsG5Dcc (Admission Gate)</text>
+  <text x="260" y="736" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">4 ms max tx · 30 ms/s budget · EN 303 797 t_off</text>
+
+  <!-- Red admission gate arrow ItsG5Dcc -> MAC -->
+  <line x1="418" y1="692" x2="418" y2="671" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+
+  <!-- Orange arrow CBR Observer -> ItsG5Dcc -->
+  <line x1="504" y1="719" x2="473" y2="719" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+
+  <rect x="506" y="692" width="452" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="732" y="715" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#b45309">CBR Observer (Channel Busy Ratio)</text>
+  <text x="732" y="736" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">P1: LocalBusyRatio (&gt; −85 dBm) | P2: REM (100 ms)</text>
+
+  <!-- Direct Vertical Teal Arrow: Ieee80211ScalarRadio <-> Shared 5.9 GHz Wireless Medium -->
+  <line x1="1024" y1="671" x2="1024" y2="802" stroke="#0d9488" stroke-width="3.4" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+
+  <!-- ==================== BOTTOM ROW ==================== -->
+  <!-- Bottom Left: Closed-Loop 3-Layer Congestion Control (2x2 Grid) -->
+  <rect x="16" y="806" width="694" height="254" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="158" y="818" width="410" height="34" rx="17" fill="#dc2626"/>
+  <text x="363" y="841" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#ffffff">Closed-Loop 3-Layer Congestion Control</text>
+
+  <!-- Layer 1 -->
+  <rect x="30" y="864" width="326" height="86" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="42" y="889" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">Layer 1: Local CBR Sense</text>
+  <text x="42" y="914" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">Access layer measures fraction of</text>
+  <text x="42" y="935" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">each 100 ms window channel is busy.</text>
+
+  <!-- Layer 2 -->
+  <rect x="370" y="864" width="326" height="86" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="382" y="889" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">Layer 2: 2-Hop Global CBR</text>
+  <text x="382" y="914" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">GeoNetworking piggybacks CBR in SHB</text>
+  <text x="382" y="935" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">headers so hidden stations share load.</text>
+
+  <!-- Layer 3a -->
+  <rect x="30" y="962" width="326" height="86" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="42" y="987" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b91c1c">Layer 3a: Access Gate (ItsG5Dcc)</text>
+  <text x="42" y="1012" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">Enforces off-time t_off (25 ms → 1 s)</text>
+  <text x="42" y="1033" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">and rolling 30 ms/s airtime budget.</text>
+
+  <!-- Layer 3b -->
+  <rect x="370" y="962" width="326" height="86" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="382" y="987" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">Layer 3b: Facilities CAM Feedback</text>
+  <text x="382" y="1012" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">CamService stretches its generation</text>
+  <text x="382" y="1033" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">interval smoothly from 100 ms to 1 s.</text>
+
+  <!-- Bottom Right: Shared 5.9 GHz Wireless Medium -->
+  <rect x="726" y="806" width="398" height="254" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <text x="925" y="842" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f766e">Shared 5.9 GHz Wireless Medium</text>
+  <text x="925" y="870" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">Ieee80211ScalarRadioMedium</text>
+
+  <!-- Medium Nodes -->
+  <image x="742" y="918" width="96" height="56" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <line x1="843" y1="946" x2="873" y2="946" stroke="#0d9488" stroke-width="3" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <image x="877" y="918" width="96" height="56" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <line x1="978" y1="946" x2="1040" y2="946" stroke="#0d9488" stroke-width="3" stroke-dasharray="7,4" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <image x="1046" y="902" width="56" height="80" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/roadside_vl.png"/>
+
+  <text x="925" y="1036" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f766e">10 MHz channel · 1.6 µs OFDM guard interval</text>
+</svg>

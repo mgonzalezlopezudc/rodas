@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="824" viewBox="0 0 1140 824">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/></marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1140" height="824" fill="#ffffff"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Ethernet 10BASE-T1S: Single-Pair Multidrop Topology &amp; PLCA Cycle</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#cbd5e1">Deterministic 10 Mbit/s Ethernet over one unshielded twisted pair — eliminating CSMA/CD collisions via Physical Layer Collision Avoidance</text>
+
+  <!-- ==================== SECTION A: MULTIDROP TOPOLOGY ==================== -->
+  <rect x="16" y="94" width="1108" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="34" y="108" width="694" height="34" rx="17" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="381" y="131" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">A. Multidrop Single-Pair Topology &amp; EthernetPlcaInterface Stack</text>
+
+  <!-- Node 0 — PLCA Coordinator (Left Box: x=34, y=156, w=438, h=298) -->
+  <rect x="34" y="156" width="438" height="298" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.2" filter="url(#shadow)"/>
+  <image x="50" y="172" width="60" height="69" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/gateway_vl.png"/>
+  <text x="120" y="199" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#1d4ed8">Node 0 — PLCA Coordinator</text>
+  <text x="120" y="226" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#475569">EthernetPlcaHost (localNodeId = 0)</text>
+
+  <!-- 3 Sublayer Stack Boxes inside Node 0 -->
+  <!-- CsmaMac: x=46, w=120 -->
+  <rect x="46" y="256" width="120" height="68" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="106" y="285" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Ethernet</text>
+  <text x="106" y="308" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">CsmaMac</text>
+
+  <!-- Bi-directional arrow 1 -->
+  <line x1="168" y1="290" x2="184" y2="290" stroke="#1e293b" stroke-width="2.2" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+
+  <!-- EthernetPlca (RS Sublayer): x=186, w=134 -->
+  <rect x="186" y="256" width="134" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2.0"/>
+  <text x="253" y="285" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">EthernetPlca</text>
+  <text x="253" y="308" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#b45309">(RS Sublayer)</text>
+
+  <!-- Bi-directional arrow 2 -->
+  <line x1="322" y1="290" x2="338" y2="290" stroke="#1e293b" stroke-width="2.2" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+
+  <!-- CsmaPhy: x=340, w=120 -->
+  <rect x="340" y="256" width="120" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="400" y="285" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Ethernet</text>
+  <text x="400" y="308" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">CsmaPhy</text>
+
+  <!-- Node 0 Coordinator Description -->
+  <text x="253" y="358" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Sends periodic BEACON to start every cycle</text>
+  <text x="253" y="382" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">Tracks nodeCount (e.g. 4 nodes: ID 0..3)</text>
+  <text x="253" y="428" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#1d4ed8">EthernetPlcaInterface</text>
+
+  <!-- Nodes 1, 2, 3 along the top right (x=502..1084: 3 x 186 + 2 x 12 = 582; centers: 595, 793, 991) -->
+  <!-- Node 1 (Sensor) -->
+  <rect x="502" y="156" width="186" height="168" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="556" y="170" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="595" y="250" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">Node 1 (Sensor)</text>
+  <text x="595" y="278" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">EthernetPlcaHost</text>
+  <text x="595" y="302" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">localNodeId = 1</text>
+
+  <!-- Node 2 (Actuator) -->
+  <rect x="700" y="156" width="186" height="168" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="754" y="170" width="78" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="793" y="250" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">Node 2 (Actuator)</text>
+  <text x="793" y="278" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">EthernetPlcaHost</text>
+  <text x="793" y="302" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">localNodeId = 2</text>
+
+  <!-- Node 3 (Zone I/O) -->
+  <rect x="898" y="156" width="186" height="168" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="949" y="170" width="84" height="56" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/controller_vl.png"/>
+  <text x="991" y="250" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0f172a">Node 3 (Zone I/O)</text>
+  <text x="991" y="278" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">EthernetPlcaHost</text>
+  <text x="991" y="302" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">localNodeId = 3</text>
+
+  <!-- Shared Multidrop Single-Pair Trunk (Teal) -->
+  <path d="M 472 290 L 486 290 L 486 396 L 1106 396" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="595" y1="324" x2="595" y2="396" stroke="#0d9488" stroke-width="3"/>
+  <line x1="793" y1="324" x2="793" y2="396" stroke="#0d9488" stroke-width="3"/>
+  <line x1="991" y1="324" x2="991" y2="396" stroke="#0d9488" stroke-width="3"/>
+
+  <!-- 3 Orange Diamond WireJunctions -->
+  <polygon points="595,382 609,396 595,410 581,396" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="793,382 807,396 793,410 779,396" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="991,382 1005,396 991,410 977,396" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+
+  <text x="613" y="382" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#b45309">WireJunction</text>
+  <text x="811" y="382" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#b45309">WireJunction</text>
+  <text x="1009" y="382" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#b45309">WireJunction</text>
+
+  <!-- Trunk Label centered below trunk -->
+  <text x="795" y="438" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">EthernetMultidropLink — Single Unshielded Twisted Pair</text>
+  <text x="795" y="460" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f766e">(100 Ω terminators, ≤ 25 m, ≥ 8 nodes)</text>
+
+  <!-- ==================== SECTION B: PLCA TRANSMIT OPPORTUNITY CYCLE ==================== -->
+  <rect x="16" y="502" width="1108" height="308" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="34" y="516" width="820" height="34" rx="17" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="444" y="539" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f766e">B. PLCA Transmit Opportunity (TO) Cycle — Zero Collisions, Bounded Latency</text>
+
+  <!-- 8 Contiguous PLCA Cycle Boxes: x=28..1112 (w=1084), 7 gaps of 4px -> box widths: 84, 186, 96, 212, 96, 92, 76, 214 = 1056 + 28 = 1084 -->
+  <!-- y=566, h=124 -->
+  <!-- 1. BEACON: x=28, w=84 -->
+  <rect x="28" y="566" width="84" height="124" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="70" y="601" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">BEACON</text>
+  <text x="70" y="635" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">Node 0</text>
+  <text x="70" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">(20 BT)</text>
+
+  <!-- 2. TO 0 — Node 0 Transmits: x=116, w=186 -->
+  <rect x="116" y="566" width="186" height="124" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="209" y="592" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">TO 0 — Node 0</text>
+  <text x="209" y="611" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">Transmits</text>
+  <text x="209" y="637" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">COMMIT +</text>
+  <text x="209" y="656" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">Ethernet Frame</text>
+  <text x="209" y="677" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">(up to 1518 B + burst)</text>
+
+  <!-- 3. TO 1 (Idle): x=306, w=96 -->
+  <rect x="306" y="566" width="96" height="124" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="354" y="601" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#334155">TO 1</text>
+  <text x="354" y="635" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">Idle (yields</text>
+  <text x="354" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">after 20 BT)</text>
+
+  <!-- 4. TO 2 — Node 2 Transmits: x=406, w=212 -->
+  <rect x="406" y="566" width="212" height="124" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.0"/>
+  <text x="512" y="592" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">TO 2 — Node 2</text>
+  <text x="512" y="611" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d">Transmits</text>
+  <text x="512" y="636" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">COMMIT + Ethernet Frame</text>
+  <text x="512" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#15803d">(zero backoff,</text>
+  <text x="512" y="677" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#15803d">zero collision!)</text>
+
+  <!-- 5. TO 3 (Idle): x=622, w=96 -->
+  <rect x="622" y="566" width="96" height="124" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="670" y="601" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#334155">TO 3</text>
+  <text x="670" y="635" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">Idle (yields</text>
+  <text x="670" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">after 20 BT)</text>
+
+  <!-- 6. BEACON (Next Cycle): x=722, w=92 -->
+  <rect x="722" y="566" width="92" height="124" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="768" y="601" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">BEACON</text>
+  <text x="768" y="635" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#1e293b">Node 0</text>
+  <text x="768" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">Next Cycle</text>
+
+  <!-- 7. TO 0 (Idle): x=818, w=76 -->
+  <rect x="818" y="566" width="76" height="124" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="856" y="601" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#334155">TO 0</text>
+  <text x="856" y="635" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569">Idle</text>
+  <text x="856" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#475569">(20 BT)</text>
+
+  <!-- 8. TO 1 — Node 1 Transmits: x=898, w=214 -->
+  <rect x="898" y="566" width="214" height="124" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.0"/>
+  <text x="1005" y="592" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">TO 1 — Node 1</text>
+  <text x="1005" y="611" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">Transmits</text>
+  <text x="1005" y="636" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#1e293b">COMMIT + Ethernet Frame</text>
+  <text x="1005" y="658" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#0f766e">(bounded wait</text>
+  <text x="1005" y="677" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#0f766e">≤ N−1 frames)</text>
+
+  <!-- Cycle 1 Blue Bracket (x=28..718) -->
+  <path d="M 28 700 L 28 712 L 718 712 L 718 700" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="373" y="734" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">PLCA Cycle 1 (4 nodes): Only active nodes consume airtime;</text>
+  <text x="373" y="756" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">silent nodes cost just 20 bit-times (2 µs)!</text>
+
+  <!-- Cycle 2 Teal Bracket (x=722..1112) -->
+  <path d="M 722 700 L 722 712 L 1112 712 L 1112 700" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="917" y="742" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">PLCA Cycle 2 starts immediately</text>
+
+  <!-- Bottom Italic Note -->
+  <text x="570" y="792" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-style="italic" fill="#475569">Unlike CSMA/CD (random exponential backoff on collision), PLCA grants each node a guaranteed collision-free turn every cycle.</text>
+</svg>

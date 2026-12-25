@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="848" viewBox="0 0 1140 848">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
+  </defs>
+
+  <!-- Canvas & Header -->
+  <rect x="0" y="0" width="1140" height="848" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">GeoNetworking GeoBroadcast (GBC): Hazard Warning to a Geographic Area</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.8" fill="#cbd5e1">Why V2X routes by location instead of IP: Greedy Unicast hops carry the DENM to the target zone, then Simple Broadcast floods it inside</text>
+
+  <!-- Main Road Scene Container -->
+  <rect x="16" y="96" width="1108" height="584" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+
+  <!-- Top Row Phase & Destination Headers -->
+  <rect x="30" y="114" width="608" height="40" rx="20" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="334" y="140" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">Phase 1 — Outside Area: Greedy Unicast (toward area center)</text>
+
+  <text x="884" y="132" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#dc2626">Geographic Destination Area</text>
+  <text x="884" y="155" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#dc2626">(Circle / Rectangle / Ellipse)</text>
+  <text x="884" y="177" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#b91c1c">Inside area: Deliver locally to Btp</text>
+  <text x="884" y="196" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#b91c1c">+ Simple Broadcast to peers</text>
+
+  <!-- Road Surface -->
+  <rect x="34" y="302" width="1072" height="196" rx="12" fill="#64748b" stroke="#475569" stroke-width="2.2"/>
+  <line x1="48" y1="316" x2="1092" y2="316" stroke="#f8fafc" stroke-width="2.2" opacity="0.9"/>
+  <line x1="48" y1="484" x2="1092" y2="484" stroke="#f8fafc" stroke-width="2.2" opacity="0.9"/>
+  <line x1="48" y1="400" x2="1092" y2="400" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="22,18" stroke-linecap="round"/>
+
+  <!-- Geographic Destination Area Circle (completely inside container, zero clipping) -->
+  <circle cx="884" cy="390" r="178" fill="#ef4444" fill-opacity="0.07" stroke="#dc2626" stroke-width="3.4" stroke-dasharray="11,8"/>
+
+  <!-- RSU (Origin) -->
+  <image x="54" y="200" width="66" height="94" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/roadside_vl.png"/>
+
+  <!-- Vehicles -->
+  <!-- Relay Vehicle 1 (upper lane) -->
+  <image x="330" y="321" width="128" height="74" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <!-- Vehicle 2 (In Area, upper lane) -->
+  <image x="734" y="321" width="128" height="74" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <!-- Vehicle 3 (In Area, lower lane) -->
+  <image x="900" y="405" width="128" height="74" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+
+  <!-- Hop 1: Greedy Unicast (RSU -> Relay Vehicle 1) -->
+  <path d="M 124 236 Q 244 218 342 318" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+  <rect x="134" y="182" width="234" height="36" rx="18" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="251" y="206" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">Hop 1: Greedy Unicast</text>
+
+  <!-- Hop 2: Greedy Unicast (Relay Vehicle 1 -> Vehicle 2) -->
+  <path d="M 454 322 Q 596 270 738 320" fill="none" stroke="#0d9488" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <rect x="410" y="170" width="234" height="36" rx="18" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="527" y="194" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f766e">Hop 2: Greedy Unicast</text>
+
+  <!-- Store-Carry-Forward Callout -->
+  <rect x="336" y="214" width="380" height="54" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="526" y="237" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.8" font-style="italic" fill="#334155">If no closer neighbor exists, Store-Carry-Forward</text>
+  <text x="526" y="257" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="14.8" font-style="italic" fill="#334155">buffers packet until a forwarder enters range</text>
+
+  <!-- Hop 3: Area Broadcast (Vehicle 2 -> Vehicle 3) -->
+  <path d="M 866 354 Q 934 348 962 400" fill="none" stroke="#ea580c" stroke-width="3.6" stroke-dasharray="9,6" stroke-linecap="round" marker-end="url(#arr-orange)"/>
+  <rect x="782" y="264" width="228" height="36" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="896" y="288" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#c2410c">Hop 3: Area Broadcast</text>
+
+  <!-- Connector ticks from nodes to role cards -->
+  <line x1="88" y1="498" x2="88" y2="578" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="4,4"/>
+  <line x1="394" y1="498" x2="394" y2="578" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="4,4"/>
+  <line x1="772" y1="534" x2="772" y2="578" stroke="#86efac" stroke-width="1.8" stroke-dasharray="4,4"/>
+  <line x1="992" y1="534" x2="992" y2="578" stroke="#86efac" stroke-width="1.8" stroke-dasharray="4,4"/>
+
+  <!-- 4 Bottom Role Cards (strictly below the dashed red circle!) -->
+  <rect x="34" y="582" width="212" height="80" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="140" y="613" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1d4ed8">RSU (Origin)</text>
+  <text x="140" y="643" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">Submits DENM</text>
+
+  <rect x="274" y="582" width="242" height="80" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <text x="395" y="613" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f766e">Relay Vehicle 1</text>
+  <text x="395" y="643" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">Closest neighbor →</text>
+
+  <rect x="646" y="582" width="226" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="759" y="613" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#15803d">Vehicle 2 (In Area)</text>
+  <text x="759" y="643" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">Accepts + Broadcasts</text>
+
+  <rect x="888" y="582" width="218" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="997" y="613" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#15803d">Vehicle 3 (In Area)</text>
+  <text x="997" y="643" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">Accepts DENM!</text>
+
+  <!-- Bottom Explanation Panel -->
+  <rect x="16" y="698" width="1108" height="134" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="36" y="730" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0f172a">How GeoNetworking Prevents Broadcast Storms &amp; Loops:</text>
+  <text x="36" y="762" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• <tspan font-weight="bold" fill="#0f172a">Neighbor discovery:</tspan> Periodic Beacons &amp; SHB headers keep each station's Location Table fresh with neighbor coordinates.</text>
+  <text x="36" y="792" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">• <tspan font-weight="bold" fill="#0f172a">Duplicate suppression &amp; hop limits:</tspan> Every packet carries (Originator GN Address, Sequence Number, Hop Limit, Lifetime)</text>
+  <text x="50" y="816" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155">so vehicles never loop or re-accept duplicate warnings.</text>
+</svg>

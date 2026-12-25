@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1068" viewBox="0 0 1140 1068">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#16a34a"/></marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1140" height="1068" fill="#ffffff"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1140" height="82" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="22.5" font-weight="bold" fill="#ffffff">SOME/IP &amp; Service Discovery (SOME/IP-SD): Service-Oriented Automotive Middleware</text>
+  <text x="20" y="65" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Moving from static signal broadcasting (CAN/LIN) to on-demand IP/UDP service discovery and remote procedure calls (RPC)</text>
+
+  <!-- Section A: Why Service-Oriented (SOA)? -->
+  <rect x="16" y="96" width="1108" height="310" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="34" y="110" width="336" height="34" rx="17" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.6"/>
+  <text x="202" y="133" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#6d28d9">A. Why Service-Oriented (SOA)?</text>
+
+  <!-- Section A Left Card: Signal-Oriented -->
+  <rect x="34" y="156" width="526" height="234" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="52" y="187" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b45309">Signal-Oriented (CAN / LIN / FlexRay)</text>
+  <text x="52" y="219" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="52" dy="0">• Fixed cyclic broadcasts whether or not any receiver</tspan><tspan x="64" dy="22">currently needs the data</tspan><tspan x="52" dy="31">• Tightly coupled to static DBC/LDF tables</tspan><tspan x="52" dy="31">• Great for 8–64 B control loops (5–10 ms)</tspan><tspan x="52" dy="31">• Wastes bandwidth for huge ADAS/sensor streams</tspan><tspan x="64" dy="22">or on-demand diagnostics</tspan></text>
+
+  <!-- Section A Right Card: Service-Oriented -->
+  <rect x="580" y="156" width="526" height="234" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="598" y="187" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#1d4ed8">Service-Oriented (SOME/IP over IP/Eth)</text>
+  <text x="598" y="219" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="598" dy="0">• Providers offer Services (ServiceID + InstanceID)</tspan><tspan x="610" dy="22">dynamically via SOME/IP-SD</tspan><tspan x="598" dy="29">• Clients discover endpoints at runtime (IP + UDP/TCP</tspan><tspan x="610" dy="22">port + TTL lifetime)</tspan><tspan x="598" dy="29">• Supports: Request/Response (RPC Methods), Fire &amp;</tspan><tspan x="610" dy="22">Forget calls, Publish/Subscribe Events &amp; Fields</tspan><tspan x="598" dy="29">• Enables OTA software &amp; SDV modularity</tspan></text>
+
+  <!-- Section B: Discovery, Method Call & Offer Expiry Lifecycle -->
+  <rect x="16" y="420" width="1108" height="470" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="34" y="434" width="668" height="34" rx="17" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="368" y="457" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">B. Discovery, Method Call &amp; Offer Expiry Lifecycle (SomeIpApp)</text>
+
+  <!-- Participant Boxes -->
+  <rect x="34" y="482" width="276" height="84" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <image x="46" y="502" width="50" height="44" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/client_vl.png"/>
+  <text x="106" y="518" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">SOME/IP Client</text>
+  <text x="106" y="544" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#334155">SD :30490 · RPC :30500</text>
+
+  <rect x="542" y="482" width="290" height="84" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <image x="554" y="502" width="50" height="43" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/server_vl.png"/>
+  <text x="614" y="518" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Provider SD Socket</text>
+  <text x="614" y="544" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">UDP Port 30490</text>
+
+  <rect x="848" y="482" width="258" height="84" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <image x="860" y="502" width="50" height="43" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/server_vl.png"/>
+  <text x="920" y="518" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Provider Method</text>
+  <text x="920" y="544" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">UDP Port 30501</text>
+
+  <!-- Vertical Dashed Lifelines (x=172, x=687, x=977) -->
+  <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5">
+    <line x1="172" y1="566" x2="172" y2="874"/>
+    <line x1="687" y1="566" x2="687" y2="874"/>
+    <line x1="977" y1="566" x2="977" y2="874"/>
+  </g>
+
+  <!-- Step 1: FindService -->
+  <line x1="172" y1="612" x2="683" y2="612" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+  <text x="430" y="601" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#1d4ed8">1. FindService (Service 0x1234, Instance 1, v1.0)</text>
+
+  <!-- Step 2: OfferService -->
+  <line x1="687" y1="662" x2="176" y2="662" stroke="#0d9488" stroke-width="2.8" marker-end="url(#arr-teal)"/>
+  <text x="430" y="651" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f766e">2. OfferService (Endpoint IPv4 UDP :30501, TTL = 1 s)</text>
+
+  <!-- Step 3: REQUEST -->
+  <line x1="172" y1="712" x2="973" y2="712" stroke="#7c3aed" stroke-width="2.8" marker-end="url(#arr-purple)"/>
+  <text x="575" y="701" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#6d28d9" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">3. REQUEST (Service 0x1234, Method 1, Session 1, Arg=0x12345678)</text>
+
+  <!-- Step 4: RESPONSE -->
+  <line x1="977" y1="762" x2="176" y2="762" stroke="#16a34a" stroke-width="2.8" marker-end="url(#arr-green)"/>
+  <text x="575" y="751" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">4. RESPONSE (Matching Session 1, Echoed Arg) → Record rpcRoundTripTime</text>
+
+  <!-- TTL Expiry Badge + Step 5 -->
+  <rect x="61" y="784" width="222" height="32" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="172" y="806" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#b45309">TTL expires (t + 1 s)</text>
+
+  <line x1="172" y1="856" x2="683" y2="856" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+  <text x="430" y="844" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#334155">5. serviceAvailable=false → Re-send FindService</text>
+
+  <!-- Section C: Standard 16-Byte AUTOSAR SOME/IP Header -->
+  <rect x="16" y="904" width="1108" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="34" y="918" width="510" height="34" rx="17" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="289" y="941" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f766e">C. Standard 16-Byte AUTOSAR SOME/IP Header</text>
+
+  <!-- 6 Header Field Boxes -->
+  <rect x="34" y="964" width="166" height="72" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="117" y="994" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Service ID</text>
+  <text x="117" y="1020" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">(16 bit)</text>
+
+  <rect x="208" y="964" width="166" height="72" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="291" y="994" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Method ID</text>
+  <text x="291" y="1020" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">(16 bit)</text>
+
+  <rect x="382" y="964" width="166" height="72" rx="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="465" y="994" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Length</text>
+  <text x="465" y="1020" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">(32 bit)</text>
+
+  <rect x="556" y="964" width="166" height="72" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="639" y="994" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Client ID</text>
+  <text x="639" y="1020" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">(16 bit)</text>
+
+  <rect x="730" y="964" width="166" height="72" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="813" y="994" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Session ID</text>
+  <text x="813" y="1020" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">(16 bit)</text>
+
+  <rect x="904" y="964" width="202" height="72" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="1005" y="994" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">Ver | Type | Ret</text>
+  <text x="1005" y="1020" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">(32 bit) + Payload</text>
+</svg>
