@@ -1,12 +1,57 @@
 # Native fixture performance
 
-**Use four workers and load fewer network definitions for wired protocol fixtures in extended CI.** Stock checks, smoke scenarios and ordinary local runs keep their existing search paths. The [performance guide](README.md#reading-the-performance-summary) links the build, runner and simulation studies.
+**Use four workers, reduced NED loading and shared probe build rules for extended CI.** Stock checks, smoke scenarios and ordinary local runs keep their existing search paths and builds. See the [performance guide](README.md#reading-the-performance-summary) for the other studies.
 
-## Wired protocol startup
+## Reusing build rules and limiting startup
+
+At `e8f62da`, 82 fixtures still used the broader extended NED path. In a local four-worker profile of those fixtures, median startup took 1.96 seconds in debug and 1.01 in release. Median event execution took 0.077 and 0.018 seconds for the 81 fixtures with completed loop markers. The invalid DENM coordinates check ends before the finish marker. Other builds ran concurrently, so use these figures to locate costs. Use the paired hosted comparison below to estimate the change.
+
+The reduced NED path now covers 11 unit fixtures and 16 module fixtures for FlexRay, CAN, wire junctions, J1939 and UDS in addition to the 115 wired protocol fixtures. The remaining 55 keep the broader path. Excluding the entire INET and RODAS package roots failed during network validation, even for a unit fixture. The runner keeps the same interfaces as the wired protocol tests.
+
+OMNeT++ loads and validates the selected network definitions in each simulator process. Embedded NED text still goes through loading and validation. Reusing an initialized simulator across fixtures would also share registrations for probes that define the same class name. Keep a fresh process for each fixture.
+
+Instead, `--reuse-probe-rules` lets probes with a single generated C++ source share the rules produced by `opp_makemake` within one batch. The first worker for each set of probe flags publishes a complete Makefile. Other workers copy it and override the object path. Each probe retains its own source, object, shared library and diagnostics. More complex layouts use ordinary Makefile generation. A local comparison of six probes spanning both FlexRay header options, CAN and a unit case produced identical compiler and linker commands.
+
+### Isolating the two changes
+
+A local debug comparison used 11 unit fixtures and the six CAN, wire junction, J1939 and UDS module fixtures. With four workers and warm probes, the four settings ran in table order and then in reverse. Each cell averages the two within-pass medians across the 17 fixtures, in milliseconds.
+
+| Setting | Probe build | Simulator startup | Fixture elapsed |
+| --- | ---: | ---: | ---: |
+| Previous | 194 | 830 | 1,266 |
+| Reduced NED only | 212 | 475 | 915 |
+| Shared rules only | 135 | 865 | 1,263 |
+| Both | 132 | 506 | 907 |
+
+Sharing the rules lowered the build cost in both comparisons. Its effect on total time for these short fixtures was small compared with the startup reduction. The profiles include wrapper overhead. Use unprofiled batches for wall time.
+
+### Paired results
+
+The [hosted experiment](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51697390807) ran the previous settings, two passes with both changes and the previous settings again on one runner per mode. It used environment switches and a Make wildcard for the probe objects. The final runner explicitly supplies the single object path and falls back for multiple sources. Wall time includes shared support preparation. The last column compares means.
+
+| Mode | Previous wall seconds | Updated wall seconds | Reduction |
+| --- | ---: | ---: | ---: |
+| Debug | 114.23, 112.06 | 106.12, 106.28 | 6.1% |
+| Release | 49.53, 48.97 | 43.85, 44.21 | 10.6% |
+
+All eight passes ran 197 fixtures without skips. The 272 verified runs matched by fixture, and all 196 native compiler calls hit the cache. The runner generated 9 Makefiles per optimized pass, down from 195. The number can vary because workers may generate the first rules concurrently. Summed worker time for builds fell from 48.58 to 32.85 seconds in debug and from 42.65 to 27.87 in release. The hosted runs missed the 55 and 30 second wall time targets. Runner speeds vary substantially, so compare settings within each pair.
+
+### Reproduction
+
+Build extended INET, its protocol test library and RODAS. From the repository root, use Bash with a fresh durations file for each pass. Repeat in release mode. Omit `--reuse-probe-rules` to regenerate every Makefile. Omit `--wired-ned` to investigate a dependency missing from the reduced path.
+
+```bash
+mapfile -d '' -t fixtures < <(git ls-files -z 'tests/*.test')
+MODE=debug OMNETPP_NED_PACKAGE_EXCLUSIONS='inet.examples;inet.showcases;inet.tutorials' \
+    tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --keep-going \
+    --durations durations.jsonl "${fixtures[@]}"
+```
+
+## Wired protocol startup at `e8f62da`
 
 Each fixture starts a new simulator so probes can register the same class names safely. Before the first simulation event, OMNeT++ loads and validates the network definitions (NED files) on its search path. For example, INET's test library includes a tap radio medium that depends on the wireless model even when a CAN test uses only the protocol tester.
 
-For CAN, FlexRay, ISO-TP and LIN, the extended runner copies the protocol tester's two NED files into the batch directory once and excludes unused packages from those simulator processes. The compiled tester library stays the same. The other 82 fixtures use the usual extended path. If a wired network gains a dependency, compare with the same command without `--wired-ned` and update the package selection in [run-extended](run-extended).
+For CAN, FlexRay, ISO-TP and LIN, the extended runner copies the protocol tester's two NED files into the batch directory once and excludes unused packages from those simulator processes. The compiled tester library stays the same. At this revision the other 82 fixtures used the usual extended path. If a wired network gains a dependency, compare with the same command without `--wired-ned` and update the package selection in [run-extended](run-extended).
 
 The [paired study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51695277614) used one GitHub runner per mode. Each ran the previous command, two passes with the smaller NED set and the previous command again. Both settings excluded INET examples, showcases and tutorials. Wall time includes shared library preparation. The last column compares the means of the two passes for each setting.
 
@@ -16,14 +61,6 @@ The [paired study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51695
 | Release | 35.21, 35.21 | 32.10, 32.02 | 9.0% |
 
 All eight passes ran 197 fixtures without skips, matched the 272 verified runs by fixture and hit all 196 native compiler cache entries. Summed elapsed time for the 115 wired fixtures fell by 22.9% in debug and 16.5% in release. For the other fixtures the sum changed by less than 0.2%. Overall CPU time fell by 10.6% and 8.3%. Neither mode reached the 15% goal for full native wall time. These results cover warm native checks on the two runners, excluding framework setup, the main build and smoke checks.
-
-To repeat a pass after building extended INET and RODAS, use Bash from the repository root with a fresh durations file. Repeat in release mode. The experiment used an environment switch for the same package selection. The published command records the option in the native performance fingerprint.
-
-```bash
-mapfile -d '' -t fixtures < <(git ls-files -z 'tests/*.test')
-MODE=debug OMNETPP_NED_PACKAGE_EXCLUSIONS='inet.examples;inet.showcases;inet.tutorials' \
-    tests/run-extended --wired-ned --jobs 4 --keep-going --durations durations.jsonl "${fixtures[@]}"
-```
 
 ## Worker order
 

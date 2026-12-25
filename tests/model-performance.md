@@ -147,3 +147,17 @@ The [sampling comparison](#timing-and-equivalence) was repeated against `1ae8236
 Fault injection improved in all eight isolated pairs. The median fell by 8.5% in debug and 2.5% in release. When the two fixtures ran concurrently, fault injection improved by 3.7% and 4.8% but the XL sweep took 2.0% and 0.5% longer. The small XL differences changed direction between experiments. Treat the gain as specific to fault injection.
 
 The completed comparisons matched run selections, verdicts, scalar and statistic records and recorded vector events, times and values. The same 22,400 frame cases at 1 ps and 1 ns produced identical validation results and 4,421,509 identical sample records, including under AddressSanitizer and UndefinedBehaviorSanitizer.
+
+## Debug CPU profiles after CAN period reuse
+
+At `e8f62da`, Google perftools sampled the simulator on a local Linux host with OMNeT++ 6.5.0 and extended INET. The five fixtures passed with their default run selections. The profiles include startup and exclude separate processes such as SUMO. Each percentage counts samples whose stack contains that function, including callees. Stacks overlap, so the percentages cannot be added.
+
+| Fixture | Samples | Functions on the stack |
+| --- | ---: | --- |
+| AutomotiveEventChainCanvasVisualizer_1 | 4,809 | OscillatorBasedClock::scheduleClockEventAt 67.3%, FlexRayController::scheduleDynamic 47.7% |
+| FlexRayLatestValueReception_1 | 992 | FlexRayController::scheduleDynamic 33.8% |
+| FlexRayNormalPassiveRecovery | 742 | FlexRayController::scheduleDynamic 34.5% |
+| Iso11898XlBerSweep | 1,295 | CanBus::resolveArbitration 26.9%, CanBitTiming::computeFcrc32 8.2% |
+| SumoItsG5Intersection | 834 | SumoNodeManager::createHost 17.6%, loading NED folders 7.4% |
+
+FlexRay clock scheduling remains a useful place to investigate the slowest canvas workload. Preserve [observable slot indications](#idle-flexray-minislots) when comparing alternatives. The CAN and intersection profiles spread the work across several functions. A change to one of them needs a separate paired measurement before claiming a speedup.

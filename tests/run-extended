@@ -62,4 +62,10 @@ if [[ ${1:-} == --wired-ned ]]; then
     export RODAS_WIRED_EXCLUSIONS
 fi
 
+if [[ ${1:-} == --reuse-probe-rules ]]; then
+    shift
+    export RODAS_RULES_DIR="$work/rules"
+    mkdir "$RODAS_RULES_DIR"
+fi
+
 RODAS_SHARED_TESTER="$work/support" "$root/tests/run-test" "$@"
