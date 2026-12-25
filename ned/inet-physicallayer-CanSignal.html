@@ -1,0 +1,505 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>CanSignal</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">CanSignal</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Namespace <code>inet::physicallayer</code></p>
+<h2 class="comptitle" style="float: left;">CanSignal</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #dedede;">
+    <span class="mdl-chip__text">packet</span>
+</span><div style="clear: both;"/>
+
+<p>Physical-layer control and data signal exchanged between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+<p>Carries arbitration bids (encapsulating the CAN frame packet), bus control
+notifications, fault-injection attributes, and per-port bit-timing and
+capability parameters.</p>
+<p><b>See also:</b> <a title="inet::physicallayer::CanSignalType" href="inet-physicallayer-CanSignalType.html">CanSignalType</a>, <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a>, <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a></p>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="inet-physicallayer-CanSignal-usage.png" width="411" height="114" usemap="#inet-physicallayer-CanSignal-usage"/>
+<map id="inet-physicallayer-CanSignal-usage" name="inet-physicallayer-CanSignal-usage">
+<area shape="rect" id="node1" href="inet-physicallayer-CanSignal.html" target="_parent" title="Packet CanSignal" alt="" coords="160,6,246,33"/>
+<area shape="rect" id="node2" href="inet-can-CanErrorType.html" target="_parent" title="Enum CanErrorType" alt="" coords="6,81,113,109"/>
+<area shape="rect" id="node3" href="inet-can-CanFrameFormat.html" target="_parent" title="Enum CanFrameFormat" alt="" coords="137,81,270,109"/>
+<area shape="rect" id="node4" href="inet-can-CanErrorState.html" target="_parent" title="Enum CanErrorState" alt="" coords="294,81,406,109"/>
+</map>
+<h3 class="subtitle">Fields</h3>
+<table class="fieldstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>signalType</td>
+      <td>CanSignalType</td>
+      <td>
+<p>signal kind identifying the bus control or frame event</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>frameFormat</td>
+      <td><a title="inet::can::CanFrameFormat" href="inet-can-CanFrameFormat.html">CanFrameFormat</a></td>
+      <td>
+<p>CAN frame format of the associated frame or bid</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canId</td>
+      <td>uint32_t</td>
+      <td>
+<p>CAN identifier associated with the bid or frame</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>rtr</td>
+      <td>bool</td>
+      <td>
+<p>Remote Transmission Request flag of the bid or frame</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>nominalBitrate</td>
+      <td>bps</td>
+      <td>
+<p>nominal (arbitration) bit rate configured on the sending PHY</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>fdDataBitrate</td>
+      <td>bps</td>
+      <td>
+<p>CAN FD data-phase bit rate configured on the sending PHY</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>xlDataBitrate</td>
+      <td>bps</td>
+      <td>
+<p>CAN XL data-phase bit rate configured on the sending PHY</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>frameDuration</td>
+      <td>simtime_t</td>
+      <td>
+<p>total on-wire frame duration (arbitration through EOF)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>ifsDuration</td>
+      <td>simtime_t</td>
+      <td>
+<p>Intermission (3 nominal bit times) duration after the frame</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>remainingFrameDuration</td>
+      <td>simtime_t</td>
+      <td>
+<p>remaining duration when resuming or reporting mid-frame events</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>activeErrorFlag</td>
+      <td>bool</td>
+      <td>
+<p>true if an error detector emits an active (dominant) error flag</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>bitErrorInjected</td>
+      <td>bool</td>
+      <td>
+<p>true when CanPhy injected a fault onto this bid or frame</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dominantFinalEofBit</td>
+      <td>bool</td>
+      <td>
+<p>true if the final EOF bit is driven dominant (triggers overload)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dominantPenultimateEofBit</td>
+      <td>bool</td>
+      <td>
+<p>true if the penultimate EOF bit is driven dominant (triggers form error)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>errorType</td>
+      <td><a title="inet::can::CanErrorType" href="inet-can-CanErrorType.html">CanErrorType</a></td>
+      <td>
+<p>specific CAN error type associated with an error or fault signal</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>isErrorDetector</td>
+      <td>bool</td>
+      <td>
+<p>true if the receiving node is the detector of the error (+8 TX / passive flag rules)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dominantAfterErrorFlag</td>
+      <td>bool</td>
+      <td>
+<p>aggregate indication of dominant after a receiver flag, or during a transmitter passive ACK flag</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>duringArbitration</td>
+      <td>bool</td>
+      <td>
+<p>true if the error occurred during the arbitration field</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>recessiveStuffOverridden</td>
+      <td>bool</td>
+      <td>
+<p>a verified recessive arbitration stuff bit was sampled dominant</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>controllerCapability</td>
+      <td>int</td>
+      <td>
+<p>encoded CanControllerCapability enum (0=classic, 1=fdTolerant, 2=fd, 3=xl)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>listenOnly</td>
+      <td>bool</td>
+      <td>
+<p>true if the port is in listen-only bus-monitoring mode</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>restrictedOperation</td>
+      <td>bool</td>
+      <td>
+<p>true if the port is in restricted operation mode</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>errorSignalling</td>
+      <td>bool</td>
+      <td>
+<p>true if error signalling is enabled on the port (false only in CAN XL)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>protocolExceptionHandling</td>
+      <td>bool</td>
+      <td>
+<p>true if the port enters protocol exception on recessive FD res or XL resXL</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>errorState</td>
+      <td><a title="inet::can::CanErrorState" href="inet-can-CanErrorState.html">CanErrorState</a></td>
+      <td>
+<p>current fault confinement state of the port</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>busOffRestartRequested</td>
+      <td>bool</td>
+      <td>
+<p>true when the bus-off node requests 128x11-bit recessive recovery monitoring</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>recessiveOccurrences</td>
+      <td>int</td>
+      <td>
+<p>count of consecutive 11-bit recessive sequences carried in CAN_SIG_RECESSIVE_SEQ</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>busBusy</td>
+      <td>bool</td>
+      <td>
+<p>current bus busy status</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>errorBitPosition</td>
+      <td>int</td>
+      <td>
+<p>zero-based on-wire bit position of an injected error (-1 if unpositioned)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hasRxFaultSchedule</td>
+      <td>bool</td>
+      <td>
+<p>true if the port PHY requires CAN_SIG_FRAME_START notifications for RX faults</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>localFaultOnly</td>
+      <td>bool</td>
+      <td>
+<p>true when injected faults apply only locally rather than across the bus</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dataPhaseBits</td>
+      <td>int</td>
+      <td>
+<p>exact fast-rate bit count before fault injection, or -1 for bids without PHY timing metadata</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>wireBits</td>
+      <td>uint8_t[]</td>
+      <td>
+<p>encoded on-wire bitstream (0 = dominant, 1 = recessive) used for collision and sampling checks</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>bitTimingCheckEnabled</td>
+      <td>bool</td>
+      <td>
+<p>true if the port advertised bit-timing parameters for CanBus compatibility checks</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>timeQuanta</td>
+      <td>int</td>
+      <td>
+<p>nominal bit time duration in Time Quanta (TQ)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>propSeg</td>
+      <td>int</td>
+      <td>
+<p>Propagation Segment length in Time Quanta (TQ)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>phaseSeg1</td>
+      <td>int</td>
+      <td>
+<p>Phase Buffer Segment 1 length in Time Quanta (TQ)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>phaseSeg2</td>
+      <td>int</td>
+      <td>
+<p>Phase Buffer Segment 2 length in Time Quanta (TQ)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sjw</td>
+      <td>int</td>
+      <td>
+<p>Synchronization Jump Width in Time Quanta (TQ)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>oscillatorTolerance</td>
+      <td>double</td>
+      <td>
+<p>fractional oscillator frequency tolerance advertised for timing checks</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sampleAlignedBrs</td>
+      <td>bool</td>
+      <td>
+<p>true if BRS and CRC delimiter switch bit rates at their sample points</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>nominalSamplePoint</td>
+      <td>double</td>
+      <td>
+<p>fractional nominal-phase sample point in (0, 1)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>fdDataSamplePoint</td>
+      <td>double</td>
+      <td>
+<p>fractional CAN FD data-phase sample point in (0, 1)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>txBitErrorOffset</td>
+      <td>simtime_t</td>
+      <td>
+<p>local data-phase bit-error offset from SOF due to transceiver loop delay (-1 if none)</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Physical-layer control and data signal exchanged between ~CanPhy and ~CanBus.
+//
+// Carries arbitration bids (encapsulating the CAN frame packet), bus control
+// notifications, fault-injection attributes, and per-port bit-timing and
+// capability parameters.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanSignalType, ~CanPhy, ~CanBus, ~CanMac
+//
+</span><span style="color: #8b0000; font-weight: bold; ">packet</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanSignal</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #1a1a1a; ">CanSignalType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">signalType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">CAN_SIG_DATA_FRAME</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// signal kind identifying the bus control or frame event
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanFrameFormat</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">frameFormat</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_CBFF</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CAN frame format of the associated frame or bid
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CAN identifier associated with the bid or frame
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rtr</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Remote Transmission Request flag of the bid or frame
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nominalBitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">500000</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// nominal (arbitration) bit rate configured on the sending PHY
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">fdDataBitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">2000000</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// CAN FD data-phase bit rate configured on the sending PHY
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">xlDataBitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">10000000</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// CAN XL data-phase bit rate configured on the sending PHY
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">frameDuration</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">SIMTIME_ZERO</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// total on-wire frame duration (arbitration through EOF)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ifsDuration</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">SIMTIME_ZERO</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Intermission (3 nominal bit times) duration after the frame
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">remainingFrameDuration</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">SIMTIME_ZERO</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// remaining duration when resuming or reporting mid-frame events
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">activeErrorFlag</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if an error detector emits an active (dominant) error flag
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bitErrorInjected</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true when CanPhy injected a fault onto this bid or frame
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dominantFinalEofBit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the final EOF bit is driven dominant (triggers overload)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dominantPenultimateEofBit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the penultimate EOF bit is driven dominant (triggers form error)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanErrorType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_ERR_NONE</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// specific CAN error type associated with an error or fault signal
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">isErrorDetector</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the receiving node is the detector of the error (+8 TX / passive flag rules)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dominantAfterErrorFlag</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// aggregate indication of dominant after a receiver flag, or during a transmitter passive ACK flag
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">duringArbitration</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the error occurred during the arbitration field
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">recessiveStuffOverridden</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// a verified recessive arbitration stuff bit was sampled dominant
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">controllerCapability</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// encoded CanControllerCapability enum (0=classic, 1=fdTolerant, 2=fd, 3=xl)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">listenOnly</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port is in listen-only bus-monitoring mode
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">restrictedOperation</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port is in restricted operation mode
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorSignalling</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if error signalling is enabled on the port (false only in CAN XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">protocolExceptionHandling</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port enters protocol exception on recessive FD res or XL resXL
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CanErrorState</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorState</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">CAN_ERROR_ACTIVE</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// current fault confinement state of the port
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">busOffRestartRequested</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true when the bus-off node requests 128x11-bit recessive recovery monitoring
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">recessiveOccurrences</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// count of consecutive 11-bit recessive sequences carried in CAN_SIG_RECESSIVE_SEQ
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">busBusy</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// current bus busy status
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">errorBitPosition</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// zero-based on-wire bit position of an injected error (-1 if unpositioned)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasRxFaultSchedule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port PHY requires CAN_SIG_FRAME_START notifications for RX faults
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">localFaultOnly</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true when injected faults apply only locally rather than across the bus
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dataPhaseBits</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// exact fast-rate bit count before fault injection, or -1 for bids without PHY timing metadata
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">wireBits</span><span style="color: #1a1a1a; font-style: italic; ">[]; </span><span style="color: #a9a9a9; font-style: italic; ">// encoded on-wire bitstream (0 = dominant, 1 = recessive) used for collision and sampling checks
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bitTimingCheckEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if the port advertised bit-timing parameters for CanBus compatibility checks
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">timeQuanta</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">16</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// nominal bit time duration in Time Quanta (TQ)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">propSeg</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Propagation Segment length in Time Quanta (TQ)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phaseSeg1</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">6</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Phase Buffer Segment 1 length in Time Quanta (TQ)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phaseSeg2</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">4</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Phase Buffer Segment 2 length in Time Quanta (TQ)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sjw</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Synchronization Jump Width in Time Quanta (TQ)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">oscillatorTolerance</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// fractional oscillator frequency tolerance advertised for timing checks
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sampleAlignedBrs</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// true if BRS and CRC delimiter switch bit rates at their sample points
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nominalSamplePoint</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">75</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// fractional nominal-phase sample point in (0, 1)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">fdDataSamplePoint</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">75</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// fractional CAN FD data-phase sample point in (0, 1)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">txBitErrorOffset</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// local data-phase bit-error offset from SOF due to transceiver loop delay (-1 if none)
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+
+</span></pre>
+File: <a href="src-rodas-physicallayer-wired-can-CanSignal.msg.html">src/rodas/physicallayer/wired/can/CanSignal.msg</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

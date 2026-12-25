@@ -1,0 +1,375 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>FlexRayActiveStar</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">FlexRayActiveStar</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_physicallayer_wired_flexray">rodas.physicallayer.wired.flexray</a></p>
+<h2 class="comptitle" style="float: left;">FlexRayActiveStar</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.</p>
+<p>Connects multiple branch links (<tt>branch[]</tt>) and forwards selected incoming
+wire signals after <tt>forwardingDelay</tt> to all other enabled branches, advancing
+mid-frame encoding offsets and propagating dynamic transmission-shortening
+updates (<tt>txUpdate</tt>). Concurrent contenders arriving within <tt>setupWindow</tt> of
+the first selected ingress are also admitted. When <tt>initiallyAsleep</tt> is
+<tt>true</tt>, forwarding remains suppressed until a valid wakeup pattern is detected
+on an enabled branch and <tt>wakeupReactionTime</tt> elapses. Supports scripted
+<tt>&lt;set-branch-state module="..." branch="..." enabled="true|false"/&gt;</tt> commands
+from <a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a> via <tt>IScriptable</tt>.</p>
+<p><b>See also:</b> <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a>, <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a>, <a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">ScenarioManager</a></p>
+<img src="rodas.physicallayer.wired.flexray.FlexRayActiveStar-type.png" width="163" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="" alt="" coords="0,35,163,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance.png" width="152" height="114" usemap="#rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance"/>
+<map id="rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance" name="rodas.physicallayer.wired.flexray.FlexRayActiveStar-inheritance">
+<area shape="rect" id="node1" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="6,81,147,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="19,6,133,33"/>
+</map>
+<h3 class="subtitle">Used in compound modules</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">GatewayScenario</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.flexray.FlexRayCluster" href="rodas.examples.flexray.FlexRayCluster.html">FlexRayCluster</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase" href="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase.html">FlexRayDependabilityShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Symmetric 3-ECU dual active-star FlexRay topology with link/star fault injection on ECU 2.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html">FlexRayWorkloadShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Symmetric 3-ECU dual active-star FlexRay topology for phase, dynamic interference,
+buffering mode, and channel-redundancy workload studies.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>initiallyAsleep</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Starts the star coupler in low-power sleep mode until woken by a valid wakeup pattern on an enabled branch.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>disabledBranches</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated zero-based <tt>branch[]</tt> indices that start disabled.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>forwardingDelay</td>
+      <td>double</td>
+      <td>100ns</td>
+      <td>
+<p>Internal propagation delay from ingress arrival to forwarding on other enabled branches.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>setupWindow</td>
+      <td>double</td>
+      <td>500ns</td>
+      <td>
+<p>Contention admission window (up to <tt>500ns</tt>) following the first selected ingress for admitting concurrent contenders.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>wakeupReactionTime</td>
+      <td>double</td>
+      <td>70us</td>
+      <td>
+<p>Delay (up to <tt>70us</tt>) after wakeup pattern detection before forwarding becomes enabled.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>::inet::flexray::FlexRayActiveStar</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>branch [ ]</td>
+      <td>inout</td>
+      <td></td>
+      <td>
+<p>Bidirectional branch ports connecting to <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a> or <a title="rodas.physicallayer.wired.flexray.FlexRayFaultLink" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html">FlexRayFaultLink</a> segments via <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a>.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>starWakeupDetected</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>starState</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>branchForwarded</td>
+      <td>cPacket</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>branchShortened</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>branchStateChanged</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>branchStateChanged</td>
+      <td></td>
+      <td></td>
+      <td>vector?</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.
+//
+// Connects multiple branch links (`branch[]`) and forwards selected incoming
+// wire signals after `forwardingDelay` to all other enabled branches, advancing
+// mid-frame encoding offsets and propagating dynamic transmission-shortening
+// updates (`txUpdate`). Concurrent contenders arriving within `setupWindow` of
+// the first selected ingress are also admitted. When `initiallyAsleep` is
+// `true`, forwarding remains suppressed until a valid wakeup pattern is detected
+// on an enabled branch and `wakeupReactionTime` elapses. Supports scripted
+// `&lt;set-branch-state module=&quot;...&quot; branch=&quot;...&quot; enabled=&quot;true|false&quot;/&gt;` commands
+// from ~ScenarioManager via `IScriptable`.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayPhy, ~FlexRayWire, ~WireJunction, ~ScenarioManager
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">initiallyAsleep</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Starts the star coupler in low-power sleep mode until woken by a valid wakeup pattern on an enabled branch.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">disabledBranches</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Space-separated zero-based `branch[]` indices that start disabled.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">forwardingDelay</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Internal propagation delay from ingress arrival to forwarding on other enabled branches.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">setupWindow</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">500</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Contention admission window (up to `500ns`) following the first selected ingress for admitting concurrent contenders.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">wakeupReactionTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">70</span><span style="color: #1a1a1a; ">us</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Delay (up to `70us`) after wakeup pattern detection before forwarding becomes enabled.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(::</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">starWakeupDetected</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">starState</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">branchForwarded</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">cPacket</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">branchShortened</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">branchStateChanged</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">branchStateChanged</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">?);
+    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">branch</span><span style="color: #1a1a1a; font-style: italic; ">[]; </span><span style="color: #a9a9a9; font-style: italic; ">// Bidirectional branch ports connecting to ~FlexRayPhy or ~FlexRayFaultLink segments via ~FlexRayWire.
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+</span></pre>
+File: <a href="src-rodas-physicallayer-wired-flexray-FlexRayActiveStar.ned.html">src/rodas/physicallayer/wired/flexray/FlexRayActiveStar.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

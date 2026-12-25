@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SignalFlexRayReceiver</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SignalFlexRayReceiver</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_automotive_gateway">rodas.applications.automotive.gateway</a></p>
+<h2 class="comptitle" style="float: left;">SignalFlexRayReceiver</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Observes the same eight data bytes as the Ethernet gateway monitor
+in a configured FlexRay static slot, retaining repeated samples.</p>
+<img src="rodas.applications.automotive.gateway.SignalFlexRayReceiver-type.png" width="195" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.automotive.gateway.SignalFlexRayReceiver.html" title="" alt="" coords="0,35,195,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.automotive.gateway.SignalFlexRayReceiver-inheritance.png" width="182" height="114" usemap="#rodas.applications.automotive.gateway.SignalFlexRayReceiver-inheritance"/>
+<map id="rodas.applications.automotive.gateway.SignalFlexRayReceiver-inheritance" name="rodas.applications.automotive.gateway.SignalFlexRayReceiver-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.automotive.gateway.SignalFlexRayReceiver.html" target="_parent" title="Simple Module SignalFlexRayReceiver" alt="" coords="6,81,177,109"/>
+<area shape="rect" id="node2" href="rodas.applications.flexray.FlexRayDemoApp.html" target="_parent" title="Simple Module FlexRayDemoApp" alt="" coords="22,6,160,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Host application for FlexRay passive bus and active star simulations.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>configurationModule</td>
+      <td>string</td>
+      <td>parent.configurationPath</td>
+      <td>
+<p>Path to the shared <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a> module.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>nodeName</td>
+      <td>string</td>
+      <td>parent.nodeName</td>
+      <td>
+<p>Node name matching a <tt>&lt;node&gt;</tt> entry in the cluster schedule.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>traffic</td>
+      <td>xml</td>
+      <td>xml("<traffic/>")</td>
+      <td>
+<p>XML <tt>&lt;traffic&gt;</tt> document containing <tt>&lt;stream&gt;</tt> elements for periodic or sporadic transmission.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>reception</td>
+      <td>xml</td>
+      <td>xml("<reception/>")</td>
+      <td>
+<p>XML <tt>&lt;reception&gt;</tt> document containing <tt>&lt;stream&gt;</tt> elements with <tt>identified</tt> payloads and <tt>independent</tt> or <tt>latestValue</tt> receptionPolicy.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>channels</td>
+      <td>string</td>
+      <td>parent.hasChannelA ? (parent.hasChannelB ? "AB" : "A") : "B"</td>
+      <td>
+<p>Attached FlexRay channels for this host (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>wakeupChannels</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Ordered attached channels on which to initiate wakeup before entering run mode (<tt>""</tt> skips active wakeup).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>initiallyAwake</td>
+      <td>bool</td>
+      <td>parent.initiallyAwake</td>
+      <td>
+<p>Whether attached channel bus drivers start awake (<tt>true</tt>) or asleep awaiting remote wakeup (<tt>false</tt>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>coldstarter</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to issue <tt>FLEXRAY_ALLOW_COLDSTART</tt> so this node may lead cluster startup.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>runAt</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Earliest simulation time at which the application issues <tt>FLEXRAY_RUN</tt>.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>staticSlot</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Legacy periodic static transmit slot ID (<tt>0</tt> disables legacy static writes; cannot be combined with <tt>traffic</tt>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>staticChannels</td>
+      <td>string</td>
+      <td>"A"</td>
+      <td>
+<p>Target channels for legacy static buffer writes (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>staticWriteInterval</td>
+      <td>double</td>
+      <td>5ms</td>
+      <td>
+<p>Legacy periodic write interval for <tt>staticSlot</tt>.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dynamicSlot</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Legacy periodic dynamic transmit slot ID (<tt>0</tt> disables legacy dynamic writes; cannot be combined with <tt>traffic</tt>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dynamicChannels</td>
+      <td>string</td>
+      <td>"A"</td>
+      <td>
+<p>Target channels for legacy dynamic buffer writes (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dynamicCycleRepetition</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Cycle repetition period used for legacy dynamic buffer writes.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dynamicWriteInterval</td>
+      <td>double</td>
+      <td>40ms</td>
+      <td>
+<p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>gatewaySlot</td>
+      <td>int</td>
+      <td>3</td>
+      <td>
+<p>Slot carrying the forwarded CAN samples on channel A.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>::inet::automotive::SignalFlexRayReceiver</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>flexrayIn</td>
+      <td>input</td>
+      <td></td>
+      <td>
+<p>Receives decoded frame payloads (<a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>) and controller status indications (<a title="inet::flexray::FlexRayStatusInd" href="inet-flexray-FlexRayStatusInd.html">FlexRayStatusInd</a>).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>flexrayOut</td>
+      <td>output</td>
+      <td></td>
+      <td>
+<p>Sends host transmit buffer writes (<a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>) and controller commands (<a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a>).</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>runIssued</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>remoteWakeupChannel</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>wakeupCompletedChannel</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnA</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnB</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>applicationEvent</td>
+      <td>inet::flexray::FlexRayApplicationEvent</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>signalFrameReceived</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td>
+<p>Complete slot payload, including static padding.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>runIssued</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>remoteWakeupChannel</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>wakeupCompletedChannel</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnA</td>
+      <td></td>
+      <td></td>
+      <td>count, vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnB</td>
+      <td></td>
+      <td></td>
+      <td>count, vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>signalFrameReceived</td>
+      <td></td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">// Observes the same eight data bytes as the Ethernet gateway monitor
+// in a configured FlexRay static slot, retaining repeated samples.
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SignalFlexRayReceiver</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayDemoApp</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">gatewaySlot</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Slot carrying the forwarded CAN samples on channel A.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(::</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">automotive</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">SignalFlexRayReceiver</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">signalFrameReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">Packet</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Complete slot payload, including static padding.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">signalFrameReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-applications-automotive-gateway-SignalFlexRayReceiver.ned.html">src/rodas/applications/automotive/gateway/SignalFlexRayReceiver.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

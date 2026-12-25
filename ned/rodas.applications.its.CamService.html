@@ -1,0 +1,459 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>CamService</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">CamService</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_its">rodas.applications.its</a></p>
+<h2 class="comptitle" style="float: left;">CamService</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).</p>
+<p>Periodically evaluates vehicle kinematics via <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a> and generates
+<a title="inet::its::CamPacket" href="inet-its-CamPacket.html">CamPacket</a> messages over BTP-B (port 2001) and <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> Single-Hop
+Broadcast (SHB, 1 s lifetime). In vehicle mode (<tt>roadsideUnit = false</tt>),
+CAMs are triggered by heading (&gt; 4 deg), position (&gt; 4 m), or speed (&gt; 0.5 m/s)
+changes relative to the last CAM whose PHY transmission actually started
+(tracked via <a title="inet::CamTransmissionTag" href="inet-CamTransmissionTag.html">CamTransmissionTag</a>), bounded by <tt>dccMinimumInterval</tt> and a 1 s
+maximum interval. When <tt>congestionSourceModule</tt> is set, the effective channel
+busy ratio above 0.62 dynamically scales <tt>dccMinimumInterval</tt> toward 1 s.
+In RSU mode (<tt>roadsideUnit = true</tt>), CAMs are generated at the fixed
+<tt>roadsideInterval</tt>.</p>
+<p><b>See also:</b> <a title="inet::its::CamPacket" href="inet-its-CamPacket.html">CamPacket</a>, <a title="inet::CamTransmissionTag" href="inet-CamTransmissionTag.html">CamTransmissionTag</a>, <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a>, <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a>, <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a></p>
+<img src="rodas.applications.its.CamService-type.png" width="123" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.its.CamService.html" title="" alt="" coords="0,35,123,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.its.CamService-inheritance.png" width="125" height="114" usemap="#rodas.applications.its.CamService-inheritance"/>
+<map id="rodas.applications.its.CamService-inheritance" name="rodas.applications.its.CamService-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.its.CamService.html" target="_parent" title="Simple Module CamService" alt="" coords="13,81,112,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
+</map>
+<h3 class="subtitle">Used in compound modules</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>generationEnabled</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables periodic CAM generation when true; incoming CAM reception remains active either way.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>stationId</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Originating 32-bit ETSI ITS station identifier.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>roadsideUnit</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Selects fixed-rate RSU mode (station type 15) when true, or kinematic vehicle mode (station type 5) when false.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td>
+<p>Module path to <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a> providing coordinates, kinematics, and ITS timestamps.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>radioModule</td>
+      <td>string</td>
+      <td>"^.wlan.radio"</td>
+      <td>
+<p>Module path to the local radio monitored for <tt>transmissionStarted</tt> events of generated CAMs.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>congestionSourceModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a> module path supplying <tt>effectiveChannelBusyRatio</tt> for vehicle CAM rate adaptation.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>trafficClass</td>
+      <td>int</td>
+      <td>2</td>
+      <td>
+<p>GeoNetworking traffic class (0..3) assigned to outgoing CAMs.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>positionUpdateInterval</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Zero reads position at each generation check. Vehicles may hold periodic fixes from startup for intervals up to 32766 ms.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>checkInterval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td>
+<p>Periodic kinematic evaluation interval in <tt>(0, 100ms]</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dccMinimumInterval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td>
+<p>Baseline minimum CAM generation interval in <tt>[100ms, 1s]</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>roadsideInterval</td>
+      <td>double</td>
+      <td>500ms</td>
+      <td>
+<p>Fixed CAM transmission interval in RSU mode (must be &gt;= <tt>500ms</tt>).</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>CamService</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>lowerLayerIn</td>
+      <td>input</td>
+      <td></td>
+      <td>
+<p>Incoming CAM packets delivered by <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a> on port 2001.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>lowerLayerOut</td>
+      <td>output</td>
+      <td></td>
+      <td>
+<p>Outgoing CAM packets submitted to <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a> on port 2001.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>camPositionSampled</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>TimestampIts in milliseconds from the position provider, before triggering a CAM.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>camGenerated</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td>
+<p>Emitted when a CAM is generated and submitted to BTP.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>camTransmitted</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td>
+<p>Emitted when a generated CAM begins PHY transmission on the radio.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>camReceived</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td>
+<p>Emitted when a valid incoming CAM is decoded from BTP-B.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>camPositionSampled</td>
+      <td></td>
+      <td></td>
+      <td>vector?</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Position timestamps at generation checks, in milliseconds.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>camGenerated</td>
+      <td></td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Total number of CAMs generated and submitted.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>camTransmitted</td>
+      <td></td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Total number of generated CAMs whose PHY transmission started.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>camReceived</td>
+      <td></td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Total number of valid CAMs received from peer stations.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).
+//
+// Periodically evaluates vehicle kinematics via ~ItsPosition and generates
+// ~CamPacket messages over BTP-B (port 2001) and ~GeoNetworking Single-Hop
+// Broadcast (SHB, 1 s lifetime). In vehicle mode (`roadsideUnit = false`),
+// CAMs are triggered by heading (&gt; 4 deg), position (&gt; 4 m), or speed (&gt; 0.5 m/s)
+// changes relative to the last CAM whose PHY transmission actually started
+// (tracked via ~CamTransmissionTag), bounded by `dccMinimumInterval` and a 1 s
+// maximum interval. When `congestionSourceModule` is set, the effective channel
+// busy ratio above 0.62 dynamically scales `dccMinimumInterval` toward 1 s.
+// In RSU mode (`roadsideUnit = true`), CAMs are generated at the fixed
+// `roadsideInterval`.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CamPacket, ~CamTransmissionTag, ~ItsPosition, ~ItsG5Dcc, ~Btp, ~GeoNetworking
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CamService</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">generationEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enables periodic CAM generation when true; incoming CAM reception remains active either way.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Originating 32-bit ETSI ITS station identifier.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Selects fixed-rate RSU mode (station type 15) when true, or kinematic vehicle mode (station type 5) when false.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">positionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.position&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to ~ItsPosition providing coordinates, kinematics, and ITS timestamps.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.wlan.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the local radio monitored for `transmissionStarted` events of generated CAMs.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">congestionSourceModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Optional ~ItsG5Dcc module path supplying `effectiveChannelBusyRatio` for vehicle CAM rate adaptation.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">trafficClass</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// GeoNetworking traffic class (0..3) assigned to outgoing CAMs.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">positionUpdateInterval</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Zero reads position at each generation check. Vehicles may hold periodic fixes from startup for intervals up to 32766 ms.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">checkInterval</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Periodic kinematic evaluation interval in `(0, 100ms]`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dccMinimumInterval</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Baseline minimum CAM generation interval in `[100ms, 1s]`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadsideInterval</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">500</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Fixed CAM transmission interval in RSU mode (must be &gt;= `500ms`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">CamService</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camPositionSampled</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// TimestampIts in milliseconds from the position provider, before triggering a CAM.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camGenerated</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">Packet</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted when a CAM is generated and submitted to BTP.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camTransmitted</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">Packet</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted when a generated CAM begins PHY transmission on the radio.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">Packet</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted when a valid incoming CAM is decoded from BTP-B.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camPositionSampled</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">?); </span><span style="color: #a9a9a9; font-style: italic; ">// Position timestamps at generation checks, in milliseconds.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camGenerated</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Total number of CAMs generated and submitted.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camTransmitted</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Total number of generated CAMs whose PHY transmission started.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">camReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Total number of valid CAMs received from peer stations.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">lowerLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Incoming CAM packets delivered by ~Btp on port 2001.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Outgoing CAM packets submitted to ~Btp on port 2001.
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+</span></pre>
+File: <a href="src-rodas-applications-its-CamService.ned.html">src/rodas/applications/its/CamService.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

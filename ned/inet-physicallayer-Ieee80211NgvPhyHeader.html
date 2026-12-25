@@ -1,0 +1,257 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>Ieee80211NgvPhyHeader</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">Ieee80211NgvPhyHeader</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Namespace <code>inet::physicallayer</code></p>
+<h2 class="comptitle" style="float: left;">Ieee80211NgvPhyHeader</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #dedede;">
+    <span class="mdl-chip__text">class</span>
+</span><div style="clear: both;"/>
+
+<p>IEEE Std 802.11-2024, 32.3.8.5&ndash;32.3.8.8 and Table 32-10.
+RL-SIG and RNGV-SIG repeat the respective values. The inherited lengthField
+carries the MPDU length for the packet-level model and is separate from L-SIG.</p>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>Ieee80211PhyHeader</td>
+      <td><i>(unknown -- not in documented files)</i></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Fields</h3>
+<table class="fieldstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>chunkLength</td>
+      <td></td>
+      <td>
+<p>Four 24-bit SIGNAL fields followed by SERVICE.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>legacyRate</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>legacyReserved</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>legacyLength</td>
+      <td>uint16_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>legacyParity</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>legacyTail</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>phyVersion</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>bandwidth</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>mcs</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>twoSpatialStreams</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>midamblePeriodicity</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>shortLtf</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>extraSymbol</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>ltfRepetition</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>reserved</td>
+      <td>bool</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>crc</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>tail</td>
+      <td>uint8_t</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>service</td>
+      <td>uint16_t</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">// IEEE Std 802.11-2024, 32.3.8.5&ndash;32.3.8.8 and Table 32-10.
+// RL-SIG and RNGV-SIG repeat the respective values. The inherited lengthField
+// carries the MPDU length for the packet-level model and is separate from L-SIG.
+</span><span style="color: #8b0000; font-weight: bold; ">class</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">Ieee80211NgvPhyHeader</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">Ieee80211PhyHeader</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #1a1a1a; ">chunkLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">B</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">14</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Four 24-bit SIGNAL fields followed by SERVICE.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">legacyRate</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">4</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">legacyReserved</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">legacyLength</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">12</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">legacyParity</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">legacyTail</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">6</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phyVersion</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bandwidth</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mcs</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">4</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">twoSpatialStreams</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">midamblePeriodicity</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">shortLtf</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">extraSymbol</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ltfRepetition</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">reserved</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">crc</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">4</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">tail</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@bit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">6</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">service</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+</span></pre>
+File: <a href="src-rodas-physicallayer-wireless-ieee80211-mode-Ieee80211NgvPhyHeader.msg.html">src/rodas/physicallayer/wireless/ieee80211/mode/Ieee80211NgvPhyHeader.msg</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

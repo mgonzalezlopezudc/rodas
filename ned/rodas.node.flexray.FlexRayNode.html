@@ -1,0 +1,773 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>FlexRayNode</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">FlexRayNode</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_node_flexray">rodas.node.flexray</a></p>
+<h2 class="comptitle" style="float: left;">FlexRayNode</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+
+<p>FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message dispatcher, host application, and FlexRay interface.</p>
+<p>Extends <a class="externaltype" title="inet.node.base.NodeBase [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html">NodeBase</a> with an <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a> driven by a
+<a class="externaltype" title="inet.clock.oscillator.ConstantDriftOscillator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.oscillator.ConstantDriftOscillator.html">ConstantDriftOscillator</a> (25 ns nominal microtick), an <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a>, a
+<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">MessageDispatcher</a>, an optional host application implementing <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>
+(<tt>host</tt>), and a <a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a> (<tt>flexray</tt>) supporting Channel A,
+Channel B, or dual-channel operation.</p>
+<p><b>See also:</b> <a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a>, <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a>, <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>, <a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a>, <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a>, <a class="externaltype" title="inet.clock.oscillator.ConstantDriftOscillator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.oscillator.ConstantDriftOscillator.html">ConstantDriftOscillator</a></p>
+<img src="rodas.node.flexray.FlexRayNode-type.png" width="560" height="544" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
+[from inet] ↗
+
+Keeps track of the status of the network node (up, down, etc.) for other modules, and also displays...
+
+Source:
+status: NodeStatus if hasStatus {
+    @display(&quot;p=125,80;is=s&quot;);
+}" alt="status : NodeStatus
+[from inet] ↗
+
+Keeps track of the status of the network node (up, down, etc.) for other modules, and also displays...
+
+Source:
+status: NodeStatus if hasStatus {
+    @display(&quot;p=125,80;is=s&quot;);
+}" coords="37,63,78,112">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.contract.IClock.html" title="clock : like IClock
+
+IClock [from inet] ↗: Interface for clock models.
+
+Source:
+clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
+    @display(&quot;p=125,320;is=s&quot;);
+}" alt="clock : like IClock
+
+IClock [from inet] ↗: Interface for clock models.
+
+Source:
+clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
+    @display(&quot;p=125,320;is=s&quot;);
+}" coords="40,169,75,218">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyStorage.html" title="energyStorage : like IEnergyStorage
+
+IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
+
+Source:
+energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
+    @display(&quot;p=125,400;is=s&quot;);
+}" alt="energyStorage : like IEnergyStorage
+
+IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
+
+Source:
+energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
+    @display(&quot;p=125,400;is=s&quot;);
+}" coords="7,205,107,254">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyManagement.html" title="energyManagement : like IEnergyManagement
+
+IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
+
+Source:
+energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
+    @display(&quot;p=125,480;is=s&quot;);
+}" alt="energyManagement : like IEnergyManagement
+
+IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
+
+Source:
+energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
+    @display(&quot;p=125,480;is=s&quot;);
+}" coords="-12,240,126,289">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyGenerator.html" title="energyGenerator : like IEnergyGenerator
+
+IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
+
+Source:
+energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
+    @display(&quot;p=125,560;is=s&quot;);
+}" alt="energyGenerator : like IEnergyGenerator
+
+IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
+
+Source:
+energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
+    @display(&quot;p=125,560;is=s&quot;);
+}" coords="-1,276,116,325">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" title="mobility : like IMobility
+
+IMobility [from inet] ↗: The module interface for mobility models.
+
+Source:
+mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
+    @display(&quot;p=125,160;is=s&quot;);
+}" alt="mobility : like IMobility
+
+IMobility [from inet] ↗: The module interface for mobility models.
+
+Source:
+mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
+    @display(&quot;p=125,160;is=s&quot;);
+}" coords="29,98,85,147">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.IMeasurer.html" title="measurer : like IMeasurer
+
+IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
+
+Source:
+measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
+    @display(&quot;p=125,640;is=s&quot;);
+}" alt="measurer : like IMeasurer
+
+IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
+
+Source:
+measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
+    @display(&quot;p=125,640;is=s&quot;);
+}" coords="24,311,90,360">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html" title="environment : ExternalEnvironment
+[from inet] ↗
+
+Executes a setup command on the host OS during initialization and another teardown command during...
+
+Source:
+environment: ExternalEnvironment if hasEnvironment {
+    @display(&quot;p=125,800;is=s&quot;);
+}" alt="environment : ExternalEnvironment
+[from inet] ↗
+
+Executes a setup command on the host OS during initialization and another teardown command during...
+
+Source:
+environment: ExternalEnvironment if hasEnvironment {
+    @display(&quot;p=125,800;is=s&quot;);
+}" coords="13,382,101,431">
+<area shape="rect" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" title="host : like IFlexRayHost
+
+IFlexRayHost: Module interface for a host application endpoint attached to a FlexRay interface.
+
+Source:
+host: &lt;default(&quot;&quot;)&gt; like IFlexRayHost if typename != &quot;&quot;;" alt="host : like IFlexRayHost
+
+IFlexRayHost: Module interface for a host application endpoint attached to a FlexRay interface.
+
+Source:
+host: &lt;default(&quot;&quot;)&gt; like IFlexRayHost if typename != &quot;&quot;;" coords="381,292,421,353">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
+[from inet] ↗
+
+Keeps the table of network interfaces.
+
+Source:
+interfaceTable: InterfaceTable;" alt="interfaceTable : InterfaceTable
+[from inet] ↗
+
+Keeps the table of network interfaces.
+
+Source:
+interfaceTable: InterfaceTable;" coords="83,59,179,120">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="dispatcher : MessageDispatcher
+[from inet] ↗
+
+Facilitates the interconnection of applications, protocols, and network interfaces, dispatching...
+
+Source:
+dispatcher: MessageDispatcher {
+    interfaceTableModule = &quot;^.interfaceTable&quot;;
+}" alt="dispatcher : MessageDispatcher
+[from inet] ↗
+
+Facilitates the interconnection of applications, protocols, and network interfaces, dispatching...
+
+Source:
+dispatcher: MessageDispatcher {
+    interfaceTableModule = &quot;^.interfaceTable&quot;;
+}" coords="348,320,420,343">
+<area shape="rect" href="rodas.linklayer.flexray.FlexRayInterface.html" title="flexray : FlexRayInterface
+
+Compound FlexRay network interface combining one ~FlexRayController with an independent ~FlexRayPhy...
+
+Source:
+flexray: FlexRayInterface {
+    configurationModule = parent.configurationPath;
+    nodeName = parent.nodeName;
+    clockModule = parent.localClockPath;
+    hasChannelA = parent.hasChannelA;
+    hasChannelB = parent.hasChannelB;
+    initiallyAwake = parent.initiallyAwake;
+}" alt="flexray : FlexRayInterface
+
+Compound FlexRay network interface combining one ~FlexRayController with an independent ~FlexRayPhy...
+
+Source:
+flexray: FlexRayInterface {
+    configurationModule = parent.configurationPath;
+    nodeName = parent.nodeName;
+    clockModule = parent.localClockPath;
+    hasChannelA = parent.hasChannelA;
+    hasChannelB = parent.hasChannelB;
+    initiallyAwake = parent.initiallyAwake;
+}" coords="343,310,389,371">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.node.flexray.FlexRayNode-usage.png" width="771" height="190" usemap="#rodas.node.flexray.FlexRayNode-usage"/>
+<map id="rodas.node.flexray.FlexRayNode-usage" name="rodas.node.flexray.FlexRayNode-usage">
+<area shape="rect" id="node1" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="332,81,440,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="8,157,121,185"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="146,157,295,185"/>
+<area shape="rect" id="node4" href="rodas.linklayer.flexray.FlexRayInterface.html" target="_parent" title="Compound Module FlexRayInterface" alt="" coords="320,157,452,185"/>
+<area shape="rect" id="node5" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="477,157,583,185"/>
+<area shape="rect" id="node6" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" target="_parent" title="Module Interface IFlexRayHost" alt="" coords="608,157,716,185"/>
+<area shape="rect" id="node7" href="rodas.examples.flexray.FlexRayCluster.html" target="_parent" title="Network FlexRayCluster" alt="" coords="6,6,126,33"/>
+<area shape="rect" id="node8" href="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase.html" target="_parent" title="Network FlexRayDependabilityShowcase" alt="" coords="151,6,381,33"/>
+<area shape="rect" id="node9" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html" target="_parent" title="Network FlexRayWorkloadShowcase" alt="" coords="406,6,606,33"/>
+<area shape="rect" id="node10" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="630,6,765,33"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.node.flexray.FlexRayNode-inheritance.png" width="119" height="114" usemap="#rodas.node.flexray.FlexRayNode-inheritance"/>
+<map id="rodas.node.flexray.FlexRayNode-inheritance" name="rodas.node.flexray.FlexRayNode-inheritance">
+<area shape="rect" id="node1" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="6,81,114,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html" target="_parent" title="Compound Module NodeBase [from inet] ↗" alt="" coords="16,6,103,33"/>
+</map>
+<h3 class="subtitle">Used in compound modules</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">GatewayScenario</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.flexray.FlexRayCluster" href="rodas.examples.flexray.FlexRayCluster.html">FlexRayCluster</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase" href="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase.html">FlexRayDependabilityShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Symmetric 3-ECU dual active-star FlexRay topology with link/star fault injection on ECU 2.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html">FlexRayWorkloadShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Symmetric 3-ECU dual active-star FlexRay topology for phase, dynamic interference,
+buffering mode, and channel-redundancy workload studies.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.base.NodeBase [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html">NodeBase</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>The fundamental infrastructure for all network nodes focusing on non-communication
+aspects of network nodes.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>hasStatus</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>hasEnvironment</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>osgModel</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>3D model for OSG visualization, no 3D model by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>osgModelColor</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tint color, no colorization by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>canvasImage</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Image for canvas visualization, no image by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>canvasImageColor</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tint color, no colorization by default</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>configurationModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Path (relative or absolute) to the shared <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a> module.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>configurationPath</td>
+      <td>string</td>
+      <td>absPath(configurationModule)</td>
+      <td>
+<p>Resolved absolute path of <tt>configurationModule</tt> forwarded to submodules.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>nodeName</td>
+      <td>string</td>
+      <td>fullName()</td>
+      <td>
+<p>Node identifier matching a <tt>&lt;node&gt;</tt> entry in the cluster schedule (defaults to <tt>fullName()</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hasChannelA</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables attachment to FlexRay Channel A.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hasChannelB</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Enables attachment to FlexRay Channel B.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>initiallyAwake</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether attached channel bus drivers start awake (<tt>true</tt>) or asleep awaiting remote wakeup (<tt>false</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>localClockPath</td>
+      <td>string</td>
+      <td>absPath(".clock")</td>
+      <td>
+<p>Resolved absolute path to this node's <tt>.clock</tt> submodule.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>NodeBase</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>networkNode</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>labels</td>
+      <td>node</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=1256,1125</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>channelA</td>
+      <td>inout</td>
+      <td></td>
+      <td>
+<p>Bidirectional physical wire interface for FlexRay Channel A (active when <tt>hasChannelA</tt> is <tt>true</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>channelB</td>
+      <td>inout</td>
+      <td></td>
+      <td>
+<p>Bidirectional physical wire interface for FlexRay Channel B (active when <tt>hasChannelB</tt> is <tt>true</tt>).</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">controller</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyA</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyB</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message dispatcher, host application, and FlexRay interface.
+//
+// Extends ~NodeBase with an ~OscillatorBasedClock driven by a
+// ~ConstantDriftOscillator (25 ns nominal microtick), an ~InterfaceTable, a
+// ~MessageDispatcher, an optional host application implementing ~IFlexRayHost
+// (`host`), and a ~FlexRayInterface (`flexray`) supporting Channel A,
+// Channel B, or dual-channel operation.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~FlexRayInterface, ~FlexRayController, ~FlexRayClusterConfiguration, ~IFlexRayHost, ~FlexRayDemoApp, ~OscillatorBasedClock, ~ConstantDriftOscillator
+//
+</span><span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayNode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">NodeBase</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Path (relative or absolute) to the shared ~FlexRayClusterConfiguration module.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">configurationPath</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Resolved absolute path of `configurationModule` forwarded to submodules.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b008b; ">fullName</span><span style="color: #1a1a1a; font-style: italic; ">()); </span><span style="color: #a9a9a9; font-style: italic; ">// Node identifier matching a `&lt;node&gt;` entry in the cluster schedule (defaults to `fullName()`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enables attachment to FlexRay Channel A.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enables attachment to FlexRay Channel B.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Whether attached channel bus drivers start awake (`true`) or asleep awaiting remote wakeup (`false`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">localClockPath</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;.clock&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Resolved absolute path to this node's `.clock` submodule.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">clock</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;OscillatorBasedClock&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Clock module type used for FlexRay microtick and cycle timing.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">clock</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">oscillator</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;ConstantDriftOscillator&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Oscillator type driving the local clock.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">clock</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">oscillator</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nominalTickLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">25</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Nominal oscillator microtick duration required by the FlexRay controller and PHY.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Bidirectional physical wire interface for FlexRay Channel A (active when `hasChannelA` is `true`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">channelB</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Bidirectional physical wire interface for FlexRay Channel B (active when `hasChannelB` is `true`).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IFlexRayHost</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
+        </span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">configurationPath</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">localClockPath</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
+    </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">flexrayOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">flexrayIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hostIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hostOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">channelB</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">channelB</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+</span></pre>
+File: <a href="src-rodas-node-flexray-FlexRayNode.ned.html">src/rodas/node/flexray/FlexRayNode.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

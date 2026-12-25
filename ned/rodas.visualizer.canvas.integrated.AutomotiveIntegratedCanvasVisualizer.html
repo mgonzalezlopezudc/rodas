@@ -1,0 +1,1261 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>AutomotiveIntegratedCanvasVisualizer</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">AutomotiveIntegratedCanvasVisualizer</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_visualizer_canvas_integrated">rodas.visualizer.canvas.integrated</a></p>
+<h2 class="comptitle" style="float: left;">AutomotiveIntegratedCanvasVisualizer</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-type.png" width="947" height="1363" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : like ISceneVisualizer
+
+SceneCanvasVisualizer [from inet] ↗: Visualizes the scene on a 2D canvas.
+
+ISceneVisualizer [from inet] ↗: Interface allows configuring different ~ISceneVisualizer submodules from INI files.
+
+Source:
+sceneVisualizer: &lt;default(&quot;SceneCanvasVisualizer&quot;)&gt; like ISceneVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,100&quot;);
+}" alt="sceneVisualizer : like ISceneVisualizer
+
+SceneCanvasVisualizer [from inet] ↗: Visualizes the scene on a 2D canvas.
+
+ISceneVisualizer [from inet] ↗: Interface allows configuring different ~ISceneVisualizer submodules from INI files.
+
+Source:
+sceneVisualizer: &lt;default(&quot;SceneCanvasVisualizer&quot;)&gt; like ISceneVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,100&quot;);
+}" coords="100,120,205,185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer.html" title="physicalEnvironmentVisualizer : like IPhysicalEnvironmentVisualizer
+
+PhysicalEnvironmentCanvasVisualizer [from inet] ↗: Visualizes a physical environment on a 2D canvas.
+
+IPhysicalEnvironmentVisualizer [from inet] ↗: Interface allows configuring different ~IPhysicalEnvironmentVisualizer submodules from INI files.
+
+Source:
+physicalEnvironmentVisualizer: &lt;default(&quot;PhysicalEnvironmentCanvasVisualizer&quot;)&gt; like IPhysicalEnvironmentVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,200&quot;);
+}" alt="physicalEnvironmentVisualizer : like IPhysicalEnvironmentVisualizer
+
+PhysicalEnvironmentCanvasVisualizer [from inet] ↗: Visualizes a physical environment on a 2D canvas.
+
+IPhysicalEnvironmentVisualizer [from inet] ↗: Interface allows configuring different ~IPhysicalEnvironmentVisualizer submodules from INI files.
+
+Source:
+physicalEnvironmentVisualizer: &lt;default(&quot;PhysicalEnvironmentCanvasVisualizer&quot;)&gt; like IPhysicalEnvironmentVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,200&quot;);
+}" coords="48,220,257,285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.NetworkNodeCanvasVisualizer.html" title="networkNodeVisualizer : like INetworkNodeVisualizer
+
+NetworkNodeCanvasVisualizer [from inet] ↗: Visualizes multiple network nodes on a 2D canvas.
+
+INetworkNodeVisualizer [from inet] ↗: Interface allows configuring different ~INetworkNodeVisualizer submodules from INI files.
+
+Source:
+networkNodeVisualizer: &lt;default(&quot;NetworkNodeCanvasVisualizer&quot;)&gt; like INetworkNodeVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,300&quot;);
+}" alt="networkNodeVisualizer : like INetworkNodeVisualizer
+
+NetworkNodeCanvasVisualizer [from inet] ↗: Visualizes multiple network nodes on a 2D canvas.
+
+INetworkNodeVisualizer [from inet] ↗: Interface allows configuring different ~INetworkNodeVisualizer submodules from INI files.
+
+Source:
+networkNodeVisualizer: &lt;default(&quot;NetworkNodeCanvasVisualizer&quot;)&gt; like INetworkNodeVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,300&quot;);
+}" coords="72,320,232,385">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.NetworkConnectionCanvasVisualizer.html" title="networkConnectionVisualizer : like INetworkConnectionVisualizer
+
+NetworkConnectionCanvasVisualizer [from inet] ↗: Visualizes multiple network connections on a 2D canvas.
+
+INetworkConnectionVisualizer [from inet] ↗: Interface allows configuring different ~INetworkConnectionVisualizer submodules from INI files.
+
+Source:
+networkConnectionVisualizer: &lt;default(&quot;NetworkConnectionCanvasVisualizer&quot;)&gt; like INetworkConnectionVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,400&quot;);
+}" alt="networkConnectionVisualizer : like INetworkConnectionVisualizer
+
+NetworkConnectionCanvasVisualizer [from inet] ↗: Visualizes multiple network connections on a 2D canvas.
+
+INetworkConnectionVisualizer [from inet] ↗: Interface allows configuring different ~INetworkConnectionVisualizer submodules from INI files.
+
+Source:
+networkConnectionVisualizer: &lt;default(&quot;NetworkConnectionCanvasVisualizer&quot;)&gt; like INetworkConnectionVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,400&quot;);
+}" coords="52,420,253,485">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.mobility.MobilityCanvasVisualizer.html" title="mobilityVisualizer : like IMobilityVisualizer
+
+MobilityCanvasVisualizer [from inet] ↗: Visualizes multiple mobilities on a 2D canvas.
+
+IMobilityVisualizer [from inet] ↗: Interface allows configuring different ~IMobilityVisualizer submodules from INI files.
+
+Source:
+mobilityVisualizer: &lt;default(&quot;MobilityCanvasVisualizer&quot;)&gt; like IMobilityVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,500&quot;);
+}" alt="mobilityVisualizer : like IMobilityVisualizer
+
+MobilityCanvasVisualizer [from inet] ↗: Visualizes multiple mobilities on a 2D canvas.
+
+IMobilityVisualizer [from inet] ↗: Interface allows configuring different ~IMobilityVisualizer submodules from INI files.
+
+Source:
+mobilityVisualizer: &lt;default(&quot;MobilityCanvasVisualizer&quot;)&gt; like IMobilityVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,500&quot;);
+}" coords="91,520,213,585">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.StatisticCanvasVisualizer.html" title="statisticVisualizer : like IStatisticVisualizer
+
+StatisticCanvasVisualizer [from inet] ↗: Visualizes statistics on a 2D canvas.
+
+IStatisticVisualizer [from inet] ↗: Interface allows configuring different ~IStatisticVisualizer submodules from INI files.
+
+Source:
+statisticVisualizer: &lt;default(&quot;StatisticCanvasVisualizer&quot;)&gt; like IStatisticVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,600&quot;);
+}" alt="statisticVisualizer : like IStatisticVisualizer
+
+StatisticCanvasVisualizer [from inet] ↗: Visualizes statistics on a 2D canvas.
+
+IStatisticVisualizer [from inet] ↗: Interface allows configuring different ~IStatisticVisualizer submodules from INI files.
+
+Source:
+statisticVisualizer: &lt;default(&quot;StatisticCanvasVisualizer&quot;)&gt; like IStatisticVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,600&quot;);
+}" coords="93,620,211,685">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.InfoCanvasVisualizer.html" title="infoVisualizer : like IInfoVisualizer
+
+InfoCanvasVisualizer [from inet] ↗: Visualizes some information of a submodule for each network node on a 2D canvas.
+
+IInfoVisualizer [from inet] ↗: Interface allows configuring different ~IInfoVisualizer submodules from INI files.
+
+Source:
+infoVisualizer: &lt;default(&quot;InfoCanvasVisualizer&quot;)&gt; like IInfoVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,700&quot;);
+}" alt="infoVisualizer : like IInfoVisualizer
+
+InfoCanvasVisualizer [from inet] ↗: Visualizes some information of a submodule for each network node on a 2D canvas.
+
+IInfoVisualizer [from inet] ↗: Interface allows configuring different ~IInfoVisualizer submodules from INI files.
+
+Source:
+infoVisualizer: &lt;default(&quot;InfoCanvasVisualizer&quot;)&gt; like IInfoVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,700&quot;);
+}" coords="106,720,199,785">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.power.EnergyStorageCanvasVisualizer.html" title="energyStorageVisualizer : like IEnergyStorageVisualizer
+
+EnergyStorageCanvasVisualizer [from inet] ↗: Visualizes `energyStorages` on a 2D canvas.
+
+IEnergyStorageVisualizer [from inet] ↗: Interface allows configuring different ~IEnergyStorageVisualizer submodules from INI files.
+
+Source:
+energyStorageVisualizer: &lt;default(&quot;EnergyStorageCanvasVisualizer&quot;)&gt; like IEnergyStorageVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,800&quot;);
+}" alt="energyStorageVisualizer : like IEnergyStorageVisualizer
+
+EnergyStorageCanvasVisualizer [from inet] ↗: Visualizes `energyStorages` on a 2D canvas.
+
+IEnergyStorageVisualizer [from inet] ↗: Interface allows configuring different ~IEnergyStorageVisualizer submodules from INI files.
+
+Source:
+energyStorageVisualizer: &lt;default(&quot;EnergyStorageCanvasVisualizer&quot;)&gt; like IEnergyStorageVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,800&quot;);
+}" coords="69,820,235,885">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.MediumCanvasVisualizer.html" title="mediumVisualizer : like IMediumVisualizer
+
+MediumCanvasVisualizer [from inet] ↗: Visualizes a medium on a 2D canvas.
+
+IMediumVisualizer [from inet] ↗: Interface allows configuring different ~IMediumVisualizer submodules from INI files.
+
+Source:
+mediumVisualizer: &lt;default(&quot;MediumCanvasVisualizer&quot;)&gt; like IMediumVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,900&quot;);
+}" alt="mediumVisualizer : like IMediumVisualizer
+
+MediumCanvasVisualizer [from inet] ↗: Visualizes a medium on a 2D canvas.
+
+IMediumVisualizer [from inet] ↗: Interface allows configuring different ~IMediumVisualizer submodules from INI files.
+
+Source:
+mediumVisualizer: &lt;default(&quot;MediumCanvasVisualizer&quot;)&gt; like IMediumVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,900&quot;);
+}" coords="90,920,214,985">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.TracingObstacleLossCanvasVisualizer.html" title="obstacleLossVisualizer : like ITracingObstacleLossVisualizer
+
+TracingObstacleLossCanvasVisualizer [from inet] ↗: Visualizes obstacle loss on a 2D canvas.
+
+ITracingObstacleLossVisualizer [from inet] ↗: Interface allows configuring different ~ITracingObstacleLossVisualizer submodules from INI files.
+
+Source:
+obstacleLossVisualizer: &lt;default(&quot;TracingObstacleLossCanvasVisualizer&quot;)&gt; like ITracingObstacleLossVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,1000&quot;);
+}" alt="obstacleLossVisualizer : like ITracingObstacleLossVisualizer
+
+TracingObstacleLossCanvasVisualizer [from inet] ↗: Visualizes obstacle loss on a 2D canvas.
+
+ITracingObstacleLossVisualizer [from inet] ↗: Interface allows configuring different ~ITracingObstacleLossVisualizer submodules from INI files.
+
+Source:
+obstacleLossVisualizer: &lt;default(&quot;TracingObstacleLossCanvasVisualizer&quot;)&gt; like ITracingObstacleLossVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,1000&quot;);
+}" coords="75,1020,229,1085">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.PacketDropCanvasVisualizer.html" title="packetDropVisualizer : like IPacketDropVisualizer
+
+PacketDropCanvasVisualizer [from inet] ↗: Visualizes packet drops on a 2D canvas.
+
+IPacketDropVisualizer [from inet] ↗: Interface allows configuring different ~IPacketDropVisualizer submodules from INI files.
+
+Source:
+packetDropVisualizer: &lt;default(&quot;PacketDropCanvasVisualizer&quot;)&gt; like IPacketDropVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,1100&quot;);
+}" alt="packetDropVisualizer : like IPacketDropVisualizer
+
+PacketDropCanvasVisualizer [from inet] ↗: Visualizes packet drops on a 2D canvas.
+
+IPacketDropVisualizer [from inet] ↗: Interface allows configuring different ~IPacketDropVisualizer submodules from INI files.
+
+Source:
+packetDropVisualizer: &lt;default(&quot;PacketDropCanvasVisualizer&quot;)&gt; like IPacketDropVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,1100&quot;);
+}" coords="79,1120,225,1185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.flow.PacketFlowCanvasVisualizer.html" title="packetFlowVisualizer : like IPacketFlowVisualizer
+
+PacketFlowCanvasVisualizer [from inet] ↗
+
+IPacketFlowVisualizer [from inet] ↗
+
+Source:
+packetFlowVisualizer: &lt;default(&quot;PacketFlowCanvasVisualizer&quot;)&gt; like IPacketFlowVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,1200&quot;);
+}" alt="packetFlowVisualizer : like IPacketFlowVisualizer
+
+PacketFlowCanvasVisualizer [from inet] ↗
+
+IPacketFlowVisualizer [from inet] ↗
+
+Source:
+packetFlowVisualizer: &lt;default(&quot;PacketFlowCanvasVisualizer&quot;)&gt; like IPacketFlowVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=150,1200&quot;);
+}" coords="80,1220,224,1285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.QueueCanvasVisualizer.html" title="queueVisualizer : like IQueueVisualizer
+
+QueueCanvasVisualizer [from inet] ↗: Visualizes queues on a 2D canvas.
+
+IQueueVisualizer [from inet] ↗: Interface allows configuring different ~IQueueVisualizer submodules from INI files.
+
+Source:
+queueVisualizer: &lt;default(&quot;QueueCanvasVisualizer&quot;)&gt; like IQueueVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,100&quot;);
+}" alt="queueVisualizer : like IQueueVisualizer
+
+QueueCanvasVisualizer [from inet] ↗: Visualizes queues on a 2D canvas.
+
+IQueueVisualizer [from inet] ↗: Interface allows configuring different ~IQueueVisualizer submodules from INI files.
+
+Source:
+queueVisualizer: &lt;default(&quot;QueueCanvasVisualizer&quot;)&gt; like IQueueVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,100&quot;);
+}" coords="398,120,507,185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.common.GateScheduleCanvasVisualizer.html" title="gateScheduleVisualizer : like IGateScheduleVisualizer
+
+GateScheduleCanvasVisualizer [from inet] ↗: Visualizes gates on a 2D canvas.
+
+IGateScheduleVisualizer [from inet] ↗: Interface allows configuring different ~IGateScheduleVisualizer submodules from INI files.
+
+Source:
+gateScheduleVisualizer: &lt;default(&quot;GateScheduleCanvasVisualizer&quot;)&gt; like IGateScheduleVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,200&quot;);
+}" alt="gateScheduleVisualizer : like IGateScheduleVisualizer
+
+GateScheduleCanvasVisualizer [from inet] ↗: Visualizes gates on a 2D canvas.
+
+IGateScheduleVisualizer [from inet] ↗: Interface allows configuring different ~IGateScheduleVisualizer submodules from INI files.
+
+Source:
+gateScheduleVisualizer: &lt;default(&quot;GateScheduleCanvasVisualizer&quot;)&gt; like IGateScheduleVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,200&quot;);
+}" coords="373,220,531,285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.RadioCanvasVisualizer.html" title="radioVisualizer : like IRadioVisualizer
+
+RadioCanvasVisualizer [from inet] ↗: Visualizes radios on a 2D canvas.
+
+IRadioVisualizer [from inet] ↗: Interface allows configuring different ~IRadioVisualizer submodules from INI files.
+
+Source:
+radioVisualizer: &lt;default(&quot;RadioCanvasVisualizer&quot;)&gt; like IRadioVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,300&quot;);
+}" alt="radioVisualizer : like IRadioVisualizer
+
+RadioCanvasVisualizer [from inet] ↗: Visualizes radios on a 2D canvas.
+
+IRadioVisualizer [from inet] ↗: Interface allows configuring different ~IRadioVisualizer submodules from INI files.
+
+Source:
+radioVisualizer: &lt;default(&quot;RadioCanvasVisualizer&quot;)&gt; like IRadioVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,300&quot;);
+}" coords="401,320,503,385">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.PhysicalLinkCanvasVisualizer.html" title="physicalLinkVisualizer : like IPhysicalLinkVisualizer
+
+PhysicalLinkCanvasVisualizer [from inet] ↗: Visualizes physical layer links on a 2D canvas.
+
+IPhysicalLinkVisualizer [from inet] ↗: Interface allows configuring different ~IPhysicalLinkVisualizer submodules from INI files.
+
+Source:
+physicalLinkVisualizer: &lt;default(&quot;PhysicalLinkCanvasVisualizer&quot;)&gt; like IPhysicalLinkVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,400&quot;);
+}" alt="physicalLinkVisualizer : like IPhysicalLinkVisualizer
+
+PhysicalLinkCanvasVisualizer [from inet] ↗: Visualizes physical layer links on a 2D canvas.
+
+IPhysicalLinkVisualizer [from inet] ↗: Interface allows configuring different ~IPhysicalLinkVisualizer submodules from INI files.
+
+Source:
+physicalLinkVisualizer: &lt;default(&quot;PhysicalLinkCanvasVisualizer&quot;)&gt; like IPhysicalLinkVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,400&quot;);
+}" coords="377,420,527,485">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.InterfaceTableCanvasVisualizer.html" title="interfaceTableVisualizer : like IInterfaceTableVisualizer
+
+InterfaceTableCanvasVisualizer [from inet] ↗: Visualizes interface tables on a 2D canvas.
+
+IInterfaceTableVisualizer [from inet] ↗: Interface allows configuring different ~IInterfaceTableVisualizer submodules from INI files.
+
+Source:
+interfaceTableVisualizer: &lt;default(&quot;InterfaceTableCanvasVisualizer&quot;)&gt; like IInterfaceTableVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,500&quot;);
+}" alt="interfaceTableVisualizer : like IInterfaceTableVisualizer
+
+InterfaceTableCanvasVisualizer [from inet] ↗: Visualizes interface tables on a 2D canvas.
+
+IInterfaceTableVisualizer [from inet] ↗: Interface allows configuring different ~IInterfaceTableVisualizer submodules from INI files.
+
+Source:
+interfaceTableVisualizer: &lt;default(&quot;InterfaceTableCanvasVisualizer&quot;)&gt; like IInterfaceTableVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,500&quot;);
+}" coords="371,520,533,585">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.DataLinkCanvasVisualizer.html" title="dataLinkVisualizer : like IDataLinkVisualizer
+
+DataLinkCanvasVisualizer [from inet] ↗: Visualizes data link layer links on a 2D canvas.
+
+IDataLinkVisualizer [from inet] ↗: Interface allows configuring different ~IDataLinkVisualizer submodules from INI files.
+
+Source:
+dataLinkVisualizer: &lt;default(&quot;DataLinkCanvasVisualizer&quot;)&gt; like IDataLinkVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,600&quot;);
+}" alt="dataLinkVisualizer : like IDataLinkVisualizer
+
+DataLinkCanvasVisualizer [from inet] ↗: Visualizes data link layer links on a 2D canvas.
+
+IDataLinkVisualizer [from inet] ↗: Interface allows configuring different ~IDataLinkVisualizer submodules from INI files.
+
+Source:
+dataLinkVisualizer: &lt;default(&quot;DataLinkCanvasVisualizer&quot;)&gt; like IDataLinkVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,600&quot;);
+}" coords="390,620,515,685">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.LinkBreakCanvasVisualizer.html" title="linkBreakVisualizer : like ILinkBreakVisualizer
+
+LinkBreakCanvasVisualizer [from inet] ↗: Visualizes link breaks on a 2D canvas.
+
+ILinkBreakVisualizer [from inet] ↗: Interface allows configuring different ~ILinkBreakVisualizer submodules from INI files.
+
+Source:
+linkBreakVisualizer: &lt;default(&quot;LinkBreakCanvasVisualizer&quot;)&gt; like ILinkBreakVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,700&quot;);
+}" alt="linkBreakVisualizer : like ILinkBreakVisualizer
+
+LinkBreakCanvasVisualizer [from inet] ↗: Visualizes link breaks on a 2D canvas.
+
+ILinkBreakVisualizer [from inet] ↗: Interface allows configuring different ~ILinkBreakVisualizer submodules from INI files.
+
+Source:
+linkBreakVisualizer: &lt;default(&quot;LinkBreakCanvasVisualizer&quot;)&gt; like ILinkBreakVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,700&quot;);
+}" coords="387,720,518,785">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.linklayer.Ieee80211CanvasVisualizer.html" title="ieee80211Visualizer : like IIeee80211Visualizer
+
+Ieee80211CanvasVisualizer [from inet] ↗: Visualizes IEEE 802.11 associations on a 2D canvas.
+
+IIeee80211Visualizer [from inet] ↗: Interface allows configuring different ~IIeee80211Visualizer submodules from INI files.
+
+Source:
+ieee80211Visualizer: &lt;default(&quot;Ieee80211CanvasVisualizer&quot;)&gt; like IIeee80211Visualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,800&quot;);
+}" alt="ieee80211Visualizer : like IIeee80211Visualizer
+
+Ieee80211CanvasVisualizer [from inet] ↗: Visualizes IEEE 802.11 associations on a 2D canvas.
+
+IIeee80211Visualizer [from inet] ↗: Interface allows configuring different ~IIeee80211Visualizer submodules from INI files.
+
+Source:
+ieee80211Visualizer: &lt;default(&quot;Ieee80211CanvasVisualizer&quot;)&gt; like IIeee80211Visualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,800&quot;);
+}" coords="385,820,519,885">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.networklayer.NetworkRouteCanvasVisualizer.html" title="networkRouteVisualizer : like INetworkRouteVisualizer
+
+NetworkRouteCanvasVisualizer [from inet] ↗: Visualizes network routes on a 2D canvas.
+
+INetworkRouteVisualizer [from inet] ↗: Interface allows configuring different ~INetworkRouteVisualizer submodules from INI files.
+
+Source:
+networkRouteVisualizer: &lt;default(&quot;NetworkRouteCanvasVisualizer&quot;)&gt; like INetworkRouteVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,900&quot;);
+}" alt="networkRouteVisualizer : like INetworkRouteVisualizer
+
+NetworkRouteCanvasVisualizer [from inet] ↗: Visualizes network routes on a 2D canvas.
+
+INetworkRouteVisualizer [from inet] ↗: Interface allows configuring different ~INetworkRouteVisualizer submodules from INI files.
+
+Source:
+networkRouteVisualizer: &lt;default(&quot;NetworkRouteCanvasVisualizer&quot;)&gt; like INetworkRouteVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,900&quot;);
+}" coords="371,920,534,985">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.networklayer.RoutingTableCanvasVisualizer.html" title="routingTableVisualizer : like IRoutingTableVisualizer
+
+RoutingTableCanvasVisualizer [from inet] ↗: Visualizes routes in the routing tables on a 2D canvas.
+
+IRoutingTableVisualizer [from inet] ↗: Interface allows configuring different ~IRoutingTableVisualizer submodules from INI files.
+
+Source:
+routingTableVisualizer: &lt;default(&quot;RoutingTableCanvasVisualizer&quot;)&gt; like IRoutingTableVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,1000&quot;);
+}" alt="routingTableVisualizer : like IRoutingTableVisualizer
+
+RoutingTableCanvasVisualizer [from inet] ↗: Visualizes routes in the routing tables on a 2D canvas.
+
+IRoutingTableVisualizer [from inet] ↗: Interface allows configuring different ~IRoutingTableVisualizer submodules from INI files.
+
+Source:
+routingTableVisualizer: &lt;default(&quot;RoutingTableCanvasVisualizer&quot;)&gt; like IRoutingTableVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,1000&quot;);
+}" coords="376,1020,529,1085">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.transportlayer.TransportRouteCanvasVisualizer.html" title="transportRouteVisualizer : like ITransportRouteVisualizer
+
+TransportRouteCanvasVisualizer [from inet] ↗: Visualizes transport layer routes on a 2D canvas.
+
+ITransportRouteVisualizer [from inet] ↗: Interface allows configuring different ~ITransportRouteVisualizer submodules from INI files.
+
+Source:
+transportRouteVisualizer: &lt;default(&quot;TransportRouteCanvasVisualizer&quot;)&gt; like ITransportRouteVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,1100&quot;);
+}" alt="transportRouteVisualizer : like ITransportRouteVisualizer
+
+TransportRouteCanvasVisualizer [from inet] ↗: Visualizes transport layer routes on a 2D canvas.
+
+ITransportRouteVisualizer [from inet] ↗: Interface allows configuring different ~ITransportRouteVisualizer submodules from INI files.
+
+Source:
+transportRouteVisualizer: &lt;default(&quot;TransportRouteCanvasVisualizer&quot;)&gt; like ITransportRouteVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,1100&quot;);
+}" coords="367,1120,537,1185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.transportlayer.TransportConnectionCanvasVisualizer.html" title="transportConnectionVisualizer : like ITransportConnectionVisualizer
+
+TransportConnectionCanvasVisualizer [from inet] ↗: Visualizes transport layer connections on a 2D canvas.
+
+ITransportConnectionVisualizer [from inet] ↗: Interface allows configuring different ~ITransportConnectionVisualizer submodules from INI files.
+
+Source:
+transportConnectionVisualizer: &lt;default(&quot;TransportConnectionCanvasVisualizer&quot;)&gt; like ITransportConnectionVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,1200&quot;);
+}" alt="transportConnectionVisualizer : like ITransportConnectionVisualizer
+
+TransportConnectionCanvasVisualizer [from inet] ↗: Visualizes transport layer connections on a 2D canvas.
+
+ITransportConnectionVisualizer [from inet] ↗: Interface allows configuring different ~ITransportConnectionVisualizer submodules from INI files.
+
+Source:
+transportConnectionVisualizer: &lt;default(&quot;TransportConnectionCanvasVisualizer&quot;)&gt; like ITransportConnectionVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=450,1200&quot;);
+}" coords="348,1220,556,1285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.configurator.FailureProtectionConfigurationCanvasVisualizer.html" title="failureProtectionConfigurationVisualizer : like IFailureProtectionConfigurationVisualizer
+
+FailureProtectionConfigurationCanvasVisualizer [from inet] ↗
+
+IFailureProtectionConfigurationVisualizer [from inet] ↗: Interface allows configuring different ~IFailureProtectionConfigurationVisualizer submodules from...
+
+Source:
+failureProtectionConfigurationVisualizer: &lt;default(&quot;FailureProtectionConfigurationCanvasVisualizer&quot;)&gt; like IFailureProtectionConfigurationVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,100&quot;);
+}" alt="failureProtectionConfigurationVisualizer : like IFailureProtectionConfigurationVisualizer
+
+FailureProtectionConfigurationCanvasVisualizer [from inet] ↗
+
+IFailureProtectionConfigurationVisualizer [from inet] ↗: Interface allows configuring different ~IFailureProtectionConfigurationVisualizer submodules from...
+
+Source:
+failureProtectionConfigurationVisualizer: &lt;default(&quot;FailureProtectionConfigurationCanvasVisualizer&quot;)&gt; like IFailureProtectionConfigurationVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,100&quot;);
+}" coords="614,120,890,185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.configurator.StreamRedundancyConfigurationCanvasVisualizer.html" title="streamRedundancyConfigurationVisualizer : like IStreamRedundancyConfigurationVisualizer
+
+StreamRedundancyConfigurationCanvasVisualizer [from inet] ↗: Visualizes stream redundancy configurations on a canvas by displaying polyline arrows representing...
+
+IStreamRedundancyConfigurationVisualizer [from inet] ↗: Interface allows configuring different ~IStreamRedundancyConfigurationVisualizer submodules from...
+
+Source:
+streamRedundancyConfigurationVisualizer: &lt;default(&quot;StreamRedundancyConfigurationCanvasVisualizer&quot;)&gt; like IStreamRedundancyConfigurationVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,200&quot;);
+}" alt="streamRedundancyConfigurationVisualizer : like IStreamRedundancyConfigurationVisualizer
+
+StreamRedundancyConfigurationCanvasVisualizer [from inet] ↗: Visualizes stream redundancy configurations on a canvas by displaying polyline arrows representing...
+
+IStreamRedundancyConfigurationVisualizer [from inet] ↗: Interface allows configuring different ~IStreamRedundancyConfigurationVisualizer submodules from...
+
+Source:
+streamRedundancyConfigurationVisualizer: &lt;default(&quot;StreamRedundancyConfigurationCanvasVisualizer&quot;)&gt; like IStreamRedundancyConfigurationVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,200&quot;);
+}" coords="606,220,899,285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.physicallayer.ChannelCanvasVisualizer.html" title="channelVisualizer : like IChannelVisualizer
+
+ChannelCanvasVisualizer [from inet] ↗
+
+IChannelVisualizer [from inet] ↗
+
+Source:
+channelVisualizer: &lt;default(&quot;ChannelCanvasVisualizer&quot;)&gt; like IChannelVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,300&quot;);
+}" alt="channelVisualizer : like IChannelVisualizer
+
+ChannelCanvasVisualizer [from inet] ↗
+
+IChannelVisualizer [from inet] ↗
+
+Source:
+channelVisualizer: &lt;default(&quot;ChannelCanvasVisualizer&quot;)&gt; like IChannelVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,300&quot;);
+}" coords="692,320,812,385">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoMapVisualizer.html" title="geoMapVisualizer : like IGeoMapVisualizer
+
+IGeoMapVisualizer [from inet] ↗: Interface allows configuring different ~IGeoMapVisualizer submodules from INI files.
+
+Source:
+geoMapVisualizer: &lt;default(&quot;&quot;)&gt; like IGeoMapVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,400&quot;);
+}" alt="geoMapVisualizer : like IGeoMapVisualizer
+
+IGeoMapVisualizer [from inet] ↗: Interface allows configuring different ~IGeoMapVisualizer submodules from INI files.
+
+Source:
+geoMapVisualizer: &lt;default(&quot;&quot;)&gt; like IGeoMapVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,400&quot;);
+}" coords="691,420,813,485">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoSkyViewVisualizer.html" title="geoSkyViewVisualizer : like IGeoSkyViewVisualizer
+
+IGeoSkyViewVisualizer [from inet] ↗: Interface allows configuring different ~IGeoSkyViewVisualizer submodules from INI files.
+
+Source:
+geoSkyViewVisualizer: &lt;default(&quot;&quot;)&gt; like IGeoSkyViewVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,500&quot;);
+}" alt="geoSkyViewVisualizer : like IGeoSkyViewVisualizer
+
+IGeoSkyViewVisualizer [from inet] ↗: Interface allows configuring different ~IGeoSkyViewVisualizer submodules from INI files.
+
+Source:
+geoSkyViewVisualizer: &lt;default(&quot;&quot;)&gt; like IGeoSkyViewVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,500&quot;);
+}" coords="678,520,826,585">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html" title="geoHorizonVisualizer : like IGeoHorizonVisualizer
+
+IGeoHorizonVisualizer [from inet] ↗: Interface allows configuring different ~IGeoHorizonVisualizer submodules from INI files.
+
+Source:
+geoHorizonVisualizer: &lt;default(&quot;&quot;)&gt; like IGeoHorizonVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,600&quot;);
+}" alt="geoHorizonVisualizer : like IGeoHorizonVisualizer
+
+IGeoHorizonVisualizer [from inet] ↗: Interface allows configuring different ~IGeoHorizonVisualizer submodules from INI files.
+
+Source:
+geoHorizonVisualizer: &lt;default(&quot;&quot;)&gt; like IGeoHorizonVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,600&quot;);
+}" coords="679,620,826,685">
+<area shape="rect" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" title="packetExchangeVisualizer : like IPacketExchangeVisualizer
+
+Source:
+packetExchangeVisualizer: &lt;default(&quot;&quot;)&gt; like IPacketExchangeVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,700&quot;);
+}" alt="packetExchangeVisualizer : like IPacketExchangeVisualizer
+
+Source:
+packetExchangeVisualizer: &lt;default(&quot;&quot;)&gt; like IPacketExchangeVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,700&quot;);
+}" coords="664,720,840,785">
+<area shape="rect" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" title="automotiveBusVisualizer : like IAutomotiveBusVisualizer
+
+IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
+
+Source:
+automotiveBusVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,800&quot;);
+}" alt="automotiveBusVisualizer : like IAutomotiveBusVisualizer
+
+IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
+
+Source:
+automotiveBusVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,800&quot;);
+}" coords="667,820,837,885">
+<area shape="rect" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html" title="automotiveEventChainVisualizer : like IAutomotiveEventChainVisualizer
+
+IAutomotiveEventChainVisualizer: Visualizes observations from an automotive warning and actuator scenario.
+
+Source:
+automotiveEventChainVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveEventChainVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,900&quot;);
+}" alt="automotiveEventChainVisualizer : like IAutomotiveEventChainVisualizer
+
+IAutomotiveEventChainVisualizer: Visualizes observations from an automotive warning and actuator scenario.
+
+Source:
+automotiveEventChainVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveEventChainVisualizer if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=750,900&quot;);
+}" coords="642,920,862,985">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-usage.png" width="683" height="190" usemap="#rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-usage"/>
+<map id="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-usage" name="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-usage">
+<area shape="rect" id="node1" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html" target="_parent" title="Compound Module AutomotiveIntegratedCanvasVisualizer" alt="" coords="178,81,454,109"/>
+<area shape="rect" id="node2" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" target="_parent" title="Module Interface IAutomotiveBusVisualizer" alt="" coords="6,157,195,185"/>
+<area shape="rect" id="node3" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="219,157,413,185"/>
+<area shape="rect" id="node4" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html" target="_parent" title="Module Interface IAutomotiveEventChainVisualizer" alt="" coords="438,157,677,185"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.someip.SomeIpExchange.html" target="_parent" title="Network SomeIpExchange" alt="" coords="250,6,383,33"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-inheritance.png" width="287" height="114" usemap="#rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-inheritance"/>
+<map id="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-inheritance" name="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer-inheritance">
+<area shape="rect" id="node1" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html" target="_parent" title="Compound Module AutomotiveIntegratedCanvasVisualizer" alt="" coords="6,81,282,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.integrated.IntegratedCanvasVisualizer.html" target="_parent" title="Compound Module IntegratedCanvasVisualizer [from inet] ↗" alt="" coords="44,6,244,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.someip.SomeIpExchange" href="rodas.examples.automotive.someip.SomeIpExchange.html">SomeIpExchange</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.integrated.IntegratedCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.integrated.IntegratedCanvasVisualizer.html">IntegratedCanvasVisualizer</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Integrates all canvas visualizers into a single module. It
+supports disabling any submodule visualizer by providing an empty string as
+its type.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ISceneVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ISceneVisualizer.html">sceneVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ISceneVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ISceneVisualizer.html">sceneVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPhysicalEnvironmentVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalEnvironmentVisualizer.html">physicalEnvironmentVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPhysicalEnvironmentVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalEnvironmentVisualizer.html">physicalEnvironmentVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.INetworkNodeVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkNodeVisualizer.html">networkNodeVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.INetworkNodeVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkNodeVisualizer.html">networkNodeVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.INetworkConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkConnectionVisualizer.html">networkConnectionVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.INetworkConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkConnectionVisualizer.html">networkConnectionVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IMobilityVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMobilityVisualizer.html">mobilityVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IMobilityVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMobilityVisualizer.html">mobilityVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IStatisticVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStatisticVisualizer.html">statisticVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IStatisticVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStatisticVisualizer.html">statisticVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IInfoVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInfoVisualizer.html">infoVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IInfoVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInfoVisualizer.html">infoVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IEnergyStorageVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IEnergyStorageVisualizer.html">energyStorageVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IEnergyStorageVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IEnergyStorageVisualizer.html">energyStorageVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IMediumVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMediumVisualizer.html">mediumVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IMediumVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMediumVisualizer.html">mediumVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ITracingObstacleLossVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITracingObstacleLossVisualizer.html">obstacleLossVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ITracingObstacleLossVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITracingObstacleLossVisualizer.html">obstacleLossVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPacketDropVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketDropVisualizer.html">packetDropVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPacketDropVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketDropVisualizer.html">packetDropVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPacketFlowVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketFlowVisualizer.html">packetFlowVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPacketFlowVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketFlowVisualizer.html">packetFlowVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IQueueVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IQueueVisualizer.html">queueVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IQueueVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IQueueVisualizer.html">queueVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGateScheduleVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGateScheduleVisualizer.html">gateScheduleVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGateScheduleVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGateScheduleVisualizer.html">gateScheduleVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IRadioVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRadioVisualizer.html">radioVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IRadioVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRadioVisualizer.html">radioVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPhysicalLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalLinkVisualizer.html">physicalLinkVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IPhysicalLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalLinkVisualizer.html">physicalLinkVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IInterfaceTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInterfaceTableVisualizer.html">interfaceTableVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IInterfaceTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInterfaceTableVisualizer.html">interfaceTableVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IDataLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IDataLinkVisualizer.html">dataLinkVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IDataLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IDataLinkVisualizer.html">dataLinkVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ILinkBreakVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ILinkBreakVisualizer.html">linkBreakVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ILinkBreakVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ILinkBreakVisualizer.html">linkBreakVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IIeee80211Visualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IIeee80211Visualizer.html">ieee80211Visualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IIeee80211Visualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IIeee80211Visualizer.html">ieee80211Visualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.INetworkRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkRouteVisualizer.html">networkRouteVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.INetworkRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkRouteVisualizer.html">networkRouteVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IRoutingTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRoutingTableVisualizer.html">routingTableVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IRoutingTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRoutingTableVisualizer.html">routingTableVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ITransportRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportRouteVisualizer.html">transportRouteVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ITransportRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportRouteVisualizer.html">transportRouteVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ITransportConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportConnectionVisualizer.html">transportConnectionVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.ITransportConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportConnectionVisualizer.html">transportConnectionVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IFailureProtectionConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IFailureProtectionConfigurationVisualizer.html">failureProtectionConfigurationVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IFailureProtectionConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IFailureProtectionConfigurationVisualizer.html">failureProtectionConfigurationVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer.html">streamRedundancyConfigurationVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer.html">streamRedundancyConfigurationVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoMapVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoMapVisualizer.html">geoMapVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoMapVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoMapVisualizer.html">geoMapVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoSkyViewVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoSkyViewVisualizer.html">geoSkyViewVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoSkyViewVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoSkyViewVisualizer.html">geoSkyViewVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.mapVisualizer</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IPacketExchangeVisualizer" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html">packetExchangeVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IPacketExchangeVisualizer" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html">packetExchangeVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">automotiveBusVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">automotiveBusVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveEventChainVisualizer" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html">automotiveEventChainVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveEventChainVisualizer" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html">automotiveEventChainVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">AutomotiveIntegratedCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IntegratedCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">packetExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,700&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">automotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,800&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">automotiveEventChainVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveEventChainVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,900&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+}
+</span></pre>
+File: <a href="src-rodas-visualizer-canvas-integrated-AutomotiveIntegratedCanvasVisualizer.ned.html">src/rodas/visualizer/canvas/integrated/AutomotiveIntegratedCanvasVisualizer.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

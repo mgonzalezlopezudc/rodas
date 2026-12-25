@@ -1,0 +1,704 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>CanBus</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">CanBus</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_physicallayer_wired_can">rodas.physicallayer.wired.can</a></p>
+<h2 class="comptitle" style="float: left;">CanBus</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR
+priority arbitration, wired-AND ACK aggregation, and Error/Overload frame
+superposition without per-bit simulation events.</p>
+<p>Collects simultaneous <a title="inet::physicallayer::CanSignal" href="inet-physicallayer-CanSignal.html">CanSignal</a> arbitration bids over <tt>arbitrationWindow</tt>,
+resolves bitwise CSMA/CR priority (detecting post-arbitration collisions on
+tied IDs), enforces 3-bit Intermission (IFS), models active/passive error
+flag superposition and up to two consecutive overload frames, and tracks
+bus-off / protocol-exception 11-bit recessive integration sequences. Optional
+high-fidelity physical checks include propagation-segment validation
+(<tt>enablePropagationDelay</tt>), quantum-grid receiver sampling
+(<tt>enableNominalSampling</tt>), propagation-aware transmitter ACK pulse sampling
+(<tt>enableAckTiming</tt>), and per-receiver ACK/EOF trailer validation
+(<tt>enableReceiverTrailerSampling</tt>).</p>
+<p><b>See also:</b> <a title="rodas.physicallayer.wired.can.ICanBus" href="rodas.physicallayer.wired.can.ICanBus.html">ICanBus</a>, <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>, <a title="inet::physicallayer::CanSignal" href="inet-physicallayer-CanSignal.html">CanSignal</a></p>
+<img src="rodas.physicallayer.wired.can.CanBus-type.png" width="96" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="" alt="" coords="0,35,96,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.physicallayer.wired.can.CanBus-inheritance.png" width="224" height="114" usemap="#rodas.physicallayer.wired.can.CanBus-inheritance"/>
+<map id="rodas.physicallayer.wired.can.CanBus-inheritance" name="rodas.physicallayer.wired.can.CanBus-inheritance">
+<area shape="rect" id="node1" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="85,81,157,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="6,6,120,33"/>
+<area shape="rect" id="node3" href="rodas.physicallayer.wired.can.ICanBus.html" target="_parent" title="Module Interface ICanBus" alt="" coords="144,6,219,33"/>
+</map>
+<h3 class="subtitle">Used in compound modules</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">GatewayScenario</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.arbitration.CanArbitrationShowcase" href="rodas.showcases.can.arbitration.CanArbitrationShowcase.html">CanArbitrationShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.bitstuffing.CanBitStuffingShowcase" href="rodas.showcases.can.bitstuffing.CanBitStuffingShowcase.html">CanBitStuffingShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.can.CanBusExample" href="rodas.examples.can.CanBusExample.html">CanBusExample</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Three-ECU automotive CAN bus example supporting Classical CAN, CAN FD,
+CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.coexistence.CanCoexistenceShowcase" href="rodas.showcases.can.coexistence.CanCoexistenceShowcase.html">CanCoexistenceShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase" href="rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase.html">CanErrorConfinementShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.filtering.CanFilteringShowcase" href="rodas.showcases.can.filtering.CanFilteringShowcase.html">CanFilteringShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.isotp.CanIsoTpShowcase" href="rodas.showcases.can.isotp.CanIsoTpShowcase.html">CanIsoTpShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase" href="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase.html">CanRtrOneShotShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.VehiclePlatform" href="rodas.examples.automotive.platform.VehiclePlatform.html">VehiclePlatform</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>arbitrationWindow</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>coincidence window for simultaneous arbitration bids (&lt;= half nominal bit time)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>nominalBitrate</td>
+      <td>double</td>
+      <td>500kbps</td>
+      <td>
+<p>bus-wide nominal bit rate used for arbitration, IFS, error/overload timing, and occupancy</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>enablePropagationDelay</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>enable analytical propagation-segment budget checks and propagation-delayed ACK/delivery timing</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>enableNominalSampling</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>enable quantum-grid waveform sampling at compatible receivers across nominal and data phases</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>enableAckTiming</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>sample propagated receiver ACK pulses on each transmitter's nominal bit clock</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>enableReceiverTrailerSampling</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>sample ACK and EOF bits on each receiver's clock for trailer checks (implies enableAckTiming)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>busLength</td>
+      <td>double</td>
+      <td>0m</td>
+      <td>
+<p>default cable length used when nodePositions is empty</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>propagationSpeed</td>
+      <td>double</td>
+      <td>2e8mps</td>
+      <td>
+<p>signal propagation speed along the wired CAN bus</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>nodePositions</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>optional comma-separated linear bus offsets in meters, one per port[] index</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>enableControllerMonitoring</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Use attached CanPhy controllers for arbitration, fault monitoring and flag drive.
+Arbitration is evaluated in bit order during bid resolution.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>reportArbitrationLossAtBitTime</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>delay CAN_SIG_ARB_LOST notifications until the exact losing bit time</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>CanBus</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=misc/node_vs</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>port [ ]</td>
+      <td>inout</td>
+      <td></td>
+      <td>
+<p>bidirectional bus port vector connecting attached CanPhy transceivers</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>canReceiverSample</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Analytical samples emitted in calculation order, 2 * port index + level</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canReceiverSampleTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>Analytical offset from SOF, immediately after canReceiverSample</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canReceiverXlAckSample</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Calculated XL receiver validation sample, 2 * port + dominant level</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canReceiverEofFault</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Calculated dominant fault sample, 2 * port + 1 for final EOF or + 0 for penultimate EOF</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canReceiverOverload</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Receiver port reacting to a dominant final EOF bit</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canReceiverAckDelimiter</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Analytical receiver delimiter sample: 2 * port index + dominant level</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canAckPulseScheduled</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Receiver port, with the local interval in CanAckPulse details</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canReceiverResync</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Nonzero correction in time quanta, after the corresponding canReceiverSample</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canProtocolException</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>2 * port index + 1 on entry, + 0 after reintegration</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canWireValidationError</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Error type found by the shared wire bitstream validator</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canAckContributor</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Each contributing receiver port at a transmitter sample or untimed ACK decision</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canAckSample</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>ACK sample: 2 * observing port index + 1 for dominant, + 0 for recessive</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>packetReceived</td>
+      <td>cPacket</td>
+      <td></td>
+      <td>
+<p>emitted with each delivered CanSignal upon successful frame reception</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusArbitrationTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with the elapsed duration of each arbitration phase</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusDataTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with the elapsed duration of each active frame data phase</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusErrorTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with the elapsed duration of each error-frame phase</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusOverloadTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with the elapsed duration of each overload-frame phase</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusIfsTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with the elapsed duration of each Intermission (IFS) phase</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusNominalTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with bus occupancy time spent at nominal bit rate</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusDataRateTime</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>emitted with bus occupancy time spent at fast FD or XL data bit rate</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetReceived</td>
+      <td>bus frames</td>
+      <td>packetReceived</td>
+      <td>count</td>
+      <td></td>
+      <td>none</td>
+      <td>
+<p>total count of frames delivered by the bus</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusArbitrationTime</td>
+      <td>bus arbitration phase time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative bus time spent in arbitration</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusDataTime</td>
+      <td>bus data phase time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative bus time spent in frame transmission</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusErrorTime</td>
+      <td>bus error phase time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative bus time spent in error frames</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusOverloadTime</td>
+      <td>bus overload phase time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative bus time spent in overload frames</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusIfsTime</td>
+      <td>bus IFS phase time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative bus time spent in Intermission (IFS)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusNominalTime</td>
+      <td>bus nominal-bitrate occupancy time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative occupancy at nominal bit rate</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canBusDataRateTime</td>
+      <td>bus data-bitrate occupancy time</td>
+      <td></td>
+      <td>sum</td>
+      <td>s</td>
+      <td>none</td>
+      <td>
+<p>cumulative occupancy at fast FD/XL data bit rate</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR
+// priority arbitration, wired-AND ACK aggregation, and Error/Overload frame
+// superposition without per-bit simulation events.
+//
+// Collects simultaneous ~CanSignal arbitration bids over `arbitrationWindow`,
+// resolves bitwise CSMA/CR priority (detecting post-arbitration collisions on
+// tied IDs), enforces 3-bit Intermission (IFS), models active/passive error
+// flag superposition and up to two consecutive overload frames, and tracks
+// bus-off / protocol-exception 11-bit recessive integration sequences. Optional
+// high-fidelity physical checks include propagation-segment validation
+// (`enablePropagationDelay`), quantum-grid receiver sampling
+// (`enableNominalSampling`), propagation-aware transmitter ACK pulse sampling
+// (`enableAckTiming`), and per-receiver ACK/EOF trailer validation
+// (`enableReceiverTrailerSampling`).
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ICanBus, ~CanPhy, ~CanMac, ~CanSignal
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanBus</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanBus</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">CanBus</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=misc/node_vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">arbitrationWindow</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// coincidence window for simultaneous arbitration bids (&lt;= half nominal bit time)
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nominalBitrate</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">500</span><span style="color: #1a1a1a; ">kbps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// bus-wide nominal bit rate used for arbitration, IFS, error/overload timing, and occupancy
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">enablePropagationDelay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// enable analytical propagation-segment budget checks and propagation-delayed ACK/delivery timing
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">enableNominalSampling</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// enable quantum-grid waveform sampling at compatible receivers across nominal and data phases
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">enableAckTiming</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// sample propagated receiver ACK pulses on each transmitter's nominal bit clock
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">enableReceiverTrailerSampling</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// sample ACK and EOF bits on each receiver's clock for trailer checks (implies enableAckTiming)
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">busLength</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// default cable length used when nodePositions is empty
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">propagationSpeed</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; ">e8mps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// signal propagation speed along the wired CAN bus
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nodePositions</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// optional comma-separated linear bus offsets in meters, one per port[] index
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #a9a9a9; font-style: italic; ">// Use attached CanPhy controllers for arbitration, fault monitoring and flag drive.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #a9a9a9; font-style: italic; ">// Arbitration is evaluated in bit order during bid resolution.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">enableControllerMonitoring</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">reportArbitrationLossAtBitTime</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// delay CAN_SIG_ARB_LOST notifications until the exact losing bit time
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverSample</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Analytical samples emitted in calculation order, 2 * port index + level
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverSampleTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Analytical offset from SOF, immediately after canReceiverSample
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverXlAckSample</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Calculated XL receiver validation sample, 2 * port + dominant level
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverEofFault</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Calculated dominant fault sample, 2 * port + 1 for final EOF or + 0 for penultimate EOF
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverOverload</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Receiver port reacting to a dominant final EOF bit
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverAckDelimiter</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Analytical receiver delimiter sample: 2 * port index + dominant level
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canAckPulseScheduled</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Receiver port, with the local interval in CanAckPulse details
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canReceiverResync</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Nonzero correction in time quanta, after the corresponding canReceiverSample
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canProtocolException</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// 2 * port index + 1 on entry, + 0 after reintegration
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canWireValidationError</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Error type found by the shared wire bitstream validator
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canAckContributor</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Each contributing receiver port at a transmitter sample or untimed ACK decision
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canAckSample</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// ACK sample: 2 * observing port index + 1 for dominant, + 0 for recessive
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">cPacket</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with each delivered CanSignal upon successful frame reception
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusArbitrationTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with the elapsed duration of each arbitration phase
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusDataTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with the elapsed duration of each active frame data phase
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusErrorTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with the elapsed duration of each error-frame phase
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusOverloadTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with the elapsed duration of each overload-frame phase
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusIfsTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with the elapsed duration of each Intermission (IFS) phase
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusNominalTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with bus occupancy time spent at nominal bit rate
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusDataRateTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with bus occupancy time spent at fast FD or XL data bit rate
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus frames&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of frames delivered by the bus
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusArbitrationTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus arbitration phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in arbitration
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusDataTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus data phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in frame transmission
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusErrorTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus error phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in error frames
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusOverloadTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus overload phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in overload frames
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusIfsTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus IFS phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in Intermission (IFS)
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusNominalTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus nominal-bitrate occupancy time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative occupancy at nominal bit rate
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusDataRateTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus data-bitrate occupancy time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative occupancy at fast FD/XL data bit rate
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">[]; </span><span style="color: #a9a9a9; font-style: italic; ">// bidirectional bus port vector connecting attached CanPhy transceivers
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+</span></pre>
+File: <a href="src-rodas-physicallayer-wired-can-CanBus.ned.html">src/rodas/physicallayer/wired/can/CanBus.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

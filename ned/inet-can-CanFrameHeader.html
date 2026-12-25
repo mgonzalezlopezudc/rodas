@@ -1,0 +1,308 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>CanFrameHeader</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">CanFrameHeader</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Namespace <code>inet::can</code></p>
+<h2 class="comptitle" style="float: left;">CanFrameHeader</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #dedede;">
+    <span class="mdl-chip__text">class</span>
+</span><div style="clear: both;"/>
+
+<p>CAN frame header chunk representing Classical CAN, CAN FD, and CAN XL headers.</p>
+<p>Serializes to the 8-byte (Classical CAN / CAN FD) or 12-byte (CAN XL)
+SocketCAN DLT 227 header prefix per LINKTYPE_CAN_SOCKETCAN and Linux
+<tt>include/uapi/linux/can.h</tt>.</p>
+<p><b>See also:</b> <a title="inet::can::CanFrameFormat" href="inet-can-CanFrameFormat.html">CanFrameFormat</a>, <a title="inet::can::CanTag" href="inet-can-CanTag.html">CanTag</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a></p>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>FieldsChunk</td>
+      <td><i>(unknown -- not in documented files)</i></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Fields</h3>
+<table class="fieldstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>chunkLength</td>
+      <td></td>
+      <td>
+<p>serialized header length: 8 B for Classical CAN / CAN FD, 12 B for CAN XL</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>frameFormat</td>
+      <td>CanFrameFormat</td>
+      <td>
+<p>CAN frame format variant (CAN_CBFF, CAN_CEFF, CAN_FBFF, CAN_FEFF, or CAN_XL)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>canId</td>
+      <td>uint32_t</td>
+      <td>
+<p>11-bit Base/Priority ID (0..0x7FF) or 29-bit Extended ID (0..0x1FFFFFFF)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>rtr</td>
+      <td>bool</td>
+      <td>
+<p>Remote Transmission Request flag (Classical CAN only)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>ide</td>
+      <td>bool</td>
+      <td>
+<p>Identifier Extension flag (true for CAN_CEFF and CAN_FEFF)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>fdf</td>
+      <td>bool</td>
+      <td>
+<p>FD Format flag (true for CAN_FBFF, CAN_FEFF, and CAN_XL)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>brs</td>
+      <td>bool</td>
+      <td>
+<p>Bit Rate Switch flag (CAN FD only)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>esi</td>
+      <td>bool</td>
+      <td>
+<p>Error State Indicator flag (CAN FD only)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>err</td>
+      <td>bool</td>
+      <td>
+<p>SocketCAN error frame flag</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>xlf</td>
+      <td>bool</td>
+      <td>
+<p>CAN XL Format flag (mandatory true for CAN_XL)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sec</td>
+      <td>bool</td>
+      <td>
+<p>Simple Extended Content flag (CAN XL only)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>rrs</td>
+      <td>bool</td>
+      <td>
+<p>Remote Request Substitution flag (CAN XL only)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sdt</td>
+      <td>uint8_t</td>
+      <td>
+<p>CAN XL Service Data Unit (SDU) Type (CiA 611-1)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>vcid</td>
+      <td>uint8_t</td>
+      <td>
+<p>CAN XL Virtual CAN Network ID (8-bit)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>af</td>
+      <td>uint32_t</td>
+      <td>
+<p>CAN XL Acceptance Field (32-bit)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dlc</td>
+      <td>uint16_t</td>
+      <td>
+<p>Data Length Code (0..15 for CC/FD; 0..2047 representing len-1 for CAN XL)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>payloadLength</td>
+      <td>uint16_t</td>
+      <td>
+<p>payload length in bytes (0..8 for CC, 0..64 for FD, 1..2048 for XL)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>headerCrc</td>
+      <td>uint32_t</td>
+      <td>
+<p>13-bit Header Preface CRC (PCRC) for CAN XL</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>crc</td>
+      <td>uint32_t</td>
+      <td>
+<p>Frame CRC (CRC-15 for CC, CRC-17/21 for FD, 32-bit FCRC for XL)</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// CAN frame header chunk representing Classical CAN, CAN FD, and CAN XL headers.
+//
+// Serializes to the 8-byte (Classical CAN / CAN FD) or 12-byte (CAN XL)
+// SocketCAN DLT 227 header prefix per LINKTYPE_CAN_SOCKETCAN and Linux
+// `include/uapi/linux/can.h`.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~CanFrameFormat, ~CanTag, ~CanMac
+//
+</span><span style="color: #8b0000; font-weight: bold; ">class</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanFrameHeader</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FieldsChunk</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #1a1a1a; ">chunkLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">B</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">8</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// serialized header length: 8 B for Classical CAN / CAN FD, 12 B for CAN XL
+</span><span style="color: #1a1a1a; font-style: italic; ">
+    </span><span style="color: #1a1a1a; ">CanFrameFormat</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">frameFormat</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">CAN_CBFF</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CAN frame format variant (CAN_CBFF, CAN_CEFF, CAN_FBFF, CAN_FEFF, or CAN_XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// 11-bit Base/Priority ID (0..0x7FF) or 29-bit Extended ID (0..0x1FFFFFFF)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rtr</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// Remote Transmission Request flag (Classical CAN only)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ide</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// Identifier Extension flag (true for CAN_CEFF and CAN_FEFF)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">fdf</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// FD Format flag (true for CAN_FBFF, CAN_FEFF, and CAN_XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">brs</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// Bit Rate Switch flag (CAN FD only)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">esi</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// Error State Indicator flag (CAN FD only)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">err</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// SocketCAN error frame flag
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">xlf</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// CAN XL Format flag (mandatory true for CAN_XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sec</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// Simple Extended Content flag (CAN XL only)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rrs</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// Remote Request Substitution flag (CAN XL only)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sdt</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;    </span><span style="color: #a9a9a9; font-style: italic; ">// CAN XL Service Data Unit (SDU) Type (CiA 611-1)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vcid</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;   </span><span style="color: #a9a9a9; font-style: italic; ">// CAN XL Virtual CAN Network ID (8-bit)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">af</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;    </span><span style="color: #a9a9a9; font-style: italic; ">// CAN XL Acceptance Field (32-bit)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dlc</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;           </span><span style="color: #a9a9a9; font-style: italic; ">// Data Length Code (0..15 for CC/FD; 0..2047 representing len-1 for CAN XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">payloadLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// payload length in bytes (0..8 for CC, 0..64 for FD, 1..2048 for XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">headerCrc</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;     </span><span style="color: #a9a9a9; font-style: italic; ">// 13-bit Header Preface CRC (PCRC) for CAN XL
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">crc</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;           </span><span style="color: #a9a9a9; font-style: italic; ">// Frame CRC (CRC-15 for CC, CRC-17/21 for FD, 32-bit FCRC for XL)
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+</span></pre>
+File: <a href="src-rodas-linklayer-can-common-CanFrameHeader.msg.html">src/rodas/linklayer/can/common/CanFrameHeader.msg</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

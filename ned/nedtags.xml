@@ -1,0 +1,695 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<tagfile>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.AdaptiveBraking</name>
+    <filename>rodas.examples.automotive.platform.AdaptiveBraking.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.gateway.AutomotiveEcu</name>
+    <filename>rodas.applications.automotive.gateway.AutomotiveEcu.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.gateway.AutomotiveGateway</name>
+    <filename>rodas.examples.automotive.gateway.AutomotiveGateway.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.BodyClusters</name>
+    <filename>rodas.examples.automotive.platform.BodyClusters.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.BrakeActuator</name>
+    <filename>rodas.applications.automotive.vehicle.BrakeActuator.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.BrakeCanApp</name>
+    <filename>rodas.applications.automotive.vehicle.BrakeCanApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.BrakeCanReceiver</name>
+    <filename>rodas.examples.automotive.platform.BrakeCanReceiver.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.BrakeCommandSink</name>
+    <filename>rodas.applications.automotive.vehicle.BrakeCommandSink.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.connected.BrakeVehicle</name>
+    <filename>rodas.examples.automotive.connected.BrakeVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.transportlayer.btp.Btp</name>
+    <filename>rodas.transportlayer.btp.Btp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.CamService</name>
+    <filename>rodas.applications.its.CamService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.CamStoppedVehicleDetector</name>
+    <filename>rodas.applications.its.CamStoppedVehicleDetector.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.canapp.CanApp</name>
+    <filename>rodas.applications.canapp.CanApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.arbitration.CanArbitrationShowcase</name>
+    <filename>rodas.showcases.can.arbitration.CanArbitrationShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.bitstuffing.CanBitStuffingShowcase</name>
+    <filename>rodas.showcases.can.bitstuffing.CanBitStuffingShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.can.CanBus</name>
+    <filename>rodas.physicallayer.wired.can.CanBus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.can.CanBusExample</name>
+    <filename>rodas.examples.can.CanBusExample.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.coexistence.CanCoexistenceShowcase</name>
+    <filename>rodas.showcases.can.coexistence.CanCoexistenceShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.canapp.CanDataApp</name>
+    <filename>rodas.applications.canapp.CanDataApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase</name>
+    <filename>rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.filtering.CanFilteringShowcase</name>
+    <filename>rodas.showcases.can.filtering.CanFilteringShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.gateway.CanGateway</name>
+    <filename>rodas.applications.automotive.gateway.CanGateway.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.can.CanInterface</name>
+    <filename>rodas.linklayer.can.CanInterface.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.isotp.CanIsoTpShowcase</name>
+    <filename>rodas.showcases.can.isotp.CanIsoTpShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.can.common.CanLatestValueQueue</name>
+    <filename>rodas.linklayer.can.common.CanLatestValueQueue.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.can.mac.CanMac</name>
+    <filename>rodas.linklayer.can.mac.CanMac.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.node.can.CanNode</name>
+    <filename>rodas.node.can.CanNode.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.can.CanPhy</name>
+    <filename>rodas.physicallayer.wired.can.CanPhy.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase</name>
+    <filename>rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.canapp.CanSignalApp</name>
+    <filename>rodas.applications.canapp.CanSignalApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.connected.ConnectedVehicle</name>
+    <filename>rodas.examples.automotive.connected.ConnectedVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.CooperativeCruiseControl</name>
+    <filename>rodas.applications.its.sumo.CooperativeCruiseControl.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.merge.CooperativeMerge</name>
+    <filename>rodas.examples.automotive.merge.CooperativeMerge.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.CooperativeMergeApp</name>
+    <filename>rodas.applications.its.sumo.CooperativeMergeApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.CorridorPriorityApp</name>
+    <filename>rodas.applications.its.sumo.CorridorPriorityApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ned.DatarateChannel</name>
+    <filename>ned.DatarateChannel.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ned.DelayChannel</name>
+    <filename>ned.DelayChannel.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.DenmEventSource</name>
+    <filename>rodas.applications.its.DenmEventSource.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.DenmHazardResponseApp</name>
+    <filename>rodas.applications.its.sumo.DenmHazardResponseApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.DenmService</name>
+    <filename>rodas.applications.its.DenmService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.ecu.EcuScheduling</name>
+    <filename>rodas.examples.automotive.ecu.EcuScheduling.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.EmergencyBrakeApp</name>
+    <filename>rodas.applications.its.sumo.EmergencyBrakeApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.flexray.FlexRayActiveStar</name>
+    <filename>rodas.physicallayer.wired.flexray.FlexRayActiveStar.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.flexray.FlexRayCluster</name>
+    <filename>rodas.examples.flexray.FlexRayCluster.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.flexray.FlexRayClusterConfiguration</name>
+    <filename>rodas.linklayer.flexray.FlexRayClusterConfiguration.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.flexray.FlexRayController</name>
+    <filename>rodas.linklayer.flexray.FlexRayController.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.flexray.FlexRayDemoApp</name>
+    <filename>rodas.applications.flexray.FlexRayDemoApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase</name>
+    <filename>rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.flexray.measurement.FlexRayEventRecorder</name>
+    <filename>rodas.applications.flexray.measurement.FlexRayEventRecorder.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.flexray.FlexRayFaultLink</name>
+    <filename>rodas.physicallayer.wired.flexray.FlexRayFaultLink.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.flexray.FlexRayInterface</name>
+    <filename>rodas.linklayer.flexray.FlexRayInterface.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.node.flexray.FlexRayNode</name>
+    <filename>rodas.node.flexray.FlexRayNode.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.flexray.FlexRayPhy</name>
+    <filename>rodas.physicallayer.wired.flexray.FlexRayPhy.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.flexray.FlexRayShowcase</name>
+    <filename>rodas.showcases.flexray.FlexRayShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.flexray.FlexRayWire</name>
+    <filename>rodas.physicallayer.wired.flexray.FlexRayWire.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase</name>
+    <filename>rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.gateway.GatewayEthernetReceiver</name>
+    <filename>rodas.examples.automotive.gateway.GatewayEthernetReceiver.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.gateway.GatewayNode</name>
+    <filename>rodas.examples.automotive.gateway.GatewayNode.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.gateway.GatewayPayloadVerifier</name>
+    <filename>rodas.applications.automotive.gateway.GatewayPayloadVerifier.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.gateway.GatewayScenario</name>
+    <filename>rodas.examples.automotive.gateway.GatewayScenario.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.networklayer.geonetworking.GeoNetworking</name>
+    <filename>rodas.networklayer.geonetworking.GeoNetworking.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.contract.IAutomotiveBusVisualizer</name>
+    <filename>rodas.visualizer.contract.IAutomotiveBusVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.contract.IAutomotiveEventChainVisualizer</name>
+    <filename>rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ned.IBidirectionalChannel</name>
+    <filename>ned.IBidirectionalChannel.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.can.ICanBus</name>
+    <filename>rodas.physicallayer.wired.can.ICanBus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.can.contract.ICanInterface</name>
+    <filename>rodas.linklayer.can.contract.ICanInterface.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.can.contract.ICanMac</name>
+    <filename>rodas.linklayer.can.contract.ICanMac.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wired.can.ICanPhy</name>
+    <filename>rodas.physicallayer.wired.can.ICanPhy.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ned.IdealChannel</name>
+    <filename>ned.IdealChannel.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb</name>
+    <filename>rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.flexray.contract.IFlexRayHost</name>
+    <filename>rodas.linklayer.flexray.contract.IFlexRayHost.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.transportlayer.isotp.contract.IIsoTp</name>
+    <filename>rodas.transportlayer.isotp.contract.IIsoTp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.IntersectionObservationApp</name>
+    <filename>rodas.applications.its.sumo.IntersectionObservationApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.contract.IPacketExchangeVisualizer</name>
+    <filename>rodas.visualizer.contract.IPacketExchangeVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.mac.contract.IQosRateSelection</name>
+    <filename>rodas.linklayer.ieee80211.mac.contract.IQosRateSelection.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.transportlayer.isotp.IsoTp</name>
+    <filename>rodas.transportlayer.isotp.IsoTp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.ItsG5CamLoad</name>
+    <filename>rodas.showcases.wireless.itsg5.ItsG5CamLoad.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.osg.ItsG5CamLoadOsg</name>
+    <filename>rodas.showcases.wireless.itsg5.osg.ItsG5CamLoadOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5Dcc</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5Hcf</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5Hcf.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.highway.ItsG5Highway</name>
+    <filename>rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.ItsG5Interface</name>
+    <filename>rodas.linklayer.ieee80211.ItsG5Interface.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.ItsG5Layers</name>
+    <filename>rodas.showcases.wireless.itsg5.ItsG5Layers.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5Llc</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.ItsG5Load</name>
+    <filename>rodas.showcases.wireless.itsg5.ItsG5Load.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg</name>
+    <filename>rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.ItsG5LoadStation</name>
+    <filename>rodas.showcases.wireless.itsg5.ItsG5LoadStation.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5Mac</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.ItsG5Priority</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.ItsG5Priority.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.ItsG5ReplayEndpoint</name>
+    <filename>rodas.applications.its.ItsG5ReplayEndpoint.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.ItsG5Road</name>
+    <filename>rodas.showcases.wireless.itsg5.ItsG5Road.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg</name>
+    <filename>rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.physicallayer.wireless.ieee80211.ItsG5ScalarTransmitterAnalogModel</name>
+    <filename>rodas.physicallayer.wireless.ieee80211.ItsG5ScalarTransmitterAnalogModel.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.ieee80211.itsg5.ItsG5Tx</name>
+    <filename>rodas.linklayer.ieee80211.itsg5.ItsG5Tx.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.networklayer.geonetworking.ItsPosition</name>
+    <filename>rodas.networklayer.geonetworking.ItsPosition.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.node.its.ItsStation</name>
+    <filename>rodas.node.its.ItsStation.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ned.IUnidirectionalChannel</name>
+    <filename>ned.IUnidirectionalChannel.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.canapp.J1939App</name>
+    <filename>rodas.applications.canapp.J1939App.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.lin.LinBodyNetwork</name>
+    <filename>rodas.examples.automotive.lin.LinBodyNetwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.lin.LinBus</name>
+    <filename>rodas.linklayer.lin.LinBus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.linklayer.lin.LinNode</name>
+    <filename>rodas.linklayer.lin.LinNode.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.lin.LinScheduledNetwork</name>
+    <filename>rodas.examples.automotive.lin.LinScheduledNetwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.LinTelemetry</name>
+    <filename>rodas.applications.automotive.vehicle.LinTelemetry.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.MapemService</name>
+    <filename>rodas.applications.its.MapemService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.merge.MergeVehicle</name>
+    <filename>rodas.examples.automotive.merge.MergeVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.common.PacketExchangeVisualizer</name>
+    <filename>rodas.visualizer.common.PacketExchangeVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.base.PacketExchangeVisualizerBase</name>
+    <filename>rodas.visualizer.base.PacketExchangeVisualizerBase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.PerceptionService</name>
+    <filename>rodas.applications.its.PerceptionService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.awareness.PerceptionStation</name>
+    <filename>rodas.examples.automotive.awareness.PerceptionStation.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.gateway.SignalFlexRayReceiver</name>
+    <filename>rodas.applications.automotive.gateway.SignalFlexRayReceiver.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.someip.SomeIpApp</name>
+    <filename>rodas.applications.someip.SomeIpApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.someip.SomeIpExchange</name>
+    <filename>rodas.examples.automotive.someip.SomeIpExchange.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.someip.SomeIpNetwork</name>
+    <filename>rodas.examples.automotive.someip.SomeIpNetwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.SpatemService</name>
+    <filename>rodas.applications.its.SpatemService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost</name>
+    <filename>rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost</name>
+    <filename>rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.sumobuildings.SumoBuildings</name>
+    <filename>rodas.showcases.wireless.sumobuildings.SumoBuildings.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.shadowing.SumoBuildingShadow</name>
+    <filename>rodas.showcases.mobility.sumo.shadowing.SumoBuildingShadow.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.coverage.SumoCoverage</name>
+    <filename>rodas.showcases.wireless.itsg5.coverage.SumoCoverage.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.environment.sumo.SumoCoverageProbe</name>
+    <filename>rodas.environment.sumo.SumoCoverageProbe.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles</name>
+    <filename>rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.hazardwarning.SumoHazardWarning</name>
+    <filename>rodas.showcases.mobility.sumo.hazardwarning.SumoHazardWarning.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.sumo.SumoHazardWarningApp</name>
+    <filename>rodas.applications.sumo.SumoHazardWarningApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle</name>
+    <filename>rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.sumo.SumoIntersectionStateProvider</name>
+    <filename>rodas.applications.its.sumo.SumoIntersectionStateProvider.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.mobility.sumo.SumoMobility</name>
+    <filename>rodas.mobility.sumo.SumoMobility.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.node.sumo.SumoNodeManager</name>
+    <filename>rodas.node.sumo.SumoNodeManager.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing</name>
+    <filename>rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg</name>
+    <filename>rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.crossing.SumoPedestrianCrossing</name>
+    <filename>rodas.showcases.mobility.sumo.crossing.SumoPedestrianCrossing.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianCrossingOsg</name>
+    <filename>rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianCrossingOsg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost</name>
+    <filename>rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.mobility.sumo.SumoPedestrianMobility</name>
+    <filename>rodas.mobility.sumo.SumoPedestrianMobility.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.environment.sumo.SumoPhysicalEnvironment</name>
+    <filename>rodas.environment.sumo.SumoPhysicalEnvironment.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.wireless.itsg5.sumo.SumoPriorityVehicle</name>
+    <filename>rodas.showcases.wireless.itsg5.sumo.SumoPriorityVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer</name>
+    <filename>rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.visualizer.osg.sumoroads.SumoRoadOsgViewer</name>
+    <filename>rodas.showcases.visualizer.osg.sumoroads.SumoRoadOsgViewer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.roadside.SumoRoadsideTelemetry</name>
+    <filename>rodas.showcases.mobility.sumo.roadside.SumoRoadsideTelemetry.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.roads.SumoRoadViewer</name>
+    <filename>rodas.showcases.mobility.sumo.roads.SumoRoadViewer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.mobility.sumo.SumoScenarioManager</name>
+    <filename>rodas.mobility.sumo.SumoScenarioManager.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.crossing.SumoSignalAdvisoryCrossing</name>
+    <filename>rodas.showcases.mobility.sumo.crossing.SumoSignalAdvisoryCrossing.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.sumo.SumoSignalAdvisoryReceiver</name>
+    <filename>rodas.applications.sumo.SumoSignalAdvisoryReceiver.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.sumo.SumoSignalAdvisorySender</name>
+    <filename>rodas.applications.sumo.SumoSignalAdvisorySender.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer</name>
+    <filename>rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer</name>
+    <filename>rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.trafficlights.SumoTrafficLights</name>
+    <filename>rodas.showcases.mobility.sumo.trafficlights.SumoTrafficLights.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer</name>
+    <filename>rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.mobility.sumo.basic.SumoVehicles</name>
+    <filename>rodas.showcases.mobility.sumo.basic.SumoVehicles.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.awareness.TrafficAwareness</name>
+    <filename>rodas.examples.automotive.awareness.TrafficAwareness.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.canapp.UdsReadDataApp</name>
+    <filename>rodas.applications.canapp.UdsReadDataApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.VehicleCommandAdapter</name>
+    <filename>rodas.applications.automotive.vehicle.VehicleCommandAdapter.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.VehiclePlatform</name>
+    <filename>rodas.examples.automotive.platform.VehiclePlatform.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.VisualizedVehiclePlatform</name>
+    <filename>rodas.examples.automotive.platform.VisualizedVehiclePlatform.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.WirelessBraking</name>
+    <filename>rodas.examples.automotive.platform.WirelessBraking.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.ZoneLink</name>
+    <filename>rodas.examples.automotive.platform.ZoneLink.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.platform.ZonePort</name>
+    <filename>rodas.examples.automotive.platform.ZonePort.html</filename>
+  </compound>
+</tagfile>

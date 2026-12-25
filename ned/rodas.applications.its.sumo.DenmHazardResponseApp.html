@@ -1,0 +1,447 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>DenmHazardResponseApp</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">DenmHazardResponseApp</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_its_sumo">rodas.applications.its.sumo</a></p>
+<h2 class="comptitle" style="float: left;">DenmHazardResponseApp</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Vehicle-side closed-loop responder connecting <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a> hazards to <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a>.</p>
+<p>Subscribes to <tt>denmReceived</tt> and <tt>denmExpired</tt> on <tt>denmModule</tt> and to
+<tt>mobilityStateChanged</tt> on <tt>mobilityModule</tt>. When an active (non-cancellation)
+DENM is accepted and <tt>respondToHazard</tt> is true, requests <tt>warningSpeed</tt> from
+SUMO via <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a>. Each originating station and sequence has its own
+release deadline, measured from first acceptance. The last active reaction
+withdraws this application's target. Other applications retain their targets.</p>
+<p><b>See also:</b> <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>, <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a>, <a title="rodas.applications.its.sumo.IntersectionObservationApp" href="rodas.applications.its.sumo.IntersectionObservationApp.html">IntersectionObservationApp</a></p>
+<img src="rodas.applications.its.sumo.DenmHazardResponseApp-type.png" width="228" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.its.sumo.DenmHazardResponseApp.html" title="" alt="" coords="0,35,228,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.its.sumo.DenmHazardResponseApp-inheritance.png" width="205" height="114" usemap="#rodas.applications.its.sumo.DenmHazardResponseApp-inheritance"/>
+<map id="rodas.applications.its.sumo.DenmHazardResponseApp-inheritance" name="rodas.applications.its.sumo.DenmHazardResponseApp-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.its.sumo.DenmHazardResponseApp.html" target="_parent" title="Simple Module DenmHazardResponseApp" alt="" coords="6,81,200,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="46,6,160,33"/>
+</map>
+<h3 class="subtitle">Used in compound modules</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">BrakeVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle" href="rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle.html">SumoHighwayVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Connected vehicle on the SUMO highway corridor with closed-loop DENM braking
+and optional MAPEM/SPATEM ramp-meter signal observation.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>denmModule</td>
+      <td>string</td>
+      <td>"^.denm"</td>
+      <td>
+<p>Module path to the local <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a> receiving hazard notifications.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>mobilityModule</td>
+      <td>string</td>
+      <td>"^.mobility"</td>
+      <td>
+<p>Module path to the bound <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a> module.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td>
+<p>Geographic conversion and ITS time origin.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>aheadOnly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Accept events ahead of the vehicle at reception, within the lateral tolerance.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>lateralTolerance</td>
+      <td>double</td>
+      <td>5m</td>
+      <td>
+<p>Half-width of the straight approach corridor.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>respondToHazard</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables requesting <tt>warningSpeed</tt> in SUMO upon receiving an active DENM.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>warningSpeed</td>
+      <td>double</td>
+      <td>16.67mps</td>
+      <td>
+<p>Target vehicle speed requested from SUMO while the hazard reaction is active.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>releaseDelay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Optional positive duration after which speed control is released; 0 disables timed release.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>releaseOnCancelOrExpire</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Removes only the matching action on cancellation or expiry.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>DenmHazardResponseApp</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>hazardReactionTriggered</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Emitted with the requested <tt>warningSpeed</tt> when a DENM triggers speed adaptation.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hazardReactionCleared</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Emitted with 1 when the active DENM speed adaptation is released.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>vehicleSpeed</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Emitted with the vehicle scalar speed in m/s on each mobility state change.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hazardReceptionDelay</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>hazardResponseDelay</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>activeHazards</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>hazardReceptionDelay</td>
+      <td></td>
+      <td></td>
+      <td>vector, mean</td>
+      <td>s</td>
+      <td></td>
+      <td>
+<p>Detection to first accepted warning per reaction.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hazardResponseDelay</td>
+      <td></td>
+      <td></td>
+      <td>vector, mean</td>
+      <td>s</td>
+      <td></td>
+      <td>
+<p>Detection to first observed decrease after the request.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>activeHazards</td>
+      <td></td>
+      <td></td>
+      <td>vector, max</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Number of simultaneous reactions.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hazardReactionTriggered</td>
+      <td></td>
+      <td></td>
+      <td>count, vector</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Count and speed values of triggered DENM hazard reactions.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hazardReactionCleared</td>
+      <td></td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Count of cleared DENM hazard reactions.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>vehicleSpeed</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td>linear</td>
+      <td>
+<p>Vehicle speed trajectory sampled from SUMO mobility updates.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Vehicle-side closed-loop responder connecting ~DenmService hazards to ~SumoMobility.
+//
+// Subscribes to `denmReceived` and `denmExpired` on `denmModule` and to
+// `mobilityStateChanged` on `mobilityModule`. When an active (non-cancellation)
+// DENM is accepted and `respondToHazard` is true, requests `warningSpeed` from
+// SUMO via ~SumoMobility. Each originating station and sequence has its own
+// release deadline, measured from first acceptance. The last active reaction
+// withdraws this application's target. Other applications retain their targets.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~DenmService, ~SumoMobility, ~IntersectionObservationApp
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">DenmHazardResponseApp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">denmModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.denm&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the local ~DenmService receiving hazard notifications.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mobilityModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.mobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the bound ~SumoMobility module.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">positionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.position&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Geographic conversion and ITS time origin.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">aheadOnly</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Accept events ahead of the vehicle at reception, within the lateral tolerance.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">lateralTolerance</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Half-width of the straight approach corridor.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">respondToHazard</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enables requesting `warningSpeed` in SUMO upon receiving an active DENM.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">warningSpeed</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">16</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">67</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Target vehicle speed requested from SUMO while the hazard reaction is active.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">releaseDelay</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Optional positive duration after which speed control is released; 0 disables timed release.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">releaseOnCancelOrExpire</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Removes only the matching action on cancellation or expiry.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">DenmHazardResponseApp</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardReactionTriggered</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted with the requested `warningSpeed` when a DENM triggers speed adaptation.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardReactionCleared</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted with 1 when the active DENM speed adaptation is released.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">vehicleSpeed</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted with the vehicle scalar speed in m/s on each mobility state change.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardReceptionDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardResponseDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">activeHazards</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardReceptionDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">mean</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Detection to first accepted warning per reaction.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardResponseDelay</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">mean</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Detection to first observed decrease after the request.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">activeHazards</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #8b008b; ">max</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Number of simultaneous reactions.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardReactionTriggered</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Count and speed values of triggered DENM hazard reactions.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">hazardReactionCleared</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Count of cleared DENM hazard reactions.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">vehicleSpeed</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">linear</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Vehicle speed trajectory sampled from SUMO mobility updates.
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+</span></pre>
+File: <a href="src-rodas-applications-its-sumo-DenmHazardResponseApp.ned.html">src/rodas/applications/its/sumo/DenmHazardResponseApp.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

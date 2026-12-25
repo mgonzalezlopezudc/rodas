@@ -1,0 +1,330 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SumoRoadNetworkOsgVisualizer</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SumoRoadNetworkOsgVisualizer</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_visualizer_osg_sumo">rodas.visualizer.osg.sumo</a></p>
+<h2 class="comptitle" style="float: left;">SumoRoadNetworkOsgVisualizer</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.</p>
+<p>Parses the SUMO <tt>.net.xml</tt> document specified by <tt>roadNetwork</tt> during
+initialization and adds unlit 3D triangle meshes at <tt>z = 0</tt> for vehicular
+lanes, junction polygons, sidewalks, walking areas, dashed lane dividers, and
+striped pedestrian crossings to <tt>visualizationTargetModule</tt>'s OSG scene. Can
+also load a static 3D <tt>sceneryModel</tt> and configure the OSG camera viewpoint
+via <tt>homeView</tt> or automatic framing of the road network bounds.</p>
+<p><b>See also:</b> <a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">SumoRoadNetworkCanvasVisualizer</a>, <a title="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html">SumoTrafficOsgVisualizer</a>, <a title="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html">SumoTrafficLightOsgVisualizer</a>, <a class="externaltype" title="inet.visualizer.base.VisualizerBase [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.base.VisualizerBase.html">VisualizerBase</a></p>
+<img src="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer-type.png" width="271" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" title="" alt="" coords="0,35,271,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer-inheritance.png" width="246" height="114" usemap="#rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer-inheritance"/>
+<map id="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer-inheritance" name="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer-inheritance">
+<area shape="rect" id="node1" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="6,81,241,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.base.VisualizerBase.html" target="_parent" title="Simple Module VisualizerBase [from inet] ↗" alt="" coords="65,6,182,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5CamLoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5CamLoadOsg.html">ItsG5CamLoadOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.ItsG5Highway" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html">ItsG5Highway</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>3D OSG + SUMO European motorway interchange showcasing ETSI ITS-G5 V2X,
+multi-hop rectangular GeoBroadcast DENMs, closed-loop SUMO speed adaptation,
+MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg" href="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg.html">ItsG5IntersectionOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html">ItsG5LoadOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg.html">ItsG5RoadOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg" href="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg.html">ItsG5SumoOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html">SumoPedestrianBeaconCrossingOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianCrossingOsg" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianCrossingOsg.html">SumoPedestrianCrossingOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.visualizer.osg.sumoroads.SumoRoadOsgViewer" href="rodas.showcases.visualizer.osg.sumoroads.SumoRoadOsgViewer.html">SumoRoadOsgViewer</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.base.VisualizerBase [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.base.VisualizerBase.html">VisualizerBase</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for visualizer simple modules. It simply provides the
+visualization target module for derived modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>displayRoadNetwork</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables rendering of the SUMO road network in the 3D OSG scene</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>roadNetwork</td>
+      <td>xml</td>
+      <td></td>
+      <td>
+<p>Root <tt>&lt;net&gt;</tt> XML element of the SUMO <tt>.net.xml</tt> document shared with the traffic simulation</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sceneryModel</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional static 3D OSG model path loaded in the road coordinate system</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>roadColor</td>
+      <td>string</td>
+      <td>"#666B70"</td>
+      <td>
+<p>Fill color for asphalt road lanes and junctions (OMNeT++ color name or <tt>#RRGGBB</tt> hex string)</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>homeView</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Initial 3D camera viewpoint as six coordinates (<tt>eyeX eyeY eyeZ targetX targetY targetZ</tt> in metres); empty frames the network automatically</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>SumoRoadNetworkOsgVisualizer</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.
+//
+// Parses the SUMO `.net.xml` document specified by `roadNetwork` during
+// initialization and adds unlit 3D triangle meshes at `z = 0` for vehicular
+// lanes, junction polygons, sidewalks, walking areas, dashed lane dividers, and
+// striped pedestrian crossings to `visualizationTargetModule`'s OSG scene. Can
+// also load a static 3D `sceneryModel` and configure the OSG camera viewpoint
+// via `homeView` or automatic framing of the road network bounds.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SumoRoadNetworkCanvasVisualizer, ~SumoTrafficOsgVisualizer, ~SumoTrafficLightOsgVisualizer, ~VisualizerBase
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoRoadNetworkOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">VisualizerBase</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayRoadNetwork</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enables rendering of the SUMO road network in the 3D OSG scene
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadNetwork</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Root `&lt;net&gt;` XML element of the SUMO `.net.xml` document shared with the traffic simulation
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sceneryModel</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Optional static 3D OSG model path loaded in the road coordinate system
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;#666B70&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Fill color for asphalt road lanes and junctions (OMNeT++ color name or `#RRGGBB` hex string)
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">homeView</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Initial 3D camera viewpoint as six coordinates (`eyeX eyeY eyeZ targetX targetY targetZ` in metres); empty frames the network automatically
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SumoRoadNetworkOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-visualizer-osg-sumo-SumoRoadNetworkOsgVisualizer.ned.html">src/rodas/visualizer/osg/sumo/SumoRoadNetworkOsgVisualizer.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

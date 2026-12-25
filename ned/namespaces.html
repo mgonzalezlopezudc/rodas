@@ -1,0 +1,630 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>Namespaces</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">Namespaces</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <h2 class="comptitle">Namespaces</h2>
+<span id="inet"> </span>
+<h2 class="subtitle">inet</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::BtpAHeader" href="inet-BtpAHeader.html">BtpAHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI BTP-A header (4 bytes) for interactive point-to-point transport.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::BtpBHeader" href="inet-BtpBHeader.html">BtpBHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI BTP-B header (4 bytes) for non-interactive one-way facilities transport.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::BtpHeader" href="inet-BtpHeader.html">BtpHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Common 4-byte base chunk for ETSI Basic Transport Protocol headers.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::BtpInd" href="inet-BtpInd.html">BtpInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Indication tag attached by <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a> to incoming packets delivered to upper-layer
+Facilities services, reporting the decoded BTP header fields.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::BtpPortTag" href="inet-BtpPortTag.html">BtpPortTag</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Base tag carrying ETSI Basic Transport Protocol (BTP) port metadata across
+the boundary between <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a> and Facilities services.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::BtpReq" href="inet-BtpReq.html">BtpReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Request tag attached by upper-layer Facilities services to specify BTP
+encapsulation parameters for an outgoing datagram.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::CamTransmissionTag" href="inet-CamTransmissionTag.html">CamTransmissionTag</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Internal tag recording the quantized kinematics encoded in an outgoing CAM.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingArea" href="inet-GeoNetworkingArea.html">GeoNetworkingArea</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>Geographical destination area descriptor used in <a title="inet::GeoNetworkingReq" href="inet-GeoNetworkingReq.html">GeoNetworkingReq</a> and <a title="inet::GeoNetworkingInd" href="inet-GeoNetworkingInd.html">GeoNetworkingInd</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingAreaShape" href="inet-GeoNetworkingAreaShape.html">GeoNetworkingAreaShape</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Geometric shape of a GeoBroadcast geographical destination area.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingBasicHeader" href="inet-GeoNetworkingBasicHeader.html">GeoNetworkingBasicHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 836-4-1 V2.2.1 Table 4 GeoNetworking Basic Header (4 bytes).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingBeaconHeader" href="inet-GeoNetworkingBeaconHeader.html">GeoNetworkingBeaconHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 836-4-1 V2.2.1 GeoNetworking Beacon extended header (24 bytes).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingCommonHeader" href="inet-GeoNetworkingCommonHeader.html">GeoNetworkingCommonHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 836-4-1 V2.2.1 Table 7 GeoNetworking Common Header (8 bytes).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingGbcHeader" href="inet-GeoNetworkingGbcHeader.html">GeoNetworkingGbcHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 836-4-1 V2.2.1 Table 15 GeoNetworking GeoBroadcast (GBC) extended header (44 bytes).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingHeaderType" href="inet-GeoNetworkingHeaderType.html">GeoNetworkingHeaderType</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Identifies the GeoNetworking packet type in <a title="inet::GeoNetworkingCommonHeader" href="inet-GeoNetworkingCommonHeader.html">GeoNetworkingCommonHeader</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingInd" href="inet-GeoNetworkingInd.html">GeoNetworkingInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Indication tag delivering GeoNetworking metadata on incoming packets to upper layers.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingLongPositionVector" href="inet-GeoNetworkingLongPositionVector.html">GeoNetworkingLongPositionVector</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>ETSI TS 103 836-4-1 V2.2.1 Table 2 Long Position Vector (24 bytes).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingNextHeader" href="inet-GeoNetworkingNextHeader.html">GeoNetworkingNextHeader</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Identifies the upper-layer protocol carried in a GeoNetworking packet.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingReq" href="inet-GeoNetworkingReq.html">GeoNetworkingReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Request tag specifying GeoNetworking transmission parameters for outgoing upper-layer packets.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::GeoNetworkingShbHeader" href="inet-GeoNetworkingShbHeader.html">GeoNetworkingShbHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 836-4-1 V2.2.1 GeoNetworking Single-Hop Broadcast (SHB) extended header (28 bytes).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Application packet carrying a SUMO traffic light state snapshot and phase-switch time.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::TransmissionDeadlineReq" href="inet-TransmissionDeadlineReq.html">TransmissionDeadlineReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>The absolute simulation time at which an unaggregated outgoing packet expires
+while waiting for the local link layer to start transmitting it.</p>
+</td>
+   </tr>
+</table>
+<span id="inet_can"> </span>
+<h2 class="subtitle">inet::can</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanErrorInd" href="inet-can-CanErrorInd.html">CanErrorInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Error indication tag attached or emitted by <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> to report bus or controller errors.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanErrorState" href="inet-can-CanErrorState.html">CanErrorState</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>CAN error confinement states per ISO 11898-1:2024 Clause 8.1.4.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanErrorType" href="inet-can-CanErrorType.html">CanErrorType</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>CAN bus and controller error types per ISO 11898-1:2024.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanFrameFormat" href="inet-can-CanFrameFormat.html">CanFrameFormat</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>CAN frame format variants per ISO 11898-1:2024.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanFrameHeader" href="inet-can-CanFrameHeader.html">CanFrameHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>CAN frame header chunk representing Classical CAN, CAN FD, and CAN XL headers.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanInd" href="inet-can-CanInd.html">CanInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Indication tag attached by <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> to received CAN packets delivered upward.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanReq" href="inet-can-CanReq.html">CanReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Request tag attached by upper layers (<a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a>, <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>) to transmit a CAN frame.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::can::CanTag" href="inet-can-CanTag.html">CanTag</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Base metadata tag carrying CAN frame attributes between upper layers and <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>.</p>
+</td>
+   </tr>
+</table>
+<span id="inet_flexray"> </span>
+<h2 class="subtitle">inet::flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Control tag attached to host-to-controller command messages sent to <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayHeader" href="inet-flexray-FlexRayHeader.html">FlexRayHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>FlexRay 5-byte link-layer frame header (FlexRay Protocol Specification v3.0.1, Section 4.2).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayHostCommand" href="inet-flexray-FlexRayHostCommand.html">FlexRayHostCommand</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Host-to-controller Protocol Operation Control (POC) commands issued via <a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayHostStatus" href="inet-flexray-FlexRayHostStatus.html">FlexRayHostStatus</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Controller-to-host status event types delivered via <a title="inet::flexray::FlexRayStatusInd" href="inet-flexray-FlexRayStatusInd.html">FlexRayStatusInd</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Reception indication tag attached by <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> to non-null frame payloads delivered to the host application.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Transmit buffer request tag attached by a host application to packets sent to <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayStatusInd" href="inet-flexray-FlexRayStatusInd.html">FlexRayStatusInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Indication tag attached to controller-to-host status messages sent from <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayTrailer" href="inet-flexray-FlexRayTrailer.html">FlexRayTrailer</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>FlexRay 3-byte link-layer frame trailer carrying the 24-bit frame CRC (FlexRay Protocol Specification v3.0.1, Section 4.4).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::flexray::FlexRayWakeupStatus" href="inet-flexray-FlexRayWakeupStatus.html">FlexRayWakeupStatus</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Outcome codes reported when a controller wakeup procedure completes.</p>
+</td>
+   </tr>
+</table>
+<span id="inet_ieee80211"> </span>
+<h2 class="subtitle">inet::ieee80211</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::ieee80211::ItsG5PpduFormat" href="inet-ieee80211-ItsG5PpduFormat.html">ItsG5PpduFormat</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Identifies the ITS-G5 PPDU transmission format selected for profile 2 frames.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::ieee80211::ItsG5RepetitionTag" href="inet-ieee80211-ItsG5RepetitionTag.html">ItsG5RepetitionTag</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Local transmit-accounting tag recording the repetition copy index of a transmitted frame.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::ieee80211::ItsG5TransmissionReq" href="inet-ieee80211-ItsG5TransmissionReq.html">ItsG5TransmissionReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Request tag selecting ITS-G5 profile 2 PPDU format, repetitions, and NGV midamble periodicity.</p>
+</td>
+   </tr>
+</table>
+<span id="inet_isotp"> </span>
+<h2 class="subtitle">inet::isotp</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpErrorInd" href="inet-isotp-IsoTpErrorInd.html">IsoTpErrorInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Error indication tag reporting an ISO-TP protocol failure or timeout.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpFlowStatus" href="inet-isotp-IsoTpFlowStatus.html">IsoTpFlowStatus</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>ISO 15765-2:2024 Flow Control (FC) flow status codes.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpHeader" href="inet-isotp-IsoTpHeader.html">IsoTpHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ISO 15765-2:2024 Protocol Control Information (N_PCI) header chunk.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpInd" href="inet-isotp-IsoTpInd.html">IsoTpInd</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Indication tag attached by <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a> to reassembled messages delivered to
+upper-layer applications.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpPciType" href="inet-isotp-IsoTpPciType.html">IsoTpPciType</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>ISO 15765-2:2024 Network Protocol Control Information (N_PCI) frame types.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpReq" href="inet-isotp-IsoTpReq.html">IsoTpReq</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Request tag attached by upper-layer applications when sending a message
+through <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpResult" href="inet-isotp-IsoTpResult.html">IsoTpResult</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Result status codes for ISO 15765-2 (ISO-TP) transport operations.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::isotp::IsoTpTag" href="inet-isotp-IsoTpTag.html">IsoTpTag</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Base tag carrying ISO-TP addressing metadata shared between <a title="inet::isotp::IsoTpReq" href="inet-isotp-IsoTpReq.html">IsoTpReq</a> and
+<a title="inet::isotp::IsoTpInd" href="inet-isotp-IsoTpInd.html">IsoTpInd</a>.</p>
+</td>
+   </tr>
+</table>
+<span id="inet_its"> </span>
+<h2 class="subtitle">inet::its</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::its::CamPacket" href="inet-its-CamPacket.html">CamPacket</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 900 Release 2 Cooperative Awareness Message (CAM) PDU chunk.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::DenmActionId" href="inet-its-DenmActionId.html">DenmActionId</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>Unique identifier of a DENM hazard event action.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::DenmPacket" href="inet-its-DenmPacket.html">DenmPacket</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 831 Release 2 Decentralized Environmental Notification Message (DENM) PDU chunk.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::IntersectionLane" href="inet-its-IntersectionLane.html">IntersectionLane</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Vehicle lane geometry and outgoing connections within a MAPEM topology.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::IntersectionReference" href="inet-its-IntersectionReference.html">IntersectionReference</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Globally unique SAE J2735 / ETSI intersection identifier used by MAPEM and SPATEM.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::LaneConnection" href="inet-its-LaneConnection.html">LaneConnection</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>Permitted movement from an ingress lane to an egress lane and its signal group.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::LaneNodeOffset" href="inet-its-LaneNodeOffset.html">LaneNodeOffset</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>2D Cartesian node offset relative to the intersection reference point.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::MapemPacket" href="inet-its-MapemPacket.html">MapemPacket</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 301 Map Data Extended Message (MAPEM) PDU chunk.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::ReferencePosition" href="inet-its-ReferencePosition.html">ReferencePosition</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>ETSI TS 102 894-2 / ASN.1 <tt>ReferencePosition</tt> geographic coordinate and confidence ellipse.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::RelativePosition" href="inet-its-RelativePosition.html">RelativePosition</a></td>
+      <td><i>struct</i></td>
+      <td>
+<p>Delta geographic offset used in DENM approaching-path event traces.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::SignalMovement" href="inet-its-SignalMovement.html">SignalMovement</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Current signal phase and optional minimum end-time mark for one SPATEM signal group.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::SpatemPacket" href="inet-its-SpatemPacket.html">SpatemPacket</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 301 Signal Phase and Timing Extended Message (SPATEM) PDU chunk.</p>
+</td>
+   </tr>
+</table>
+<span id="inet_physicallayer"> </span>
+<h2 class="subtitle">inet::physicallayer</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::physicallayer::CanSignal" href="inet-physicallayer-CanSignal.html">CanSignal</a></td>
+      <td><i>packet</i></td>
+      <td>
+<p>Physical-layer control and data signal exchanged between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::physicallayer::CanSignalType" href="inet-physicallayer-CanSignalType.html">CanSignalType</a></td>
+      <td><i>enum</i></td>
+      <td>
+<p>Control and frame signal types exchanged between <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a> (and
+relayed to <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>) to coordinate arbitration, delivery, errors, and state.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::physicallayer::Ieee80211NgvPhyHeader" href="inet-physicallayer-Ieee80211NgvPhyHeader.html">Ieee80211NgvPhyHeader</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>IEEE Std 802.11-2024, 32.3.8.5&ndash;32.3.8.8 and Table 32-10.
+RL-SIG and RNGV-SIG repeat the respective values. The inherited lengthField
+carries the MPDU length for the packet-level model and is separate from L-SIG.</p>
+</td>
+   </tr>
+</table>
+
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

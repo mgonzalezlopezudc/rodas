@@ -1,0 +1,928 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>ZoneLink</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">ZoneLink</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_examples_automotive_platform">rodas.examples.automotive.platform</a></p>
+<h2 class="comptitle" style="float: left;">ZoneLink</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="rodas.examples.automotive.platform.ZoneLink-type.png" width="107" height="156" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.examples.automotive.platform.ZonePort.html" title="tx : ZonePort
+
+Each direction has its own interface, queue and physical transmission.
+
+Source:
+tx: ZonePort {
+    transmit = true;
+}" alt="tx : ZonePort
+
+Each direction has its own interface, queue and physical transmission.
+
+Source:
+tx: ZonePort {
+    transmit = true;
+}" coords="12,54,52,115">
+<area shape="rect" href="rodas.examples.automotive.platform.ZonePort.html" title="rx : ZonePort
+
+Each direction has its own interface, queue and physical transmission.
+
+Source:
+rx: ZonePort {
+    transmit = false;
+}" alt="rx : ZonePort
+
+Each direction has its own interface, queue and physical transmission.
+
+Source:
+rx: ZonePort {
+    transmit = false;
+}" coords="44,83,84,144">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.platform.ZoneLink-usage.png" width="377" height="190" usemap="#rodas.examples.automotive.platform.ZoneLink-usage"/>
+<map id="rodas.examples.automotive.platform.ZoneLink-usage" name="rodas.examples.automotive.platform.ZoneLink-usage">
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="122,81,204,109"/>
+<area shape="rect" id="node2" href="rodas.examples.automotive.platform.ZonePort.html" target="_parent" title="Compound Module ZonePort" alt="" coords="6,157,86,185"/>
+<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="110,157,216,185"/>
+<area shape="rect" id="node4" href="ned.DatarateChannel.html" target="_parent" title="Channel DatarateChannel" alt="" coords="240,157,371,185"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="101,6,225,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.VehiclePlatform" href="rodas.examples.automotive.platform.VehiclePlatform.html">VehiclePlatform</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>failed</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>in</td>
+      <td>input</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>out</td>
+      <td>output</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks\nsent: {numSent} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Relative module path of the interface table</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"passed up: {totalFromMAC}\nsent: {totalFromHigherLayer}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.fcsMode</td>
+      <td>string</td>
+      <td>"declared"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after the lifecycle stop operation has finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for the lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.promiscuous</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>If true, all packets are received, otherwise only the
+ones with matching destination MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.duplexMode</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>Selects full-duplex (true) or half-duplex (false) operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">tx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.mtu</td>
+      <td>int</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks\nsent: {numSent} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Relative module path of the interface table</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"passed up: {totalFromMAC}\nsent: {totalFromHigherLayer}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.fcsMode</td>
+      <td>string</td>
+      <td>"declared"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after the lifecycle stop operation has finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for the lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.promiscuous</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>If true, all packets are received, otherwise only the
+ones with matching destination MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.duplexMode</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>Selects full-duplex (true) or half-duplex (false) operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">rx</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.mtu</td>
+      <td>int</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ZoneLink</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">failed</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">tx</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ZonePort</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">transmit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
+        </span><span style="color: #1a1a1a; ">rx</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ZonePort</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">transmit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
+    </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">tx</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">tx</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ethernet</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">datarate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">Mbps</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; ">us</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">disabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">failed</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rx</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ethernet</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">rx</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+
+</span></pre>
+File: <a href="examples-automotive-platform-VehiclePlatform.ned.html">examples/automotive/platform/VehiclePlatform.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

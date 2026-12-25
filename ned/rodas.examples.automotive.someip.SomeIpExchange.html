@@ -1,0 +1,1893 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SomeIpExchange</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SomeIpExchange</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_examples_automotive_someip">rodas.examples.automotive.someip</a></p>
+<h2 class="comptitle" style="float: left;">SomeIpExchange</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #2196f340;">
+    <span class="mdl-chip__text">network</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="rodas.examples.automotive.someip.SomeIpExchange-type.png" width="604" height="436" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
+[from inet] ↗
+
+~ScenarioManager is for setting up and controlling simulation experiments.
+
+Source:
+scenarioManager: ScenarioManager if restartClient {
+    @display(&quot;p=360,70&quot;);
+}" alt="scenarioManager : ScenarioManager
+[from inet] ↗
+
+~ScenarioManager is for setting up and controlling simulation experiments.
+
+Source:
+scenarioManager: ScenarioManager if restartClient {
+    @display(&quot;p=360,70&quot;);
+}" coords="303,90,422,155">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html" title="configurator : Ipv4NetworkConfigurator
+[from inet] ↗
+
+Assigns IPv4 addresses and sets up static routing for an IPv4 network.
+
+Source:
+configurator: Ipv4NetworkConfigurator {
+    @display(&quot;p=100,70&quot;);
+}" alt="configurator : Ipv4NetworkConfigurator
+[from inet] ↗
+
+Assigns IPv4 addresses and sets up static routing for an IPv4 network.
+
+Source:
+configurator: Ipv4NetworkConfigurator {
+    @display(&quot;p=100,70&quot;);
+}" coords="59,90,145,155">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html" title="client : StandardHost
+[from inet] ↗
+
+A comprehensive model of an IPv4/IPv6 host that provides a complete network stack with configurable...
+
+Source:
+client: StandardHost {
+    @display(&quot;p=100,180;i=automotive/realistic/client&quot;);
+}" alt="client : StandardHost
+[from inet] ↗
+
+A comprehensive model of an IPv4/IPv6 host that provides a complete network stack with configurable...
+
+Source:
+client: StandardHost {
+    @display(&quot;p=100,180;i=automotive/realistic/client&quot;);
+}" coords="80,201,128,264">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html" title="server : StandardHost
+[from inet] ↗
+
+A comprehensive model of an IPv4/IPv6 host that provides a complete network stack with configurable...
+
+Source:
+server: StandardHost {
+    @display(&quot;p=360,180;i=automotive/realistic/server&quot;);
+}" alt="server : StandardHost
+[from inet] ↗
+
+A comprehensive model of an IPv4/IPv6 host that provides a complete network stack with configurable...
+
+Source:
+server: StandardHost {
+    @display(&quot;p=360,180;i=automotive/realistic/server&quot;);
+}" coords="340,201,388,264">
+<area shape="rect" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html" title="visualizer : AutomotiveIntegratedCanvasVisualizer
+
+Source:
+visualizer: AutomotiveIntegratedCanvasVisualizer {
+    @display(&quot;p=502,100;is=vs&quot;);
+}" alt="visualizer : AutomotiveIntegratedCanvasVisualizer
+
+Source:
+visualizer: AutomotiveIntegratedCanvasVisualizer {
+    @display(&quot;p=502,100;is=vs&quot;);
+}" coords="472,132,536,173">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.someip.SomeIpExchange-usage.png" width="287" height="114" usemap="#rodas.examples.automotive.someip.SomeIpExchange-usage"/>
+<map id="rodas.examples.automotive.someip.SomeIpExchange-usage" name="rodas.examples.automotive.someip.SomeIpExchange-usage">
+<area shape="rect" id="node1" href="rodas.examples.automotive.someip.SomeIpExchange.html" target="_parent" title="Network SomeIpExchange" alt="" coords="77,6,210,33"/>
+<area shape="rect" id="node2" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html" target="_parent" title="Compound Module AutomotiveIntegratedCanvasVisualizer" alt="" coords="6,81,282,109"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.someip.SomeIpExchange-inheritance.png" width="144" height="114" usemap="#rodas.examples.automotive.someip.SomeIpExchange-inheritance"/>
+<map id="rodas.examples.automotive.someip.SomeIpExchange-inheritance" name="rodas.examples.automotive.someip.SomeIpExchange-inheritance">
+<area shape="rect" id="node1" href="rodas.examples.automotive.someip.SomeIpExchange.html" target="_parent" title="Network SomeIpExchange" alt="" coords="6,81,139,109"/>
+<area shape="rect" id="node2" href="rodas.examples.automotive.someip.SomeIpNetwork.html" target="_parent" title="Network SomeIpNetwork" alt="" coords="10,6,135,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.someip.SomeIpNetwork" href="rodas.examples.automotive.someip.SomeIpNetwork.html">SomeIpNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>restartClient</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>isNetwork</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=600,390,#edf4f4</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">scenarioManager</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"total %c changes, %l left\nnext at: %t"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">scenarioManager</a>.script</td>
+      <td>xml</td>
+      <td>xml("<script></script>")</td>
+      <td>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.minLinkWeight</td>
+      <td>double</td>
+      <td>1E-3</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.configureIsolatedNetworksSeparatly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.config</td>
+      <td>xml</td>
+      <td>xml("<config><interface hosts='**' address='10.x.x.x' netmask='255.x.x.x'/></config>")</td>
+      <td>
+<p>XML configuration parameters for IP address assignment and adding manual routes</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.assignAddresses</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Assign IP addresses to all interfaces in the network</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.assignUniqueAddresses</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Avoid using the same address and raise an error if not possible</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.assignDisjunctSubnetAddresses</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Avoid using the same address prefix and netmask on different links when assigning IP addresses to interfaces</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.addStaticRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Add static routes to the routing tables of all nodes to route to all destination interfaces (only where applicable; turn off when config file contains manual routes)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.addDefaultRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Add default routes if all routes from a source node go through the same gateway (used only if addStaticRoutes is true)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.addSubnetRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Add subnet routes instead of destination interface routes (only where applicable; used only if addStaticRoutes is true)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.addDirectRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Add direct routes towards local network members (i.e. directly connected interfaces) to the routing table (used only if addStaticRoutes is true)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.addRemoteRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Add routes towards remote (non-directly-connected) destinations via a gateway (used only if addStaticRoutes is true)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.optimizeRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Optimize routing tables by merging routes, the resulting routing table might route more packets than the original (used only if addStaticRoutes is true)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.addManualRoutes</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Add manual routes from the XML configuration; independent of addStaticRoutes</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.updateRoutes</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Recalculate static routes if an interface goes down/up or a carrier is lost/back</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.dumpTopology</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Print extracted network topology to the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.dumpLinks</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Print recognized network links to the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.dumpAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Print assigned IP addresses for all interfaces to the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.dumpRoutes</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Print configured and optimized routing tables for all nodes to the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator.html">configurator</a>.dumpConfig</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Write configuration into the given config file that can be fed back to speed up subsequent runs (network configurations)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.moduleNamePatterns</td>
+      <td>string</td>
+      <td>"wlan[*] eth[*] ppp[*]"</td>
+      <td>
+<p>Space-separated list of sibling module names to listen on</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.linklayer.contract.IEthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEthernetInterface.html">eth</a>.bitrate</td>
+      <td>double</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">client</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.moduleNamePatterns</td>
+      <td>string</td>
+      <td>"wlan[*] eth[*] ppp[*]"</td>
+      <td>
+<p>Space-separated list of sibling module names to listen on</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">cb</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">bl</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.linklayer.contract.IEthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEthernetInterface.html">eth</a>.bitrate</td>
+      <td>double</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">nl</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">tn</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.inet.StandardHost [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.inet.StandardHost.html">server</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ISceneVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ISceneVisualizer.html">sceneVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ISceneVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ISceneVisualizer.html">sceneVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPhysicalEnvironmentVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalEnvironmentVisualizer.html">physicalEnvironmentVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPhysicalEnvironmentVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalEnvironmentVisualizer.html">physicalEnvironmentVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.INetworkNodeVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkNodeVisualizer.html">networkNodeVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.INetworkNodeVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkNodeVisualizer.html">networkNodeVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.INetworkConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkConnectionVisualizer.html">networkConnectionVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.INetworkConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkConnectionVisualizer.html">networkConnectionVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IMobilityVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMobilityVisualizer.html">mobilityVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IMobilityVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMobilityVisualizer.html">mobilityVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IStatisticVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStatisticVisualizer.html">statisticVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IStatisticVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStatisticVisualizer.html">statisticVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IInfoVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInfoVisualizer.html">infoVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IInfoVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInfoVisualizer.html">infoVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IEnergyStorageVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IEnergyStorageVisualizer.html">energyStorageVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IEnergyStorageVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IEnergyStorageVisualizer.html">energyStorageVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IMediumVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMediumVisualizer.html">mediumVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IMediumVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IMediumVisualizer.html">mediumVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ITracingObstacleLossVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITracingObstacleLossVisualizer.html">obstacleLossVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ITracingObstacleLossVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITracingObstacleLossVisualizer.html">obstacleLossVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPacketDropVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketDropVisualizer.html">packetDropVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPacketDropVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketDropVisualizer.html">packetDropVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPacketFlowVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketFlowVisualizer.html">packetFlowVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPacketFlowVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPacketFlowVisualizer.html">packetFlowVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IQueueVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IQueueVisualizer.html">queueVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IQueueVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IQueueVisualizer.html">queueVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGateScheduleVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGateScheduleVisualizer.html">gateScheduleVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGateScheduleVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGateScheduleVisualizer.html">gateScheduleVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IRadioVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRadioVisualizer.html">radioVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IRadioVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRadioVisualizer.html">radioVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPhysicalLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalLinkVisualizer.html">physicalLinkVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IPhysicalLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IPhysicalLinkVisualizer.html">physicalLinkVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IInterfaceTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInterfaceTableVisualizer.html">interfaceTableVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IInterfaceTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IInterfaceTableVisualizer.html">interfaceTableVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IDataLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IDataLinkVisualizer.html">dataLinkVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IDataLinkVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IDataLinkVisualizer.html">dataLinkVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ILinkBreakVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ILinkBreakVisualizer.html">linkBreakVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ILinkBreakVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ILinkBreakVisualizer.html">linkBreakVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IIeee80211Visualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IIeee80211Visualizer.html">ieee80211Visualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IIeee80211Visualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IIeee80211Visualizer.html">ieee80211Visualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.INetworkRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkRouteVisualizer.html">networkRouteVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.INetworkRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.INetworkRouteVisualizer.html">networkRouteVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IRoutingTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRoutingTableVisualizer.html">routingTableVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IRoutingTableVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IRoutingTableVisualizer.html">routingTableVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ITransportRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportRouteVisualizer.html">transportRouteVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ITransportRouteVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportRouteVisualizer.html">transportRouteVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ITransportConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportConnectionVisualizer.html">transportConnectionVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.ITransportConnectionVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.ITransportConnectionVisualizer.html">transportConnectionVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IFailureProtectionConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IFailureProtectionConfigurationVisualizer.html">failureProtectionConfigurationVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IFailureProtectionConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IFailureProtectionConfigurationVisualizer.html">failureProtectionConfigurationVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer.html">streamRedundancyConfigurationVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IStreamRedundancyConfigurationVisualizer.html">streamRedundancyConfigurationVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoMapVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoMapVisualizer.html">geoMapVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoMapVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoMapVisualizer.html">geoMapVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoSkyViewVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoSkyViewVisualizer.html">geoSkyViewVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoSkyViewVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoSkyViewVisualizer.html">geoSkyViewVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.mapVisualizer</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a title="rodas.visualizer.contract.IPacketExchangeVisualizer" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html">packetExchangeVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a title="rodas.visualizer.contract.IPacketExchangeVisualizer" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html">packetExchangeVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">automotiveBusVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">automotiveBusVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a title="rodas.visualizer.contract.IAutomotiveEventChainVisualizer" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html">automotiveEventChainVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">visualizer</a>.<a title="rodas.visualizer.contract.IAutomotiveEventChainVisualizer" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html">automotiveEventChainVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SomeIpExchange</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SomeIpNetwork</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=600,390,#edf4f4&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">26</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">16</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;SOME/IP   /   Ethernet service calls&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">color</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #006400; ">17344</span><span style="color: #1a1a1a; ">a</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">font</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">Sans</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">15</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">bold</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@figure</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">key</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">pos</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">26</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">49</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">text</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;Teal curves   UDP socket delivery         Orange lines   Ethernet activity&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">color</span><span style="color: #1a1a1a; font-style: italic; ">=#</span><span style="color: #006400; ">17344</span><span style="color: #1a1a1a; ">a</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">font</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">Sans</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">10</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">visualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AutomotiveIntegratedCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=502,100;is=vs&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+}
+</span></pre>
+File: <a href="examples-automotive-someip-SomeIpNetwork.ned.html">examples/automotive/someip/SomeIpNetwork.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>FlexRayShowcase</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">FlexRayShowcase</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_showcases_flexray">rodas.showcases.flexray</a></p>
+<h2 class="comptitle" style="float: left;">FlexRayShowcase</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #2196f340;">
+    <span class="mdl-chip__text">network</span>
+</span><div style="clear: both;"/>
+
+<p>Shared three-ECU cluster for the controlled FlexRay showcase configurations.</p>
+<img src="rodas.showcases.flexray.FlexRayShowcase-type.png" width="644" height="346" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" title="configuration : FlexRayClusterConfiguration
+
+Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+
+Source:
+configuration: FlexRayClusterConfiguration {
+    @display(&quot;p=75,45&quot;);
+}" alt="configuration : FlexRayClusterConfiguration
+
+Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+
+Source:
+configuration: FlexRayClusterConfiguration {
+    @display(&quot;p=75,45&quot;);
+}" coords="31,65,124,130">
+<area shape="rect" href="rodas.node.flexray.FlexRayNode.html" title="node[3] : FlexRayNode
+
+FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+
+Source:
+node[3]: FlexRayNode {
+    configurationModule = &quot;^.configuration&quot;;
+    hasChannelB = parent.dualChannel;
+    host.typename = &quot;rodas.applications.flexray.FlexRayDemoApp&quot;;
+    @display(&quot;p=135,130,row,170;i=automotive/realistic/ecu&quot;);
+}" alt="node[3] : FlexRayNode
+
+FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+
+Source:
+node[3]: FlexRayNode {
+    configurationModule = &quot;^.configuration&quot;;
+    hasChannelB = parent.dualChannel;
+    host.typename = &quot;rodas.applications.flexray.FlexRayDemoApp&quot;;
+    @display(&quot;p=135,130,row,170;i=automotive/realistic/ecu&quot;);
+}" coords="111,155,164,211">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" title="tap[3] : WireJunction
+[from inet] ↗
+
+Models a generic wiring hub.
+
+Source:
+tap[3]: WireJunction if !starOnA {
+    @display(&quot;p=135,190,row,170&quot;);
+}" alt="tap[3] : WireJunction
+[from inet] ↗
+
+Models a generic wiring hub.
+
+Source:
+tap[3]: WireJunction if !starOnA {
+    @display(&quot;p=135,190,row,170&quot;);
+}" coords="117,222,157,263">
+<area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starA : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starA: FlexRayActiveStar if starOnA {
+    initiallyAsleep = true;
+    @display(&quot;p=305,215&quot;);
+}" alt="starA : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starA: FlexRayActiveStar if starOnA {
+    initiallyAsleep = true;
+    @display(&quot;p=305,215&quot;);
+}" coords="287,235,331,300">
+<area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starB : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starB: FlexRayActiveStar if dualChannel {
+    initiallyAsleep = true;
+    @display(&quot;p=305,65&quot;);
+}" alt="starB : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starB: FlexRayActiveStar if dualChannel {
+    initiallyAsleep = true;
+    @display(&quot;p=305,65&quot;);
+}" coords="287,85,331,150">
+<area shape="rect" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" title="busVisualizer : like IAutomotiveBusVisualizer
+
+IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
+
+Source:
+busVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot;;" alt="busVisualizer : like IAutomotiveBusVisualizer
+
+IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
+
+Source:
+busVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot;;" coords="229,169,320,230">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
+[from inet] ↗
+
+~ScenarioManager is for setting up and controlling simulation experiments.
+
+Source:
+scenarioManager: ScenarioManager if hasScenarioManager;" alt="scenarioManager : ScenarioManager
+[from inet] ↗
+
+~ScenarioManager is for setting up and controlling simulation experiments.
+
+Source:
+scenarioManager: ScenarioManager if hasScenarioManager;" coords="118,56,237,117">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.showcases.flexray.FlexRayShowcase-usage.png" width="358" height="114" usemap="#rodas.showcases.flexray.FlexRayShowcase-usage"/>
+<map id="rodas.showcases.flexray.FlexRayShowcase-usage" name="rodas.showcases.flexray.FlexRayShowcase-usage">
+<area shape="rect" id="node1" href="rodas.showcases.flexray.FlexRayShowcase.html" target="_parent" title="Network FlexRayShowcase" alt="" coords="95,6,234,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="6,81,140,109"/>
+<area shape="rect" id="node3" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" target="_parent" title="Module Interface IAutomotiveBusVisualizer" alt="" coords="163,81,353,109"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.showcases.flexray.FlexRayShowcase-inheritance.png" width="150" height="114" usemap="#rodas.showcases.flexray.FlexRayShowcase-inheritance"/>
+<map id="rodas.showcases.flexray.FlexRayShowcase-inheritance" name="rodas.showcases.flexray.FlexRayShowcase-inheritance">
+<area shape="rect" id="node1" href="rodas.showcases.flexray.FlexRayShowcase.html" target="_parent" title="Network FlexRayShowcase" alt="" coords="6,81,145,109"/>
+<area shape="rect" id="node2" href="rodas.examples.flexray.FlexRayCluster.html" target="_parent" title="Network FlexRayCluster" alt="" coords="15,6,135,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.flexray.FlexRayCluster" href="rodas.examples.flexray.FlexRayCluster.html">FlexRayCluster</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>starOnA</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>dualChannel</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>hasScenarioManager</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>isNetwork</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=640,300</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">configuration</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">configuration</a>.schedule</td>
+      <td>xml</td>
+      <td></td>
+      <td>
+<p>XML <tt>&lt;cluster&gt;</tt> configuration document defining global cycle parameters, <tt>&lt;node&gt;</tt> settings, and <tt>&lt;transmit&gt;</tt> buffer assignments.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">controller</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyA</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">node</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyB</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">tap</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.disabledBranches</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated zero-based <tt>branch[]</tt> indices that start disabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.forwardingDelay</td>
+      <td>double</td>
+      <td>100ns</td>
+      <td>
+<p>Internal propagation delay from ingress arrival to forwarding on other enabled branches.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.setupWindow</td>
+      <td>double</td>
+      <td>500ns</td>
+      <td>
+<p>Contention admission window (up to <tt>500ns</tt>) following the first selected ingress for admitting concurrent contenders.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.wakeupReactionTime</td>
+      <td>double</td>
+      <td>70us</td>
+      <td>
+<p>Delay (up to <tt>70us</tt>) after wakeup pattern detection before forwarding becomes enabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.disabledBranches</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated zero-based <tt>branch[]</tt> indices that start disabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.forwardingDelay</td>
+      <td>double</td>
+      <td>100ns</td>
+      <td>
+<p>Internal propagation delay from ingress arrival to forwarding on other enabled branches.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.setupWindow</td>
+      <td>double</td>
+      <td>500ns</td>
+      <td>
+<p>Contention admission window (up to <tt>500ns</tt>) following the first selected ingress for admitting concurrent contenders.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.wakeupReactionTime</td>
+      <td>double</td>
+      <td>70us</td>
+      <td>
+<p>Delay (up to <tt>70us</tt>) after wakeup pattern detection before forwarding becomes enabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">busVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">busVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">scenarioManager</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"total %c changes, %l left\nnext at: %t"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.scenario.ScenarioManager [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html">scenarioManager</a>.script</td>
+      <td>xml</td>
+      <td>xml("<script></script>")</td>
+      <td>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">// Shared three-ECU cluster for the controlled FlexRay showcase configurations.
+</span><span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayShowcase</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayCluster</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">busVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IAutomotiveBusVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">scenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasScenarioManager</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+</span></pre>
+File: <a href="showcases-flexray-FlexRayShowcase.ned.html">showcases/flexray/FlexRayShowcase.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

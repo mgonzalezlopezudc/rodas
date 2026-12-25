@@ -1,0 +1,2639 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>GatewayScenario</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">GatewayScenario</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_examples_automotive_gateway">rodas.examples.automotive.gateway</a></p>
+<h2 class="comptitle" style="float: left;">GatewayScenario</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="rodas.examples.automotive.gateway.GatewayScenario-type.png" width="245" height="309" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" title="configuration : FlexRayClusterConfiguration
+
+Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+
+Source:
+configuration: FlexRayClusterConfiguration;" alt="configuration : FlexRayClusterConfiguration
+
+Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and...
+
+Source:
+configuration: FlexRayClusterConfiguration;" coords="134,234,227,295">
+<area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="bus : CanBus
+
+Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+
+Source:
+bus: CanBus;" alt="bus : CanBus
+
+Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR priority arbitration,...
+
+Source:
+bus: CanBus;" coords="128,113,153,150">
+<area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
+
+Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+
+Source:
+source: CanNode;" alt="source : CanNode
+
+Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+
+Source:
+source: CanNode;" coords="137,56,183,113">
+<area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
+
+Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+
+Source:
+background: CanNode if hasBackgroundTraffic;" alt="background : CanNode
+
+Lightweight CAN ECU network node combining applications, optional ISO-TP transport, CAN interfaces,...
+
+Source:
+background: CanNode if hasBackgroundTraffic;" coords="150,100,233,157">
+<area shape="rect" href="rodas.examples.automotive.gateway.GatewayNode.html" title="gateway : GatewayNode
+
+Source:
+gateway: GatewayNode {
+    @display(&quot;i=automotive/realistic/gateway&quot;);
+    configurationModule = &quot;^.configuration&quot;;
+    hasChannelB = parent.dualChannel;
+}" alt="gateway : GatewayNode
+
+Source:
+gateway: GatewayNode {
+    @display(&quot;i=automotive/realistic/gateway&quot;);
+    configurationModule = &quot;^.configuration&quot;;
+    hasChannelB = parent.dualChannel;
+}" coords="60,136,117,201">
+<area shape="rect" href="rodas.node.flexray.FlexRayNode.html" title="peer[2] : FlexRayNode
+
+FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+
+Source:
+peer[2]: FlexRayNode {
+    configurationModule = &quot;^.configuration&quot;;
+    hasChannelB = parent.dualChannel;
+    host.typename = default(&quot;rodas.applications.flexray.FlexRayDemoApp&quot;);
+}" alt="peer[2] : FlexRayNode
+
+FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message...
+
+Source:
+peer[2]: FlexRayNode {
+    configurationModule = &quot;^.configuration&quot;;
+    hasChannelB = parent.dualChannel;
+    host.typename = default(&quot;rodas.applications.flexray.FlexRayDemoApp&quot;);
+}" coords="22,168,71,229">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" title="tap[3] : WireJunction
+[from inet] ↗
+
+Models a generic wiring hub.
+
+Source:
+tap[3]: WireJunction if !dualChannel;" alt="tap[3] : WireJunction
+[from inet] ↗
+
+Models a generic wiring hub.
+
+Source:
+tap[3]: WireJunction if !dualChannel;" coords="29,130,69,167">
+<area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starA : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starA: FlexRayActiveStar if dualChannel;" alt="starA : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starA: FlexRayActiveStar if dualChannel;" coords="12,132,52,193">
+<area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starB : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starB: FlexRayActiveStar if dualChannel;" alt="starB : FlexRayActiveStar
+
+Active star coupler for one FlexRay channel with contention setup-window selection, dynamic...
+
+Source:
+starB: FlexRayActiveStar if dualChannel;" coords="74,182,114,243">
+<area shape="rect" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" title="receiver : GatewayEthernetReceiver
+
+Source:
+receiver: GatewayEthernetReceiver {
+    @display(&quot;i=automotive/realistic/monitor&quot;);
+}" alt="receiver : GatewayEthernetReceiver
+
+Source:
+receiver: GatewayEthernetReceiver {
+    @display(&quot;i=automotive/realistic/monitor&quot;);
+}" coords="46,190,100,255">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.gateway.GatewayScenario-usage.png" width="1610" height="190" usemap="#rodas.examples.automotive.gateway.GatewayScenario-usage"/>
+<map id="rodas.examples.automotive.gateway.GatewayScenario-usage" name="rodas.examples.automotive.gateway.GatewayScenario-usage">
+<area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="754,81,889,109"/>
+<area shape="rect" id="node2" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="6,157,147,185"/>
+<area shape="rect" id="node3" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" target="_parent" title="Simple Module FlexRayClusterConfiguration" alt="" coords="171,157,379,185"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" target="_parent" title="Simple Module WireJunction [from inet] ↗" alt="" coords="403,157,507,185"/>
+<area shape="rect" id="node5" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="531,157,611,185"/>
+<area shape="rect" id="node6" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="635,157,741,185"/>
+<area shape="rect" id="node7" href="rodas.examples.automotive.gateway.GatewayNode.html" target="_parent" title="Compound Module GatewayNode" alt="" coords="765,157,878,185"/>
+<area shape="rect" id="node8" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" target="_parent" title="Compound Module GatewayEthernetReceiver" alt="" coords="902,157,1093,185"/>
+<area shape="rect" id="node9" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="1117,157,1225,185"/>
+<area shape="rect" id="node10" href="ned.DatarateChannel.html" target="_parent" title="Channel DatarateChannel" alt="" coords="1249,157,1381,185"/>
+<area shape="rect" id="node11" href="rodas.physicallayer.wired.flexray.FlexRayWire.html" target="_parent" title="Channel FlexRayWire" alt="" coords="1404,157,1508,185"/>
+<area shape="rect" id="node12" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="1532,157,1604,185"/>
+<area shape="rect" id="node13" href="rodas.examples.automotive.connected.ConnectedVehicle.html" target="_parent" title="Network ConnectedVehicle" alt="" coords="753,6,890,33"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.gateway.GatewayScenario-inheritance.png" width="166" height="114" usemap="#rodas.examples.automotive.gateway.GatewayScenario-inheritance"/>
+<map id="rodas.examples.automotive.gateway.GatewayScenario-inheritance" name="rodas.examples.automotive.gateway.GatewayScenario-inheritance">
+<area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="16,6,151,33"/>
+<area shape="rect" id="node2" href="rodas.examples.automotive.gateway.AutomotiveGateway.html" target="_parent" title="Network AutomotiveGateway" alt="" coords="6,81,161,109"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.ConnectedVehicle" href="rodas.examples.automotive.connected.ConnectedVehicle.html">ConnectedVehicle</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Known subclasses</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.AutomotiveGateway" href="rodas.examples.automotive.gateway.AutomotiveGateway.html">AutomotiveGateway</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>dualChannel</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Use two independently switchable active stars</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>hasBackgroundTraffic</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">configuration</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">configuration</a>.schedule</td>
+      <td>xml</td>
+      <td></td>
+      <td>
+<p>XML <tt>&lt;cluster&gt;</tt> configuration document defining global cycle parameters, <tt>&lt;node&gt;</tt> settings, and <tt>&lt;transmit&gt;</tt> buffer assignments.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.arbitrationWindow</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>coincidence window for simultaneous arbitration bids (&lt;= half nominal bit time)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.nominalBitrate</td>
+      <td>double</td>
+      <td>500kbps</td>
+      <td>
+<p>bus-wide nominal bit rate used for arbitration, IFS, error/overload timing, and occupancy</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.enablePropagationDelay</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>enable analytical propagation-segment budget checks and propagation-delayed ACK/delivery timing</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.enableNominalSampling</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>enable quantum-grid waveform sampling at compatible receivers across nominal and data phases</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.enableAckTiming</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>sample propagated receiver ACK pulses on each transmitter's nominal bit clock</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.enableReceiverTrailerSampling</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>sample ACK and EOF bits on each receiver's clock for trailer checks (implies enableAckTiming)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.busLength</td>
+      <td>double</td>
+      <td>0m</td>
+      <td>
+<p>default cable length used when nodePositions is empty</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.propagationSpeed</td>
+      <td>double</td>
+      <td>2e8mps</td>
+      <td>
+<p>signal propagation speed along the wired CAN bus</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.nodePositions</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>optional comma-separated linear bus offsets in meters, one per port[] index</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.enableControllerMonitoring</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Use attached CanPhy controllers for arbitration, fault monitoring and flag drive.
+Arbitration is evaluated in bit order during bid resolution.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">bus</a>.reportArbitrationLossAtBitTime</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>delay CAN_SIG_ARB_LOST notifications until the exact losing bit time</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.moduleNamePatterns</td>
+      <td>string</td>
+      <td>"wlan[*] eth[*] ppp[*]"</td>
+      <td>
+<p>Space-separated list of sibling module names to listen on</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">source</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.moduleNamePatterns</td>
+      <td>string</td>
+      <td>"wlan[*] eth[*] ppp[*]"</td>
+      <td>
+<p>Space-separated list of sibling module names to listen on</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">at</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">background</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">li</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.configurationModule</td>
+      <td>string</td>
+      <td>parent.configurationPath</td>
+      <td>
+<p>Path to the shared <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a> module.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.nodeName</td>
+      <td>string</td>
+      <td>parent.nodeName</td>
+      <td>
+<p>Node name matching a <tt>&lt;node&gt;</tt> entry in the cluster schedule.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.traffic</td>
+      <td>xml</td>
+      <td>xml("<traffic/>")</td>
+      <td>
+<p>XML <tt>&lt;traffic&gt;</tt> document containing <tt>&lt;stream&gt;</tt> elements for periodic or sporadic transmission.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.reception</td>
+      <td>xml</td>
+      <td>xml("<reception/>")</td>
+      <td>
+<p>XML <tt>&lt;reception&gt;</tt> document containing <tt>&lt;stream&gt;</tt> elements with <tt>identified</tt> payloads and <tt>independent</tt> or <tt>latestValue</tt> receptionPolicy.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.channels</td>
+      <td>string</td>
+      <td>parent.hasChannelA ? (parent.hasChannelB ? "AB" : "A") : "B"</td>
+      <td>
+<p>Attached FlexRay channels for this host (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.wakeupChannels</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Ordered attached channels on which to initiate wakeup before entering run mode (<tt>""</tt> skips active wakeup).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.initiallyAwake</td>
+      <td>bool</td>
+      <td>parent.initiallyAwake</td>
+      <td>
+<p>Whether attached channel bus drivers start awake (<tt>true</tt>) or asleep awaiting remote wakeup (<tt>false</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.coldstarter</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to issue <tt>FLEXRAY_ALLOW_COLDSTART</tt> so this node may lead cluster startup.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.runAt</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Earliest simulation time at which the application issues <tt>FLEXRAY_RUN</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.staticSlot</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Legacy periodic static transmit slot ID (<tt>0</tt> disables legacy static writes; cannot be combined with <tt>traffic</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.staticChannels</td>
+      <td>string</td>
+      <td>"A"</td>
+      <td>
+<p>Target channels for legacy static buffer writes (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.staticWriteInterval</td>
+      <td>double</td>
+      <td>5ms</td>
+      <td>
+<p>Legacy periodic write interval for <tt>staticSlot</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.dynamicSlot</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Legacy periodic dynamic transmit slot ID (<tt>0</tt> disables legacy dynamic writes; cannot be combined with <tt>traffic</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.dynamicChannels</td>
+      <td>string</td>
+      <td>"A"</td>
+      <td>
+<p>Target channels for legacy dynamic buffer writes (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.dynamicCycleRepetition</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Cycle repetition period used for legacy dynamic buffer writes.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.dynamicWriteInterval</td>
+      <td>double</td>
+      <td>40ms</td>
+      <td>
+<p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.routes</td>
+      <td>xml</td>
+      <td>xml("<routes/>")</td>
+      <td>
+<p>Empty selects the single legacy route to channel A and Ethernet.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.canId</td>
+      <td>int</td>
+      <td>256</td>
+      <td>
+<p>Legacy input identifier.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.gatewaySlot</td>
+      <td>int</td>
+      <td>3</td>
+      <td>
+<p>Legacy output slot.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.processingTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Service time per admitted frame. Zero forwards immediately.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.capacity</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Frames in service and waiting. -1 is unlimited. Reject new arrivals when full.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.outageStart</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Inclusive start of an optional gateway outage.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.outageEnd</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Exclusive end of the optional outage.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.executionTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>CPU time per foreground release</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.deadline</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Relative CPU completion deadline, zero disables</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.priority</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Foreground priority</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.backgroundExecutionTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>CPU time per background release</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.backgroundDeadline</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Relative CPU completion deadline, zero disables</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.backgroundPriority</td>
+      <td>int</td>
+      <td>1</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.backgroundSignalSourceModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional LIN bus or parent module of multiple buses emitting linFrame</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.period</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Periodic background release interval, zero disables</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.startTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Delay to first periodic release after each startup</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.preemptive</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Resume interrupted jobs with their remaining CPU demand</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.capacity</td>
+      <td>int</td>
+      <td>16</td>
+      <td>
+<p>Maximum number of running and waiting jobs combined</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.outputCapacity</td>
+      <td>int</td>
+      <td>16</td>
+      <td>
+<p>Maximum number of completed packets including output service</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.outputTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Per-packet output service, independent of CPU time</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">flexDispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">ethernetDispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">controller</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyA</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyB</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks\nsent: {numSent} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Relative module path of the interface table</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.protocol</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Bind the socket to this protocol if specified</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.localAddress</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Local Ethernet MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.steal</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Steal packets</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">ethernetSocket</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"passed up: {totalFromMAC}\nsent: {totalFromHigherLayer}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.fcsMode</td>
+      <td>string</td>
+      <td>"declared"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after the lifecycle stop operation has finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for the lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.promiscuous</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>If true, all packets are received, otherwise only the
+ones with matching destination MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.duplexMode</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>Selects full-duplex (true) or half-duplex (false) operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.mtu</td>
+      <td>int</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">controller</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyA</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">peer</a>.<a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">flexray</a>.<a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">phyB</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">tap</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.initiallyAsleep</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Starts the star coupler in low-power sleep mode until woken by a valid wakeup pattern on an enabled branch.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.disabledBranches</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated zero-based <tt>branch[]</tt> indices that start disabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.forwardingDelay</td>
+      <td>double</td>
+      <td>100ns</td>
+      <td>
+<p>Internal propagation delay from ingress arrival to forwarding on other enabled branches.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.setupWindow</td>
+      <td>double</td>
+      <td>500ns</td>
+      <td>
+<p>Contention admission window (up to <tt>500ns</tt>) following the first selected ingress for admitting concurrent contenders.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starA</a>.wakeupReactionTime</td>
+      <td>double</td>
+      <td>70us</td>
+      <td>
+<p>Delay (up to <tt>70us</tt>) after wakeup pattern detection before forwarding becomes enabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.initiallyAsleep</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Starts the star coupler in low-power sleep mode until woken by a valid wakeup pattern on an enabled branch.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.disabledBranches</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated zero-based <tt>branch[]</tt> indices that start disabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.forwardingDelay</td>
+      <td>double</td>
+      <td>100ns</td>
+      <td>
+<p>Internal propagation delay from ingress arrival to forwarding on other enabled branches.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.setupWindow</td>
+      <td>double</td>
+      <td>500ns</td>
+      <td>
+<p>Contention admission window (up to <tt>500ns</tt>) following the first selected ingress for admitting concurrent contenders.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">starB</a>.wakeupReactionTime</td>
+      <td>double</td>
+      <td>70us</td>
+      <td>
+<p>Delay (up to <tt>70us</tt>) after wakeup pattern detection before forwarding becomes enabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks\nsent: {numSent} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Relative module path of the interface table</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.remoteAddress</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Remote Ethernet MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a title="rodas.applications.automotive.gateway.GatewayPayloadVerifier" href="rodas.applications.automotive.gateway.GatewayPayloadVerifier.html">sink</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a title="rodas.applications.automotive.gateway.GatewayPayloadVerifier" href="rodas.applications.automotive.gateway.GatewayPayloadVerifier.html">sink</a>.expectedByte</td>
+      <td>int</td>
+      <td>170</td>
+      <td>
+<p>Set to -1 to allow changing data.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"passed up: {totalFromMAC}\nsent: {totalFromHigherLayer}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.fcsMode</td>
+      <td>string</td>
+      <td>"declared"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after the lifecycle stop operation has finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for the lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.promiscuous</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>If true, all packets are received, otherwise only the
+ones with matching destination MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.duplexMode</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>Selects full-duplex (true) or half-duplex (false) operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">receiver</a>.<a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.mtu</td>
+      <td>int</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">GatewayScenario</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Use two independently switchable active stars
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasBackgroundTraffic</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">configuration</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayClusterConfiguration</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanBus</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanNode</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">background</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanNode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasBackgroundTraffic</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">GatewayNode</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/gateway&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.configuration&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
+        </span><span style="color: #1a1a1a; ">peer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; ">]: </span><span style="color: #1a1a1a; ">FlexRayNode</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.configuration&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;rodas.applications.flexray.FlexRayDemoApp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">]: </span><span style="color: #1a1a1a; ">WireJunction</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">starA</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">starB</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayActiveStar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">GatewayEthernetReceiver</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/monitor&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+    </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">] </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++;
+        </span><span style="color: #1a1a1a; ">background</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">] </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasBackgroundTraffic</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">canBus</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++;
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">75</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">starA</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">branch</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">channelB</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">75</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">starB</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">branch</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #8b0000; font-weight: bold; ">for</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #8b0000; font-weight: bold; ">..</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">peer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">+</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">125</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">tap</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">+</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">port</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">peer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">75</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">starA</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">branch</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">peer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">].</span><span style="color: #1a1a1a; ">channelB</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayWire</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">75</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">starB</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">branch</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dualChannel</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ethernet</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> {  </span><span style="color: #1a1a1a; ">datarate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">100</span><span style="color: #1a1a1a; ">Mbps</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">delay</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; ">us</span><span style="color: #1a1a1a; font-style: italic; ">; } </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">receiver</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ethernet</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+
+</span></pre>
+File: <a href="examples-automotive-gateway-AutomotiveGateway.ned.html">examples/automotive/gateway/AutomotiveGateway.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

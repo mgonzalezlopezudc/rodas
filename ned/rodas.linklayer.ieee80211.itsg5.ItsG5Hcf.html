@@ -1,0 +1,1151 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>ItsG5Hcf</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">ItsG5Hcf</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_linklayer_ieee80211_itsg5">rodas.linklayer.ieee80211.itsg5</a></p>
+<h2 class="comptitle" style="float: left;">ItsG5Hcf</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+
+<p>Applies the DCC off-time before EDCA contention and at a channel grant.
+Stock HCF does not expose a complete exchange for airtime reservation.</p>
+<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf-type.png" width="733" height="763" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html" title="edca : Edca
+[from inet] ↗
+
+Implements EDCA (Enhanced Distributed Channel Access) for IEEE 802.11.
+
+Source:
+edca: Edca {
+    parameters:
+        @display(&quot;p=150,100&quot;);
+}" alt="edca : Edca
+[from inet] ↗
+
+Implements EDCA (Enhanced Distributed Channel Access) for IEEE 802.11.
+
+Source:
+edca: Edca {
+    parameters:
+        @display(&quot;p=150,100&quot;);
+}" coords="132,120,176,185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Hcca.html" title="hcca : Hcca
+[from inet] ↗
+
+Implements HCCA (Hybrid Coordination Function Controlled Channel Access) for IEEE 802.11.
+
+Source:
+hcca: Hcca {
+    parameters:
+        @display(&quot;p=150,200&quot;);
+}" alt="hcca : Hcca
+[from inet] ↗
+
+Implements HCCA (Hybrid Coordination Function Controlled Channel Access) for IEEE 802.11.
+
+Source:
+hcca: Hcca {
+    parameters:
+        @display(&quot;p=150,200&quot;);
+}" coords="132,220,176,285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.OriginatorQosMacDataService.html" title="originatorMacDataService : OriginatorQosMacDataService
+[from inet] ↗
+
+Implements the MAC data service for the originator (sender) side in IEEE 802.11 QoS networks.
+
+Source:
+originatorMacDataService: OriginatorQosMacDataService {
+    parameters:
+        @display(&quot;p=150,300&quot;);
+}" alt="originatorMacDataService : OriginatorQosMacDataService
+[from inet] ↗
+
+Implements the MAC data service for the originator (sender) side in IEEE 802.11 QoS networks.
+
+Source:
+originatorMacDataService: OriginatorQosMacDataService {
+    parameters:
+        @display(&quot;p=150,300&quot;);
+}" coords="64,320,241,385">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.recipient.RecipientQosMacDataService.html" title="recipientMacDataService : RecipientQosMacDataService
+[from inet] ↗
+
+Implements the QoS MAC data service for the recipient side in IEEE 802.11 networks.
+
+Source:
+recipientMacDataService: RecipientQosMacDataService {
+    parameters:
+        @display(&quot;p=150,400&quot;);
+}" alt="recipientMacDataService : RecipientQosMacDataService
+[from inet] ↗
+
+Implements the QoS MAC data service for the recipient side in IEEE 802.11 networks.
+
+Source:
+recipientMacDataService: RecipientQosMacDataService {
+    parameters:
+        @display(&quot;p=150,400&quot;);
+}" coords="68,420,236,485">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.protectionmechanism.SingleProtectionMechanism.html" title="singleProtectionMechanism : SingleProtectionMechanism
+[from inet] ↗
+
+Implements the single protection mechanism for IEEE 802.11 networks as defined in the standard...
+
+Source:
+singleProtectionMechanism: SingleProtectionMechanism {
+    parameters:
+        @display(&quot;p=150,500&quot;);
+}" alt="singleProtectionMechanism : SingleProtectionMechanism
+[from inet] ↗
+
+Implements the single protection mechanism for IEEE 802.11 networks as defined in the standard...
+
+Source:
+singleProtectionMechanism: SingleProtectionMechanism {
+    parameters:
+        @display(&quot;p=150,500&quot;);
+}" coords="57,520,248,585">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html" title="rateSelection : QosRateSelection
+[from inet] ↗
+
+Implements rate selection for IEEE 802.11 QoS frames.
+
+Source:
+rateSelection: QosRateSelection {
+    parameters:
+        rateControlModule = &quot;^.rateControl&quot;;
+        @display(&quot;p=350,100&quot;);
+}" alt="rateSelection : QosRateSelection
+[from inet] ↗
+
+Implements rate selection for IEEE 802.11 QoS frames.
+
+Source:
+rateSelection: QosRateSelection {
+    parameters:
+        rateControlModule = &quot;^.rateControl&quot;;
+        @display(&quot;p=350,100&quot;);
+}" coords="308,120,397,185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.contract.IRateControl.html" title="rateControl : like IRateControl
+
+IRateControl [from inet] ↗: Interface for auto rate control modules.
+
+Source:
+rateControl: &lt;default(&quot;&quot;)&gt; like IRateControl if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=350,200&quot;);
+}" alt="rateControl : like IRateControl
+
+IRateControl [from inet] ↗: Interface for auto rate control modules.
+
+Source:
+rateControl: &lt;default(&quot;&quot;)&gt; like IRateControl if typename != &quot;&quot; {
+    parameters:
+        @display(&quot;p=350,200&quot;);
+}" coords="313,220,391,285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.OriginatorQosAckPolicy.html" title="originatorAckPolicy : like IOriginatorQosAckPolicy
+
+OriginatorQosAckPolicy [from inet] ↗: Implements the default originator ACK policy for QoS stations.
+
+IOriginatorQosAckPolicy [from inet] ↗: Interface for the originator QoS ACK policies.
+
+Source:
+originatorAckPolicy: &lt;default(&quot;OriginatorQosAckPolicy&quot;)&gt; like IOriginatorQosAckPolicy {
+    parameters:
+        @display(&quot;p=550,100&quot;);
+}" alt="originatorAckPolicy : like IOriginatorQosAckPolicy
+
+OriginatorQosAckPolicy [from inet] ↗: Implements the default originator ACK policy for QoS stations.
+
+IOriginatorQosAckPolicy [from inet] ↗: Interface for the originator QoS ACK policies.
+
+Source:
+originatorAckPolicy: &lt;default(&quot;OriginatorQosAckPolicy&quot;)&gt; like IOriginatorQosAckPolicy {
+    parameters:
+        @display(&quot;p=550,100&quot;);
+}" coords="486,120,619,185">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.recipient.RecipientQosAckPolicy.html" title="recipientAckPolicy : like IRecipientQosAckPolicy
+
+RecipientQosAckPolicy [from inet] ↗: Implements the default recipient ACK policy for QoS stations.
+
+IRecipientQosAckPolicy [from inet] ↗: Interface for recipient QoS ACK policies.
+
+Source:
+recipientAckPolicy: &lt;default(&quot;RecipientQosAckPolicy&quot;)&gt; like IRecipientQosAckPolicy {
+    parameters:
+        @display(&quot;p=550,200&quot;);
+}" alt="recipientAckPolicy : like IRecipientQosAckPolicy
+
+RecipientQosAckPolicy [from inet] ↗: Implements the default recipient ACK policy for QoS stations.
+
+IRecipientQosAckPolicy [from inet] ↗: Interface for recipient QoS ACK policies.
+
+Source:
+recipientAckPolicy: &lt;default(&quot;RecipientQosAckPolicy&quot;)&gt; like IRecipientQosAckPolicy {
+    parameters:
+        @display(&quot;p=550,200&quot;);
+}" coords="490,220,614,285">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.QosRtsPolicy.html" title="rtsPolicy : like IRtsPolicy
+
+QosRtsPolicy [from inet] ↗: Implements the default RTS policy for QoS stations.
+
+IRtsPolicy [from inet] ↗: Interface for RTS policies.
+
+Source:
+rtsPolicy: &lt;default(&quot;QosRtsPolicy&quot;)&gt; like IRtsPolicy {
+    parameters:
+        @display(&quot;p=550,300&quot;);
+}" alt="rtsPolicy : like IRtsPolicy
+
+QosRtsPolicy [from inet] ↗: Implements the default RTS policy for QoS stations.
+
+IRtsPolicy [from inet] ↗: Interface for RTS policies.
+
+Source:
+rtsPolicy: &lt;default(&quot;QosRtsPolicy&quot;)&gt; like IRtsPolicy {
+    parameters:
+        @display(&quot;p=550,300&quot;);
+}" coords="523,320,581,385">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.recipient.QosCtsPolicy.html" title="ctsPolicy : like ICtsPolicy
+
+QosCtsPolicy [from inet] ↗: Implements the default CTS policy for QoS stations.
+
+ICtsPolicy [from inet] ↗: Interface for CTS policies.
+
+Source:
+ctsPolicy: &lt;default(&quot;QosCtsPolicy&quot;)&gt; like ICtsPolicy {
+    parameters:
+        @display(&quot;p=550,400&quot;);
+}" alt="ctsPolicy : like ICtsPolicy
+
+QosCtsPolicy [from inet] ↗: Implements the default CTS policy for QoS stations.
+
+ICtsPolicy [from inet] ↗: Interface for CTS policies.
+
+Source:
+ctsPolicy: &lt;default(&quot;QosCtsPolicy&quot;)&gt; like ICtsPolicy {
+    parameters:
+        @display(&quot;p=550,400&quot;);
+}" coords="523,420,582,485">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.blockack.OriginatorBlockAckAgreementPolicy.html" title="originatorBlockAckAgreementPolicy : like IOriginatorBlockAckAgreementPolicy
+
+OriginatorBlockAckAgreementPolicy [from inet] ↗: Implements the default originator block ACK agreement policy
+
+IOriginatorBlockAckAgreementPolicy [from inet] ↗: Interface for originator Block ACK agreement policies.
+
+Source:
+originatorBlockAckAgreementPolicy: &lt;default(&quot;OriginatorBlockAckAgreementPolicy&quot;)&gt; like IOriginatorBlockAckAgreementPolicy if isBlockAckSupported {
+    parameters:
+        originatorAckPolicyModule = &quot;^.originatorAckPolicy&quot;;
+        @display(&quot;p=550,500&quot;);
+}" alt="originatorBlockAckAgreementPolicy : like IOriginatorBlockAckAgreementPolicy
+
+OriginatorBlockAckAgreementPolicy [from inet] ↗: Implements the default originator block ACK agreement policy
+
+IOriginatorBlockAckAgreementPolicy [from inet] ↗: Interface for originator Block ACK agreement policies.
+
+Source:
+originatorBlockAckAgreementPolicy: &lt;default(&quot;OriginatorBlockAckAgreementPolicy&quot;)&gt; like IOriginatorBlockAckAgreementPolicy if isBlockAckSupported {
+    parameters:
+        originatorAckPolicyModule = &quot;^.originatorAckPolicy&quot;;
+        @display(&quot;p=550,500&quot;);
+}" coords="429,520,676,585">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.blockack.RecipientBlockAckAgreementPolicy.html" title="recipientBlockAckAgreementPolicy : like IRecipientBlockAckAgreementPolicy
+
+RecipientBlockAckAgreementPolicy [from inet] ↗: Implements the default recipient block ACK agreement policy.
+
+IRecipientBlockAckAgreementPolicy [from inet] ↗: Interface for recipient Block ACK agreement policies.
+
+Source:
+recipientBlockAckAgreementPolicy: &lt;default(&quot;RecipientBlockAckAgreementPolicy&quot;)&gt; like IRecipientBlockAckAgreementPolicy if isBlockAckSupported {
+    parameters:
+        @display(&quot;p=550,600&quot;);
+}" alt="recipientBlockAckAgreementPolicy : like IRecipientBlockAckAgreementPolicy
+
+RecipientBlockAckAgreementPolicy [from inet] ↗: Implements the default recipient block ACK agreement policy.
+
+IRecipientBlockAckAgreementPolicy [from inet] ↗: Interface for recipient Block ACK agreement policies.
+
+Source:
+recipientBlockAckAgreementPolicy: &lt;default(&quot;RecipientBlockAckAgreementPolicy&quot;)&gt; like IRecipientBlockAckAgreementPolicy if isBlockAckSupported {
+    parameters:
+        @display(&quot;p=550,600&quot;);
+}" coords="433,620,671,685">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf-inheritance.png" width="88" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5Hcf-inheritance"/>
+<map id="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf-inheritance" name="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf-inheritance">
+<area shape="rect" id="node1" href="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf.html" target="_parent" title="Compound Module ItsG5Hcf" alt="" coords="6,81,83,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.coordinationfunction.Hcf.html" target="_parent" title="Compound Module Hcf [from inet] ↗" alt="" coords="8,6,80,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.coordinationfunction.Hcf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.coordinationfunction.Hcf.html">Hcf</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Implements the HCF (Hybrid Coordination Function) for IEEE 802.11.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{frameSequenceInfo}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>isBlockAckSupported</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>blockAckVariant</td>
+      <td>string</td>
+      <td>"compressed"</td>
+      <td>
+<p>Compressed requires usable HT state. Select Basic explicitly for historical compatibility.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>basicBlockAckReqRetryLimit</td>
+      <td>int</td>
+      <td>2</td>
+      <td>
+<p>Maximum retransmissions of an unanswered Basic BAR in fresh TXOPs.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>basicBlockAckReqMaxDelay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Set a positive value to wait for a Basic Block Ack batch across TXOPs.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>basicPostBarResponseRoundTripTimeBound</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Outbound and return propagation allowance for a Basic BAR that reserves successor DATA.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>basicBlockAckAirtimeUrgency</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>At an expiry boundary, admit a ready fragment if its feedback also fits.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>basicBlockAckIdleGrace</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Originator grace period before completed Basic transfer teardown.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>zeroLimitBasicBlockAckAirtimeBound</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Basic Block Ack reply PPDU airtime bound for zero-limit multiple protection. Zero uses the longest reply in the local mode set.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>zeroLimitFragmentRoundTripTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Propagation allowance per response in a multiple-protection fragment burst.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>multipleProtectionResponseAirtimeBound</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>ACK/CTS PPDU airtime bound for positive-limit multiple protection with Block Ack disabled, Compressed falling back to unprepared Normal Ack, or Basic opening with RTS/CTS. Zero uses the longest response in the local mode set.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>multipleProtectionResponseRoundTripTimeBound</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Outbound plus return propagation bound under positive-limit multiple protection for those ACK/CTS exchanges, prepared Compressed DATA, Basic fallback to Normal Ack, and immediate Basic Block Ack after a non-HT BAR. Zero assumes nominal timing.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>rxModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>txModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>mibModule</td>
+      <td>string</td>
+      <td>"^.^.mib"</td>
+      <td>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dataAdmissionModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>ItsG5Hcf</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/layer</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeer</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeer</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>linkBroken</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetDropped</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameTransmissionOutcome</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>edcaCollisionDetected</td>
+      <td>unsigned long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceStarted</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceFinished</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceAborted</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>datarateSelected</td>
+      <td>double</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>blockAckAgreementAdded</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>blockAckAgreementDeleted</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeer</td>
+      <td>packets sent</td>
+      <td></td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeerUnicast</td>
+      <td>packets sent: unicast</td>
+      <td>ieee80211Unicast(packetSentToPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeerMulticast</td>
+      <td>packets sent: multicast</td>
+      <td>ieee80211Multicast(packetSentToPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeerBroadcast</td>
+      <td>packets sent: broadcast </td>
+      <td>ieee80211Broadcast(packetSentToPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeerWithRetry</td>
+      <td>packets sent: with retry</td>
+      <td>ieee80211Retry(packetSentToPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetSentToPeerWithoutRetry</td>
+      <td>packets sent: without retry</td>
+      <td>ieee80211NotRetry(packetSentToPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeer</td>
+      <td>packets received</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeerUnicast</td>
+      <td>packets received: unicast</td>
+      <td>ieee80211Unicast(packetReceivedFromPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeerMulticast</td>
+      <td>packets received: multicast</td>
+      <td>ieee80211Multicast(packetReceivedFromPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeerBroadcast</td>
+      <td>packets received: broadcast</td>
+      <td>ieee80211Broadcast(packetReceivedFromPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeerWithRetry</td>
+      <td>packets received: with retry</td>
+      <td>ieee80211Retry(packetReceivedFromPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceivedFromPeerWithoutRetry</td>
+      <td>packets received: without retry</td>
+      <td>ieee80211NotRetry(packetReceivedFromPeer)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>linkBroken</td>
+      <td>link breaks</td>
+      <td></td>
+      <td>count, vector?</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetDrop</td>
+      <td>packet drops</td>
+      <td>packetDropped</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetDropNotAddressedToUs</td>
+      <td>packet drops: not addressed to us</td>
+      <td>packetDropReasonIsNotAddressedToUs(packetDropped)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetDropQueueOverflow</td>
+      <td>packet drops: queue overflow</td>
+      <td>packetDropReasonIsQueueOverflow(packetDropped)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetDropRetryLimitReached</td>
+      <td>packet drops: retry limit reached</td>
+      <td>packetDropReasonIsRetryLimitReached(packetDropped)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetDropLifetimeExpired</td>
+      <td>packet drops: lifetime expired</td>
+      <td>packetDropReasonIsLifetimeExpired(packetDropped)</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>edcaCollisionDetected</td>
+      <td>EDCA collisions detected</td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceFinished</td>
+      <td>finished frame sequences</td>
+      <td></td>
+      <td>count, vector?</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceDuration</td>
+      <td>frame sequence durations</td>
+      <td>frameSequenceDuration(frameSequenceFinished)</td>
+      <td>histogram, vector?</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceNumPackets</td>
+      <td>frame sequences: number of packets</td>
+      <td>frameSequenceNumPackets(frameSequenceFinished)</td>
+      <td>histogram, vector?</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>frameSequenceActive</td>
+      <td>frame sequence active</td>
+      <td>warmup(count(frameSequenceStarted)-count(frameSequenceFinished))</td>
+      <td>vector</td>
+      <td></td>
+      <td>sample-hold</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>datarateSelected</td>
+      <td>datarates selected</td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>blockAckAgreementAdded</td>
+      <td>added block ack agreements</td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>blockAckAgreementDeleted</td>
+      <td>deleted block ack agreements</td>
+      <td></td>
+      <td>count</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>blockAckAgreementActive</td>
+      <td>active block ack agreements</td>
+      <td>warmup(count(blockAckAgreementAdded)-count(blockAckAgreementDeleted))</td>
+      <td>vector</td>
+      <td></td>
+      <td>sample-hold</td>
+      <td>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.queue.InProgressFrames [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.queue.InProgressFrames.html">inProgressFrames</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInProgress} packets"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.queue.InProgressFrames [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.queue.InProgressFrames.html">inProgressFrames</a>.pendingQueueModule</td>
+      <td>string</td>
+      <td>"^.pendingQueue"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.queue.InProgressFrames [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.queue.InProgressFrames.html">inProgressFrames</a>.originatorMacDataServiceModule</td>
+      <td>string</td>
+      <td>"^.^.^.originatorMacDataService"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.queue.InProgressFrames [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.queue.InProgressFrames.html">inProgressFrames</a>.ackHandlerModule</td>
+      <td>string</td>
+      <td>"^.ackHandler"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.QosAckHandler [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.QosAckHandler.html">ackHandler</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.TxopProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.TxopProcedure.html">txopProcedure</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.TxopProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.TxopProcedure.html">txopProcedure</a>.txopLimit</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.TxopProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.TxopProcedure.html">txopProcedure</a>.protectionMechanism</td>
+      <td>string</td>
+      <td>"single"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.QosRecoveryProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.QosRecoveryProcedure.html">recoveryProcedure</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.QosRecoveryProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.QosRecoveryProcedure.html">recoveryProcedure</a>.shortRetryLimit</td>
+      <td>int</td>
+      <td>7</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.QosRecoveryProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.QosRecoveryProcedure.html">recoveryProcedure</a>.longRetryLimit</td>
+      <td>int</td>
+      <td>4</td>
+      <td>
+<p>Retained for configuration compatibility.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.NonQosRecoveryProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.NonQosRecoveryProcedure.html">mgmtAndNonQoSRecoveryProcedure</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.NonQosRecoveryProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.NonQosRecoveryProcedure.html">mgmtAndNonQoSRecoveryProcedure</a>.shortRetryLimit</td>
+      <td>int</td>
+      <td>7</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edca.html">edca</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Edcaf [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Edcaf.html">edcaf</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mac.originator.NonQosRecoveryProcedure [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.originator.NonQosRecoveryProcedure.html">mgmtAndNonQoSRecoveryProcedure</a>.longRetryLimit</td>
+      <td>int</td>
+      <td>4</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.channelaccess.Hcca [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.channelaccess.Hcca.html">hcca</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.protectionmechanism.SingleProtectionMechanism [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.protectionmechanism.SingleProtectionMechanism.html">singleProtectionMechanism</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.protectionmechanism.SingleProtectionMechanism [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.protectionmechanism.SingleProtectionMechanism.html">singleProtectionMechanism</a>.rateSelectionModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.mibModule</td>
+      <td>string</td>
+      <td>"^.^.^.mib"</td>
+      <td>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.multicastFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.responseAckFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.responseBlockAckFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.responseCtsFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.dataFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+<p>Bitrate of data frames. With -1bps (the default), a unicast data frame is sent at the
+rate that the rate control module selects; without a rate control module it is sent
+at the fastest mandatory rate of the mode set: in IEEE 802.11g that is 24 Mbps, not the
+54 Mbps maximum. With -1bps, a group-addressed data frame is sent at the fastest
+mandatory rate.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.dataFrameBandwidth</td>
+      <td>double</td>
+      <td>nan Hz</td>
+      <td>
+<p>Unspecified by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.dataFrameNumSpatialStreams</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Unspecified by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.dataFrameBitratePerReceiver</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Per-receiver unicast data-frame rate. Keys are peer interface module paths (e.g.
+"host1.wlan[0]"), resolved to MAC addresses at run time; values are bitrates (bps).
+A unicast data frame whose receiver matches a key is transmitted at that rate;
+unmatched receivers fall back to dataFrameBitrate / the rate-control module. The
+bandwidth and spatial-stream count are taken from dataFrameBandwidth /
+dataFrameNumSpatialStreams. Empty by default (capability inert).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.mgmtFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+<p>Bitrate of management frames. With -1bps (the default), the rate is selected by the same
+rules as for a data frame with dataFrameBitrate = -1bps and no dataFrameBitratePerReceiver
+entry; neither of these two parameters applies to management frames.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">rateSelection</a>.controlFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.contract.IOriginatorQosAckPolicy [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.contract.IOriginatorQosAckPolicy.html">originatorAckPolicy</a>.rateSelectionModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.contract.IRecipientQosAckPolicy [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.contract.IRecipientQosAckPolicy.html">recipientAckPolicy</a>.rateSelectionModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.contract.IRtsPolicy [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.contract.IRtsPolicy.html">rtsPolicy</a>.rateSelectionModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.contract.ICtsPolicy [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.contract.ICtsPolicy.html">ctsPolicy</a>.rxModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.contract.ICtsPolicy [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.contract.ICtsPolicy.html">ctsPolicy</a>.rateSelectionModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">// Applies the DCC off-time before EDCA contention and at a channel grant.
+// Stock HCF does not expose a complete exchange for airtime reservation.
+</span><span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ItsG5Hcf</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">Hcf</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dataAdmissionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">ItsG5Hcf</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-linklayer-ieee80211-itsg5-ItsG5Hcf.ned.html">src/rodas/linklayer/ieee80211/itsg5/ItsG5Hcf.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

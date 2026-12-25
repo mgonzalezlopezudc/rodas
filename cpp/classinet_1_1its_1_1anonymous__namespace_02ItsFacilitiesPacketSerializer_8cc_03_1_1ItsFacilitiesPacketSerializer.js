@@ -1,0 +1,5 @@
+var classinet_1_1its_1_1anonymous__namespace_02ItsFacilitiesPacketSerializer_8cc_03_1_1ItsFacilitiesPacketSerializer =
+[
+    [ "deserializeFields", "classinet_1_1its_1_1anonymous__namespace_02ItsFacilitiesPacketSerializer_8cc_03_1_1ItsFacilitiesPacketSerializer.html#ab8bce236aa26bdb35f388dc00b0be266", null ],
+    [ "serializeFields", "classinet_1_1its_1_1anonymous__namespace_02ItsFacilitiesPacketSerializer_8cc_03_1_1ItsFacilitiesPacketSerializer.html#aabba08261b84ee8951e317987042bb9f", null ]
+];

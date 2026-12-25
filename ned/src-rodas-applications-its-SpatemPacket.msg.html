@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SpatemPacket.msg</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SpatemPacket.msg</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <h2 class="comptitle">Msg File src/rodas/applications/its/SpatemPacket.msg</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="inet::its::SignalMovement" href="inet-its-SignalMovement.html">SignalMovement</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>Current signal phase and optional minimum end-time mark for one SPATEM signal group.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="inet::its::SpatemPacket" href="inet-its-SpatemPacket.html">SpatemPacket</a></td>
+      <td><i>class</i></td>
+      <td>
+<p>ETSI TS 103 301 Signal Phase and Timing Extended Message (SPATEM) PDU chunk.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// SPDX-License-Identifier: LGPL-3.0-or-later
+//
+</span><span style="color: #1a1a1a; font-style: italic; ">
+</span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rodas</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">applications</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">its</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">IntersectionReference</span><span style="color: #1a1a1a; font-style: italic; ">;
+</span><span style="color: #8b0000; font-weight: bold; ">import</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">common</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">packet</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">chunk</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">Chunk</span><span style="color: #1a1a1a; font-style: italic; ">;
+
+</span><span style="color: #8b0000; font-weight: bold; ">cplusplus</span><span style="color: #1a1a1a; font-style: italic; "> {{
+#</span><span style="color: #1a1a1a; ">include</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #006400; ">&quot;rodas/applications/its/SpatemMessage.h&quot;</span><span style="color: #1a1a1a; font-style: italic; ">
+
+</span><span style="color: #8b0000; font-weight: bold; ">namespace</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">its</span><span style="color: #1a1a1a; font-style: italic; "> {
+</span><span style="color: #1a1a1a; ">void</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">doParsimPacking</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">omnetpp</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">cCommBuffer</span><span style="color: #1a1a1a; font-style: italic; "> *</span><span style="color: #1a1a1a; ">buffer</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">Spatem</span><span style="color: #1a1a1a; font-style: italic; ">&amp; </span><span style="color: #1a1a1a; ">state</span><span style="color: #1a1a1a; font-style: italic; ">);
+</span><span style="color: #1a1a1a; ">void</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">doParsimUnpacking</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">omnetpp</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">cCommBuffer</span><span style="color: #1a1a1a; font-style: italic; "> *</span><span style="color: #1a1a1a; ">buffer</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #1a1a1a; ">Spatem</span><span style="color: #1a1a1a; font-style: italic; ">&amp; </span><span style="color: #1a1a1a; ">state</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+}}
+
+</span><span style="color: #8b0000; font-weight: bold; ">namespace</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">its</span><span style="color: #1a1a1a; font-style: italic; ">;
+
+</span><span style="color: #a9a9a9; font-style: italic; ">//
+// Current signal phase and optional minimum end-time mark for one SPATEM signal group.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SpatemPacket, ~LaneConnection
+//
+</span><span style="color: #8b0000; font-weight: bold; ">class</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SignalMovement</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@existingClass</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@descriptor</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">readonly</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@packetData</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">group</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// SAE J2735 / ETSI `SignalGroupID` (1..255).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phase</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// ETSI `MovementPhase` state code (0=Unavailable, 1=Dark, 2=StopThenProceed, 3=StopAndRemain, 4=PreMovement, 5=PermissiveMovementAllowed, 6=ProtectedMovementAllowed, 7=PermissiveClearance, 8=ProtectedClearance, 9=CautionConflictingTraffic).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">minEndTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Optional DSRC `TimeMark` in 0.1 s units within the hour (0..36000), or `-1` if absent.
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+
+</span><span style="color: #a9a9a9; font-style: italic; ">//
+// ETSI TS 103 301 Signal Phase and Timing Extended Message (SPATEM) PDU chunk.
+//
+// Wraps a UPER-serializable `inet::its::Spatem` signal-state snapshot for
+// ~SpatemService over BTP-B (port 2004) and exposes read-only descriptor fields
+// reflecting the encoded SPATEM values.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~SpatemService, ~MapemPacket, ~IntersectionReference, ~SignalMovement
+//
+</span><span style="color: #8b0000; font-weight: bold; ">class</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SpatemPacket</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FieldsChunk</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@descriptor</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">readonly</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@packetData</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Originating 32-bit RSU ITS station identifier.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">IntersectionReference</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">intersection</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Globally unique ~IntersectionReference identifier.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">geometryRevision</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Active intersection geometry revision counter (0..127) matching ~MapemPacket.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">status</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// 16-bit SAE J2735 `IntersectionStatusObject` bitfield (e.g., `0x0400` for fixed-time operation).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">minuteOfYear</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Publication timestamp minute within the year (0..527039).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">millisecondOfMinute</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Millisecond offset within `minuteOfYear` (0..59999).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">SignalMovement</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">movements</span><span style="color: #1a1a1a; font-style: italic; ">[] </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Current ~SignalMovement states for active signal groups.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">minEndTime</span><span style="color: #1a1a1a; font-style: italic; ">[] </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Parallel array of DSRC `minEndTime` marks (0.1 s units, or `-1` if absent) matching `movements[]`.
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+
+</span><span style="color: #8b0000; font-weight: bold; ">cplusplus</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SpatemPacket</span><span style="color: #1a1a1a; font-style: italic; ">) {{
+  </span><span style="color: #1a1a1a; ">private</span><span style="color: #1a1a1a; font-style: italic; ">:
+    </span><span style="color: #1a1a1a; ">Spatem</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">;
+
+  </span><span style="color: #1a1a1a; ">public</span><span style="color: #1a1a1a; font-style: italic; ">:
+    </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">Spatem</span><span style="color: #1a1a1a; font-style: italic; ">&amp; </span><span style="color: #1a1a1a; ">getSpatem</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #1a1a1a; ">void</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">setSpatem</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">Spatem</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">value</span><span style="color: #1a1a1a; font-style: italic; ">) { </span><span style="color: #1a1a1a; ">handleChange</span><span style="color: #1a1a1a; font-style: italic; ">(); </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">std</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">move</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">value</span><span style="color: #1a1a1a; font-style: italic; ">); }
+    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getStationId</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IntersectionReference</span><span style="color: #1a1a1a; font-style: italic; ">&amp; </span><span style="color: #1a1a1a; ">getIntersection</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">intersection</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getGeometryRevision</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">geometryRevision</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getStatus</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">status</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMinuteOfYear</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">minuteOfYear</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #00008b; font-weight: bold; ">uint16_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMillisecondOfMinute</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">millisecondOfMinute</span><span style="color: #1a1a1a; font-style: italic; ">; }
+    </span><span style="color: #1a1a1a; ">size_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMovementsArraySize</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">movements</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">size</span><span style="color: #1a1a1a; font-style: italic; ">(); }
+    </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SignalMovement</span><span style="color: #1a1a1a; font-style: italic; ">&amp; </span><span style="color: #1a1a1a; ">getMovements</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">size_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">index</span><span style="color: #1a1a1a; font-style: italic; ">) </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">movements</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">at</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">index</span><span style="color: #1a1a1a; font-style: italic; ">); }
+    </span><span style="color: #1a1a1a; ">size_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMinEndTimeArraySize</span><span style="color: #1a1a1a; font-style: italic; ">() </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMovementsArraySize</span><span style="color: #1a1a1a; font-style: italic; ">(); }
+    </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMinEndTime</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">size_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">index</span><span style="color: #1a1a1a; font-style: italic; ">) </span><span style="color: #1a1a1a; ">const</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; ">return</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">getMovements</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">index</span><span style="color: #1a1a1a; font-style: italic; ">).</span><span style="color: #1a1a1a; ">getMinEndTime</span><span style="color: #1a1a1a; font-style: italic; ">(); }
+}}
+
+</span><span style="color: #8b0000; font-weight: bold; ">cplusplus</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SpatemPacket</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">copy</span><span style="color: #1a1a1a; font-style: italic; ">) {{
+    </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">other</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">;
+}}
+
+</span><span style="color: #8b0000; font-weight: bold; ">cplusplus</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SpatemPacket</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">parsimPack</span><span style="color: #1a1a1a; font-style: italic; ">) {{
+    </span><span style="color: #1a1a1a; ">doParsimPacking</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">b</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">);
+}}
+
+</span><span style="color: #8b0000; font-weight: bold; ">cplusplus</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SpatemPacket</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">parsimUnpack</span><span style="color: #1a1a1a; font-style: italic; ">) {{
+    </span><span style="color: #1a1a1a; ">doParsimUnpacking</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">b</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">);
+}}
+</span></pre>
+
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

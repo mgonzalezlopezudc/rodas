@@ -1,0 +1,955 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>ItsPacketExchangeCanvasVisualizer</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">ItsPacketExchangeCanvasVisualizer</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_visualizer_canvas_automotive">rodas.visualizer.canvas.automotive</a></p>
+<h2 class="comptitle" style="float: left;">ItsPacketExchangeCanvasVisualizer</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+
+<p>Facilities-layer deliveries. Each service maintains its own history so
+that frequent awareness messages never displace a warning.</p>
+<img src="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-type.png" width="630" height="223" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" title="cam : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+cam: PacketExchangeCanvasVisualizer {
+    serviceName = &quot;CAM&quot;;
+    startSignal = &quot;camGenerated&quot;;
+    endSignal = &quot;camReceived&quot;;
+    lineColor = default(&quot;#007f79&quot;);
+    bend = default(0.27);
+    panelIndex = 0;
+    @display(&quot;p=100,80&quot;);
+}" alt="cam : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+cam: PacketExchangeCanvasVisualizer {
+    serviceName = &quot;CAM&quot;;
+    startSignal = &quot;camGenerated&quot;;
+    endSignal = &quot;camReceived&quot;;
+    lineColor = default(&quot;#007f79&quot;);
+    bend = default(0.27);
+    panelIndex = 0;
+    @display(&quot;p=100,80&quot;);
+}" coords="82,100,126,165">
+<area shape="rect" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" title="denm : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+denm: PacketExchangeCanvasVisualizer {
+    serviceName = &quot;DENM&quot;;
+    startSignal = &quot;denmSubmitted&quot;;
+    endSignal = &quot;denmReceived&quot;;
+    lineColor = default(&quot;#d34b16&quot;);
+    bend = default(0.46);
+    panelIndex = 1;
+    @display(&quot;p=240,80&quot;);
+}" alt="denm : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+denm: PacketExchangeCanvasVisualizer {
+    serviceName = &quot;DENM&quot;;
+    startSignal = &quot;denmSubmitted&quot;;
+    endSignal = &quot;denmReceived&quot;;
+    lineColor = default(&quot;#d34b16&quot;);
+    bend = default(0.46);
+    panelIndex = 1;
+    @display(&quot;p=240,80&quot;);
+}" coords="222,100,266,165">
+<area shape="rect" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" title="mapem : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+mapem: PacketExchangeCanvasVisualizer if displayIntersectionMessages {
+    serviceName = &quot;MAPEM&quot;;
+    startSignal = &quot;mapemSubmitted&quot;;
+    endSignal = &quot;mapemReceived&quot;;
+    lineColor = default(&quot;#345fc4&quot;);
+    bend = default(0.48);
+    panelIndex = 2;
+    @display(&quot;p=380,80&quot;);
+}" alt="mapem : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+mapem: PacketExchangeCanvasVisualizer if displayIntersectionMessages {
+    serviceName = &quot;MAPEM&quot;;
+    startSignal = &quot;mapemSubmitted&quot;;
+    endSignal = &quot;mapemReceived&quot;;
+    lineColor = default(&quot;#345fc4&quot;);
+    bend = default(0.48);
+    panelIndex = 2;
+    @display(&quot;p=380,80&quot;);
+}" coords="356,100,409,165">
+<area shape="rect" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" title="spatem : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+spatem: PacketExchangeCanvasVisualizer if displayIntersectionMessages {
+    serviceName = &quot;SPATEM&quot;;
+    startSignal = &quot;spatemSubmitted&quot;;
+    endSignal = &quot;spatemReceived&quot;;
+    lineColor = default(&quot;#843cb5&quot;);
+    bend = default(-0.65);
+    panelIndex = 3;
+    @display(&quot;p=520,80&quot;);
+}" alt="spatem : PacketExchangeCanvasVisualizer
+
+A ring marks the latest start.
+
+Source:
+spatem: PacketExchangeCanvasVisualizer if displayIntersectionMessages {
+    serviceName = &quot;SPATEM&quot;;
+    startSignal = &quot;spatemSubmitted&quot;;
+    endSignal = &quot;spatemReceived&quot;;
+    lineColor = default(&quot;#843cb5&quot;);
+    bend = default(-0.65);
+    panelIndex = 3;
+    @display(&quot;p=520,80&quot;);
+}" coords="497,100,548,165">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-usage.png" width="567" height="190" usemap="#rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-usage"/>
+<map id="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-usage" name="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-usage">
+<area shape="rect" id="node1" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="116,81,370,109"/>
+<area shape="rect" id="node2" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" target="_parent" title="Simple Module PacketExchangeCanvasVisualizer" alt="" coords="124,157,362,185"/>
+<area shape="rect" id="node3" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="6,6,118,33"/>
+<area shape="rect" id="node4" href="rodas.showcases.wireless.itsg5.ItsG5Road.html" target="_parent" title="Network ItsG5Road" alt="" coords="142,6,230,33"/>
+<area shape="rect" id="node5" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="254,6,347,33"/>
+<area shape="rect" id="node6" href="rodas.examples.automotive.platform.VisualizedVehiclePlatform.html" target="_parent" title="Network VisualizedVehiclePlatform" alt="" coords="370,6,561,33"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-inheritance.png" width="265" height="114" usemap="#rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-inheritance"/>
+<map id="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-inheritance" name="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer-inheritance">
+<area shape="rect" id="node1" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="6,81,260,109"/>
+<area shape="rect" id="node2" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="36,6,230,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.ItsG5Highway" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html">ItsG5Highway</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>3D OSG + SUMO European motorway interchange showcasing ETSI ITS-G5 V2X,
+multi-hop rectangular GeoBroadcast DENMs, closed-loop SUMO speed adaptation,
+MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.ItsG5Road" href="rodas.showcases.wireless.itsg5.ItsG5Road.html">ItsG5Road</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html">ItsG5Sumo</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.VisualizedVehiclePlatform" href="rodas.examples.automotive.platform.VisualizedVehiclePlatform.html">VisualizedVehiclePlatform</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>displayExchanges</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>displayIntersectionMessages</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>displayDelays</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>displayCounters</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>panelPosition</td>
+      <td>string</td>
+      <td>"20 20"</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>fadeOutTime</td>
+      <td>double</td>
+      <td>450ms</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.displayExchanges</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.moduleFilter</td>
+      <td>string</td>
+      <td>"**"</td>
+      <td>
+<p>Full path pattern for both emitting modules</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.senderFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Sending network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.receiverFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Receiving network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Applied at the start of the exchange</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.maxSubmissions</td>
+      <td>int</td>
+      <td>512</td>
+      <td>
+<p>Bounded history for matching copies, independent of fading</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.maxExchanges</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Recent distinct directed pairs</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.fadeOutTime</td>
+      <td>double</td>
+      <td>450ms</td>
+      <td>
+<p>Persistence in simulation time</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.lineColor</td>
+      <td>string</td>
+      <td>"#007f79"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.lineWidth</td>
+      <td>double</td>
+      <td>2.5</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.bend</td>
+      <td>double</td>
+      <td>0.27</td>
+      <td>
+<p>Signed control point offset as a fraction of endpoint separation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.displayDelays</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.displayCounters</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">cam</a>.panelPosition</td>
+      <td>string</td>
+      <td>"20 20"</td>
+      <td>
+<p>Canvas x and y</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.displayExchanges</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.moduleFilter</td>
+      <td>string</td>
+      <td>"**"</td>
+      <td>
+<p>Full path pattern for both emitting modules</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.senderFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Sending network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.receiverFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Receiving network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Applied at the start of the exchange</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.maxSubmissions</td>
+      <td>int</td>
+      <td>512</td>
+      <td>
+<p>Bounded history for matching copies, independent of fading</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.maxExchanges</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Recent distinct directed pairs</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.fadeOutTime</td>
+      <td>double</td>
+      <td>450ms</td>
+      <td>
+<p>Persistence in simulation time</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.lineColor</td>
+      <td>string</td>
+      <td>"#d34b16"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.lineWidth</td>
+      <td>double</td>
+      <td>2.5</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.bend</td>
+      <td>double</td>
+      <td>0.46</td>
+      <td>
+<p>Signed control point offset as a fraction of endpoint separation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.displayDelays</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.displayCounters</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">denm</a>.panelPosition</td>
+      <td>string</td>
+      <td>"20 20"</td>
+      <td>
+<p>Canvas x and y</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.displayExchanges</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.moduleFilter</td>
+      <td>string</td>
+      <td>"**"</td>
+      <td>
+<p>Full path pattern for both emitting modules</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.senderFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Sending network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.receiverFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Receiving network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Applied at the start of the exchange</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.maxSubmissions</td>
+      <td>int</td>
+      <td>512</td>
+      <td>
+<p>Bounded history for matching copies, independent of fading</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.maxExchanges</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Recent distinct directed pairs</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.fadeOutTime</td>
+      <td>double</td>
+      <td>450ms</td>
+      <td>
+<p>Persistence in simulation time</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.lineColor</td>
+      <td>string</td>
+      <td>"#345fc4"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.lineWidth</td>
+      <td>double</td>
+      <td>2.5</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.bend</td>
+      <td>double</td>
+      <td>0.48</td>
+      <td>
+<p>Signed control point offset as a fraction of endpoint separation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.displayDelays</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.displayCounters</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">mapem</a>.panelPosition</td>
+      <td>string</td>
+      <td>"20 20"</td>
+      <td>
+<p>Canvas x and y</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.displayExchanges</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.moduleFilter</td>
+      <td>string</td>
+      <td>"**"</td>
+      <td>
+<p>Full path pattern for both emitting modules</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.senderFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Sending network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.receiverFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Receiving network node name</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Applied at the start of the exchange</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.maxSubmissions</td>
+      <td>int</td>
+      <td>512</td>
+      <td>
+<p>Bounded history for matching copies, independent of fading</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.maxExchanges</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Recent distinct directed pairs</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.fadeOutTime</td>
+      <td>double</td>
+      <td>450ms</td>
+      <td>
+<p>Persistence in simulation time</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.lineColor</td>
+      <td>string</td>
+      <td>"#843cb5"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.lineWidth</td>
+      <td>double</td>
+      <td>2.5</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.bend</td>
+      <td>double</td>
+      <td>-0.65</td>
+      <td>
+<p>Signed control point offset as a fraction of endpoint separation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.displayDelays</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.displayCounters</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">spatem</a>.panelPosition</td>
+      <td>string</td>
+      <td>"20 20"</td>
+      <td>
+<p>Canvas x and y</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">// Facilities-layer deliveries. Each service maintains its own history so
+// that frequent awareness messages never displace a warning.
+</span><span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ItsPacketExchangeCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayExchanges</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayIntersectionMessages</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayDelays</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayCounters</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">panelPosition</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;20 20&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">fadeOutTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">450</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">);
+        *.</span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; ">));
+        *.</span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; ">));
+        *.</span><span style="color: #1a1a1a; ">displayExchanges</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">displayExchanges</span><span style="color: #1a1a1a; font-style: italic; ">);
+        *.</span><span style="color: #1a1a1a; ">displayDelays</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">displayDelays</span><span style="color: #1a1a1a; font-style: italic; ">);
+        *.</span><span style="color: #1a1a1a; ">displayCounters</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">displayCounters</span><span style="color: #1a1a1a; font-style: italic; ">);
+        *.</span><span style="color: #1a1a1a; ">panelPosition</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">panelPosition</span><span style="color: #1a1a1a; font-style: italic; ">);
+        *.</span><span style="color: #1a1a1a; ">fadeOutTime</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">fadeOutTime</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">cam</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PacketExchangeCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">serviceName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;CAM&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">startSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;camGenerated&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">endSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;camReceived&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">lineColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;#007f79&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">bend</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">27</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">panelIndex</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">denm</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PacketExchangeCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">serviceName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;DENM&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">startSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;denmSubmitted&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">endSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;denmReceived&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">lineColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;#d34b16&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">bend</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">46</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">panelIndex</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=240,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">mapem</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PacketExchangeCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayIntersectionMessages</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">serviceName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;MAPEM&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">startSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;mapemSubmitted&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">endSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;mapemReceived&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">lineColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;#345fc4&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">bend</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">48</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">panelIndex</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=380,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PacketExchangeCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">displayIntersectionMessages</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">serviceName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;SPATEM&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">startSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;spatemSubmitted&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">endSignal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;spatemReceived&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">lineColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;#843cb5&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">bend</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(-</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">65</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; ">panelIndex</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=520,80&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+}
+</span></pre>
+File: <a href="src-rodas-visualizer-canvas-automotive-ItsPacketExchangeCanvasVisualizer.ned.html">src/rodas/visualizer/canvas/automotive/ItsPacketExchangeCanvasVisualizer.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

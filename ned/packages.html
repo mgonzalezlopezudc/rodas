@@ -1,0 +1,1998 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>Packages</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">Packages</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <h2 class="comptitle">Packages</h2>
+<span id="ned"> </span>
+<h2 class="subtitle">ned</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="ned.DatarateChannel" href="ned.DatarateChannel.html">DatarateChannel</a></td>
+      <td><i>channel</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="ned.DelayChannel" href="ned.DelayChannel.html">DelayChannel</a></td>
+      <td><i>channel</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="ned.IBidirectionalChannel" href="ned.IBidirectionalChannel.html">IBidirectionalChannel</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="ned.IdealChannel" href="ned.IdealChannel.html">IdealChannel</a></td>
+      <td><i>channel</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="ned.IUnidirectionalChannel" href="ned.IUnidirectionalChannel.html">IUnidirectionalChannel</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_applications_automotive_gateway"> </span>
+<h2 class="subtitle">rodas.applications.automotive.gateway</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">AutomotiveEcu</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>One fixed-priority processor in an electronic control unit (ECU).
+A packet at the in gate releases a foreground job. The original packet
+leaves through out after computation and FIFO output service.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">CanGateway</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Routes eight-byte base-format Classical CAN data frames to FlexRay,
+Ethernet or both. Each CAN ID can have one route. For example,
+<tt>&lt;routes&gt;&lt;route canId="0x100" slot="3" channels="A" ethernet="true"/&gt;&lt;/routes&gt;</tt>.
+Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
+FlexRay buffers have a repetition of one and offset zero. Writes replace
+earlier values until the slot starts. The FIFO models serial processing
+before any output is written. An outage drops only new arrivals.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.GatewayPayloadVerifier" href="rodas.applications.automotive.gateway.GatewayPayloadVerifier.html">GatewayPayloadVerifier</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Checks the Ethernet payload length, zero padding and optional constant
+data bytes. Logs the eight useful bytes at reception for trace comparisons.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.SignalFlexRayReceiver" href="rodas.applications.automotive.gateway.SignalFlexRayReceiver.html">SignalFlexRayReceiver</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Observes the same eight data bytes as the Ethernet gateway monitor
+in a configured FlexRay static slot, retaining repeated samples.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_automotive_vehicle"> </span>
+<h2 class="subtitle">rodas.applications.automotive.vehicle</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeActuator" href="rodas.applications.automotive.vehicle.BrakeActuator.html">BrakeActuator</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Apply brake requests from the configured FlexRay slot. The default profile
+holds the first fixed request once. In multi-event mode the latest valid
+snapshot replaces the target and retains its original expiration time.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCanApp" href="rodas.applications.automotive.vehicle.BrakeCanApp.html">BrakeCanApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Send an eight-byte CAN data frame when the DENM service accepts an
+electronic brake warning. By default the first warning triggers one fixed
+frame. Multi-event mode sends the combined state on each change.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">BrakeCommandSink</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Apply the same numbered brake snapshots as <a title="rodas.applications.automotive.vehicle.BrakeActuator" href="rodas.applications.automotive.vehicle.BrakeActuator.html">BrakeActuator</a> after a
+transport adapter has removed the CAN or Ethernet header. Retransmitted
+snapshots do not restart the braking ramp or extend the deadline.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.LinTelemetry" href="rodas.applications.automotive.vehicle.LinTelemetry.html">LinTelemetry</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>A completed LIN frame creates one telemetry packet on a dedicated link.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">VehicleCommandAdapter</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to
+each outgoing path. Replication happens at the application layer.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_canapp"> </span>
+<h2 class="subtitle">rodas.applications.canapp</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Configurable CAN and ISO-TP traffic generator and sink application supporting
+periodic and sporadic frames, Remote Transmission Request (RTR) auto-replies,
+and end-to-end deadline monitoring.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.CanDataApp" href="rodas.applications.canapp.CanDataApp.html">CanDataApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Generates Classical CAN data frames from a fixed array of payload bytes,
+for example a signal sample encoded from a DBC message definition.
+The array must contain exactly payloadLength integers in the range 0..255.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.CanSignalApp" href="rodas.applications.canapp.CanSignalApp.html">CanSignalApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Samples physical values at each <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a> release and decodes matching
+received data frames. Bit positions are ordered from the least to the
+most significant raw bit. The physical value is raw * factor + offset.
+The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.J1939App" href="rodas.applications.canapp.J1939App.html">J1939App</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Single-frame Classical CAN traffic with a J1939 identifier. PDU1 PGNs
+require a zero low byte and use destinationAddress; PDU2 PGNs are global.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.UdsReadDataApp" href="rodas.applications.canapp.UdsReadDataApp.html">UdsReadDataApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>One ReadDataByIdentifier request or a fixed-value responder over ISO-TP.
+Use one application per node; rxCanId and txCanId describe opposite directions.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_flexray"> </span>
+<h2 class="subtitle">rodas.applications.flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Host application for FlexRay passive bus and active star simulations.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_flexray_measurement"> </span>
+<h2 class="subtitle">rodas.applications.flexray.measurement</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.flexray.measurement.FlexRayEventRecorder" href="rodas.applications.flexray.measurement.FlexRayEventRecorder.html">FlexRayEventRecorder</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Experiment-side recorder that captures FlexRay application, buffer, wire, and rejection events to TSV traces and a JSON manifest.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_its"> </span>
+<h2 class="subtitle">rodas.applications.its</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamStoppedVehicleDetector" href="rodas.applications.its.CamStoppedVehicleDetector.html">CamStoppedVehicleDetector</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>A CAM-based heuristic for stationary vehicles. A new stationary-vehicle
+DENM is generated after continuous low-speed observations and at most once
+per station and validity interval. A queue candidate can require multiple
+nearby stopped stations. This heuristic does not determine lane or cause.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Scheduled traffic-event generator that triggers a stationary-vehicle DENM.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.ItsG5ReplayEndpoint" href="rodas.applications.its.ItsG5ReplayEndpoint.html">ItsG5ReplayEndpoint</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Generates a fixed broadcast offered load over an ITS-G5 interface and records delivery.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ETSI ITS facilities service for publishing and receiving MAPEM lane topologies.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">PerceptionService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Experimental VAM (vulnerable road user awareness) and CPM (collective
+perception) traffic for a common Cartesian simulation scene. Each instance
+binds one private BTP-B port. The application bytes use a RODAS-specific
+layout, incompatible with ETSI VAM and CPM encodings.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ETSI ITS facilities service for publishing and receiving SPATEM signal states.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_its_sumo"> </span>
+<h2 class="subtitle">rodas.applications.its.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeCruiseControl" href="rodas.applications.its.sumo.CooperativeCruiseControl.html">CooperativeCruiseControl</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Straight-road constant-time-headway controller. Each fresh CAM supplies
+predecessor speed and position. SUMO enforces acceleration and safe gaps.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">CooperativeMergeApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>A yielding vehicle delays its arrival behind a designated merging vehicle
+using that vehicle's received CAMs. Both approaches must run toward increasing
+scene X and be approximately straight up to the configured merge point.
+SUMO retains right-of-way, car-following and lane-changing decisions.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CorridorPriorityApp" href="rodas.applications.its.sumo.CorridorPriorityApp.html">CorridorPriorityApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Roadside emergency priority for one eastbound run on a straight corridor.
+Each fresh CAM from the configured station acts as a priority request.
+A single controller coordinates consecutive, equally spaced stop lines.
+The SUMO program must serve the side road at phase 0 (Gr), run its yellow
+at phase 1 (yr), then serve the main road (rG). Only the side-road green
+can be cut short. The existing program supplies all clearance times.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.DenmHazardResponseApp" href="rodas.applications.its.sumo.DenmHazardResponseApp.html">DenmHazardResponseApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Vehicle-side closed-loop responder connecting <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a> hazards to <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">EmergencyBrakeApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Scripted electronic brake engagement on one live vehicle. Broadcasts
+dangerousSituation99/emergencyElectronicBrakeEngaged and releases the
+local SUMO target at the end of the event.
+For a known pair following the sender along a straight road, optionally
+estimate the time left for the follower to start braking from received
+CAMs. Missing or stale reports leave the ordinary congestion rule in place.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.IntersectionObservationApp" href="rodas.applications.its.sumo.IntersectionObservationApp.html">IntersectionObservationApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Vehicle-side observer correlating received MAPEM topologies and SPATEM states.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.SumoIntersectionStateProvider" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html">SumoIntersectionStateProvider</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publications.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_someip"> </span>
+<h2 class="subtitle">rodas.applications.someip</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.someip.SomeIpApp" href="rodas.applications.someip.SomeIpApp.html">SomeIpApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>One SOME/IP 1.0 service instance, directed or multicast discovery and a 32-bit echo method
+over IPv4 UDP. A client selects the first matching provider, calls the advertised
+endpoint once per availability period and repeats discovery after expiration. Only one
+call can be outstanding. The provider can suppress replies to model failure.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_sumo"> </span>
+<h2 class="subtitle">rodas.applications.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.sumo.SumoHazardWarningApp" href="rodas.applications.sumo.SumoHazardWarningApp.html">SumoHazardWarningApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>UDP sink application that receives hazard warnings and requests a reduced vehicle speed.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.sumo.SumoSignalAdvisoryReceiver" href="rodas.applications.sumo.SumoSignalAdvisoryReceiver.html">SumoSignalAdvisoryReceiver</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Vehicle UDP sink application that acts on <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for an upcoming green phase.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.sumo.SumoSignalAdvisorySender" href="rodas.applications.sumo.SumoSignalAdvisorySender.html">SumoSignalAdvisorySender</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Roadside UDP application that periodically broadcasts <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for one traffic light.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_environment_sumo"> </span>
+<h2 class="subtitle">rodas.environment.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.environment.sumo.SumoCoverageProbe" href="rodas.environment.sumo.SumoCoverageProbe.html">SumoCoverageProbe</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Sample an isotropic point source through the radio medium's distance and
+obstacle loss models. Use a deterministic distance model such as
+<a class="externaltype" title="inet.physicallayer.wireless.common.pathloss.FreeSpacePathLoss [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.common.pathloss.FreeSpacePathLoss.html">FreeSpacePathLoss</a>. Select a sampling interval that resolves vehicle motion.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.environment.sumo.SumoPhysicalEnvironment" href="rodas.environment.sumo.SumoPhysicalEnvironment.html">SumoPhysicalEnvironment</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Extends <a class="externaltype" title="inet.environment.common.PhysicalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.environment.common.PhysicalEnvironment.html">PhysicalEnvironment</a> with dynamic vehicle obstacles from the active SUMO snapshot.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_awareness"> </span>
+<h2 class="subtitle">rodas.examples.automotive.awareness</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">PerceptionStation</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Keep the first two inherited BTP gate pairs for CAM and DENM.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.awareness.TrafficAwareness" href="rodas.examples.automotive.awareness.TrafficAwareness.html">TrafficAwareness</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A pedestrian transmits self-reports while an independent roadside sensor
+samples both the pedestrian and the vehicle advertising via CAM.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_connected"> </span>
+<h2 class="subtitle">rodas.examples.automotive.connected</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">BrakeVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.ConnectedVehicle" href="rodas.examples.automotive.connected.ConnectedVehicle.html">ConnectedVehicle</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_ecu"> </span>
+<h2 class="subtitle">rodas.examples.automotive.ecu</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.ecu.EcuScheduling" href="rodas.examples.automotive.ecu.EcuScheduling.html">EcuScheduling</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A foreground control input interrupts computation on the same ECU.
+The optional background source substitutes a packet for the periodic timer.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_gateway"> </span>
+<h2 class="subtitle">rodas.examples.automotive.gateway</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.AutomotiveGateway" href="rodas.examples.automotive.gateway.AutomotiveGateway.html">AutomotiveGateway</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayEthernetReceiver" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html">GatewayEthernetReceiver</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">GatewayNode</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">GatewayScenario</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_lin"> </span>
+<h2 class="subtitle">rodas.examples.automotive.lin</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.lin.LinBodyNetwork" href="rodas.examples.automotive.lin.LinBodyNetwork.html">LinBodyNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.lin.LinScheduledNetwork" href="rodas.examples.automotive.lin.LinScheduledNetwork.html">LinScheduledNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_merge"> </span>
+<h2 class="subtitle">rodas.examples.automotive.merge</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.merge.CooperativeMerge" href="rodas.examples.automotive.merge.CooperativeMerge.html">CooperativeMerge</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.merge.MergeVehicle" href="rodas.examples.automotive.merge.MergeVehicle.html">MergeVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_platform"> </span>
+<h2 class="subtitle">rodas.examples.automotive.platform</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.AdaptiveBraking" href="rodas.examples.automotive.platform.AdaptiveBraking.html">AdaptiveBraking</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Competing 802.11p broadcasts contribute to the profile 1 busy ratio.
+The separate noise source inherited from WirelessBraking affects reception.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.BodyClusters" href="rodas.examples.automotive.platform.BodyClusters.html">BodyClusters</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.BrakeCanReceiver" href="rodas.examples.automotive.platform.BrakeCanReceiver.html">BrakeCanReceiver</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.VehiclePlatform" href="rodas.examples.automotive.platform.VehiclePlatform.html">VehiclePlatform</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.VisualizedVehiclePlatform" href="rodas.examples.automotive.platform.VisualizedVehiclePlatform.html">VisualizedVehiclePlatform</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.WirelessBraking" href="rodas.examples.automotive.platform.WirelessBraking.html">WirelessBraking</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A stationary source of intermittent co-channel interference beside the road.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZoneLink" href="rodas.examples.automotive.platform.ZoneLink.html">ZoneLink</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.platform.ZonePort" href="rodas.examples.automotive.platform.ZonePort.html">ZonePort</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Each direction has its own interface, queue and physical transmission.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_someip"> </span>
+<h2 class="subtitle">rodas.examples.automotive.someip</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.someip.SomeIpExchange" href="rodas.examples.automotive.someip.SomeIpExchange.html">SomeIpExchange</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.someip.SomeIpNetwork" href="rodas.examples.automotive.someip.SomeIpNetwork.html">SomeIpNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_can"> </span>
+<h2 class="subtitle">rodas.examples.can</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.can.CanBusExample" href="rodas.examples.can.CanBusExample.html">CanBusExample</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Three-ECU automotive CAN bus example supporting Classical CAN, CAN FD,
+CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_flexray"> </span>
+<h2 class="subtitle">rodas.examples.flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.flexray.FlexRayCluster" href="rodas.examples.flexray.FlexRayCluster.html">FlexRayCluster</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_linklayer_can"> </span>
+<h2 class="subtitle">rodas.linklayer.can</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>CAN network interface composing optional traffic conditioners, a CAN-ID
+priority transmit queue, a CAN MAC controller, and a CAN transceiver PHY.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_can_common"> </span>
+<h2 class="subtitle">rodas.linklayer.can.common</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.common.CanLatestValueQueue" href="rodas.linklayer.can.common.CanLatestValueQueue.html">CanLatestValueQueue</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Latest-value overwrite CAN transmit queue modeling bounded ECU mailbox slots.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_can_contract"> </span>
+<h2 class="subtitle">rodas.linklayer.can.contract</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.contract.ICanInterface" href="rodas.linklayer.can.contract.ICanInterface.html">ICanInterface</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Module interface for Controller Area Network (CAN) network interfaces.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.contract.ICanMac" href="rodas.linklayer.can.contract.ICanMac.html">ICanMac</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Module interface for Controller Area Network (CAN) MAC protocol controllers.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_can_mac"> </span>
+<h2 class="subtitle">rodas.linklayer.can.mac</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>CAN MAC controller implementing ISO 11898-1:2024 CSMA/CR arbitration,
+retransmission, hardware acceptance filtering, and fault confinement.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_flexray"> </span>
+<h2 class="subtitle">rodas.linklayer.flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Parses and validates the shared FlexRay cluster cycle geometry, node timing parameters, and per-channel transmit schedule.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Implements the FlexRay communication controller managing host buffers, cycle timing, startup, synchronization, and frame reception.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Compound FlexRay network interface combining one <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> with an independent <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a> per attached channel.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_flexray_contract"> </span>
+<h2 class="subtitle">rodas.linklayer.flexray.contract</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Module interface for a host application endpoint attached to a FlexRay interface.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_ieee80211"> </span>
+<h2 class="subtitle">rodas.linklayer.ieee80211</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_ieee80211_itsg5"> </span>
+<h2 class="subtitle">rodas.linklayer.ieee80211.itsg5</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Decentralized Congestion Control (DCC) transmit-gate admission for ITS-G5.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf" href="rodas.linklayer.ieee80211.itsg5.ItsG5Hcf.html">ItsG5Hcf</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Applies the DCC off-time before EDCA contention and at a channel grant.
+Stock HCF does not expose a complete exchange for airtime reservation.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Llc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Llc.html">ItsG5Llc</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Profile-2 ITS-G5 Logical Link Control module supporting NGV EPD and legacy LPD.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">ItsG5LocalBusyRatio</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Measures the ITS-G5 profile 1 local Channel Busy Ratio (CBR) from signal arrivals.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Mac" href="rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html">ItsG5Mac</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Profile-2 ITS-G5 MAC layer with duplicate-repetition suppression.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">ItsG5RadioEnvironmentMeasurement</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Measures IEEE 802.11 NGV channel busy percentage and ratio over 100 ms windows.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection" href="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html">ItsG5RateSelection</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Rate selection module for ITS-G5 profile 2 supporting legacy 10 MHz and NGV modes.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.itsg5.ItsG5Tx" href="rodas.linklayer.ieee80211.itsg5.ItsG5Tx.html">ItsG5Tx</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ITS-G5 profile-2 frame transmitter with non-NGV duration signaling and repetitions.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_ieee80211_mac_contract"> </span>
+<h2 class="subtitle">rodas.linklayer.ieee80211.mac.contract</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.mac.contract.IQosRateSelection" href="rodas.linklayer.ieee80211.mac.contract.IQosRateSelection.html">IQosRateSelection</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_linklayer_ieee80211_mgmt"> </span>
+<h2 class="subtitle">rodas.linklayer.ieee80211.mgmt</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb" href="rodas.linklayer.ieee80211.mgmt.Ieee80211MgmtOcb.html">Ieee80211MgmtOcb</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>IEEE 802.11 management module for operation outside the context of a BSS (OCB).</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_linklayer_lin"> </span>
+<h2 class="subtitle">rodas.linklayer.lin</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Single-master LIN bus with cyclic schedules. Without a schedule XML
+document it uses frameIds and dataLengths with equal slot durations.
+Connect each port directly to a <a title="rodas.linklayer.lin.LinNode" href="rodas.linklayer.lin.LinNode.html">LinNode</a>. The bus owns wire timing. It
+delivers each header to every node and broadcasts the completed frame
+after its response bytes have occupied the wire.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.lin.LinNode" href="rodas.linklayer.lin.LinNode.html">LinNode</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>LIN responder with one optional unconditional frame, an optional
+event identifier and a subscription to all valid frames on its <a title="rodas.linklayer.lin.LinBus" href="rodas.linklayer.lin.LinBus.html">LinBus</a>.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_mobility_sumo"> </span>
+<h2 class="subtitle">rodas.mobility.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Mobility model that tracks the pose and kinematics of a bound SUMO vehicle.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoPedestrianMobility" href="rodas.mobility.sumo.SumoPedestrianMobility.html">SumoPedestrianMobility</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Mobility model that tracks the pose and velocity of a bound SUMO pedestrian.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_networklayer_geonetworking"> </span>
+<h2 class="subtitle">rodas.networklayer.geonetworking</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Shares the node's geographic position, kinematics, and ITS time origin.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_node_can"> </span>
+<h2 class="subtitle">rodas.node.can</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">CanNode</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Lightweight CAN ECU network node combining applications, optional ISO-TP
+transport, CAN interfaces, and optional SocketCAN PCAP recording.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_node_flexray"> </span>
+<h2 class="subtitle">rodas.node.flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>FlexRay Electronic Control Unit (ECU) node with a local drift-modeled oscillator, message dispatcher, host application, and FlexRay interface.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_node_its"> </span>
+<h2 class="subtitle">rodas.node.its</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">ItsStation</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Unsigned ETSI ITS station with a single ITS-G5 wireless network interface.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_node_sumo"> </span>
+<h2 class="subtitle">rodas.node.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">SumoNodeManager</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_physicallayer_wired_can"> </span>
+<h2 class="subtitle">rodas.physicallayer.wired.can</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Event-driven shared wired CAN bus implementing ISO 11898-1:2024 CSMA/CR
+priority arbitration, wired-AND ACK aggregation, and Error/Overload frame
+superposition without per-bit simulation events.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>CAN physical-layer transceiver bridging <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a> and <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.ICanBus" href="rodas.physicallayer.wired.can.ICanBus.html">ICanBus</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Module interface for shared wired Controller Area Network (CAN) bus modules.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.can.ICanPhy" href="rodas.physicallayer.wired.can.ICanPhy.html">ICanPhy</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Module interface for Controller Area Network (CAN) physical-layer transceivers.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_physicallayer_wired_flexray"> </span>
+<h2 class="subtitle">rodas.physicallayer.wired.flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayActiveStar" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html">FlexRayActiveStar</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Active star coupler for one FlexRay channel with contention setup-window selection, dynamic shortening propagation, and branch isolation.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayFaultLink" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html">FlexRayFaultLink</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Two-port wired FlexRay link fault injector extending <a class="externaltype" title="inet.physicallayer.wired.common.WireJunction [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html">WireJunction</a> with scripted outages and single-bit frame corruption.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Digital 10 Mbit/s physical layer for one FlexRay channel driven by the node's local oscillator.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a></td>
+      <td><i>channel</i></td>
+      <td>
+<p>Fixed 10 Mbit/s wired transmission channel for FlexRay bus and active star links.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_physicallayer_wireless_ieee80211"> </span>
+<h2 class="subtitle">rodas.physicallayer.wireless.ieee80211</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.physicallayer.wireless.ieee80211.ItsG5ScalarTransmitterAnalogModel" href="rodas.physicallayer.wireless.ieee80211.ItsG5ScalarTransmitterAnalogModel.html">ItsG5ScalarTransmitterAnalogModel</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_arbitration"> </span>
+<h2 class="subtitle">rodas.showcases.can.arbitration</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.arbitration.CanArbitrationShowcase" href="rodas.showcases.can.arbitration.CanArbitrationShowcase.html">CanArbitrationShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_bitstuffing"> </span>
+<h2 class="subtitle">rodas.showcases.can.bitstuffing</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.bitstuffing.CanBitStuffingShowcase" href="rodas.showcases.can.bitstuffing.CanBitStuffingShowcase.html">CanBitStuffingShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_coexistence"> </span>
+<h2 class="subtitle">rodas.showcases.can.coexistence</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.coexistence.CanCoexistenceShowcase" href="rodas.showcases.can.coexistence.CanCoexistenceShowcase.html">CanCoexistenceShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_errorconfinement"> </span>
+<h2 class="subtitle">rodas.showcases.can.errorconfinement</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase" href="rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase.html">CanErrorConfinementShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_filtering"> </span>
+<h2 class="subtitle">rodas.showcases.can.filtering</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.filtering.CanFilteringShowcase" href="rodas.showcases.can.filtering.CanFilteringShowcase.html">CanFilteringShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_isotp"> </span>
+<h2 class="subtitle">rodas.showcases.can.isotp</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.isotp.CanIsoTpShowcase" href="rodas.showcases.can.isotp.CanIsoTpShowcase.html">CanIsoTpShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_can_rtroneshot"> </span>
+<h2 class="subtitle">rodas.showcases.can.rtroneshot</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase" href="rodas.showcases.can.rtroneshot.CanRtrOneShotShowcase.html">CanRtrOneShotShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_flexray"> </span>
+<h2 class="subtitle">rodas.showcases.flexray</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.FlexRayShowcase" href="rodas.showcases.flexray.FlexRayShowcase.html">FlexRayShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Shared three-ECU cluster for the controlled FlexRay showcase configurations.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_flexray_dependability"> </span>
+<h2 class="subtitle">rodas.showcases.flexray.dependability</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase" href="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase.html">FlexRayDependabilityShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Symmetric 3-ECU dual active-star FlexRay topology with link/star fault injection on ECU 2.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_flexray_workloads"> </span>
+<h2 class="subtitle">rodas.showcases.flexray.workloads</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html">FlexRayWorkloadShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Symmetric 3-ECU dual active-star FlexRay topology for phase, dynamic interference,
+buffering mode, and channel-redundancy workload studies.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_basic"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.basic</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.basic.SumoVehicles" href="rodas.showcases.mobility.sumo.basic.SumoVehicles.html">SumoVehicles</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_crossing"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.crossing</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianBeaconCrossing.html">SumoPedestrianBeaconCrossing</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.crossing.SumoPedestrianCrossing" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianCrossing.html">SumoPedestrianCrossing</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost" href="rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost.html">SumoPedestrianHost</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.crossing.SumoSignalAdvisoryCrossing" href="rodas.showcases.mobility.sumo.crossing.SumoSignalAdvisoryCrossing.html">SumoSignalAdvisoryCrossing</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_dynamic"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.dynamic</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost" href="rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost.html">SumoAdhocHost</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost" href="rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost.html">SumoBroadcastHost</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles" href="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles.html">SumoDynamicVehicles</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_hazardwarning"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.hazardwarning</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.hazardwarning.SumoHazardWarning" href="rodas.showcases.mobility.sumo.hazardwarning.SumoHazardWarning.html">SumoHazardWarning</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_osg_crossing"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.osg.crossing</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianBeaconCrossingOsg.html">SumoPedestrianBeaconCrossingOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianCrossingOsg" href="rodas.showcases.mobility.sumo.osg.crossing.SumoPedestrianCrossingOsg.html">SumoPedestrianCrossingOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_roads"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.roads</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.roads.SumoRoadViewer" href="rodas.showcases.mobility.sumo.roads.SumoRoadViewer.html">SumoRoadViewer</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_roadside"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.roadside</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.roadside.SumoRoadsideTelemetry" href="rodas.showcases.mobility.sumo.roadside.SumoRoadsideTelemetry.html">SumoRoadsideTelemetry</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_shadowing"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.shadowing</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.shadowing.SumoBuildingShadow" href="rodas.showcases.mobility.sumo.shadowing.SumoBuildingShadow.html">SumoBuildingShadow</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_mobility_sumo_trafficlights"> </span>
+<h2 class="subtitle">rodas.showcases.mobility.sumo.trafficlights</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.mobility.sumo.trafficlights.SumoTrafficLights" href="rodas.showcases.mobility.sumo.trafficlights.SumoTrafficLights.html">SumoTrafficLights</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_visualizer_osg_sumoroads"> </span>
+<h2 class="subtitle">rodas.showcases.visualizer.osg.sumoroads</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.visualizer.osg.sumoroads.SumoRoadOsgViewer" href="rodas.showcases.visualizer.osg.sumoroads.SumoRoadOsgViewer.html">SumoRoadOsgViewer</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.ItsG5CamLoad" href="rodas.showcases.wireless.itsg5.ItsG5CamLoad.html">ItsG5CamLoad</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.ItsG5Layers" href="rodas.showcases.wireless.itsg5.ItsG5Layers.html">ItsG5Layers</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Optional overlays: forwarding dispatch, successful physical reception, and
+delivery by the MAC to its upper layer. These events need not coincide.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.ItsG5Load" href="rodas.showcases.wireless.itsg5.ItsG5Load.html">ItsG5Load</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.ItsG5LoadStation" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html">ItsG5LoadStation</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.ItsG5Road" href="rodas.showcases.wireless.itsg5.ItsG5Road.html">ItsG5Road</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5_coverage"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5.coverage</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.coverage.SumoCoverage" href="rodas.showcases.wireless.itsg5.coverage.SumoCoverage.html">SumoCoverage</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Probe the loss models directly, without generating interfering radio traffic.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5_highway"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5.highway</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.ItsG5Highway" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html">ItsG5Highway</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>3D OSG + SUMO European motorway interchange showcasing ETSI ITS-G5 V2X,
+multi-hop rectangular GeoBroadcast DENMs, closed-loop SUMO speed adaptation,
+MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle" href="rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle.html">SumoHighwayVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Connected vehicle on the SUMO highway corridor with closed-loop DENM braking
+and optional MAPEM/SPATEM ramp-meter signal observation.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5_osg"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5.osg</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5CamLoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5CamLoadOsg.html">ItsG5CamLoadOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5LoadOsg.html">ItsG5LoadOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg.html">ItsG5RoadOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5_sumo"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection.html">ItsG5Intersection</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Priority.html">ItsG5Priority</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Two signals share an emergency corridor. Ordinary vehicles cross it at
+right angles and follow SUMO's regular traffic-light model.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html">ItsG5Sumo</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle" href="rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle.html">SumoIntersectionVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle" href="rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle.html">SumoItsVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.SumoPriorityVehicle" href="rodas.showcases.wireless.itsg5.sumo.SumoPriorityVehicle.html">SumoPriorityVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5_sumo_osg"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5.sumo.osg</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg" href="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5IntersectionOsg.html">ItsG5IntersectionOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg" href="rodas.showcases.wireless.itsg5.sumo.osg.ItsG5SumoOsg.html">ItsG5SumoOsg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_sumobuildings"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.sumobuildings</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.sumobuildings.SumoBuildings" href="rodas.showcases.wireless.sumobuildings.SumoBuildings.html">SumoBuildings</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_transportlayer_btp"> </span>
+<h2 class="subtitle">rodas.transportlayer.btp</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ETSI Basic Transport Protocol (BTP-A and BTP-B) over one <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> router.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_transportlayer_isotp"> </span>
+<h2 class="subtitle">rodas.transportlayer.isotp</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>ISO 15765-2:2024 (ISO-TP) transport protocol module providing segmentation,
+reassembly, and Flow Control over CAN, CAN FD, and experimental CAN XL.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_transportlayer_isotp_contract"> </span>
+<h2 class="subtitle">rodas.transportlayer.isotp.contract</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.transportlayer.isotp.contract.IIsoTp" href="rodas.transportlayer.isotp.contract.IIsoTp.html">IIsoTp</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Module interface for ISO 15765-2 (ISO-TP) transport protocol modules over CAN.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_base"> </span>
+<h2 class="subtitle">rodas.visualizer.base</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.base.PacketExchangeVisualizerBase" href="rodas.visualizer.base.PacketExchangeVisualizerBase.html">PacketExchangeVisualizerBase</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Observes a pair of packet signals under visualizationSubjectModule.
+Matches copies of a submitted packet by message tree ID. Use a separate
+instance per service. The start signal must identify a single origin for
+each tree. A newly constructed packet at a gateway starts a different tree.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_canvas_automotive"> </span>
+<h2 class="subtitle">rodas.visualizer.canvas.automotive</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html">AutomotiveBusCanvasVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Passive display of bus events emitted by the selected part of the network.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer" href="rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer.html">AutomotiveEventChainCanvasVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Tracks the latest multi-event brake command on a domain-controller path.
+The triggering DENM is identified by its tree, and the snapshot by its
+generation millisecond and serial. Speed is an independent observation.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html">ItsPacketExchangeCanvasVisualizer</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Facilities-layer deliveries. Each service maintains its own history so
+that frequent awareness messages never displace a warning.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_canvas_common"> </span>
+<h2 class="subtitle">rodas.visualizer.canvas.common</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">PacketExchangeCanvasVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>A ring marks the latest start. Each arrow connects the originating node
+to one matching receiver, using current positions. Only the latest delivery
+per directed pair is drawn. Counters include all matched deliveries.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_canvas_integrated"> </span>
+<h2 class="subtitle">rodas.visualizer.canvas.integrated</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedCanvasVisualizer.html">AutomotiveIntegratedCanvasVisualizer</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer" href="rodas.visualizer.canvas.integrated.AutomotiveIntegratedMultiCanvasVisualizer.html">AutomotiveIntegratedMultiCanvasVisualizer</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_visualizer_canvas_sumo"> </span>
+<h2 class="subtitle">rodas.visualizer.canvas.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">SumoRoadNetworkCanvasVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_canvas_sumo_traffic"> </span>
+<h2 class="subtitle">rodas.visualizer.canvas.sumo.traffic</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer.html">SumoTrafficCanvasVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws 2D canvas icons for unbound SUMO vehicles and pedestrians.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html">SumoTrafficLightCanvasVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws SUMO traffic light states on the 2D canvas using each connection's linkIndex.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_common"> </span>
+<h2 class="subtitle">rodas.visualizer.common</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.common.PacketExchangeVisualizer" href="rodas.visualizer.common.PacketExchangeVisualizer.html">PacketExchangeVisualizer</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Canvas-only exchange display, usable when the canvas feature is optional.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_contract"> </span>
+<h2 class="subtitle">rodas.visualizer.contract</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveBusVisualizer" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html">IAutomotiveBusVisualizer</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Displays observations from an automotive bus model.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IAutomotiveEventChainVisualizer" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html">IAutomotiveEventChainVisualizer</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td>
+<p>Visualizes observations from an automotive warning and actuator scenario.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.contract.IPacketExchangeVisualizer" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html">IPacketExchangeVisualizer</a></td>
+      <td><i>module&nbsp;interface</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_visualizer_osg_sumo"> </span>
+<h2 class="subtitle">rodas.visualizer.osg.sumo</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html">SumoRoadNetworkOsgVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws flat SUMO road surfaces, sidewalks, and crosswalks in the 3D OSG scene.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_visualizer_osg_sumo_traffic"> </span>
+<h2 class="subtitle">rodas.visualizer.osg.sumo.traffic</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer.html">SumoTrafficLightOsgVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws 3D OSG traffic signal heads and movement arrows from SUMO traffic light states.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer" href="rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer.html">SumoTrafficOsgVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws 3D OSG models for unbound SUMO vehicles and pedestrians.</p>
+</td>
+   </tr>
+</table>
+
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

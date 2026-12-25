@@ -1,0 +1,26 @@
+var classinet_1_1ieee80211_1_1ItsG5Dcc =
+[
+    [ "~ItsG5Dcc", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#abd982c340deaecba5c2bd4f8626e165c", null ],
+    [ "canEverAdmit", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#ac2047ab17cfe8e0aa3b7f10f1cfa2097", null ],
+    [ "getEarliestStart", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a0d49da75634b09388a36731c23e5677a", null ],
+    [ "getEffectiveChannelBusyRatio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a004d192903df24909e1a3575253aed91", null ],
+    [ "getLocalChannelBusyRatio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#ac4f60ababe440bb6c7d0c116980cc53b", null ],
+    [ "getOccupiedAirtimeSince", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#aaa45a155ec661c2a0037c88f444fd455", null ],
+    [ "getOffTime", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#ac2afcca7b663e18788d5d72a73b140f2", null ],
+    [ "initialize", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a1f5ee68d77276dd0ed73bdb2a47436d5", null ],
+    [ "isAvailable", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#acf4caa99de4c24e01bbba63eb2505c1c", null ],
+    [ "numInitStages", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a45b5e8d98c40d56395b2fbb4cda9aec8", null ],
+    [ "receiveSignal", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#ae3dec2aa5875087e517c0480ed7bee5d", null ],
+    [ "receiveSignal", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a7cfd9394467f450cbc95bb3ca7002b50", null ],
+    [ "airtimeBudget", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#aa48ac5ecdcf8dc837243fa899a6db20d", null ],
+    [ "airtimeHistory", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#aa9b1cc4dad644bdade1b4e7fc6d40b25", null ],
+    [ "airtimeWindow", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a2e99c2ee6585052df132ce3c71a4bfa7", null ],
+    [ "dataAirtimeLimit", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a2d98d11fe043a1f3fd076f5d5753c94a", null ],
+    [ "globalBusyRatio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#ad670c7a1404ba1d44c9f7d496c5e9d6f", null ],
+    [ "globalRatio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#abd63f063a51a4a6e4a0dfde48c361bf8", null ],
+    [ "lastDataAirtime", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a5eded1c059dbdc0c68a1ad7189e998ce", null ],
+    [ "lastDataEnd", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#afea8542f35767adbd6bbf72e68a95985", null ],
+    [ "localBusyRatio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a783b21ec8e5299a09e759e22644587c9", null ],
+    [ "localRatio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a29df1aeee4627285d8ec5cf6820bf1e3", null ],
+    [ "radio", "classinet_1_1ieee80211_1_1ItsG5Dcc.html#a20ec2610f31eb2e3033f2239750c4d5f", null ]
+];

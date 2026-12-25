@@ -1,0 +1,246 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>DenmPacket</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">DenmPacket</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Namespace <code>inet::its</code></p>
+<h2 class="comptitle" style="float: left;">DenmPacket</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #dedede;">
+    <span class="mdl-chip__text">class</span>
+</span><div style="clear: both;"/>
+
+<p>ETSI TS 103 831 Release 2 Decentralized Environmental Notification Message (DENM) PDU chunk.</p>
+<p>Wraps a UPER-serializable <tt>inet::its::Denm</tt> payload for <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a> over
+BTP-B (port 2002) and exposes read-only descriptor fields reflecting the
+encoded DENM values.</p>
+<p><b>See also:</b> <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>, <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a>, <a title="inet::its::DenmActionId" href="inet-its-DenmActionId.html">DenmActionId</a>, <a title="inet::its::ReferencePosition" href="inet-its-ReferencePosition.html">ReferencePosition</a>, <a title="inet::its::RelativePosition" href="inet-its-RelativePosition.html">RelativePosition</a></p>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>FieldsChunk</td>
+      <td><i>(unknown -- not in documented files)</i></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Fields</h3>
+<table class="fieldstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>actionId</td>
+      <td>DenmActionId</td>
+      <td>
+<p>Unique <a title="inet::its::DenmActionId" href="inet-its-DenmActionId.html">DenmActionId</a> identifying this event action.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>detectionTime</td>
+      <td>int64_t</td>
+      <td>
+<p>Event detection <tt>TimestampIts</tt> in milliseconds since the ITS epoch.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>referenceTime</td>
+      <td>int64_t</td>
+      <td>
+<p>Most recent update or cancellation <tt>TimestampIts</tt> in milliseconds since the ITS epoch.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>eventPosition</td>
+      <td>ReferencePosition</td>
+      <td>
+<p>Geographic <a title="inet::its::ReferencePosition" href="inet-its-ReferencePosition.html">ReferencePosition</a> of the reported event.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>validityDuration</td>
+      <td>uint32_t</td>
+      <td>
+<p>Event validity duration in seconds from <tt>detectionTime</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>stationType</td>
+      <td>uint8_t</td>
+      <td>
+<p>Originating station's ETSI <tt>TrafficParticipantType</tt> (5 = passenger car, 15 = RSU).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>cancellation</td>
+      <td>bool</td>
+      <td>
+<p>True if this DENM cancels an active action, false for origination or update.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>informationQuality</td>
+      <td>uint8_t</td>
+      <td>
+<p>Information quality confidence level (0..7).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>cause</td>
+      <td>uint8_t</td>
+      <td>
+<p>CauseCodeChoice index, present for active warnings.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>subCause</td>
+      <td>uint8_t</td>
+      <td>
+<p>Sub-cause of the selected alternative.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>approachingPath</td>
+      <td>RelativePosition[]</td>
+      <td>
+<p>Trace of <a title="inet::its::RelativePosition" href="inet-its-RelativePosition.html">RelativePosition</a> offsets approaching the hazard location.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// ETSI TS 103 831 Release 2 Decentralized Environmental Notification Message (DENM) PDU chunk.
+//
+// Wraps a UPER-serializable `inet::its::Denm` payload for ~DenmService over
+// BTP-B (port 2002) and exposes read-only descriptor fields reflecting the
+// encoded DENM values.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~DenmService, ~DenmEventSource, ~DenmActionId, ~ReferencePosition, ~RelativePosition
+//
+</span><span style="color: #8b0000; font-weight: bold; ">class</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">DenmPacket</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FieldsChunk</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@descriptor</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">readonly</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #1a1a1a; font-weight: bold; ">@packetData</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #1a1a1a; ">DenmActionId</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">actionId</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Unique ~DenmActionId identifying this event action.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int64_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">detectionTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Event detection `TimestampIts` in milliseconds since the ITS epoch.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">int64_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">referenceTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Most recent update or cancellation `TimestampIts` in milliseconds since the ITS epoch.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">ReferencePosition</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">eventPosition</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Geographic ~ReferencePosition of the reported event.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint32_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">validityDuration</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Event validity duration in seconds from `detectionTime`.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Originating station's ETSI `TrafficParticipantType` (5 = passenger car, 15 = RSU).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cancellation</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// True if this DENM cancels an active action, false for origination or update.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">informationQuality</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Information quality confidence level (0..7).
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cause</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// CauseCodeChoice index, present for active warnings.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #00008b; font-weight: bold; ">uint8_t</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">subCause</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Sub-cause of the selected alternative.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; ">RelativePosition</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">approachingPath</span><span style="color: #1a1a1a; font-style: italic; ">[] </span><span style="color: #1a1a1a; font-weight: bold; ">@custom</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@nopack</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Trace of ~RelativePosition offsets approaching the hazard location.
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+
+</span></pre>
+File: <a href="src-rodas-applications-its-DenmPacket.msg.html">src/rodas/applications/its/DenmPacket.msg</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

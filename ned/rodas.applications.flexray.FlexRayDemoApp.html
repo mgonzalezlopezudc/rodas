@@ -1,0 +1,543 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>FlexRayDemoApp</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">FlexRayDemoApp</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_flexray">rodas.applications.flexray</a></p>
+<h2 class="comptitle" style="float: left;">FlexRayDemoApp</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Host application for FlexRay passive bus and active star simulations.</p>
+<p>Implements <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a> to configure controller wakeup channels, transition
+<a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a> to run mode, write payloads to configured static and
+dynamic transmit buffers via <a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>, and validate incoming frames
+carrying <a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>.</p>
+<p>Two mutually exclusive traffic modes are supported:</p>
+  <ul><li>Structured XML <tt>&lt;stream&gt;</tt> definitions in <tt>traffic</tt> and <tt>reception</tt>
+  (supporting <tt>counter</tt> and <tt>identified</tt> payload formats, <tt>periodic</tt> or
+  <tt>sporadic</tt> transmission, and <tt>independent</tt> or <tt>latestValue</tt> reception
+  policies).</li>
+  <li>Legacy periodic buffer writes configured via <tt>staticSlot</tt> and
+  <tt>dynamicSlot</tt>.</li></ul>
+<p><b>See also:</b> <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>, <a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a>, <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a>, <a title="rodas.applications.flexray.measurement.FlexRayEventRecorder" href="rodas.applications.flexray.measurement.FlexRayEventRecorder.html">FlexRayEventRecorder</a></p>
+<img src="rodas.applications.flexray.FlexRayDemoApp-type.png" width="165" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.flexray.FlexRayDemoApp.html" title="" alt="" coords="0,35,165,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.flexray.FlexRayDemoApp-inheritance.png" width="448" height="190" usemap="#rodas.applications.flexray.FlexRayDemoApp-inheritance"/>
+<map id="rodas.applications.flexray.FlexRayDemoApp-inheritance" name="rodas.applications.flexray.FlexRayDemoApp-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.flexray.FlexRayDemoApp.html" target="_parent" title="Simple Module FlexRayDemoApp" alt="" coords="126,81,265,109"/>
+<area shape="rect" id="node4" href="rodas.applications.automotive.vehicle.BrakeActuator.html" target="_parent" title="Simple Module BrakeActuator" alt="" coords="6,157,119,185"/>
+<area shape="rect" id="node5" href="rodas.applications.automotive.gateway.CanGateway.html" target="_parent" title="Simple Module CanGateway" alt="" coords="143,157,248,185"/>
+<area shape="rect" id="node6" href="rodas.applications.automotive.gateway.SignalFlexRayReceiver.html" target="_parent" title="Simple Module SignalFlexRayReceiver" alt="" coords="271,157,443,185"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="70,6,185,33"/>
+<area shape="rect" id="node3" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" target="_parent" title="Module Interface IFlexRayHost" alt="" coords="209,6,318,33"/>
+</map>
+<h3 class="subtitle">Known subclasses</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeActuator" href="rodas.applications.automotive.vehicle.BrakeActuator.html">BrakeActuator</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Apply brake requests from the configured FlexRay slot. The default profile
+holds the first fixed request once. In multi-event mode the latest valid
+snapshot replaces the target and retains its original expiration time.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">CanGateway</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Routes eight-byte base-format Classical CAN data frames to FlexRay,
+Ethernet or both. Each CAN ID can have one route. For example,
+<tt>&lt;routes&gt;&lt;route canId="0x100" slot="3" channels="A" ethernet="true"/&gt;&lt;/routes&gt;</tt>.
+Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
+FlexRay buffers have a repetition of one and offset zero. Writes replace
+earlier values until the slot starts. The FIFO models serial processing
+before any output is written. An outage drops only new arrivals.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.SignalFlexRayReceiver" href="rodas.applications.automotive.gateway.SignalFlexRayReceiver.html">SignalFlexRayReceiver</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Observes the same eight data bytes as the Ethernet gateway monitor
+in a configured FlexRay static slot, retaining repeated samples.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>configurationModule</td>
+      <td>string</td>
+      <td>parent.configurationPath</td>
+      <td>
+<p>Path to the shared <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a> module.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>nodeName</td>
+      <td>string</td>
+      <td>parent.nodeName</td>
+      <td>
+<p>Node name matching a <tt>&lt;node&gt;</tt> entry in the cluster schedule.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>traffic</td>
+      <td>xml</td>
+      <td>xml("<traffic/>")</td>
+      <td>
+<p>XML <tt>&lt;traffic&gt;</tt> document containing <tt>&lt;stream&gt;</tt> elements for periodic or sporadic transmission.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>reception</td>
+      <td>xml</td>
+      <td>xml("<reception/>")</td>
+      <td>
+<p>XML <tt>&lt;reception&gt;</tt> document containing <tt>&lt;stream&gt;</tt> elements with <tt>identified</tt> payloads and <tt>independent</tt> or <tt>latestValue</tt> receptionPolicy.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>channels</td>
+      <td>string</td>
+      <td>parent.hasChannelA ? (parent.hasChannelB ? "AB" : "A") : "B"</td>
+      <td>
+<p>Attached FlexRay channels for this host (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>wakeupChannels</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Ordered attached channels on which to initiate wakeup before entering run mode (<tt>""</tt> skips active wakeup).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>initiallyAwake</td>
+      <td>bool</td>
+      <td>parent.initiallyAwake</td>
+      <td>
+<p>Whether attached channel bus drivers start awake (<tt>true</tt>) or asleep awaiting remote wakeup (<tt>false</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>coldstarter</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to issue <tt>FLEXRAY_ALLOW_COLDSTART</tt> so this node may lead cluster startup.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>runAt</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Earliest simulation time at which the application issues <tt>FLEXRAY_RUN</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>staticSlot</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Legacy periodic static transmit slot ID (<tt>0</tt> disables legacy static writes; cannot be combined with <tt>traffic</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>staticChannels</td>
+      <td>string</td>
+      <td>"A"</td>
+      <td>
+<p>Target channels for legacy static buffer writes (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>staticWriteInterval</td>
+      <td>double</td>
+      <td>5ms</td>
+      <td>
+<p>Legacy periodic write interval for <tt>staticSlot</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dynamicSlot</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Legacy periodic dynamic transmit slot ID (<tt>0</tt> disables legacy dynamic writes; cannot be combined with <tt>traffic</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dynamicChannels</td>
+      <td>string</td>
+      <td>"A"</td>
+      <td>
+<p>Target channels for legacy dynamic buffer writes (<tt>"A"</tt>, <tt>"B"</tt>, or <tt>"AB"</tt>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dynamicCycleRepetition</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Cycle repetition period used for legacy dynamic buffer writes.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>dynamicWriteInterval</td>
+      <td>double</td>
+      <td>40ms</td>
+      <td>
+<p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>::inet::flexray::FlexRayDemoApp</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>flexrayIn</td>
+      <td>input</td>
+      <td></td>
+      <td>
+<p>Receives decoded frame payloads (<a title="inet::flexray::FlexRayInd" href="inet-flexray-FlexRayInd.html">FlexRayInd</a>) and controller status indications (<a title="inet::flexray::FlexRayStatusInd" href="inet-flexray-FlexRayStatusInd.html">FlexRayStatusInd</a>).</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>flexrayOut</td>
+      <td>output</td>
+      <td></td>
+      <td>
+<p>Sends host transmit buffer writes (<a title="inet::flexray::FlexRayReq" href="inet-flexray-FlexRayReq.html">FlexRayReq</a>) and controller commands (<a title="inet::flexray::FlexRayCommandReq" href="inet-flexray-FlexRayCommandReq.html">FlexRayCommandReq</a>).</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>runIssued</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>remoteWakeupChannel</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>wakeupCompletedChannel</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnA</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnB</td>
+      <td>long</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>applicationEvent</td>
+      <td>inet::flexray::FlexRayApplicationEvent</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>runIssued</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>remoteWakeupChannel</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>wakeupCompletedChannel</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnA</td>
+      <td></td>
+      <td></td>
+      <td>count, vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>receivedOnB</td>
+      <td></td>
+      <td></td>
+      <td>count, vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Host application for FlexRay passive bus and active star simulations.
+//
+// Implements ~IFlexRayHost to configure controller wakeup channels, transition
+// ~FlexRayController to run mode, write payloads to configured static and
+// dynamic transmit buffers via ~FlexRayReq, and validate incoming frames
+// carrying ~FlexRayInd.
+//
+// Two mutually exclusive traffic modes are supported:
+//
+// - Structured XML `&lt;stream&gt;` definitions in `traffic` and `reception`
+//   (supporting `counter` and `identified` payload formats, `periodic` or
+//   `sporadic` transmission, and `independent` or `latestValue` reception
+//   policies).
+// - Legacy periodic buffer writes configured via `staticSlot` and
+//   `dynamicSlot`.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~IFlexRayHost, ~FlexRayNode, ~FlexRayController, ~FlexRayClusterConfiguration, ~FlexRayEventRecorder
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayDemoApp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IFlexRayHost</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">configurationPath</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Path to the shared ~FlexRayClusterConfiguration module.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Node name matching a `&lt;node&gt;` entry in the cluster schedule.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">traffic</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&lt;traffic/&gt;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)); </span><span style="color: #a9a9a9; font-style: italic; ">// XML `&lt;traffic&gt;` document containing `&lt;stream&gt;` elements for periodic or sporadic transmission.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">reception</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&lt;reception/&gt;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)); </span><span style="color: #a9a9a9; font-style: italic; ">// XML `&lt;reception&gt;` document containing `&lt;stream&gt;` elements with `identified` payloads and `independent` or `latestValue` receptionPolicy.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">channels</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;B&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;AB&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; "> ? (</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;AB&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) : </span><span style="color: #006400; ">&quot;B&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Attached FlexRay channels for this host (`&quot;A&quot;`, `&quot;B&quot;`, or `&quot;AB&quot;`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">wakeupChannels</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;B&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;AB&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;BA&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Ordered attached channels on which to initiate wakeup before entering run mode (`&quot;&quot;` skips active wakeup).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Whether attached channel bus drivers start awake (`true`) or asleep awaiting remote wakeup (`false`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">coldstarter</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Whether to issue `FLEXRAY_ALLOW_COLDSTART` so this node may lead cluster startup.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">runAt</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Earliest simulation time at which the application issues `FLEXRAY_RUN`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">staticSlot</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Legacy periodic static transmit slot ID (`0` disables legacy static writes; cannot be combined with `traffic`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">staticChannels</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;B&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;AB&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Target channels for legacy static buffer writes (`&quot;A&quot;`, `&quot;B&quot;`, or `&quot;AB&quot;`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">staticWriteInterval</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Legacy periodic write interval for `staticSlot`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dynamicSlot</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Legacy periodic dynamic transmit slot ID (`0` disables legacy dynamic writes; cannot be combined with `traffic`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dynamicChannels</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;B&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #006400; ">&quot;AB&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;A&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Target channels for legacy dynamic buffer writes (`&quot;A&quot;`, `&quot;B&quot;`, or `&quot;AB&quot;`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dynamicCycleRepetition</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">8</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Cycle repetition period used for legacy dynamic buffer writes.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dynamicWriteInterval</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">40</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Legacy periodic write interval for `dynamicSlot`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(::</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">FlexRayDemoApp</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">runIssued</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">remoteWakeupChannel</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">wakeupCompletedChannel</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">receivedOnA</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">receivedOnB</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">applicationEvent</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">FlexRayApplicationEvent</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">runIssued</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">remoteWakeupChannel</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">wakeupCompletedChannel</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">receivedOnA</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">receivedOnB</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexrayIn</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Receives decoded frame payloads (~FlexRayInd) and controller status indications (~FlexRayStatusInd).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexrayOut</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Sends host transmit buffer writes (~FlexRayReq) and controller commands (~FlexRayCommandReq).
+</span><span style="color: #1a1a1a; font-style: italic; ">}
+</span></pre>
+File: <a href="src-rodas-applications-flexray-FlexRayDemoApp.ned.html">src/rodas/applications/flexray/FlexRayDemoApp.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

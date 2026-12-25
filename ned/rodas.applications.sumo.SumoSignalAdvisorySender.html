@@ -1,0 +1,480 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SumoSignalAdvisorySender</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SumoSignalAdvisorySender</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_sumo">rodas.applications.sumo</a></p>
+<h2 class="comptitle" style="float: left;">SumoSignalAdvisorySender</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Roadside UDP application that periodically broadcasts <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for one traffic light.</p>
+<p>Extends <a class="externaltype" title="inet.applications.udpapp.UdpBasicApp [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpBasicApp.html">UdpBasicApp</a> and replaces its payload generation to sample the live
+signal state string and next phase-switch time of <tt>controllerId</tt> from
+<a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a> (which must include <tt>controllerId</tt> in <tt>trafficLightIds</tt>
+and set <tt>observeTrafficLightTiming = true</tt>). Each send event emits a
+<a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> packet whenever both the state and switch time are
+available in the current snapshot.</p>
+<p><b>See also:</b> <a class="externaltype" title="inet.applications.udpapp.UdpBasicApp [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpBasicApp.html">UdpBasicApp</a>, <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a>, <a title="rodas.applications.sumo.SumoSignalAdvisoryReceiver" href="rodas.applications.sumo.SumoSignalAdvisoryReceiver.html">SumoSignalAdvisoryReceiver</a>, <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a></p>
+<img src="rodas.applications.sumo.SumoSignalAdvisorySender-type.png" width="232" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.sumo.SumoSignalAdvisorySender.html" title="" alt="" coords="0,35,232,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.sumo.SumoSignalAdvisorySender-inheritance.png" width="211" height="114" usemap="#rodas.applications.sumo.SumoSignalAdvisorySender-inheritance"/>
+<map id="rodas.applications.sumo.SumoSignalAdvisorySender-inheritance" name="rodas.applications.sumo.SumoSignalAdvisorySender-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.sumo.SumoSignalAdvisorySender.html" target="_parent" title="Simple Module SumoSignalAdvisorySender" alt="" coords="6,81,206,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpBasicApp.html" target="_parent" title="Simple Module UdpBasicApp [from inet] ↗" alt="" coords="52,6,159,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.applications.udpapp.UdpBasicApp [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpBasicApp.html">UdpBasicApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Sends UDP packets to the given IP address at the given interval.
+Compatible with both <a class="externaltype" title="inet.networklayer.ipv4.Ipv4 [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.ipv4.Ipv4.html">Ipv4</a> and <a class="externaltype" title="inet.networklayer.ipv6.Ipv6 [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.ipv6.Ipv6.html">Ipv6</a>.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks\nsent: {numSent} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>clockModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Relative path of a module that implements IClock; optional</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>localPort</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Local port (-1: use ephemeral port)</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>destAddresses</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>List of IP addresses, separated by spaces ("": don't send)</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>localAddress</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>packetName</td>
+      <td>string</td>
+      <td>"UdpBasicAppData"</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>destPort</td>
+      <td>int</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>messageLength</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>Length of messages to generate, in bytes</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>startTime</td>
+      <td>double</td>
+      <td>this.sendInterval</td>
+      <td>
+<p>Application start time (start of the first packet)</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stopTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Time of finishing sending, -1s means forever</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>sendInterval</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Should usually be a random value, e.g. exponential(1)</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>timeToLive</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>If not -1, set the TTL (IPv4) or Hop Limit (IPv6) field of sent packets to this value</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dontFragment</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>If true, asks IP to not fragment the message during routing</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dscp</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>If not -1, set the DSCP field (on IPv4/IPv6) of sent packets to this value</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>tos</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>If not -1, set the Type Of Service (IPv4) / Traffic Class (IPv6) field of sent packets to this value</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>multicastInterface</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>If not empty, set the multicast output interface option on the socket (interface name expected)</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>receiveBroadcast</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>If true, makes the socket receive broadcast packets</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>joinLocalMulticastGroups</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>If true, makes the socket receive packets from all multicast groups set on local interfaces</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sumoManagerModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path of the coordinating <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a></p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>controllerId</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>SUMO traffic light controller ID to sample and broadcast (must appear in <tt>trafficLightIds</tt>)</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>SumoSignalAdvisorySender</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>lifecycleSupport</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>socketIn</td>
+      <td>input</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>socketOut</td>
+      <td>output</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetSent</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetReceived</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetReceived</td>
+      <td>packets received</td>
+      <td>packetReceived</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>throughput</td>
+      <td>throughput</td>
+      <td>throughput(packetReceived)</td>
+      <td>vector</td>
+      <td>bps</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>packetSent</td>
+      <td>packets sent</td>
+      <td>packetSent</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>rcvdPkLifetime</td>
+      <td>received packet lifetime</td>
+      <td>dataAge(packetReceived)</td>
+      <td>stats, vector</td>
+      <td>s</td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>rcvdPkSeqNo</td>
+      <td>received packet sequence number</td>
+      <td>appPkSeqNo(packetReceived)</td>
+      <td>vector</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Roadside UDP application that periodically broadcasts ~SumoSignalAdvisory messages for one traffic light.
+//
+// Extends ~UdpBasicApp and replaces its payload generation to sample the live
+// signal state string and next phase-switch time of `controllerId` from
+// ~SumoScenarioManager (which must include `controllerId` in `trafficLightIds`
+// and set `observeTrafficLightTiming = true`). Each send event emits a
+// ~SumoSignalAdvisory packet whenever both the state and switch time are
+// available in the current snapshot.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~UdpBasicApp, ~SumoSignalAdvisory, ~SumoSignalAdvisoryReceiver, ~SumoScenarioManager
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoSignalAdvisorySender</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">UdpBasicApp</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sumoManagerModule</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Module path of the coordinating ~SumoScenarioManager
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">controllerId</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// SUMO traffic light controller ID to sample and broadcast (must appear in `trafficLightIds`)
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SumoSignalAdvisorySender</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-applications-sumo-SumoSignalAdvisorySender.ned.html">src/rodas/applications/sumo/SumoSignalAdvisorySender.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

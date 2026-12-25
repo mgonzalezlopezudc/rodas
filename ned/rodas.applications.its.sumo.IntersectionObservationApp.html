@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>IntersectionObservationApp</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">IntersectionObservationApp</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_its_sumo">rodas.applications.its.sumo</a></p>
+<h2 class="comptitle" style="float: left;">IntersectionObservationApp</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Vehicle-side observer correlating received MAPEM topologies and SPATEM states.</p>
+<p>Subscribes to <tt>mapemReceived</tt> on <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a> and <tt>spatemReceived</tt> on
+<a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a> for <tt>sourceStationId</tt>, matches the configured <tt>ingressLane</tt> to
+<tt>egressLane</tt> connection to its controlling signal group, verifies geometry
+revision consistency and <tt>maxSpatemAge</tt> freshness, and emits the movement's
+phase, minimum end-time bound, and observation age signals (and <tt>-1</tt> when
+unavailable or stale).
+Optional speed advice caps the SUMO vehicle speed during a known red phase
+so that constant-speed arrival is no earlier than the phase's minimum end.
+This bound does not predict when green starts or guarantee a green passage.
+Advice is withdrawn when the matching approach or fresh timing is unavailable.
+Set <tt>observeVehicleLanes</tt> on the SUMO manager to enable approach sampling.
+For a matched ideal-information control, <tt>perfectTiming</tt> uses SUMO's current
+signal state and next switch directly. Both cases leave SUMO's own speed
+and car-following constraints in place.</p>
+<p><b>See also:</b> <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a>, <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a>, <a title="rodas.applications.its.sumo.SumoIntersectionStateProvider" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html">SumoIntersectionStateProvider</a></p>
+<img src="rodas.applications.its.sumo.IntersectionObservationApp-type.png" width="236" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.its.sumo.IntersectionObservationApp.html" title="" alt="" coords="0,35,236,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.its.sumo.IntersectionObservationApp-inheritance.png" width="213" height="114" usemap="#rodas.applications.its.sumo.IntersectionObservationApp-inheritance"/>
+<map id="rodas.applications.its.sumo.IntersectionObservationApp-inheritance" name="rodas.applications.its.sumo.IntersectionObservationApp-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.its.sumo.IntersectionObservationApp.html" target="_parent" title="Simple Module IntersectionObservationApp" alt="" coords="6,81,208,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="50,6,164,33"/>
+</map>
+<h3 class="subtitle">Used in compound modules</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle" href="rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle.html">SumoHighwayVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Connected vehicle on the SUMO highway corridor with closed-loop DENM braking
+and optional MAPEM/SPATEM ramp-meter signal observation.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle" href="rodas.showcases.wireless.itsg5.sumo.SumoIntersectionVehicle.html">SumoIntersectionVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>mapemModule</td>
+      <td>string</td>
+      <td>"^.mapem"</td>
+      <td>
+<p>Module path to the local <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a> receiving intersection topologies.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>spatemModule</td>
+      <td>string</td>
+      <td>"^.spatem"</td>
+      <td>
+<p>Module path to the local <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a> receiving signal phase states.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>sourceStationId</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>ITS station ID of the target roadside unit whose MAPEM and SPATEM messages are observed.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>ingressLane</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>Ingress approach lane ID (1..254) of the observed intersection movement.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>egressLane</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>Egress departure lane ID (1..254) of the observed intersection movement.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>utcOriginMilliseconds</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>UTC timestamp in milliseconds since the start of the year corresponding to simulation time <tt>t = 0</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>maxSpatemAge</td>
+      <td>double</td>
+      <td>300ms</td>
+      <td>
+<p>Maximum age after SPATEM publication before the observation expires as stale.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>speedAdviceEnabled</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Enable conservative red-phase speed advice.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>perfectTiming</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Use the simulator's true red-phase end instead of received messages.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>approachSpeed</td>
+      <td>double</td>
+      <td>13.89mps</td>
+      <td>
+<p>Free-flow speed threshold above which no restriction is needed.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>mobilityModule</td>
+      <td>string</td>
+      <td>"^.mobility"</td>
+      <td>
+<p>SUMO mobility of this vehicle.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>managerModule</td>
+      <td>string</td>
+      <td>"^.sumoManager"</td>
+      <td>
+<p>SUMO manager emitting completed steps.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>lightId</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>SUMO controller corresponding to the observed intersection.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>linkIndex</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>SUMO link corresponding to the configured movement.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>IntersectionObservationApp</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>movementPhase</td>
+      <td>long</td>
+      <td></td>
+      <td>
+<p>Observed <tt>MovementPhase</tt> code (0..9), or <tt>-1</tt> when no compatible fresh forecast is available.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>movementTimingBound</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>Minimum phase end time as an absolute simulation time, or <tt>-1s</tt> when unavailable.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>movementObservationAge</td>
+      <td>simtime_t</td>
+      <td></td>
+      <td>
+<p>Elapsed time since SPATEM publication at observation, or <tt>-1s</tt> when unavailable.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>speedAdvice</td>
+      <td>double</td>
+      <td>mps</td>
+      <td>
+<p>Requested speed cap, or -1 when advice is withdrawn.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>movementPhase</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td>sample-hold</td>
+      <td>
+<p>Recorded time series of observed movement phase codes.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>movementTimingBound</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td>sample-hold</td>
+      <td>
+<p>Recorded time series of minimum phase end-time bounds.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>movementObservationAge</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td>
+<p>Recorded SPATEM observation ages.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>speedAdvice</td>
+      <td></td>
+      <td></td>
+      <td>vector</td>
+      <td></td>
+      <td>sample-hold</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Vehicle-side observer correlating received MAPEM topologies and SPATEM states.
+//
+// Subscribes to `mapemReceived` on ~MapemService and `spatemReceived` on
+// ~SpatemService for `sourceStationId`, matches the configured `ingressLane` to
+// `egressLane` connection to its controlling signal group, verifies geometry
+// revision consistency and `maxSpatemAge` freshness, and emits the movement's
+// phase, minimum end-time bound, and observation age signals (and `-1` when
+// unavailable or stale).
+// Optional speed advice caps the SUMO vehicle speed during a known red phase
+// so that constant-speed arrival is no earlier than the phase's minimum end.
+// This bound does not predict when green starts or guarantee a green passage.
+// Advice is withdrawn when the matching approach or fresh timing is unavailable.
+// Set `observeVehicleLanes` on the SUMO manager to enable approach sampling.
+// For a matched ideal-information control, `perfectTiming` uses SUMO's current
+// signal state and next switch directly. Both cases leave SUMO's own speed
+// and car-following constraints in place.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~MapemService, ~SpatemService, ~SumoIntersectionStateProvider
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IntersectionObservationApp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mapemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.mapem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the local ~MapemService receiving intersection topologies.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.spatem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the local ~SpatemService receiving signal phase states.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sourceStationId</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// ITS station ID of the target roadside unit whose MAPEM and SPATEM messages are observed.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ingressLane</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Ingress approach lane ID (1..254) of the observed intersection movement.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">egressLane</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Egress departure lane ID (1..254) of the observed intersection movement.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">utcOriginMilliseconds</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// UTC timestamp in milliseconds since the start of the year corresponding to simulation time `t = 0`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">maxSpatemAge</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">300</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Maximum age after SPATEM publication before the observation expires as stale.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">speedAdviceEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enable conservative red-phase speed advice.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">perfectTiming</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Use the simulator's true red-phase end instead of received messages.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">approachSpeed</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">13</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">89</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Free-flow speed threshold above which no restriction is needed.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mobilityModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.mobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// SUMO mobility of this vehicle.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">managerModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.sumoManager&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// SUMO manager emitting completed steps.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">lightId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// SUMO controller corresponding to the observed intersection.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">linkIndex</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(-</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// SUMO link corresponding to the configured movement.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">IntersectionObservationApp</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">movementPhase</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">long</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Observed `MovementPhase` code (0..9), or `-1` when no compatible fresh forecast is available.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">movementTimingBound</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Minimum phase end time as an absolute simulation time, or `-1s` when unavailable.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">movementObservationAge</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Elapsed time since SPATEM publication at observation, or `-1s` when unavailable.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">speedAdvice</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Requested speed cap, or -1 when advice is withdrawn.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">movementPhase</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sample</span><span style="color: #1a1a1a; font-style: italic; ">-</span><span style="color: #1a1a1a; ">hold</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Recorded time series of observed movement phase codes.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">movementTimingBound</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sample</span><span style="color: #1a1a1a; font-style: italic; ">-</span><span style="color: #1a1a1a; ">hold</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Recorded time series of minimum phase end-time bounds.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">movementObservationAge</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Recorded SPATEM observation ages.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">speedAdvice</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sample</span><span style="color: #1a1a1a; font-style: italic; ">-</span><span style="color: #1a1a1a; ">hold</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-applications-its-sumo-IntersectionObservationApp.ned.html">src/rodas/applications/its/sumo/IntersectionObservationApp.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

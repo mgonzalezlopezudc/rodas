@@ -1,0 +1,416 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SumoSignalAdvisoryReceiver</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SumoSignalAdvisoryReceiver</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_sumo">rodas.applications.sumo</a></p>
+<h2 class="comptitle" style="float: left;">SumoSignalAdvisoryReceiver</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Vehicle UDP sink application that acts on <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> messages for an upcoming green phase.</p>
+<p>Extends <a class="externaltype" title="inet.applications.udpapp.UdpSink [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpSink.html">UdpSink</a> and coordinates with <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a> (requiring
+<tt>observeVehicleLanes = true</tt> and <tt>observeTrafficLightTiming = true</tt> on
+<a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>). When <tt>respondToAdvisory</tt> is true and no override timer
+is active, an incoming <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a> triggers a temporary speed request
+at <tt>advisorySpeed</tt> if the advisory is within <tt>maximumAge</tt>, <tt>nextSwitch</tt> is in
+the future, the vehicle's upcoming signal matches <tt>controllerId</tt> with priority
+green (<tt>'G'</tt>), and the remaining stop-line distance can be cleared before
+<tt>nextSwitch</tt> at <tt>advisorySpeed</tt>. Speed control is released back to SUMO after
+<tt>holdTime</tt> or when the node stops or crashes.</p>
+<p><b>See also:</b> <a class="externaltype" title="inet.applications.udpapp.UdpSink [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpSink.html">UdpSink</a>, <a title="inet::SumoSignalAdvisory" href="inet-SumoSignalAdvisory.html">SumoSignalAdvisory</a>, <a title="rodas.applications.sumo.SumoSignalAdvisorySender" href="rodas.applications.sumo.SumoSignalAdvisorySender.html">SumoSignalAdvisorySender</a>, <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a></p>
+<img src="rodas.applications.sumo.SumoSignalAdvisoryReceiver-type.png" width="241" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.sumo.SumoSignalAdvisoryReceiver.html" title="" alt="" coords="0,35,241,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.sumo.SumoSignalAdvisoryReceiver-inheritance.png" width="223" height="114" usemap="#rodas.applications.sumo.SumoSignalAdvisoryReceiver-inheritance"/>
+<map id="rodas.applications.sumo.SumoSignalAdvisoryReceiver-inheritance" name="rodas.applications.sumo.SumoSignalAdvisoryReceiver-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.sumo.SumoSignalAdvisoryReceiver.html" target="_parent" title="Simple Module SumoSignalAdvisoryReceiver" alt="" coords="6,81,218,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpSink.html" target="_parent" title="Simple Module UdpSink [from inet] ↗" alt="" coords="74,6,149,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.applications.udpapp.UdpSink [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.udpapp.UdpSink.html">UdpSink</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Consumes and prints packets received from the <a class="externaltype" title="inet.transportlayer.udp.Udp [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.transportlayer.udp.Udp.html">Udp</a> module.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>startTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Application start time</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stopTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Time of finishing receiving</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>localPort</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>Local port</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>receiveBroadcast</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>If true, makes the socket receive broadcast packets</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>multicastGroup</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>If non-empty, makes the socket receive multicast packets sent to that group</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>multicastSources</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>If non-empty, then the socket receives multicast packets from those sources only</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>mobilityModule</td>
+      <td>string</td>
+      <td>"^.mobility"</td>
+      <td>
+<p>Module path of the local vehicle's <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a> submodule</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>respondToAdvisory</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether qualifying signal advisories trigger a temporary speed override</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>advisorySpeed</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Positive target speed requested when the vehicle can clear the green phase in time</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>maximumAge</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Nonnegative maximum allowed age of an incoming advisory relative to simulation time</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>holdTime</td>
+      <td>double</td>
+      <td></td>
+      <td>
+<p>Positive duration for which <tt>advisorySpeed</tt> is held before releasing speed control to SUMO</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>SumoSignalAdvisoryReceiver</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/sink</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>lifecycleSupport</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>socketIn</td>
+      <td>input</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>socketOut</td>
+      <td>output</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Signals</h3>
+<table class="signalstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="unit">Unit</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetReceived</td>
+      <td>inet::Packet</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>packetReceived</td>
+      <td>packets received</td>
+      <td>packetReceived</td>
+      <td>count, sum(packetBytes), vector(packetBytes)</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>throughput</td>
+      <td>throughput</td>
+      <td>throughput(packetReceived)</td>
+      <td>vector</td>
+      <td>bps</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>endToEndDelay</td>
+      <td>end-to-end delay</td>
+      <td>dataAge(packetReceived)</td>
+      <td>histogram, vector</td>
+      <td>s</td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>rcvdPkSeqNo</td>
+      <td>received packet sequence number</td>
+      <td>appPkSeqNo(packetReceived)</td>
+      <td>vector</td>
+      <td></td>
+      <td>none</td>
+      <td>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Vehicle UDP sink application that acts on ~SumoSignalAdvisory messages for an upcoming green phase.
+//
+// Extends ~UdpSink and coordinates with ~SumoMobility (requiring
+// `observeVehicleLanes = true` and `observeTrafficLightTiming = true` on
+// ~SumoScenarioManager). When `respondToAdvisory` is true and no override timer
+// is active, an incoming ~SumoSignalAdvisory triggers a temporary speed request
+// at `advisorySpeed` if the advisory is within `maximumAge`, `nextSwitch` is in
+// the future, the vehicle's upcoming signal matches `controllerId` with priority
+// green (`'G'`), and the remaining stop-line distance can be cleared before
+// `nextSwitch` at `advisorySpeed`. Speed control is released back to SUMO after
+// `holdTime` or when the node stops or crashes.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~UdpSink, ~SumoSignalAdvisory, ~SumoSignalAdvisorySender, ~SumoMobility
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoSignalAdvisoryReceiver</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">UdpSink</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mobilityModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.mobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path of the local vehicle's ~SumoMobility submodule
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">respondToAdvisory</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Whether qualifying signal advisories trigger a temporary speed override
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">advisorySpeed</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">mps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Positive target speed requested when the vehicle can clear the green phase in time
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">maximumAge</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Nonnegative maximum allowed age of an incoming advisory relative to simulation time
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">holdTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Positive duration for which `advisorySpeed` is held before releasing speed control to SUMO
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SumoSignalAdvisoryReceiver</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-applications-sumo-SumoSignalAdvisoryReceiver.ned.html">src/rodas/applications/sumo/SumoSignalAdvisoryReceiver.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

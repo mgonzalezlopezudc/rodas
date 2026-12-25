@@ -1,0 +1,1209 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>MergeVehicle</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">MergeVehicle</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_examples_automotive_merge">rodas.examples.automotive.merge</a></p>
+<h2 class="comptitle" style="float: left;">MergeVehicle</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="rodas.examples.automotive.merge.MergeVehicle-type.png" width="605" height="399" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.static.StationaryMobility.html" title="mobility : like IMobility
+
+StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
+
+IMobility [from inet] ↗: The module interface for mobility models.
+
+Source:
+mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility;" alt="mobility : like IMobility
+
+StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
+
+IMobility [from inet] ↗: The module interface for mobility models.
+
+Source:
+mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility;" coords="186,287,242,348">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
+[from inet] ↗
+
+Keeps the table of network interfaces.
+
+Source:
+interfaceTable: InterfaceTable;" alt="interfaceTable : InterfaceTable
+[from inet] ↗
+
+Keeps the table of network interfaces.
+
+Source:
+interfaceTable: InterfaceTable;" coords="-16,54,80,115">
+<area shape="rect" href="rodas.networklayer.geonetworking.ItsPosition.html" title="position : ItsPosition
+
+Shares the node's geographic position, kinematics, and ITS time origin.
+
+Source:
+position: ItsPosition {
+    mobilityModule = &quot;^.mobility&quot;;
+    coordinateSystemModule = parent.coordinateSystemModule;
+}" alt="position : ItsPosition
+
+Shares the node's geographic position, kinematics, and ITS time origin.
+
+Source:
+position: ItsPosition {
+    mobilityModule = &quot;^.mobility&quot;;
+    coordinateSystemModule = parent.coordinateSystemModule;
+}" coords="346,284,402,343">
+<area shape="rect" href="rodas.linklayer.ieee80211.ItsG5Interface.html" title="wlan : ItsG5Interface
+
+ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.
+
+Source:
+wlan: ItsG5Interface {
+    interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
+    radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
+    llc.legacyEtherType = parent.legacyGeoNetworking && this.profile == 2 ? 0x8947 : -1;
+    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." alt="wlan : ItsG5Interface
+
+ETSI EN 303 797 V2.1.1 ITS-G5 wireless network interface on a fixed 10 MHz channel.
+
+Source:
+wlan: ItsG5Interface {
+    interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
+    radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
+    llc.legacyEtherType = parent.legacyGeoNetworking && this.profile == 2 ? 0x8947 : -1;
+    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="172,105,216,170">
+<area shape="rect" href="rodas.networklayer.geonetworking.GeoNetworking.html" title="router : GeoNetworking
+
+Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.
+
+Source:
+router: GeoNetworking {
+    positionModule = &quot;^.position&quot;;
+    interfaceModule = &quot;^.wlan&quot;;
+    mobile = !parent.roadsideUnit;
+    stationType = parent.roadsideUnit ? 15 : 5;
+    congestionEnabled = default(parent.globalCongestionEnabled);
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan..." alt="router : GeoNetworking
+
+Unsigned ETSI GeoNetworking network-layer router for a single ITS-G5 interface.
+
+Source:
+router: GeoNetworking {
+    positionModule = &quot;^.position&quot;;
+    interfaceModule = &quot;^.wlan&quot;;
+    mobile = !parent.roadsideUnit;
+    stationType = parent.roadsideUnit ? 15 : 5;
+    congestionEnabled = default(parent.globalCongestionEnabled);
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan..." coords="141,139,184,200">
+<area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="btp : Btp
+
+ETSI Basic Transport Protocol (BTP-A and BTP-B) over one ~GeoNetworking router.
+
+Source:
+btp: Btp {
+    localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
+                (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
+}" alt="btp : Btp
+
+ETSI Basic Transport Protocol (BTP-A and BTP-B) over one ~GeoNetworking router.
+
+Source:
+btp: Btp {
+    localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
+                (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
+}" coords="105,172,145,233">
+<area shape="rect" href="rodas.applications.its.CamService.html" title="cam : CamService
+
+ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).
+
+Source:
+cam: CamService {
+    stationId = parent.stationId;
+    roadsideUnit = parent.roadsideUnit;
+    positionModule = &quot;^.position&quot;;
+    radioModule = &quot;^.wlan.radio&quot;;
+    congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
+}" alt="cam : CamService
+
+ETSI TS 103 900 Release 2 Cooperative Awareness Basic Service (CA basic service).
+
+Source:
+cam: CamService {
+    stationId = parent.stationId;
+    roadsideUnit = parent.roadsideUnit;
+    positionModule = &quot;^.position&quot;;
+    radioModule = &quot;^.wlan.radio&quot;;
+    congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
+}" coords="79,134,119,195">
+<area shape="rect" href="rodas.applications.its.DenmService.html" title="denm : DenmService
+
+ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.
+
+Source:
+denm: DenmService {
+    stationId = parent.stationId;
+    roadsideUnit = parent.roadsideUnit;
+    positionModule = &quot;^.position&quot;;
+}" alt="denm : DenmService
+
+ETSI TS 103 831 Release 2 Decentralized Environmental Notification Basic Service.
+
+Source:
+denm: DenmService {
+    stationId = parent.stationId;
+    roadsideUnit = parent.roadsideUnit;
+    positionModule = &quot;^.position&quot;;
+}" coords="139,202,179,263">
+<area shape="rect" href="rodas.applications.its.MapemService.html" title="mapem : MapemService
+
+ETSI ITS facilities service for publishing and receiving MAPEM lane topologies.
+
+Source:
+mapem: MapemService if mapemEnabled {
+    stationId = parent.stationId;
+}" alt="mapem : MapemService
+
+ETSI ITS facilities service for publishing and receiving MAPEM lane topologies.
+
+Source:
+mapem: MapemService if mapemEnabled {
+    stationId = parent.stationId;
+}" coords="86,216,139,277">
+<area shape="rect" href="rodas.applications.its.SpatemService.html" title="spatem : SpatemService
+
+ETSI ITS facilities service for publishing and receiving SPATEM signal states.
+
+Source:
+spatem: SpatemService if spatemEnabled {
+    stationId = parent.stationId;
+}" alt="spatem : SpatemService
+
+ETSI ITS facilities service for publishing and receiving SPATEM signal states.
+
+Source:
+spatem: SpatemService if spatemEnabled {
+    stationId = parent.stationId;
+}" coords="55,180,106,241">
+<area shape="rect" href="rodas.applications.its.DenmEventSource.html" title="eventSource : DenmEventSource
+
+Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
+
+Source:
+eventSource: DenmEventSource if roadsideUnit {
+    denmModule = &quot;^.denm&quot;;
+}" alt="eventSource : DenmEventSource
+
+Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
+
+Source:
+eventSource: DenmEventSource if roadsideUnit {
+    denmModule = &quot;^.denm&quot;;
+}" coords="519,326,603,387">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder : PcapRecorder
+[from inet] ↗
+
+Records PCAP traces of frames sent/received by other modules within the same host.
+
+Source:
+pcapRecorder: PcapRecorder if captureEnabled {
+    moduleNamePatterns = &quot;wlan&quot;;
+    receivingSignalNames = &quot;&quot;;
+    dumpProtocols = &quot;ieee80211mac&quot;;
+    verbose = false;
+}" alt="pcapRecorder : PcapRecorder
+[from inet] ↗
+
+Records PCAP traces of frames sent/received by other modules within the same host.
+
+Source:
+pcapRecorder: PcapRecorder if captureEnabled {
+    moduleNamePatterns = &quot;wlan&quot;;
+    receivingSignalNames = &quot;&quot;;
+    dumpProtocols = &quot;ieee80211mac&quot;;
+    verbose = false;
+}" coords="237,60,332,121">
+<area shape="rect" href="rodas.applications.its.sumo.CooperativeMergeApp.html" title="advice : CooperativeMergeApp
+
+A yielding vehicle delays its arrival behind a designated merging vehicle using that vehicle's...
+
+Source:
+advice: CooperativeMergeApp;" alt="advice : CooperativeMergeApp
+
+A yielding vehicle delays its arrival behind a designated merging vehicle using that vehicle's...
+
+Source:
+advice: CooperativeMergeApp;" coords="343,176,386,237">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.merge.MergeVehicle-usage.png" width="177" height="190" usemap="#rodas.examples.automotive.merge.MergeVehicle-usage"/>
+<map id="rodas.examples.automotive.merge.MergeVehicle-usage" name="rodas.examples.automotive.merge.MergeVehicle-usage">
+<area shape="rect" id="node1" href="rodas.examples.automotive.merge.MergeVehicle.html" target="_parent" title="Compound Module MergeVehicle" alt="" coords="34,81,143,109"/>
+<area shape="rect" id="node2" href="rodas.applications.its.sumo.CooperativeMergeApp.html" target="_parent" title="Simple Module CooperativeMergeApp" alt="" coords="6,157,172,185"/>
+<area shape="rect" id="node3" href="rodas.examples.automotive.merge.CooperativeMerge.html" target="_parent" title="Network CooperativeMerge" alt="" coords="18,6,159,33"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.examples.automotive.merge.MergeVehicle-inheritance.png" width="132" height="114" usemap="#rodas.examples.automotive.merge.MergeVehicle-inheritance"/>
+<map id="rodas.examples.automotive.merge.MergeVehicle-inheritance" name="rodas.examples.automotive.merge.MergeVehicle-inheritance">
+<area shape="rect" id="node1" href="rodas.examples.automotive.merge.MergeVehicle.html" target="_parent" title="Compound Module MergeVehicle" alt="" coords="12,81,121,109"/>
+<area shape="rect" id="node2" href="rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle.html" target="_parent" title="Compound Module SumoItsVehicle" alt="" coords="6,6,127,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.merge.CooperativeMerge" href="rodas.examples.automotive.merge.CooperativeMerge.html">CooperativeMerge</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle" href="rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle.html">SumoItsVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>stationId</td>
+      <td>int</td>
+      <td>componentId()</td>
+      <td>
+<p>Originating 32-bit ITS station ID; override to assign a fixed on-wire identifier.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>roadsideUnit</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Configures RSU behavior (station type 15, non-mobile GN, and <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a>) when true, or vehicle behavior when false.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>globalCongestionEnabled</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables ETSI TS 103 836-4-2 global CBR exchange between <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a> and <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a>.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>camCongestionFeedbackEnabled</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Feeds <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">ItsG5Dcc</a> effective CBR back to <a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a> to adapt the minimum CAM generation interval.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>mapemEnabled</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Instantiates <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a> and binds BTP port 2003 when true.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>spatemEnabled</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Instantiates <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a> and binds BTP port 2004 when true.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>legacyGeoNetworking</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>When true on profile 2, defaults outgoing GeoNetworking (EtherType <tt>0x8947</tt>) frames to <tt>ITS_G5_NON_NGV_10</tt>.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>captureEnabled</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Instantiates a <a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">PcapRecorder</a> capturing IEEE 802.11 MAC frames on <tt>wlan</tt> when true.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>coordinateSystemModule</td>
+      <td>string</td>
+      <td>"^.^.coordinateSystem"</td>
+      <td>
+<p>Module path to the scene <a class="externaltype" title="inet.common.geometry.common.IGeographicCoordinateSystem [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.IGeographicCoordinateSystem.html">IGeographicCoordinateSystem</a> passed to <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a>.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>osgModel</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional 3D OSG model file path for visualization.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>osgModelColor</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional color tint applied to the 3D OSG model.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>vehicleId</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>sumoManagerModule</td>
+      <td>string</td>
+      <td>"^.^.sumoManager"</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>networkNode</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=automotive/realistic/vehicle</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">position</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">position</a>.epochMilliseconds</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Nonnegative TAI milliseconds elapsed since the ITS epoch (2004-01-01T00:00:00Z) at simulation time <tt>t = 0</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"Address: {address}{ssidStr}\n{modeStr}{stationTypeStr}{qosStr}{associatedStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htMaxAmpduLengthExponent</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Model-backed subset of IEEE Std 802.11-2024 HT capability/operation state; not a full Annex C MIB.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htSecondaryChannelOffset</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>BSS operation policy: 0=20 MHz, 1=40 MHz above, 3=40 MHz below; bounded by the mode set</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htProtectionMode</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>0=none, 1=nonmember, 2=20 MHz, 3=non-HT mixed</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mgmt.IIeee80211Mgmt [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.IIeee80211Mgmt.html">mgmt</a>.macModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the MAC module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">localBusyRatio</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">radioEnvironmentMeasurement</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">dcc</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">dcc</a>.globalBusyRatioModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional module path emitting <tt>globalChannelBusyRatio</tt> (such as <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a>); takes precedence when finite.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconEnabled</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables periodic GeoNetworking Beacon transmissions when true (mutable at runtime).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconInterval</td>
+      <td>double</td>
+      <td>3s</td>
+      <td>
+<p>Base interval between periodic Beacon frames.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconJitter</td>
+      <td>double</td>
+      <td>this.beaconInterval / 4</td>
+      <td>
+<p>Maximum uniform random jitter added to Beacon scheduling.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.locationLifetime</td>
+      <td>double</td>
+      <td>20s</td>
+      <td>
+<p>Validity duration of learned peer entries in the location table.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.congestionEnabled</td>
+      <td>bool</td>
+      <td>parent.globalCongestionEnabled</td>
+      <td>
+<p>Enables ETSI TS 103 836-4-2 SHB congestion reporting and global CBR estimation (mutable at runtime).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxAreaKm2</td>
+      <td>double</td>
+      <td>10</td>
+      <td>
+<p>Maximum permitted GeoBroadcast destination area in square kilometers.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxPacketDataRate</td>
+      <td>double</td>
+      <td>100000Bps</td>
+      <td>
+<p>Maximum smoothed incoming byte rate allowed per sender before rate limiting.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxForwardingBufferBytes</td>
+      <td>int</td>
+      <td>1024kB</td>
+      <td>
+<p>Maximum byte capacity of the GeoBroadcast forwarding buffer.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">btp</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">btp</a>.localPorts</td>
+      <td>object</td>
+      <td>parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
+                (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002])</td>
+      <td>
+<p>Array of distinct 16-bit BTP port numbers (1..65535), one for each <tt>upperLayerIn</tt>/<tt>upperLayerOut</tt> gate pair.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.generationEnabled</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables periodic CAM generation when true; incoming CAM reception remains active either way.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.trafficClass</td>
+      <td>int</td>
+      <td>2</td>
+      <td>
+<p>GeoNetworking traffic class (0..3) assigned to outgoing CAMs.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.positionUpdateInterval</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Zero reads position at each generation check. Vehicles may hold periodic fixes from startup for intervals up to 32766 ms.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.checkInterval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td>
+<p>Periodic kinematic evaluation interval in <tt>(0, 100ms]</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.dccMinimumInterval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td>
+<p>Baseline minimum CAM generation interval in <tt>[100ms, 1s]</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.roadsideInterval</td>
+      <td>double</td>
+      <td>500ms</td>
+      <td>
+<p>Fixed CAM transmission interval in RSU mode (must be &gt;= <tt>500ms</tt>).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.trafficClass</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>GeoNetworking traffic class (0..3) assigned to outgoing DENMs.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">mapem</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">mapem</a>.repeatInterval</td>
+      <td>double</td>
+      <td>1s</td>
+      <td>
+<p>Period between repeated transmissions of the active intersection topology.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">spatem</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.triggerTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Simulation time at which to trigger the event; negative values disable triggering.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.latitude</td>
+      <td>double</td>
+      <td>0deg</td>
+      <td>
+<p>Event WGS-84 latitude in degrees [-90, 90].</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.longitude</td>
+      <td>double</td>
+      <td>0deg</td>
+      <td>
+<p>Event WGS-84 longitude in degrees [-180, 180].</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.radius</td>
+      <td>int</td>
+      <td>35m</td>
+      <td>
+<p>Circular destination area radius in meters when <tt>destinationShape</tt> is <tt>"circle"</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.destinationShape</td>
+      <td>string</td>
+      <td>"circle"</td>
+      <td>
+<p>GeoBroadcast destination area shape: <tt>"circle"</tt>, <tt>"rectangle"</tt>, or <tt>"ellipse"</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.distanceA</td>
+      <td>int</td>
+      <td>40m</td>
+      <td>
+<p>Long half-axis in meters for <tt>"rectangle"</tt> or <tt>"ellipse"</tt> destination areas.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.distanceB</td>
+      <td>int</td>
+      <td>20m</td>
+      <td>
+<p>Short half-axis in meters for <tt>"rectangle"</tt> or <tt>"ellipse"</tt> destination areas.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.azimuth</td>
+      <td>int</td>
+      <td>0deg</td>
+      <td>
+<p>Orientation of the long axis clockwise from geographic north in degrees [0, 359].</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.validity</td>
+      <td>int</td>
+      <td>2s</td>
+      <td>
+<p>DENM event validity duration in seconds (1..86400).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.repetitionInterval</td>
+      <td>double</td>
+      <td>250ms</td>
+      <td>
+<p>Interval between repeated DENM transmissions (0 disables repetition).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.repetitionDuration</td>
+      <td>double</td>
+      <td>1s</td>
+      <td>
+<p>Total duration over which DENM repetitions are sent.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.camModule</td>
+      <td>string</td>
+      <td>"^.cam"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.mobilityModule</td>
+      <td>string</td>
+      <td>"^.mobility"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.managerModule</td>
+      <td>string</td>
+      <td>"^.^.sumoManager"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.cooperate</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Observe only unless explicitly enabled.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.peerStationId</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>Station on the converging approach.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.mergeX</td>
+      <td>double</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.mergeY</td>
+      <td>double</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.targetGap</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Desired separation of front-bumper arrivals.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CooperativeMergeApp" href="rodas.applications.its.sumo.CooperativeMergeApp.html">advice</a>.maxCamAge</td>
+      <td>double</td>
+      <td>500ms</td>
+      <td>
+<p>Expire from generation, independently of receipt.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">MergeVehicle</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoItsVehicle</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=automotive/realistic/vehicle&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; ">sumoManagerModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.^.sumoManager&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">advice</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CooperativeMergeApp</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+
+</span></pre>
+File: <a href="examples-automotive-merge-CooperativeMerge.ned.html">examples/automotive/merge/CooperativeMerge.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+var namespaceinet_1_1automotive =
+[
+    [ "AutomotiveEcu", "classinet_1_1automotive_1_1AutomotiveEcu.html", "classinet_1_1automotive_1_1AutomotiveEcu" ],
+    [ "CanGateway", "classinet_1_1automotive_1_1CanGateway.html", "classinet_1_1automotive_1_1CanGateway" ],
+    [ "GatewayPayloadVerifier", "classinet_1_1automotive_1_1GatewayPayloadVerifier.html", "classinet_1_1automotive_1_1GatewayPayloadVerifier" ],
+    [ "SignalFlexRayReceiver", "classinet_1_1automotive_1_1SignalFlexRayReceiver.html", "classinet_1_1automotive_1_1SignalFlexRayReceiver" ],
+    [ "BrakeControl", "classinet_1_1automotive_1_1BrakeControl.html", "classinet_1_1automotive_1_1BrakeControl" ],
+    [ "BrakeCommandSink", "classinet_1_1automotive_1_1BrakeCommandSink.html", "classinet_1_1automotive_1_1BrakeCommandSink" ],
+    [ "BrakeActuator", "classinet_1_1automotive_1_1BrakeActuator.html", "classinet_1_1automotive_1_1BrakeActuator" ],
+    [ "BrakeCanApp", "classinet_1_1automotive_1_1BrakeCanApp.html", "classinet_1_1automotive_1_1BrakeCanApp" ],
+    [ "BrakeCommand", "structinet_1_1automotive_1_1BrakeCommand.html", "structinet_1_1automotive_1_1BrakeCommand" ],
+    [ "VehicleCommandAdapter", "classinet_1_1automotive_1_1VehicleCommandAdapter.html", "classinet_1_1automotive_1_1VehicleCommandAdapter" ],
+    [ "LinTelemetry", "classinet_1_1automotive_1_1LinTelemetry.html", "classinet_1_1automotive_1_1LinTelemetry" ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#a5651e0ff3a3f84945381fe2b7e54090a", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#aa4fe1149af6c3a0125704155856cc558", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#a410088c73150a849f2d30bae72275723", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#ad5edb7e0375bc155a378183b13eed4f2", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#a1e0ffeda00df5db2c15436d217d5223c", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#a2c409977b8dbc22abba1019bb41f09ad", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#ae5e3e787bac6830bba6652901a144c9a", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#a49d00be7235dd679666a03516e8230fc", null ],
+    [ "Define_Module", "namespaceinet_1_1automotive.html#a4390de5b550c0c0e7aa0d9425023d0f5", null ],
+    [ "formatGatewayPayload", "namespaceinet_1_1automotive.html#a330a17143ff2ffa1b7af008caf768521", null ],
+    [ "getGatewayPayloadProtocol", "namespaceinet_1_1automotive.html#a0de10a171e1d02e0c4c1c27ee2778c75", null ]
+];

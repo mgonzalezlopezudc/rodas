@@ -1,0 +1,307 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>ItsG5RateSelection</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">ItsG5RateSelection</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_linklayer_ieee80211_itsg5">rodas.linklayer.ieee80211.itsg5</a></p>
+<h2 class="comptitle" style="float: left;">ItsG5RateSelection</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Rate selection module for ITS-G5 profile 2 supporting legacy 10 MHz and NGV modes.</p>
+<p>Extends <a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">QosRateSelection</a> by inspecting <a title="inet::ieee80211::ItsG5TransmissionReq" href="inet-ieee80211-ItsG5TransmissionReq.html">ItsG5TransmissionReq</a> tags on outgoing
+data frames (and RTS frames protecting them). Selects the configured legacy
+IEEE 802.11p 10 MHz mode for <tt>ITS_G5_NON_NGV_10</tt> requests, or selects an IEEE
+802.11bd NGV mode matching the base MCS and the requested <tt>midamblePeriodicity</tt>.</p>
+<p><b>See also:</b> <a title="inet::ieee80211::ItsG5TransmissionReq" href="inet-ieee80211-ItsG5TransmissionReq.html">ItsG5TransmissionReq</a>, <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.linklayer.ieee80211.itsg5.ItsG5Mac" href="rodas.linklayer.ieee80211.itsg5.ItsG5Mac.html">ItsG5Mac</a>, <a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">QosRateSelection</a></p>
+<img src="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection-type.png" width="172" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html" title="" alt="" coords="0,35,172,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection-inheritance.png" width="156" height="114" usemap="#rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection-inheritance"/>
+<map id="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection-inheritance" name="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection-inheritance">
+<area shape="rect" id="node1" href="rodas.linklayer.ieee80211.itsg5.ItsG5RateSelection.html" target="_parent" title="Simple Module ItsG5RateSelection" alt="" coords="6,81,151,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html" target="_parent" title="Simple Module QosRateSelection [from inet] ↗" alt="" coords="10,6,146,33"/>
+</map>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ieee80211.mac.rateselection.QosRateSelection [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mac.rateselection.QosRateSelection.html">QosRateSelection</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Implements rate selection for IEEE 802.11 QoS frames.
+Selects appropriate transmission rates for different frame types (data, management,
+control, response) based on configured parameters and dynamic conditions. Supports
+different bitrates for multicast frames, response frames (ACK, CTS, BlockAck), and
+can use a rate control module for dynamic rate adaptation.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>rateControlModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>mibModule</td>
+      <td>string</td>
+      <td>"^.^.^.mib"</td>
+      <td>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>multicastFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>responseAckFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>responseBlockAckFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>responseCtsFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dataFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+<p>Bitrate of data frames. With -1bps (the default), a unicast data frame is sent at the
+rate that the rate control module selects; without a rate control module it is sent
+at the fastest mandatory rate of the mode set: in IEEE 802.11g that is 24 Mbps, not the
+54 Mbps maximum. With -1bps, a group-addressed data frame is sent at the fastest
+mandatory rate.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dataFrameBandwidth</td>
+      <td>double</td>
+      <td>nan Hz</td>
+      <td>
+<p>Unspecified by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dataFrameNumSpatialStreams</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Unspecified by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>dataFrameBitratePerReceiver</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Per-receiver unicast data-frame rate. Keys are peer interface module paths (e.g.
+"host1.wlan[0]"), resolved to MAC addresses at run time; values are bitrates (bps).
+A unicast data frame whose receiver matches a key is transmitted at that rate;
+unmatched receivers fall back to dataFrameBitrate / the rate-control module. The
+bandwidth and spatial-stream count are taken from dataFrameBandwidth /
+dataFrameNumSpatialStreams. Empty by default (capability inert).</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>mgmtFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td>
+<p>Bitrate of management frames. With -1bps (the default), the rate is selected by the same
+rules as for a data frame with dataFrameBitrate = -1bps and no dataFrameBitratePerReceiver
+entry; neither of these two parameters applies to management frames.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>controlFrameBitrate</td>
+      <td>double</td>
+      <td>-1bps</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>legacyDataBitrate</td>
+      <td>double</td>
+      <td>6Mbps</td>
+      <td>
+<p>IEEE 802.11p 10 MHz OFDM bitrate used for <tt>ITS_G5_NON_NGV_10</tt> transmissions.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>ItsG5RateSelection</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/cogwheel</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Rate selection module for ITS-G5 profile 2 supporting legacy 10 MHz and NGV modes.
+//
+// Extends ~QosRateSelection by inspecting ~ItsG5TransmissionReq tags on outgoing
+// data frames (and RTS frames protecting them). Selects the configured legacy
+// IEEE 802.11p 10 MHz mode for `ITS_G5_NON_NGV_10` requests, or selects an IEEE
+// 802.11bd NGV mode matching the base MCS and the requested `midamblePeriodicity`.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~ItsG5TransmissionReq, ~ItsG5Interface, ~ItsG5Mac, ~QosRateSelection
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ItsG5RateSelection</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">QosRateSelection</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">legacyDataBitrate</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">bps</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">6</span><span style="color: #1a1a1a; ">Mbps</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// IEEE 802.11p 10 MHz OFDM bitrate used for `ITS_G5_NON_NGV_10` transmissions.
+</span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">ItsG5RateSelection</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-linklayer-ieee80211-itsg5-ItsG5RateSelection.ned.html">src/rodas/linklayer/ieee80211/itsg5/ItsG5RateSelection.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

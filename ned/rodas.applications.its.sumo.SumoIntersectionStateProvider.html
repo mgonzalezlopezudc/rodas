@@ -1,0 +1,278 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SumoIntersectionStateProvider</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SumoIntersectionStateProvider</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_applications_its_sumo">rodas.applications.its.sumo</a></p>
+<h2 class="comptitle" style="float: left;">SumoIntersectionStateProvider</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publications.</p>
+<p>Parses an XML intersection topology description at initialization and listens
+to <tt>stepCompleted</tt> on <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>. On the first SUMO step, publishes
+the static lane topology via <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a>; on every step, translates the
+SUMO traffic light state and next switch timing into fixed-time SPATEM
+movement phases and publishes them via <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a>.</p>
+<p><b>See also:</b> <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a>, <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a>, <a title="rodas.applications.its.sumo.IntersectionObservationApp" href="rodas.applications.its.sumo.IntersectionObservationApp.html">IntersectionObservationApp</a>, <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a>, <a class="externaltype" title="inet.common.geometry.common.IGeographicCoordinateSystem [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.IGeographicCoordinateSystem.html">IGeographicCoordinateSystem</a></p>
+<img src="rodas.applications.its.sumo.SumoIntersectionStateProvider-type.png" width="258" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" title="" alt="" coords="0,35,258,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.applications.its.sumo.SumoIntersectionStateProvider-inheritance.png" width="234" height="114" usemap="#rodas.applications.its.sumo.SumoIntersectionStateProvider-inheritance"/>
+<map id="rodas.applications.its.sumo.SumoIntersectionStateProvider-inheritance" name="rodas.applications.its.sumo.SumoIntersectionStateProvider-inheritance">
+<area shape="rect" id="node1" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" target="_parent" title="Simple Module SumoIntersectionStateProvider" alt="" coords="6,81,229,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html" target="_parent" title="Simple Module SimpleModule [from inet] ↗" alt="" coords="60,6,174,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.highway.ItsG5Highway" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html">ItsG5Highway</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>3D OSG + SUMO European motorway interchange showcasing ETSI ITS-G5 V2X,
+multi-hop rectangular GeoBroadcast DENMs, closed-loop SUMO speed adaptation,
+MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection.html">ItsG5Intersection</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.SimpleModule [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.SimpleModule.html">SimpleModule</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Base module for all INET simple modules.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>managerModule</td>
+      <td>string</td>
+      <td>"^.sumoManager"</td>
+      <td>
+<p>Module path to <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a> emitting <tt>stepCompleted</tt> and traffic-light snapshots.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>mapemModule</td>
+      <td>string</td>
+      <td>"^.roadside.mapem"</td>
+      <td>
+<p>Module path to the RSU <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a> publishing the static intersection topology.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>spatemModule</td>
+      <td>string</td>
+      <td>"^.roadside.spatem"</td>
+      <td>
+<p>Module path to the RSU <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a> publishing per-step signal phase updates.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>coordinateSystemModule</td>
+      <td>string</td>
+      <td>"^.coordinateSystem"</td>
+      <td>
+<p>Module path to <a class="externaltype" title="inet.common.geometry.common.IGeographicCoordinateSystem [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.IGeographicCoordinateSystem.html">IGeographicCoordinateSystem</a> converting scene <tt>(x, y)</tt> to WGS-84.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>utcOriginMilliseconds</td>
+      <td>int</td>
+      <td></td>
+      <td>
+<p>UTC timestamp in milliseconds since the start of the year corresponding to simulation time <tt>t = 0</tt>.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>intersection</td>
+      <td>xml</td>
+      <td></td>
+      <td>
+<p>XML intersection definition (<tt>light</tt>, <tt>id</tt>, optional <tt>region</tt>, <tt>revision</tt>, <tt>x</tt>, <tt>y</tt>, <tt>&lt;lane&gt;</tt>, <tt>&lt;node&gt;</tt>, <tt>&lt;connection&gt;</tt>).</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>SumoIntersectionStateProvider</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publications.
+//
+// Parses an XML intersection topology description at initialization and listens
+// to `stepCompleted` on ~SumoScenarioManager. On the first SUMO step, publishes
+// the static lane topology via ~MapemService; on every step, translates the
+// SUMO traffic light state and next switch timing into fixed-time SPATEM
+// movement phases and publishes them via ~SpatemService.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~MapemService, ~SpatemService, ~IntersectionObservationApp, ~SumoScenarioManager, ~IGeographicCoordinateSystem
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoIntersectionStateProvider</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SimpleModule</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">managerModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.sumoManager&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to ~SumoScenarioManager emitting `stepCompleted` and traffic-light snapshots.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mapemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.roadside.mapem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the RSU ~MapemService publishing the static intersection topology.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.roadside.spatem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the RSU ~SpatemService publishing per-step signal phase updates.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">coordinateSystemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.coordinateSystem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to ~IGeographicCoordinateSystem converting scene `(x, y)` to WGS-84.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">utcOriginMilliseconds</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// UTC timestamp in milliseconds since the start of the year corresponding to simulation time `t = 0`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">intersection</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// XML intersection definition (`light`, `id`, optional `region`, `revision`, `x`, `y`, `&lt;lane&gt;`, `&lt;node&gt;`, `&lt;connection&gt;`).
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SumoIntersectionStateProvider</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-applications-its-sumo-SumoIntersectionStateProvider.ned.html">src/rodas/applications/its/sumo/SumoIntersectionStateProvider.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

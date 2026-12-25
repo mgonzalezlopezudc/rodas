@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<tagfile>
+  <compound kind="class">
+    <name>BtpAHeader</name>
+    <filename>inet-BtpAHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>BtpBHeader</name>
+    <filename>inet-BtpBHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>BtpHeader</name>
+    <filename>inet-BtpHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>BtpInd</name>
+    <filename>inet-BtpInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>BtpPortTag</name>
+    <filename>inet-BtpPortTag.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>BtpReq</name>
+    <filename>inet-BtpReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CamPacket</name>
+    <filename>inet-its-CamPacket.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CamTransmissionTag</name>
+    <filename>inet-CamTransmissionTag.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanErrorInd</name>
+    <filename>inet-can-CanErrorInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanErrorState</name>
+    <filename>inet-can-CanErrorState.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanErrorType</name>
+    <filename>inet-can-CanErrorType.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanFrameFormat</name>
+    <filename>inet-can-CanFrameFormat.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanFrameHeader</name>
+    <filename>inet-can-CanFrameHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanInd</name>
+    <filename>inet-can-CanInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanReq</name>
+    <filename>inet-can-CanReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanSignal</name>
+    <filename>inet-physicallayer-CanSignal.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanSignalType</name>
+    <filename>inet-physicallayer-CanSignalType.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>CanTag</name>
+    <filename>inet-can-CanTag.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>DenmActionId</name>
+    <filename>inet-its-DenmActionId.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>DenmPacket</name>
+    <filename>inet-its-DenmPacket.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayCommandReq</name>
+    <filename>inet-flexray-FlexRayCommandReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayHeader</name>
+    <filename>inet-flexray-FlexRayHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayHostCommand</name>
+    <filename>inet-flexray-FlexRayHostCommand.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayHostStatus</name>
+    <filename>inet-flexray-FlexRayHostStatus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayInd</name>
+    <filename>inet-flexray-FlexRayInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayReq</name>
+    <filename>inet-flexray-FlexRayReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayStatusInd</name>
+    <filename>inet-flexray-FlexRayStatusInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayTrailer</name>
+    <filename>inet-flexray-FlexRayTrailer.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>FlexRayWakeupStatus</name>
+    <filename>inet-flexray-FlexRayWakeupStatus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingArea</name>
+    <filename>inet-GeoNetworkingArea.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingAreaShape</name>
+    <filename>inet-GeoNetworkingAreaShape.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingBasicHeader</name>
+    <filename>inet-GeoNetworkingBasicHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingBeaconHeader</name>
+    <filename>inet-GeoNetworkingBeaconHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingCommonHeader</name>
+    <filename>inet-GeoNetworkingCommonHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingGbcHeader</name>
+    <filename>inet-GeoNetworkingGbcHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingHeaderType</name>
+    <filename>inet-GeoNetworkingHeaderType.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingInd</name>
+    <filename>inet-GeoNetworkingInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingLongPositionVector</name>
+    <filename>inet-GeoNetworkingLongPositionVector.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingNextHeader</name>
+    <filename>inet-GeoNetworkingNextHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingReq</name>
+    <filename>inet-GeoNetworkingReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>GeoNetworkingShbHeader</name>
+    <filename>inet-GeoNetworkingShbHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>Ieee80211NgvPhyHeader</name>
+    <filename>inet-physicallayer-Ieee80211NgvPhyHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IntersectionLane</name>
+    <filename>inet-its-IntersectionLane.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IntersectionReference</name>
+    <filename>inet-its-IntersectionReference.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpErrorInd</name>
+    <filename>inet-isotp-IsoTpErrorInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpFlowStatus</name>
+    <filename>inet-isotp-IsoTpFlowStatus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpHeader</name>
+    <filename>inet-isotp-IsoTpHeader.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpInd</name>
+    <filename>inet-isotp-IsoTpInd.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpPciType</name>
+    <filename>inet-isotp-IsoTpPciType.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpReq</name>
+    <filename>inet-isotp-IsoTpReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpResult</name>
+    <filename>inet-isotp-IsoTpResult.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>IsoTpTag</name>
+    <filename>inet-isotp-IsoTpTag.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ItsG5PpduFormat</name>
+    <filename>inet-ieee80211-ItsG5PpduFormat.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ItsG5RepetitionTag</name>
+    <filename>inet-ieee80211-ItsG5RepetitionTag.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ItsG5TransmissionReq</name>
+    <filename>inet-ieee80211-ItsG5TransmissionReq.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>LaneConnection</name>
+    <filename>inet-its-LaneConnection.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>LaneNodeOffset</name>
+    <filename>inet-its-LaneNodeOffset.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>MapemPacket</name>
+    <filename>inet-its-MapemPacket.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>ReferencePosition</name>
+    <filename>inet-its-ReferencePosition.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>RelativePosition</name>
+    <filename>inet-its-RelativePosition.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>SignalMovement</name>
+    <filename>inet-its-SignalMovement.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>SpatemPacket</name>
+    <filename>inet-its-SpatemPacket.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>SumoSignalAdvisory</name>
+    <filename>inet-SumoSignalAdvisory.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>TransmissionDeadlineReq</name>
+    <filename>inet-TransmissionDeadlineReq.html</filename>
+  </compound>
+</tagfile>

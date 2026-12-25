@@ -1,0 +1,646 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="material-icons.css">
+<link rel="stylesheet" href="material.blue-light_blue.min.css">
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<title>SumoDynamicVehicles</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer mdl-layout--fixed-header">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">SumoDynamicVehicles</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_showcases_mobility_sumo_dynamic">rodas.showcases.mobility.sumo.dynamic</a></p>
+<h2 class="comptitle" style="float: left;">SumoDynamicVehicles</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #2196f340;">
+    <span class="mdl-chip__text">network</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles-type.png" width="800" height="188" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" title="radioMedium : Ieee80211ScalarRadioMedium
+[from inet] ↗
+
+This radio medium model uses scalar transmission power in the analog representation.
+
+Source:
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=100,35&quot;);
+}" alt="radioMedium : Ieee80211ScalarRadioMedium
+[from inet] ↗
+
+This radio medium model uses scalar transmission power in the analog representation.
+
+Source:
+radioMedium: Ieee80211ScalarRadioMedium {
+    @display(&quot;p=100,35&quot;);
+}" coords="31,50,124,108">
+<area shape="rect" href="rodas.mobility.sumo.SumoScenarioManager.html" title="sumoManager : SumoScenarioManager
+
+Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+
+Source:
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=235,35&quot;);
+}" alt="sumoManager : SumoScenarioManager
+
+Coordinates lock-step co-simulation between OMNeT++ and a SUMO traffic simulation.
+
+Source:
+sumoManager: SumoScenarioManager {
+    @display(&quot;p=235,35&quot;);
+}" coords="128,46,228,111">
+<area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
+
+Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+
+Source:
+nodeManager: SumoNodeManager {
+    hostType = default(&quot;rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost&quot;);
+    @display(&quot;p=365,35&quot;);
+}" alt="nodeManager : SumoNodeManager
+
+Dynamically creates and deletes OMNeT++ host modules for selected SUMO vehicles and pedestrians.
+
+Source:
+nodeManager: SumoNodeManager {
+    hostType = default(&quot;rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost&quot;);
+    @display(&quot;p=365,35&quot;);
+}" coords="228,46,324,111">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : SceneCanvasVisualizer
+[from inet] ↗
+
+Visualizes the scene on a 2D canvas.
+
+Source:
+sceneVisualizer: SceneCanvasVisualizer {
+    @display(&quot;p=500,35&quot;);
+}" alt="sceneVisualizer : SceneCanvasVisualizer
+[from inet] ↗
+
+Visualizes the scene on a 2D canvas.
+
+Source:
+sceneVisualizer: SceneCanvasVisualizer {
+    @display(&quot;p=500,35&quot;);
+}" coords="325,46,430,111">
+<area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
+
+Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
+
+Source:
+roadVisualizer: SumoRoadNetworkCanvasVisualizer {
+    @display(&quot;p=635,35&quot;);
+}" alt="roadVisualizer : SumoRoadNetworkCanvasVisualizer
+
+Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
+
+Source:
+roadVisualizer: SumoRoadNetworkCanvasVisualizer {
+    @display(&quot;p=635,35&quot;);
+}" coords="430,46,528,111">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles-usage.png" width="1077" height="114" usemap="#rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles-usage"/>
+<map id="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles-usage" name="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles-usage">
+<area shape="rect" id="node1" href="rodas.showcases.mobility.sumo.dynamic.SumoDynamicVehicles.html" target="_parent" title="Network SumoDynamicVehicles" alt="" coords="441,6,612,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="6,81,178,109"/>
+<area shape="rect" id="node3" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="202,81,373,109"/>
+<area shape="rect" id="node4" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="397,81,656,109"/>
+<area shape="rect" id="node5" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="680,81,829,109"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="853,81,1072,109"/>
+</map>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>isNetwork</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>bgb=1060,190</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html">radioMedium</a>.<a class="externaltype" title="inet.physicallayer.wireless.common.contract.packetlevel.INeighborCache [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.common.contract.packetlevel.INeighborCache.html">neighborCache</a>.refillPeriod</td>
+      <td>double</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.backend</td>
+      <td>string</td>
+      <td>"traci"</td>
+      <td>
+<p>SUMO session backend: "traci" launches SUMO over TraCI, "embedded" uses the SumoEmbedded feature</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.sumoExecutable</td>
+      <td>string</td>
+      <td>"sumo"</td>
+      <td>
+<p>Headless SUMO executable path or name for the TraCI backend (resolved via PATH if no directory is given)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.sumoConfiguration</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Path to the SUMO .sumocfg file, resolved relative to the simulation working directory</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.sumoSeed</td>
+      <td>int</td>
+      <td>42</td>
+      <td>
+<p>Random seed passed to SUMO</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.traciPort</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>TCP port for the TraCI connection; 0 selects an available ephemeral port automatically</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.trafficLightIds</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated SUMO traffic light controller IDs sampled at each step</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.observeVehicleLanes</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Enables sampling of each vehicle's current edge, lane, lane position, and next controlled signal</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.observePedestrians</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Enables sampling of active pedestrian poses and person departure/arrival events</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.observeTrafficLightTiming</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Enables sampling of the active program, phase index, and next switch time for controllers in trafficLightIds</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.laneAreaDetectorIds</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated SUMO E2 lane-area detector IDs whose vehicle and halting counts are sampled at each step</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.sumoManagerModule</td>
+      <td>string</td>
+      <td>"^.sumoManager"</td>
+      <td>
+<p>Module path of the coordinating <a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">SumoScenarioManager</a></p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.hostType</td>
+      <td>string</td>
+      <td>"rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost"</td>
+      <td>
+<p>Fully qualified NED type for vehicles with <tt>vehicleId</tt>, <tt>sumoManagerModule</tt>, and a <a title="rodas.mobility.sumo.SumoMobility" href="rodas.mobility.sumo.SumoMobility.html">SumoMobility</a> submodule named <tt>mobility</tt> (empty disables vehicle hosts)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.pedestrianHostType</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Fully qualified NED type for pedestrians with <tt>personId</tt>, <tt>sumoManagerModule</tt>, and a <a title="rodas.mobility.sumo.SumoPedestrianMobility" href="rodas.mobility.sumo.SumoPedestrianMobility.html">SumoPedestrianMobility</a> submodule named <tt>mobility</tt> (empty disables pedestrian hosts)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.pedestrianIds</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated allowlist of SUMO person IDs; empty accepts all observed pedestrians</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.vehicleIds</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated allowlist of SUMO vehicle IDs; empty accepts all vehicle IDs</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.vehicleTypeIds</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Space-separated allowlist of initial SUMO vehicle type IDs; empty accepts all types</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.equipmentRate</td>
+      <td>double</td>
+      <td>1</td>
+      <td>
+<p>Per-vehicle selection probability in [0, 1] applied after <tt>vehicleIds</tt> and <tt>vehicleTypeIds</tt> filtering</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.node.sumo.SumoNodeManager" href="rodas.node.sumo.SumoNodeManager.html">nodeManager</a>.equipmentSeed</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Unsigned 32-bit seed combined with each vehicle ID for deterministic <tt>equipmentRate</tt> sampling</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.physicalEnvironmentModule</td>
+      <td>string</td>
+      <td>"physicalEnvironment"</td>
+      <td>
+<p>The physical environment module, refers to a top-level submodule by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.networkNodeVisualizerModule</td>
+      <td>string</td>
+      <td>"^.networkNodeVisualizer"</td>
+      <td>
+<p>The network node visualizer, refers to a sibling submodule by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.axisLength</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Length of x, y, and z axes, no axis by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.animationSpeed</td>
+      <td>double</td>
+      <td>0</td>
+      <td>
+<p>Always active animation speed independent of any visualization, the value must be in the range (0, +inf)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.sceneMinX</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Lower bound of x coordinates in the scene</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.sceneMinY</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Lower bound of y coordinates in the scene</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.sceneMinZ</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Lower bound of z coordinates in the scene</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.sceneMaxX</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Upper bound of x coordinates in the scene</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.sceneMaxY</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Upper bound of y coordinates in the scene</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.sceneMaxZ</td>
+      <td>double</td>
+      <td>nan m</td>
+      <td>
+<p>Upper bound of z coordinates in the scene</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.zIndex</td>
+      <td>double</td>
+      <td>0</td>
+      <td>
+<p>Determines the drawing order of figures relative to other visualizers</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.viewAngle</td>
+      <td>string</td>
+      <td>"x right y down z out"</td>
+      <td>
+<p>View angle is either</p>
+  <ul><li>a valid combination of the words: x, y, z, left/right, up/down, in/out or</li>
+  <li>one of isometric, isometricN (where 0 &lt;= N &lt; 48)</li>
+  <li>3 rotation angles and leftHanded/rightHanded</li></ul>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.viewScale</td>
+      <td>string</td>
+      <td>"1 1"</td>
+      <td>
+<p>The 2D scale is applied after the view projection</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.viewTranslation</td>
+      <td>string</td>
+      <td>"0 0"</td>
+      <td>
+<p>The 2D translation is applied after the view projection</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.visualizer.canvas.scene.SceneCanvasVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html">sceneVisualizer</a>.descriptionFigure</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>If not empty, it should be the name of a text figure; it will display the active configuration's description</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.displayRoadNetwork</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enables rendering of the SUMO road network on the 2D canvas</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.displayRoadSurfaces</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Draws width-aware asphalt roads, sidewalks, walking areas, crossings, and lane dividers instead of centerlines</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.roadNetwork</td>
+      <td>xml</td>
+      <td></td>
+      <td>
+<p>Root <tt>&lt;net&gt;</tt> XML element of the SUMO <tt>.net.xml</tt> document shared with the traffic simulation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html">roadVisualizer</a>.zIndex</td>
+      <td>double</td>
+      <td>-10</td>
+      <td>
+<p>Canvas figure Z-index controlling draw order relative to other layers</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">network</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoDynamicVehicles</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=1060,190&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">radioMedium</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Ieee80211ScalarRadioMedium</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,35&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">sumoManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoScenarioManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=235,35&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">nodeManager</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoNodeManager</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">hostType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=365,35&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">sceneVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SceneCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=500,35&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">roadVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SumoRoadNetworkCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,35&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+}
+</span></pre>
+File: <a href="showcases-mobility-sumo-dynamic-SumoDynamicVehicles.ned.html">showcases/mobility/sumo/dynamic/SumoDynamicVehicles.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>
