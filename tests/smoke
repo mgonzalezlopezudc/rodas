@@ -16,29 +16,54 @@ if (( $# )); then
         echo "Usage: tests/smoke [--jobs N]" >&2
         exit 2
     fi
-    jobs=$2
+    # More workers than scenarios have no effect. Bound long decimal
+    # arguments before Bash converts them to machine integers.
+    if (( ${#2} > 2 )); then jobs=12; else jobs=$2; fi
 fi
 
-# Each configuration has its own results and log. Drain outstanding workers
-# before removing their directory, including when a simulation fails.
+ngv=0
+if [[ -f "$INET_ROOT/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h" ]]; then ngv=1; fi
+scenario() {
+    if [[ $2 == Profile2 && $ngv == 0 ]]; then
+        if run "$@" >"$output/profile2-error.log" 2>&1 ||
+                ! grep -q 'ITS-G5 profile 2 requires NGV PHY support' "$output/profile2-error.log"; then
+            cat "$output/profile2-error.log" >&2
+            return 1
+        fi
+    else
+        run "$@"
+    fi
+}
+
+# Refill the first free slot. Keep logs in submission order and drain every
+# running scenario before removing its directory, even on failure.
 pids=()
 logs=()
 failed=0
 collect() {
-    wait "${pids[0]}" || failed=1
-    cat "${logs[0]}"
-    pids=("${pids[@]:1}")
-    logs=("${logs[@]:1}")
+    local finished status=0
+    if (( BASH_VERSINFO[0] > 5 || BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] >= 1 )); then
+        wait -n -p finished || status=$?
+    fi
+    # Older Bash lacks -p. Even with -p, already finished children can
+    # leave wait -n with no job to report. Reap one by PID in either case.
+    if [[ -z ${finished:-} ]]; then
+        for finished in "${!pids[@]}"; do break; done
+        status=0
+        wait "$finished" || status=$?
+    fi
+    if (( status )); then failed=1; fi
+    unset 'pids[finished]'
 }
 queue() {
     if (( jobs == 1 )); then
-        run "$@"
+        scenario "$@"
         return
     fi
     if (( ${#pids[@]} >= jobs )); then collect; fi
     if (( failed )); then return; fi
-    run "$@" >"$output/$2.log" 2>&1 &
-    pids+=("$!")
+    scenario "$@" >"$output/$2.log" 2>&1 &
+    pids[$!]=1
     logs+=("$output/$2.log")
 }
 queue examples/can ClassicalCanArbitration
@@ -53,7 +78,9 @@ queue showcases/mobility/sumo/basic General
 queue showcases/wireless/itsg5 CamStationary
 queue examples/automotive/connected Direct
 
+if (( jobs > 1 )); then queue showcases/wireless/itsg5 Profile2; fi
 while (( ${#pids[@]} )); do collect; done
+if (( ${#logs[@]} )); then cat "${logs[@]}"; fi
 if (( failed )); then exit 1; fi
 
 # A run can reach its time limit even when no frames arrive.
@@ -79,12 +106,8 @@ expect_scalar CamStationary ItsG5Road.vehicle.cam camGenerated:count 3
 expect_scalar CamStationary ItsG5Road.receiver.cam camReceived:count 3
 expect_scalar Direct ConnectedVehicle.rear.denm denmReceived:count 1
 
-if [[ -f "$INET_ROOT/src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h" ]]; then
-    run showcases/wireless/itsg5 Profile2
+if (( jobs == 1 )); then scenario showcases/wireless/itsg5 Profile2; fi
+if (( ngv )); then
     expect_scalar Profile2 ItsG5Road.receiver.denm denmReceived:count 1
-elif run showcases/wireless/itsg5 Profile2 >"$output/profile2.log" 2>&1 ||
-        ! grep -q 'ITS-G5 profile 2 requires NGV PHY support' "$output/profile2.log"; then
-    cat "$output/profile2.log" >&2
-    exit 1
 fi
 echo "RODAS simulation checks passed"

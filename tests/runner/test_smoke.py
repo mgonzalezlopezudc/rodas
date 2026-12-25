@@ -33,12 +33,23 @@ rodas() {
     fi
     mkdir -p "$dir"
     if [[ $config == "$FAIL" ]]; then echo "failed $config"; return 1; fi
-    if [[ $config == ClassicalCanArbitration && $SYNC == yes ]]; then
-        for attempt in {1..100}; do
-            if [[ -d "$output/IsoTpClassicalCan" ]]; then break; fi
-            sleep 0.02
-        done
-        [[ -d "$output/IsoTpClassicalCan" ]] || return 1
+    if [[ $SYNC == yes ]]; then
+        # The first and third scenarios must both start before either
+        # returns. Older Bash can only wait for the first two to overlap.
+        local peer=PassiveBus
+        if (( BASH_VERSINFO[0] < 5 || BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1 )); then
+            peer=IsoTpClassicalCan
+        fi
+        if [[ $config == ClassicalCanArbitration || $config == "$peer" ]]; then
+            if [[ $config == "$peer" ]]; then peer=ClassicalCanArbitration; fi
+            touch "$dir/ready"
+            for attempt in {1..100}; do
+                if [[ -f "$output/$peer/ready" ]]; then break; fi
+                sleep 0.02
+            done
+            [[ -f "$output/$peer/ready" ]] || { echo "$config timed out waiting for $peer" >&2; return 1; }
+            touch "$root/$config.synced"
+        fi
     fi
     if [[ $config == "$MISSING" ]]; then return 0; fi
     cp "$root/scalars" "$dir/$config-#0.sca"
@@ -53,8 +64,13 @@ rodas() {
         serial = self.invoke()
         parallel = self.invoke("--jobs", "2", sync="yes")
         self.assertEqual(serial.returncode, 0, serial.stderr)
-        self.assertEqual(parallel.returncode, 0, parallel.stderr)
+        self.assertEqual(parallel.returncode, 0, parallel.stdout + parallel.stderr)
         self.assertEqual(serial.stdout, parallel.stdout)
+        self.assertEqual(len(list(self.root.glob("*.synced"))), 2)
+
+    def test_large_worker_limit(self):
+        result = self.invoke("--jobs", str(2**64))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_failure_and_missing_results(self):
         failed = self.invoke("--jobs", "4", fail="PassiveBus")

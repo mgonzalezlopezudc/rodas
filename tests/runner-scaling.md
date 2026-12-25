@@ -1,12 +1,12 @@
 # Scaling RODAS verification
 
-**Run smoke checks with four workers and suppress verbose packet traces in two CAN fixtures.** Keep one runner per mode and isolated fixture probes. Extended CI now [builds the common tester once](compiler-performance.md). The smoke checks took roughly half as long in paired measurements. The full workflow also includes setup, compilation, native fixtures and reporting.
+**Use four smoke workers when the runner is dedicated to smoke.** Stock CI now [shares those workers with the focused fixtures](ci-turnaround.md#scheduling-smoke-and-native-checks). Keep one runner per mode and isolated fixture probes. Extended CI now [builds the common tester once](compiler-performance.md). The smoke checks took roughly half as long in paired measurements. The full workflow also includes setup, compilation, native fixtures and reporting.
 
 ## Study design
 
 The [baseline](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51589663447) uses the 197 fixtures from `e63e559` with OMNeT++ 6.5.0 and extended INET in debug and release. Keep all smoke scalars, the profile 2 behavior and native verdict checks. Discard a timing if the command fails or a selection differs.
 
-* On each of three hosts per mode, rotate one, two and four smoke workers. Compare paired elapsed times and choose a common setting only if the median saving reaches 15% in both modes. Profile 2 stays separate for its stock diagnostic.
+* On each of three hosts per mode, rotate one, two and four smoke workers. Compare paired elapsed times and choose a common setting only if the median saving reaches 15% in both modes. This study ran profile 2 separately for its stock diagnostic.
 * Split native tests across two or three runners by previous durations. Assign the next longest fixture to the lightest group and use the median for a new fixture. Keep four workers per runner. Reconstruct the critical path and total runner seconds including setup for each runner. Require at least 20% shorter elapsed time in both modes for at most 50% more runner time. Compare against the actual single-runner control.
 * Compare three pairs of four-worker runs of the fixtures that use RodasProtocolTester, alternating which approach runs first. Charge shared-library preparation to the shared variant. Keep separate simulator processes and fixture-specific probes. Require at least 10% median savings in both modes for additional library management.
 
@@ -20,7 +20,7 @@ The [runner experiment](https://github.com/mgonzalezlopezudc/rodas/actions/runs/
 
 ## Smoke results
 
-Use four workers for the first eleven configurations. Each simulator writes into its own result directory. The script collects logs in declaration order and waits for active runs on failure. The separate profile 2 check still requires delivery on extended INET and a specific diagnostic on stock INET. The default local command remains serial.
+These measurements used up to four workers for the first eleven configurations, followed by profile 2. Current parallel runs queue all twelve scenarios. Each simulator writes to its own directory. The script prints logs in declaration order and waits for active runs on failure. Profile 2 still requires delivery on extended INET and a failed run with a specific diagnostic on stock INET. The default local command remains serial.
 
 | Extended INET host | Serial s | Two workers s | Four workers s |
 | --- | ---: | ---: | ---: |

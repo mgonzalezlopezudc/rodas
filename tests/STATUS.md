@@ -212,7 +212,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [smoke](smoke) | gpt-6.1-terra | Regression | 0 | 1 | 0 | Eleven configurations produce the expected delivery, scheduling and loss counters |
+| [smoke](smoke) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Eleven configurations produce the expected delivery, scheduling and loss counters |
 
 ### `tests/misc/featurestate`
 
@@ -470,7 +470,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [test_performance.py](runner/test_performance.py) | gpt-6.1-terra | Regression | 0 | 6 | 0 | Gate replay and per-mode timing comparisons and suppress new timing files on failure |
 | [test_quality.py](runner/test_quality.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Test classification catches missing files, incomplete records and stale reports |
 | [test_setenv.py](runner/test_setenv.py) | Baseline | Regression | 0 | 1 | 0 | Build environment selection and validation |
-| [test_smoke.py](runner/test_smoke.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Parallel smoke output matches serial output and signals sampled failures |
+| [test_smoke.py](runner/test_smoke.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Parallel smoke preserves stdout while two scenarios overlap and signals sampled failures |
 
 ### `tests/unit`
 

@@ -280,8 +280,13 @@ jobs:
           export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
           source ./setenv
           python3 -m unittest discover -s tests/misc/featurestate
-          python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke --jobs 4 2>&1 | tee "$RUNNER_TEMP/smoke.log"
+          smoke() {
+            python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke --jobs "$1" 2>&1 | tee "$RUNNER_TEMP/smoke.log"
+          }
+          mkdir "$RUNNER_TEMP/probes"
+          smoke_pid=
           if [[ "$EXTENDED" == true ]]; then
+            smoke 4
             git ls-files -z 'tests/*.test' > "$RUNNER_TEMP/fixtures"
             mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
             echo "Running ${#fixtures[@]} fixtures"
@@ -290,11 +295,17 @@ jobs:
             export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
             native=(tests/run-extended --wired-ned --reuse-probe-rules --reuse-launcher --jobs 4 --batch-generate --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
           else
+            # The five focused fixtures need only two of the four workers.
             native=(make check-focused JOBS=2)
+            smoke 2 &
+            smoke_pid=$!
           fi
           export RODAS_PROBE_STATS="$RUNNER_TEMP/probes"
-          mkdir "$RODAS_PROBE_STATS"
-          python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log"
+          # Drain both checks on failure so each log is complete for upload.
+          status=0
+          python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log" || status=$?
+          if [[ -n $smoke_pid ]]; then wait "$smoke_pid" || status=$?; fi
+          exit "$status"
       - name: Collect native compiler records
         if: always()
         run: |
