@@ -1,6 +1,6 @@
-# INET CAN Implementation Summary
+# RODAS CAN Implementation Summary
 
-This document provides a human-readable overview of the **Controller Area Network (CAN)** and **ISO-TP (ISO 15765-2)** implementation in the INET Framework. It covers the layered architecture, class structure, runtime interactions, ready-to-run examples, and all seven quantitative showcases—complete with Qtenv topology captures and performance charts.
+This document provides a human-readable overview of the **Controller Area Network (CAN)** and **ISO-TP (ISO 15765-2)** implementation in RODAS. It covers the layered architecture, class structure, runtime interactions, ready-to-run examples, and all seven quantitative showcases—complete with Qtenv topology captures and performance charts.
 
 > **Standards coverage:** [ISO 11898-1:2024](https://www.iso.org/standard/86384.html) (**Classical CAN** `CBFF`/`CEFF`, **CAN FD** `FBFF`/`FEFF` with Bit Rate Switch `BRS` and Error State Indicator `ESI`, and **CAN XL** with up to 2048 B payloads, `VCID`, `SDT`, and `AF`), **ISO 15765-2:2024** (ISO-TP segmentation, reassembly, and Flow Control), and **SocketCAN PCAP** (`LINKTYPE_CAN_SOCKETCAN`, DLT 227).
 
@@ -8,9 +8,9 @@ This document provides a human-readable overview of the **Controller Area Networ
 
 ## 1. At a Glance
 
-INET models a shared CAN bus at **frame-event granularity** rather than scheduling a simulation event per bit. A central `CanBus` module arbitrates simultaneous bids using exact ISO 11898-1:2024 MSB-first bit priority, detects post-arbitration collisions among tied co-winners, aggregates wired-AND acknowledgements, and enforces error/overload superposition—while `CanPhy` computes exact dynamic and fixed bit-stuffed frame durations.
+RODAS models a shared CAN bus at **frame-event granularity** rather than scheduling a simulation event per bit. A central `CanBus` module arbitrates simultaneous bids using exact ISO 11898-1:2024 MSB-first bit priority, detects post-arbitration collisions among tied co-winners, aggregates wired-AND acknowledgements, and enforces error/overload superposition—while `CanPhy` computes exact dynamic and fixed bit-stuffed frame durations.
 
-| Protocol Generation | Formats | Max Payload | Arbitration / Data Bitrate (Typical) | Data-Phase Stuffing | Key Features in INET |
+| Protocol Generation | Formats | Max Payload | Arbitration / Data Bitrate (Typical) | Data-Phase Stuffing | Key Features in RODAS |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Classical CAN** | `CBFF` (11-bit), `CEFF` (29-bit) | 8 B | 500 kbps / 500 kbps | Dynamic (5-bit rule) | CSMA/CR arbitration, Remote Frames (`RTR`), `oneShotMode`, error confinement |
 | **CAN FD** | `FBFF` (11-bit), `FEFF` (29-bit) | 64 B | 500 kbps / 2 Mbps (`BRS=1`) | Dynamic (data) + Fixed (CRC) | Dual-rate `BRS`, automatic `ESI` reflection, CRC-17 / CRC-21 |

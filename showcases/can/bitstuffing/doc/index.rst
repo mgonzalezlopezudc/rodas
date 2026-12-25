@@ -11,7 +11,7 @@ frame wire duration varies substantially with data content — a critical factor
 in worst-case response time (WCRT) analysis. CAN XL solves this in the high-speed
 data phase by replacing dynamic stuffing with **fixed stuff bits**.
 
-This showcase compares INET's ``CanPhy.stuffingMode`` options (``"none"``,
+This showcase compares RODAS's ``CanPhy.stuffingMode`` options (``"none"``,
 ``"exact"`` with alternating ``0xAA`` vs. all-zero ``0x00`` payloads, and
 ``"worst-case"``) across Classical CAN, CAN FD + BRS, and CAN XL.
 

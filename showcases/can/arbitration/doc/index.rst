@@ -12,7 +12,7 @@ with optional Bit Rate Switch), and CAN XL (up to 2048-byte payload at up to
 10 Mbps data phase) — the same arbitration discipline scales to multi-megabit
 automotive backbones.
 
-This showcase demonstrates two fundamental aspects of INET's CAN bus model:
+This showcase demonstrates two fundamental aspects of RODAS's CAN bus model:
 
 1. **Priority-ordered CSMA/CR arbitration** among four contending ECUs sharing
    a 500 kbps Classical CAN bus.

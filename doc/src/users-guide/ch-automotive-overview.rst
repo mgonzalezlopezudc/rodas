@@ -15,7 +15,7 @@ IEEE 802.11 Wi-Fi), you might wonder why automakers did not simply wire every
 sensor and actuator in a car with standard office Ethernet and put a regular
 Wi-Fi router on the roof. This chapter answers that question, introduces the
 core engineering forces behind **in-vehicle** and **vehicular (V2X)**
-communications, and maps out a coherent learning path through INET's
+communications, and maps out a coherent learning path through RODAS's
 automotive models.
 
 .. figure:: figures/brake_warning_path.svg
@@ -173,7 +173,7 @@ in INET:
 
    Evolution of in-vehicle E/E architectures — from Distributed flat buses to
    Domain-Centralized gateways and modern Zonal computers coupled with external
-   V2X communications. Icons shown are INET's realistic automotive node icons.
+   V2X communications. Icons shown are RODAS's realistic automotive node icons.
 
 1. **Distributed (Legacy) Architecture**: Each function gets its own dedicated
    ECU (one for ABS, one for the engine, one for each door) wired onto flat
@@ -210,14 +210,14 @@ road environment.
    :width: 100%
 
    Engineering trade-off landscape of automotive and vehicular protocols
-   modeled in INET, mapped by nominal data rate (vertical log axis) and timing
+   modeled in RODAS, mapped by nominal data rate (vertical log axis) and timing
    determinism (horizontal axis), alongside higher-layer middleware and traffic
    co-simulation.
 
-The table below summarizes how every automotive protocol in INET fits into
+The table below summarizes how every automotive protocol in RODAS fits into
 this hierarchy and where it is covered in this guide:
 
-.. list-table:: Summary of automotive and vehicular technologies in INET
+.. list-table:: Summary of automotive and vehicular technologies in RODAS
    :header-rows: 1
    :widths: 17 15 17 25 26
 
@@ -329,7 +329,7 @@ course — each chapter builds on the limitations uncovered by the previous one:
 
 For readers who want to look under the hood at the C++ class hierarchies,
 packet pipelines, state machines, and extension hooks, the companion
-*INET Developer's Guide* mirrors this path in :doc:`/developers-guide/ch-can`,
+*RODAS Developer's Guide* mirrors this path in :doc:`/developers-guide/ch-can`,
 :doc:`/developers-guide/ch-flexray`, :doc:`/developers-guide/ch-its-g5`,
 :doc:`/developers-guide/ch-sumo`, and
 :doc:`/developers-guide/ch-automotive-extensions`.
@@ -339,8 +339,8 @@ packet pipelines, state machines, and extension hooks, the companion
 Visual Conventions and Qtenv Automotive Icons
 ---------------------------------------------
 
-Throughout this book's diagrams — and in INET's live Qtenv simulations —
-typical automotive objects are represented using INET's built-in automotive
+Throughout this book's diagrams — and in RODAS live Qtenv simulations —
+typical automotive objects are represented using RODAS's built-in automotive
 icon set (``images/automotive/realistic/``, alongside alternative ``prism``
 and ``original`` sets sharing the same names and size suffixes ``_vs``,
 ``_s``, ``_l``, ``_vl``):
@@ -349,7 +349,7 @@ and ``original`` sets sharing the same names and size suffixes ``_vs``,
    :align: center
    :width: 100%
 
-   Complete visual vocabulary of INET's twelve realistic automotive icons used
+   Complete visual vocabulary of RODAS's twelve realistic automotive icons used
    across this guide's architectural diagrams and live Qtenv canvases.
 
 Any NED node can adopt these icons directly through its display string, for

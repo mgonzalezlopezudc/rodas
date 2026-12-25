@@ -2,7 +2,7 @@
 
 > **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [FlexRay interface decision](decisions.md#d-flexray-ports), [FlexRay standards profile](../evidence/protocol/flexray/standards.md)
 
-An INET FlexRay cluster is a group of electronic control units (ECUs) that use the same configured schedule. Each ECU runs the schedule on its own oscillator and learns the timing of the other ECUs from received frames. The host writes data into a transmit buffer. The controller selects that buffer when its slot comes up and sends the frame on the assigned channel. A dual-channel ECU has one controller and separate physical paths for A and B. [FlexRay node](../../../src/rodas/node/flexray/FlexRayNode.ned) · [FlexRay interface decision](decisions.md#d-flexray-ports)
+An RODAS FlexRay cluster is a group of electronic control units (ECUs) that use the same configured schedule. Each ECU runs the schedule on its own oscillator and learns the timing of the other ECUs from received frames. The host writes data into a transmit buffer. The controller selects that buffer when its slot comes up and sends the frame on the assigned channel. A dual-channel ECU has one controller and separate physical paths for A and B. [FlexRay node](../../../src/rodas/node/flexray/FlexRayNode.ned) · [FlexRay interface decision](decisions.md#d-flexray-ports)
 
 ## From an ECU to the cluster
 

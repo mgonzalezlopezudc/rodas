@@ -20,7 +20,7 @@ OMNeT++ 6.4.0aipre2 and the workflow-pinned `opp_repl` revision `6f4ea05fb94e890
 | C7 active star | 5 protocol tests passed | The [active-star fixtures](../../../../../tests/protocol/flexray/active-star.md) check branch delay and isolation, contention, shortening, wakeup and mixed-topology startup. The star timing inputs come from EPL10 §§9.3.5–9.3.6. |
 | C8 examples | 6 simulation runs passed | The [example results](../../model/flexray/results.md) report one seed-0 run per mode and topology. All three topologies woke their peers, completed TT-D integration and delivered static and dynamic payloads. The largest measured 16-cycle phase spread was 0.255996 µs against the 3 µs threshold. |
 
-From the INET root after building the debug library, run the focused suites as follows.
+From the RODAS root after building the debug library, run the focused suites as follows.
 
 ```sh
 opp_run_protocol_tests --load . -p inet -m debug --no-build \

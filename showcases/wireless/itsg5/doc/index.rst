@@ -85,8 +85,8 @@ The separate ``Load`` benchmark bypasses the facilities services.
 3D views in Qtenv
 -----------------
 
-Build OMNeT++ with Qtenv and OpenSceneGraph, enable the INET
-``ItsG5OsgShowcases`` feature, and rebuild INET. From the showcase's
+Build OMNeT++ with Qtenv and OpenSceneGraph, enable the RODAS
+``ItsG5OsgShowcases`` feature, and rebuild RODAS. From the showcase's
 ``osg/`` directory, launch the moving CAM scenario and select the 3D
 view in the network inspector.
 

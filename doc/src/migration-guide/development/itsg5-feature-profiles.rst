@@ -7,7 +7,7 @@ happen if the profile has Wi-Fi, wireless PHY support, mobility, or the
 wireless showcases disabled.
 
 In a configured OMNeT++ shell, run ``source setenv`` or ``make`` from the
-INET directory. INET disables the ITS-G5 features whose prerequisites are
+RODAS directory. RODAS disables the ITS-G5 features whose prerequisites are
 disabled and preserves the other selections. If the IDE is open, refresh
 the project and reopen the Project Features dialog to see the corrected
 selections.

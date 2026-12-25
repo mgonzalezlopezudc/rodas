@@ -1,8 +1,8 @@
-# INET CAN model architecture
+# RODAS CAN model architecture
 
 > **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [can-anatomy.md](can-anatomy.md), [architecture.md](../rule/architecture.md)
 
-This document defines the kinds of CAN state, their ownership and lifetime, component boundaries, derived state rules, and communication contracts across the INET CAN stack (`CanNode`, `CanApp`, `CanInterface`, `CanMac`, `CanPhy`, and `CanBus`). It explains why the model is divided this way and what invariants every change must preserve; see [can-anatomy.md](can-anatomy.md) for the module inventory, signal tables, and message flows.
+This document defines the kinds of CAN state, their ownership and lifetime, component boundaries, derived state rules, and communication contracts across the RODAS CAN stack (`CanNode`, `CanApp`, `CanInterface`, `CanMac`, `CanPhy`, and `CanBus`). It explains why the model is divided this way and what invariants every change must preserve; see [can-anatomy.md](can-anatomy.md) for the module inventory, signal tables, and message flows.
 
 ## 1. State has four meanings
 

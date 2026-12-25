@@ -25,13 +25,13 @@ communications:
    for every other car on the road.
 
 **Eclipse SUMO** (*Simulation of Urban MObility*) is the de facto open-source
-microscopic road traffic simulator. INET integrates natively with Eclipse SUMO
+microscopic road traffic simulator. RODAS integrates natively with Eclipse SUMO
 to drive vehicle and pedestrian mobility, dynamic host lifecycles, live
 traffic-light observations, dynamic 3D vehicle radio obstructions, closed-loop
 speed/route/signal control, and synchronized 2D/3D Qtenv visualizations. This
 chapter explains the co-simulation theory behind coupling two fundamentally
 different simulation engines, and shows how to configure and analyze SUMO
-scenarios in INET. For C++ internals, session backends, and extending
+scenarios in RODAS. For C++ internals, session backends, and extending
 observations, see :doc:`/developers-guide/ch-sumo`.
 
 .. _ug:sec:sumo:theory:
@@ -54,11 +54,11 @@ different ways:
   ``100 ms``, configurable down to ``1 ms``).
 
 Synchronizing these two worlds cleanly requires solving four subtle engineering
-problems — all of which INET handles explicitly:
+problems — all of which RODAS handles explicitly:
 
 1. **Deterministic event ordering at step boundaries** (Priority ``−1``):
    Suppose a SUMO step and a periodic application broadcast are both scheduled
-   at exactly ``t = 200.0 ms``. Which one should run first? INET's
+   at exactly ``t = 200.0 ms``. Which one should run first? RODAS's
    :ned:`SumoScenarioManager` assigns its internal step timer OMNeT++
    scheduling priority ``−1``, strictly ahead of ordinary priority-``0``
    network events. Consequently, a packet transmitted at ``200.0 ms`` *always*
@@ -68,7 +68,7 @@ problems — all of which INET handles explicitly:
    last sampled pose and then *jump* discretely to their new coordinates at
    ``200 ms``. In standard wireless simulators, a sudden position jump across a
    spatial grid boundary can fool a radio medium's spatial **neighbor cache**
-   into missing a newly in-range receiver. INET's :ned:`SumoMobility` and
+   into missing a newly in-range receiver. RODAS's :ned:`SumoMobility` and
    :ned:`SumoPedestrianMobility` explicitly declare
    ``isPositionContinuous() == false``, instructing :ned:`RadioMedium` to
    bypass stale neighbor-cache cells automatically.
@@ -105,7 +105,7 @@ SUMO and INET also use slightly different geometric conventions:
   including any network offset stored in ``.net.xml``.
 - **Orientation**: SUMO measures compass heading **clockwise from north**
   (``0° = North, 90° = East``), whereas INET uses standard mathematical yaw
-  **counter-clockwise from east**. INET converts automatically via:
+  **counter-clockwise from east**. RODAS converts automatically via:
 
   .. math::
 
@@ -114,7 +114,7 @@ SUMO and INET also use slightly different geometric conventions:
 Furthermore, vehicles are not just radio antennas — their steel bodies and
 cabins physically **shadow and attenuate** 5.9 GHz radio waves! A tall freight
 truck sitting between two passenger cars can easily add 10–20 dB of obstruction
-loss (or completely block line-of-sight). INET's :ned:`SumoPhysicalEnvironment`
+loss (or completely block line-of-sight). RODAS's :ned:`SumoPhysicalEnvironment`
 automatically updates dynamic 3D vehicle body and cabin cuboids at every SUMO
 step so INET's wireless obstacle-loss models account for moving traffic
 shadowing alongside static buildings.
@@ -130,8 +130,8 @@ shadowing alongside static buildings.
 
 .. _ug:sec:sumo:architecture:
 
-INET's SUMO Co-Simulation Architecture
---------------------------------------
+RODAS's SUMO Co-Simulation Architecture
+---------------------------------------
 
 .. figure:: figures/sumo_architecture.png
    :align: center
@@ -249,7 +249,7 @@ program and phase — preventing stale packets from corrupting traffic state.
 Synchronized 2D and 3D Qtenv Visualization
 ------------------------------------------
 
-INET provides matching 2D canvas and 3D OpenSceneGraph (OSG) visualizers driven
+RODAS provides matching 2D canvas and 3D OpenSceneGraph (OSG) visualizers driven
 by the exact same live SUMO snapshot:
 
 - **2D Canvas**: :ned:`SumoRoadNetworkCanvasVisualizer` (centerlines or

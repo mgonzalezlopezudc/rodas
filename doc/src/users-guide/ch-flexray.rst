@@ -28,7 +28,7 @@ four requirements. This chapter teaches the core concepts behind FlexRay —
 hybrid TDMA/FTDMA cycles, dual-channel active stars, distributed
 **Fault-Tolerant Midpoint (FTM)** clock synchronization, and Time-Triggered
 Distributed (TT-D) startup — and shows how to configure and analyze FlexRay
-clusters in INET. For C++ internals, the 17-state POC state machine, and
+clusters in RODAS. For C++ internals, the 17-state POC state machine, and
 extension APIs, see :doc:`/developers-guide/ch-flexray`.
 
 .. _ug:sec:flexray:theory:
@@ -243,10 +243,10 @@ coordinated two-phase handshake:
 
 .. _ug:sec:flexray:overview:
 
-FlexRay Modeling in INET
-------------------------
+FlexRay Modeling in RODAS
+-------------------------
 
-INET's FlexRay model implements the FlexRay Consortium v3.0.1 digital protocol
+RODAS's FlexRay model implements the FlexRay Consortium v3.0.1 digital protocol
 profile at 10 Mbit/s with full TT-D startup, dual-channel operation, FTM clock
 synchronization, passive bus and active star topologies, and fault injection.
 It is enabled by the ``FlexRay`` feature (with ``FlexRayExamples`` and
@@ -338,9 +338,9 @@ ownership, duplicate key-slot owners, or static frames that exceed the slot
 duration.
 
 If your cluster schedule already lives in an industry **FIBEX** XML file,
-INET's Python helper ``python/inet/automotive/fibex.py`` automatically resolves
+RODAS's Python helper ``python/rodas/automotive/fibex.py`` automatically resolves
 ECU output ports, frame triggerings, base cycles, repetitions, and header CRCs
-into an INET cluster XML file (see :doc:`ch-automotive-platform`).
+into an RODAS cluster XML file (see :doc:`ch-automotive-platform`).
 
 .. _ug:sec:flexray:wakeup-startup-sync:
 

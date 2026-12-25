@@ -3,7 +3,7 @@
 CAN and ISO-TP Architecture
 ===========================
 
-This chapter explains the C++ architecture of INET's Controller Area Network
+This chapter explains the C++ architecture of RODAS's Controller Area Network
 (Classical CAN, CAN FD, CAN XL) and ISO-TP (ISO 15765-2) models, their packet
 and signal pipelines, state machines, and extension points. For theoretical
 foundations (wired-AND arbitration, bit-stuffing jitter, fault confinement, and
@@ -22,7 +22,7 @@ between nodes during **arbitration**, **ACK**, and **error/overload flags**;
 everything else is deterministic wire timing determined solely by the winning
 frame's bitstream and CRC.
 
-INET therefore models CAN at **frame-phase granularity** (``IDLE`` →
+RODAS therefore models CAN at **frame-phase granularity** (``IDLE`` →
 ``ARBITRATION`` → ``DATA`` → ``ERROR_OVERLOAD`` → ``IFS``):
 
 - :cpp:`CanPhy` invokes :cpp:`CanBitTiming::buildFrameBitstream()` once per

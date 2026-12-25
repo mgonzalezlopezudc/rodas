@@ -1,8 +1,8 @@
-# What the INET CAN model is made of
+# What the RODAS CAN model is made of
 
 > **Kind:** design · **Status:** current · **Seal:** none · **Owns:** — · **Stands on:** [node-anatomy.md](node-anatomy.md), [protocol-anatomy.md](protocol-anatomy.md), [packet-anatomy.md](packet-anatomy.md)
 
-This document maps the parts of the INET Controller Area Network (CAN) model, the responsibility of each part, and how those parts communicate at run time, during initialization, and during node lifecycle operations. It covers Classical CAN (CBFF and CEFF), CAN FD (FBFF and FEFF), and CAN XL per ISO 11898-1:2024 as implemented in the repository. It is a developer reference to the codebase rather than a user tutorial.
+This document maps the parts of the RODAS Controller Area Network (CAN) model, the responsibility of each part, and how those parts communicate at run time, during initialization, and during node lifecycle operations. It covers Classical CAN (CBFF and CEFF), CAN FD (FBFF and FEFF), and CAN XL per ISO 11898-1:2024 as implemented in the repository. It is a developer reference to the codebase rather than a user tutorial.
 
 The [CAN conformance audit](../evidence/model/can/conformance.md) maps the standard's clauses to tests and model limits.
 
@@ -12,7 +12,7 @@ The scope covers four subtrees: `src/inet/node/can/`, `src/inet/applications/can
 
 ## 1. The node, interface, and bus at a glance
 
-A CAN network connects one or more `CanNode` compound modules (`node/CanNode.ned`) to a shared `CanBus` module (`phy/CanBus.ned`) through bidirectional `cang` and `phys` gates. Rather than simulating individual bit-level voltage transitions across a wired-AND cable, INET models the shared bus as a central event-driven `CanBus` module that resolves priority arbitration, ACK aggregation, and error/overload superposition at frame-event granularity while preserving exact ISO 11898-1:2024 bit-level arbitration order and stuffed frame durations.
+A CAN network connects one or more `CanNode` compound modules (`node/CanNode.ned`) to a shared `CanBus` module (`phy/CanBus.ned`) through bidirectional `cang` and `phys` gates. Rather than simulating individual bit-level voltage transitions across a wired-AND cable, RODAS models the shared bus as a central event-driven `CanBus` module that resolves priority arbitration, ACK aggregation, and error/overload superposition at frame-event granularity while preserving exact ISO 11898-1:2024 bit-level arbitration order and stuffed frame durations.
 
 Each `CanNode` holds an `InterfaceTable`, optional `PcapRecorder` instances, generic `IApp` slots defaulting to `CanApp`, two `MessageDispatcher` modules (`at` and `li`), an optional `isotp` layer between them, and one or more `CanInterface` compound modules (`src/rodas/linklayer/can/CanInterface.ned`). Inside `CanInterface`, optional traffic conditioners surround a priority `PacketQueue`, `CanMac`, and `CanPhy`.
 

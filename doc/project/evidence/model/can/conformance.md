@@ -12,7 +12,7 @@ The [malformed-frame case](../../../../../tests/protocol/can/Iso11898MalformedFr
 
 ## Clause coverage
 
-| ISO 11898-1:2024 clauses | Evidence in INET | Remaining scope |
+| ISO 11898-1:2024 clauses | Evidence in RODAS | Remaining scope |
 | --- | --- | --- |
 | 5.2–5.15, 6.4 and 6.5 — LLC services, priorities, filters, retries and recovery | [CAN application](../../../../../tests/protocol/can/Iso11898CanAppFeatures.test), [acceptance filters](../../../../../tests/protocol/can/Iso11898AcceptanceFilter.test), [queueing and retries](../../../../../tests/protocol/can/Iso11898QueueingAndLoopback.test) and [controller modes](../../../../../tests/protocol/can/Iso11898ControllerModes.test) exercise packet delivery and controller behavior. | Packet and tag interfaces represent selected LLC behavior. The ISO primitive set, optional precision timestamps and time-provider functions have no conformance evidence here. |
 | 6.6.4.4, 6.6.10 and 6.6.16 — Classical CAN layout, CRC-15 and bit order | [Frame vectors](../../../../../tests/unit/CanFrameVectors_1.test) cover CBFF with DLC 15 and eight wire bytes, and CEFF remote with DLC 8 and no wire data. [Classical exchange](../../../../../tests/protocol/can/Iso11898ClassicalCanExchange.test) covers both data-frame formats through the MAC. | The encoder vector sets DLC 15 on the header. The MAC currently derives data-frame DLC from payload length, so the vector does not establish that the normal transmit interface preserves an explicit Classical data-frame DLC of 15. |
@@ -35,7 +35,7 @@ The [bus](../../../../../src/inet/physicallayer/wired/can/CanBus.cc) now applies
 
 ## Vector derivation and verification
 
-The reference words were assembled in field order using 6.6.10–6.6.12 and the on-wire stuff-bit and parity rules in 6.6.13 and Tables 8–9. For a selected message of n bits and a CRC of width w, the CRC is the GF(2) remainder of (message shifted left by w) XOR (initial register shifted left by n), divided by the full generator polynomial from 6.6.4.4. The reference calculation uses integer polynomial long division without invoking INET. The complete reference words include a dominant ACK and three intermission bits. The unit test compares every encoded bit and the total duration, with separate protocol tests for the modeled trailer events.
+The reference words were assembled in field order using 6.6.10–6.6.12 and the on-wire stuff-bit and parity rules in 6.6.13 and Tables 8–9. For a selected message of n bits and a CRC of width w, the CRC is the GF(2) remainder of (message shifted left by w) XOR (initial register shifted left by n), divided by the full generator polynomial from 6.6.4.4. The reference calculation uses integer polynomial long division without invoking RODAS. The complete reference words include a dominant ACK and three intermission bits. The unit test compares every encoded bit and the total duration, with separate protocol tests for the modeled trailer events.
 
 The earlier 2026-12-11 audit run used the debug INET library and OMNeT++ 6.4. The resXL follow-up passed all 25 cases selected by `Iso11898*.test` and the three CAN unit cases `CanFrameVectors_1`, `CanBitTiming_1` and `CanProtocolPrinter_1`. The malformed-frame fixture and resXL regression used run 0 and seed set 0. Scalar records matched across nine paired CAN showcase configurations without a recessive resXL fault.
 

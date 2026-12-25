@@ -17,7 +17,7 @@ specification and ISO 17987 — solves exactly this problem. It is a single-wire
 19.2 kbit/s, master-slave sub-bus engineered for maximum simplicity and minimum
 cost in body electronics. This chapter explains the communication theory that
 makes LIN so inexpensive yet predictable, and shows how to model LIN clusters
-and schedules in INET. For C++ internals, see
+and schedules in RODAS. For C++ internals, see
 :doc:`/developers-guide/ch-automotive-extensions`.
 
 .. _ug:sec:lin:theory:
@@ -185,10 +185,10 @@ behaviors:
 
 .. _ug:sec:lin:inet-model:
 
-LIN Modeling in INET
---------------------
+LIN Modeling in RODAS
+---------------------
 
-INET's LIN implementation is enabled by the ``Lin`` build feature and lives
+RODAS's LIN implementation is enabled by the ``Lin`` build feature and lives
 under ``inet.linklayer.lin``. It models LIN 2.2A parity, classic/enhanced
 checksums, exact bit-count wire durations, multi-table XML schedules, event
 collision recovery, sporadic priority groups, sleep/inactivity timeouts, and
@@ -318,7 +318,7 @@ two built-in fault controls:
   ``linInvalidResponse`` without delivering corrupt bytes to subscribers.
 
 For physical signal encoding from industry **LIN Description Files (LDF)**,
-INET ships ``python/inet/automotive/ldf.py``, which translates physical units
+RODAS ships ``python/rodas/automotive/ldf.py``, which translates physical units
 into LIN byte layouts (filling unused bits with ``1`` per LIN 2.2A convention).
 See :doc:`ch-automotive-platform` for signal database workflows and how LIN
 body clusters also generate background CPU load on automotive gateways.

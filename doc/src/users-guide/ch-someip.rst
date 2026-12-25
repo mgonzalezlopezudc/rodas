@@ -24,7 +24,7 @@ named services, **discover** each other dynamically at runtime using
 **SOME/IP Service Discovery (SOME/IP-SD)**, and exchange data only when a
 client requests a method or subscribes to an event. This chapter explains the
 theory behind SOME/IP and SOME/IP-SD and shows how to simulate service
-discovery and RPC transactions in INET. For C++ implementation details, see
+discovery and RPC transactions in RODAS. For C++ implementation details, see
 :doc:`/developers-guide/ch-automotive-extensions`.
 
 .. _ug:sec:someip:theory:
@@ -153,10 +153,10 @@ startup), and a *Main Phase* (periodic cyclic offers).
 
 .. _ug:sec:someip:inet-model:
 
-SOME/IP Modeling in INET
-------------------------
+SOME/IP Modeling in RODAS
+-------------------------
 
-INET's SOME/IP model is enabled by the ``Someip`` feature and lives under
+RODAS's SOME/IP model is enabled by the ``Someip`` feature and lives under
 ``inet.applications.someip``. It provides :ned:`SomeIpApp` (implementing
 :ned:`IApp` with full node lifecycle support), modeling a
 SOME/IP 1.0 service instance with unicast SOME/IP-SD discovery and a 32-bit
@@ -259,7 +259,7 @@ Where to Go Next
    3. How does **OfferService TTL** let a client recover cleanly when a zonal
       server reboots or migrates to a backup IP/port?
 
-You now know every individual in-vehicle communication layer in INET: LIN,
+You now know every individual in-vehicle communication layer in RODAS: LIN,
 CAN/FD/XL + ISO-TP, FlexRay, 10BASE-T1S, Ethernet TSN, and SOME/IP. In a real
 car, however, these networks do not live in isolation — an emergency command
 crosses **gateways**, competes for **CPU time on real-time ECUs**, carries

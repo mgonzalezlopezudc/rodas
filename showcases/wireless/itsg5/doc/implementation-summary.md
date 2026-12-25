@@ -1,6 +1,6 @@
-# INET ITS-G5 implementation
+# RODAS ITS-G5 implementation
 
-A car can announce where it is, a roadside unit can send a warning to cars beyond its own radio range, and an equipped car can learn the signal phase for its intended turn. INET models all three interactions over a shared 5.900 GHz, 10 MHz channel in the showcases. The synthetic road gives precise control over the radio topology. The SUMO road and intersection add sampled vehicle motion, station creation and removal, and live traffic-light state.
+A car can announce where it is, a roadside unit can send a warning to cars beyond its own radio range, and an equipped car can learn the signal phase for its intended turn. RODAS models all three interactions over a shared 5.900 GHz, 10 MHz channel in the showcases. The synthetic road gives precise control over the radio topology. The SUMO road and intersection add sampled vehicle motion, station creation and removal, and live traffic-light state.
 
 ## Architecture
 
@@ -216,7 +216,7 @@ The profile figure uses `camReceived:count` and `denmReceived:count` at `receive
 
 *`Intersection-3D` shows SUMO's most recent controller sample on its signal heads. Inspect the vehicle's `movementPhase`, `movementTimingBound` and `movementObservationAge` vectors to see the observations received over the radio.*
 
-These are existing Qtenv exports from the showcase media checkout. To recreate them, build with Qtenv and OpenSceneGraph, enable `ItsG5OsgShowcases` for the synthetic road and `ItsG5SumoOsgShowcases` for the SUMO scenes, and rebuild INET. Open the network inspector's 3D view. [Synthetic 3D setup](index.rst) · [SUMO 3D setup](../sumo/README.md#3d-views-in-qtenv)
+These are existing Qtenv exports from the showcase media checkout. To recreate them, build with Qtenv and OpenSceneGraph, enable `ItsG5OsgShowcases` for the synthetic road and `ItsG5SumoOsgShowcases` for the SUMO scenes, and rebuild RODAS. Open the network inspector's 3D view. [Synthetic 3D setup](index.rst) · [SUMO 3D setup](../sumo/README.md#3d-views-in-qtenv)
 
 ```sh
 # From showcases/wireless/itsg5/osg

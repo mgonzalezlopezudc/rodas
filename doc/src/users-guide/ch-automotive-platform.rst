@@ -24,7 +24,7 @@ broadcasts a 5.9 GHz V2X warning:
    decelerate.
 
 This chapter introduces the four system-level building blocks that glue a
-complete vehicle together in INET: **cross-bus gateways**, **real-time ECU
+complete vehicle together in RODAS: **cross-bus gateways**, **real-time ECU
 CPU scheduling**, **industry signal/schedule databases (DBC, LDF, FIBEX)**,
 and **Qtenv automotive visualizers** — culminating in a concrete end-to-end
 comparison of **Distributed**, **Domain**, and **Zonal** vehicle platforms.
@@ -61,8 +61,8 @@ that every automotive systems engineer must model:
    8 bytes forwarded inside an Ethernet II frame are padded to Ethernet's
    minimum 46-byte payload (64-byte minimum wire frame).
 
-INET's :ned:`CanGateway` Module
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RODAS's :ned:`CanGateway` Module
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Enabled by the ``AutomotiveGateway`` feature, :ned:`CanGateway` (extending
 :ned:`FlexRayDemoApp`) routes 8-byte base-format Classical CAN frames to
@@ -221,17 +221,17 @@ Notice two crucial low-level details when packing signals onto wires:
    Bottom (B): Cross-bus :ned:`CanGateway` semantic mismatch between Ethernet
    FIFO packet queueing and FlexRay latest-value static buffer overwriting.
 
-INET includes three lightweight Python codecs under ``python/inet/automotive/``
-that bridge industry database files directly into INET simulations:
+RODAS includes three lightweight Python codecs under ``python/rodas/automotive/``
+that bridge industry database files directly into RODAS simulations:
 
-.. list-table:: Industry database helpers in ``python/inet/automotive/``
+.. list-table:: Industry database helpers in ``python/rodas/automotive/``
    :header-rows: 1
    :widths: 18 16 26 40
 
    * - Format
      - Bus Target
      - Helper Module
-     - What It Translates for INET
+     - What It Translates for RODAS
    * - **DBC**
      - CAN / CAN FD
      - ``rodas.automotive.dbc``
@@ -256,7 +256,7 @@ Comparing Distributed, Domain, and Zonal Vehicle Platforms End-to-End
 ---------------------------------------------------------------------
 
 Armed with every in-vehicle bus, gateway, ECU scheduler, ITS-G5 V2X stack, and
-SUMO traffic coupling, INET allows you to run **controlled apples-to-apples
+SUMO traffic coupling, RODAS allows you to run **controlled apples-to-apples
 experiments** comparing all three major vehicle E/E architectures against the
 *exact same* driving incident:
 
@@ -274,7 +274,7 @@ experiments** comparing all three major vehicle E/E architectures against the
   redundant second link) to the front-right brake zone.
 
 To survive dropped packets, overlapping hazards, and FlexRay latest-value
-overwrites without losing state transitions, INET's multi-event brake protocol
+overwrites without losing state transitions, RODAS's multi-event brake protocol
 encodes **numbered 8-byte state snapshots** (``serial``, ``generationTimeMs``,
 ``remainingValidityMs``, and ``deceleration``/withdrawal flag) so that any
 receiving actuator knows the exact current braking demand even if an earlier
@@ -306,7 +306,7 @@ Automotive Visualization in Qtenv
 ---------------------------------
 
 Debugging multi-bus and V2X interactions solely from text logs can be tedious.
-INET provides four specialized canvas visualizers designed specifically for
+RODAS provides four specialized canvas visualizers designed specifically for
 automotive simulations (all configurable inside
 :ned:`IntegratedCanvasVisualizer` or :ned:`IntegratedMultiCanvasVisualizer`):
 

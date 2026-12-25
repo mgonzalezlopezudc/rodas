@@ -15,10 +15,10 @@ flowchart LR
     F --> B["Transmit buffer and header CRC"]
     S --> B
     X["Cluster template<br/>geometry and key slots"] --> B
-    B --> I["INET cluster XML"]
+    B --> I["RODAS cluster XML"]
 ```
 
-Run from the INET root in a configured environment with a debug library
+Run from the RODAS root in a configured environment with a debug library
 and the FlexRay and FlexRayExamples features enabled.
 
 ```sh
@@ -53,7 +53,7 @@ for the XML relationships. For each timing, slot ID, base cycle and cycle
 repetition select the transmit opportunities. A base of 3 and repetition
 of 8 select cycles 3, 11, 19 and so on until the cycle counter wraps.
 
-The INET template supplies the physical channels, timing geometry, key
+The RODAS template supplies the physical channels, timing geometry, key
 slots and controller settings. All template transmit entries are replaced.
 Use even byte lengths up to 254, matching the template payload length in
 static slots. The importer computes the header CRC using the key-slot
@@ -66,4 +66,4 @@ validation. Use one FlexRay cluster, a single output port per triggering,
 explicit base cycle and repetition, and continuous transmit mode.
 The importer ignores receiver filtering, controller descriptions, signal
 coding and PDU content. Keep host writes in the INI aligned with the
-imported buffer keys. INET checks the cluster geometry at initialization.
+imported buffer keys. RODAS checks the cluster geometry at initialization.
