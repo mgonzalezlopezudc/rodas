@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">Networks inside a connected car</title>
+  <desc id="desc">In this example a V2X radio connects to a gateway over CAN. The gateway connects to a door window over LIN, a camera over Ethernet and a brake controller over FlexRay.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="580" rx="20"/></clipPath>
+    <style>
+      .road {fill:#405369}
+      @media (prefers-color-scheme:dark) {
+        .road {fill:#1e3046}
+      }
+    </style>
+    <linearGradient id="lagoon" x2="0" y2="1">
+      <stop stop-color="#2196c7"/><stop offset=".13" stop-color="#63fbff"/>
+      <stop offset=".45" stop-color="#00d9dd"/><stop offset=".78" stop-color="#00b6ce"/>
+      <stop offset="1" stop-color="#1680ae"/>
+    </linearGradient>
+    <linearGradient id="windscreen" x2=".8" y2=".6">
+      <stop stop-color="#172039"/><stop offset=".48" stop-color="#355576"/>
+      <stop offset=".49" stop-color="#4f7390"/><stop offset=".64" stop-color="#416680"/>
+      <stop offset=".65" stop-color="#233749"/><stop offset="1" stop-color="#14213a"/>
+    </linearGradient>
+    <!-- A vehicle faces east. The roof and hood inherit the paint. -->
+    <g id="car">
+      <path d="M-65 -30Q-56 -37 36 -35Q72 -35 76 -14V21Q76 38 44 40H-53Q-73 40 -73 18V-10Z" fill="#081c32" opacity=".38"/>
+      <path d="M-52 -32H44Q69 -32 72 -18Q76 -1 72 18Q69 32 44 32H-52Q-72 32 -72 20V-20Q-72 -32 -52 -32Z" stroke="#122d42" stroke-width="1.25"/>
+      <path d="M-63 -28Q-55 -31 36 -30L58 -27M41 29H-58" fill="none" stroke="#fff" stroke-opacity=".69" stroke-width="1.6"/>
+      <path fill="#102037" d="M-42 -26Q-11 -30 16 -26L37 -21Q41 0 37 21L16 26Q-11 30 -42 26L-54 19Q-57 0 -54 -19Z"/>
+      <path fill="url(#windscreen)" d="M-51 -19L-37 -15V15L-51 19Q-56 0 -51 -19ZM14 -20L35 -23Q40 0 35 23L14 20Q18 0 14 -20Z"/>
+      <path d="M-31 -20H10Q16 0 10 20H-31Q-39 0 -31 -20Z"/>
+      <path fill="#f3ffff" opacity=".5" d="M-37 -25L-12 -26V-22ZM-9 -26H13L21 -23L-9 -22ZM-37 25L-12 26V22ZM-9 26H13L21 23L-9 22Z"/>
+      <path fill="none" stroke="#051e32" stroke-opacity=".3" stroke-width="1" d="M43 -21L61 -16V16L43 21M-8 -32V-28M-8 32V28M-54 -23V23"/>
+      <path fill="none" stroke="#fffbce" stroke-width="3.6" stroke-linecap="round" d="M60 -27Q69 -25 70 -14M60 27Q69 25 70 14"/>
+      <path fill="#ff4653" d="M-70 -12Q-72 -27 -59 -29L-65 -17ZM-70 12Q-72 27 -59 29L-65 17Z"/>
+      <path stroke="#102039" stroke-width="3" d="M71 -9V9M-69 -8V8"/>
+      <path stroke="#18455d" stroke-width="1.2" d="M16 -31Q15 -43 21 -40L24 -32ZM16 31Q15 43 21 40L24 32Z"/>
+    </g>
+    <g id="alert">
+      <path d="M-6 -23Q0 -32 6 -23L29 16Q33 24 24 24H-24Q-33 24 -29 16Z" fill="#fc5847" stroke="#fff6d8" stroke-width="4"/>
+      <path d="M0 -10V5" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <circle cy="15" r="3.4" fill="white"/>
+    </g>
+    <g id="transmitter">
+      <circle r="13" fill="#0c405b" stroke="#a2fffe" stroke-width="3"/>
+      <circle r="5" fill="#fff"/>
+      <path d="M-19 -13Q-28 0 -19 13M19 -13Q28 0 19 13M-28 -20Q-42 0 -28 20M28 -20Q42 0 28 20" fill="none" stroke="#16485f" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-19 -13Q-28 0 -19 13M19 -13Q28 0 19 13M-28 -20Q-42 0 -28 20M28 -20Q42 0 28 20" fill="none" stroke="#92ffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H36" fill="none" stroke="#bae7ff" stroke-width="1" opacity=".18"/>
+    </pattern>
+    <g id="module">
+      <rect x="-37" y="-37" width="74" height="74" rx="14" fill="#16293f" stroke="#a9ffff" stroke-width="4"/>
+    </g>
+    <g id="chip">
+      <use href="#module"/>
+      <path d="M-23 -9h46M-23 0h46M-23 9h46M-9 -23v46M0 -23v46M9 -23v46" stroke="#a9ffff" stroke-width="4"/>
+      <rect x="-15" y="-15" width="30" height="30" fill="#226f88" stroke="#e9ffff" stroke-width="4"/>
+      <path d="M-5 0H5" stroke="#fff" stroke-width="10"/>
+    </g>
+    <g id="gateway">
+      <use href="#module"/>
+      <path d="M-20 -9H18L10 -17M18 -9L10 -1M20 9H-18L-10 17M-18 9L-10 1" stroke="#bfffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="links" d="M325 290H854L928 364V434M587 290V200L510 142M587 290L684 192H805" fill="none" stroke-linejoin="round"/>
+  </defs>
+  <g clip-path="url(#frame)" font-family="DejaVu Sans, sans-serif" font-weight="bold" text-anchor="middle" fill="#fffdf3">
+    <path class="road" d="M0 0H1200V580H0Z"/>
+    <path fill="url(#grid)" d="M0 0H1200V580H0Z"/>
+    <path d="M0 56H170M1030 56H1200M0 533H105M1080 533H1200" stroke="#f9ecb9" stroke-width="7" stroke-dasharray="81 38"/>
+    <use href="#car" fill="url(#lagoon)" transform="translate(590 290) scale(5.85 5.22)"/>
+    <rect x="178" y="127" width="824" height="326" rx="130" fill="#082f4e" opacity=".57"/>
+    <!-- Wireless ingress and three example in-vehicle links -->
+    <path d="M95 290H325" stroke="#c3ffff" stroke-width="6" stroke-dasharray="12 10"/>
+    <use href="#alert" transform="translate(81 290) scale(1.37)"/>
+    <path fill="#d2fffc" d="M201 277L225 290L201 303Z"/>
+    <use href="#links" stroke="#06223b" stroke-width="13"/>
+    <use href="#links" stroke="#b2ffff" stroke-width="6"/>
+    <path d="M587 290V200L510 142" fill="none" stroke="#ffcd69" stroke-width="6"/>
+    <path d="M587 290L684 192H805" fill="none" stroke="#ecacff" stroke-width="6"/>
+    <use href="#transmitter" transform="translate(325 290) scale(1.45)"/>
+    <use href="#gateway" x="587" y="290"/>
+    <use href="#chip" x="854" y="290"/>
+    <g stroke-width="4" fill="#16293f" stroke-linejoin="round">
+      <circle cx="510" cy="142" r="31" stroke="#ffcd69"/>
+      <path stroke="#ffcd69" d="M493 153V133L523 128L526 153ZM493 145H525"/>
+      <circle cx="805" cy="192" r="31" stroke="#ecacff"/>
+      <path d="M784 179H810V205H784ZM810 187L824 180V204L810 197Z" stroke="#ecacff"/>
+      <rect x="879" y="413" width="98" height="43" rx="15" stroke="#ff8268"/>
+      <path stroke="#ff8268" d="M896 423V446M912 423V446M928 423V446M944 423V446M960 423V446"/>
+    </g>
+    <g font-size="33" stroke="#0f304b" stroke-width="9" stroke-linejoin="round" paint-order="stroke">
+      <text x="452" y="274">CAN</text><text x="721" y="274">FlexRay</text>
+      <text x="485" y="207" fill="#ffdb83">LIN</text><text x="688" y="163" fill="#f3c6ff">Ethernet</text>
+    </g>
+    <path d="M510 107V72H421M805 156V72H867M325 332V492H247M587 333V492H514M854 334V492H777M928 457V492H1000" stroke="#102f4c" stroke-width="6" fill="none"/>
+    <path d="M510 107V72H421M805 156V72H867M325 332V492H247M587 333V492H514M854 334V492H777M928 457V492H1000" stroke="#f2ffff" stroke-width="2.5" fill="none"/>
+    <g font-size="34">
+      <text x="421" y="55">Door window</text><text x="867" y="55">Front camera</text>
+      <text x="240" y="544">V2X radio</text><text x="514" y="544">Gateway</text>
+      <text x="777" y="544">Brake ECU</text><text x="998" y="544">Brake</text>
+    </g>
+  </g>
+</svg>

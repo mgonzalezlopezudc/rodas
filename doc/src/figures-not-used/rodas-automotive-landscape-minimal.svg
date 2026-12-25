@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">RODAS Automotive Communications Landscape (Minimal)</title>
+  <desc id="desc">Minimalistic transparent-background overview of automotive communications scenarios in RODAS: V2V awareness and emergency braking, V2I traffic signals, and V2P pedestrians in SUMO road traffic connected to an in-vehicle network cutaway tracing the warning from the radio to the brakes.</desc>
+
+  <defs>
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#283548"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#F43F5E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="greenGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#F43F5E"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14B8A6"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0EA5E9"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#EA8A00"/>
+    </marker>
+
+    <!-- Minimal Sleek Top-Down Cars (facing right) -->
+    <g id="carMinimalEgo">
+      <ellipse cx="0" cy="0" rx="64" ry="30" fill="url(#cyanGlow)"/>
+      <rect x="-46" y="-20" width="92" height="40" rx="13" fill="#0C3254" stroke="#38BDF8" stroke-width="2.2"/>
+      <rect x="-24" y="-12" width="44" height="24" rx="7" fill="#07192E" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+      <rect x="43" y="-13" width="3.5" height="7" rx="1.5" fill="#E0F2FE"/>
+      <rect x="43" y="6" width="3.5" height="7" rx="1.5" fill="#E0F2FE"/>
+      <circle cx="-2" cy="0" r="4" fill="#38BDF8"/>
+    </g>
+
+    <g id="carMinimalBrake">
+      <circle cx="-46" cy="-10" r="16" fill="url(#redGlow)"/>
+      <circle cx="-46" cy="10" r="16" fill="url(#redGlow)"/>
+      <rect x="-44" y="-19" width="88" height="38" rx="12" fill="#4C1125" stroke="#FB7185" stroke-width="2"/>
+      <rect x="-22" y="-11" width="42" height="22" rx="6.5" fill="#1F0812" stroke="#FB7185" stroke-width="1" stroke-opacity="0.6"/>
+      <rect x="-45" y="-13" width="4" height="8" rx="1.5" fill="#FF3B5C"/>
+      <rect x="-45" y="5" width="4" height="8" rx="1.5" fill="#FF3B5C"/>
+      <circle cx="-2" cy="0" r="3.5" fill="#FB7185"/>
+    </g>
+
+    <g id="carMinimalPeer">
+      <rect x="-40" y="-17" width="80" height="34" rx="11" fill="#1B365C" stroke="#60A5FA" stroke-width="1.6"/>
+      <rect x="-20" y="-10" width="38" height="20" rx="6" fill="#0C1B33" stroke="#60A5FA" stroke-width="0.9" stroke-opacity="0.55"/>
+      <circle cx="-2" cy="0" r="3" fill="#60A5FA"/>
+    </g>
+  </defs>
+
+  <!-- Transparent background (adapts cleanly to both light and dark themes) -->
+
+  <!-- ==================== TOP HALF: EXTERNAL V2X & ROAD LANDSCAPE ==================== -->
+  <g id="road-scene">
+    <text x="36" y="28" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" letter-spacing="1.1">ROAD &amp; V2X SCENARIOS</text>
+    <text x="1044" y="28" text-anchor="end" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11" font-weight="600" fill="#73859E">ETSI ITS-G5  ·  Eclipse SUMO</text>
+
+    <!-- Minimal Asphalt Roadway Band -->
+    <rect x="32" y="98" width="1016" height="114" rx="12" fill="url(#roadGrad)" stroke="#475569" stroke-width="1.2"/>
+    <line x1="50" y1="155" x2="886" y2="155" stroke="#94A3B8" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="16,14"/>
+    <line x1="980" y1="155" x2="1030" y2="155" stroke="#94A3B8" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="16,14"/>
+
+    <!-- Minimal Crosswalk -->
+    <g fill="#E2E8F0" fill-opacity="0.28">
+      <rect x="912" y="106" width="44" height="10" rx="2"/>
+      <rect x="912" y="126" width="44" height="10" rx="2"/>
+      <rect x="912" y="146" width="44" height="10" rx="2"/>
+      <rect x="912" y="166" width="44" height="10" rx="2"/>
+      <rect x="912" y="186" width="44" height="10" rx="2"/>
+    </g>
+
+    <!-- Vehicles -->
+    <use href="#carMinimalPeer" transform="translate(144, 126)"/>
+
+    <use href="#carMinimalEgo" transform="translate(270, 182)"/>
+    <text x="270" y="230" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#0EA5E9">Ego Vehicle</text>
+
+    <use href="#carMinimalBrake" transform="translate(596, 182)"/>
+    <text x="596" y="230" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#F43F5E">Braking Vehicle</text>
+
+    <!-- V2V Cooperative Awareness -->
+    <path d="M 184 136 Q 226 146 248 162" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4,4" marker-end="url(#arr-cyan)"/>
+    <text x="144" y="84" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#0EA5E9">V2V · Awareness</text>
+
+    <!-- V2V Emergency Warning Arc -->
+    <path d="M 590 158 Q 432 66 284 158" fill="none" stroke="#F43F5E" stroke-width="2.4" stroke-dasharray="7,5" marker-end="url(#arr-red)"/>
+    <rect x="358" y="64" width="150" height="25" rx="12.5" fill="#E11D48"/>
+    <text x="433" y="80.3" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">V2V · Brake Warning</text>
+
+    <!-- Minimal Roadside Unit + Traffic Signal (V2I) -->
+    <g transform="translate(840, 70)">
+      <line x1="0" y1="16" x2="0" y2="28" stroke="#64748B" stroke-width="2.6"/>
+      <rect x="-8.5" y="-12" width="17" height="30" rx="4.5" fill="#1E293B" stroke="#64748B" stroke-width="1.3"/>
+      <circle cx="0" cy="-4" r="2.8" fill="#475569"/>
+      <circle cx="0" cy="4" r="2.8" fill="#475569"/>
+      <circle cx="0" cy="11" r="9" fill="url(#greenGlow)"/>
+      <circle cx="0" cy="11" r="3.2" fill="#10B981"/>
+      <path d="M -14 -8 Q -20 2 -14 12" fill="none" stroke="#10B981" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M 14 -8 Q 20 2 14 12" fill="none" stroke="#10B981" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+
+    <!-- V2I Signal Arc -->
+    <path d="M 818 88 Q 744 122 656 170" fill="none" stroke="#10B981" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arr-green)"/>
+    <text x="748" y="84" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#10B981">V2I · Signals</text>
+
+    <!-- Pedestrian / VRU at Crosswalk (V2P) -->
+    <g transform="translate(934, 178)">
+      <circle cx="0" cy="0" r="16" fill="#0D3B3E" stroke="#2DD4BF" stroke-width="1.5"/>
+      <circle cx="0" cy="-6.5" r="3" fill="#5EEAD4"/>
+      <path d="M 0 -3 L 0 4 M -4.5 0 L 4.5 -1 M 0 4 L -3.5 9.5 M 0 4 L 3.5 9.5" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- V2P Arc -->
+    <path d="M 862 86 Q 916 112 930 154" fill="none" stroke="#14B8A6" stroke-width="2.1" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+    <text x="958" y="84" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#14B8A6">V2P · Pedestrians</text>
+  </g>
+
+  <!-- ==================== X-RAY PROJECTION BRIDGE ==================== -->
+  <g id="bridge">
+    <polygon points="224,206 316,206 974,274 104,274" fill="url(#beamGrad)"/>
+    <line x1="224" y1="206" x2="104" y2="274" stroke="#0EA5E9" stroke-width="1.1" stroke-opacity="0.45" stroke-dasharray="4,5"/>
+    <line x1="316" y1="206" x2="974" y2="274" stroke="#0EA5E9" stroke-width="1.1" stroke-opacity="0.45" stroke-dasharray="4,5"/>
+  </g>
+
+  <!-- ==================== BOTTOM HALF: INSIDE THE VEHICLE (RADIO TO BRAKES) ==================== -->
+  <g id="inside-vehicle">
+    <text x="36" y="264" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11.5" font-weight="700" fill="#EA8A00" letter-spacing="1.1">IN-VEHICLE NETWORKS</text>
+    <text x="1044" y="264" text-anchor="end" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11" font-weight="600" fill="#73859E">From radio to brakes</text>
+
+    <!-- Minimal Translucent Car Cutaway Outline -->
+    <path d="M 88 286 C 58 290, 46 312, 46 344 C 46 376, 58 398, 88 402 L 924 402 C 994 402, 1034 378, 1034 344 C 1034 310, 994 286, 924 286 Z" fill="#0EA5E9" fill-opacity="0.06" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.7"/>
+
+    <!-- Subtle Front & Rear Wheel Accents -->
+    <rect x="170" y="278" width="62" height="8" rx="3" fill="#475569" fill-opacity="0.35" stroke="#64748B" stroke-width="1.2"/>
+    <rect x="170" y="402" width="62" height="8" rx="3" fill="#475569" fill-opacity="0.35" stroke="#64748B" stroke-width="1.2"/>
+    <rect x="894" y="278" width="66" height="8" rx="3" fill="#F43F5E" fill-opacity="0.25" stroke="#F43F5E" stroke-width="1.5"/>
+    <rect x="894" y="402" width="66" height="8" rx="3" fill="#F43F5E" fill-opacity="0.25" stroke="#F43F5E" stroke-width="1.5"/>
+
+    <!-- Clean Connected End-to-End Flow Arrows -->
+    <line x1="202" y1="338" x2="324" y2="338" stroke="#0EA5E9" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+    <line x1="386" y1="338" x2="492" y2="338" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+    <line x1="612" y1="338" x2="704" y2="338" stroke="#EA8A00" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+    <line x1="766" y1="338" x2="858" y2="338" stroke="#F43F5E" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+    <!-- Brake Caliper Lines routed cleanly right of Brakes node -->
+    <path d="M 918 338 L 934 338 L 934 288" fill="none" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 934 338 L 934 400" fill="none" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- ===== 5 CLEAN ICONIC NODES ===== -->
+    <!-- 1. V2X Radio -->
+    <g transform="translate(174, 338)">
+      <circle cx="0" cy="0" r="26" fill="#0EA5E9" fill-opacity="0.14" stroke="#0EA5E9" stroke-width="2"/>
+      <circle cx="0" cy="5" r="3.2" fill="#0EA5E9"/>
+      <path d="M -7 0 A 10 10 0 0 1 7 0" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M -12 -5 A 16 16 0 0 1 12 -5" fill="none" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="0" y="45" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9">V2X Radio</text>
+    </g>
+
+    <!-- 2. Gateway / TSN -->
+    <g transform="translate(358, 338)">
+      <circle cx="0" cy="0" r="26" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6" stroke-width="2"/>
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="none" stroke="#3B82F6" stroke-width="2"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="-6" cy="0" r="2.2" fill="#3B82F6"/>
+      <circle cx="6" cy="0" r="2.2" fill="#3B82F6"/>
+      <text x="0" y="45" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#3B82F6">Gateway · TSN</text>
+    </g>
+
+    <!-- 3. Vehicle Buses -->
+    <g transform="translate(556, 338)">
+      <rect x="-56" y="-23" width="112" height="46" rx="12" fill="#F59E0B" fill-opacity="0.12" stroke="#EA8A00" stroke-width="1.9"/>
+      <text x="0" y="-4" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#EA8A00">CAN · FlexRay</text>
+      <text x="0" y="12" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#8B5CF6">LIN · Ethernet</text>
+      <text x="0" y="45" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#EA8A00">Vehicle Buses</text>
+    </g>
+
+    <!-- 4. Control ECU -->
+    <g transform="translate(738, 338)">
+      <circle cx="0" cy="0" r="26" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="2"/>
+      <rect x="-9" y="-9" width="18" height="18" rx="3" fill="none" stroke="#10B981" stroke-width="2"/>
+      <rect x="-3.5" y="-3.5" width="7" height="7" rx="1" fill="#10B981"/>
+      <text x="0" y="45" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#10B981">Control ECU</text>
+    </g>
+
+    <!-- 5. Brakes -->
+    <g transform="translate(892, 338)">
+      <circle cx="0" cy="0" r="32" fill="url(#redGlow)"/>
+      <circle cx="0" cy="0" r="26" fill="#F43F5E" fill-opacity="0.16" stroke="#F43F5E" stroke-width="2.2"/>
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#F43F5E" stroke-width="2"/>
+      <circle cx="0" cy="0" r="3.5" fill="#F43F5E"/>
+      <path d="M 8 -9 A 12 12 0 0 1 12 4" fill="none" stroke="#F43F5E" stroke-width="3.2" stroke-linecap="round"/>
+      <text x="0" y="45" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#F43F5E">Brakes</text>
+    </g>
+  </g>
+</svg>

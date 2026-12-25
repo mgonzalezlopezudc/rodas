@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">Connected traffic at a city intersection</title>
+  <desc id="desc">Three cars share a lane as a platoon. In the other direction, a car approaching a red light sends a brake warning to the car behind it.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="540" rx="20"/></clipPath>
+    <style>
+      .ground {fill:#baddab}
+      .pave {fill:#f4e3bf}
+      .road {fill:#405369}
+      .river {fill:#58c4d2}
+      .crown {fill:#48a878}
+      .leaf {fill:#91d573}
+      .roof {fill:#eb985f}
+      .trim {stroke:#ffda96}
+      .curb {stroke:#e6d1a5}
+      @media (prefers-color-scheme:dark) {
+        .ground {fill:#285451}
+        .pave {fill:#53676e}
+        .road {fill:#1e3046}
+        .river {fill:#196e89}
+        .crown {fill:#267365}
+        .leaf {fill:#4da67a}
+        .roof {fill:#ac6450}
+        .trim {stroke:#ffc074}
+        .curb {stroke:#769198}
+      }
+    </style>
+    <linearGradient id="lagoon" x2="0" y2="1">
+      <stop stop-color="#2196c7"/><stop offset=".13" stop-color="#63fbff"/>
+      <stop offset=".45" stop-color="#00d9dd"/><stop offset=".78" stop-color="#00b6ce"/>
+      <stop offset="1" stop-color="#1680ae"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fa731d"/><stop offset=".16" stop-color="#ffdc72"/>
+      <stop offset=".68" stop-color="#ffb02d"/><stop offset="1" stop-color="#d96329"/>
+    </linearGradient>
+    <linearGradient id="windscreen" x2=".8" y2=".6">
+      <stop stop-color="#172039"/><stop offset=".48" stop-color="#355576"/>
+      <stop offset=".49" stop-color="#4f7390"/><stop offset=".64" stop-color="#416680"/>
+      <stop offset=".65" stop-color="#233749"/><stop offset="1" stop-color="#14213a"/>
+    </linearGradient>
+    <!-- A vehicle faces east. The roof and hood inherit the paint. -->
+    <g id="car">
+      <path d="M-65 -30Q-56 -37 36 -35Q72 -35 76 -14V21Q76 38 44 40H-53Q-73 40 -73 18V-10Z" fill="#081c32" opacity=".38"/>
+      <path d="M-52 -32H44Q69 -32 72 -18Q76 -1 72 18Q69 32 44 32H-52Q-72 32 -72 20V-20Q-72 -32 -52 -32Z" stroke="#122d42" stroke-width="1.25"/>
+      <path d="M-63 -28Q-55 -31 36 -30L58 -27M41 29H-58" fill="none" stroke="#fff" stroke-opacity=".69" stroke-width="1.6"/>
+      <path fill="#102037" d="M-42 -26Q-11 -30 16 -26L37 -21Q41 0 37 21L16 26Q-11 30 -42 26L-54 19Q-57 0 -54 -19Z"/>
+      <path fill="url(#windscreen)" d="M-51 -19L-37 -15V15L-51 19Q-56 0 -51 -19ZM14 -20L35 -23Q40 0 35 23L14 20Q18 0 14 -20Z"/>
+      <path d="M-31 -20H10Q16 0 10 20H-31Q-39 0 -31 -20Z"/>
+      <path fill="#f3ffff" opacity=".5" d="M-37 -25L-12 -26V-22ZM-9 -26H13L21 -23L-9 -22ZM-37 25L-12 26V22ZM-9 26H13L21 23L-9 22Z"/>
+      <path fill="none" stroke="#051e32" stroke-opacity=".3" stroke-width="1" d="M43 -21L61 -16V16L43 21M-8 -32V-28M-8 32V28M-54 -23V23"/>
+      <path fill="none" stroke="#fffbce" stroke-width="3.6" stroke-linecap="round" d="M60 -27Q69 -25 70 -14M60 27Q69 25 70 14"/>
+      <path fill="#ff4653" d="M-70 -12Q-72 -27 -59 -29L-65 -17ZM-70 12Q-72 27 -59 29L-65 17Z"/>
+      <path stroke="#102039" stroke-width="3" d="M71 -9V9M-69 -8V8"/>
+      <path stroke="#18455d" stroke-width="1.2" d="M16 -31Q15 -43 21 -40L24 -32ZM16 31Q15 43 21 40L24 32Z"/>
+    </g>
+    <g id="alert">
+      <path d="M-6 -23Q0 -32 6 -23L29 16Q33 24 24 24H-24Q-33 24 -29 16Z" fill="#fc5847" stroke="#fff6d8" stroke-width="4"/>
+      <path d="M0 -10V5" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <circle cy="15" r="3.4" fill="white"/>
+    </g>
+    <g id="transmitter">
+      <circle r="13" fill="#0c405b" stroke="#a2fffe" stroke-width="3"/>
+      <circle r="5" fill="#fff"/>
+      <path d="M-19 -13Q-28 0 -19 13M19 -13Q28 0 19 13M-28 -20Q-42 0 -28 20M28 -20Q42 0 28 20" fill="none" stroke="#16485f" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-19 -13Q-28 0 -19 13M19 -13Q28 0 19 13M-28 -20Q-42 0 -28 20M28 -20Q42 0 28 20" fill="none" stroke="#92ffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="tree">
+      <circle r="31" cx="7" cy="9" fill="#132f3d" opacity=".24"/>
+      <circle r="29" fill="#1e7259"/>
+      <circle class="crown" r="26" cx="-3" cy="-4"/>
+      <path class="leaf" d="M-27 4Q-34 -11 -22 -21Q-9 -36 9 -27Q24 -21 21 -13Q0 -21 -7 -12Q-21 -12 -27 4Z"/>
+      <circle class="leaf" cx="-15" cy="3" r="4"/>
+      <path d="M-8 11Q-1 6 0 -7M-2 2L8 1" stroke="#236b55" fill="none" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="roof">
+      <rect x="7" y="12" width="160" height="120" rx="3" fill="#163342" opacity=".3"/>
+      <path class="roof trim" d="M0 0H160V120H0Z" stroke-width="5"/>
+      <path d="M0 0L42 49H118L160 0M0 120L42 49M160 120L118 49" stroke="#973b34" stroke-opacity=".55" fill="#913c38" fill-opacity=".29" stroke-width="3"/>
+      <path class="trim" d="M0 4L42 52H118L160 4" stroke-width="3" fill="none"/>
+      <path fill="#23506b" class="trim" stroke-width="2" d="M38 68H123V105H38Z"/>
+      <path d="M59 68V105M80 68V105M101 68V105M38 86H123" stroke="#90bfd2" stroke-width="2"/>
+    </g>
+    <g id="crossing" fill="#f3eacf">
+      <path d="M0 0h46v16H0ZM0 25h46v16H0ZM0 50h46v16H0ZM0 75h46v16H0ZM0 100h46v16H0Z"/>
+    </g>
+    <g id="signal">
+      <rect x="-47" y="-20" width="94" height="40" rx="13" fill="#132b3f" stroke="#fdf2d4" stroke-width="3"/>
+      <circle cx="-28" r="12" fill="#fe544f"/><circle cx="-28" r="7" fill="#ff9a76"/>
+      <circle r="11" fill="#73503e"/><circle cx="28" r="11" fill="#14575b"/>
+    </g>
+    <g id="boat">
+      <path fill="none" stroke="#ddfffb" stroke-width="3" d="M0 -25L-23 42M0 -25L23 42"/>
+      <path fill="#fffee6" d="M0 -31Q20 -18 13 29H-13Q-20 -18 0 -31Z"/>
+      <rect x="-10" y="-6" width="20" height="25" rx="4" fill="#e77b46"/>
+      <path stroke="#224e71" stroke-width="6" d="M-8 -3H8"/>
+    </g>
+    <g id="district">
+      <path class="ground" d="M0 0H1200V540H0Z"/>
+      <path class="pave" d="M0 101H1200V435H0ZM777 0H1081V540H777ZM41 0H66V540H41ZM395 0H424V540H395ZM551 0H584V540H551Z"/>
+      <path class="river" d="M200 0H350L265 540H115Z"/>
+      <path d="M213 0L128 540M336 0L251 540" stroke="#107b96" opacity=".65" stroke-width="7"/>
+      <path d="M200 0L115 540M350 0L265 540" stroke="#faf2ce" stroke-width="10"/>
+      <path d="M246 10l-8 46m60 -24l-11 64m20 -54l-5 24M159 460l-6 28m69 -4l-6 44m28 -87l-8 49" stroke="#a2f5ee" stroke-width="4" opacity=".74"/>
+      <use href="#boat" transform="translate(261 51) rotate(9)"/>
+      <use href="#boat" transform="translate(184 493) rotate(189)"/>
+      <use href="#roof" x="-35" y="-53"/>
+      <use href="#roof" x="577" y="-50"/>
+      <use href="#roof" x="1114" y="-53"/>
+      <use href="#roof" x="337" y="460"/>
+      <use href="#roof" x="1092" y="469"/>
+      <use href="#tree" x="30" y="90"/><use href="#tree" x="97" y="96"/>
+      <use href="#tree" x="161" y="54"/><use href="#tree" x="372" y="73"/>
+      <use href="#tree" x="457" y="19"/><use href="#tree" x="482" y="91"/>
+      <use href="#tree" x="536" y="54"/><use href="#tree" x="635" y="92"/>
+      <use href="#tree" x="760" y="49"/><use href="#tree" x="1088" y="63"/>
+      <use href="#tree" x="1180" y="86"/><use href="#tree" x="19" y="472"/>
+      <use href="#tree" x="90" y="495"/><use href="#tree" x="300" y="487"/>
+      <use href="#tree" x="526" y="478"/><use href="#tree" x="619" y="508"/>
+      <use href="#tree" x="667" y="457"/><use href="#tree" x="764" y="512"/>
+      <use href="#tree" x="1080" y="490"/><use href="#tree" x="1151" y="469"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <use href="#district"/>
+    <!-- A two-way boulevard crosses the canal and meets a side street. -->
+    <path d="M0 122H1200M0 418H1200" class="curb" stroke-width="26"/>
+    <path d="M0 136H1200V404H0Z" class="road"/>
+    <path d="M812 0V101Q812 136 777 136V404Q812 404 812 439V540H1046V439Q1046 404 1081 404V136Q1046 136 1046 101V0Z" class="road"/>
+    <path d="M0 148H730M0 392H730M1082 148H1200M1082 392H1200" stroke="#f2eddb" stroke-width="4"/>
+    <path d="M0 265H768M0 275H768M929 0V62M929 478V540M1076 265H1200M1076 275H1200" stroke="#ffcd69" stroke-width="4"/>
+    <use href="#crossing" x="777" y="149"/><use href="#crossing" x="777" y="276"/>
+    <use href="#crossing" transform="translate(821 126) rotate(-90) scale(.8 1.87)"/>
+    <use href="#crossing" transform="translate(821 452) rotate(-90) scale(.8 1.87)"/>
+    <path stroke="#f2eddb" stroke-width="8" d="M749 279V390M1074 149V263"/>
+    <use href="#car" transform="translate(982 21) rotate(-90) scale(.86)" fill="#f18971"/>
+    <use href="#car" transform="translate(874 522) rotate(90) scale(.86)" fill="#fcde85"/>
+    <use href="#car" transform="translate(1165 206) rotate(180)" fill="#fef3ce"/>
+    <use href="#car" transform="translate(939 206) rotate(180) scale(.87)" fill="#a896db"/>
+    <!-- Westbound platoon -->
+    <g fill="#ceeafa">
+      <use href="#car" transform="translate(270 206) rotate(180)"/>
+      <use href="#car" transform="translate(475 206) rotate(180)"/>
+      <use href="#car" transform="translate(680 206) rotate(180)"/>
+    </g>
+    <path d="M274 206H680" stroke="#143451" stroke-width="8"/>
+    <path d="M274 206H680" stroke="#91fff7" stroke-width="4" stroke-dasharray="10 8"/>
+    <use href="#transmitter" transform="translate(279 206) scale(.72)"/>
+    <use href="#transmitter" transform="translate(484 206) scale(.72)"/>
+    <use href="#transmitter" transform="translate(689 206) scale(.72)"/>
+    <path d="M54 206H152M54 206L77 185M54 206L77 227" stroke="#ecebd7" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+    <!-- A red light and a wireless brake warning -->
+    <use href="#car" transform="translate(171 333) scale(1.25)" fill="url(#lagoon)"/>
+    <use href="#car" transform="translate(616 333) scale(1.15)" fill="url(#gold)"/>
+    <path fill="none" stroke="#ff816b" stroke-linecap="round" stroke-width="6" d="M524 307L503 298M524 319H497M524 359L503 368M524 347H497"/>
+    <path d="M162 333H609L723 440" stroke="#142d47" stroke-width="10" fill="none"/>
+    <path d="M162 333H609L723 440" stroke="#96ffff" stroke-width="5" stroke-dasharray="12 9" fill="none"/>
+    <path d="M291 333L317 320V346ZM449 333L475 320V346Z" fill="#d0fffc"/>
+    <use href="#alert" x="385" y="333"/>
+    <use href="#transmitter" x="162" y="333"/><use href="#transmitter" x="609" y="333"/>
+    <use href="#signal" x="723" y="440"/>
+  </g>
+</svg>

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">Automotive and Vehicular Communications Overview (Minimal)</title>
+  <desc id="desc">Minimalistic transparent-background Chapter 1 overview showing a connected vehicle linked to external V2V, V2I, and V2P communications, its internal functional domains, the four-tier automotive protocol hierarchy from LIN to Ethernet TSN and ITS-G5, and three core engineering requirements.</desc>
+
+  <defs>
+    <linearGradient id="dividerGrad" gradientUnits="userSpaceOnUse" x1="554" y1="28" x2="554" y2="404">
+      <stop offset="0%" stop-color="#64748B" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#64748B" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="greenDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0EA5E9"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14B8A6"/>
+    </marker>
+  </defs>
+
+  <!-- Transparent background (adapts cleanly to both light and dark themes) -->
+
+  <!-- ==================== LEFT HALF: THE CONNECTED VEHICLE ==================== -->
+  <g id="connected-vehicle">
+    <text x="36" y="30" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" letter-spacing="1.1">INSIDE &amp; OUTSIDE THE VEHICLE</text>
+
+    <!-- External V2X Boundary Arc -->
+    <path d="M 64 134 Q 284 102 504 134" fill="none" stroke="#0EA5E9" stroke-width="1.2" stroke-opacity="0.4" stroke-dasharray="5,5"/>
+
+    <!-- V2V Icon + Label -->
+    <g transform="translate(136, 80)">
+      <circle cx="0" cy="0" r="20" fill="#0EA5E9" fill-opacity="0.14" stroke="#0EA5E9" stroke-width="1.7"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="4" fill="none" stroke="#0EA5E9" stroke-width="1.7"/>
+      <text x="0" y="34" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#0EA5E9">V2V</text>
+    </g>
+
+    <!-- V2I Icon + Label -->
+    <g transform="translate(284, 72)">
+      <circle cx="0" cy="0" r="20" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1.7"/>
+      <rect x="-5.5" y="-10" width="11" height="20" rx="2.5" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+      <circle cx="0" cy="-4.5" r="1.8" fill="#64748B"/>
+      <circle cx="0" cy="0" r="1.8" fill="#64748B"/>
+      <circle cx="0" cy="5" r="4.5" fill="url(#greenDot)"/>
+      <circle cx="0" cy="5" r="2" fill="#10B981"/>
+      <text x="0" y="34" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#10B981">V2I</text>
+    </g>
+
+    <!-- V2P Icon + Label -->
+    <g transform="translate(432, 80)">
+      <circle cx="0" cy="0" r="20" fill="#14B8A6" fill-opacity="0.14" stroke="#14B8A6" stroke-width="1.7"/>
+      <circle cx="0" cy="-6" r="2.7" fill="#14B8A6"/>
+      <path d="M 0 -3 L 0 3.5 M -4.2 0 L 4.2 -1 M 0 3.5 L -3.2 9 M 0 3.5 L 3.2 9" stroke="#14B8A6" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="0" y="34" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#14B8A6">V2P</text>
+    </g>
+
+    <!-- Minimal V2X Wireless Arcs -->
+    <path d="M 158 102 Q 208 128 250 158" fill="none" stroke="#0EA5E9" stroke-width="1.8" stroke-dasharray="4,4" marker-end="url(#arr-cyan)"/>
+    <path d="M 284 114 L 284 154" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4,4" marker-end="url(#arr-green)"/>
+    <path d="M 410 102 Q 360 128 318 158" fill="none" stroke="#14B8A6" stroke-width="1.8" stroke-dasharray="4,4" marker-end="url(#arr-teal)"/>
+
+    <!-- ===== CLEAN HORIZONTAL X-RAY VEHICLE SILHOUETTE ===== -->
+    <g id="minimal-car" transform="translate(-6, 8)">
+      <!-- Wheels -->
+      <rect x="136" y="180" width="52" height="10" rx="3.5" fill="#475569" fill-opacity="0.35" stroke="#64748B" stroke-width="1.3"/>
+      <rect x="136" y="318" width="52" height="10" rx="3.5" fill="#475569" fill-opacity="0.35" stroke="#64748B" stroke-width="1.3"/>
+      <rect x="380" y="180" width="54" height="10" rx="3.5" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.6"/>
+      <rect x="380" y="318" width="54" height="10" rx="3.5" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.6"/>
+
+      <!-- Translucent Car Body -->
+      <path d="M 96 196 C 72 204, 66 226, 66 254 C 66 282, 72 304, 96 312 L 420 312 C 468 312, 502 292, 502 254 C 502 216, 468 196, 420 196 Z" fill="#0EA5E9" fill-opacity="0.07" stroke="#0EA5E9" stroke-opacity="0.72" stroke-width="1.8"/>
+
+      <!-- Subtle Windshield Contour -->
+      <path d="M 358 208 Q 378 254 358 300" fill="none" stroke="#0EA5E9" stroke-width="1.1" stroke-opacity="0.3"/>
+
+      <!-- Headlights & Taillights -->
+      <rect x="496" y="218" width="5" height="16" rx="2.5" fill="#38BDF8"/>
+      <rect x="496" y="274" width="5" height="16" rx="2.5" fill="#38BDF8"/>
+      <rect x="65" y="218" width="4" height="16" rx="2" fill="#F43F5E"/>
+      <rect x="65" y="274" width="4" height="16" rx="2" fill="#F43F5E"/>
+
+      <!-- Internal Minimal Domain Wires -->
+      <!-- 1. Body / LIN (Rear, Violet) -->
+      <path d="M 244 254 L 154 254 L 154 214" fill="none" stroke="#8B5CF6" stroke-width="2.4"/>
+      <path d="M 154 254 L 154 294" fill="none" stroke="#8B5CF6" stroke-width="2.4"/>
+      <circle cx="154" cy="214" r="5.5" fill="#8B5CF6" fill-opacity="0.22" stroke="#8B5CF6" stroke-width="1.8"/>
+      <circle cx="154" cy="294" r="5.5" fill="#8B5CF6" fill-opacity="0.22" stroke="#8B5CF6" stroke-width="1.8"/>
+
+      <!-- 2. Powertrain / CAN (Mid-Front Upper, Amber) -->
+      <path d="M 326 242 L 366 242 L 366 218" fill="none" stroke="#EA8A00" stroke-width="2.5"/>
+      <circle cx="366" cy="218" r="5.5" fill="#F59E0B" fill-opacity="0.24" stroke="#EA8A00" stroke-width="1.8"/>
+
+      <!-- 3. Chassis & Safety / FlexRay Dual-Ch (Front Wheels, Emerald + Rose) -->
+      <path d="M 326 264 L 407 264 L 407 316" fill="none" stroke="#10B981" stroke-width="2.3"/>
+      <path d="M 326 269 L 402 269 L 402 316" fill="none" stroke="#F43F5E" stroke-width="1.8"/>
+      <path d="M 407 264 L 407 192" fill="none" stroke="#10B981" stroke-width="2.3"/>
+      <circle cx="407" cy="204" r="5.5" fill="#10B981" fill-opacity="0.24" stroke="#10B981" stroke-width="1.8"/>
+      <circle cx="407" cy="304" r="5.5" fill="#10B981" fill-opacity="0.24" stroke="#10B981" stroke-width="1.8"/>
+
+      <!-- 4. ADAS / Ethernet TSN Backbone (Center to Front Nose, Blue) -->
+      <line x1="328" y1="254" x2="462" y2="254" stroke="#3B82F6" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="466" cy="254" r="6" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="2"/>
+
+      <!-- Central Hub: Gateway / HPC (Rich crisp anchor badge in both modes) -->
+      <circle cx="286" cy="254" r="44" fill="url(#hubGlow)"/>
+      <rect x="242" y="230" width="88" height="48" rx="10" fill="#0F294A" stroke="#0EA5E9" stroke-width="2"/>
+      <text x="286" y="250" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Gateway</text>
+      <text x="286" y="265" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="600" fill="#7DD3FC">HPC · OBU</text>
+
+      <!-- Clean Color-Keyed Domain Legend Below Vehicle -->
+      <g font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="700">
+        <circle cx="106" cy="356" r="4" fill="#8B5CF6"/>
+        <text x="116" y="360" fill="#8B5CF6">Body</text>
+        <text x="116" y="375" font-size="9.6" font-weight="600" fill="#73859E">LIN</text>
+
+        <circle cx="198" cy="356" r="4" fill="#EA8A00"/>
+        <text x="208" y="360" fill="#EA8A00">Powertrain</text>
+        <text x="208" y="375" font-size="9.6" font-weight="600" fill="#73859E">CAN</text>
+
+        <circle cx="320" cy="356" r="4" fill="#10B981"/>
+        <text x="330" y="360" fill="#10B981">Chassis</text>
+        <text x="330" y="375" font-size="9.6" font-weight="600" fill="#73859E">FlexRay</text>
+
+        <circle cx="422" cy="356" r="4" fill="#3B82F6"/>
+        <text x="432" y="360" fill="#3B82F6">ADAS</text>
+        <text x="432" y="375" font-size="9.6" font-weight="600" fill="#73859E">Ethernet TSN</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle Vertical Divider -->
+  <line x1="554" y1="28" x2="554" y2="404" stroke="url(#dividerGrad)" stroke-width="1.4"/>
+
+  <!-- ==================== RIGHT HALF: PROTOCOL STACK & CORE PILLARS ==================== -->
+  <g id="protocol-stack" transform="translate(592, 0)">
+    <text x="0" y="30" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" letter-spacing="1.1">NETWORK HIERARCHY</text>
+
+    <!-- Layer 1: Road & V2X -->
+    <g transform="translate(0, 54)">
+      <rect x="0" y="0" width="452" height="54" rx="10" fill="#0EA5E9" fill-opacity="0.10" stroke="#0EA5E9" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="9" y="11" width="4" height="32" rx="2" fill="#0EA5E9"/>
+      <text x="24" y="24" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0EA5E9">Vehicular V2X &amp; Traffic</text>
+      <text x="24" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" font-weight="600" fill="#73859E">ETSI ITS-G5  ·  Eclipse SUMO</text>
+      <text x="434" y="31" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.6" font-weight="700" fill="#73859E">5.9 GHz</text>
+    </g>
+
+    <!-- Layer 2: Backbone & Middleware -->
+    <g transform="translate(0, 120)">
+      <rect x="0" y="0" width="452" height="54" rx="10" fill="#3B82F6" fill-opacity="0.10" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="9" y="11" width="4" height="32" rx="2" fill="#3B82F6"/>
+      <text x="24" y="24" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#3B82F6">Backbone &amp; Services</text>
+      <text x="24" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" font-weight="600" fill="#73859E">Automotive Ethernet TSN  ·  SOME/IP</text>
+      <text x="434" y="31" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.6" font-weight="700" fill="#73859E">100M – 10G</text>
+    </g>
+
+    <!-- Layer 3: Control & Safety Buses -->
+    <g transform="translate(0, 186)">
+      <rect x="0" y="0" width="452" height="54" rx="10" fill="#10B981" fill-opacity="0.10" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="9" y="11" width="4" height="32" rx="2" fill="#10B981"/>
+      <text x="24" y="24" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#10B981">Control &amp; Safety Buses</text>
+      <text x="24" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" font-weight="600" fill="#73859E">CAN / FD / XL  ·  FlexRay  ·  10BASE-T1S</text>
+      <text x="434" y="31" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.6" font-weight="700" fill="#73859E">0.5 – 20M</text>
+    </g>
+
+    <!-- Layer 4: Edge Sub-Bus -->
+    <g transform="translate(0, 252)">
+      <rect x="0" y="0" width="452" height="54" rx="10" fill="#8B5CF6" fill-opacity="0.10" stroke="#8B5CF6" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="9" y="11" width="4" height="32" rx="2" fill="#8B5CF6"/>
+      <text x="24" y="24" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#8B5CF6">Low-Cost Edge</text>
+      <text x="24" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" font-weight="600" fill="#73859E">LIN Single-Wire  ·  Body Actuators</text>
+      <text x="434" y="31" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.6" font-weight="700" fill="#73859E">19.2k</text>
+    </g>
+
+    <!-- Core Engineering Pillars -->
+    <text x="0" y="338" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11" font-weight="700" fill="#73859E" letter-spacing="1.0">DRIVING REQUIREMENTS</text>
+
+    <g transform="translate(0, 354)" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="700">
+      <rect x="0" y="0" width="142" height="34" rx="17" fill="#F43F5E" fill-opacity="0.12" stroke="#F43F5E" stroke-opacity="0.7" stroke-width="1.3"/>
+      <circle cx="18" cy="17" r="4" fill="#F43F5E"/>
+      <text x="30" y="21" fill="#F43F5E">Real-Time</text>
+
+      <rect x="154" y="0" width="148" height="34" rx="17" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.3"/>
+      <circle cx="172" cy="17" r="4" fill="#10B981"/>
+      <text x="184" y="21" fill="#10B981">Safety (ASIL)</text>
+
+      <rect x="314" y="0" width="138" height="34" rx="17" fill="#0EA5E9" fill-opacity="0.12" stroke="#0EA5E9" stroke-opacity="0.7" stroke-width="1.3"/>
+      <circle cx="332" cy="17" r="4" fill="#0EA5E9"/>
+      <text x="344" y="21" fill="#0EA5E9">Low Harness</text>
+    </g>
+  </g>
+</svg>

@@ -18,6 +18,14 @@ core engineering forces behind **in-vehicle** and **vehicular (V2X)**
 communications, and maps out a coherent learning path through INET's
 automotive models.
 
+.. figure:: figures/brake_warning_path.svg
+   :alt: A vehicle receives a wireless brake warning; a CAN message reaches the brake ECU and a gateway forwards the command over FlexRay to the brake actuator.
+   :align: center
+   :width: 100%
+
+   An example path from a wireless brake warning to a brake actuator through
+   in-vehicle networks.
+
 .. _ug:sec:automotive:why-different:
 
 Why Vehicles Need Specialized Networks

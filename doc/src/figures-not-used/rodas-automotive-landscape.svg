@@ -1,0 +1,564 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">RODAS Global Landscape of Automotive Communications Scenarios</title>
+  <desc id="desc">Panoramic automotive communications landscape showing V2V platooning, emergency braking DENM with 3D truck shadowing, V2I smart intersection GLOSA, V2P crosswalk protection, SUMO traffic co-simulation, and an X-ray cutaway of the ego vehicle tracing a warning from the 5.9 GHz radio through gateways, Ethernet TSN, CAN, LIN, and FlexRay to the brake actuators.</desc>
+
+  <defs>
+    <!-- Canvas & Surface Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1120"/>
+      <stop offset="50%" stop-color="#0F1B33"/>
+      <stop offset="100%" stop-color="#0A1326"/>
+    </linearGradient>
+
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D192E"/>
+      <stop offset="100%" stop-color="#112240"/>
+    </linearGradient>
+
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B162B"/>
+      <stop offset="100%" stop-color="#132442"/>
+    </linearGradient>
+
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B273B"/>
+      <stop offset="50%" stop-color="#172234"/>
+      <stop offset="100%" stop-color="#121C2C"/>
+    </linearGradient>
+
+    <linearGradient id="xrayBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="cutawayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C172B"/>
+      <stop offset="100%" stop-color="#101E38"/>
+    </linearGradient>
+
+    <linearGradient id="chassisFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#132544" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#172E54" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#132544" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="emblemBlade" gradientUnits="userSpaceOnUse" x1="130" y1="385" x2="250" y2="145">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="48%" stop-color="#0095FF"/>
+      <stop offset="100%" stop-color="#0044FF"/>
+    </linearGradient>
+
+    <linearGradient id="shadowCone" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="bldgShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="tsnSpine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+
+    <radialGradient id="brakeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F43F5E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="egoHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#0095FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0095FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="greenLightGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Technical Micro-Grid -->
+    <pattern id="techGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-width="0.6" stroke-opacity="0.055"/>
+    </pattern>
+
+    <!-- Arrowhead Markers -->
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+
+    <!-- Clip for Road Viewport -->
+    <clipPath id="roadClip">
+      <rect x="24" y="74" width="1152" height="248" rx="12"/>
+    </clipPath>
+
+    <!-- Mini RODAS Emblem Arm -->
+    <g id="swirlArmMini">
+      <path fill="url(#emblemBlade)" d="M 161 394 C 112 355, 88 312, 90 260 C 92.5 195, 130 123, 185 123 C 222 123, 245 132, 256 156 C 234 152, 212 146, 192 148 C 152 152, 103 225, 114 300 Q 116 308, 119 295 C 128 205, 205 175, 268 210 C 190 200, 106 292, 161 394 Z"/>
+      <circle cx="256" cy="156" r="11" fill="#FFFFFF" stroke="#0044FF" stroke-width="3"/>
+    </g>
+
+    <!-- Reusable Top-Down Sleek Car Symbols (facing right) -->
+    <g id="carBlue">
+      <rect x="-39" y="-17" width="78" height="34" rx="11" fill="#1E3A5F" stroke="#60A5FA" stroke-width="1.6"/>
+      <path d="M -22 -12 L 10 -12 C 16 -12, 20 -9, 22 -5 L 22 5 C 20 9, 16 12, 10 12 L -22 12 C -26 12, -28 8, -28 4 L -28 -4 C -28 -8, -26 -12, -22 -12 Z" fill="#0B1528" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.7"/>
+      <rect x="-15" y="-9" width="22" height="18" rx="4" fill="#1E40AF" fill-opacity="0.55"/>
+      <rect x="36" y="-12" width="3" height="6" rx="1.5" fill="#E0F2FE"/>
+      <rect x="36" y="6" width="3" height="6" rx="1.5" fill="#E0F2FE"/>
+      <rect x="-39" y="-12" width="2.5" height="6" rx="1" fill="#FB7185" fill-opacity="0.7"/>
+      <rect x="-39" y="6" width="2.5" height="6" rx="1" fill="#FB7185" fill-opacity="0.7"/>
+      <circle cx="-4" cy="0" r="2.8" fill="#38BDF8"/>
+    </g>
+
+    <g id="carEgo">
+      <ellipse cx="0" cy="0" rx="58" ry="29" fill="url(#egoHalo)"/>
+      <rect x="-43" y="-19" width="86" height="38" rx="12" fill="#0E3456" stroke="#00E5FF" stroke-width="2.2"/>
+      <path d="M -24 -13.5 L 12 -13.5 C 18 -13.5, 22 -10, 24 -5.5 L 24 5.5 C 22 10, 18 13.5, 12 13.5 L -24 13.5 C -28 13.5, -31 9, -31 4.5 L -31 -4.5 C -31 -9, -28 -13.5, -24 -13.5 Z" fill="#071527" stroke="#38BDF8" stroke-width="1.1"/>
+      <rect x="-16" y="-10" width="24" height="20" rx="4.5" fill="#0284C7" fill-opacity="0.45"/>
+      <rect x="40" y="-13" width="3.5" height="7" rx="1.5" fill="#E0F2FE"/>
+      <rect x="40" y="6" width="3.5" height="7" rx="1.5" fill="#E0F2FE"/>
+      <rect x="-43" y="-13" width="3" height="7" rx="1" fill="#FB7185"/>
+      <rect x="-43" y="6" width="3" height="7" rx="1" fill="#FB7185"/>
+      <circle cx="-4" cy="0" r="4" fill="#00E5FF" stroke="#082F49" stroke-width="1.2"/>
+    </g>
+
+    <g id="carBrake">
+      <circle cx="-42" cy="-10" r="14" fill="url(#brakeGlow)"/>
+      <circle cx="-42" cy="10" r="14" fill="url(#brakeGlow)"/>
+      <rect x="-39" y="-17" width="78" height="34" rx="11" fill="#3B1526" stroke="#FB7185" stroke-width="2"/>
+      <path d="M -22 -12 L 10 -12 C 16 -12, 20 -9, 22 -5 L 22 5 C 20 9, 16 12, 10 12 L -22 12 C -26 12, -28 8, -28 4 L -28 -4 C -28 -8, -26 -12, -22 -12 Z" fill="#180A14" stroke="#FB7185" stroke-width="0.9" stroke-opacity="0.75"/>
+      <rect x="-15" y="-9" width="22" height="18" rx="4" fill="#9F1239" fill-opacity="0.55"/>
+      <rect x="36" y="-12" width="3" height="6" rx="1.5" fill="#FEF2F2"/>
+      <rect x="36" y="6" width="3" height="6" rx="1.5" fill="#FEF2F2"/>
+      <rect x="-40" y="-13" width="4" height="8" rx="1.5" fill="#FF3B5C"/>
+      <rect x="-40" y="5" width="4" height="8" rx="1.5" fill="#FF3B5C"/>
+      <circle cx="-4" cy="0" r="3.2" fill="#FB7185"/>
+    </g>
+
+    <g id="carGreen">
+      <rect x="-37" y="-16" width="74" height="32" rx="10" fill="#10362F" stroke="#34D399" stroke-width="1.7"/>
+      <path d="M -20 -11 L 9 -11 C 15 -11, 19 -8, 21 -4.5 L 21 4.5 C 19 8, 15 11, 9 11 L -20 11 C -24 11, -26 7.5, -26 4 L -26 -4 C -26 -7.5, -24 -11, -20 -11 Z" fill="#071D1A" stroke="#34D399" stroke-width="0.9" stroke-opacity="0.7"/>
+      <rect x="-13" y="-8" width="20" height="16" rx="3.5" fill="#047857" fill-opacity="0.5"/>
+      <rect x="34" y="-11" width="3" height="5.5" rx="1.5" fill="#ECFDF5"/>
+      <rect x="34" y="5.5" width="3" height="5.5" rx="1.5" fill="#ECFDF5"/>
+      <circle cx="-3" cy="0" r="2.8" fill="#34D399"/>
+    </g>
+
+    <!-- Heavy Occluding Truck -->
+    <g id="truckOcclude">
+      <rect x="-54" y="-20" width="76" height="40" rx="5" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="-44" y1="-12" x2="14" y2="-12" stroke="#475569" stroke-width="1.2"/>
+      <line x1="-44" y1="0" x2="14" y2="0" stroke="#475569" stroke-width="1.2"/>
+      <line x1="-44" y1="12" x2="14" y2="12" stroke="#475569" stroke-width="1.2"/>
+      <rect x="22" y="-6" width="5" height="12" fill="#1E293B"/>
+      <rect x="26" y="-18" width="26" height="36" rx="6" fill="#475569" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect x="36" y="-14" width="11" height="28" rx="3" fill="#0F172A"/>
+      <rect x="50" y="-14" width="2.5" height="6" rx="1" fill="#F8FAFC"/>
+      <rect x="50" y="8" width="2.5" height="6" rx="1" fill="#F8FAFC"/>
+    </g>
+  </defs>
+
+  <!-- Outer Rounded Dark Canvas -->
+  <rect x="1" y="1" width="1198" height="618" rx="16" fill="url(#bgGrad)" stroke="#24385A" stroke-width="1.6"/>
+  <rect x="2" y="2" width="1196" height="616" rx="15" fill="url(#techGrid)"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <g id="header">
+    <path d="M 16 2 L 1184 2 Q 1198 2 1198 16 L 1198 64 L 2 64 L 2 16 Q 2 2 16 2 Z" fill="url(#headerGrad)"/>
+    <line x1="2" y1="64" x2="1198" y2="64" stroke="#1E3557" stroke-width="1.2"/>
+
+    <!-- Mini RODAS Emblem -->
+    <g transform="translate(22, 12) scale(0.115) translate(-89, -88)">
+      <use href="#swirlArmMini"/>
+      <use href="#swirlArmMini" transform="rotate(120 256 256)"/>
+      <use href="#swirlArmMini" transform="rotate(240 256 256)"/>
+      <circle cx="256" cy="256" r="22" fill="#FFFFFF" stroke="#0044FF" stroke-width="4"/>
+    </g>
+
+    <text x="72" y="29" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="17.5" font-weight="700" fill="#F8FAFC" letter-spacing="0.15">RODAS · Automotive Communications Landscape</text>
+    <text x="72" y="49" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11.4" fill="#94A3B8">Coupled V2X wireless, SUMO road traffic, and in-vehicle networks — tracing a warning from radio to brakes</text>
+
+    <!-- Header Layer Pills (generous clearance from title) -->
+    <g transform="translate(814, 20)" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="10.6" font-weight="600">
+      <rect x="0" y="0" width="112" height="24" rx="12" fill="#0C2A45" stroke="#38BDF8" stroke-width="1"/>
+      <circle cx="13" cy="12" r="3.8" fill="#38BDF8"/>
+      <text x="23" y="15.6" fill="#E0F2FE">ITS-G5 V2X</text>
+
+      <rect x="122" y="0" width="122" height="24" rx="12" fill="#0B2E28" stroke="#34D399" stroke-width="1"/>
+      <circle cx="135" cy="12" r="3.8" fill="#34D399"/>
+      <text x="145" y="15.6" fill="#D1FAE5">SUMO Traffic</text>
+
+      <rect x="254" y="0" width="108" height="24" rx="12" fill="#32220B" stroke="#FBBF24" stroke-width="1"/>
+      <circle cx="267" cy="12" r="3.8" fill="#FBBF24"/>
+      <text x="277" y="15.6" fill="#FEF3C7">In-Vehicle</text>
+    </g>
+  </g>
+
+  <!-- ==================== UPPER HALF: ROAD & V2X PANORAMA ==================== -->
+  <g id="road-panorama">
+    <rect x="24" y="74" width="1152" height="248" rx="12" fill="url(#skyGrad)" stroke="#233B61" stroke-width="1.3"/>
+
+    <g clip-path="url(#roadClip)">
+      <!-- Subtle City/Highway Skyline Silhouette -->
+      <path d="M 24 166 L 24 152 L 140 144 L 280 150 L 420 142 L 560 148 L 690 140 L 800 148 L 800 166 Z" fill="#0F1F3A" fill-opacity="0.7"/>
+      <rect x="815" y="114" width="44" height="52" fill="#132645" fill-opacity="0.7"/>
+      <rect x="866" y="126" width="34" height="40" fill="#162C4F" fill-opacity="0.75"/>
+      <rect x="1080" y="116" width="54" height="50" fill="#132645" fill-opacity="0.75"/>
+      <rect x="1140" y="126" width="38" height="40" fill="#162C4F" fill-opacity="0.75"/>
+
+      <!-- Main Roadway Surface -->
+      <rect x="24" y="168" width="1152" height="142" fill="url(#roadGrad)"/>
+      <line x1="24" y1="170" x2="1176" y2="170" stroke="#475569" stroke-width="2"/>
+      <line x1="24" y1="308" x2="1176" y2="308" stroke="#475569" stroke-width="2"/>
+      <line x1="24" y1="238" x2="998" y2="238" stroke="#64748B" stroke-width="2" stroke-dasharray="18,14"/>
+      <line x1="1088" y1="238" x2="1176" y2="238" stroke="#64748B" stroke-width="2" stroke-dasharray="18,14"/>
+
+      <!-- Subtle SUMO Direction Chevrons -->
+      <g fill="#334155" opacity="0.55">
+        <polygon points="300,204 288,197 292,204 288,211"/>
+        <polygon points="815,204 803,197 807,204 803,211"/>
+        <polygon points="270,273 258,266 262,273 258,280"/>
+      </g>
+
+      <!-- Smart Intersection Crosswalk -->
+      <g id="crosswalk" fill="#CBD5E1" fill-opacity="0.22">
+        <rect x="1018" y="176" width="44" height="12" rx="2"/>
+        <rect x="1018" y="198" width="44" height="12" rx="2"/>
+        <rect x="1018" y="220" width="44" height="12" rx="2"/>
+        <rect x="1018" y="242" width="44" height="12" rx="2"/>
+        <rect x="1018" y="264" width="44" height="12" rx="2"/>
+        <rect x="1018" y="286" width="44" height="12" rx="2"/>
+      </g>
+      <line x1="998" y1="173" x2="998" y2="305" stroke="#94A3B8" stroke-width="3" stroke-opacity="0.55"/>
+
+      <!-- 3D Dielectric Building Obstacle -->
+      <g id="building3d" transform="translate(820, 118)">
+        <polygon points="62,48 92,48 124,116 34,116" fill="url(#bldgShadow)"/>
+        <polygon points="0,14 48,0 74,14 26,28" fill="#334155" stroke="#64748B" stroke-width="1"/>
+        <polygon points="0,14 26,28 26,56 0,42" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+        <polygon points="26,28 74,14 74,42 26,56" fill="#273549" stroke="#64748B" stroke-width="1"/>
+        <text x="37" y="45" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" font-weight="600" fill="#94A3B8">3D BLDG</text>
+      </g>
+
+      <!-- 3D Vehicle RF Shadowing Cone behind Occluding Truck -->
+      <polygon points="528,255 528,291 440,305 440,241" fill="url(#shadowCone)"/>
+      <text x="488" y="294" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.8" font-weight="600" fill="#FDA4AF">Blocked LOS</text>
+
+      <!-- ===== SCENARIO 1: CACC PLATOONING ===== -->
+      <g id="scenario-cacc">
+        <use href="#carBlue" transform="translate(106, 204)"/>
+        <use href="#carBlue" transform="translate(232, 204)"/>
+        <path d="M 190 197 Q 182 204 190 211" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M 183 192 Q 171 204 183 216" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.7" stroke-linecap="round"/>
+        <line x1="176" y1="204" x2="152" y2="204" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-cyan)"/>
+        <rect x="130" y="174" width="84" height="16" rx="8" fill="#0B223C" stroke="#38BDF8" stroke-width="0.9"/>
+        <text x="172" y="185" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9" font-weight="600" fill="#7DD3FC">CAM 10 Hz</text>
+      </g>
+
+      <!-- ===== SCENARIO 2: EGO VEHICLE & EMERGENCY BRAKING (EEBL) ===== -->
+      <g id="scenario-eebl">
+        <use href="#carEgo" transform="translate(384, 273)"/>
+        <use href="#truckOcclude" transform="translate(578, 273)"/>
+        <use href="#carBrake" transform="translate(724, 273)"/>
+        <line x1="654" y1="262" x2="682" y2="262" stroke="#FB7185" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4,3"/>
+        <line x1="654" y1="284" x2="682" y2="284" stroke="#FB7185" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4,3"/>
+
+        <!-- Hazard Warning Triangle -->
+        <g transform="translate(724, 232)">
+          <polygon points="0,-13 13,10 -13,10" fill="#7F1D1D" stroke="#FB7185" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="0" y="6.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#FFE4E6">!</text>
+        </g>
+
+        <!-- Highway Overhead RSU Relay Node -->
+        <g id="highway-rsu" transform="translate(572, 134)">
+          <line x1="0" y1="6" x2="0" y2="34" stroke="#64748B" stroke-width="2.6"/>
+          <rect x="-12" y="-7" width="24" height="15" rx="4" fill="#0F2C4C" stroke="#38BDF8" stroke-width="1.5"/>
+          <circle cx="0" cy="0.5" r="3.2" fill="#38BDF8"/>
+          <path d="M -18 -5 Q -23 0.5 -18 6" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.8"/>
+          <path d="M 18 -5 Q 23 0.5 18 6" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.8"/>
+        </g>
+
+        <!-- Multi-Hop / GeoBroadcast DENM Arcs -->
+        <path d="M 716 254 Q 674 162 590 138" fill="none" stroke="#FB7185" stroke-width="2.3" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+        <path d="M 556 140 Q 454 162 396 248" fill="none" stroke="#FB7185" stroke-width="2.3" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+
+        <rect x="404" y="176" width="132" height="20" rx="10" fill="#3B1020" stroke="#FB7185" stroke-width="1.1"/>
+        <text x="470" y="189.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="700" fill="#FFE4E6">DENM GeoBroadcast</text>
+
+        <rect x="314" y="294" width="140" height="20" rx="10" fill="#082F49" stroke="#00E5FF" stroke-width="1.2"/>
+        <text x="384" y="307.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#E0F2FE">EGO VEHICLE (OBU)</text>
+      </g>
+
+      <!-- ===== SCENARIO 3 & 4: SMART INTERSECTION (V2I GLOSA) & VRU (V2P) ===== -->
+      <g id="scenario-intersection">
+        <use href="#carGreen" transform="translate(894, 273)"/>
+
+        <!-- Smart Traffic Signal + RSU Tower (clean clearance below Chip 3) -->
+        <g transform="translate(998, 148)">
+          <line x1="0" y1="6" x2="0" y2="22" stroke="#94A3B8" stroke-width="2.8"/>
+          <rect x="-8.5" y="-16" width="17" height="32" rx="4" fill="#0F172A" stroke="#64748B" stroke-width="1.2"/>
+          <circle cx="0" cy="-9" r="3" fill="#7F1D1D"/>
+          <circle cx="0" cy="0" r="3" fill="#78350F"/>
+          <circle cx="0" cy="9" r="9.5" fill="url(#greenLightGlow)"/>
+          <circle cx="0" cy="9" r="3.4" fill="#34D399"/>
+          <!-- RSU Antenna Mast beside signal -->
+          <line x1="15" y1="-13" x2="15" y2="22" stroke="#34D399" stroke-width="2"/>
+          <circle cx="15" cy="-15" r="3.4" fill="#34D399"/>
+          <path d="M 8 -20 Q 15 -25 22 -20" fill="none" stroke="#34D399" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+
+        <!-- V2I MAPEM/SPATEM Arc -->
+        <path d="M 988 156 Q 940 190 904 251" fill="none" stroke="#34D399" stroke-width="2.1" stroke-dasharray="5,4" marker-end="url(#arr-green)"/>
+        <rect x="884" y="185" width="104" height="18" rx="9" fill="#082D26" stroke="#34D399" stroke-width="1"/>
+        <text x="936" y="197.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#D1FAE5">MAPEM / SPATEM</text>
+
+        <!-- Pedestrian / VRU on Crosswalk -->
+        <g id="vru-pedestrian" transform="translate(1042, 260)">
+          <circle cx="0" cy="0" r="16" fill="#0D3B3E" fill-opacity="0.7" stroke="#2DD4BF" stroke-width="1.3" stroke-dasharray="3,2"/>
+          <circle cx="0" cy="-7" r="3.2" fill="#5EEAD4"/>
+          <path d="M 0 -3.5 L 0 4 M -4.5 0 L 4.5 -1.5 M 0 4 L -3.5 10 M 0 4 L 3.8 10" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- V2P / RSU Relay Arc -->
+        <path d="M 1018 152 Q 1044 192 1042 238" fill="none" stroke="#2DD4BF" stroke-width="1.9" stroke-dasharray="4,3" marker-end="url(#arr-cyan)"/>
+        <use href="#carBlue" transform="translate(1124, 204)"/>
+
+        <rect x="1064" y="250" width="96" height="20" rx="10" fill="#0A2E36" stroke="#2DD4BF" stroke-width="1"/>
+        <text x="1112" y="263.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#CCFBF1">V2P · VRU Alert</text>
+      </g>
+
+      <!-- ===== TOP SCENARIO CALLOUT CHIPS ===== -->
+      <g font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif">
+        <!-- Chip 1: CACC -->
+        <rect x="44" y="82" width="222" height="34" rx="8" fill="#0D1D36" fill-opacity="0.94" stroke="#38BDF8" stroke-width="1.1"/>
+        <text x="56" y="96.5" font-size="10.6" font-weight="700" fill="#E0F2FE">1. Cooperative Platooning (CACC)</text>
+        <text x="56" y="109.5" font-size="9.0" fill="#94A3B8">10 Hz V2V CAM · 0.6 s string-stable gap</text>
+
+        <!-- Chip 2: EEBL & 3D Shadowing -->
+        <rect x="304" y="82" width="244" height="34" rx="8" fill="#2A0F1D" fill-opacity="0.94" stroke="#FB7185" stroke-width="1.1"/>
+        <text x="316" y="96.5" font-size="10.6" font-weight="700" fill="#FFE4E6">2. Emergency Braking (EEBL)</text>
+        <text x="316" y="109.5" font-size="9.0" fill="#FDA4AF">5.9 GHz DENM relay · 3D truck shadowing</text>
+
+        <!-- Chip 3: V2I Smart Intersection & VRU -->
+        <rect x="916" y="82" width="244" height="34" rx="8" fill="#092924" fill-opacity="0.94" stroke="#34D399" stroke-width="1.1"/>
+        <text x="928" y="96.5" font-size="10.6" font-weight="700" fill="#D1FAE5">3. Smart Intersection &amp; VRU</text>
+        <text x="928" y="109.5" font-size="9.0" fill="#6EE7B7">V2I GLOSA green wave · V2P crosswalk</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== X-RAY PROJECTION BRIDGE ==================== -->
+  <g id="xray-bridge">
+    <polygon points="338,314 430,314 824,358 38,358" fill="url(#xrayBeam)"/>
+    <line x1="338" y1="314" x2="38" y2="358" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.45" stroke-dasharray="4,4"/>
+    <line x1="430" y1="314" x2="824" y2="358" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.45" stroke-dasharray="4,4"/>
+
+    <rect x="336" y="330" width="528" height="22" rx="11" fill="#0B223C" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="600" y="344.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="10.5" font-weight="700" fill="#E0F2FE" letter-spacing="0.4">INSIDE THE EGO VEHICLE — IN-VEHICLE NETWORKS FROM RADIO TO BRAKES</text>
+  </g>
+
+  <!-- ==================== LOWER HALF: IN-VEHICLE X-RAY CUTAWAY ==================== -->
+  <g id="in-vehicle-cutaway">
+    <rect x="24" y="356" width="1152" height="190" rx="12" fill="url(#cutawayBg)" stroke="#243B63" stroke-width="1.3"/>
+
+    <!-- ===== LEFT & CENTER: TOP-DOWN X-RAY CAR CHASSIS ===== -->
+    <g id="ego-chassis">
+      <!-- 4 Wheels -->
+      <rect x="130" y="366" width="66" height="13" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1.3"/>
+      <rect x="130" y="523" width="66" height="13" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1.3"/>
+      <!-- Front Wheels with Glowing Brake Actuators -->
+      <rect x="668" y="366" width="72" height="13" rx="4" fill="#1F1221" stroke="#FB7185" stroke-width="1.8"/>
+      <rect x="668" y="523" width="72" height="13" rx="4" fill="#1F1221" stroke="#FB7185" stroke-width="1.8"/>
+      <circle cx="704" cy="372" r="14" fill="url(#brakeGlow)"/>
+      <circle cx="704" cy="530" r="14" fill="url(#brakeGlow)"/>
+
+      <!-- Sleek Top-Down Car Body Silhouette -->
+      <path d="M 68 386 C 50 396, 46 420, 46 451 C 46 482, 50 506, 68 516 L 132 522 L 664 522 C 724 522, 774 514, 804 494 C 818 484, 824 468, 824 451 C 824 434, 818 418, 804 408 C 774 388, 724 380, 664 380 L 132 380 Z" fill="url(#chassisFill)" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.55"/>
+
+      <!-- Windshield & Rear Glass Contours -->
+      <path d="M 538 392 Q 564 451 538 510" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.2"/>
+      <path d="M 184 394 Q 166 451 184 508" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.2"/>
+
+      <!-- ===== IN-VEHICLE BUS WIRING (Every wire cleanly connected node-to-node!) ===== -->
+      <!-- 1. Automotive Ethernet & TSN Backbone Spine -->
+      <line x1="184" y1="451" x2="294" y2="451" stroke="url(#tsnSpine)" stroke-width="4.2" stroke-linecap="round"/>
+      <line x1="452" y1="451" x2="554" y2="451" stroke="url(#tsnSpine)" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Signal Flow Overlay (Warning Trace along Backbone into Front Zonal Switch) -->
+      <line x1="186" y1="451" x2="290" y2="451" stroke="#FB7185" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+      <line x1="454" y1="451" x2="550" y2="451" stroke="#FB7185" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+
+      <!-- 2. LIN 1-Wire Body Sub-Bus (Violet) -->
+      <path d="M 332 420 L 332 396 L 238 396" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+      <path d="M 332 482 L 332 506 L 238 506" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+
+      <!-- 3. CAN / CAN FD / CAN XL Bus (Amber) -->
+      <path d="M 416 420 L 416 402 L 552 402" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
+      <line x1="658" y1="402" x2="732" y2="402" stroke="#FBBF24" stroke-width="2.2"/>
+
+      <!-- 4. FlexRay Dual-Channel Ch A + Ch B (Emerald + Red Safety Pair) -->
+      <path d="M 416 482 L 416 495 L 552 495" fill="none" stroke="#34D399" stroke-width="2.2"/>
+      <path d="M 422 482 L 422 502 L 552 502" fill="none" stroke="#FB7185" stroke-width="2.2"/>
+
+      <!-- 5. Front Zonal Switch Connections to CAN, Brake ECU, and Front Brake Actuators -->
+      <line x1="605" y1="436" x2="605" y2="420" stroke="#60A5FA" stroke-width="2"/>
+      <line x1="605" y1="466" x2="605" y2="478" stroke="#FB7185" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+      <!-- Brake Actuator Lines directly from Brake / Steer ECU to BOTH Front Calipers & Brake Actuate Box -->
+      <path d="M 658 494 L 704 494 L 704 522" fill="none" stroke="#FB7185" stroke-width="2.4" marker-end="url(#arr-red)"/>
+      <path d="M 658 486 L 686 486 L 686 451 L 704 451 L 704 381" fill="none" stroke="#FB7185" stroke-width="2.4" marker-end="url(#arr-red)"/>
+      <line x1="704" y1="458" x2="722" y2="458" stroke="#FB7185" stroke-width="2"/>
+
+      <!-- ===== IN-VEHICLE ECU / NODE CARDS ===== -->
+      <!-- Node 1: V2X OBU -->
+      <g transform="translate(72, 422)">
+        <rect x="0" y="0" width="112" height="58" rx="8" fill="#0B2842" stroke="#38BDF8" stroke-width="1.6"/>
+        <text x="56" y="19" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#E0F2FE">V2X OBU</text>
+        <text x="56" y="34" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" fill="#7DD3FC">ITS-G5 · 5.9 GHz</text>
+        <text x="56" y="47" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.8" fill="#94A3B8">OCB · DCC · GeoNet</text>
+      </g>
+
+      <!-- LIN Edge Nodes (Widened for generous text padding) -->
+      <g transform="translate(132, 385)">
+        <rect x="0" y="0" width="106" height="22" rx="6" fill="#231742" stroke="#A78BFA" stroke-width="1.2"/>
+        <text x="53" y="14.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.9" font-weight="600" fill="#EDE9FE">LIN · Door/Lamp</text>
+      </g>
+      <g transform="translate(132, 495)">
+        <rect x="0" y="0" width="106" height="22" rx="6" fill="#231742" stroke="#A78BFA" stroke-width="1.2"/>
+        <text x="53" y="14.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.9" font-weight="600" fill="#EDE9FE">LIN · Mirror</text>
+      </g>
+
+      <!-- Node 2: Central HPC / Gateway + RTOS -->
+      <g transform="translate(294, 420)">
+        <rect x="0" y="0" width="158" height="62" rx="9" fill="#10294E" stroke="#60A5FA" stroke-width="1.9"/>
+        <text x="79" y="19" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF">Central HPC / Gateway</text>
+        <text x="79" y="35" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.4" font-weight="600" fill="#93C5FD">TSN 802.1Qbv · SOME/IP</text>
+        <text x="79" y="49" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.9" fill="#CBD5E1">RTOS Scheduling · Cross-Bus</text>
+      </g>
+
+      <!-- Backbone Pill Label -->
+      <rect x="460" y="429" width="84" height="16" rx="8" fill="#0F264B" stroke="#60A5FA" stroke-width="0.9"/>
+      <text x="502" y="440.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.4" font-weight="700" fill="#BFDBFE">TSN Backbone</text>
+
+      <!-- Front Zonal Switch (Cleanly connects TSN Backbone to CAN & Brake ECU!) -->
+      <g transform="translate(554, 436)">
+        <rect x="0" y="0" width="104" height="30" rx="7" fill="#0F264B" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="52" y="13.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#DBEAFE">Front Zonal GW</text>
+        <text x="52" y="24.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.0" fill="#93C5FD">TSN · 10BASE-T1S</text>
+      </g>
+
+      <!-- Node 3: Powertrain / ADAS CAN ECU -->
+      <g transform="translate(552, 384)">
+        <rect x="0" y="0" width="106" height="36" rx="7" fill="#32210B" stroke="#FBBF24" stroke-width="1.4"/>
+        <text x="53" y="15" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#FEF3C7">CAN / FD / XL</text>
+        <text x="53" y="28" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#FDE68A">Powertrain · ISO-TP</text>
+      </g>
+
+      <!-- Front ADAS Sensor Pill -->
+      <g transform="translate(732, 389)">
+        <rect x="0" y="0" width="70" height="26" rx="6" fill="#152B49" stroke="#60A5FA" stroke-width="1.2"/>
+        <text x="35" y="16.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.8" font-weight="700" fill="#DBEAFE">Radar/Cam</text>
+      </g>
+
+      <!-- Node 4: Chassis Brake & Steer ECU -->
+      <g transform="translate(552, 478)">
+        <rect x="0" y="0" width="106" height="38" rx="7" fill="#0B2E26" stroke="#34D399" stroke-width="1.6"/>
+        <text x="53" y="15" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#D1FAE5">Brake / Steer ECU</text>
+        <text x="53" y="29" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#6EE7B7">FlexRay ×2 · ASIL-D</text>
+      </g>
+
+      <!-- Brake Actuate Callout at Front Nose -->
+      <g transform="translate(722, 442)">
+        <rect x="0" y="0" width="88" height="32" rx="7" fill="#3F1022" stroke="#FB7185" stroke-width="1.5"/>
+        <text x="44" y="13.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.4" font-weight="700" fill="#FFE4E6">Brake Actuate</text>
+        <text x="44" y="25.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" fill="#FDA4AF">ABS / ESP Clamp</text>
+      </g>
+
+      <!-- Bus Labels -->
+      <text x="284" y="391" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" font-weight="700" fill="#C4B5FD">19.2k</text>
+      <text x="484" y="396" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" font-weight="700" fill="#FCD34D">500k–20M CAN</text>
+      <text x="484" y="514" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" font-weight="700" fill="#6EE7B7">FlexRay Ch A + Ch B</text>
+    </g>
+
+    <!-- ===== RIGHT SIDE PANEL: CLOSED-LOOP CO-SIMULATION ===== -->
+    <g id="cosim-loop" transform="translate(852, 368)">
+      <rect x="0" y="0" width="308" height="166" rx="10" fill="#0B1628" stroke="#253E66" stroke-width="1.2"/>
+      <text x="16" y="21" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="700" fill="#F8FAFC" letter-spacing="0.3">CLOSED-LOOP CO-SIMULATION</text>
+
+      <!-- Tier 1 -->
+      <rect x="14" y="32" width="236" height="36" rx="7" fill="#0C2A45" stroke="#38BDF8" stroke-width="1.1"/>
+      <text x="24" y="47" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.1" font-weight="700" fill="#E0F2FE">Wireless V2X (ETSI ITS-G5)</text>
+      <text x="24" y="60.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#7DD3FC">802.11p/bd OCB · GeoNet · DCC · 3D RF</text>
+
+      <!-- Tier 2 -->
+      <rect x="14" y="76" width="236" height="36" rx="7" fill="#2A1E0C" stroke="#FBBF24" stroke-width="1.1"/>
+      <text x="24" y="91" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.1" font-weight="700" fill="#FEF3C7">In-Vehicle Network &amp; ECUs</text>
+      <text x="24" y="104.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#FDE68A">LIN · CAN/FD/XL · FlexRay · TSN · SOME/IP</text>
+
+      <!-- Tier 3 -->
+      <rect x="14" y="120" width="236" height="36" rx="7" fill="#0A2D26" stroke="#34D399" stroke-width="1.1"/>
+      <text x="24" y="135" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.1" font-weight="700" fill="#D1FAE5">Traffic &amp; Physics (SUMO)</text>
+      <text x="24" y="148.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#6EE7B7">Braking kinetics · Signals · VRUs · 3D</text>
+
+      <!-- Clean Feedback Loop Arrows with Unobstructed Label -->
+      <path d="M 252 50 L 266 50 Q 274 50 274 58 L 274 130 Q 274 138 266 138 L 254 138" fill="none" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+      <line x1="250" y1="94" x2="274" y2="94" stroke="#FBBF24" stroke-width="1.6"/>
+      <path d="M 262 138 L 262 56" fill="none" stroke="#34D399" stroke-width="1.7" stroke-dasharray="3,2" marker-end="url(#arr-green)"/>
+      <text x="292" y="94" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" font-weight="700" fill="#94A3B8" letter-spacing="0.8" transform="rotate(-90 292 94)">FEEDBACK</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM END-TO-END TRACE BAR ==================== -->
+  <g id="e2e-trace" transform="translate(24, 558)">
+    <rect x="0" y="0" width="1152" height="44" rx="10" fill="#0B1527" stroke="#223659" stroke-width="1.2"/>
+
+    <g font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="10.4" font-weight="700">
+      <!-- Step 1 -->
+      <rect x="12" y="9" width="122" height="26" rx="13" fill="#3B1020" stroke="#FB7185" stroke-width="1"/>
+      <text x="73" y="25.5" text-anchor="middle" fill="#FFE4E6">1. Lead Brakes</text>
+      <path d="M 140 22 L 154 22" stroke="#64748B" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+      <!-- Step 2 -->
+      <rect x="160" y="9" width="134" height="26" rx="13" fill="#0C2A45" stroke="#38BDF8" stroke-width="1"/>
+      <text x="227" y="25.5" text-anchor="middle" fill="#E0F2FE">2. ITS-G5 DENM</text>
+      <path d="M 300 22 L 314 22" stroke="#64748B" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+      <!-- Step 3 -->
+      <rect x="320" y="9" width="142" height="26" rx="13" fill="#10294E" stroke="#60A5FA" stroke-width="1"/>
+      <text x="391" y="25.5" text-anchor="middle" fill="#DBEAFE">3. OBU → Gateway</text>
+      <path d="M 468 22 L 482 22" stroke="#64748B" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+      <!-- Step 4 -->
+      <rect x="488" y="9" width="160" height="26" rx="13" fill="#32210B" stroke="#FBBF24" stroke-width="1"/>
+      <text x="568" y="25.5" text-anchor="middle" fill="#FEF3C7">4. TSN / CAN / FlexRay</text>
+      <path d="M 654 22 L 668 22" stroke="#64748B" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+      <!-- Step 5 -->
+      <rect x="674" y="9" width="134" height="26" rx="13" fill="#231742" stroke="#A78BFA" stroke-width="1"/>
+      <text x="741" y="25.5" text-anchor="middle" fill="#EDE9FE">5. RTOS ECU</text>
+      <path d="M 814 22 L 828 22" stroke="#64748B" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+      <!-- Step 6 -->
+      <rect x="834" y="9" width="146" height="26" rx="13" fill="#0A2D26" stroke="#34D399" stroke-width="1"/>
+      <text x="907" y="25.5" text-anchor="middle" fill="#D1FAE5">6. SUMO Braking</text>
+
+      <!-- Right Metric Pill with proper subscripts -->
+      <rect x="994" y="9" width="146" height="26" rx="13" fill="#132645" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="1067" y="25" text-anchor="middle" fill="#7DD3FC">T<tspan dy="2.5" font-size="7.8">e2e</tspan><tspan dy="-2.5" dx="4">≤ D</tspan><tspan dy="2.5" font-size="7.8">safety</tspan></text>
+    </g>
+  </g>
+</svg>

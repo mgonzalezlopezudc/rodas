@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Connected traffic from the highway to the crossing</title>
+  <desc id="desc">A platoon exchanges messages on a bridge. At a red light, a gold car sends a braking warning to the teal car behind it. The signal communicates with the approaching car as a pedestrian crosses.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="500" rx="18"/></clipPath>
+    <!-- Use daylight as the fallback for static SVG renderers. -->
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .night { display: inline }
+        #bird { display: none }
+        #sky stop:nth-child(1) { stop-color: #09122e }
+        #sky stop:nth-child(2) { stop-color: #243f73 }
+        #sky stop:nth-child(3) { stop-color: #7862a0 }
+        #sky stop:nth-child(4) { stop-color: #ee948b }
+        #sun stop:first-child { stop-color: #f3fcff }
+        #sun stop:last-child { stop-color: #94ccff }
+        .halo { fill: #79baff }
+        .clouds { fill: #8da3e2; opacity: .31 }
+        .peaks { fill: #494b85 }
+        .snow { fill: #a6a4e0 }
+        .ridge { fill: #313e72 }
+        .foothills { fill: #212f59 }
+        #bay stop:first-child { stop-color: #326298 }
+        #bay stop:last-child { stop-color: #102449 }
+        .reflection { stroke: #9dcaff }
+        .ripples { stroke: #5485bf }
+        .distant { fill: #3e4c80 }
+        .midtown { fill: #293961 }
+        .waterfront { fill: #152548 }
+        #tower stop:first-child { stop-color: #41639a }
+        #tower stop:last-child { stop-color: #16294d }
+        .facade { fill: #192c54 }
+        .floors { stroke: #142a50 }
+        .rim { stroke: #a5beff }
+        .edge { fill: #9dbbfd }
+        #windows path:first-child { fill: #0c1937; opacity: .8 }
+        #windows path:nth-child(2) { stroke: #79a8c9 }
+        #pine path:first-child { fill: #0e2240 }
+        #pine path:last-child { fill: #205072 }
+        #tree path:nth-child(1) { fill: #125062 }
+        #tree path:nth-child(2) { fill: #288489 }
+        #tree path:nth-child(3) { fill: #11334e }
+        #tree path:nth-child(4) { fill: #0b1c34 }
+        .bank { fill: #15294b }
+        .hedge { fill: #0e1e38 }
+        #asphalt stop:first-child { stop-color: #263d5e }
+        #asphalt stop:nth-child(2) { stop-color: #13223b }
+        #asphalt stop:last-child { stop-color: #0b1429 }
+        .lane { stroke: #7692ac }
+        .crossing { fill: #7692ac }
+        #glass stop:first-child { stop-color: #344f82 }
+        #glass stop:last-child { stop-color: #050f26 }
+        #platoonLink .link { stroke: #94ffff }
+        .suspension { stroke: #a2b9e8 }
+        .bridge { fill: #1c3659 }
+        .viaduct { stroke: #47618c }
+        .curb { fill: #455e80 }
+        .curb-line { stroke: #8aa8c2 }
+        #rail path:first-child { stroke: #547694 }
+        .silhouette { stroke: #819dc7 }
+      }
+    </style>
+    <linearGradient id="headlight">
+      <stop stop-color="#fffadf" stop-opacity=".5"/><stop offset="1" stop-color="#a1dfff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#ffd8a1" stop-opacity=".8"/><stop offset=".35" stop-color="#ff4d58" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ff3351" stop-opacity="0"/>
+    </radialGradient>
+    <!-- The bay and city skyline -->
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#53b4e1"/><stop offset=".44" stop-color="#a1e2ee"/>
+      <stop offset=".78" stop-color="#ffe2b2"/><stop offset="1" stop-color="#ffaa87"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffffdf"/><stop offset="1" stop-color="#ffda8b"/>
+    </linearGradient>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#81dce1"/><stop offset="1" stop-color="#3784aa"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x2="0" y2="1">
+      <stop stop-color="#385674"/><stop offset=".8" stop-color="#192f4c"/><stop offset="1" stop-color="#10263e"/>
+    </linearGradient>
+    <linearGradient id="tower" x2="0" y2="1">
+      <stop stop-color="#84bed6"/><stop offset="1" stop-color="#406591"/>
+    </linearGradient>
+    <pattern id="windows" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M1 0h8v9H1z" fill="#225780" opacity=".54"/>
+      <path d="M1 1h8" stroke="#ffedd2"/>
+      <path class="night" display="none" d="M1 4h6" stroke="#ffd28c" stroke-width="3"/>
+    </pattern>
+    <g id="highrise">
+      <path fill="url(#tower)" d="M0 0h48v200H0z"/>
+      <path class="facade" fill="#315a83" d="M48 0l17 9v191H48z"/>
+      <path class="edge" fill="#ffe1a2" d="M0 0h4v200H0z"/>
+      <path fill="url(#windows)" d="M6 4h39v194H6z"/>
+      <path stroke="#6493b2" stroke-width="2" d="M54 8v190m6 0V12"/>
+    </g>
+    <g id="bird" fill="none" stroke="#326589" stroke-linecap="round" stroke-width="2.5">
+      <path d="M-12 -4Q-4 -5 0 1Q3 -6 11 -8"/>
+    </g>
+    <g id="pine">
+      <path fill="#174964" d="M0 -123L-16 -84L-8 -86L-26 -51L-14 -54L-33 -18L-4 -23V0H4V-23L31 -20L13 -55L24 -52L9 -86L16 -84Z"/>
+      <path fill="#247779" d="M0 -123L-16 -84L-8 -86L-26 -51L-14 -54L-33 -18L-12 -31L-3 -65L-13 -60L-1 -94L-8 -89Z"/>
+    </g>
+    <g id="tree">
+      <path fill="#248781" d="M-6 -24C-54 -22 -56 -64 -36 -73C-33 -110 9 -118 22 -90C41 -91 43 -70 41 -65C59 -48 40 -20 17 -24Z"/>
+      <path fill="#43b696" d="M-43 -44Q-53 -61 -36 -73C-33 -110 9 -118 22 -90Q8 -98 2 -82Q-14 -83 -16 -68Q-39 -68 -43 -44"/>
+      <path fill="#146377" d="M-35 -29Q-10 -25 -5 -44Q15 -38 21 -58Q36 -57 38 -78Q43 -75 41 -65C59 -48 40 -20 17 -24Z"/>
+      <path fill="#123d59" d="M-4 0L-3 -38L-23 -61L-3 -45L0 -85L3 -54L22 -73L3 -47L4 0Z"/>
+    </g>
+    <g id="horizon">
+      <path fill="url(#sky)" d="M0 0H1200V264H0z"/>
+      <g class="night" display="none" fill="#d0efff">
+        <path d="M75 15l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5ZM466 22l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM943 42l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5Z"/>
+        <path d="M19 92h0.1m19 -54h0.1m59 45h0.1m79 -64h0.1m31 25h0.1m33 -11h0.1m36 17h0.1m96 -31h0.1m39 49h0.1m62 -5h0.1m59 -38h0.1m42 27h0.1m57 -36h0.1m59 48h0.1m65 13h0.1m49 -53h0.1m60 14h0.1m141 -19h0.1m21 41h0.1m65 -25h0.1m66 5h0.1" stroke="#bce4ff" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <circle cx="337" cy="135" r="127" class="halo" fill="#fff3bd" opacity=".13"/>
+      <circle cx="337" cy="135" r="94" class="halo" fill="#fff3bd" opacity=".26"/>
+      <circle cx="337" cy="135" r="66" fill="url(#sun)"/>
+      <g class="clouds" fill="#fff9dd">
+        <path opacity=".75" d="M0 54H31Q56 24 96 44Q122 43 135 55L236 61H0ZM135 71L284 73L197 76Z"/>
+        <path opacity=".8" d="M415 106L488 98Q510 84 538 91Q556 61 593 79Q624 77 635 93L736 101ZM487 112L616 110L554 116Z"/>
+        <path opacity=".64" d="M1005 85L1108 69Q1156 31 1200 49V86Z"/>
+        <path d="M187 124L277 119L365 124ZM328 144L481 139L419 145Z"/>
+      </g>
+      <use href="#bird" transform="translate(385 48) rotate(12)"/>
+      <use href="#bird" transform="translate(416 35) scale(.67)"/>
+      <use href="#bird" transform="translate(429 54) scale(.48)"/>
+      <path class="peaks" fill="#ad9fac" d="M0 125L65 118L142 160L232 128L297 170L340 163L395 185L485 142L506 151L544 133L607 172L771 97L905 176L1200 132V280H0Z"/>
+      <path class="snow" fill="#ffceb1" d="M169 150L232 128L263 148L231 137L203 149L214 139ZM452 158L485 142L509 153L487 149ZM507 151L544 133L573 151L544 142L530 152L536 144Z"/>
+      <path class="ridge" fill="#778cb0" d="M0 117L84 141L125 169L184 162L297 209L433 223L504 182L537 184L649 126L709 148L792 123L1200 123V282H0Z"/>
+      <path class="foothills" fill="#517da4" d="M0 146L55 162L134 209L205 208L335 257H422L501 235L670 175L755 194L800 157L1200 174V286H0Z"/>
+      <!-- The waterfront, from the distant shore to the glass towers -->
+      <path class="distant" fill="#689aba" d="M560 258V199H592V180H614V207H634V155H659V205H674V164H692V143H714V167H732V121H763V177H786V145H820V182H879V117H922V168H953V125H1002V185H1044V160H1100V124H1140V100H1200V290H560Z"/>
+      <path class="midtown" fill="#537fa4" d="M623 265V214H650V187H680V197H710V166H751V205H772V152H811V210H879V170H927V127H964V102H985V181H1042V210H1200V295Z"/>
+      <use href="#highrise" transform="translate(707 175) scale(.65)"/>
+      <use href="#highrise" x="770" y="126"/>
+      <path class="facade" fill="#31608a" d="M842 286V100L907 54V286Z"/>
+      <path fill="url(#tower)" d="M842 286V100L890 66V286Z"/>
+      <path d="M842 106L902 64M842 119L902 77M842 132L902 90M842 145L902 103M842 158L902 116M842 171L902 129M842 184L902 142M842 197L902 155M842 210L902 168M842 223L902 181" class="floors" stroke="#32648b" stroke-width="6"/>
+      <path fill="none" class="rim" stroke="#ffe0ad" stroke-width="3" d="M843 281V100L907 54M860 88V75"/>
+      <use href="#highrise" transform="translate(937 153) scale(.8)"/>
+      <use href="#highrise" x="1045" y="103"/>
+      <use href="#highrise" transform="translate(1127 64) scale(1.3)"/>
+      <g class="night" display="none" fill="none" stroke="#ffd48c">
+        <path d="M853 111L877 94M881 144L899 131M853 176L869 164M875 160L896 145M862 195L883 180" stroke-width="3"/>
+        <path d="M574 217h19m57 -54h7m14 50h20m50 -81h12m-12 19h8m166 35h9m38 -67h16m-17 13h15M1019 198h17M1024 211h12" stroke-width="4" stroke-dasharray="5 5"/>
+      </g>
+      <path class="waterfront" fill="#315a80" d="M660 289V237H729V214H757V184H799V239H827V215H878V226H945V198H1005V226H1084V167H1133V193H1200V307Z"/>
+      <path stroke="#ffd19e" stroke-width="4" stroke-dasharray="6 6" d="M764 198h29m-65 30h32m76 0h31m86 -18h41m100 -27h27m-26 13h26"/>
+      <path class="bank" fill="#285879" d="M0 216L246 260H526L707 240L1200 233V382H0Z"/>
+      <path fill="url(#bay)" d="M0 260H711L968 380H0Z"/>
+      <path class="reflection" stroke="#ffe9ba" stroke-width="3" d="M290 264h112m-145 5h90m20 0h10m-91 6h104m-119 9h43m-22 8h85m15 -1h19m-145 10h89m-36 13h51m27 -34h21"/>
+      <path class="ripples" stroke="#d0fdff" stroke-width="2" d="M85 281h117m-87 12h42m38 20h60m180 -39h80m35 11h114m-149 10h41m-166 26h139m38 -5h72"/>
+    </g>
+    <!-- Vehicle geometry is shared across scales. The tires meet the road at y=104. -->
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#446383"/><stop offset=".62" stop-color="#163452"/><stop offset="1" stop-color="#091f39"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#deffff"/><stop offset=".13" stop-color="#75f7ec"/>
+      <stop offset=".42" stop-color="#07d2d3"/><stop offset=".49" stop-color="#00b6c1"/>
+      <stop offset=".68" stop-color="#037698"/><stop offset=".86" stop-color="#0b537b"/>
+      <stop offset="1" stop-color="#009eae"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".21" stop-color="#ffdc75"/>
+      <stop offset=".46" stop-color="#ffb932"/><stop offset=".68" stop-color="#f58616"/>
+      <stop offset=".9" stop-color="#bd421a"/><stop offset="1" stop-color="#f69313"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2=".35" y2="1">
+      <stop stop-color="#f1fbff"/><stop offset=".48" stop-color="#9ab8cd"/><stop offset="1" stop-color="#4f6c88"/>
+    </linearGradient>
+    <g id="spoke">
+      <path fill="url(#alloy)" d="M-1 -2L-5 -13L-1 -14L1 -6L5 -13L7 -12L2 -1Z"/>
+    </g>
+    <g id="wheel">
+      <circle r="21" fill="#081930"/>
+      <circle r="18.5" fill="#152843" stroke="#30455b"/>
+      <circle r="14" fill="#0a1e35" stroke="url(#alloy)" stroke-width="1.7"/>
+      <circle r="10" fill="#40526a"/>
+      <path d="M-9 -6Q-13 0 -9 6" fill="none" stroke="#fa5641" stroke-width="3"/>
+      <use href="#spoke"/><use href="#spoke" transform="rotate(72)"/>
+      <use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/>
+      <use href="#spoke" transform="rotate(288)"/>
+      <circle r="4" fill="#142b44" stroke="#97adbb"/>
+      <circle r="1.7" fill="#eafcff"/>
+    </g>
+    <g id="vehicle">
+      <ellipse cx="149" cy="102" rx="157" ry="5" fill="#061a32" opacity=".8"/>
+      <path fill="#091e35" d="M10 63L83 37H216L289 59L295 86L270 93H32L7 85Z"/>
+      <path d="M8 41L32 16L26 12Q56 5 103 4Q146 2 166 7Q178 9 222 38Q265 43 284 52Q296 57 296 75L299 81L298 87L267 89C267 48 216 48 216 89H83C83 47 30 48 30 87L6 81L1 68L5 61L4 51Z"/>
+      <path fill="#fff" opacity=".21" d="M5 43L208 39L270 49L90 46L57 43ZM83 84L218 68L213 80L92 87Z"/>
+      <path fill="#071e36" d="M7 41L31 16L41 16L26 37ZM33 38L49 17Q76 8 118 8L149 9Q166 10 182 20L218 40Z"/>
+      <path fill="url(#glass)" d="M41 35L52 20L72 15L86 35ZM90 35L77 14Q96 11 124 12L122 36ZM132 36L133 12Q161 12 171 18L204 37Z"/>
+      <path fill="#baf8ff" opacity=".24" d="M51 34L67 17L72 16L59 34ZM91 35L112 12H122L103 35ZM150 13L135 36H145L160 15ZM153 36L166 17L170 19L160 36Z"/>
+      <path stroke="#e0fcff" stroke-width="1.2" fill="none" d="M34 38L206 40M32 13Q116 -1 163 8Q175 10 216 36M223 39Q264 44 282 52"/>
+      <path fill="#10273f" opacity=".46" d="M82 89L89 85L204 79L212 73L210 88ZM86 53L204 49L210 50Z"/>
+      <path stroke="#0f3451" opacity=".76" stroke-width=".8" fill="none" d="M84 39L67 51L85 74L90 86H207Q214 77 214 55L210 41M126 40L125 57L128 83"/>
+      <path stroke="#143751" stroke-width="2.4" stroke-linecap="round" d="M89 46H99M138 47H148"/>
+      <path stroke="#baf8ff" stroke-width=".8" d="M89 45H99M138 46H148M88 89H210"/>
+      <path fill="#0a233c" d="M199 41L191 34Q189 28 199 29Q208 29 208 35L205 41Z"/>
+      <path fill="url(#alloy)" d="M191 34Q191 29 200 30Q206 31 207 34Z"/>
+      <path fill="#0a233c" d="M4 43L39 45L30 53H4ZM263 51L289 56L295 65L279 62ZM278 71L295 69L293 83L279 85L288 80Z"/>
+      <path fill="#ff354c" d="M5 44L35 46L29 51H4Z"/>
+      <path stroke="#ffd8b0" stroke-width="1.7" d="M5 46L29 47"/>
+      <path fill="none" stroke="#efffff" stroke-width="2.6" d="M270 54L288 58L292 63M285 73H292L291 77"/>
+      <path fill="#0c253e" d="M3 66L20 68L15 79L5 76ZM87 3L79 -2L78 5Z"/>
+      <path stroke="#ff574a" stroke-width="2" d="M5 69L14 70"/>
+      <g class="night" display="none">
+        <ellipse cx="9" cy="48" rx="18" ry="12" fill="url(#lamp)"/>
+        <path d="M290 57L438 58V105L293 63Z" fill="url(#headlight)"/>
+      </g>
+      <use href="#wheel" x="56" y="83"/>
+      <use href="#wheel" x="242" y="83"/>
+    </g>
+    <!-- Paired radio marks and hazard symbol -->
+    <g id="radio">
+      <circle r="9" fill="#0879bc" stroke="#efffff" stroke-width="3"/>
+      <circle r="3" fill="#fff"/>
+      <path d="M-14 -12Q-19 -6 -19 0M14 -12Q19 -6 19 0M-22 -19Q-29 -11 -29 0M22 -19Q29 -11 29 0" fill="none" stroke="#8affff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="warning">
+      <path d="M-5 -23Q0 -31 5 -23L28 16Q32 24 22 24H-22Q-32 24 -28 16Z" fill="#fa4b38" stroke="#fff8d9" stroke-width="4"/>
+      <path d="M0 -10V5" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <circle cy="15" r="3.3" fill="white"/>
+    </g>
+    <radialGradient id="tailLamp">
+      <stop stop-color="#fff5a9"/><stop offset=".22" stop-color="#ff5041" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ff154e" stop-opacity="0"/>
+    </radialGradient>
+    <g id="truck">
+      <path fill="#142e48" d="M1 0H142V20H1Z"/>
+      <path fill="#f3f6e8" d="M0 -34H100V8H0Z"/>
+      <path fill="#b9d1db" d="M3 -3L100 -25V8H3Z"/>
+      <path fill="#ff8645" d="M105 -24H126L140 -4V13H105Z"/>
+      <path fill="#183957" d="M112 -20H124L135 -5H112Z"/>
+      <path stroke="#e0e9ed" stroke-width="2" d="M108 -24H126L140 -4M134 7H140M3 -33V5"/>
+      <path stroke="#3b7ea2" stroke-width="5" d="M9 -1H97M22 -11H97"/>
+      <use href="#wheel" transform="translate(15 19) scale(.43)"/>
+      <use href="#wheel" transform="translate(36 19) scale(.43)"/>
+      <use href="#wheel" transform="translate(96 19) scale(.43)"/>
+      <use href="#wheel" transform="translate(124 19) scale(.43)"/>
+    </g>
+    <g id="platoonLink">
+      <path class="night" display="none" d="M0 0Q62 -56 124 0" fill="none" stroke="#142d56" stroke-width="8"/>
+      <path d="M0 0Q62 -56 124 0" fill="none" class="link" stroke="#1469aa" stroke-dasharray="7 5" stroke-width="4"/>
+      <circle r="6" fill="#087bd0" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <g id="rail">
+      <path d="M0 0H1200M0 15H1200" fill="none" stroke="#98b9c9" stroke-width="4"/>
+      <path d="M0 7.5H1200" stroke="#214460" stroke-width="15" stroke-dasharray="5 40"/>
+    </g>
+    <g id="signal">
+      <path stroke="#122d46" stroke-width="9" d="M0 0V-153"/>
+      <path stroke="#657f93" stroke-width="2.5" d="M-3 -1V-158"/>
+      <rect x="-20" y="-140" width="40" height="96" rx="8" fill="#0c253e" stroke="#d4e5e3" stroke-width="2"/>
+      <circle cy="-119" r="13" fill="#ff4845"/>
+      <circle class="night" display="none" cy="-119" r="35" fill="url(#lamp)"/>
+      <circle cy="-119" r="8" fill="#ff7860"/>
+      <circle cy="-92" r="11" fill="#54444a"/>
+      <circle cy="-65" r="11" fill="#154859"/>
+      <path fill="#193953" d="M-9 0L-6 -20H6L9 0Z"/>
+      <path d="M-12 -152Q0 -166 12 -152M-21 -160Q0 -184 21 -160M-30 -169Q0 -199 30 -169" fill="none" stroke="#98ffff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="pedestrian">
+      <path d="M-1 -37L-9 -19L-18 -3M1 -37L7 -17L19 -4" fill="none" class="silhouette" stroke="#142b48" stroke-width="8" stroke-linecap="round"/>
+      <path d="M2 -58L-12 -43L-22 -45" fill="none" stroke="#dc5844" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-6 -66L-7 -74L4 -76L3 -65Z" fill="#cc7052"/>
+      <circle cx="-3" cy="-77" r="8" fill="#ffba7d"/>
+      <path fill="#112d4b" d="M-13 -79C-14 -89 2 -92 6 -83Q18 -76 11 -62L3 -72L1 -80Z"/>
+      <path fill="#ff7850" d="M-6 -68Q3 -71 7 -63L9 -34H-12Z"/>
+      <path d="M2 -61L13 -47L23 -42" fill="none" stroke="#ff9e59" stroke-width="7" stroke-linecap="round"/>
+      <path stroke="#f1fbff" stroke-width="4" stroke-linecap="round" d="M-24 0H-16M12 -1H20"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <use href="#horizon"/>
+    <!-- Viaduct carrying a freight truck and a connected platoon -->
+    <g transform="translate(0 181) skewY(4)">
+      <path class="bridge" fill="#345673" d="M106 4H175L155 27V155H126V27ZM507 4H574L554 29V114H527V29ZM736 4H798L776 29V110H754V29Z"/>
+      <path fill="#749aab" d="M126 27H135V155H126ZM527 29H534V114H527Z"/>
+      <path class="suspension" stroke="#f7f5de" stroke-width="2.5" d="M-5 0L140 -133L308 0M23 0L140 -115L278 0M59 0L140 -97L245 0M94 0L140 -79L211 0" fill="none"/>
+      <path fill="#41678a" d="M121 0L134 -142H146L159 0H147L140 -97L134 0Z"/>
+      <path fill="#a0c9d6" d="M121 0L134 -142H139L128 0ZM140 -97L144 -105L154 0H147Z"/>
+      <path stroke="#ff6c54" stroke-width="4" d="M134 -143h12"/>
+      <use href="#truck" transform="translate(44 -25) scale(.88)"/>
+      <g fill="#effbff">
+        <use href="#vehicle" transform="translate(236 -35) scale(.33)"/>
+        <use href="#vehicle" transform="translate(360 -35) scale(.33)" fill="url(#paint)"/>
+        <use href="#vehicle" transform="translate(484 -35) scale(.33)"/>
+      </g>
+      <use href="#platoonLink" x="263" y="-36"/>
+      <use href="#platoonLink" x="387" y="-36"/>
+      <circle cx="511" cy="-36" r="6" fill="#087bd0" stroke="#fff" stroke-width="2.5"/>
+      <path d="M0 0H890V18H0Z" fill="#193750"/>
+      <path d="M0 4H890" class="viaduct" stroke="#7699ac" stroke-width="6"/>
+      <path d="M0 1H890" stroke="#ffe0a6" stroke-width="2"/>
+    </g>
+    <path class="bank" fill="#1e5268" d="M538 338L612 285L676 277L766 239L1200 240V358Z"/>
+    <use href="#pine" transform="translate(604 304) scale(.45)"/>
+    <use href="#pine" transform="translate(638 305) scale(.68)"/>
+    <use href="#pine" transform="translate(668 301) scale(.45)"/>
+    <use href="#tree" transform="translate(755 312) scale(.92)"/>
+    <use href="#tree" transform="translate(812 334) scale(.78)"/>
+    <use href="#tree" transform="translate(958 309) scale(.88)"/>
+    <use href="#tree" transform="translate(1146 319) scale(1.34)"/>
+    <use href="#tree" transform="translate(1209 314) scale(1.1)"/>
+    <path class="hedge" fill="#17435c" d="M0 322H530Q568 287 591 304Q613 280 655 291Q690 261 732 281Q812 252 848 296Q909 262 938 289Q1000 271 1042 295Q1109 273 1200 292V365H0Z"/>
+    <use href="#pine" transform="translate(20 339) scale(1.76)"/>
+    <use href="#pine" transform="translate(71 343) scale(1.1)"/>
+    <use href="#pine" transform="translate(110 350) scale(.74)"/>
+    <path class="hedge" fill="#102f4c" d="M0 292Q67 280 104 318L202 328L588 316L1200 309V373H0Z"/>
+    <use href="#rail" y="324"/>
+    <!-- The street, crossing and roadside unit -->
+    <path fill="url(#asphalt)" d="M0 350H1200V500H0Z"/>
+    <path class="curb" fill="#8da7b8" d="M0 340H1200V354H0Z"/>
+    <path class="curb-line" stroke="#c1d9df" stroke-width="4" d="M0 340H1200M0 364H971"/>
+    <path d="M0 475H925" class="lane" stroke="#a2c2d4" stroke-width="7" stroke-dasharray="114 65"/>
+    <path class="crossing" fill="#a2c2d4" d="M1009 362H1098L1103 370H1012ZM1018 378H1109L1117 390H1023ZM1029 400H1124L1134 416H1035ZM1041 429H1144L1156 449H1049ZM1056 465H1168L1184 492H1067ZM965 366H973L1009 478H996Z"/>
+    <use href="#signal" x="1008" y="346"/>
+    <ellipse cx="1096" cy="388" rx="37" ry="5" fill="#152945" opacity=".55"/>
+    <use href="#pedestrian" x="1096" y="386"/>
+
+    <!-- A brake warning travels back to the teal car. -->
+    <use href="#vehicle" transform="translate(121 326) scale(1.16)" fill="url(#paint)"/>
+    <use href="#vehicle" transform="translate(664 345) scale(.97)" fill="url(#amber)"/>
+    <ellipse cx="672" cy="391" rx="57" ry="30" fill="url(#tailLamp)"/>
+    <path d="M671 390L689 391" stroke="#fff7c0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M648 389H615M652 378L631 371M652 402L630 409" stroke="#ff7061" stroke-width="5" stroke-linecap="round"/>
+    <path d="M221 321Q464 206 743 340M743 340Q842 238 987 228" fill="none" stroke="#13375b" stroke-width="10" opacity=".76"/>
+    <path d="M221 321Q464 206 743 340M743 340Q842 238 987 228" fill="none" stroke="#87ffff" stroke-width="5" stroke-dasharray="11 10"/>
+    <path fill="#f2ffff" d="M327 283L347 266L353 287ZM572 275L598 270L593 290Z"/>
+    <use href="#warning" x="481" y="268"/>
+    <use href="#radio" x="221" y="321"/>
+    <use href="#radio" x="743" y="340"/>
+    <path d="M221 330V386H307L323 402H379L401 422" fill="none" stroke="#0a4665" stroke-width="7"/>
+    <path d="M221 330V386H307L323 402H379L401 422" fill="none" stroke="#a2ffff" stroke-width="3.5"/>
+    <g fill="#0e7397" stroke="#daffff" stroke-width="3">
+      <circle cx="221" cy="386" r="6"/><circle cx="307" cy="386" r="6"/>
+      <circle cx="358" cy="402" r="6"/><circle cx="401" cy="422" r="6"/>
+    </g>
+  </g>
+</svg>

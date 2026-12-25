@@ -1,0 +1,432 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomy of Connected Automotive Communications — Domains, Constraints, and Protocol Hierarchy</title>
+  <desc id="desc">Chapter 1 architectural overview showing the five engineering constraints of automotive networks, a top-down X-ray blueprint of a connected vehicle mapping all five functional domains and external V2X links (V2V, V2I, V2P), the protocol hierarchy from LIN to Ethernet TSN and ITS-G5, the two organizing design axes, and the unifying end-to-end latency budget equation.</desc>
+
+  <defs>
+    <!-- Surface Gradients (Shared RODAS Midnight Blueprint Theme) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1120"/>
+      <stop offset="50%" stop-color="#0F1B33"/>
+      <stop offset="100%" stop-color="#0A1326"/>
+    </linearGradient>
+
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D192E"/>
+      <stop offset="100%" stop-color="#112240"/>
+    </linearGradient>
+
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E1B33"/>
+      <stop offset="100%" stop-color="#0B1528"/>
+    </linearGradient>
+
+    <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#152B4D" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#122442" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0E1C36" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <linearGradient id="emblemBlade" gradientUnits="userSpaceOnUse" x1="130" y1="385" x2="250" y2="145">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="48%" stop-color="#0095FF"/>
+      <stop offset="100%" stop-color="#0044FF"/>
+    </linearGradient>
+
+    <linearGradient id="headlightBeam" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="axisAccessGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <linearGradient id="axisDataGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <radialGradient id="centerGlow" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#0095FF" stop-opacity="0.18"/>
+      <stop offset="65%" stop-color="#0044FF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0044FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="greenDotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Technical Micro-Grid -->
+    <pattern id="techGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-width="0.6" stroke-opacity="0.055"/>
+    </pattern>
+
+    <!-- Arrowhead Markers -->
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2DD4BF"/>
+    </marker>
+
+    <!-- Mini RODAS Emblem Arm -->
+    <g id="swirlArmMini">
+      <path fill="url(#emblemBlade)" d="M 161 394 C 112 355, 88 312, 90 260 C 92.5 195, 130 123, 185 123 C 222 123, 245 132, 256 156 C 234 152, 212 146, 192 148 C 152 152, 103 225, 114 300 Q 116 308, 119 295 C 128 205, 205 175, 268 210 C 190 200, 106 292, 161 394 Z"/>
+      <circle cx="256" cy="156" r="11" fill="#FFFFFF" stroke="#0044FF" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- Outer Rounded Dark Canvas -->
+  <rect x="1" y="1" width="1198" height="618" rx="16" fill="url(#bgGrad)" stroke="#24385A" stroke-width="1.6"/>
+  <rect x="2" y="2" width="1196" height="616" rx="15" fill="url(#techGrid)"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <g id="header">
+    <path d="M 16 2 L 1184 2 Q 1198 2 1198 16 L 1198 64 L 2 64 L 2 16 Q 2 2 16 2 Z" fill="url(#headerGrad)"/>
+    <line x1="2" y1="64" x2="1198" y2="64" stroke="#1E3557" stroke-width="1.2"/>
+
+    <!-- Mini RODAS Emblem -->
+    <g transform="translate(22, 12) scale(0.115) translate(-89, -88)">
+      <use href="#swirlArmMini"/>
+      <use href="#swirlArmMini" transform="rotate(120 256 256)"/>
+      <use href="#swirlArmMini" transform="rotate(240 256 256)"/>
+      <circle cx="256" cy="256" r="22" fill="#FFFFFF" stroke="#0044FF" stroke-width="4"/>
+    </g>
+
+    <text x="72" y="29" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="18.2" font-weight="700" fill="#F8FAFC" letter-spacing="0.2">Anatomy of Automotive &amp; Vehicular Communications</text>
+    <text x="72" y="49" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="11.5" fill="#94A3B8">Why vehicles need specialized networks: five engineering constraints, five functional domains, and the protocol hierarchy</text>
+
+    <!-- Chapter Badge -->
+    <rect x="1020" y="20" width="156" height="24" rx="12" fill="#0C2A45" stroke="#38BDF8" stroke-width="1.1"/>
+    <text x="1098" y="35.8" text-anchor="middle" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="10.8" font-weight="700" fill="#E0F2FE">User's Guide · Ch. 1</text>
+  </g>
+
+  <!-- ==================== LEFT COLUMN: FIVE ENGINEERING CONSTRAINTS ==================== -->
+  <g id="left-constraints" transform="translate(24, 76)">
+    <rect x="0" y="0" width="304" height="466" rx="12" fill="url(#panelGrad)" stroke="#233B61" stroke-width="1.2"/>
+
+    <rect x="14" y="12" width="276" height="24" rx="12" fill="#132645" stroke="#38BDF8" stroke-width="1"/>
+    <text x="152" y="27.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.4" font-weight="700" fill="#E0F2FE" letter-spacing="0.4">FIVE ENGINEERING CONSTRAINTS</text>
+
+    <!-- Constraint 1 -->
+    <g transform="translate(14, 46)">
+      <rect x="0" y="0" width="276" height="74" rx="9" fill="#1C1324" stroke="#FB7185" stroke-width="1.2"/>
+      <circle cx="26" cy="37" r="15" fill="#3B1020" stroke="#FB7185" stroke-width="1.3"/>
+      <circle cx="26" cy="38" r="8.5" fill="none" stroke="#FDA4AF" stroke-width="1.4"/>
+      <line x1="26" y1="38" x2="26" y2="33" stroke="#FFE4E6" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="26" y1="38" x2="30" y2="40" stroke="#FFE4E6" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="23" y1="27" x2="29" y2="27" stroke="#FDA4AF" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="50" y="23" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#FFE4E6">1. Hard Real-Time Determinism</text>
+      <text x="50" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#CBD5E1">Provable worst-case latency &amp; low jitter</text>
+      <text x="50" y="56.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" fill="#FDA4AF">5 ms ABS loops beat peak average Mbps</text>
+    </g>
+
+    <!-- Constraint 2 -->
+    <g transform="translate(14, 128)">
+      <rect x="0" y="0" width="276" height="74" rx="9" fill="#0B2223" stroke="#34D399" stroke-width="1.2"/>
+      <circle cx="26" cy="37" r="15" fill="#0A2E26" stroke="#34D399" stroke-width="1.3"/>
+      <path d="M 26 27 L 34 30.5 L 34 37.5 C 34 42.5 30.5 45.8 26 47.5 C 21.5 45.8 18 42.5 18 37.5 L 18 30.5 Z" fill="none" stroke="#6EE7B7" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 22.5 37.5 L 25 40 L 30 34.5" fill="none" stroke="#D1FAE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="50" y="23" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#D1FAE5">2. Functional Safety (ISO 26262)</text>
+      <text x="50" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#CBD5E1">ASIL-A to ASIL-D fault containment</text>
+      <text x="50" y="56.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" fill="#6EE7B7">Fail-safe vs. fail-operational redundancy</text>
+    </g>
+
+    <!-- Constraint 3 -->
+    <g transform="translate(14, 210)">
+      <rect x="0" y="0" width="276" height="74" rx="9" fill="#211A12" stroke="#FBBF24" stroke-width="1.2"/>
+      <circle cx="26" cy="37" r="15" fill="#32210B" stroke="#FBBF24" stroke-width="1.3"/>
+      <polygon points="27,27 20.5,38 25.5,38 24.5,47 31.5,36 26.5,36" fill="#FDE68A"/>
+      <text x="50" y="23" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#FEF3C7">3. Harsh Environment &amp; EMC</text>
+      <text x="50" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#CBD5E1">−40 °C to +125 °C · traction inverter EMI</text>
+      <text x="50" y="56.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" fill="#FDE68A">Differential signaling &amp; low RF emission</text>
+    </g>
+
+    <!-- Constraint 4 -->
+    <g transform="translate(14, 292)">
+      <rect x="0" y="0" width="276" height="74" rx="9" fill="#19152E" stroke="#A78BFA" stroke-width="1.2"/>
+      <circle cx="26" cy="37" r="15" fill="#231742" stroke="#A78BFA" stroke-width="1.3"/>
+      <path d="M 17 32 C 21 32, 22 37, 26 37 C 30 37, 31 32, 35 32" fill="none" stroke="#DDD6FE" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 17 37 L 35 37" fill="none" stroke="#A78BFA" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M 17 42 C 21 42, 22 37, 26 37 C 30 37, 31 42, 35 42" fill="none" stroke="#C4B5FD" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="50" y="23" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#EDE9FE">4. Harness Weight &amp; Cost</text>
+      <text x="50" y="41" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#CBD5E1">40–60 kg &amp; 3+ km of copper per car</text>
+      <text x="50" y="56.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" fill="#C4B5FD">Shared buses &amp; zonal gateways save wire</text>
+    </g>
+
+    <!-- Constraint 5 -->
+    <g transform="translate(14, 374)">
+      <rect x="0" y="0" width="276" height="76" rx="9" fill="#0B2036" stroke="#38BDF8" stroke-width="1.2"/>
+      <circle cx="26" cy="38" r="15" fill="#0C2A45" stroke="#38BDF8" stroke-width="1.3"/>
+      <circle cx="26" cy="41" r="2.8" fill="#7DD3FC"/>
+      <path d="M 21 37 A 7 7 0 0 1 31 37" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 17.5 33.5 A 12 12 0 0 1 34.5 33.5" fill="none" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round"/>
+      <text x="50" y="24" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#E0F2FE">5. High-Speed V2X Mobility</text>
+      <text x="50" y="42" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#CBD5E1">&gt;250 km/h relative speed · 0 ms OCB join</text>
+      <text x="50" y="57.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.2" fill="#7DD3FC">Rapid Doppler shifts &amp; 3D shadowing</text>
+    </g>
+  </g>
+
+  <!-- ==================== CENTER STAGE: VEHICLE BLUEPRINT + EXTERNAL V2X ==================== -->
+  <g id="center-vehicle" transform="translate(342, 76)">
+    <rect x="0" y="0" width="516" height="466" rx="12" fill="url(#panelGrad)" stroke="#25416B" stroke-width="1.3"/>
+    <rect x="2" y="2" width="512" height="462" rx="11" fill="url(#centerGlow)"/>
+
+    <!-- Center Stage Header Pill -->
+    <rect x="78" y="12" width="360" height="24" rx="12" fill="#0C2A45" stroke="#38BDF8" stroke-width="1"/>
+    <text x="258" y="27.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.4" font-weight="700" fill="#E0F2FE" letter-spacing="0.3">ROLLING DISTRIBUTED NETWORK (30–100+ ECUs)</text>
+
+    <!-- ===== EXTERNAL V2X & SUMO RING ===== -->
+    <!-- V2V Left Node -->
+    <g transform="translate(86, 72)">
+      <rect x="-64" y="-22" width="128" height="42" rx="8" fill="#0B223C" stroke="#38BDF8" stroke-width="1.2"/>
+      <rect x="-54" y="-9" width="24" height="14" rx="4" fill="#1E3A5F" stroke="#60A5FA" stroke-width="1.1"/>
+      <circle cx="-42" cy="-2" r="2" fill="#38BDF8"/>
+      <text x="-22" y="-4" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#E0F2FE">V2V · Vehicles</text>
+      <text x="-22" y="10" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#7DD3FC">CAM · DENM</text>
+    </g>
+
+    <!-- V2I Center Node -->
+    <g transform="translate(258, 70)">
+      <rect x="-68" y="-22" width="136" height="42" rx="8" fill="#092924" stroke="#34D399" stroke-width="1.2"/>
+      <rect x="-56" y="-12" width="11" height="22" rx="2.5" fill="#0F172A" stroke="#64748B" stroke-width="1"/>
+      <circle cx="-50.5" cy="-6" r="2" fill="#7F1D1D"/>
+      <circle cx="-50.5" cy="-1" r="2" fill="#78350F"/>
+      <circle cx="-50.5" cy="4" r="4" fill="url(#greenDotGlow)"/>
+      <circle cx="-50.5" cy="4" r="2.2" fill="#34D399"/>
+      <text x="-38" y="-3" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#D1FAE5">V2I · RSU / Signal</text>
+      <text x="-38" y="11" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#6EE7B7">MAPEM · SPATEM</text>
+    </g>
+
+    <!-- V2P Right Node -->
+    <g transform="translate(430, 72)">
+      <rect x="-64" y="-22" width="128" height="42" rx="8" fill="#0A2B33" stroke="#2DD4BF" stroke-width="1.2"/>
+      <circle cx="-46" cy="-8" r="2.6" fill="#5EEAD4"/>
+      <path d="M -46 -5 L -46 2 M -50 -2 L -42 -3 M -46 2 L -49 8 M -46 2 L -43 8" stroke="#5EEAD4" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="-32" y="-4" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#CCFBF1">V2P · VRUs</text>
+      <text x="-32" y="10" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#5EEAD4">Crosswalk Safety</text>
+    </g>
+
+    <!-- Wireless V2X Arcs Converging Cleanly onto the External V2X Boundary (zero clutter inside hood!) -->
+    <path d="M 118 92 Q 166 122 222 146" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-cyan)"/>
+    <path d="M 258 92 L 258 140" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+    <path d="M 398 92 Q 350 122 294 146" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
+
+    <!-- Clean Dashed Boundary Arc & Non-Overlapping Pill Label -->
+    <path d="M 22 146 Q 258 118 494 146" fill="none" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.4" stroke-dasharray="5,4"/>
+    <rect x="96" y="110" width="324" height="18" rx="9" fill="#0B192F" stroke="#24436D" stroke-width="1"/>
+    <text x="258" y="122" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" font-weight="700" fill="#7DD3FC" letter-spacing="0.45">EXTERNAL VEHICULAR (V2X · 5.9 GHz) &amp; SUMO WORLD</text>
+
+    <!-- ===== TOP-DOWN X-RAY CONNECTED VEHICLE BLUEPRINT ===== -->
+    <g id="vehicle-blueprint">
+      <!-- Headlight / ADAS Sensor Cone -->
+      <polygon points="222,168 294,168 314,132 202,132" fill="url(#headlightBeam)"/>
+
+      <!-- 4 Wheels -->
+      <rect x="174" y="200" width="14" height="44" rx="4" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+      <rect x="328" y="200" width="14" height="44" rx="4" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+      <rect x="174" y="364" width="14" height="44" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1.4"/>
+      <rect x="328" y="364" width="14" height="44" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1.4"/>
+
+      <!-- Side Mirrors -->
+      <path d="M 186 246 L 168 252 L 170 261 L 186 258 Z" fill="#1E293B" stroke="#A78BFA" stroke-width="1.2"/>
+      <path d="M 330 246 L 348 252 L 346 261 L 330 258 Z" fill="#1E293B" stroke="#A78BFA" stroke-width="1.2"/>
+
+      <!-- Vehicle Chassis Contour (Nose Up) -->
+      <path d="M 206 164 C 222 154, 294 154, 310 164 C 325 174, 330 198, 330 226 L 330 400 C 330 426, 322 442, 304 448 C 282 454, 234 454, 212 448 C 194 442, 186 426, 186 400 L 186 226 C 186 198, 191 174, 206 164 Z" fill="url(#chassisGrad)" stroke="#38BDF8" stroke-width="1.7" stroke-opacity="0.72"/>
+
+      <!-- Windshield & Rear Glass Contours -->
+      <path d="M 199 248 Q 258 230 317 248" fill="none" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.26"/>
+      <path d="M 202 386 Q 258 400 314 386" fill="none" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.26"/>
+
+      <!-- Headlights & Taillights -->
+      <rect x="204" y="160" width="22" height="5" rx="2.5" fill="#E0F2FE"/>
+      <rect x="290" y="160" width="22" height="5" rx="2.5" fill="#E0F2FE"/>
+      <rect x="204" y="445" width="22" height="4.5" rx="2" fill="#FB7185"/>
+      <rect x="290" y="445" width="22" height="4.5" rx="2" fill="#FB7185"/>
+
+      <!-- ===== INTERNAL DOMAIN BUSES ===== -->
+      <!-- 1. Ethernet TSN Backbone (Vertical Blue Spine) -->
+      <line x1="258" y1="198" x2="258" y2="288" stroke="#60A5FA" stroke-width="3.6"/>
+      <line x1="258" y1="342" x2="258" y2="392" stroke="#60A5FA" stroke-width="3.0"/>
+
+      <!-- 2. FlexRay Dual-Channel Safety Chassis (Paired Emerald + Red) -->
+      <path d="M 258 288 L 258 220 L 195 220" fill="none" stroke="#34D399" stroke-width="2"/>
+      <path d="M 254 288 L 254 225 L 195 225" fill="none" stroke="#FB7185" stroke-width="1.7"/>
+      <path d="M 258 288 L 258 220 L 321 220" fill="none" stroke="#34D399" stroke-width="2"/>
+      <path d="M 262 288 L 262 225 L 321 225" fill="none" stroke="#FB7185" stroke-width="1.7"/>
+
+      <!-- 3. CAN / FD / XL Powertrain Bus (Amber) -->
+      <line x1="220" y1="280" x2="220" y2="288" stroke="#FBBF24" stroke-width="2.4"/>
+
+      <!-- 4. LIN 1-Wire Body Sub-Bus (Violet) -->
+      <path d="M 216 402 L 195 402 L 195 258" fill="none" stroke="#A78BFA" stroke-width="1.9"/>
+      <path d="M 300 402 L 321 402 L 321 258" fill="none" stroke="#A78BFA" stroke-width="1.9"/>
+      <path d="M 224 420 L 215 443" fill="none" stroke="#A78BFA" stroke-width="1.6"/>
+      <path d="M 292 420 L 301 443" fill="none" stroke="#A78BFA" stroke-width="1.6"/>
+
+      <!-- ===== INTERNAL DOMAIN NODES ===== -->
+      <!-- Front ADAS Sensor Fusion Node (Widened for clean padding) -->
+      <rect x="206" y="174" width="104" height="24" rx="6" fill="#0F264B" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="258" y="189.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.0" font-weight="700" fill="#DBEAFE">ADAS Radar/Cam</text>
+
+      <!-- Front Chassis ABS/Steer Nodes -->
+      <circle cx="195" cy="222" r="6" fill="#0A2E26" stroke="#34D399" stroke-width="1.5"/>
+      <circle cx="321" cy="222" r="6" fill="#0A2E26" stroke="#34D399" stroke-width="1.5"/>
+
+      <!-- Powertrain ECU (Widened for clean padding) -->
+      <rect x="193" y="256" width="54" height="24" rx="5" fill="#32210B" stroke="#FBBF24" stroke-width="1.3"/>
+      <text x="220" y="270.8" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.0" font-weight="700" fill="#FEF3C7">BMS/MCU</text>
+
+      <!-- Center Hub: Central Gateway / Vehicle HPC + OBU -->
+      <rect x="206" y="288" width="104" height="54" rx="9" fill="#0D284C" stroke="#00E5FF" stroke-width="1.8"/>
+      <circle cx="258" cy="300" r="3.6" fill="#00E5FF"/>
+      <text x="258" y="315" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#FFFFFF">Gateway / HPC</text>
+      <text x="258" y="328.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" fill="#7DD3FC">OBU · RTOS · SOME/IP</text>
+
+      <!-- Rear Body / LIN Master Zone -->
+      <rect x="216" y="392" width="84" height="28" rx="6" fill="#231742" stroke="#A78BFA" stroke-width="1.4"/>
+      <text x="258" y="405" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.8" font-weight="700" fill="#EDE9FE">Body Zone</text>
+      <text x="258" y="415.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="7.8" fill="#C4B5FD">LIN Master</text>
+
+      <!-- Door Nodes -->
+      <circle cx="195" cy="348" r="4.5" fill="#231742" stroke="#A78BFA" stroke-width="1.3"/>
+      <circle cx="321" cy="348" r="4.5" fill="#231742" stroke="#A78BFA" stroke-width="1.3"/>
+    </g>
+
+    <!-- ===== FIVE FUNCTIONAL DOMAIN CALLOUTS FLANKING THE CAR ===== -->
+    <g font-family="Inter, 'DejaVu Sans', sans-serif">
+      <!-- Domain 1 (Left Top) -->
+      <rect x="14" y="160" width="144" height="48" rx="8" fill="#0F2447" stroke="#60A5FA" stroke-width="1.2"/>
+      <text x="24" y="177" font-size="10" font-weight="700" fill="#DBEAFE">ADAS &amp; Automated</text>
+      <text x="24" y="191" font-size="8.5" fill="#93C5FD">Ethernet TSN · 100M–10G</text>
+      <text x="24" y="202" font-size="8" fill="#94A3B8">Radar · Lidar · Cameras</text>
+      <line x1="158" y1="185" x2="205" y2="185" stroke="#60A5FA" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+      <!-- Domain 2 (Left Mid) -->
+      <rect x="14" y="256" width="144" height="48" rx="8" fill="#2A1D0B" stroke="#FBBF24" stroke-width="1.2"/>
+      <text x="24" y="273" font-size="10" font-weight="700" fill="#FEF3C7">Powertrain</text>
+      <text x="24" y="287" font-size="8.5" fill="#FDE68A">CAN / FD / XL · 1–10 ms</text>
+      <text x="24" y="298" font-size="8" fill="#94A3B8">Engine · BMS · Inverter</text>
+      <line x1="158" y1="272" x2="192" y2="269" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+      <!-- Domain 3 (Left Bottom) -->
+      <rect x="14" y="366" width="144" height="48" rx="8" fill="#21163D" stroke="#A78BFA" stroke-width="1.2"/>
+      <text x="24" y="383" font-size="10" font-weight="700" fill="#EDE9FE">Body &amp; Comfort</text>
+      <text x="24" y="397" font-size="8.5" fill="#C4B5FD">LIN 2.2A · 19.2 kbps</text>
+      <text x="24" y="408" font-size="8" fill="#94A3B8">Doors · Mirrors · Lamps</text>
+      <line x1="158" y1="390" x2="194" y2="390" stroke="#A78BFA" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+      <!-- Domain 4 (Right Top) -->
+      <rect x="358" y="198" width="144" height="48" rx="8" fill="#092924" stroke="#34D399" stroke-width="1.2"/>
+      <text x="368" y="215" font-size="10" font-weight="700" fill="#D1FAE5">Chassis &amp; Safety</text>
+      <text x="368" y="229" font-size="8.5" fill="#6EE7B7">FlexRay ×2 · ASIL-D</text>
+      <text x="368" y="240" font-size="8" fill="#94A3B8">ABS · ESP · Steer-by-Wire</text>
+      <line x1="358" y1="222" x2="328" y2="222" stroke="#34D399" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+      <!-- Domain 5 (Right Bottom) -->
+      <rect x="358" y="294" width="144" height="52" rx="8" fill="#0B243E" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="368" y="311" font-size="10" font-weight="700" fill="#E0F2FE">Telematics &amp; SDV</text>
+      <text x="368" y="325" font-size="8.5" fill="#7DD3FC">SOME/IP · ISO-TP · V2X</text>
+      <text x="368" y="337" font-size="8" fill="#94A3B8">Infotainment · OBD-II · OTA</text>
+      <line x1="358" y1="316" x2="311" y2="316" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3,2"/>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: PROTOCOL HIERARCHY & DESIGN AXES ==================== -->
+  <g id="right-hierarchy" transform="translate(872, 76)">
+    <!-- Top Block: Protocol Hierarchy -->
+    <rect x="0" y="0" width="304" height="292" rx="12" fill="url(#panelGrad)" stroke="#233B61" stroke-width="1.2"/>
+    <rect x="14" y="12" width="276" height="24" rx="12" fill="#132645" stroke="#38BDF8" stroke-width="1"/>
+    <text x="152" y="27.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.4" font-weight="700" fill="#E0F2FE" letter-spacing="0.4">PROTOCOL HIERARCHY</text>
+
+    <!-- Tier 1 -->
+    <g transform="translate(14, 46)">
+      <rect x="0" y="0" width="276" height="52" rx="8" fill="#0C2740" stroke="#38BDF8" stroke-width="1.2"/>
+      <rect x="10" y="10" width="46" height="32" rx="6" fill="#083358" stroke="#38BDF8" stroke-width="0.9"/>
+      <text x="33" y="24" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.4" font-weight="700" fill="#7DD3FC">ROAD</text>
+      <text x="33" y="35.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8" fill="#BAE6FD">5.9 GHz</text>
+      <text x="66" y="22" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#E0F2FE">ETSI ITS-G5 &amp; SUMO</text>
+      <text x="66" y="38.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.1" fill="#7DD3FC">6–27 Mbps OCB · CAM/DENM · Traffic</text>
+    </g>
+
+    <!-- Tier 2 -->
+    <g transform="translate(14, 106)">
+      <rect x="0" y="0" width="276" height="52" rx="8" fill="#0F2345" stroke="#60A5FA" stroke-width="1.2"/>
+      <rect x="10" y="10" width="46" height="32" rx="6" fill="#172F5E" stroke="#60A5FA" stroke-width="0.9"/>
+      <text x="33" y="24" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" font-weight="700" fill="#BFDBFE">CORE</text>
+      <text x="33" y="35.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8" fill="#DBEAFE">≤10 Gbps</text>
+      <text x="66" y="22" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#DBEAFE">Ethernet TSN &amp; SOME/IP</text>
+      <text x="66" y="38.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.1" fill="#93C5FD">802.1Qbv · gPTP · FRER · Service RPC</text>
+    </g>
+
+    <!-- Tier 3 -->
+    <g transform="translate(14, 166)">
+      <rect x="0" y="0" width="276" height="52" rx="8" fill="#1E2116" stroke="#FBBF24" stroke-width="1.2"/>
+      <rect x="10" y="10" width="46" height="32" rx="6" fill="#32220B" stroke="#FBBF24" stroke-width="0.9"/>
+      <text x="33" y="24" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" font-weight="700" fill="#FDE68A">CTRL</text>
+      <text x="33" y="35.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8" fill="#FEF3C7">0.5–20M</text>
+      <text x="66" y="22" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#FEF3C7">CAN/FD/XL · FlexRay · T1S</text>
+      <text x="66" y="38.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.1" fill="#FDE68A">CSMA/CR · Dual-Ch TDMA · PLCA</text>
+    </g>
+
+    <!-- Tier 4 -->
+    <g transform="translate(14, 226)">
+      <rect x="0" y="0" width="276" height="52" rx="8" fill="#1C1533" stroke="#A78BFA" stroke-width="1.2"/>
+      <rect x="10" y="10" width="46" height="32" rx="6" fill="#2A1D4D" stroke="#A78BFA" stroke-width="0.9"/>
+      <text x="33" y="24" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.2" font-weight="700" fill="#DDD6FE">EDGE</text>
+      <text x="33" y="35.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8" fill="#EDE9FE">19.2 kbps</text>
+      <text x="66" y="22" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#EDE9FE">LIN 2.2A Single-Wire</text>
+      <text x="66" y="38.5" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.1" fill="#C4B5FD">Master-polled body sensors &amp; doors</text>
+    </g>
+
+    <!-- Bottom Block: Two Organizing Axes -->
+    <g transform="translate(0, 304)">
+      <rect x="0" y="0" width="304" height="162" rx="12" fill="url(#panelGrad)" stroke="#233B61" stroke-width="1.2"/>
+      <rect x="14" y="10" width="276" height="22" rx="11" fill="#1A1736" stroke="#A78BFA" stroke-width="1"/>
+      <text x="152" y="24.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#EDE9FE" letter-spacing="0.4">TWO ORGANIZING AXES</text>
+
+      <!-- Axis 1 -->
+      <text x="16" y="51" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#FBBF24">Event-Triggered</text>
+      <text x="288" y="51" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#34D399">Time-Triggered</text>
+      <rect x="16" y="57" width="272" height="7" rx="3.5" fill="url(#axisAccessGrad)"/>
+      <circle cx="34" cy="60.5" r="4.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+      <circle cx="270" cy="60.5" r="4.5" fill="#D1FAE5" stroke="#10B981" stroke-width="1.4"/>
+      <text x="16" y="79" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#94A3B8">CAN priority arbitration</text>
+      <text x="288" y="79" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#94A3B8">LIN · FlexRay · TSN Qbv</text>
+
+      <line x1="16" y1="92" x2="288" y2="92" stroke="#1E3557" stroke-width="1"/>
+
+      <!-- Axis 2 -->
+      <text x="16" y="111" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#FBBF24">Signal-Oriented</text>
+      <text x="288" y="111" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#38BDF8">Service-Oriented</text>
+      <rect x="16" y="117" width="272" height="7" rx="3.5" fill="url(#axisDataGrad)"/>
+      <circle cx="34" cy="120.5" r="4.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+      <circle cx="270" cy="120.5" r="4.5" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.4"/>
+      <text x="16" y="139" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#94A3B8">Cyclic DBC / LDF / FIBEX</text>
+      <text x="288" y="139" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.6" fill="#94A3B8">Dynamic SOME/IP &amp; SD</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM UNIFYING EQUATION & LEARNING PATH BAR ==================== -->
+  <g id="bottom-equation" transform="translate(24, 554)">
+    <rect x="0" y="0" width="1152" height="48" rx="10" fill="#0B1527" stroke="#223659" stroke-width="1.2"/>
+
+    <!-- Left: Master Latency Equation with Clean Typographic Subscripts -->
+    <rect x="12" y="11" width="136" height="26" rx="13" fill="#3B1020" stroke="#FB7185" stroke-width="1"/>
+    <text x="80" y="27.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" fill="#FFE4E6">LATENCY BUDGET</text>
+
+    <text x="164" y="27.5" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', sans-serif" font-size="12.2" font-weight="700" fill="#F8FAFC">T<tspan dy="3" font-size="8.4" fill="#FDA4AF">e2e,max</tspan><tspan dy="-3" dx="5">= T</tspan><tspan dy="3" font-size="8.4" fill="#7DD3FC">v2x</tspan><tspan dy="-3" dx="5">+ T</tspan><tspan dy="3" font-size="8.4" fill="#C4B5FD">pack</tspan><tspan dy="-3" dx="5">+ T</tspan><tspan dy="3" font-size="8.4" fill="#FDE68A">access</tspan><tspan dy="-3" dx="5">+ T</tspan><tspan dy="3" font-size="8.4" fill="#FDBA74">wire</tspan><tspan dy="-3" dx="5">+ T</tspan><tspan dy="3" font-size="8.4" fill="#93C5FD">gw/tsn</tspan><tspan dy="-3" dx="5">+ T</tspan><tspan dy="3" font-size="8.4" fill="#FDA4AF">cpu</tspan><tspan dy="-3" dx="5">+ T</tspan><tspan dy="3" font-size="8.4" fill="#6EE7B7">act</tspan><tspan dy="-3" dx="7">≤ D</tspan><tspan dy="3" font-size="8.4" fill="#FB7185">safety</tspan></text>
+
+    <!-- Right: Guide Learning Path -->
+    <rect x="786" y="11" width="354" height="26" rx="13" fill="#0C2A45" stroke="#38BDF8" stroke-width="1"/>
+    <text x="963" y="27.5" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="700" fill="#BAE6FD">Path: LIN → CAN → FlexRay → TSN → SOME/IP → ITS-G5</text>
+  </g>
+</svg>

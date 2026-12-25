@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">A brake warning from the driver’s seat</title>
+  <desc id="desc">The lead car broadcasts a warning. A dashboard diagram traces one example path from the V2X radio over CAN to the brake ECU, through a gateway and over FlexRay to the brakes.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="610" rx="20"/></clipPath>
+    <style>
+      .zenith {stop-color:#5158ab}
+      .mid {stop-color:#e28398}
+      .haze {stop-color:#ffb27b}
+      .ridge {fill:#ab5876}
+      .cable {stroke:#ffdaaa}
+      .stars {opacity:.33}
+      @media (prefers-color-scheme:dark) {
+        .zenith {stop-color:#10173c}
+        .mid {stop-color:#644695}
+        .haze {stop-color:#ed727c}
+        .ridge {fill:#633e77}
+        .cable {stroke:#ea86a6}
+        .stars {opacity:1}
+      }
+    </style>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop class="zenith" stop-color="#5158ab"/><stop class="mid" offset=".55" stop-color="#e28398"/>
+      <stop class="haze" offset=".86" stop-color="#ffb27b"/><stop offset="1" stop-color="#ffdc86"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffad3"/><stop offset=".54" stop-color="#ffe382"/><stop offset="1" stop-color="#ff9663"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#ac6b77"/><stop offset=".23" stop-color="#594575"/>
+      <stop offset=".6" stop-color="#323763"/><stop offset="1" stop-color="#161c42"/>
+    </linearGradient>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#fff4e2"/><stop offset=".14" stop-color="#7dc4df"/>
+      <stop offset=".42" stop-color="#525da7"/><stop offset=".53" stop-color="#253865"/>
+      <stop offset=".86" stop-color="#17234b"/><stop offset="1" stop-color="#131a3c"/>
+    </linearGradient>
+    <linearGradient id="orange" x2="0" y2="1">
+      <stop stop-color="#fffcc2"/><stop offset=".4" stop-color="#ff9234"/>
+      <stop offset=".58" stop-color="#e7513e"/><stop offset="1" stop-color="#6b2543"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#b0658c"/><stop offset=".22" stop-color="#554475"/><stop offset="1" stop-color="#121936"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff8b6"/><stop offset=".2" stop-color="#ff6c48"/><stop offset="1" stop-color="#ff3445" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tail" x2="0" y2="1">
+      <stop stop-color="#ff4661" stop-opacity=".85"/><stop offset="1" stop-color="#fc2069" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="office" width="13" height="19" patternUnits="userSpaceOnUse">
+      <path d="M1 1h7m-2 9h6" stroke="#ffb683" stroke-width="3"/>
+    </pattern>
+    <g id="city">
+      <path d="M0 0V-76H15V-103H36V-117H43V-101H58V-65H88V-122H129V-59H154V-93H173V-148H207V-75H232V-32H252V-104H270V-113H282V-104H305V-53H325V-76H358V-38H374V0Z"/>
+      <path d="M3 -64H12V-10H3ZM20 -96H53V-60H20ZM93 -118H112V-35H93ZM177 -141H192V-21H177ZM261 -97H279V-13H261ZM333 -70H350V-36H333Z" fill="url(#office)" opacity=".74"/>
+      <path stroke="#f09b81" stroke-width="3" d="M128 -122V-57M207 -148V-74M305 -103V-50M58 -99V-64"/>
+    </g>
+    <g id="bridge">
+      <path fill="none" class="cable" stroke-width="2.6" d="M-59 320L206 65L552 271M-34 343L204 84L516 274M-1 365L201 107L472 280M54 364L198 134L430 286M113 357L195 163L380 298M153 352L192 195L315 311"/>
+      <path d="M161 351L198 49L218 49L207 340Z" fill="#22234f"/>
+      <path d="M196 335L214 49H220L209 332Z" fill="#ffb36b"/>
+      <path d="M207 49V33" stroke="#242246" stroke-width="4"/>
+      <circle cx="207" cy="33" r="13" fill="url(#glow)"/>
+      <circle cx="207" cy="33" r="3" fill="#fff3ca"/>
+      <path fill="#161c3c" d="M0 306L581 264L583 273L0 397Z"/>
+      <path d="M0 312L581 265L0 322ZM0 353L581 269L0 366Z" fill="#ff9975"/>
+      <path d="M0 334L581 268L0 341Z" fill="#ce5599"/>
+      <path d="M0 393L581 271L0 442Z" fill="#211e48"/>
+      <path d="M0 414L581 271L0 427Z" fill="#c6a9c8"/>
+    </g>
+    <g id="distance">
+      <path fill="url(#sky)" d="M0 0H1200V304H0Z"/>
+      <g class="stars" fill="#fff7ec">
+        <circle cx="64" cy="69" r="2"/><circle cx="185" cy="76" r="1.5"/><circle cx="368" cy="28" r="2.3"/>
+        <circle cx="293" cy="59" r="1.5"/><circle cx="398" cy="88" r="1.4"/><circle cx="482" cy="37" r="1.7"/>
+        <circle cx="690" cy="18" r="1.6"/><circle cx="764" cy="65" r="1.6"/><circle cx="871" cy="28" r="2"/>
+        <circle cx="1104" cy="53" r="2.2"/><circle cx="1134" cy="29" r="1.6"/><circle cx="1044" cy="102" r="2"/>
+        <path d="M418 43l2 9 10 2-10 2-2 9-2-9-10-2 10-2ZM904 71l2 7 8 2-8 2-2 7-2-7-8-2 8-2Z"/>
+      </g>
+      <circle cx="600" cy="160" r="152" fill="#ffc187" opacity=".09"/>
+      <circle cx="600" cy="160" r="122" fill="#ffcd9b" opacity=".17"/>
+      <circle cx="600" cy="160" r="94" fill="url(#sun)"/>
+      <path d="M484 153H716L690 157H506ZM485 169H725L671 174H515ZM501 187H699V193H501ZM525 204H685V212H525ZM0 79L182 87L53 88ZM278 119L386 117L523 121L331 124ZM738 118L899 111L949 115ZM992 93L1173 83H1200V92Z" fill="#eb8790" opacity=".83"/>
+      <path class="ridge" d="M0 138L125 184L286 139L355 171L440 138L581 222L650 212L735 157L764 162L822 121L884 164L1041 131L1200 173V284H0Z"/>
+      <path d="M334 180L440 138L500 174L440 154L391 173L407 159ZM765 162L822 121L884 164L821 139L800 152L810 138Z" fill="#ffab8b"/>
+      <path fill="#62467c" d="M0 212L253 156L422 212L497 190L600 247L704 198L780 191L890 142L1010 197L1200 117V285H0Z"/>
+      <use href="#city" transform="translate(274 271) scale(.8 .55)" fill="#714172"/>
+      <use href="#city" transform="translate(942 277) scale(-.87 .67)" fill="#714172"/>
+      <use href="#city" transform="translate(-60 308) scale(1.43 1.53)" fill="#36305c"/>
+      <use href="#city" transform="translate(1210 298) scale(-1.28 1.35)" fill="#36305c"/>
+      <use href="#city" transform="translate(5 312) scale(1.08 1.01)" fill="#24264f"/>
+      <use href="#city" transform="translate(1165 310) scale(-1.04 1.09)" fill="#24264f"/>
+      <path fill="#42305a" d="M0 264L360 254L550 266L650 266L872 253L1200 261V312L600 270L0 312Z"/>
+      <path d="M0 268L600 268L1200 268V560H0Z" fill="url(#road)"/>
+      <path d="M484 560L600 267L716 560Z" fill="#f5897a" opacity=".14"/>
+      <path d="M0 510L586 268L0 546ZM1200 510L614 268L1200 546Z" fill="#c186bc" opacity=".45"/>
+      <path fill="#fff0ca" d="M346 560L418 477H443L390 560ZM463 428L506 375H520L482 428ZM533 343L553 319H560L543 343ZM575 295L565 310H569L580 295ZM854 560L782 477H757L810 560ZM737 428L694 375H680L718 428ZM667 343L647 319H640L657 343ZM625 295L635 310H631L620 295Z"/>
+      <use href="#bridge"/>
+      <use href="#bridge" transform="translate(1200 0) scale(-1 1)"/>
+    </g>
+    <!-- Rear elevation -->
+    <g id="vehicle">
+      <ellipse rx="159" ry="15" cy="-2" fill="#101331" opacity=".92"/>
+      <rect x="-136" y="-62" width="41" height="62" rx="8" fill="#0b1129"/>
+      <rect x="95" y="-62" width="41" height="62" rx="8" fill="#0b1129"/>
+      <path d="M-118 -83L-152 -95Q-166 -94 -161 -80L-125 -74ZM118 -83L152 -95Q166 -94 161 -80L125 -74Z" fill="#161836" stroke="#ffb780" stroke-width="2.5"/>
+      <path d="M-136 -24L-141 -71Q-139 -80 -117 -89L-94 -128Q-88 -139 -60 -140Q0 -144 60 -140Q88 -139 94 -128L117 -89Q139 -80 141 -71L136 -24L105 -13H-105Z" stroke="#141937" stroke-width="3"/>
+      <path d="M-108 -87L-88 -126Q-83 -135 0 -135Q83 -135 88 -126L108 -87Z" fill="url(#glass)" stroke="#181834" stroke-width="4"/>
+      <path d="M-83 -126Q-38 -134 64 -131L9 -120Z" fill="#ffaf9e" opacity=".41"/>
+      <path d="M-134 -78Q0 -90 134 -78L115 -60L0 -56L-115 -60ZM-136 -42L-103 -39L-87 -28H87L103 -39L136 -42L127 -19L97 -12H-97L-127 -19Z" fill="#12162e"/>
+      <path d="M-137 -83L-118 -90L-95 -129L-80 -136L-108 -88L-33 -83ZM137 -83L118 -90L95 -129L80 -136L108 -88L33 -83Z" fill="#ffdfae"/>
+      <path d="M-131 -71L-48 -69L-61 -61L-122 -63ZM131 -71L48 -69L61 -61L122 -63Z" fill="#ff3559"/>
+      <path d="M-127 -69L-61 -67M127 -69L61 -67M-34 -126H34" stroke="#ff9575" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-120 -36L-88 -20H88L120 -36" stroke="#7ab6ea" stroke-width="2.5" fill="none"/>
+      <rect x="-23" y="-55" width="46" height="17" rx="3" fill="#101535" stroke="#768dc8" stroke-width="2"/>
+      <path d="M-16 -46H16" stroke="#adb2db" stroke-width="4"/>
+    </g>
+    <g id="braking">
+      <use href="#vehicle" fill="url(#orange)"/>
+      <ellipse cx="-94" cy="-66" rx="78" ry="52" fill="url(#glow)"/>
+      <ellipse cx="94" cy="-66" rx="78" ry="52" fill="url(#glow)"/>
+      <path d="M-129 -69L-62 -67M129 -69L62 -67M-34 -126H34" stroke="#fff4c2" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="hazard">
+      <circle r="41" fill="#271b42" stroke="#ff9a84" stroke-width="3"/>
+      <path d="M-4 -25Q0 -31 4 -25L29 17Q31 22 24 22H-24Q-31 22 -29 17Z" fill="#f34a43" stroke="#ffdfaa" stroke-width="3"/>
+      <path d="M0 -12V4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cy="13" r="3.3" fill="#fff"/>
+    </g>
+    <linearGradient id="dash" x2="0" y2="1">
+      <stop stop-color="#805679"/><stop offset=".18" stop-color="#382b53"/>
+      <stop offset=".41" stop-color="#211e41"/><stop offset="1" stop-color="#0b1230"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".24" y2="1">
+      <stop stop-color="#846087"/><stop offset=".2" stop-color="#37315b"/><stop offset=".68" stop-color="#181c3b"/>
+    </linearGradient>
+    <g id="dial">
+      <circle r="114" fill="#0c1733" stroke="#424571" stroke-width="9"/>
+      <path d="M-89 40A97 97 0 1 1 89 40" fill="none" stroke="#93eaff" stroke-width="13" stroke-dasharray="3 10"/>
+      <path d="M-78 32A84 84 0 0 1 58 -61" fill="none" stroke="#59e6eb" stroke-width="5"/>
+      <path d="M-12 0L64 -67L2 12Z" fill="#ff8063"/>
+      <circle r="16" stroke="#9eebff" stroke-width="4" fill="#1e3755"/>
+    </g>
+    <g id="instrument">
+      <circle r="38" fill="#0d2943" stroke="#74edde" stroke-width="4"/>
+    </g>
+    <g id="arrow" fill="#83fff6">
+      <path d="M0 -10L19 0L0 10Z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)" font-family="DejaVu Sans, sans-serif" font-weight="bold" text-anchor="middle" fill="#fff">
+    <use href="#distance" transform="translate(-60 -50) scale(1.1)"/>
+    <use href="#vehicle" fill="url(#body)" transform="translate(446 279) scale(.35)"/>
+    <use href="#vehicle" fill="url(#body)" transform="translate(789 287) scale(.4)"/>
+    <path d="M506 270L440 390H517L534 270ZM694 270L760 390H683L666 270Z" fill="url(#tail)"/>
+    <use href="#braking" transform="translate(600 337) scale(.85)"/>
+    <!-- Windshield frame and dashboard -->
+    <path d="M0 0H1200V326L1160 362Q1135 155 1023 34Q630 -3 177 34Q65 155 40 362L0 326Z" fill="#10132f"/>
+    <path d="M41 343Q77 145 179 36Q77 184 57 350ZM1159 343Q1123 145 1021 36Q1123 184 1143 350Z" fill="#49395f"/>
+    <path d="M0 324Q308 380 639 369Q949 369 1200 324V610H0Z" fill="url(#dash)" stroke="#120f2c" stroke-width="6"/>
+    <path d="M277 404Q466 386 714 389Q1004 391 1200 366" fill="none" stroke="#ff996f" stroke-width="4"/>
+    <path d="M0 419Q33 366 169 366Q344 366 392 510V610H0Z" fill="#171938" stroke="#584771" stroke-width="10"/>
+    <use href="#dial" x="143" y="550"/>
+    <circle cx="142" cy="573" r="189" fill="none" stroke="#0e1128" stroke-width="53"/>
+    <circle cx="142" cy="573" r="189" fill="none" stroke="url(#rim)" stroke-width="35"/>
+    <path d="M0 555L77 570Q144 545 209 570L320 541L332 580L229 610H0Z" fill="#232342" stroke="#665b85" stroke-width="6"/>
+    <path d="M371 411H1200V610H350L350 483Z" fill="#0d1934" stroke="#504569" stroke-width="4"/>
+
+    <!-- A warning crosses the windshield. The strip below traces its path inside the car. -->
+    <path d="M600 199Q445 74 352 199Q282 293 459 482" stroke="#172448" stroke-width="11" fill="none"/>
+    <path d="M600 199Q445 74 352 199Q282 293 459 482" stroke="#91fffb" stroke-width="5" stroke-dasharray="12 10" fill="none"/>
+    <path d="M504 142L533 143L525 165ZM371 378L397 372L395 397Z" fill="#e1fffa"/>
+    <g fill="#152749" stroke="#bafffe" stroke-width="5">
+      <circle cx="600" cy="199" r="10"/>
+      <path d="M579 201Q578 180 600 178Q622 180 621 201M568 200Q567 168 600 166Q633 168 632 200" stroke-linecap="round" fill="none"/>
+    </g>
+    <use href="#hazard" transform="translate(352 199) scale(1.18)"/>
+    <path stroke="#68eae9" stroke-width="5" d="M459 492H1088"/>
+    <use href="#arrow" x="564" y="492"/><use href="#arrow" x="766" y="492"/><use href="#arrow" x="979" y="492"/>
+    <use href="#instrument" x="459" y="492"/>
+    <use href="#instrument" x="673" y="492"/>
+    <use href="#instrument" x="872" y="492"/>
+    <g stroke="#c1ffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M459 486V511M447 511H471M449 496Q437 486 449 476M469 496Q481 486 469 476M442 503Q424 486 442 469M476 503Q494 486 476 469"/>
+      <circle cx="459" cy="486" r="4" fill="#c1ffff"/>
+      <path d="M651 482H695M651 492H695M651 502H695M663 470V514M673 470V514M683 470V514"/>
+      <rect x="658" y="477" width="30" height="30" fill="#187e90"/>
+      <path d="M854 483H890L881 474M890 483L881 492M890 501H854L863 510M854 501L863 492"/>
+    </g>
+    <circle cx="1088" cy="492" r="38" fill="#392135" stroke="#ff8a6e" stroke-width="4"/>
+    <g fill="none" stroke="#ffb28e" stroke-width="4" stroke-linecap="round">
+      <circle cx="1088" cy="492" r="18"/>
+      <path d="M1067 477Q1056 492 1067 507M1109 477Q1120 492 1109 507M1088 482V493M1088 501V502"/>
+    </g>
+    <g font-size="32">
+      <text x="459" y="576">V2X radio</text>
+      <text x="673" y="576">Brake ECU</text>
+      <text x="872" y="576">Gateway</text>
+      <text x="1088" y="576">Brakes</text>
+      <text fill="#9efff8" x="563" y="458">CAN</text>
+      <text fill="#9efff8" x="980" y="458">FlexRay</text>
+    </g>
+  </g>
+</svg>

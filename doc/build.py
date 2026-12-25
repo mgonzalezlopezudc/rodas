@@ -14,6 +14,7 @@ ORIGINAL = "https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff32
 
 def stage(src):
     shutil.copy(DOC / "index.rst", src)
+    shutil.copy(DOC / "src" / "rodas-connected-traffic.svg", src)
     for guide in ("users-guide", "developers-guide"):
         shutil.copytree(DOC / "src" / guide, src / guide)
     shutil.copytree(ROOT / "showcases", src / "showcases", symlinks=True, ignore=shutil.ignore_patterns("results"))
