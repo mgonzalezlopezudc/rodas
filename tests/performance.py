@@ -133,6 +133,36 @@ def sustained_changes(current, history):
             compare(f"{mode} {step}", run[step], [item[step] for item in matching if same_phase(run, item, step)])
 
 
+def warm_native(sample):
+    cache = sample.get("compiler", {})
+    return cache.get("calls", 0) > 0 and cache["hits"] >= 0.95 * cache["calls"]
+
+
+def native_trend(mode, run, history):
+    """Compare two disjoint windows of warm runs on the same runner CPU model."""
+    cpu = run.get("cpu")
+    if not cpu:
+        return
+
+    if not warm_native(run["native"]):
+        return
+    times = [run["native"]["elapsed_seconds"]]
+    for item in history:
+        old = item[mode]
+        if (old.get("cpu") == cpu and old["workload"] == run["workload"]
+                and same_phase(run, old, "native") and warm_native(old["native"])):
+            times.append(old["native"]["elapsed_seconds"])
+    if len(times) < 6:
+        print(f"\n{mode.capitalize()} native trend needs six matching warm commits on this CPU model "
+              f"({len(times)} available).")
+        return
+    recent, earlier = median(times[:3]), median(times[3:6])
+    print(f"\n{mode.capitalize()} warm native median on this CPU model changed from {earlier:.2f} s "
+          f"to {recent:.2f} s ({delta(recent, earlier)}) across two groups of three matching commits.")
+    if earlier > 0 and recent * 10 >= earlier * 11:
+        print("\n**Review gradual native slowdown.** Repeat the current commit and compare fixture durations.")
+
+
 def native_diagnostics(mode, run, old):
     sample = run["native"]
     groups = sample.get("probe_groups")
@@ -153,10 +183,8 @@ def native_diagnostics(mode, run, old):
     if old.get("workload") != run["workload"] or not same_phase(run, old, "native"):
         return
     previous = old["native"]
-    for row in (sample, previous):
-        cache = row.get("compiler")
-        if not cache or not cache["calls"] or cache["hits"] < 0.95 * cache["calls"]:
-            return
+    if not warm_native(sample) or not warm_native(previous):
+        return
     baseline = previous["elapsed_seconds"]
     if baseline > 0 and sample["elapsed_seconds"] >= max(baseline * 1.2, baseline + 5):
         print(f"\n**Warm native slowdown in {mode}** against the previous matching run. "
@@ -206,15 +234,16 @@ def report(current, prior):
         print(f"| {mode} | {run['framework']} | {rate(run['compiler'])} | {previous} |")
     print("\nPeak memory is the largest process RSS. Timings exclude framework setup and are advisory.")
 
+    history = previous_commits(current, prior)
     for mode in ("debug", "release"):
         native_diagnostics(mode, current[mode], prior.get(mode, {}))
+        native_trend(mode, current[mode], history)
         cpu = current[mode].get("cpu")
         previous_cpu = prior.get(mode, {}).get("cpu")
         if cpu:
             change = f" (previously {previous_cpu})" if previous_cpu and previous_cpu != cpu else ""
             print(f"\n{mode.capitalize()} runner CPU {cpu}{change}.")
 
-    history = previous_commits(current, prior)
     sustained_changes(current, history)
     return history
 
