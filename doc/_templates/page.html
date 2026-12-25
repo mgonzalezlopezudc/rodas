@@ -1,0 +1,17 @@
+{% extends "!page.html" %}
+
+{% block left_sidebar %}
+{{ super() }}
+<div id="rodas-sidebar-resizer" role="separator" tabindex="0"
+     aria-label="Resize navigation sidebar" aria-orientation="vertical"
+     aria-valuemin="200" aria-valuemax="460" aria-valuenow="300"
+     title="Drag to resize; double-click to reset"></div>
+{% endblock %}
+
+{% block body %}
+{{ super() }}
+<button id="rodas-sidebar-toggle" type="button" aria-label="Hide navigation"
+        aria-expanded="true" title="Show or hide navigation">
+  <svg aria-hidden="true"><use href="#svg-menu"></use></svg>
+</button>
+{% endblock %}

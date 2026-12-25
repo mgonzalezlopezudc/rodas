@@ -1,9 +1,92 @@
-/* Keep the page contents available as an overlay, as in the ARDORA manual. */
-@media (min-width: 82.001em) {
+:root {
+  --rodas-sidebar-width: 300px;
+}
+
+/* Keep the reading column and navigation widths aligned with ARDORA. */
+.main {
+  min-width: 0;
+}
+
+.content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem) 3rem;
+}
+
+#rodas-sidebar-toggle,
+#rodas-sidebar-resizer {
+  display: none;
+}
+
+@media (min-width: 63.001em) {
   .sidebar-drawer {
-    width: calc(50% - 18.5em);
+    position: relative;
+    flex: 0 0 var(--rodas-sidebar-width);
+    width: var(--rodas-sidebar-width);
+    min-width: 0;
   }
 
+  .sidebar-container {
+    width: 100%;
+  }
+
+  html.rodas-sidebar-hidden .sidebar-drawer {
+    display: none;
+  }
+
+  #rodas-sidebar-toggle {
+    position: fixed;
+    z-index: 15;
+    top: calc(var(--header-height) + 0.4rem);
+    left: calc(var(--rodas-sidebar-width) + 0.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--color-background-primary);
+    color: var(--color-foreground-primary);
+    cursor: pointer;
+  }
+
+  .no-js #rodas-sidebar-toggle,
+  .no-js #rodas-sidebar-resizer {
+    display: none;
+  }
+
+  html.rodas-sidebar-hidden #rodas-sidebar-toggle {
+    left: 0.5rem;
+  }
+
+  #rodas-sidebar-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  #rodas-sidebar-toggle:hover,
+  #rodas-sidebar-resizer:focus-visible {
+    background: var(--color-background-hover);
+  }
+
+  #rodas-sidebar-resizer {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    display: block;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+}
+
+/* Furo already uses the contents drawer at narrower widths. */
+@media (min-width: 82.001em) {
   .toc-content-icon:not(.no-toc) {
     display: flex;
   }
