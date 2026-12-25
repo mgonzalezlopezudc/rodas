@@ -16,6 +16,16 @@ Total measures elapsed time from workflow creation to its final update. Runner s
 
 With several runs, the report shows medians and ranges. The workflow row separates time to the last successful check, the wait for the reporting runner and the reporting job itself. The Python job includes the reporting script from the checked-out commit in the replay artifact. That removes a checkout from the reporting job while keeping the comparison dependent on all successful checks.
 
+### Recovering stalled framework fetches
+
+The hosted simulation jobs fetch the pinned OMNeT++ and INET commits in parallel while Ubuntu installs packages. In the 12 workflows at `4366c99` (two initial runs and five warm pairs), 47 of 48 source fetches reported their revisions within 4.8 s of the setup step starting. In the [remaining stock run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51837545516), INET reported after 1.6 s and OMNeT++ after 326.5 s. The workflow took 378 s. This identifies the slow operation but does not establish why the transfer stalled.
+
+`_scripts/ci-fetch` allows 15 s for the first fetch, about three times the longest of the other observations. On a timeout or Git failure, it retries the same commits once in a fresh directory with a 60 s allowance. Each attempt allows up to five additional seconds to stop an unresponsive process. A failed retry fails setup. The temporary directories keep a stale Git lock or incomplete pack out of the next attempt.
+
+These limits apply to the simulation source fetches. The separate Actions checkouts of RODAS and the INET build scripts, package installation, local preparation and the time Git takes to populate the working tree are outside those limits.
+
+In the [stock](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51841492777) and [extended](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51841496124) trials, both debug jobs deliberately delayed each first fetch and left a Git lock in its temporary directory. The four retries took 2–5 s each. The release jobs ran without injected delays. Extended release also reached the first OMNeT++ deadline and fetched the same commit in 3 s on retry. Both workflows passed. The trials demonstrate recovery from an isolated stall. They cannot establish how long the interrupted transfer would have taken to finish or guarantee availability during an outage.
+
 ### Overlapping setup and cache restoration
 
 Restore the RODAS compiler cache while Ubuntu finishes installing dependencies. The source trees, runner image and build mode already identify the candidate archive. ccache checks each compiler invocation before reusing a result. The workflow waits for a successful installation before it queries package versions and restores the OMNeT++ and INET libraries. A file lock lets the second step wait for installation across the cache action. A missing exit status fails the job.

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Reconstruct the framework side of the automotive split without importing its models.
 set -euo pipefail
-patch_file=$(cd "$(dirname "$0")" && pwd)/inet-wireless.patch
+scripts=$(cd "$(dirname "$0")" && pwd)
+patch_file=$scripts/inet-wireless.patch
 base=413f502e0db5d3bb6f1e8c37e8776fc2a9fea551
 revision=9f3774cc43736e4bdff329a621dab4c388291e67
 # CI needs the sources and package installer before building OMNeT++. It
@@ -14,7 +15,9 @@ fi
 destination=${1:?Usage: prepare-inet [--sources-only] DESTINATION [INET_REPOSITORY]}
 source_repo=${2:-https://github.com/mgonzalezlopezudc/inet.git}
 [[ ! -e $destination ]] || { echo "$destination already exists" >&2; exit 1; }
-if $sources_only; then
+if $sources_only && [[ ${RUNNER_ENVIRONMENT:-} == github-hosted ]]; then
+    "$scripts/ci-fetch" "$destination" "$source_repo" "$base" "$revision"
+elif $sources_only; then
     git init -q -- "$destination"
     git -C "$destination" fetch --no-tags --depth=1 -- "$source_repo" "$base" "$revision"
 else

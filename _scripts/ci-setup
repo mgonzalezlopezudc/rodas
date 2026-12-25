@@ -13,8 +13,7 @@ fi
 
 checkout() {
     local repository=$1 revision=$2 destination=$3
-    git init -q "$destination"
-    git -C "$destination" fetch --no-tags --depth=1 "https://github.com/$repository.git" "$revision"
+    rodas/_scripts/ci-fetch "$destination" "https://github.com/$repository.git" "$revision"
     git -C "$destination" checkout -q --detach "$revision"
 }
 

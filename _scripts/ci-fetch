@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Fetch one or more pinned framework commits on a disposable Ubuntu runner.
+set -euo pipefail
+destination=${1:?Missing destination}
+shift
+[[ ! -e $destination && ! -L $destination ]] || { echo "$destination already exists" >&2; exit 1; }
+
+# A stalled fetch can leave a shallow.lock or an incomplete pack. Keep each
+# attempt separate and only publish a repository after git fetch succeeds.
+work=$(mktemp -d -- "$destination.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+for limit in 15 60; do
+    repo=$work/$limit
+    git init -q -- "$repo"
+    start=$SECONDS
+    if timeout --kill-after=5s "${limit}s" git -C "$repo" fetch --no-tags --depth=1 -- "$@"; then
+        mv -T -- "$repo" "$destination"
+        echo "Fetched $destination in $((SECONDS - start))s (limit ${limit}s)"
+        exit 0
+    else
+        status=$?
+    fi
+    echo "$destination fetch exited $status after $((SECONDS - start))s (limit ${limit}s)" >&2
+    if [[ $limit == 15 ]]; then echo "::warning::Retrying $destination fetch in a fresh directory"; fi
+done
+exit "$status"
