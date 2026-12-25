@@ -8,6 +8,11 @@ simulation so you can trace the warning from the radio to the brakes.
 Start with :doc:`README` to build the simulator and run a CAN example.
 For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
 
+.. figure:: rodas-connected-traffic.svg
+   :alt: Vehicles exchange messages on a bridge and a car sends a braking warning near a pedestrian crossing and a connected traffic signal.
+   :align: center
+   :width: 100%
+
 .. toctree::
    :caption: Getting started
    :maxdepth: 1

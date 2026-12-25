@@ -315,6 +315,14 @@ Wi-Fi router on the roof. This chapter answers that question, introduces the
 core engineering forces behind <strong>in-vehicle</strong> and <strong>vehicular (V2X)</strong>
 communications, and maps out a coherent learning path through INET’s
 automotive models.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/brake_warning_path.svg"><img alt="A vehicle receives a wireless brake warning; a CAN message reaches the brake ECU and a gateway forwards the command over FlexRay to the brake actuator." src="../_images/brake_warning_path.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">An example path from a wireless brake warning to a brake actuator through
+in-vehicle networks.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
 <section id="why-vehicles-need-specialized-networks">
 <span id="ug-sec-automotive-why-different"></span><h2>Why Vehicles Need Specialized Networks<a class="headerlink" href="#why-vehicles-need-specialized-networks" title="Link to this heading">¶</a></h2>
 <p>Enterprise and Internet networks are designed to maximize <em>average throughput</em>
@@ -405,13 +413,13 @@ distinct stages</strong>:</p>
 <p>Every chapter ahead exists to understand, measure, and strictly bound one or
 more terms in that sum — and every concept maps cleanly onto ideas you already
 know from general digital communications:</p>
-<figure class="align-center" id="id1">
+<figure class="align-center" id="id2">
 <a class="reference internal image-reference" href="../_images/automotive_latency_budget.png"><img alt="../_images/automotive_latency_budget.png" src="../_images/automotive_latency_budget.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Top (A): The seven stages that compose an end-to-end automotive control-loop
 latency budget. Bottom (B): A quick mental bridge translating familiar
-Internet/Wi-Fi concepts into their automotive and vehicular equivalents.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+Internet/Wi-Fi concepts into their automotive and vehicular equivalents.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -446,13 +454,13 @@ Vehicle-to-Everything (V2X) radio links.</p></li>
 <p>Over the past three decades, vehicle E/E architectures have evolved through
 three distinct generations — all of which you can build and compare directly
 in INET:</p>
-<figure class="align-center" id="id2">
+<figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../_images/automotive_ee_evolution.png"><img alt="../_images/automotive_ee_evolution.png" src="../_images/automotive_ee_evolution.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Evolution of in-vehicle E/E architectures — from Distributed flat buses to
 Domain-Centralized gateways and modern Zonal computers coupled with external
-V2X communications. Icons shown are INET’s realistic automotive node icons.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+V2X communications. Icons shown are INET’s realistic automotive node icons.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <ol class="arabic simple">
@@ -483,21 +491,21 @@ caches in a CPU: slow, ultra-cheap sub-buses at the very edge; medium-speed,
 battle-tested control buses in the middle; and deterministic high-speed links
 in the backbone — plus wireless V2X connecting the vehicle to the surrounding
 road environment.</p>
-<figure class="align-center" id="id3">
+<figure class="align-center" id="id4">
 <a class="reference internal image-reference" href="../_images/automotive_protocol_landscape.png"><img alt="../_images/automotive_protocol_landscape.png" src="../_images/automotive_protocol_landscape.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Engineering trade-off landscape of automotive and vehicular protocols
 modeled in INET, mapped by nominal data rate (vertical log axis) and timing
 determinism (horizontal axis), alongside higher-layer middleware and traffic
-co-simulation.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+co-simulation.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>The table below summarizes how every automotive protocol in INET fits into
 this hierarchy and where it is covered in this guide:</p>
-<div class="table-wrapper colwidths-given docutils container" id="id4">
-<table class="docutils align-default" id="id4">
-<caption><span class="caption-text">Summary of automotive and vehicular technologies in INET</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<div class="table-wrapper colwidths-given docutils container" id="id5">
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Summary of automotive and vehicular technologies in INET</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 17.0%" />
 <col style="width: 15.0%" />
@@ -639,12 +647,12 @@ typical automotive objects are represented using INET’s built-in automotive
 icon set (<code class="docutils literal notranslate"><span class="pre">images/automotive/realistic/</span></code>, alongside alternative <code class="docutils literal notranslate"><span class="pre">prism</span></code>
 and <code class="docutils literal notranslate"><span class="pre">original</span></code> sets sharing the same names and size suffixes <code class="docutils literal notranslate"><span class="pre">_vs</span></code>,
 <code class="docutils literal notranslate"><span class="pre">_s</span></code>, <code class="docutils literal notranslate"><span class="pre">_l</span></code>, <code class="docutils literal notranslate"><span class="pre">_vl</span></code>):</p>
-<figure class="align-center" id="id5">
+<figure class="align-center" id="id6">
 <a class="reference internal image-reference" href="../_images/automotive_icon_legend.png"><img alt="../_images/automotive_icon_legend.png" src="../_images/automotive_icon_legend.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Complete visual vocabulary of INET’s twelve realistic automotive icons used
-across this guide’s architectural diagrams and live Qtenv canvases.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+across this guide’s architectural diagrams and live Qtenv canvases.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Any NED node can adopt these icons directly through its display string, for
