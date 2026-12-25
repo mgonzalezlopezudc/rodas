@@ -42,6 +42,7 @@ jobs:
       matrix:
         mode: [release, debug]
     env:
+      OMNET_REVISION: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
       MODE: ${{ matrix.mode }}
       CCACHE_DIR: /home/runner/work/rodas-ccache
       CCACHE_COMPILERCHECK: content
@@ -57,32 +58,19 @@ jobs:
           path: tools
           sparse-checkout: |
             _scripts/github
-      - uses: actions/checkout@v6
-        id: inet
-        if: env.EXTENDED != 'true'
-        with:
-          repository: inet-framework/inet
-          ref: *inet_release
-          path: inet
-      - uses: actions/checkout@v6
-        id: omnetpp
-        with:
-          repository: omnetpp/omnetpp
-          ref: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
-          path: omnetpp
-      - name: Prepare the extended INET sources
-        if: env.EXTENDED == 'true'
-        run: rodas/_scripts/prepare-inet --sources-only inet
       - name: Identify the weekly Ubuntu package snapshot
         id: packages
         run: echo "key=apt-v1-$ImageOS-$ImageVersion-$RUNNER_ARCH-$(date -u +%G%V)-${{ hashFiles('tools/_scripts/github/install-packages.sh', 'rodas/_scripts/ci-packages') }}" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v5
+      - name: Restore Ubuntu packages
+        uses: actions/cache/restore@v5
         id: apt
         with:
           path: ${{ runner.temp }}/rodas-apt
           key: ${{ steps.packages.outputs.key }}
-      - name: Install framework dependencies and SUMO
-        run: rodas/_scripts/ci-packages ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
+      - name: Install framework dependencies and SUMO alongside source checkouts
+        env:
+          INET_REVISION: *inet_release
+        run: rodas/_scripts/ci-setup ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
       - uses: actions/cache/save@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
         with:
@@ -92,7 +80,7 @@ jobs:
         id: cache
         shell: bash
         run: |
-          inet="${{ steps.inet.outputs.commit }}"
+          inet="${{ steps.tools.outputs.commit }}"
           omnet_cflags=
           inet_ldflags=
           if [[ "$EXTENDED" == true ]]; then
@@ -109,7 +97,7 @@ jobs:
           fi
           echo "omnet_cflags=$omnet_cflags" >> "$GITHUB_OUTPUT"
           echo "inet_ldflags=$inet_ldflags" >> "$GITHUB_OUTPUT"
-          base="$ImageOS-$RUNNER_ARCH-$MODE-${{ steps.omnetpp.outputs.commit }}"
+          base="$ImageOS-$RUNNER_ARCH-$MODE-$OMNET_REVISION"
           pair="$base-$inet"
           echo "prefix=ccache-v1-$pair" >> "$GITHUB_OUTPUT"
           # Only ccache may reuse individual objects across staged revisions.
@@ -164,7 +152,8 @@ jobs:
             inet/tests/protocol/lib/libprotocoltest*.so
       # On a new runner image, ccache can still reuse compatible objects.
       # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
-      - uses: actions/cache/restore@v5
+      - name: Restore framework compiler cache
+        uses: actions/cache/restore@v5
         id: dependencies
         if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
         with:
@@ -211,7 +200,8 @@ jobs:
             make -j"$(nproc)" MODE="$MODE" LDFLAGS_EXTRA="$INET_LDFLAGS" "${options[@]}"
           fi
           make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
-      - uses: actions/cache/restore@v5
+      - name: Restore RODAS compiler cache
+        uses: actions/cache/restore@v5
         id: probes
         with:
           path: ${{ env.CCACHE_DIR }}
@@ -263,8 +253,9 @@ jobs:
           nproc
           ccache --show-stats
           ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
-          # A new source key can still restore every object from a fallback.
-          awk '$1 == "local_storage_write" {print "writes=" $2}' "$RUNNER_TEMP/ccache.txt" >> "$GITHUB_OUTPUT"
+          # Accumulate small edits against the last snapshot. Recompiling a few
+          # files costs less storage than saving another complete debug archive.
+          awk '$1 == "cache_miss" {print "misses=" $2}' "$RUNNER_TEMP/ccache.txt" >> "$GITHUB_OUTPUT"
           echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
           {
             echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
@@ -288,7 +279,7 @@ jobs:
           path: /home/runner/work/ccache
           key: ${{ steps.dependencies.outputs.cache-primary-key }}
       - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true' && steps.compiler.outputs.writes != '0'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true' && (!steps.probes.outputs.cache-matched-key || steps.compiler.outputs.misses >= 5)
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
@@ -315,6 +306,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tests/performance.py
       - uses: actions/download-artifact@v4
         with:
           path: measurements

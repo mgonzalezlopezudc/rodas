@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Git and the CA bundle are already present on the hosted Ubuntu runner.
+# Fetch both public source trees while apt configures the simulation packages.
+set -euo pipefail
+
+checkout() {
+    local repository=$1 revision=$2 destination=$3
+    git init -q "$destination"
+    git -C "$destination" fetch --no-tags --depth=1 "https://github.com/$repository.git" "$revision"
+    git -C "$destination" checkout -q --detach "$revision"
+}
+
+checkout omnetpp/omnetpp "$OMNET_REVISION" omnetpp &
+simulator=$!
+if [[ $EXTENDED == true ]]; then
+    rodas/_scripts/prepare-inet --sources-only inet &
+else
+    checkout inet-framework/inet "$INET_REVISION" inet &
+fi
+framework=$!
+rodas/_scripts/ci-packages "$1"
+wait "$simulator"
+wait "$framework"
