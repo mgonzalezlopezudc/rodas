@@ -93,13 +93,22 @@ jobs:
         shell: bash
         run: |
           inet="${{ steps.inet.outputs.commit }}"
+          omnet_cflags=
+          inet_ldflags=
           if [[ "$EXTENDED" == true ]]; then
             # The detached HEAD alone does not identify the staged automotive changes.
             inet="extended-$(git -C inet write-tree)"
+            # Resolve INET's internal function references at link time.
+            # Data symbols and calls to external libraries retain dynamic binding.
+            inet_ldflags=-Wl,-Bsymbolic-functions
             if [[ "$MODE" == debug ]]; then
+              # Keep debug checks in the simulator, including libstdc++ bounds checks.
+              omnet_cflags="-Og -D_GLIBCXX_ASSERTIONS=1"
               inet="$inet-clock-$(git -C rodas hash-object .github/inet-clock.mk)"
             fi
           fi
+          echo "omnet_cflags=$omnet_cflags" >> "$GITHUB_OUTPUT"
+          echo "inet_ldflags=$inet_ldflags" >> "$GITHUB_OUTPUT"
           base="$ImageOS-$RUNNER_ARCH-$MODE-${{ steps.omnetpp.outputs.commit }}"
           pair="$base-$inet"
           echo "prefix=ccache-v1-$pair" >> "$GITHUB_OUTPUT"
@@ -121,6 +130,8 @@ jobs:
           } | sha256sum | cut -d ' ' -f 1)
           # Both suites use the same pinned package list and OMNeT++ build scripts.
           omnet="$base-${{ steps.tools.outputs.commit }}-$ImageVersion-$environment"
+          if [[ -n "$omnet_cflags" ]]; then omnet="$omnet-$(git hash-object --stdin <<< "$omnet_cflags")"; fi
+          if [[ -n "$inet_ldflags" ]]; then inet="$inet-$(git hash-object --stdin <<< "$inet_ldflags")"; fi
           echo "omnet=omnet-v1-$omnet" >> "$GITHUB_OUTPUT"
           echo "inet=inet-v1-$omnet-$inet" >> "$GITHUB_OUTPUT"
       # The checkouts supply source headers, Python tools and NED files. Restore
@@ -166,12 +177,14 @@ jobs:
         id: framework
         if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
         env:
+          OMNET_CFLAGS: ${{ steps.cache.outputs.omnet_cflags }}
+          INET_LDFLAGS: ${{ steps.cache.outputs.inet_ldflags }}
           USE_INET_PCH: >-
             ${{ env.EXTENDED == 'true' && matrix.mode == 'debug' &&
                 steps.simulator.outputs.cache-hit == 'true' && !steps.dependencies.outputs.cache-matched-key }}
         run: |
           if [[ "${{ steps.simulator.outputs.cache-hit }}" != true ]]; then
-            source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
+            CFLAGS_EXTRA="$OMNET_CFLAGS" source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
           else
             export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
             source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
@@ -193,9 +206,9 @@ jobs:
             export CCACHE_DISABLE=1
             make makefiles src/inet/features.h MODE=debug "${options[@]}"
             make -C src MODE=debug USE_PRECOMPILED_HEADER=yes pch
-            make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=yes
+            make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=yes LDFLAGS_EXTRA="$INET_LDFLAGS"
           else
-            make -j"$(nproc)" MODE="$MODE" "${options[@]}"
+            make -j"$(nproc)" MODE="$MODE" LDFLAGS_EXTRA="$INET_LDFLAGS" "${options[@]}"
           fi
           make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
       - uses: actions/cache/restore@v5
@@ -228,7 +241,7 @@ jobs:
             # These INET packages are unused by the native suite. Keep smoke
             # scenarios and the general-purpose launcher on the full NED path.
             export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
-            native=(tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
+            native=(tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --batch-generate --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
           else
             native=(make check-focused JOBS=2)
           fi

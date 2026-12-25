@@ -1,6 +1,15 @@
 # Native fixture performance
 
-**Use four workers, reduced NED loading and shared probe build rules for extended CI.** Stock checks, smoke scenarios and ordinary local runs keep their existing search paths and builds. See the [performance guide](README.md#reading-the-performance-summary) for the other studies.
+**Use four workers, batch extraction, reduced NED loading and shared probe build rules for extended CI.** The [startup study](#where-startup-time-goes-at-bf48325) covers the current settings. Stock checks and ordinary local builds retain their original framework flags. See the [performance guide](README.md#reading-the-performance-summary) for the other studies.
+
+To reproduce the extended native step, build RODAS and the extended dependencies, then run the following in Bash from the repository root. Choose a new durations file for each measurement.
+
+```bash
+mapfile -d '' -t fixtures < <(git ls-files -z 'tests/*.test')
+MODE=debug OMNETPP_NED_PACKAGE_EXCLUSIONS='inet.examples;inet.showcases;inet.tutorials' \
+    tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 --batch-generate \
+    --keep-going --durations durations.jsonl "${fixtures[@]}"
+```
 
 ## Reusing build rules and limiting startup
 
@@ -157,3 +166,40 @@ The [paired extended comparison](https://github.com/mgonzalezlopezudc/rodas/acti
 | Release, EPYC 9V74 | 35.27, 35.08 | 34.68, 34.61 | 1.5% |
 
 Summed worker time for the 38 CAN protocol fixtures fell by 6.7% in debug and 2.0% in release. For the 12 selected SUMO fixtures it fell by 32.6% and 16.9%. The other 147 fixtures together stayed within 0.1% in each mode. Both pairs improved in each mode, though the overall changes fell short of the 10% debug and 5% release goals. These times exclude installing dependencies, building the main libraries and running smoke scenarios.
+
+## Where startup time goes at `bf48325`
+
+The two slow ITS-G5 fixtures spend a substantial fraction of their time constructing networks, attaching result recorders and finishing runs. This matters because a single simulator process can execute many configurations. For example, `GeoNetworkingGbc` executes runs 0 through 15 in the same process, rebuilding the network each time.
+
+| Fixture | CPU samples | Network setup | Adding recorders | Simulation loop | Module finish |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GeoNetworkingGbc | 3,018 | 43.7% | 19.9% | 10.6% | 18.6% |
+| DenmDissemination | 2,880 | 27.6% | 12.2% | 35.3% | 12.2% |
+| SumoItsG5Intersection | 2,424 | 7.9% | 10.5% | 63.2% | 9.1% |
+
+These exploratory local extended debug samples used OMNeT++ 6.5.0 and INET tree `a89dc9f`, at 300 samples per CPU second. Percentages include nested calls. SUMO also creates hosts during the simulation loop. Adding recorders therefore overlaps several phases and can exceed initial network setup time. Preserve host creation, all recorders and the full measurement windows when comparing builds.
+
+For short FlexRay fixtures the largest cost was loading shared libraries. The dynamic loader appeared in 68.0% of 153 samples in `FlexRayActiveStarCollisionLevel` and 53.1% of 273 in `FlexRayActiveStarContention`. Loading network definitions accounted for 19.0% and 15.8%. The longer `FlexRayActiveStarCluster` spent 85.5% of 1,601 samples in the simulation loop. The short fixtures illustrate startup cost and cannot predict savings for every FlexRay configuration.
+
+### Extracting fixtures together
+
+The extended runner can invoke `opp_test gen` once for the selection. It moves the generated directories into each worker's usual private build location. A local comparison with separate invocations found 987 identical generated files across the 197 fixtures. Repeated names and unsupported basenames use individual generation. A failed batch retries the fixtures individually so the usual failure handling and diagnostics still apply.
+
+The [paired extraction study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51764672808) kept the original simulator and INET binaries. After a full warmup, each four-worker job ran individual extraction, batch extraction twice, then individual extraction. The times include the shared extraction step. All eight timed passes had 196 native compiler hits, 197 fixtures, zero skips and the same 272 verified runs by fixture.
+
+| Mode and CPU | Individual wall s | Batch wall s | Mean reduction |
+| --- | ---: | ---: | ---: |
+| Debug, Xeon 6975P-C | 50.07, 49.39 | 46.87, 46.33 | 6.3% |
+| Release, EPYC 9V45 | 29.03, 29.32 | 26.56, 26.80 | 8.6% |
+
+### Loading INET
+
+In an isolated local build, linking INET with `-Wl,-Bsymbolic-functions` let the linker resolve internal function references once. The dynamic loader still resolves references to external functions and data. For example, the debug library's relative relocation count rose from 8,610 to 318,450. Relative relocations need a base address adjustment without a symbol lookup.
+
+Six alternating pairs per mode ran `bin/rodas` with `-u Cmdenv -h classes` after warming both libraries. The registered class listings were identical. Median CPU time fell from 425 to 252 ms in debug and from 282 to 210 ms in release. Every pair improved. These local startup checks used the same OMNeT++ libraries for each pair and did not execute simulation events.
+
+### Checking results across the full selection
+
+Local comparisons used the original and updated RODAS libraries with the same fixture inputs, run selections, seeds and recording settings. The updated variant included batch extraction and INET function binding in both modes. In debug it also loaded OMNeT++ libraries built with `-Og -D_GLIBCXX_ASSERTIONS=1`. The current CI flags are described in the [runner guide](README.md#continuous-integration).
+
+All four passes completed 197 fixtures without skips and matched 272 verified runs by fixture. Within each mode, sorted scalar, statistic, parameter and configuration records matched for 196 fixtures. Vector event numbers, times and values matched for all 164 fixtures with recorded vectors. The remaining 32 successful simulations had no recorded vector series to compare. The negative coordinate fixture expects exit code 1 and a specific diagnostic. It passed that check in each variant and was excluded from the result-file comparison.
