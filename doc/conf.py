@@ -8,6 +8,8 @@ myst_heading_anchors = 3
 html_theme = "furo"
 html_title = "RODAS documentation"
 html_logo = "src/rodas-emblem.svg"
+html_static_path = ["_static"]
+html_css_files = ["rodas-layout.css"]
 html_theme_options = {
     "announcement": 'The guides and showcases describe the original INET branch. '
                     '<a href="https://mgonzalezlopezudc.github.io/rodas/COMPATIBILITY.html">'

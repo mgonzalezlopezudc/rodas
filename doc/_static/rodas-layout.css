@@ -1,0 +1,23 @@
+/* Keep the page contents available as an overlay, as in the ARDORA manual. */
+@media (min-width: 82.001em) {
+  .sidebar-drawer {
+    width: calc(50% - 18.5em);
+  }
+
+  .toc-content-icon:not(.no-toc) {
+    display: flex;
+  }
+
+  .toc-drawer {
+    position: fixed;
+    top: 0;
+    right: -15em;
+    height: 100vh;
+    border-left: 1px solid var(--color-background-muted);
+  }
+
+  .toc-tree {
+    border-left: none;
+    font-size: var(--toc-font-size--mobile);
+  }
+}
