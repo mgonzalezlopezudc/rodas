@@ -208,7 +208,7 @@ jobs:
           mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
           export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
           out="$RUNNER_TEMP/study"
-          tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 tests/protocol/can/*.test
+          tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 "${fixtures[@]}" > "$RUNNER_TEMP/warm.log"
           awk -F ": " '/^model name/ {print $2; exit}' /proc/cpuinfo > "$out.cpu"
           mkdir -p "$out"
           mv "$out.cpu" "$out/cpu.txt"
