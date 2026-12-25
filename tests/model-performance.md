@@ -180,6 +180,19 @@ Starting from `fe4092e`, three fixtures ran concurrently on one local host with 
 | FlexRayLatestValueReception_1 | 5.472 | 2.228 | 59.3% |
 | FlexRayNormalPassiveRecovery | 3.886 | 1.548 | 60.2% |
 
-Each fixture improved in all three pairs. These are local simulation times. Compiling a fresh framework and running the entire suite have different costs. The [hosted comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51703808150) runs two full passes per library on one runner, in opposite orders within the pairs.
+Each fixture improved in all three pairs. These are local simulation times. Compiling a fresh framework and running the entire suite have different costs.
 
 Run selections, recorded scalar and statistic values, and vector event numbers, timestamps and values matched. A separate pass with dynamic slot recording enabled matched all 414,348 observations in the 12 populated canvas slot vectors. Event-log comparisons matched all 4,956 event headers for `FlexRayScriptedDrift`, `FlexRayDynamicDualChannel` and `FlexRayStaticDualChannel`. These checks cover the sampled configurations.
+
+### Full extended debug suite
+
+The [same-runner comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51706650192) restored the two cached INET libraries and alternated the order of the builds between pairs. All four passes ran 197 fixtures without skips, matched the 272 verified runs by fixture and hit all 196 native compiler cache entries.
+
+| INET clock build | First pair (s) | Second pair (s) | Mean (s) |
+| --- | ---: | ---: | ---: |
+| Ordinary debug | 58.44 | 57.70 | 58.07 |
+| Optimized clocks | 50.46 | 50.78 | 50.62 |
+
+Mean native wall time fell by 12.8% and CPU time by 12.6% on that runner. Summed worker time for the two event-chain canvas fixtures fell from 28.03 to 8.55 seconds. Worker times overlap, so their difference exceeds the wall time saved.
+
+The [first extended run on main](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51704356644) took 17 min 59 s including a debug INET cache miss. Its native checks took 48.87 seconds in debug and 28.45 seconds in release. The release build was unchanged. These times depend on the runner and exclude framework compilation.
