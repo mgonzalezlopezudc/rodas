@@ -56,6 +56,48 @@ In the [archive trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/5
 
 The [first compact save](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836621161) produced 171 MB in debug and 31 MB in release, down from 729 and 129 MB. On [fresh runners](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51836881368), each mode restored the smaller archive and hit all 336 compiler calls, including 196 native calls. This measures reuse of unchanged inputs. A change to a shared header can still require recompilation.
 
+### Framework restores during installation
+
+The median workflow times at `1ea66b3` exceeded the targets of 80 s for stock and 105 s for extended. Each row gives the median and workflow range in seconds for five warm first attempts. The earlier series used `f933dd8`. Verification ends when the last check finishes. Workflow time includes the dependent performance report.
+
+| Suite | Restore timing | Verification | Workflow | Workflow range | Runner seconds |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Stock | After installation | 62 | 77 | 73–84 | 125 |
+| Stock | During installation | 71 | 86 | 74–96 | 129 |
+| Extended | After installation | 97 | 111 | 97–134 | 177 |
+| Extended | During installation | 101 | 115 | 107–133 | 182 |
+
+The downloads finished before the package wait ended in all 20 new simulation jobs. In extended debug, the median interval from querying installed versions to starting the RODAS build fell from 7.62 to 0.95 s. Measuring from the start of package installation instead gives 27.93 and 27.15 s. For stock debug this longer interval rose from 27.96 to 29.43 s. These intervals use the first log timestamp in each step. The shorter wait after installation alone overstates the benefit.
+
+The two series ran on different hosts and successive Ubuntu snapshots. For example, extended native debug time rose from 31.34 to 38.30 s while release fell from 36.41 to 30.96 s. Both series recorded 4,880 compiler hits in 4,880 calls and identical replay output. In each mode, stock passed five fixtures with nine run checks and extended passed 197 fixtures with 272 run checks. No fixture was skipped.
+
+Keep the overlap for its setup benefit. A [separate comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51851427763) interleaved five extended debug jobs per strategy using the same Ubuntu snapshot and the same framework and compiler archives. From installation start to verified frameworks, the median fell from 32.63 s with sequential restores to 28.45 s with overlapping restores. Overlap finished sooner in three of five rounds. Each job ran on a separate host and stopped before the RODAS build. The result supports a shorter setup phase, while the full runs above show no overall speedup.
+
+Reproduce the workflow rows in table order.
+
+```sh
+_scripts/ci-turnaround 51848275479 51848327873 51848379816 51848431913 51848491103
+_scripts/ci-turnaround 51850939019 51850994414 51851049259 51851102241 51851155752
+_scripts/ci-turnaround 51848279901 51848333460 51848384805 51848437607 51848496604
+_scripts/ci-turnaround 51850944441 51850999960 51851053991 51851107427 51851162380
+```
+
+The [fallback trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51850536005) supplied a wrong fingerprint in debug and an empty one in release. Debug removed injected files from both trees, restored a modified Makefile and kept the staged INET tree unchanged. Both jobs restored the matching binaries after installation and passed the full suite. The first [stock](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51850839430) and [extended](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51850840119) runs populated a new package snapshot and are excluded from the warm comparison.
+
+### Debug archive size
+
+Keep the full INET debug library in the cache. The [compression trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51850576155) measured the 925,549,008-byte extended debug shared library alone. The real 274 MiB cache entry also includes generated headers and the protocol test library. These figures use decimal MB and exclude network transfer.
+
+| File supplied to Zstandard level 3 | File MB | Archive MB | Conversion s | Archive s |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 925.5 | 284.0 | 0 | 1.66 |
+| Debug sections compressed with Zstandard | 378.2 | 282.3 | 3.95 | 0.30 |
+| Debug sections compressed with zlib | 466.0 | 370.0 | 26.35 | 0.37 |
+
+Compressing the debug sections with Zstandard saved only 1.7 MB in the archive. Compressing the original library directly at levels 8 and 12 with a 128 MiB window produced 253.4 and 242.7 MB files in 7.02 and 16.28 s. Both unpacked to byte-identical copies of the original library. Using these levels would require a separate packaging step and unpacking the library on each hit. All five warm extended debug restores finished at least 3.7 s before the package wait ended at `1ea66b3`.
+
+A separate [debug information check](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51851317873) compared all nine debug sections after a Zstandard round trip. Every byte matched. GNU `addr2line` resolved `inet::Packet::trimFront()` to `Packet.cc` line 293 in both versions. Ubuntu GDB 17.1 failed an internal `get_section_for_ref` assertion on the original and compressed libraries, including with worker threads disabled. This leaves interactive debugging on that runner unverified.
+
 ### Runner variation and reporting cost
 
 Five warm runs per suite at `4d89314` gave median workflow times of 84 s for stock and 129 s for extended. The corresponding summed job times were 129 and 203 runner seconds. Compare runs with the same compiler hit rate and CPU model when attributing a change to the simulation. The [Xeon 6975P-C run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51830439994) took 29.13 s for extended native debug checks and transferred the compiler archive at 79.8 MiB/s. The [EPYC 7763 run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51830598280) took 48.47 s for the same checks despite transferring the same archive at 210.8 MiB/s. Both had 196 native compiler hits and zero misses. The cache action reports throughput separately from lookup and extraction. These observations cannot isolate CPU speed from other host load.

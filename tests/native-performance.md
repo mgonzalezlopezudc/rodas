@@ -245,3 +245,18 @@ After warming the full suite, each job ran the original settings, the updated se
 CPU time fell by 43.4% in debug and 13.3% in release. Summed worker time for the 69 FlexRay protocol fixtures fell by 32.9% and 14.6%. Worker times overlap and exclude the shared batch extraction step. Native wall time includes that step and excludes framework builds, RODAS compilation and smoke checks.
 
 Both modes exceeded the relative goals of 10% and 5%. Release met the 32-second target. Debug remained above 43 seconds on the EPYC 7763. The [runner comparison](ci-turnaround.md#runner-variation-on-the-same-revision) explains why absolute times need the CPU model alongside them. The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51765604622) rebuilt 30 CAN probes in each mode after the header change. Those first-run times are excluded here.
+
+## Linker threads for native probes
+
+Keep the linker's default thread count. Each of two hosted trials ran the extended suite four times per mode on the same runner. The [first trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51850087405) used the default on passes one and four and `-Wl,--threads=1` on passes two and three. The [second trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51850576155) reversed the order. The first trial's separate archive measurement failed after all four fixture passes completed.
+
+Each cell gives the mean over two passes in seconds. Probe build time sums worker intervals, including cached compilation and linking. Native wall time includes simulator execution and counts overlapping workers once.
+
+| Trial | Mode | Build default | Build one thread | Wall default | Wall one thread |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First | Debug | 24.97 | 25.44 | 35.99 | 36.12 |
+| First | Release | 22.93 | 21.80 | 30.37 | 29.83 |
+| Second | Debug | 27.13 | 26.03 | 38.23 | 36.97 |
+| Second | Release | 17.29 | 17.14 | 22.94 | 22.92 |
+
+The debug difference changed direction. The release advantage fell from 0.54 s to 0.02 s. All 16 passes had 196 compiler hits, 197 passing fixtures, 272 verified runs and zero skips.
