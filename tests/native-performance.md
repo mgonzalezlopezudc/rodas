@@ -146,3 +146,14 @@ The local comparison ran three workers per mode, with debug and release running 
 | Release | 7.44 | 5.51 | 16.75 | 14.70 |
 
 Each pass completed 70 simulation runs. Per-fixture counts and captured check lines, scalar and statistic records and vector samples matched across variants. Host load varied, particularly in the last debug pair. All three pairs in each mode showed lower summed startup and total worker times.
+
+## Combined CAN and SUMO results
+
+The [paired extended comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51710092127) measured the [CAN range copies](model-performance.md#paired-can-simulation-times) and the smaller SUMO network definition set together against `aabf5fe`. Each runner warmed all fixtures, then ran the original, modified, modified and original variants in that order. All eight timed passes matched the 197 tracked fixtures, 272 verified runs by fixture, zero skips and 196 out of 196 native compiler hits. Earlier trials that warmed only the CAN fixtures had 105 misses on the first full pass and were excluded.
+
+| Mode and CPU | Original wall s | Modified wall s | Mean reduction |
+| --- | ---: | ---: | ---: |
+| Debug, EPYC 7763 | 87.09, 87.81 | 85.20, 84.45 | 3.0% |
+| Release, EPYC 9V74 | 35.27, 35.08 | 34.68, 34.61 | 1.5% |
+
+Summed worker time for the 38 CAN protocol fixtures fell by 6.7% in debug and 2.0% in release. For the 12 selected SUMO fixtures it fell by 32.6% and 16.9%. The other 147 fixtures together stayed within 0.1% in each mode. Both pairs improved in each mode, though the overall changes fell short of the 10% debug and 5% release goals. These times exclude installing dependencies, building the main libraries and running smoke scenarios.
