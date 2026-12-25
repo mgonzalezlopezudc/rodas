@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Select native fixtures for a local edit. CI always uses its full selection."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+# Include the unit tests that import protocol/can/CanTestChecks.h.
+FAMILIES = {
+    "tests/protocol/can/": ("tests/protocol/can/", "tests/unit/Can"),
+    "tests/protocol/flexray/": ("tests/protocol/flexray/",),
+    "tests/protocol/itsg5/": ("tests/protocol/itsg5/",),
+    "tests/protocol/wifi/": ("tests/protocol/wifi/",),
+    "tests/misc/sumo/fixtures/": ("tests/misc/sumo/",),
+}
+
+
+def paths(*args):
+    data = subprocess.check_output(["git", *args], cwd=ROOT)
+    return {os.fsdecode(name) for name in data.split(b"\0") if name}
+
+
+def select(base):
+    tree = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", base + "^{tree}"], cwd=ROOT, text=True
+    ).strip()
+    untracked = paths("ls-files", "-z", "--others", "--exclude-standard")
+    changed = paths("diff", "-z", "--name-only", "--no-renames", tree, "--") | untracked
+    files = paths("ls-files", "-z", "--", "tests") | untracked
+    fixtures = {f for f in files if f.startswith("tests/") and f.endswith(".test") and (ROOT / f).is_file()}
+    selected = set()
+    for path in sorted(changed):
+        if path in fixtures:
+            selected.add(path)
+        elif path.startswith("doc/") or path.endswith(".md") or path in (
+                "tests/quality/claims.csv", "tests/quality/reviews.csv"):
+            continue
+        elif path.endswith(".test"):
+            print(f"{path} was removed. Selecting all remaining fixtures.", file=sys.stderr)
+            return fixtures
+        else:
+            for directory, prefixes in FAMILIES.items():
+                if path.startswith(directory):
+                    selected.update(f for f in fixtures if f.startswith(prefixes))
+                    break
+            else:
+                print(f"{path} may affect the whole native suite.", file=sys.stderr)
+                return fixtures
+    return selected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default="HEAD", help="compare the working tree with this revision")
+    parser.add_argument("--list", action="store_true", help="print the selected paths without running them")
+    parser.add_argument("--jobs", type=int, default=4)
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    try:
+        files = sorted(select(args.base))
+    except subprocess.CalledProcessError as error:
+        parser.exit(error.returncode, "Cannot determine the changed fixtures. Check the Git revision and working tree.\n")
+    if args.list:
+        for path in files:
+            print(path)
+    elif files:
+        print(f"Running {len(files)} native fixtures for changes since {args.base}.", flush=True)
+        os.chdir(ROOT)
+        os.execv("tests/run-extended", ["tests/run-extended", "--reuse-probe-rules", "--jobs", str(args.jobs),
+                                         "--batch-generate", "--keep-going", *files])
+    else:
+        print("No native fixtures selected.")
+
+
+if __name__ == "__main__":
+    main()

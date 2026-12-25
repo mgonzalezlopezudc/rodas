@@ -4,6 +4,19 @@ See [test status and quality](STATUS.md) for the latest recorded results, the cl
 
 From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs Python tests covering the native runner, historical feature migration, the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
 
+## Running fixtures after local edits
+
+With the extended INET build active, run these commands from the repository root. Rebuild RODAS in the selected mode after changing model code. The preview only needs Python and Git.
+
+```bash
+tests/run-changed --list
+MODE=debug tests/run-changed --jobs 4
+```
+
+By default the comparison includes staged, unstaged and untracked files relative to `HEAD`. Use `--base origin/main` on a branch to include committed work. A fixture edit selects that fixture. Edits to shared CAN, FlexRay, ITS-G5, Wi-Fi or SUMO fixture inputs select the corresponding family. For example, changing `CanTestChecks.h` selects the CAN protocol fixtures and CAN unit tests because two unit tests also include that header.
+
+The command skips documentation under `doc/`, Markdown and claim or review records. Deleting a fixture or changing a model, shared runner or unrecognized file selects all remaining native fixtures. This is a local shortcut. It assumes the existing family boundaries, runs with the full NED path and leaves the smoke, Python and CI selections unchanged. Run the full suite when introducing cross-family dependencies.
+
 ## Continuous integration
 
 [GitHub Actions](../.github/workflows/verification.yml) runs on pull requests, pushes to main, manual dispatch and a weekly schedule. The Python job runs `make check-python` without building the simulator. By default, the debug and release jobs use stock INET 4.8.0 with OpenSceneGraph, OMNeT++ 6.5.0 and Ubuntu’s SUMO package. Each runs the feature migration tests, smoke checks and five focused fixtures covering brake commands, FlexRay recording, CAN filtering, LIN and ITS-G5 profile 1. Download the per-mode logs for simulation diagnostics.
@@ -45,7 +58,7 @@ Stock and extended runs keep separate baselines. A dash means no comparable valu
 
 The setup row measures elapsed seconds from the start of the framework fetches and Ubuntu installation until both those tasks and the RODAS compiler cache restore have finished. It counts overlapping work once and excludes the Ubuntu archive download and framework builds. Each verification artifact contains the measurements in `setup.json`.
 
-A package `hit` means the cached installation succeeded. A `miss` means the runner downloaded a fresh snapshot. A `fallback` means installation from the snapshot failed and the mirror retry succeeded. The compiler column distinguishes an exact key, a fallback prefix and a miss. The [setup comparison](ci-turnaround.md#choosing-a-package-list) explains why the full dependency list is used even on warm runs.
+A package `hit` means the cached installation succeeded. A `miss` means the runner downloaded a fresh snapshot. A `fallback` means installation from the snapshot failed and the mirror retry succeeded. The compiler column distinguishes an exact key, a fallback prefix and a miss. See `build-compiler.log` for the individual RODAS object lookups and `native-compiler.log` for fixture compilation. An exact archive can still lack a particular object. The [setup comparison](ci-turnaround.md#choosing-a-package-list) explains why the full dependency list is used even on warm runs.
 
 The artifact keeps up to 12 earlier distinct commits, newest first. Reruns replace the sample for that commit. The summary flags a sustained slowdown when the last two matching commits each take at least 20% longer than the median of at least three earlier matching commits. For setup, the package and compiler cache states must also match. Older records without setup data are skipped for that comparison. This threshold is a review aid. Check the compiler hit rates and rerun before attributing a change to the code.
 
