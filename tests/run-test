@@ -57,16 +57,24 @@ for file in "$@"; do (
     args=(-n ".:$root/tests/networks" "${runs[@]}")
     protocol="$INET_ROOT/tests/protocol/lib"
     probe_flags=()
-    if [[ $PWD == "$root/tests/protocol/"* ]]; then
-        protocol_ned=$protocol
-        if [[ -n ${RODAS_WIRED_TESTER:-} ]]; then
-            case ${PWD#"$root/tests/protocol/"} in
-                can|flexray|isotp|lin)
-                    protocol_ned=$RODAS_WIRED_TESTER
+    protocol_ned=$protocol
+    if [[ -n ${RODAS_WIRED_TESTER:-} ]]; then
+        case ${PWD#"$root/tests/"}/$file in
+            protocol/can/*|protocol/flexray/*|protocol/isotp/*|protocol/lin/*)
+                protocol_ned=$RODAS_WIRED_TESTER
+                export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
+                ;;
+            module/FlexRay*|module/WireJunction*|module/can_*|module/uds_*|module/j1939_*)
+                if [[ ${RODAS_EXTRA_NED:-0} == 1 ]]; then
                     export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
-                    ;;
-            esac
-        fi
+                fi ;;
+            unit/*)
+                if [[ ${RODAS_EXTRA_NED:-0} == 1 ]]; then
+                    export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}inet;rodas"
+                fi ;;
+        esac
+    fi
+    if [[ $PWD == "$root/tests/protocol/"* ]]; then
         args+=(-n "$protocol_ned" -l "$protocol/protocoltest")
         # Wi-Fi and FlexRay also declare testers in shared networks.
         if [[ $PWD == "$root/tests/protocol/wifi/"* || $PWD == "$root/tests/protocol/flexray" ]] || grep -qw RodasProtocolTester "$file"; then
@@ -95,9 +103,31 @@ for file in "$@"; do (
         if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
             export CCACHE_STATSLOG="$RODAS_PROBE_STATS/${BASHPID}.log"
         fi
-        (cd "$work" && opp_makemake --deep --make-so -o probe -I.. -I"$root/src" -I"$INET_ROOT/src" \
-            -I"$protocol" -I"$root/tests/protocol/wifi" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY "${probe_flags[@]}" &&
-            make MODE="$mode" O=.build)
+        (
+            cd "$work"
+            # Share only the generated rules. Each fixture supplies its own object
+            # list and builds and links in a private directory.
+            template=
+            if [[ ${RODAS_REUSE_RULES:-0} == 1 && -n ${RODAS_SHARED_TESTER:-} ]]; then
+                shopt -s globstar nullglob
+                special=(**/*.{msg,sm,cpp,cxx} **/makefrag **/Makefrag *.cc */*/*.cc)
+                if (( ! ${#special[@]} )); then
+                    template="$RODAS_SHARED_TESTER.${#probe_flags[@]}.mk"
+                fi
+            fi
+            if [[ -n $template && -f $template ]]; then
+                cp "$template" Makefile
+                make MODE="$mode" O=.build 'OBJS=$(patsubst %.cc,$O/%.o,$(wildcard */*.cc))'
+            else
+                opp_makemake --deep --make-so -o probe -I.. -I"$root/src" -I"$INET_ROOT/src" \
+                    -I"$protocol" -I"$root/tests/protocol/wifi" -DINET_IMPORT -DINET_WITH_CAN -DINET_WITH_FLEXRAY "${probe_flags[@]}"
+                if [[ -n $template ]]; then
+                    # A concurrent worker may already have published these rules.
+                    ln Makefile "$template" 2>/dev/null || [[ -f $template ]]
+                fi
+                make MODE="$mode" O=.build
+            fi
+        )
         if [[ -n ${RODAS_PROBE_STATS:-} ]]; then
             printf '# build\t%s\t%s\t%s\n' "${PWD#"$root/tests/"}/$file" "$build_start" "$EPOCHREALTIME" >> "$CCACHE_STATSLOG"
         fi
