@@ -37,10 +37,13 @@ script. Changing the hooks path replaces the directory Git uses for all hooks.
 git config --local core.hooksPath .githooks
 ```
 
-The hook checks each outgoing branch tip before Git transfers it. It uses
+The hook checks each outgoing source branch tip before Git transfers it. It uses
 the local checker with a temporary Git index and files from the outgoing
 commit. An uncommitted review cannot satisfy it. Reproduce the check for
 the current commit with `python3 tests/quality/report.py --revision HEAD`.
+The dedicated `gh-pages` branch may instead contain the generated Sphinx site:
+the hook recognizes its site markers and output paths, which do not include
+the test register. Other branches still require the review check.
 
 If a check fails, review the listed files, commit the corrected records
 and report, then push again. The hook skips tags and branch deletions.
