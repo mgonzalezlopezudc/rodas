@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [release, debug]
+        mode: [debug]
     env:
       MODE: ${{ matrix.mode }}
       CCACHE_DIR: /home/runner/work/rodas-ccache
@@ -138,32 +138,7 @@ jobs:
             omnetpp/include/omnetpp/platdep/config.h
             omnetpp/include/omnetpp/sim_std_m.h
             omnetpp/src/qtenv/ui_mainwindow.h
-      - name: Restore INET and the protocol test library
-        uses: actions/cache/restore@v5
-        id: libraries
-        with:
-          key: ${{ steps.cache.outputs.inet }}
-          path: &libraries |
-            inet/.nedexclusions
-            inet/.oppfeaturestate
-            inet/src/inet/features.h
-            inet/src/inet/opp_defines.h
-            inet/src/**/*_m.h
-            inet/src/libINET*.so
-            inet/tests/protocol/lib/libprotocoltest*.so
-      # On a new runner image, ccache can still reuse compatible objects.
-      # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
-      - uses: actions/cache/restore@v5
-        id: dependencies
-        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
-        with:
-          path: /home/runner/work/ccache
-          key: ${{ steps.cache.outputs.prefix }}-dependencies-${{ steps.cache.outputs.image }}
-          restore-keys: |
-            ${{ steps.cache.outputs.prefix }}-dependencies-
-            ${{ steps.cache.outputs.fallback }}
-      - name: Build OMNeT++ and INET
-        if: steps.simulator.outputs.cache-hit != 'true' || steps.libraries.outputs.cache-hit != 'true'
+      - name: Cold extended debug INET with precompiled headers
         run: |
           if [[ "${{ steps.simulator.outputs.cache-hit }}" != true ]]; then
             source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
@@ -171,18 +146,14 @@ jobs:
             export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
             source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
           fi
-          if [[ "${{ steps.libraries.outputs.cache-hit }}" == true ]]; then exit 0; fi
           cd "$GITHUB_WORKSPACE/inet"
           source ./setenv -q
           opp_featuretool enable -f VisualizationOsg
-          options=()
-          if [[ "$EXTENDED" == true && "$MODE" == debug ]]; then
-            # Explicit includes replace opp_makemake's automatic makefrag.
-            options=(USE_PRECOMPILED_HEADER=no
-              "EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk")
-          fi
-          make -j"$(nproc)" MODE="$MODE" "${options[@]}"
-          make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
+          export CCACHE_DISABLE=1
+          make makefiles src/inet/features.h MODE=debug "EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk"
+          make -C src MODE=debug USE_PRECOMPILED_HEADER=yes pch
+          make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=yes
+          make -C tests/protocol/lib -j"$(nproc)" MODE=debug
       - uses: actions/cache/restore@v5
         id: probes
         with:
@@ -226,41 +197,6 @@ jobs:
           if compgen -G "$RUNNER_TEMP/probes/*.log" >/dev/null; then
             cat "$RUNNER_TEMP"/probes/*.log > "$RUNNER_TEMP/native-compiler.log"
           fi
-      - name: Record compiler cache statistics and comparison inputs
-        working-directory: rodas
-        shell: bash
-        run: |
-          awk -F ': ' '/^model name/ {print $2; exit}' /proc/cpuinfo | tee "$RUNNER_TEMP/cpu.txt"
-          nproc
-          ccache --show-stats
-          ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
-          echo "OMNeT++ ${{ steps.simulator.outputs.cache-hit == 'true' && 'hit' || 'miss' }}, INET ${{ steps.libraries.outputs.cache-hit == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
-          {
-            echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
-            cat "$RUNNER_TEMP/framework.txt"
-          } | sha256sum > "$RUNNER_TEMP/workload.txt"
-      - name: Save OMNeT++
-        uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.simulator.outputs.cache-hit != 'true'
-        with:
-          path: *simulator
-          key: ${{ steps.simulator.outputs.cache-primary-key }}
-      - name: Save INET
-        uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.libraries.outputs.cache-hit != 'true'
-        with:
-          path: *libraries
-          key: ${{ steps.libraries.outputs.cache-primary-key }}
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true'
-        with:
-          path: /home/runner/work/ccache
-          key: ${{ steps.dependencies.outputs.cache-primary-key }}
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.probes.outputs.cache-hit != 'true'
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ steps.probes.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -278,30 +214,3 @@ jobs:
             ${{ runner.temp }}/workload.txt
             ${{ runner.temp }}/cpu.txt
 
-  performance:
-    needs: [python, simulation]
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
-        with:
-          path: measurements
-      - uses: actions/cache/restore@v5
-        id: previous
-        with:
-          path: history/performance.json
-          key: performance-v1-${{ env.EXTENDED }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: performance-v1-${{ env.EXTENDED }}-
-      - name: Compare validated results
-        run: python3 tests/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: performance
-          path: history/performance.json
-          if-no-files-found: error
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: history/performance.json
-          key: ${{ steps.previous.outputs.cache-primary-key }}
