@@ -209,7 +209,12 @@ jobs:
           export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
           out="$RUNNER_TEMP/study"
           tests/run-extended --wired-ned --reuse-probe-rules --jobs 4 tests/protocol/can/*.test
+          awk -F ": " '/^model name/ {print $2; exit}' /proc/cpuinfo > "$out.cpu"
+          mkdir -p "$out"
+          mv "$out.cpu" "$out/cpu.txt"
           for label in base1 fast1 fast2 base2; do
+            if [[ $label == fast1 ]]; then git apply runner.patch; fi
+            if [[ $label == base2 ]]; then git apply -R runner.patch; fi
             export RODAS_PROBE_STATS="$out/$label"
             cp --remove-destination "$RUNNER_TEMP/${label%?}/"*.so src/
             mkdir -p "$RODAS_PROBE_STATS"

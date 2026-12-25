@@ -1,0 +1,60 @@
+diff --git a/tests/run-extended b/tests/run-extended
+index f597f19..f4f7058 100755
+--- a/tests/run-extended
++++ b/tests/run-extended
+@@ -39,9 +39,9 @@ if [[ ${1:-} == --wired-ned ]]; then
+     mkdir "$RODAS_WIRED_TESTER"
+     cp "$INET_ROOT/tests/protocol/lib/"{package,ProtocolTester}.ned "$RODAS_WIRED_TESTER/"
+     exclusions=(inet.tests inet.validation rodas.examples rodas.showcases
+-        rodas.applications.{its,automotive,sumo,someip} rodas.node.{its,sumo}
++        rodas.applications.{its,automotive,sumo,someip} rodas.node.its
+         rodas.visualizer rodas.physicallayer.wireless rodas.environment rodas.networklayer
+-        rodas.transportlayer.btp rodas.mobility rodas.linklayer.ieee80211)
++        rodas.transportlayer.btp rodas.linklayer.ieee80211)
+     # Keep the wired protocols' dependencies and their base types and interfaces.
+     exclude_unused_packages() {
+         local dir package
+@@ -58,8 +58,9 @@ if [[ ${1:-} == --wired-ned ]]; then
+         done
+     }
+     exclude_unused_packages "$INET_ROOT/src/inet" ""
+-    RODAS_WIRED_EXCLUSIONS=$(IFS=';'; echo "${exclusions[*]}")
+-    export RODAS_WIRED_EXCLUSIONS
++    RODAS_SUMO_EXCLUSIONS=$(IFS=';'; echo "${exclusions[*]}")
++    RODAS_WIRED_EXCLUSIONS="$RODAS_SUMO_EXCLUSIONS;rodas.mobility;rodas.node.sumo"
++    export RODAS_WIRED_EXCLUSIONS RODAS_SUMO_EXCLUSIONS
+ fi
+ 
+ if [[ ${1:-} == --reuse-probe-rules ]]; then
+diff --git a/tests/run-test b/tests/run-test
+index 9f360da..228d39b 100755
+--- a/tests/run-test
++++ b/tests/run-test
+@@ -59,13 +59,26 @@ for file in "$@"; do (
+     probe_flags=()
+     protocol_ned=$protocol
+     if [[ -n ${RODAS_WIRED_TESTER:-} ]]; then
++        exclusions=
+         case ${PWD#"$root/tests/"}/$file in
+             protocol/can/*|protocol/flexray/*|protocol/isotp/*|protocol/lin/*|unit/*|\
+             module/FlexRay*|module/WireJunction*|module/can_*|module/uds_*|module/j1939_*)
+                 protocol_ned=$RODAS_WIRED_TESTER
+-                export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
++                exclusions=$RODAS_WIRED_EXCLUSIONS
++                ;;
++            # Only these SUMO fixtures can omit the wireless and visualization packages.
++            misc/sumo/SumoEmbeddedSession.test|misc/sumo/SumoLaneAreaDetector.test|\
++            misc/sumo/SumoPedestrianObservation.test|misc/sumo/SumoRouteControl.test|\
++            misc/sumo/SumoSpeedControl.test|misc/sumo/SumoSynchronization.test|\
++            misc/sumo/SumoTraCISession.test|misc/sumo/SumoTrafficLightControl.test|\
++            misc/sumo/SumoTrafficLightOffsetTiming.test|misc/sumo/SumoTrafficLightTiming.test|\
++            misc/sumo/SumoVehicleApproach.test|misc/sumo/SumoVehicleEquipment.test)
++                exclusions=$RODAS_SUMO_EXCLUSIONS
+                 ;;
+         esac
++        if [[ -n $exclusions ]]; then
++            export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$exclusions"
++        fi
+     fi
+     if [[ $PWD == "$root/tests/protocol/"* ]]; then
+         args+=(-n "$protocol_ned" -l "$protocol/protocoltest")
