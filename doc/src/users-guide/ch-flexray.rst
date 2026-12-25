@@ -31,6 +31,14 @@ Distributed (TT-D) startup — and shows how to configure and analyze FlexRay
 clusters in RODAS. For C++ internals, the 17-state POC state machine, and
 extension APIs, see :doc:`/developers-guide/ch-flexray`.
 
+.. figure:: figures/flexray_xbywire_scenario.svg
+   :alt: Inside a performance coupe on a curved proving-ground track, a steering ECU sends synchronized time-triggered commands through an active star over Channel A and Channel B to the front actuators; even when a fault breaks Channel A on one branch, Channel B delivers on time.
+   :align: center
+   :width: 100%
+
+   Fail-operational x-by-wire control over dual FlexRay channels: a fault
+   on Channel A does not interrupt timely delivery on Channel B.
+
 .. _ug:sec:flexray:theory:
 
 Theoretical Foundations of FlexRay

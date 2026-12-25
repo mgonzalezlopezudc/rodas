@@ -25,8 +25,8 @@ For a tour of the models, read the :doc:`users-guide/ch-automotive-overview`.
    :maxdepth: 3
 
    users-guide/ch-automotive-overview
-   users-guide/ch-can
    users-guide/ch-lin
+   users-guide/ch-can
    users-guide/ch-flexray
    users-guide/ch-automotive-ethernet
    users-guide/ch-someip

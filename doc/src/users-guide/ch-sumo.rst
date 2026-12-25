@@ -34,6 +34,14 @@ different simulation engines, and shows how to configure and analyze SUMO
 scenarios in RODAS. For C++ internals, session backends, and extending
 observations, see :doc:`/developers-guide/ch-sumo`.
 
+.. figure:: figures/sumo_cosim_scenario.svg
+   :alt: On a European city street with a yellow taxi, a city bus, a traffic light, and a crossing pedestrian, Eclipse SUMO advances traffic in discrete steps and feeds positions, speeds, and signal states upward to RODAS, which returns speed and signal commands.
+   :align: center
+   :width: 100%
+
+   Closed-loop co-simulation between Eclipse SUMO microscopic road traffic
+   and RODAS discrete-event network simulation.
+
 .. _ug:sec:sumo:theory:
 
 Theoretical Foundations of Network–Traffic Co-Simulation
