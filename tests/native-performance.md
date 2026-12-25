@@ -203,3 +203,30 @@ Six alternating pairs per mode ran `bin/rodas` with `-u Cmdenv -h classes` after
 Local comparisons used the original and updated RODAS libraries with the same fixture inputs, run selections, seeds and recording settings. The updated variant included batch extraction and INET function binding in both modes. In debug it also loaded OMNeT++ libraries built with `-Og -D_GLIBCXX_ASSERTIONS=1`. The current CI flags are described in the [runner guide](README.md#continuous-integration).
 
 All four passes completed 197 fixtures without skips and matched 272 verified runs by fixture. Within each mode, sorted scalar, statistic, parameter and configuration records matched for 196 fixtures. Vector event numbers, times and values matched for all 164 fixtures with recorded vectors. The remaining 32 successful simulations had no recorded vector series to compare. The negative coordinate fixture expects exit code 1 and a specific diagnostic. It passed that check in each variant and was excluded from the result-file comparison.
+
+### Isolating the simulator build
+
+The [debug simulator comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51764750669) changed OMNeT++ compiler flags while keeping the cached extended INET and RODAS libraries, original per-fixture extraction and four workers. On one EPYC 7763, after a warmup the original binary took 84.06 and 84.92 seconds on either side of the two optimized passes at 56.07 and 56.33 seconds. Mean wall time fell by 33.5% and CPU time by 33.9%. Each pass matched all 197 fixtures and 272 verified runs with zero skips and 196 native compiler hits.
+
+| Fixture | Original mean s | Optimized mean s | Reduction |
+| --- | ---: | ---: | ---: |
+| GeoNetworkingGbc | 12.88 | 5.10 | 60.4% |
+| DenmDissemination | 12.43 | 6.27 | 49.6% |
+| SumoItsG5Intersection | 8.55 | 5.24 | 38.8% |
+
+These fixture times include initialization, event processing and finish. The measurements cannot attribute the entire reduction to host construction or result recording. The simulation inputs and the number of registered recorders were not tuning parameters.
+
+### Combined warm suite
+
+The [debug](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51766735350) and [release](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51767862585) comparisons kept the RODAS implementation from `3991269` fixed, including the out-of-line CAN copies. Each job restored the original and updated framework libraries, verified the selected binaries before each pass and used four workers on one runner. The updated variant ran batch extraction and the relinked INET library. Debug also used the optimized simulator.
+
+After warming the full suite, each job ran the original settings, the updated settings twice, then the original settings again. All eight timed passes ran the same 197 fixtures without skips, matched the 272 verified runs by fixture and hit all 196 native compiler entries.
+
+| Mode and CPU | Original wall s | Updated wall s | Mean wall s, original → updated | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Debug, EPYC 7763 | 84.66, 84.50 | 48.63, 48.43 | 84.58 → 48.53 | 42.6% |
+| Release, EPYC 9V74 | 34.35, 34.25 | 29.76, 30.81 | 34.30 → 30.28 | 11.7% |
+
+CPU time fell by 43.4% in debug and 13.3% in release. Summed worker time for the 69 FlexRay protocol fixtures fell by 32.9% and 14.6%. Worker times overlap and exclude the shared batch extraction step. Native wall time includes that step and excludes framework builds, RODAS compilation and smoke checks.
+
+Both modes exceeded the relative goals of 10% and 5%. Release met the 32-second target. Debug remained above 43 seconds on the EPYC 7763. The [runner comparison](ci-turnaround.md#runner-variation-on-the-same-revision) explains why absolute times need the CPU model alongside them. The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51765604622) rebuilt 30 CAN probes in each mode after the header change. Those first-run times are excluded here.

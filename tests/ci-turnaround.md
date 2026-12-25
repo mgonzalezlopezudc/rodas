@@ -74,3 +74,14 @@ For a local comparison without compiler cache hits, select 48 files with Python'
 The [paired GitHub sample](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51710363005) selected 48 of 1,754 sorted object targets with the same seed. On one EPYC 7763, four workers compiled them in 46.66 and 44.71 seconds with ordinary headers, compared with 26.52 and 26.45 seconds including header preparation. The order was ordinary, precompiled, precompiled, ordinary. The mean fell by 42.0%. Both variants disabled ccache and started after message header generation.
 
 The [complete extended debug build](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51708853182) took 972 seconds for INET and the protocol test library, including header preparation. Smoke checks passed and all 197 fixtures matched the 272 verified runs by fixture with zero skips. The build was 65 seconds longer than the earlier 907-second job. The two jobs ran on separate runners and the experimental workflow did not record its CPU model. Only the paired source samples isolate the compilation change. The 25% goal for a complete cold build remains unverified.
+
+### Complete same-runner comparison
+
+A [follow-up on one Xeon Platinum 8573C runner](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51763365274) timed both builds at `bf48325`. The job restored OMNeT++ once, disabled ccache, then built extended debug INET and the protocol test library from two fresh copies of the same staged source tree at the same path. Both logs list the same 1,754 INET and 10 protocol test C++ files. The interval included feature setup, header generation, compilation and linking.
+
+| Order | Header handling | Elapsed s |
+| --- | --- | ---: |
+| 1 | Precompile the common header | 705.78 |
+| 2 | Compile headers with each source | 1,147.70 |
+
+Precompilation saved 441.93 seconds (38.5%) and met the 25% reduction and 730-second targets on this runner. The comparison used one pair in a fixed order. The second build could reuse operating system file caches. Other runner models and loads may yield different absolute times. This comparison excludes building OMNeT++ and predates the subsequent INET linker change.
