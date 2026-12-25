@@ -64,13 +64,9 @@ for file in "$@"; do (
                 protocol_ned=$RODAS_WIRED_TESTER
                 export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
                 ;;
-            module/FlexRay*|module/WireJunction*|module/can_*|module/uds_*|module/j1939_*)
+            unit/*|module/FlexRay*|module/WireJunction*|module/can_*|module/uds_*|module/j1939_*)
                 if [[ ${RODAS_EXTRA_NED:-0} == 1 ]]; then
                     export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
-                fi ;;
-            unit/*)
-                if [[ ${RODAS_EXTRA_NED:-0} == 1 ]]; then
-                    export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}inet;rodas"
                 fi ;;
         esac
     fi
