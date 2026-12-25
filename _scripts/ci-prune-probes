@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Preview superseded RODAS compiler snapshots on main. Use --apply to prune."""
+import argparse
+from collections import defaultdict
+import json
+import re
+import subprocess
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true", help="delete the listed caches by ID")
+    args = parser.parse_args()
+    caches = json.loads(subprocess.check_output([
+        "gh", "cache", "list", "--ref", "refs/heads/main", "--key", "ccache-v1-",
+        "--limit", "1000", "--json", "key,id,createdAt,lastAccessedAt,sizeInBytes"]))
+    groups = defaultdict(list)
+    for cache in caches:
+        # Only the last component (RODAS input hash) may vary within a group.
+        match = re.fullmatch(r"(ccache-v1-.+-rodas-[^-]+)-[0-9a-f]{64}", cache["key"])
+        if match:
+            groups[match[1]].append(cache)
+
+    total = 0
+    for group in groups.values():
+        recent = max(group, key=lambda item: item["lastAccessedAt"])
+        for cache in sorted(group, key=lambda item: item["createdAt"], reverse=True)[2:]:
+            if cache == recent:
+                continue
+            print(cache["id"], cache["sizeInBytes"], cache["key"], flush=True)
+            if args.apply:
+                subprocess.run(["gh", "cache", "delete", str(cache["id"])], check=True)
+            total += cache["sizeInBytes"]
+    print("Deleted" if args.apply else "Eligible", total, "bytes")
+
+
+if __name__ == "__main__":
+    main()

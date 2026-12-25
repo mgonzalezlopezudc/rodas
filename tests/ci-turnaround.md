@@ -12,6 +12,28 @@ _scripts/ci-turnaround 51770565283 51770692236 51770806816
 
 The report uses GitHub timestamps in whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. From `f6e40b0` onward, the install step also waits for the parallel OMNeT++ and INET checkouts. Compare checkout plus install across that change. Restores cover packages, frameworks and compiler caches. Checks include feature migration, smoke and native fixtures. These columns describe parts of each simulation job. The total spans workflow creation through the final update, including the wait for the reporting runner. Parallel jobs overlap, so adding their times overstates the wait.
 
+With several runs, the report shows medians and ranges. The workflow row separates time to the last successful check, the wait for the reporting runner and the reporting job itself. The Python job includes the reporting script from the checked-out commit in the replay artifact. That removes a checkout from the reporting job while keeping the comparison dependent on all successful checks.
+
+### Installing packages on disposable runners
+
+The [package trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51829828930) timed three installations per variant from the same cached Ubuntu snapshot. Each job installed 150 new packages. The measurements exclude the source checkouts and snapshot download.
+
+| Installation | Median | Range | Upgraded packages |
+| --- | ---: | ---: | ---: |
+| Original | 28.1 s | 27.1–33.4 s | 8 |
+| Skip pre-rename disk sync and service restart scan | 21.4 s | 19.3–26.0 s | 8 |
+| Also skip upgrades | 24.5 s | 22.7–36.6 s | 0 |
+
+Keep upgrades. The middle variant preserved the dependency versions used in the framework cache key. The last variant changed them. The jobs used different processors, so the median difference includes runner variation. Both changes in the middle row were measured together.
+
+Only GitHub-hosted runners use the middle variant. A crash during unpacking can leave files incomplete, but a failed job discards its machine. Long-lived hosts keep the normal disk synchronization and service restart checks.
+
+### Compiler cache retention
+
+Run `_scripts/ci-prune-probes` to preview older main-branch RODAS compiler snapshots. Review the keys and byte counts before running `_scripts/ci-prune-probes --apply`. The command groups keys that differ only in the RODAS input hash. It keeps the two newest snapshots and the most recently accessed one in each group. Framework, package and performance caches are outside its scope.
+
+The first cleanup removed 19 superseded archives and brought repository cache use from 10.60 GB to 7.34 GB. This is a point-in-time measurement. The five-miss save threshold limits new copies but does not cap total storage. A fallback archive already supports incremental compilation through ccache. Each saved archive is still a full snapshot.
+
 ### Dependency image trial
 
 Keep the weekly Ubuntu snapshot. The [image trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51770351045) built an Ubuntu 26.04 Docker image with the INET 4.8.0 package list, SUMO, SUMO tools, build-essential and zstd. The image job took 134 s. Three fresh runners downloaded the same 639 MB compressed artifact in 6, 7 and 51 s. Loading the image and starting a container to check Clang, ccache and SUMO brought those times to 23, 23 and 69 s.

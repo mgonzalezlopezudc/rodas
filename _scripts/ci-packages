@@ -4,18 +4,24 @@ set -euo pipefail
 snapshot="$RUNNER_TEMP/rodas-apt"
 packages=$(tools/_scripts/github/install-packages.sh list)
 read -r -a dependencies <<< "$packages"
+# Hosted runners are discarded after the job. A crash loses the entire job,
+# so skip dpkg's pre-rename sync and the post-install service restart scan.
+apt=(sudo apt-get)
+if [[ ${RUNNER_ENVIRONMENT:-} == github-hosted ]]; then
+    apt=(sudo env NEEDRESTART_SUSPEND=1 apt-get -o Dpkg::Options::=--force-unsafe-io)
+fi
 install=(install -y --no-install-recommends "${dependencies[@]}" sumo sumo-tools)
 options=(-o "Dir::State::Lists=$snapshot/lists" -o "Dir::Cache::Archives=$snapshot/archives")
 if [[ ${1:-} == hit ]]; then
-    if sudo apt-get "${options[@]}" --no-download "${install[@]}"; then
+    if "${apt[@]}" "${options[@]}" --no-download "${install[@]}"; then
         exit 0
     fi
     echo "Cached packages are incomplete. Retrying from the mirror."
     sudo apt-get -o Acquire::Retries=10 update
-    sudo apt-get -o Acquire::Retries=10 "${install[@]}"
+    "${apt[@]}" -o Acquire::Retries=10 "${install[@]}"
 else
     mkdir -p "$snapshot"/{lists,archives}/partial
     sudo apt-get "${options[@]}" -o Acquire::Retries=10 update
-    sudo apt-get "${options[@]}" -o Acquire::Retries=10 -o APT::Keep-Downloaded-Packages=true "${install[@]}"
+    "${apt[@]}" "${options[@]}" -o Acquire::Retries=10 -o APT::Keep-Downloaded-Packages=true "${install[@]}"
     sudo chown -R "$(id -u):$(id -g)" "$snapshot"
 fi

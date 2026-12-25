@@ -27,11 +27,17 @@ jobs:
       - uses: actions/checkout@v6
       - run: make check-python
       - name: Measure connected vehicle replay
-        run: python3 tests/benchmark-replay.py > "$RUNNER_TEMP/replay.json"
+        run: |
+          python3 tests/benchmark-replay.py > "$RUNNER_TEMP/replay.json"
+          # Send the exact reporting script with the replay measurements so
+          # the dependent job can run without another repository checkout.
+          git show HEAD:tests/performance.py > "$RUNNER_TEMP/performance.py"
       - uses: actions/upload-artifact@v4
         with:
           name: replay-benchmark
-          path: ${{ runner.temp }}/replay.json
+          path: |
+            ${{ runner.temp }}/replay.json
+            ${{ runner.temp }}/performance.py
           if-no-files-found: error
 
   simulation:
@@ -311,10 +317,6 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tests/performance.py
       - uses: actions/download-artifact@v4
         with:
           path: measurements
@@ -325,7 +327,7 @@ jobs:
           key: performance-v1-${{ env.EXTENDED }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: performance-v1-${{ env.EXTENDED }}-
       - name: Compare validated results
-        run: python3 tests/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
+        run: python3 -I measurements/replay-benchmark/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: performance

@@ -24,21 +24,24 @@ def timings(run):
     report = jobs["performance"]
     total = seconds(run["createdAt"], run["updatedAt"])
     verified = seconds(run["createdAt"], last["completedAt"])
-    print(f'Last check {last["name"]} after {verified} s. Report wait {seconds(last["completedAt"], report["startedAt"])} s, '
-          f'report job {seconds(report["startedAt"], report["completedAt"])} s, total {total} s.')
-    for job in checks[:2]:
+    print(f'Last check {last["name"]}')
+    yield "workflow", dict(verified=verified,
+                           report_wait=seconds(last["completedAt"], report["startedAt"]),
+                           report_job=seconds(report["startedAt"], report["completedAt"]),
+                           total=total)
+    for mode, job in zip(("debug", "release"), checks):
         steps = [step for step in job["steps"] if step["conclusion"] == "success"]
 
         def duration(*prefixes):
             return sum(seconds(step["startedAt"], step["completedAt"]) for step in steps
                        if step["name"].startswith(prefixes))
 
-        yield dict(start=seconds(run["createdAt"], job["startedAt"]),
-                   checkout=duration("Run actions/checkout@", "Prepare the extended INET sources"),
-                   install=duration("Install framework dependencies"),
-                   restores=duration("Restore ", "Run actions/cache/restore@"),
-                   checks=duration("Check feature migration"),
-                   job=seconds(job["startedAt"], job["completedAt"]), total=total)
+        yield mode, dict(start=seconds(run["createdAt"], job["startedAt"]),
+                         checkout=duration("Run actions/checkout@", "Prepare the extended INET sources"),
+                         install=duration("Install framework dependencies"),
+                         restores=duration("Restore ", "Run actions/cache/restore@"),
+                         checks=duration("Check feature migration"),
+                         job=seconds(job["startedAt"], job["completedAt"]))
 
 
 def show(mode, row):
@@ -48,7 +51,7 @@ def show(mode, row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=int, nargs="+", help="verification run IDs")
-    samples = {"debug": [], "release": []}
+    samples = {"workflow": [], "debug": [], "release": []}
     for number in parser.parse_args().runs:
         run = json.loads(subprocess.check_output([
             "gh", "run", "view", str(number), "--json", "attempt,conclusion,createdAt,updatedAt,jobs"]))
@@ -57,13 +60,17 @@ def main():
             rows = list(timings(run))
         except (ValueError, KeyError) as error:
             parser.error(f"{number} requires a completed verification workflow ({error})")
-        for mode, row in zip(samples, rows):
+        for mode, row in rows:
             samples[mode].append(row)
             show(mode, row)
     if len(samples["debug"]) > 1:
-        print("Median seconds")
+        print("Median seconds [minimum to maximum]")
         for mode, rows in samples.items():
-            show(mode, {key: median(row[key] for row in rows) for key in rows[0]})
+            summary = {}
+            for key in rows[0]:
+                values = [row[key] for row in rows]
+                summary[key] = f"{median(values):g} [{min(values)}–{max(values)}]"
+            show(mode, summary)
 
 
 if __name__ == "__main__":
