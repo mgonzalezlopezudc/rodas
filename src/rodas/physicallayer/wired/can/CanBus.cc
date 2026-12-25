@@ -969,11 +969,8 @@ void CanBus::resolveArbitration()
     activeFrame->setDuringArbitration(false);
     activeFrame->setRecessiveStuffOverridden(false);
     CanFrameValidation wireValidation;
-    std::vector<uint8_t> bits;
-    if (activeFrame->getWireBitsArraySize() != 0) {
-        bits.resize(activeFrame->getWireBitsArraySize());
-        for (size_t i = 0; i < bits.size(); ++i)
-            bits[i] = activeFrame->getWireBits(i);
+    auto bits = activeFrame->copyWireBits();
+    if (!bits.empty()) {
         const auto packet = check_and_cast<Packet *>(activeFrame->getEncapsulatedPacket());
         wireValidation = CanBitTiming::validateFrameBitstream(*packet->peekAtFront<CanFrameHeader>(), bits);
         activeFrame->setWireBitsArraySize(0);

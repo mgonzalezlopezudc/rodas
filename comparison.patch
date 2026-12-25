@@ -1,0 +1,70 @@
+diff --git a/src/rodas/physicallayer/wired/can/CanBus.cc b/src/rodas/physicallayer/wired/can/CanBus.cc
+index a58e4c7..868960c 100644
+--- a/src/rodas/physicallayer/wired/can/CanBus.cc
++++ b/src/rodas/physicallayer/wired/can/CanBus.cc
+@@ -969,11 +969,8 @@ void CanBus::resolveArbitration()
+     activeFrame->setDuringArbitration(false);
+     activeFrame->setRecessiveStuffOverridden(false);
+     CanFrameValidation wireValidation;
+-    std::vector<uint8_t> bits;
+-    if (activeFrame->getWireBitsArraySize() != 0) {
+-        bits.resize(activeFrame->getWireBitsArraySize());
+-        for (size_t i = 0; i < bits.size(); ++i)
+-            bits[i] = activeFrame->getWireBits(i);
++    auto bits = activeFrame->copyWireBits();
++    if (!bits.empty()) {
+         const auto packet = check_and_cast<Packet *>(activeFrame->getEncapsulatedPacket());
+         wireValidation = CanBitTiming::validateFrameBitstream(*packet->peekAtFront<CanFrameHeader>(), bits);
+         activeFrame->setWireBitsArraySize(0);
+diff --git a/src/rodas/physicallayer/wired/can/CanPhy.cc b/src/rodas/physicallayer/wired/can/CanPhy.cc
+index 79362f1..67956d9 100644
+--- a/src/rodas/physicallayer/wired/can/CanPhy.cc
++++ b/src/rodas/physicallayer/wired/can/CanPhy.cc
+@@ -435,9 +435,7 @@ void CanPhy::handleMessage(cMessage *msg)
+                     emit(canInjectedErrorTypeSignal, static_cast<long>(injectedErrorType));
+                     emit(canInjectedErrorBitPosSignal, static_cast<long>(bitPos));
+                 }
+-                sig->setWireBitsArraySize(wire.bits.size());
+-                for (size_t i = 0; i < wire.bits.size(); ++i)
+-                    sig->setWireBits(i, wire.bits[i]);
++                sig->assignWireBits(wire.bits);
+             }
+             send(sig, "phys$o");
+         }
+diff --git a/src/rodas/physicallayer/wired/can/CanSignal.msg b/src/rodas/physicallayer/wired/can/CanSignal.msg
+index 9f86152..1084f49 100644
+--- a/src/rodas/physicallayer/wired/can/CanSignal.msg
++++ b/src/rodas/physicallayer/wired/can/CanSignal.msg
+@@ -9,6 +9,11 @@ import inet.common.Units;
+ import rodas.linklayer.can.common.CanFrameHeader;
+ import rodas.linklayer.can.common.CanTag;
+ 
++cplusplus {{
++#include <algorithm>
++#include <vector>
++}}
++
+ namespace inet::physicallayer;
+ 
+ //
+@@ -95,3 +100,20 @@ packet CanSignal
+     double fdDataSamplePoint = 0.75; // fractional CAN FD data-phase sample point in (0, 1)
+     simtime_t txBitErrorOffset = -1; // local data-phase bit-error offset from SOF due to transceiver loop delay (-1 if none)
+ }
++
++// Keep the generated array for inspection and individual bit edits. Copy
++// whole frames without a virtual accessor call for every bit.
++cplusplus(CanSignal) {{
++  public:
++    void assignWireBits(const std::vector<uint8_t>& bits) {
++        setWireBitsArraySize(bits.size());
++        if (!bits.empty())
++            std::copy(bits.begin(), bits.end(), wireBits);
++    }
++
++    std::vector<uint8_t> copyWireBits() const {
++        if (getWireBitsArraySize() == 0)
++            return {};
++        return std::vector<uint8_t>(wireBits, wireBits + getWireBitsArraySize());
++    }
++}}
