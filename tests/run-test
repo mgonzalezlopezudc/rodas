@@ -53,7 +53,11 @@ for file in "$@"; do (
     fi
     trap 'rm -rf "$work"' EXIT
     start=${EPOCHREALTIME:-}
-    opp_test gen -w "$work" "$file"
+    if [[ -n ${RODAS_GENERATED_DIR:-} ]]; then
+        mv "$RODAS_GENERATED_DIR/${file%.test}" "$work/"
+    else
+        opp_test gen -w "$work" "$file"
+    fi
     args=(-n ".:$root/tests/networks" "${runs[@]}")
     protocol="$INET_ROOT/tests/protocol/lib"
     probe_flags=()
