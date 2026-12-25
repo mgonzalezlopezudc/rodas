@@ -189,7 +189,7 @@ The [paired extraction study](https://github.com/mgonzalezlopezudc/rodas/actions
 
 | Mode and CPU | Individual wall s | Batch wall s | Mean reduction |
 | --- | ---: | ---: | ---: |
-| Debug, Xeon 6975P-C | 50.07, 49.39 | 46.87, 46.33 | 6.3% |
+| Debug, Xeon 6975P-C | 50.07, 49.39 | 46.87, 46.32 | 6.3% |
 | Release, EPYC 9V45 | 29.03, 29.32 | 26.56, 26.80 | 8.6% |
 
 ### Loading INET
@@ -225,7 +225,7 @@ After warming the full suite, each job ran the original settings, the updated se
 | Mode and CPU | Original wall s | Updated wall s | Mean wall s, original → updated | Reduction |
 | --- | ---: | ---: | ---: | ---: |
 | Debug, EPYC 7763 | 84.66, 84.50 | 48.63, 48.43 | 84.58 → 48.53 | 42.6% |
-| Release, EPYC 9V74 | 34.35, 34.25 | 29.76, 30.81 | 34.30 → 30.28 | 11.7% |
+| Release, EPYC 9V74 | 34.35, 34.25 | 29.76, 30.80 | 34.30 → 30.28 | 11.7% |
 
 CPU time fell by 43.4% in debug and 13.3% in release. Summed worker time for the 69 FlexRay protocol fixtures fell by 32.9% and 14.6%. Worker times overlap and exclude the shared batch extraction step. Native wall time includes that step and excludes framework builds, RODAS compilation and smoke checks.
 
