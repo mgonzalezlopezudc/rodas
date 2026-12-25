@@ -527,10 +527,10 @@
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers-guide/ch-automotive-extensions.html#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
@@ -812,7 +812,7 @@ to 256 logical virtual buses on one wire), and a 32-bit Acceptance Field
 </table>
 </div>
 <figure class="align-center" id="id4">
-<a class="reference internal image-reference" href="../_images/can_frame_and_j1939.png"><img alt="../_images/can_frame_and_j1939.png" src="../_images/can_frame_and_j1939.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/can_frame_and_j1939.svg"><img alt="../_images/can_frame_and_j1939.svg" src="../_images/can_frame_and_j1939.svg" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Top (A): Wire-level CAN FD dual-bitrate frame anatomy (showing where <code class="docutils literal notranslate"><span class="pre">BRS</span></code>
@@ -853,7 +853,7 @@ contention, collisions, error/overload frames, and interframe space (IFS).</p></
 Single, First, Consecutive, and Flow Control frames.</p></li>
 </ul>
 <figure class="align-center" id="id5">
-<a class="reference internal image-reference" href="../_images/can_architecture.png"><img alt="../_images/can_architecture.png" src="../_images/can_architecture.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/can_architecture.svg"><img alt="../_images/can_architecture.svg" src="../_images/can_architecture.svg" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Structure of an RODAS <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> connected alongside peer ECUs, a

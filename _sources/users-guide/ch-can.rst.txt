@@ -198,7 +198,7 @@ preserving the core wired-AND arbitration concept:
      - Dual (:par:`xlDataBitrate`)
      - 11-bit Priority ID, 8-bit ``VCID``, ``SDT``, 32-bit ``AF``, fixed stuffing only (zero payload jitter)
 
-.. figure:: figures/can_frame_and_j1939.png
+.. figure:: figures/can_frame_and_j1939.svg
    :align: center
    :width: 100%
 
@@ -241,7 +241,7 @@ modules include:
 - :ned:`IsoTp`: segments and reassembles payloads up to 65,535 bytes using
   Single, First, Consecutive, and Flow Control frames.
 
-.. figure:: figures/can_architecture.png
+.. figure:: figures/can_architecture.svg
    :align: center
    :width: 100%
 

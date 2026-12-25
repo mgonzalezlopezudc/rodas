@@ -527,10 +527,10 @@
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../developers-guide/ch-automotive-extensions.html#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
@@ -677,7 +677,7 @@ The receiver resumes delivery after each vehicle passes the building.</p>
 <code class="docutils literal notranslate"><span class="pre">SumoTrafficLightCanvasVisualizer</span></code> draws three-lamp signals by the road
 approaches and WALK or WAIT indicators by the crosswalks. Watch the
 eastbound car stop around 4.4 s.
-Its light turns green at the 13.1 s INET step, and the car proceeds through
+Its light turns green at the 13.1 s simulation step, and the car proceeds through
 the intersection.</p>
 <p>The SUMO route file also contains a pedestrian named <code class="docutils literal notranslate"><span class="pre">walker</span></code>.
 <code class="docutils literal notranslate"><span class="pre">NoSignalOverlay</span></code> hides the signals while the same traffic runs. Set
@@ -738,7 +738,7 @@ with no stops in these runs. <code class="docutils literal notranslate"><span cl
 <section id="viewing-the-crossing-in-3d">
 <span id="sumo-qtenv-3d"></span><h2>Viewing the crossing in 3D<a class="headerlink" href="#viewing-the-crossing-in-3d" title="Link to this heading">¶</a></h2>
 <p>Build OMNeT++ with Qtenv and OpenSceneGraph support (<code class="docutils literal notranslate"><span class="pre">WITH_QTENV=yes</span></code> and
-<code class="docutils literal notranslate"><span class="pre">WITH_OSG=yes</span></code>). From the INET root, enable <code class="docutils literal notranslate"><span class="pre">SumoOsgShowcases</span></code> and rebuild.
+<code class="docutils literal notranslate"><span class="pre">WITH_OSG=yes</span></code>). From the RODAS root, enable <code class="docutils literal notranslate"><span class="pre">SumoOsgShowcases</span></code> and rebuild.
 Use the <code class="docutils literal notranslate"><span class="pre">3D</span> <span class="pre">scene</span></code> button on the network inspector’s toolbar to open the
 3D view and the <code class="docutils literal notranslate"><span class="pre">Module</span></code> button to return to the canvas.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>opp_featuretool<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>SumoOsgShowcases
@@ -757,7 +757,7 @@ Switch to 2D while paused to compare the same traffic snapshot.</p>
 and signals. The 3D renderers read the snapshots and leave traffic and
 wireless communication unchanged.</p>
 <p>For a build without SUMO libraries, leave <code class="docutils literal notranslate"><span class="pre">SumoTraCI</span></code> disabled and enable
-<code class="docutils literal notranslate"><span class="pre">VisualizationOsgShowcases</span></code>. Rebuild INET, then run <code class="docutils literal notranslate"><span class="pre">rodas</span> <span class="pre">-u</span> <span class="pre">Qtenv</span></code> from
+<code class="docutils literal notranslate"><span class="pre">VisualizationOsgShowcases</span></code>. Rebuild RODAS, then run <code class="docutils literal notranslate"><span class="pre">rodas</span> <span class="pre">-u</span> <span class="pre">Qtenv</span></code> from
 <code class="docutils literal notranslate"><span class="pre">showcases/visualizer/osg/sumoroads</span></code> to view the network XML.</p>
 </section>
 <section id="regenerating-the-inputs">
@@ -777,7 +777,7 @@ environment. To regenerate them with SUMO 1.25.0, run the following from
 </div>
 <p>Edit the node, edge, and connection inputs to modify the SUMO network.
 The generated files contain the lane geometry and signal link indices
-used by the INET visualizers.</p>
+used by the RODAS visualizers.</p>
 </section>
 <section id="related-configurations">
 <h2>Related configurations<a class="headerlink" href="#related-configurations" title="Link to this heading">¶</a></h2>

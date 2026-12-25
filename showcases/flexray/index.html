@@ -527,10 +527,10 @@
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../developers-guide/ch-automotive-extensions.html#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
@@ -629,12 +629,12 @@ topology, oscillator drift, and bus traffic.</p>
 </div>
 <section id="running-the-showcases">
 <h2>Running the showcases<a class="headerlink" href="#running-the-showcases" title="Link to this heading">¶</a></h2>
-<p>Use an INET build with <code class="docutils literal notranslate"><span class="pre">FlexRayShowcases</span></code> enabled. It depends on
+<p>Build RODAS with <code class="docutils literal notranslate"><span class="pre">FlexRayShowcases</span></code> enabled. It depends on
 <code class="docutils literal notranslate"><span class="pre">FlexRayExamples</span></code>, which supplies the three-ECU cluster, host application,
 and XML schedules. The showcases configure the shared cluster through
 <a class="reference download internal" download="" href="../../_downloads/fcfdac1b313efc8c24e8b904020d6e78/cluster.inc"><code class="xref download docutils literal notranslate"><span class="pre">cluster.inc</span></code></a> and their own INI files.</p>
 <p>Run the commands on each page from the indicated showcase directory after
-setting up the OMNeT++ and INET environments. To inspect the controllers in
+setting up the OMNeT++, INET and RODAS environments. To inspect the controllers in
 Qtenv, replace <code class="docutils literal notranslate"><span class="pre">-u</span> <span class="pre">Cmdenv</span></code> with <code class="docutils literal notranslate"><span class="pre">-u</span> <span class="pre">Qtenv</span></code>. Every reported result is from
 run 0, seed 0, with 1 fs simulation time resolution. The debug and release
 libraries produced identical selected vector timestamps and values.</p>
@@ -647,7 +647,7 @@ for the A star, and <code class="docutils literal notranslate"><span class="pre"
 module rectangle of <code class="docutils literal notranslate"><span class="pre">FlexRayShowcase</span></code> from the canvas before advancing
 the simulation. The blue paths are channel A and the green paths are B.</p>
 <p>To regenerate the four performance plots after running the named configurations,
-run the following from the INET root. The script reads the vector files with
+run the following from the RODAS root. The script reads the vector files with
 OMNeT++’s Python result-analysis API and uses Matplotlib to render the figures.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>showcases/flexray/analyze.py<span class="w"> </span>all
 </pre></div>

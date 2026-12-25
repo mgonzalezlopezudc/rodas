@@ -15,8 +15,7 @@ This showcase compares RODAS's ``CanPhy.stuffingMode`` options (``"none"``,
 ``"exact"`` with alternating ``0xAA`` vs. all-zero ``0x00`` payloads, and
 ``"worst-case"``) across Classical CAN, CAN FD + BRS, and CAN XL.
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/bitstuffing <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/bitstuffing>`__
+| Source files location: `rodas/showcases/can/bitstuffing <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/bitstuffing>`__
 
 The Model
 ---------

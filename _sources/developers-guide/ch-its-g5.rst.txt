@@ -45,13 +45,13 @@ ITS-G5 behavior through three narrow, composable C++ contracts:
 Layered C++ Architecture
 ------------------------
 
-The ITS-G5 stack spans ``src/inet/linklayer/ieee80211/itsg5/``,
-``src/inet/linklayer/ieee80211/mgmt/``,
-``src/inet/physicallayer/wireless/ieee80211/mode/``,
-``src/inet/networklayer/geonetworking/``, ``src/inet/transportlayer/btp/``,
-and ``src/inet/applications/its/``.
+The ITS-G5 stack spans ``src/rodas/linklayer/ieee80211/itsg5/``,
+``src/rodas/linklayer/ieee80211/mgmt/``,
+``src/rodas/physicallayer/wireless/ieee80211/mode/``,
+``src/rodas/networklayer/geonetworking/``, ``src/rodas/transportlayer/btp/``,
+and ``src/rodas/applications/its/``.
 
-.. figure:: figures/dev_itsg5_architecture.png
+.. figure:: figures/dev_itsg5_architecture.svg
    :align: center
    :width: 100%
 
@@ -204,7 +204,7 @@ To add a new ETSI Facilities service (for example, IVIM or CPM):
 
 To extend :cpp:`GeoNetworking` (for example, adding GeoUnicast or
 Contention-Based Forwarding), add the new header type and chunk in
-``src/inet/networklayer/geonetworking/``, update
+``src/rodas/networklayer/geonetworking/``, update
 :cpp:`GeoNetworkingHeaderSerializer`, dissector/printer, and extend
 :fun:`processRequest()`, :fun:`processReceivedPacket()`, and
 ``GeoNetworkingForwarding.cc``.

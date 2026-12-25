@@ -527,10 +527,10 @@
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
@@ -649,13 +649,13 @@ suppresses duplicates using <code class="docutils literal notranslate"><span cla
 </section>
 <section id="layered-c-architecture">
 <span id="dg-sec-itsg5-overview"></span><h2>Layered C++ Architecture<a class="headerlink" href="#layered-c-architecture" title="Link to this heading">¶</a></h2>
-<p>The ITS-G5 stack spans <code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/ieee80211/itsg5/</span></code>,
-<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/ieee80211/mgmt/</span></code>,
-<code class="docutils literal notranslate"><span class="pre">src/inet/physicallayer/wireless/ieee80211/mode/</span></code>,
-<code class="docutils literal notranslate"><span class="pre">src/inet/networklayer/geonetworking/</span></code>, <code class="docutils literal notranslate"><span class="pre">src/inet/transportlayer/btp/</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">src/inet/applications/its/</span></code>.</p>
+<p>The ITS-G5 stack spans <code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/ieee80211/itsg5/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/ieee80211/mgmt/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/rodas/physicallayer/wireless/ieee80211/mode/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/rodas/networklayer/geonetworking/</span></code>, <code class="docutils literal notranslate"><span class="pre">src/rodas/transportlayer/btp/</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">src/rodas/applications/its/</span></code>.</p>
 <figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/dev_itsg5_architecture.png"><img alt="../_images/dev_itsg5_architecture.png" src="../_images/dev_itsg5_architecture.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/dev_itsg5_architecture.svg"><img alt="../_images/dev_itsg5_architecture.svg" src="../_images/dev_itsg5_architecture.svg" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">C++ layered architecture, protocol groups, BTP sockets, polymorphic
@@ -803,7 +803,7 @@ when transmitting:</p></li>
 </ol>
 <p>To extend <code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code> (for example, adding GeoUnicast or
 Contention-Based Forwarding), add the new header type and chunk in
-<code class="docutils literal notranslate"><span class="pre">src/inet/networklayer/geonetworking/</span></code>, update
+<code class="docutils literal notranslate"><span class="pre">src/rodas/networklayer/geonetworking/</span></code>, update
 <code class="docutils literal notranslate"><span class="pre">GeoNetworkingHeaderSerializer</span></code>, dissector/printer, and extend
 <code class="docutils literal notranslate"><span class="pre">processRequest()</span></code>, <code class="docutils literal notranslate"><span class="pre">processReceivedPacket()</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">GeoNetworkingForwarding.cc</span></code>.</p>

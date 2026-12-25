@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="760" viewBox="0 0 1140 760">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="760" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25.5" font-weight="bold" fill="#ffffff">Visual Legend: Standard RODAS Entities &amp; Hardware Icons</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.0" fill="#cbd5e1">Consistent visual vocabulary used across Qtenv simulations and all diagrams in this guide</text>
+  <rect x="16" y="96" width="358" height="142" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="28.0" y="144.4" width="78.0" height="45.1" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <text x="114" y="148" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">Connected Vehicle</text>
+  <text x="114" y="180" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="114" dy="0">OBU + in-vehicle buses</tspan><tspan x="114" dy="24">(SUMO &amp; ITS-G5)</tspan></text>
+  <rect x="391" y="96" width="358" height="142" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="414.1" y="124.0" width="55.7" height="86.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/pedestrian_vl.png"/>
+  <text x="489" y="148" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f766e">Vulnerable Road User</text>
+  <text x="489" y="180" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="489" dy="0">Pedestrian / cyclist</tspan><tspan x="489" dy="24">with V2P / VRU safety</tspan></text>
+  <rect x="766" y="96" width="358" height="142" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="786.8" y="124.0" width="60.5" height="86.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/roadside_vl.png"/>
+  <text x="864" y="148" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#15803d">Roadside Unit (RSU)</text>
+  <text x="864" y="180" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="864" dy="0">Infrastructure V2I</tspan><tspan x="864" dy="24">MAPEM / SPATEM / DENM</tspan></text>
+  <rect x="16" y="254" width="358" height="142" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="29.5" y="282.0" width="74.9" height="86.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/gateway_vl.png"/>
+  <text x="114" y="306" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#b45309">Central / Zonal Gateway</text>
+  <text x="114" y="338" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="114" dy="0">Cross-bus router</tspan><tspan x="114" dy="24">(CAN ↔ FlexRay ↔ Eth)</tspan></text>
+  <rect x="391" y="254" width="358" height="142" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="403.0" y="297.9" width="78.0" height="54.2" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="489" y="306" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">Automotive ECU</text>
+  <text x="489" y="338" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="489" dy="0">Microcontroller node</tspan><tspan x="489" dy="24">(CAN / FlexRay / LIN)</tspan></text>
+  <rect x="766" y="254" width="358" height="142" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="778.0" y="299.0" width="78.0" height="52.0" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/controller_vl.png"/>
+  <text x="864" y="306" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#6d28d9">Master / Coordinator</text>
+  <text x="864" y="338" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="864" dy="0">LIN Master, PLCA Node 0</tspan><tspan x="864" dy="24">or FlexRay Coldstart</tspan></text>
+  <rect x="16" y="412" width="358" height="142" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="28.0" y="449.4" width="78.0" height="67.2" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/server_vl.png"/>
+  <text x="114" y="464" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#1d4ed8">Central HPC / Server</text>
+  <text x="114" y="496" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="114" dy="0">SOME/IP service provider</tspan><tspan x="114" dy="24">or ADAS compute node</tspan></text>
+  <rect x="391" y="412" width="358" height="142" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="403.0" y="449.1" width="78.0" height="67.9" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/client_vl.png"/>
+  <text x="489" y="464" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#15803d">Diagnostic / Client</text>
+  <text x="489" y="496" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="489" dy="0">OBD-II UDS tester or</tspan><tspan x="489" dy="24">SOME/IP RPC client</tspan></text>
+  <rect x="766" y="412" width="358" height="142" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="778.0" y="444.4" width="78.0" height="77.3" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/monitor_vl.png"/>
+  <text x="864" y="464" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#334155">Bus Sniffer / Monitor</text>
+  <text x="864" y="496" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="864" dy="0">Promiscuous observer</tspan><tspan x="864" dy="24">&amp; SocketCAN PCAP</tspan></text>
+  <rect x="16" y="570" width="358" height="142" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="28.0" y="601.2" width="78.0" height="79.5" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/door_vl.png"/>
+  <text x="114" y="622" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f766e">Body Door Actuator</text>
+  <text x="114" y="654" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="114" dy="0">LIN slave module</tspan><tspan x="114" dy="24">(locks / window lift)</tspan></text>
+  <rect x="391" y="570" width="358" height="142" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="403.0" y="615.7" width="78.0" height="50.6" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/mirror_vl.png"/>
+  <text x="489" y="622" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f766e">Side Mirror Module</text>
+  <text x="489" y="654" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="489" dy="0">LIN slave module</tspan><tspan x="489" dy="24">(fold / blind-spot LED)</tspan></text>
+  <rect x="766" y="570" width="358" height="142" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.7" filter="url(#shadow)"/>
+  <image x="778.0" y="616.5" width="78.0" height="49.1" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/lamp_vl.png"/>
+  <text x="864" y="622" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#b45309">Smart Headlamp</text>
+  <text x="864" y="654" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="864" dy="0">LIN / 10BASE-T1S</tspan><tspan x="864" dy="24">lighting actuator</tspan></text>
+  <text x="570.0" y="742" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#475569" font-style="italic">All icons come directly from images/automotive/realistic/ and match the live OMNeT++ Qtenv canvas.</text>
+</svg>

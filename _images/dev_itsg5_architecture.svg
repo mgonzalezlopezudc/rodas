@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="938" viewBox="0 0 1140 938">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b82f6"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#14b8a6"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="938" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">ETSI ITS-G5 C++ Architecture: Module Ownership, Tags &amp; Feedback Signals</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Exact class relationships across CamService/DenmService, Btp, GeoNetworking, ItsG5Dcc, and Ieee80211MgmtOcb</text>
+
+  <!-- Left: ItsStation (OBU / RSU) -->
+  <rect x="16" y="94" width="678" height="828" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <image x="28" y="114" width="90" height="52" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <text x="128" y="128" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f172a">ItsStation (OBU / RSU) — C++ Packet &amp; Control Flow</text>
+  <text x="128" y="151" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15" fill="#475569"><tspan x="128" dy="0">src/rodas/applications/its/ · networklayer/geonetworking/</tspan><tspan x="128" dy="20">linklayer/ieee80211/itsg5/</tspan></text>
+  <rect x="30" y="186" width="650" height="146" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="46" y="214" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#15803d">Facilities Services</text>
+  <text x="46" y="238" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#166534">CamService · DenmService · MapemService · SpatemService</text>
+  <text x="46" y="264" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="46" dy="0">• ASN.1 UPER encode/decode (ItsAsn1Codec) + BtpPortReq (2001..2004)</tspan><tspan x="46" dy="26">• Subscribes to itsG5GlobalCbrChanged → stretches CAM interval</tspan><tspan x="58" dy="22">100 ms..1 s!</tspan></text>
+  <line x1="355" y1="336" x2="355" y2="362" stroke="#334155" stroke-width="2.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="30" y="366" width="650" height="98" rx="9" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="46" y="396" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f766e">Basic Transport Protocol (Btp)</text>
+  <text x="46" y="423" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="46" dy="0">• Prepends 4-byte BtpHeader (BTP-A / BTP-B) &amp; dispatches</tspan><tspan x="58" dy="22">incoming packets upward by dstPort</tspan></text>
+  <line x1="355" y1="468" x2="355" y2="494" stroke="#334155" stroke-width="2.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="30" y="498" width="650" height="174" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="46" y="528" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b45309">GeoNetworking (GeoNetworking.cc + LocationTable)</text>
+  <text x="46" y="555" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="46" dy="0">• EtherType 0x8947 · SHB (1-hop CAM) &amp; GBC (Greedy Unicast</tspan><tspan x="58" dy="22">+ Area Broadcast DENM)</tspan><tspan x="46" dy="26">• Maintains 2-hop Global CBR (max of own CBR + neighbor SHB</tspan><tspan x="58" dy="22">CBR) &amp; duplicate cache</tspan><tspan x="46" dy="26">• Emits itsG5GlobalCbrChanged upward &amp; passes CBR to ItsG5Dcc!</tspan></text>
+  <line x1="355" y1="676" x2="355" y2="702" stroke="#334155" stroke-width="2.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="30" y="706" width="650" height="200" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="46" y="734" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#1d4ed8">ItsG5Interface</text>
+  <text x="46" y="757" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#1e40af">LLC/EPD → ItsG5Dcc → Ieee80211Mac (EDCA) → ScalarRadio</text>
+  <text x="46" y="783" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="46" dy="0">• ItsG5Dcc::getOffTime() enforces ETSI EN 303 797 hyperbolic t_off</tspan><tspan x="58" dy="20">+ 30 ms/s budget</tspan><tspan x="46" dy="25">• Ieee80211MgmtOcb bypasses BSS association/auth</tspan><tspan x="58" dy="20">(0 ms join on 5.900 GHz G5-CCH)</tspan><tspan x="46" dy="25">• CbrObserver (P1: LocalBusyRatio &gt; −85 dBm | P2: 100 ms REM)</tspan><tspan x="58" dy="20">drives closed-loop DCC!</tspan></text>
+
+  <!-- Right: Control Tags, Signals & Support Classes -->
+  <rect x="708" y="94" width="416" height="828" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="720" y="108" width="392" height="38" rx="19.0" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="916.0" y="132.8" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#6d28d9">Control Tags, Signals &amp; Support Classes</text>
+  <rect x="722" y="164" width="388" height="208" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="738" y="196" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#1d4ed8">ItsPosition (Pose Bridge)</text>
+  <text x="738" y="226" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="738" dy="0">• Reads INET IMobility or</tspan><tspan x="750" dy="22">SumoMobility</tspan><tspan x="738" dy="28">• Exposes WGS84 lat/lon,</tspan><tspan x="750" dy="22">heading &amp; speed</tspan><tspan x="738" dy="28">• Shared by CamService &amp;</tspan><tspan x="750" dy="22">GeoNetworking</tspan></text>
+  <rect x="722" y="390" width="388" height="260" rx="9" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="738" y="422" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0f766e">Key Packet Tags (.msg)</text>
+  <text x="738" y="452" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="738" dy="0">• BtpPortReq / BtpPortInd</tspan><tspan x="750" dy="22">(ports 2001–4)</tspan><tspan x="738" dy="28">• GeoNetworkingReq / Ind</tspan><tspan x="750" dy="22">(SHB vs. GBC)</tspan><tspan x="738" dy="28">• UserPriorityReq →</tspan><tspan x="750" dy="22">EDCA AC_VO / AC_BE</tspan><tspan x="738" dy="28">• MacAddressReq</tspan><tspan x="750" dy="22">(broadcast ff:ff:..:ff)</tspan></text>
+  <rect x="722" y="668" width="388" height="238" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="738" y="700" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#b91c1c">Profile 1 vs. Profile 2 (802.11bd)</text>
+  <image x="1024" y="788" width="72" height="102" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/roadside_vl.png"/>
+  <text x="738" y="730" text-anchor="start" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="738" dy="0">• P1: 802.11p (6 Mbps) + LLC/SNAP</tspan><tspan x="738" dy="28">• P2: 802.11bd NGV + EPD +</tspan><tspan x="750" dy="22">midambles</tspan><tspan x="738" dy="28">• Configurable via</tspan><tspan x="750" dy="22">radio/mac profile</tspan><tspan x="750" dy="22">param</tspan></text>
+</svg>

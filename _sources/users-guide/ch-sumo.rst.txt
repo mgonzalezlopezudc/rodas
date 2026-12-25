@@ -119,7 +119,7 @@ automatically updates dynamic 3D vehicle body and cabin cuboids at every SUMO
 step so INET's wireless obstacle-loss models account for moving traffic
 shadowing alongside static buildings.
 
-.. figure:: figures/sumo_coords_and_carfollowing.png
+.. figure:: figures/sumo_coords_and_carfollowing.svg
    :align: center
    :width: 100%
 
@@ -133,7 +133,7 @@ shadowing alongside static buildings.
 RODAS's SUMO Co-Simulation Architecture
 ---------------------------------------
 
-.. figure:: figures/sumo_architecture.png
+.. figure:: figures/sumo_architecture.svg
    :align: center
    :width: 100%
 

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="994" viewBox="0 0 1140 994">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <clipPath id="plot-clip"><rect x="119" y="97" width="1004" height="548" rx="11"/></clipPath>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1140" height="994" fill="#ffffff"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1140" height="80" fill="#182436"/>
+  <text x="20" y="36" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff">Automotive &amp; Vehicular Protocol Landscape in RODAS</text>
+  <text x="20" y="64" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#cbd5e1">Choosing the right communication technology by data rate, real-time determinism, wiring cost, and domain</text>
+
+  <!-- Main Log-Rate vs Determinism Plot Container -->
+  <rect x="118" y="96" width="1006" height="550" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+
+  <!-- Three Shaded Determinism Zones -->
+  <g clip-path="url(#plot-clip)">
+    <rect x="119" y="97" width="278" height="548" fill="#faf5ff"/>
+    <rect x="397" y="97" width="358" height="548" fill="#fffbeb"/>
+    <rect x="755" y="97" width="368" height="548" fill="#f0fdf4"/>
+    <line x1="397" y1="97" x2="397" y2="645" stroke="#ffffff" stroke-width="3.5"/>
+    <line x1="755" y1="97" x2="755" y2="645" stroke="#ffffff" stroke-width="3.5"/>
+  </g>
+
+  <!-- Zone Headings -->
+  <text x="258" y="124" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#7c3aed"><tspan x="258" dy="0">Event-Driven</tspan><tspan x="258" dy="22">&amp; Wireless</tspan></text>
+  <text x="576" y="124" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#b45309"><tspan x="576" dy="0">Priority-Arbitrated /</tspan><tspan x="576" dy="22">Bounded Contention</tspan></text>
+  <text x="939" y="124" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#15803d"><tspan x="939" dy="0">Strictly Time-Triggered /</tspan><tspan x="939" dy="22">Scheduled Determinism</tspan></text>
+
+  <!-- Log Data-Rate Grid Lines & Y-Axis Ticks (82px per decade) -->
+  <g stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 5">
+    <line x1="119" y1="186" x2="1123" y2="186"/>
+    <line x1="119" y1="268" x2="1123" y2="268"/>
+    <line x1="119" y1="350" x2="1123" y2="350"/>
+    <line x1="119" y1="432" x2="1123" y2="432"/>
+    <line x1="119" y1="514" x2="1123" y2="514"/>
+    <line x1="119" y1="596" x2="1123" y2="596"/>
+  </g>
+  <g font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155" text-anchor="end">
+    <text x="108" y="191">1 Gbps</text>
+    <text x="108" y="273">100 Mbps</text>
+    <text x="108" y="355">10 Mbps</text>
+    <text x="108" y="437">1 Mbps</text>
+    <text x="108" y="519">100 kbps</text>
+    <text x="108" y="601">10 kbps</text>
+  </g>
+
+  <!-- Y-Axis & X-Axis Titles -->
+  <text x="24" y="378" text-anchor="middle" transform="rotate(-90 24 378)" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Nominal Data Rate (log scale) →</text>
+  <text x="621" y="676" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Timing Determinism &amp; Predictability →</text>
+
+  <!-- Protocol Card: Ethernet + TSN (100M–10G, Zone 3) -->
+  <rect x="774" y="164" width="330" height="74" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <image x="786" y="177" width="54" height="47" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/server_vl.png"/>
+  <text x="850" y="195" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Ethernet + TSN</text>
+  <text x="850" y="221" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">100M–10G · 802.1Qbv / gPTP</text>
+
+  <!-- Protocol Card: ETSI ITS-G5 (6–27 Mbps, Zone 1) -->
+  <rect x="129" y="307" width="258" height="86" rx="11" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <image x="140" y="330" width="68" height="39" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/vehicle_vl.png"/>
+  <text x="218" y="334" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#0f172a">ETSI ITS-G5</text>
+  <text x="218" y="358" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155"><tspan x="218" dy="0">6–27 Mbps</tspan><tspan x="218" dy="21">5.9 GHz V2X OCB</tspan></text>
+
+  <!-- Protocol Card: CAN XL (10–20 Mbps, Zone 2) -->
+  <rect x="403" y="272" width="346" height="72" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+  <image x="413" y="282" width="44" height="51" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/gateway_vl.png"/>
+  <text x="465" y="302" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">CAN XL</text>
+  <text x="465" y="328" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">10–20 Mbps · 2048 B · fixed stuff</text>
+
+  <!-- Protocol Card: CAN FD (2–8 Mbps, Zone 2) -->
+  <rect x="418" y="356" width="316" height="72" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2" filter="url(#shadow)"/>
+  <image x="430" y="372" width="56" height="39" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="496" y="386" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">CAN FD</text>
+  <text x="496" y="412" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">2–8 Mbps · 64 B · BRS</text>
+
+  <!-- Protocol Card: Classical CAN (<= 1 Mbps, Zone 2) -->
+  <rect x="412" y="440" width="328" height="72" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <image x="424" y="456" width="56" height="39" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="490" y="470" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Classical CAN</text>
+  <text x="490" y="496" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">≤ 1 Mbps · 8 B · CSMA/CR</text>
+
+  <!-- Protocol Card: FlexRay v3.0.1 (10 Mbps, Zone 3 upper-right) -->
+  <rect x="768" y="280" width="348" height="72" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <image x="779" y="296" width="56" height="39" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/ecu_vl.png"/>
+  <text x="843" y="310" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">FlexRay v3.0.1</text>
+  <text x="843" y="336" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">10 Mbps · dual-ch TDMA/FTDMA</text>
+
+  <!-- Protocol Card: 10BASE-T1S (10 Mbps PLCA, Zone 3 lower-left) -->
+  <rect x="762" y="366" width="348" height="72" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+  <image x="773" y="383" width="56" height="37" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/controller_vl.png"/>
+  <text x="837" y="396" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">10BASE-T1S</text>
+  <text x="837" y="422" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">10 Mbps · 1-pair PLCA multidrop</text>
+
+  <!-- Protocol Card: LIN 2.2A (19.2 kbps, Zone 3) -->
+  <rect x="768" y="544" width="344" height="74" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+  <image x="781" y="556" width="49" height="50" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/door_vl.png"/>
+  <text x="840" y="575" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">LIN 2.2A</text>
+  <text x="840" y="601" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" fill="#334155">19.2 kbps · 1-wire master-slave</text>
+
+  <!-- Bottom Panel: Higher Layers & Co-Simulation (2x2 Grid) -->
+  <rect x="16" y="694" width="1108" height="260" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="36" y="726" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Higher Layers &amp; Co-Simulation</text>
+  <line x1="34" y1="738" x2="1106" y2="738" stroke="#cbd5e1" stroke-width="1.3"/>
+
+  <!-- HL Card 1: ISO-TP & UDS / J1939 -->
+  <rect x="34" y="750" width="526" height="90" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="50" y="768" width="62" height="54" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/client_vl.png"/>
+  <text x="128" y="781" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">ISO-TP &amp; UDS / J1939</text>
+  <text x="128" y="805" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="128" dy="0">64 KB diagnostics over CAN/FD/XL</tspan><tspan x="128" dy="22">(ISO 15765-2 segmentation)</tspan></text>
+
+  <!-- HL Card 2: SOME/IP & SOME/IP-SD -->
+  <rect x="580" y="750" width="526" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="596" y="768" width="62" height="53" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/server_vl.png"/>
+  <text x="674" y="781" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">SOME/IP &amp; SOME/IP-SD</text>
+  <text x="674" y="805" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="674" dy="0">Service-oriented RPC &amp; discovery</tspan><tspan x="674" dy="22">over Automotive Ethernet / UDP</tspan></text>
+
+  <!-- HL Card 3: Gateways & ECU RTOS -->
+  <rect x="34" y="852" width="526" height="90" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="54" y="866" width="54" height="62" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/gateway_vl.png"/>
+  <text x="128" y="883" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Gateways &amp; ECU RTOS</text>
+  <text x="128" y="907" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="128" dy="0">Cross-bus translation, fixed-priority</tspan><tspan x="128" dy="22">CPU preemption, DBC/LDF/FIBEX</tspan></text>
+
+  <!-- HL Card 4: Eclipse SUMO Traffic -->
+  <rect x="580" y="852" width="526" height="90" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8" filter="url(#shadow)"/>
+  <image x="605" y="865" width="45" height="64" preserveAspectRatio="xMidYMid meet" href="../../../../images/automotive/realistic/roadside_vl.png"/>
+  <text x="674" y="883" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Eclipse SUMO Traffic</text>
+  <text x="674" y="907" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16" fill="#334155"><tspan x="674" dy="0">Closed-loop microscopic mobility,</tspan><tspan x="674" dy="22">signals, pedestrians &amp; 3D shadowing</tspan></text>
+
+  <!-- Footer Note -->
+  <text x="570" y="980" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15.5" font-style="italic" fill="#475569">All protocols shown are implemented as native RODAS or INET modules with Qtenv visualization and deterministic test suites.</text>
+</svg>

@@ -527,10 +527,10 @@
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="ch-automotive-extensions.html">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ch-automotive-extensions.html#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
@@ -648,9 +648,9 @@ step that triggered them.</p></li>
 </section>
 <section id="class-hierarchy-and-session-ownership">
 <span id="dg-sec-sumo-classes"></span><h2>Class Hierarchy and Session Ownership<a class="headerlink" href="#class-hierarchy-and-session-ownership" title="Link to this heading">¶</a></h2>
-<p>The SUMO integration lives under <code class="docutils literal notranslate"><span class="pre">src/inet/mobility/sumo/</span></code>,
-<code class="docutils literal notranslate"><span class="pre">src/inet/node/sumo/</span></code>, <code class="docutils literal notranslate"><span class="pre">src/inet/environment/sumo/</span></code>,
-<code class="docutils literal notranslate"><span class="pre">src/inet/applications/sumo/</span></code>, and <code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/{base,canvas,osg}/sumo/</span></code>.</p>
+<p>The SUMO integration lives under <code class="docutils literal notranslate"><span class="pre">src/rodas/mobility/sumo/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/rodas/node/sumo/</span></code>, <code class="docutils literal notranslate"><span class="pre">src/rodas/environment/sumo/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/sumo/</span></code>, and <code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/{base,canvas,osg}/sumo/</span></code>.</p>
 <figure class="align-center" id="id1">
 <a class="reference internal image-reference" href="../_images/dev_sumo_classes.png"><img alt="../_images/dev_sumo_classes.png" src="../_images/dev_sumo_classes.png" style="width: 100%;" />
 </a>
@@ -688,7 +688,7 @@ multiples of SUMO’s native millisecond <code class="docutils literal notransla
 priority <code class="docutils literal notranslate"><span class="pre">-1</span></code> so every traffic update completes before priority-<code class="docutils literal notranslate"><span class="pre">0</span></code>
 network events at the same timestamp:</p>
 <figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/dev_sumo_step_sequence.png"><img alt="../_images/dev_sumo_step_sequence.png" src="../_images/dev_sumo_step_sequence.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/dev_sumo_step_sequence.svg"><img alt="../_images/dev_sumo_step_sequence.svg" src="../_images/dev_sumo_step_sequence.svg" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Seven-stage atomic execution pipeline of one SUMO traffic step in

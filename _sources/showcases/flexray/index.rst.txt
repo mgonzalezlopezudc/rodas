@@ -19,13 +19,13 @@ topology, oscillator drift, and bus traffic.
 Running the showcases
 ---------------------
 
-Use an INET build with ``FlexRayShowcases`` enabled. It depends on
+Build RODAS with ``FlexRayShowcases`` enabled. It depends on
 ``FlexRayExamples``, which supplies the three-ECU cluster, host application,
 and XML schedules. The showcases configure the shared cluster through
 :download:`cluster.inc <cluster.inc>` and their own INI files.
 
 Run the commands on each page from the indicated showcase directory after
-setting up the OMNeT++ and INET environments. To inspect the controllers in
+setting up the OMNeT++, INET and RODAS environments. To inspect the controllers in
 Qtenv, replace ``-u Cmdenv`` with ``-u Qtenv``. Every reported result is from
 run 0, seed 0, with 1 fs simulation time resolution. The debug and release
 libraries produced identical selected vector timestamps and values.
@@ -40,7 +40,7 @@ module rectangle of ``FlexRayShowcase`` from the canvas before advancing
 the simulation. The blue paths are channel A and the green paths are B.
 
 To regenerate the four performance plots after running the named configurations,
-run the following from the INET root. The script reads the vector files with
+run the following from the RODAS root. The script reads the vector files with
 OMNeT++'s Python result-analysis API and uses Matplotlib to render the figures.
 
 .. code-block:: sh

@@ -26,8 +26,8 @@ to the INET core kernel**.
 
 .. _dg:sec:autoext:lin:
 
-LIN Sub-Bus Architecture (``src/inet/linklayer/lin/``)
-------------------------------------------------------
+LIN Sub-Bus Architecture (``src/rodas/linklayer/lin/``)
+-------------------------------------------------------
 
 Unlike CAN (which simulates distributed wired-AND arbitration across peers), a
 LIN cluster is strictly single-master. RODAS reflects that ownership cleanly in
@@ -62,8 +62,8 @@ three classes:
 
 .. _dg:sec:autoext:someip:
 
-SOME/IP Middleware Architecture (``src/inet/applications/someip/``)
--------------------------------------------------------------------
+SOME/IP Middleware Architecture (``src/rodas/applications/someip/``)
+--------------------------------------------------------------------
 
 :cpp:`SomeIpApp` derives from :cpp:`ApplicationBase` (supporting full
 :cpp:`OperationalBase` start/stop/crash lifecycle) and owns two independent
@@ -88,7 +88,7 @@ cleanly cancels all timers, closes both sockets, and emits
 Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters
 ------------------------------------------------------------------
 
-Located under ``src/inet/applications/automotive/``, these modules connect
+Located under ``src/rodas/applications/automotive/``, these modules connect
 external V2X events to multi-bus in-vehicle platforms:
 
 - :cpp:`CanGateway` (``gateway/CanGateway.{h,cc}``): Subclasses
@@ -123,8 +123,8 @@ external V2X events to multi-bus in-vehicle platforms:
 
 .. _dg:sec:autoext:visualizers:
 
-Automotive Canvas Visualizers (``src/inet/visualizer/canvas/automotive/``)
---------------------------------------------------------------------------
+Automotive Canvas Visualizers (``src/rodas/visualizer/canvas/automotive/``)
+---------------------------------------------------------------------------
 
 All three automotive canvas visualizers extend :cpp:`VisualizerBase` and obey
 RODAS's strict **passive observer** rule — enabling or disabling a visualizer

@@ -44,9 +44,9 @@ engineering risks that RODAS's C++ layer prevents by construction:
 Class Hierarchy and Session Ownership
 -------------------------------------
 
-The SUMO integration lives under ``src/inet/mobility/sumo/``,
-``src/inet/node/sumo/``, ``src/inet/environment/sumo/``,
-``src/inet/applications/sumo/``, and ``src/inet/visualizer/{base,canvas,osg}/sumo/``.
+The SUMO integration lives under ``src/rodas/mobility/sumo/``,
+``src/rodas/node/sumo/``, ``src/rodas/environment/sumo/``,
+``src/rodas/applications/sumo/``, and ``src/rodas/visualizer/{base,canvas,osg}/sumo/``.
 
 .. figure:: figures/dev_sumo_classes.png
    :align: center
@@ -85,7 +85,7 @@ multiples of SUMO's native millisecond ``stepLength`` with scheduling
 priority ``-1`` so every traffic update completes before priority-``0``
 network events at the same timestamp:
 
-.. figure:: figures/dev_sumo_step_sequence.png
+.. figure:: figures/dev_sumo_step_sequence.svg
    :align: center
    :width: 100%
 

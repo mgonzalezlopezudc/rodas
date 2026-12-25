@@ -15,8 +15,7 @@ and real-time freshness:
    exhausts the retry limit. A pending frame that loses arbitration still
    participates in the next arbitration.
 
-| INET version: ``4.7``
-| Source files location: `inet/showcases/can/rtroneshot <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__
+| Source files location: `rodas/showcases/can/rtroneshot <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__
 
 The Model
 ---------

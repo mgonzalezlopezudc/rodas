@@ -527,10 +527,10 @@
 <p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><input aria-label="Toggle navigation of LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers" checked="" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
@@ -633,8 +633,8 @@ Canvas Visualizer, and Python database-importer subsystems.</span><a class="head
 <p>All four subsystems integrate cleanly through INET’s standard protocol, signal,
 socket, lifecycle, and visualizer extension points with <strong>zero modifications
 to the INET core kernel</strong>.</p>
-<section id="lin-sub-bus-architecture-src-inet-linklayer-lin">
-<span id="dg-sec-autoext-lin"></span><h2>LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)<a class="headerlink" href="#lin-sub-bus-architecture-src-inet-linklayer-lin" title="Link to this heading">¶</a></h2>
+<section id="lin-sub-bus-architecture-src-rodas-linklayer-lin">
+<span id="dg-sec-autoext-lin"></span><h2>LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)<a class="headerlink" href="#lin-sub-bus-architecture-src-rodas-linklayer-lin" title="Link to this heading">¶</a></h2>
 <p>Unlike CAN (which simulates distributed wired-AND arbitration across peers), a
 LIN cluster is strictly single-master. RODAS reflects that ownership cleanly in
 three classes:</p>
@@ -667,8 +667,8 @@ enhanced inverted-sum checksums, and schedule-table switching / collision
 resolution state.</p></li>
 </ul>
 </section>
-<section id="some-ip-middleware-architecture-src-inet-applications-someip">
-<span id="dg-sec-autoext-someip"></span><h2>SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)<a class="headerlink" href="#some-ip-middleware-architecture-src-inet-applications-someip" title="Link to this heading">¶</a></h2>
+<section id="some-ip-middleware-architecture-src-rodas-applications-someip">
+<span id="dg-sec-autoext-someip"></span><h2>SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)<a class="headerlink" href="#some-ip-middleware-architecture-src-rodas-applications-someip" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SomeIpApp</span></code> derives from <code class="docutils literal notranslate"><span class="pre">ApplicationBase</span></code> (supporting full
 <code class="docutils literal notranslate"><span class="pre">OperationalBase</span></code> start/stop/crash lifecycle) and owns two independent
 <code class="docutils literal notranslate"><span class="pre">UdpSocket</span></code> instances:</p>
@@ -689,7 +689,7 @@ cleanly cancels all timers, closes both sockets, and emits
 </section>
 <section id="gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">
 <span id="dg-sec-autoext-gateway-ecu"></span><h2>Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters<a class="headerlink" href="#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters" title="Link to this heading">¶</a></h2>
-<p>Located under <code class="docutils literal notranslate"><span class="pre">src/inet/applications/automotive/</span></code>, these modules connect
+<p>Located under <code class="docutils literal notranslate"><span class="pre">src/rodas/applications/automotive/</span></code>, these modules connect
 external V2X events to multi-bus in-vehicle platforms:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">CanGateway</span></code> (<code class="docutils literal notranslate"><span class="pre">gateway/CanGateway.{h,cc}</span></code>): Subclasses
@@ -723,8 +723,8 @@ snapshot makes the control loop resilient to FlexRay buffer overwrites and
 transient bus losses.</p></li>
 </ul>
 </section>
-<section id="automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">
-<span id="dg-sec-autoext-visualizers"></span><h2>Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)<a class="headerlink" href="#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive" title="Link to this heading">¶</a></h2>
+<section id="automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">
+<span id="dg-sec-autoext-visualizers"></span><h2>Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)<a class="headerlink" href="#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive" title="Link to this heading">¶</a></h2>
 <p>All three automotive canvas visualizers extend <code class="docutils literal notranslate"><span class="pre">VisualizerBase</span></code> and obey
 RODAS’s strict <strong>passive observer</strong> rule — enabling or disabling a visualizer
 never alters simulation events, RNG streams, or timings:</p>
@@ -827,10 +827,10 @@ subset of features can be enabled or disabled independently via
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</a><ul>
-<li><a class="reference internal" href="#lin-sub-bus-architecture-src-inet-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/linklayer/lin/</span></code>)</a></li>
-<li><a class="reference internal" href="#some-ip-middleware-architecture-src-inet-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/inet/applications/someip/</span></code>)</a></li>
+<li><a class="reference internal" href="#lin-sub-bus-architecture-src-rodas-linklayer-lin">LIN Sub-Bus Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/linklayer/lin/</span></code>)</a></li>
+<li><a class="reference internal" href="#some-ip-middleware-architecture-src-rodas-applications-someip">SOME/IP Middleware Architecture (<code class="docutils literal notranslate"><span class="pre">src/rodas/applications/someip/</span></code>)</a></li>
 <li><a class="reference internal" href="#gateways-real-time-ecu-scheduling-and-connected-vehicle-adapters">Gateways, Real-Time ECU Scheduling, and Connected Vehicle Adapters</a></li>
-<li><a class="reference internal" href="#automotive-canvas-visualizers-src-inet-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/inet/visualizer/canvas/automotive/</span></code>)</a></li>
+<li><a class="reference internal" href="#automotive-canvas-visualizers-src-rodas-visualizer-canvas-automotive">Automotive Canvas Visualizers (<code class="docutils literal notranslate"><span class="pre">src/rodas/visualizer/canvas/automotive/</span></code>)</a></li>
 <li><a class="reference internal" href="#python-signal-and-schedule-tooling-python-rodas-automotive">Python Signal and Schedule Tooling (<code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code>)</a></li>
 </ul>
 </li>
