@@ -66,3 +66,9 @@ Local Google perftools sampling used 10 ms of CPU time per sample, the `c04c60f`
 | SumoItsG5Intersection | 436 | SUMO host creation 17.0% |
 
 The [paired follow-up](model-performance.md#can-sampling-and-flexray-dynamic-slots) measures the effects of reusing clock readings and tracking CAN bit boundaries. The event-chain case took 27.63 s on the warm debug run. Its clock stack accounts for much of the cost even though the fixture is named for the visualizer. The GeoNetworking profiles do not isolate a comparably dominant protocol routine.
+
+## CAN wire-bit copy changes
+
+The array layout and method declarations stay in [CanSignal.msg](../src/rodas/physicallayer/wired/can/CanSignal.msg). The two range copies now live in [CanSignal.cc](../src/rodas/physicallayer/wired/can/CanSignal.cc). Edit that file for changes to how the bits are copied. The generated signal header is still a dependency of 30 CAN probes. Changing the array or method signatures can still require rebuilding them.
+
+The local check started from `bf48325` in extended debug mode with three workers. After warming the compiler cache, all 38 CAN probes hit. Moving the definitions out of the generated header caused 30 misses once. Changing the empty-array check in the implementation from `size == 0` to `!size` and rebuilding RODAS then gave 38 hits and zero misses. The shared tester also hit in all three measured batches. All 38 fixtures passed with 49 verified runs and zero skips per batch. The temporary edit was reverted. The counts measure cache invalidation for an implementation edit. Changes to a signal field have different dependencies.

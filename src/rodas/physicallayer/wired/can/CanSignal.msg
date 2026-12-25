@@ -10,7 +10,6 @@ import rodas.linklayer.can.common.CanFrameHeader;
 import rodas.linklayer.can.common.CanTag;
 
 cplusplus {{
-#include <algorithm>
 #include <vector>
 }}
 
@@ -101,19 +100,9 @@ packet CanSignal
     simtime_t txBitErrorOffset = -1; // local data-phase bit-error offset from SOF due to transceiver loop delay (-1 if none)
 }
 
-// Keep the generated array for inspection and individual bit edits. Copy
-// whole frames without a virtual accessor call for every bit.
+// Keep the generated array for inspection and individual bit edits.
 cplusplus(CanSignal) {{
   public:
-    void assignWireBits(const std::vector<uint8_t>& bits) {
-        setWireBitsArraySize(bits.size());
-        if (!bits.empty())
-            std::copy(bits.begin(), bits.end(), wireBits);
-    }
-
-    std::vector<uint8_t> copyWireBits() const {
-        if (getWireBitsArraySize() == 0)
-            return {};
-        return std::vector<uint8_t>(wireBits, wireBits + getWireBitsArraySize());
-    }
+    void assignWireBits(const std::vector<uint8_t>& bits);
+    std::vector<uint8_t> copyWireBits() const;
 }}
