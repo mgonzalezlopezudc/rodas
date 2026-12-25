@@ -1,7 +1,8 @@
 """Measure checked commands and compare successful CI runs on matching workloads."""
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
+from math import ceil
 import os
 from pathlib import Path
 import resource
@@ -52,6 +53,10 @@ def same_phase(current, previous, phase):
     return current[phase].get("inputs") == previous[phase].get("inputs")
 
 
+def fixture_family(path):
+    return path.removeprefix("tests/").removeprefix("protocol/").split("/")[0]
+
+
 def probe_groups(lines):
     """Each worker writes one build marker after its own ccache records."""
     groups = {}
@@ -61,7 +66,7 @@ def probe_groups(lines):
             counts[line] += 1
             continue
         _, path, start, end = line.split("\t")
-        family = path.removeprefix("protocol/").split("/")[0]
+        family = fixture_family(path)
         group = groups.setdefault(family, dict(builds=0, seconds=0, hits=0, misses=0))
         group["builds"] += 1
         group["seconds"] += float(end) - float(start)
@@ -69,6 +74,21 @@ def probe_groups(lines):
         group["misses"] += counts["cache_miss"]
         counts.clear()
     return groups
+
+
+def percentiles(seconds):
+    ordered = sorted(seconds)
+    # Nearest rank, including the maximum for fewer than ten observations.
+    return dict(count=len(ordered), median=median(ordered), p90=ordered[ceil(0.9 * len(ordered)) - 1])
+
+
+def fixture_groups(path):
+    groups = defaultdict(list)
+    with path.open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            groups[fixture_family(row["fixture"])].append(row["elapsed_s"])
+    return {family: dict(seconds=sum(times), **percentiles(times)) for family, times in groups.items()}
 
 
 def simulation(folder):
@@ -85,6 +105,9 @@ def simulation(folder):
         counts = Counter(lines)
         hits = counts["direct_cache_hit"] + counts["preprocessed_cache_hit"]
         result["native"]["compiler"] = dict(hits=hits, calls=hits + counts["cache_miss"])
+    durations = folder / "durations.jsonl"
+    if durations.exists():
+        result["native"]["fixture_groups"] = fixture_groups(durations)
     result["framework"] = (folder / "framework.txt").read_text().strip()
     result["workload"] = (folder / "workload.txt").read_text().strip()
     result["cpu"] = (folder / "cpu.txt").read_text().strip()
@@ -146,12 +169,20 @@ def native_trend(mode, run, history):
 
     if not warm_native(run["native"]):
         return
-    times = [run["native"]["elapsed_seconds"]]
+    samples = [run["native"]]
     for item in history:
         old = item[mode]
         if (old.get("cpu") == cpu and old["workload"] == run["workload"]
                 and same_phase(run, old, "native") and warm_native(old["native"])):
-            times.append(old["native"]["elapsed_seconds"])
+            samples.append(old["native"])
+    times = [sample["elapsed_seconds"] for sample in samples]
+    if len(times) >= 3:
+        summary = percentiles(times)
+        hits = sum(sample["compiler"]["hits"] for sample in samples)
+        calls = sum(sample["compiler"]["calls"] for sample in samples)
+        print(f"\n{mode.capitalize()} on {cpu} across {len(times)} matching warm commits had "
+              f"a native median of {summary['median']:.2f} s and P90 of {summary['p90']:.2f} s "
+              f"with {hits}/{calls} compiler hits ({100 * hits / calls:.1f}%).")
     if len(times) < 6:
         print(f"\n{mode.capitalize()} native trend needs six matching warm commits on this CPU model "
               f"({len(times)} available).")
@@ -165,6 +196,14 @@ def native_trend(mode, run, history):
 
 def native_diagnostics(mode, run, old):
     sample = run["native"]
+    fixtures = sample.get("fixture_groups")
+    if fixtures:
+        print(f"\n#### {mode.capitalize()} native fixtures")
+        print("\n| Family | Fixtures | Median s | P90 s | Worker seconds |")
+        print("|---|---:|---:|---:|---:|")
+        for family, group in sorted(fixtures.items(), key=lambda item: -item[1]["seconds"]):
+            print(f"| {family} | {group['count']} | {group['median']:.2f} | {group['p90']:.2f} | {group['seconds']:.2f} |")
+        print("\nWorker seconds include probe builds and simulation. Parallel fixtures overlap.")
     groups = sample.get("probe_groups")
     if groups:
         print(f"\n#### {mode.capitalize()} probe builds")

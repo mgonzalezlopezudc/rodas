@@ -41,6 +41,10 @@ Stock and extended runs keep separate baselines. A dash means no comparable valu
 
 The artifact keeps up to 12 earlier distinct commits, newest first. Reruns replace the sample for that commit. The summary flags a sustained slowdown when the last two matching commits each take at least 20% longer than the median of at least three earlier matching commits. This threshold is a review aid. Check the compiler hit rates and rerun before attributing a change to the code.
 
+Extended summaries group complete fixture times by directory, using the protocol name under `tests/protocol`. Compare worker seconds to find where the suite spends time. Four workers can each spend one second in a single second of wall time. The table shows the median and 90th percentile (P90) across fixtures in each family. P90 uses the nearest rank, so it equals the maximum for fewer than ten observations.
+
+With three or more matching warm commits, the summary also shows the median and P90 of native wall time and the fraction of native compiler calls served from cache across those commits. Small samples are sensitive to a single slow runner.
+
 For a gradual change, the summary also compares median native time across two groups of three distinct commits. It takes the six most recent matching samples including the current commit. Each must have the same runner CPU model, workload and native inputs, with at least 95% native compiler cache hits. A rise of 10% or more prompts a review. For example, a median of 55 seconds after 50 seconds triggers the notice. With fewer than six matches the summary reports the sample count for a warm run. Different hosts of the same model can still vary. These notices do not fail CI.
 
 ## Native fixtures
