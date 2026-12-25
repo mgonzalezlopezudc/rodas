@@ -131,3 +131,18 @@ Build extended INET, its protocol test library and RODAS as described in the [te
 The [stock run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51571416431) at `b01dc92` populated independent debug and release OMNeT++ caches. The [extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51572034357) restored both simulator builds and missed both INET library caches as intended. It restored compiler caches from the previous extended source tree. The framework build step took 37 s in debug and 20 s in release. These measurements include incremental compilation of INET with cached objects. A runner without either cache still needs a full build.
 
 Both extended jobs passed all 194 fixtures with zero skips and 264 verified runs apiece. Nine fixtures changed between the worker study and the tenth review, so a [second study](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51572948786) rotates the original two-worker setting, four workers, and four workers with the three NED packages excluded on the updated sources.
+
+## SUMO startup with fewer network definitions
+
+In a local extended debug profile of `SumoItsG5Intersection`, host creation accounted for 80 of 459 CPU samples. Of these, 69 were in building the module hierarchy, including 36 registering result recorders, and 11 were in initialization. The runner preserves host creation, recording and initialization. Wireless fixtures such as this one still load their usual networks.
+
+Twelve SUMO session, mobility and control fixtures can omit wireless and visualization definitions. The `--wired-ned` option now uses a separate package list for these named fixtures, retaining the SUMO mobility and node modules. New SUMO fixtures default to the full path. If a fixture gains a dependency, compare with the same command without `--wired-ned` and check its entry in [run-test](run-test).
+
+The local comparison ran three workers per mode, with debug and release running concurrently. Each variant had a warmup followed by three pairs with alternating order. The table gives medians of the sums across the 12 fixtures. Startup extends from simulator launch to the first simulation loop. Total worker time includes the instrumented runner, compilation and execution. Worker times overlap.
+
+| Mode | Full startup s | Reduced startup s | Full worker s | Reduced worker s |
+| --- | ---: | ---: | ---: | ---: |
+| Debug | 14.23 | 8.98 | 24.01 | 18.55 |
+| Release | 7.44 | 5.51 | 16.75 | 14.70 |
+
+Each pass completed 70 simulation runs. Per-fixture counts and captured check lines, scalar and statistic records and vector samples matched across variants. Host load varied, particularly in the last debug pair. All three pairs in each mode showed lower summed startup and total worker times.

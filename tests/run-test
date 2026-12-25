@@ -59,13 +59,26 @@ for file in "$@"; do (
     probe_flags=()
     protocol_ned=$protocol
     if [[ -n ${RODAS_WIRED_TESTER:-} ]]; then
+        exclusions=
         case ${PWD#"$root/tests/"}/$file in
             protocol/can/*|protocol/flexray/*|protocol/isotp/*|protocol/lin/*|unit/*|\
             module/FlexRay*|module/WireJunction*|module/can_*|module/uds_*|module/j1939_*)
                 protocol_ned=$RODAS_WIRED_TESTER
-                export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$RODAS_WIRED_EXCLUSIONS"
+                exclusions=$RODAS_WIRED_EXCLUSIONS
+                ;;
+            # Only these SUMO fixtures can omit the wireless and visualization packages.
+            misc/sumo/SumoEmbeddedSession.test|misc/sumo/SumoLaneAreaDetector.test|\
+            misc/sumo/SumoPedestrianObservation.test|misc/sumo/SumoRouteControl.test|\
+            misc/sumo/SumoSpeedControl.test|misc/sumo/SumoSynchronization.test|\
+            misc/sumo/SumoTraCISession.test|misc/sumo/SumoTrafficLightControl.test|\
+            misc/sumo/SumoTrafficLightOffsetTiming.test|misc/sumo/SumoTrafficLightTiming.test|\
+            misc/sumo/SumoVehicleApproach.test|misc/sumo/SumoVehicleEquipment.test)
+                exclusions=$RODAS_SUMO_EXCLUSIONS
                 ;;
         esac
+        if [[ -n $exclusions ]]; then
+            export OMNETPP_NED_PACKAGE_EXCLUSIONS="${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$OMNETPP_NED_PACKAGE_EXCLUSIONS;}$exclusions"
+        fi
     fi
     if [[ $PWD == "$root/tests/protocol/"* ]]; then
         args+=(-n "$protocol_ned" -l "$protocol/protocoltest")
