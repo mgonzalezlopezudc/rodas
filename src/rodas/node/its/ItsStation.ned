@@ -48,19 +48,25 @@ module ItsStation
         string osgModel = default(""); // Optional 3D OSG model file path for visualization.
         string osgModelColor = default(""); // Optional color tint applied to the 3D OSG model.
         @networkNode;
-        @display("i=device/car");
+        @display("bgb=720,480,#f4f7fa,#b8c5d0,1;i=device/car");
     submodules:
-        mobility: <default("StationaryMobility")> like IMobility;
-        interfaceTable: InterfaceTable;
+        mobility: <default("StationaryMobility")> like IMobility {
+            @display("p=610,65");
+        }
+        interfaceTable: InterfaceTable {
+            @display("p=610,395");
+        }
         position: ItsPosition {
             mobilityModule = "^.mobility";
             coordinateSystemModule = parent.coordinateSystemModule;
+            @display("p=450,65");
         }
         wlan: ItsG5Interface {
             interfaceTableModule = absPath("^.interfaceTable");
             radio.antenna.mobilityModule = "^.^.^.mobility";
             llc.legacyEtherType = parent.legacyGeoNetworking && this.profile == 2 ? 0x8947 : -1;
             dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? "^.^.router" : "";
+            @display("p=610,230");
         }
         router: GeoNetworking {
             positionModule = "^.position";
@@ -71,10 +77,12 @@ module ItsStation
             radioModule = parent.globalCongestionEnabled ? "^.wlan.radio" : "";
             localBusyRatioModule = parent.globalCongestionEnabled ?
                 (parent.wlan.profile == 1 ? "^.wlan.localBusyRatio" : "^.wlan.radioEnvironmentMeasurement") : "";
+            @display("p=450,230");
         }
         btp: Btp {
             localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
+            @display("p=315,230");
         }
         cam: CamService {
             stationId = parent.stationId;
@@ -82,26 +90,32 @@ module ItsStation
             positionModule = "^.position";
             radioModule = "^.wlan.radio";
             congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? "^.wlan.dcc" : "";
+            @display("p=75,175");
         }
         denm: DenmService {
             stationId = parent.stationId;
             roadsideUnit = parent.roadsideUnit;
             positionModule = "^.position";
+            @display("p=75,285");
         }
         mapem: MapemService if mapemEnabled {
             stationId = parent.stationId;
+            @display("p=75,65");
         }
         spatem: SpatemService if spatemEnabled {
             stationId = parent.stationId;
+            @display("p=75,395");
         }
         eventSource: DenmEventSource if roadsideUnit {
             denmModule = "^.denm";
+            @display("p=315,65");
         }
         pcapRecorder: PcapRecorder if captureEnabled {
             moduleNamePatterns = "wlan";
             receivingSignalNames = "";
             dumpProtocols = "ieee80211mac";
             verbose = false;
+            @display("p=450,395");
         }
     connections allowunconnected:
         cam.lowerLayerOut --> btp.upperLayerIn++;

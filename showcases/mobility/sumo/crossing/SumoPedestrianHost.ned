@@ -21,5 +21,5 @@ module SumoPedestrianHost extends AdhocHost
         ipv4.configurator.netmask = "255.255.0.0";
         ipv4.ip.limitedBroadcast = true;
         wlan[0].address = "auto";
-        @display("i=automotive/realistic/pedestrian,#287ed1,45");
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1;i=automotive/realistic/pedestrian,#287ed1,45");
 }

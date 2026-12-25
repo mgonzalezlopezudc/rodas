@@ -16,5 +16,6 @@ network WirelessBraking extends VehiclePlatform
             transmitter.signalAnalogRepresentation = "scalar";
             transmitter.centerFrequency = 5900MHz;
             transmitter.bandwidth = 10MHz;
+            @display("p=725,340");
         }
 }

@@ -14,6 +14,10 @@ network FlexRayShowcase extends FlexRayCluster
     parameters:
         bool hasScenarioManager = default(false);
     submodules:
-        busVisualizer: <default("")> like IAutomotiveBusVisualizer if typename != "";
-        scenarioManager: ScenarioManager if hasScenarioManager;
+        busVisualizer: <default("")> like IAutomotiveBusVisualizer if typename != "" {
+            @display("p=525,45;is=vs");
+        }
+        scenarioManager: ScenarioManager if hasScenarioManager {
+            @display("p=525,230;is=s");
+        }
 }

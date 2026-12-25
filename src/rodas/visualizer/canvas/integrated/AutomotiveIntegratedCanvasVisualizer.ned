@@ -9,6 +9,8 @@ import rodas.visualizer.contract.IAutomotiveEventChainVisualizer;
 
 module AutomotiveIntegratedCanvasVisualizer extends IntegratedCanvasVisualizer
 {
+    parameters:
+        @display("bgb=,,#f4f7fa,#b8c5d0,1");
     submodules:
         packetExchangeVisualizer: <default("")> like IPacketExchangeVisualizer if typename != "" {
             parameters:

@@ -29,7 +29,7 @@ network ItsG5Priority extends ItsG5Sumo
             firstStopLineX = 94.4m;
             spacing = 60m;
             roadY = 100m;
-            @display("p=70,170;is=vs");
+            @display("p=65,170;is=vs");
         }
-        lightVisualizer: SumoTrafficLightCanvasVisualizer { @display("p=751,170;is=vs"); }
+        lightVisualizer: SumoTrafficLightCanvasVisualizer { @display("p=745,245;is=vs"); }
 }

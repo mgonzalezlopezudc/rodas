@@ -33,7 +33,7 @@ import rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
 module SumoHighwayVehicle extends ItsStation
 {
     parameters:
-        @display("i=automotive/realistic/vehicle;is=vs");
+        @display("bgb=720,590,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=vs");
         string vehicleId;
         string sumoManagerModule;
         int utcOriginMilliseconds = default(3599500);
@@ -57,12 +57,14 @@ module SumoHighwayVehicle extends ItsStation
     submodules:
         hazardResponse: DenmHazardResponseApp {
             respondToHazard = parent.hazardResponseEnabled;
+            @display("p=250,395");
         }
         rampObserver: IntersectionObservationApp if observeRampSignal {
             sourceStationId = 101;
             ingressLane = 1;
             egressLane = 2;
             utcOriginMilliseconds = parent.utcOriginMilliseconds;
+            @display("p=250,505");
         }
 }
 
@@ -75,11 +77,11 @@ network ItsG5Highway
 {
     parameters:
         bool includeExchangeVisualizer = default(false); // Preserve generated station IDs in existing runs
-        @display("bgb=1160,660,#edf4f4");
+        @display("bgb=1160,765,#edf4f4");
         @figure[header](type=rectangle; pos=0,0; size=1160,59; fillColor=#17344a; lineOpacity=0);
         @figure[title](type=text; pos=22,16; text="ITS-G5   /   Motorway interchange"; font=Sans,15,bold; color=#ffffff);
         @figure[key](type=text; pos=577,22; text="Ring   Submission       Arrow   Accepted message       Lateral scale exaggerated"; font=Sans,10; color=#bce9e5);
-        @figure[supportPanel](type=rectangle; pos=15,508; size=1130,136; cornerRadius=8; fillColor=#e2ebef; lineOpacity=0);
+        @figure[supportPanel](type=rectangle; pos=15,508; size=1130,235; cornerRadius=8; fillColor=#e2ebef; lineOpacity=0);
         @figure[submodules];
         bool backgroundLoadEnabled = default(false);
         int utcOriginMilliseconds = default(3599500);
@@ -89,54 +91,56 @@ network ItsG5Highway
             sceneLongitude = 11.5820deg;
             sceneHeading = 90deg;
             sceneBank = 180deg;
-            @display("p=86,535;is=vs");
+            @display("p=115,535;is=vs");
         }
-        physicalEnvironment: SumoPhysicalEnvironment { @display("p=245,535;is=vs"); }
-        radioMedium: Ieee80211ScalarRadioMedium { @display("p=395,535;is=vs"); }
-        sumoManager: SumoScenarioManager { @display("p=530,535;is=vs"); }
+        physicalEnvironment: SumoPhysicalEnvironment { @display("p=338,535;is=vs"); }
+        radioMedium: Ieee80211ScalarRadioMedium { @display("p=535,535;is=vs"); }
+        sumoManager: SumoScenarioManager { @display("p=710,535;is=vs"); }
         nodeManager: SumoNodeManager {
-            @display("p=662,535;is=vs");
+            @display("p=880,535;is=vs");
             hostType = default("rodas.showcases.wireless.itsg5.highway.SumoHighwayVehicle");
         }
         rampRsu: ItsStation {
-            @display("i=automotive/realistic/roadside;is=s");
+            @display("p=256,159;i=automotive/realistic/roadside;is=s");
             stationId = 101;
             roadsideUnit = true;
             mapemEnabled = true;
             spatemEnabled = true;
         }
         hazardRsu: ItsStation {
-            @display("i=automotive/realistic/roadside;is=s");
+            @display("p=813,231;i=automotive/realistic/roadside;is=s");
             stationId = 102;
             roadsideUnit = true;
         }
         rampProvider: SumoIntersectionStateProvider {
-            @display("p=797,535;is=vs");
+            @display("p=1050,535;is=vs");
             mapemModule = "^.rampRsu.mapem";
             spatemModule = "^.rampRsu.spatem";
             utcOriginMilliseconds = parent.utcOriginMilliseconds;
         }
-        backgroundLoad: ItsG5LoadStation if backgroundLoadEnabled;
-        sceneVisualizer: SceneCanvasVisualizer { @display("p=935,535;is=vs"); }
+        backgroundLoad: ItsG5LoadStation if backgroundLoadEnabled {
+            @display("p=430,185");
+        }
+        sceneVisualizer: SceneCanvasVisualizer { @display("p=110,610;is=vs"); }
         exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualizer {
             displayIntersectionMessages = true;
             panelPosition = "185 410";
             fadeOutTime = default(200ms);
-            @display("p=1075,375;is=vs");
+            @display("p=1020,400;is=vs");
         }
         roadVisualizer: SumoRoadNetworkCanvasVisualizer {
             displayRoadSurfaces = default(true);
-            @display("p=1075,535;is=vs");
+            @display("p=315,610;is=vs");
         }
         trafficVisualizer: SumoTrafficCanvasVisualizer {
             vehicleIcon = default("automotive/realistic/vehicle_s");
-            @display("p=80,601;is=vs");
+            @display("p=520,610;is=vs");
         }
-        lightVisualizer: SumoTrafficLightCanvasVisualizer { @display("p=208,601;is=vs"); }
-        roadOsgVisualizer: SumoRoadNetworkOsgVisualizer { @display("p=339,601;is=vs"); }
-        trafficOsgVisualizer: SumoTrafficOsgVisualizer { @display("p=476,601;is=vs"); }
-        lightOsgVisualizer: SumoTrafficLightOsgVisualizer { @display("p=619,601;is=vs"); }
-        networkNodeVisualizer: NetworkNodeOsgVisualizer { @display("p=777,601;is=vs"); }
-        mediumOsgVisualizer: MediumOsgVisualizer { @display("p=924,601;is=vs"); }
-        obstacleLossVisualizer: TracingObstacleLossOsgVisualizer { @display("p=1071,601;is=vs"); }
+        lightVisualizer: SumoTrafficLightCanvasVisualizer { @display("p=725,610;is=vs"); }
+        roadOsgVisualizer: SumoRoadNetworkOsgVisualizer { @display("p=115,685;is=vs"); }
+        trafficOsgVisualizer: SumoTrafficOsgVisualizer { @display("p=335,685;is=vs"); }
+        lightOsgVisualizer: SumoTrafficLightOsgVisualizer { @display("p=555,685;is=vs"); }
+        networkNodeVisualizer: NetworkNodeOsgVisualizer { @display("p=990,610;is=vs"); }
+        mediumOsgVisualizer: MediumOsgVisualizer { @display("p=785,685;is=vs"); }
+        obstacleLossVisualizer: TracingObstacleLossOsgVisualizer { @display("p=1035,685;is=vs"); }
 }

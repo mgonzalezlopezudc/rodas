@@ -28,13 +28,17 @@ module BrakeCanReceiver extends NodeBase
 {
     parameters:
         *.interfaceTableModule = default(absPath(".interfaceTable"));
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1");
     gates:
         inout canBus;
         output out;
     submodules:
-        interfaceTable: InterfaceTable;
+        interfaceTable: InterfaceTable {
+            @display("p=125,240;is=s");
+        }
         can: CanInterface {
             mac.acceptanceFilter = default("0x100/0x7FF");
+            @display("p=315,320");
         }
     connections allowunconnected:
         canBus <--> can.phys;
@@ -47,22 +51,33 @@ module ZonePort extends NodeBase
     parameters:
         bool transmit;
         *.interfaceTableModule = default(absPath(".interfaceTable"));
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1");
     gates:
         input in @loose;
         output out @loose;
         inout ethernet;
     submodules:
-        interfaceTable: InterfaceTable;
+        interfaceTable: InterfaceTable {
+            @display("p=125,240;is=s");
+        }
         socket: EthernetSocketIo {
             interface = "eth";
             localAddress = parent.transmit ? "" : "FF:FF:FF:FF:FF:FF";
             remoteAddress = parent.transmit ? "FF:FF:FF:FF:FF:FF" : "";
             protocol = parent.transmit ? "" : "automotiveGatewayPayload";
             steal = !parent.transmit;
+            @display("p=260,165");
         }
-        dispatcher: MessageDispatcher;
-        encapsulation: EthernetEncapsulation { registerProtocol = true; }
-        eth: EthernetInterface;
+        dispatcher: MessageDispatcher {
+            @display("p=430,320;b=8,65");
+        }
+        encapsulation: EthernetEncapsulation {
+            registerProtocol = true;
+            @display("p=580,320");
+        }
+        eth: EthernetInterface {
+            @display("p=730,320");
+        }
     connections allowunconnected:
         in --> socket.trafficIn if transmit;
         socket.trafficOut --> out if !transmit;
@@ -79,12 +94,19 @@ module ZoneLink
 {
     parameters:
         bool failed = default(false);
+        @display("bgb=400,200,#f4f7fa,#b8c5d0,1");
     gates:
         input in;
         output out;
     submodules:
-        tx: ZonePort { transmit = true; }
-        rx: ZonePort { transmit = false; }
+        tx: ZonePort {
+            transmit = true;
+            @display("p=70,90");
+        }
+        rx: ZonePort {
+            transmit = false;
+            @display("p=330,90");
+        }
     connections:
         in --> tx.in;
         tx.ethernet <--> { datarate = 100Mbps; delay = 1us; disabled = parent.failed; } <--> rx.ethernet;
@@ -93,8 +115,12 @@ module ZoneLink
 
 module BodyClusters
 {
+    parameters:
+        @display("bgb=360,200,#f4f7fa,#b8c5d0,1");
     submodules:
-        cluster[2]: LinBodyNetwork;
+        cluster[2]: LinBodyNetwork {
+            @display("p=100,85,row,160");
+        }
 }
 
 network VehiclePlatform extends ConnectedVehicle
@@ -105,27 +131,57 @@ network VehiclePlatform extends ConnectedVehicle
         bool bodyTraffic = default(false);
         bool replicated = default(false);
         int numPaths = replicated ? 2 : 1;
+        @display("bgb=830,750,#f4f7fa,#b8c5d0,1");
     submodules:
-        bus: CanBus if !detailed;
-        source: CanNode if !detailed;
-        background: CanNode if !detailed && hasBackgroundTraffic;
-        receiver: BrakeCanReceiver if !detailed;
-        inputStage: VehicleCommandAdapter if !detailed;
-        ecu: AutomotiveEcu if !detailed;
+        bus: CanBus if !detailed {
+            @display("p=205,340;is=s");
+        }
+        source: CanNode if !detailed {
+            @display("p=75,340;is=s");
+        }
+        background: CanNode if !detailed && hasBackgroundTraffic {
+            @display("p=75,440;is=s");
+        }
+        receiver: BrakeCanReceiver if !detailed {
+            @display("p=330,340;is=s");
+        }
+        inputStage: VehicleCommandAdapter if !detailed {
+            @display("p=460,340;is=s");
+        }
+        ecu: AutomotiveEcu if !detailed {
+            @display("p=280,430;is=s");
+        }
         sink: BrakeCommandSink if !detailed {
             transport = parent.zonal ? "Ethernet" : "CAN";
             mobilityModule = "^.rear.mobility";
+            @display("p=210,430;is=s");
         }
-        uplink: ZoneLink if zonal;
-        outputStage: VehicleCommandAdapter if zonal { canInput = false; }
-        downlink[numPaths]: ZoneLink if zonal;
-        combine: PacketMultiplexer if zonal;
-        body: BodyClusters if bodyTraffic;
+        uplink: ZoneLink if zonal {
+            @display("p=565,400;is=s");
+        }
+        outputStage: VehicleCommandAdapter if zonal {
+            canInput = false;
+            @display("p=510,525;is=s");
+        }
+        downlink[numPaths]: ZoneLink if zonal {
+            @display("p=245,525,column,70;is=s");
+        }
+        combine: PacketMultiplexer if zonal {
+            @display("p=65,540;is=s");
+        }
+        body: BodyClusters if bodyTraffic {
+            @display("p=740,640;is=s");
+        }
         telemetry[2]: LinTelemetry if bodyTraffic && zonal {
             sourceModule = "^.body.cluster[" + string(index) + "].master";
+            @display("p=95,640,column,75;is=s");
         }
-        bodyLink[2]: ZoneLink if bodyTraffic && zonal;
-        bodyInputs: PacketMultiplexer if bodyTraffic && zonal;
+        bodyLink[2]: ZoneLink if bodyTraffic && zonal {
+            @display("p=280,640,column,75;is=s");
+        }
+        bodyInputs: PacketMultiplexer if bodyTraffic && zonal {
+            @display("p=495,640;is=s");
+        }
     connections allowunconnected:
         source.cang[0] <--> bus.port++ if !detailed;
         background.cang[0] <--> bus.port++ if !detailed && hasBackgroundTraffic;
@@ -161,17 +217,17 @@ network VisualizedVehiclePlatform extends VehiclePlatform
         @figure[submodules];
     submodules:
         eventChainVisualizer: <default("rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer")> like IAutomotiveEventChainVisualizer {
-            @display("p=719,524;is=vs");
+            @display("p=719,550;is=vs");
         }
         sceneVisualizer: SceneCanvasVisualizer {
             viewScale = "4.4 4.4";
             viewTranslation = "74 108";
             animationSpeed = default(0.1);
-            @display("p=719,452;is=vs");
+            @display("p=719,450;is=vs");
         }
         exchangeVisualizer: ItsPacketExchangeCanvasVisualizer {
             panelPosition = "20 612";
             displayDelays = default(true);
-            @display("p=719,380;is=vs");
+            @display("p=719,350;is=vs");
         }
 }

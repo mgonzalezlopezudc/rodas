@@ -12,6 +12,6 @@ network SumoRoadViewer
         @display("bgb=470,315,#edf2eb,#aab6ab");
     submodules:
         roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-            @display("p=35,30");
+            @display("p=85,30");
         }
 }

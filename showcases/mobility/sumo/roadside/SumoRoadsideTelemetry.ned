@@ -16,31 +16,31 @@ import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
 network SumoRoadsideTelemetry
 {
     parameters:
-        @display("bgb=510,225");
+        @display("bgb=650,300,#f4f7fa,#b8c5d0,1");
     submodules:
         configurator: Ipv4NetworkConfigurator {
-            @display("p=45,23;is=s");
+            @display("p=85,32;is=s");
         }
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=115,60;is=s");
+            @display("p=245,32;is=s");
         }
         sumoManager: SumoScenarioManager {
-            @display("p=185,23;is=s");
+            @display("p=405,32;is=s");
         }
         nodeManager: SumoNodeManager {
             hostType = default("rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost");
-            @display("p=255,60;is=s");
+            @display("p=565,32;is=s");
         }
         sceneVisualizer: SceneCanvasVisualizer {
-            @display("p=325,23;is=s");
+            @display("p=125,245;is=s");
         }
         roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-            @display("p=395,60;is=s");
+            @display("p=325,245;is=s");
         }
         dataLinkVisualizer: DataLinkCanvasVisualizer {
-            @display("p=460,23;is=s");
+            @display("p=525,245;is=s");
         }
         roadsideUnit: AdhocHost {
-            @display("i=automotive/realistic/roadside");
+            @display("p=245,150;i=automotive/realistic/roadside");
         }
 }

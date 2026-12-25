@@ -10,9 +10,9 @@ import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
 network SumoPedestrianCrossing extends SumoTrafficLights
 {
     parameters:
-        @display("bgb=405,455,#edf2eb,#aab6ab");
+        @display("bgb=560,455,#edf2eb,#aab6ab");
     submodules:
         sceneVisualizer: SceneCanvasVisualizer {
-            @display("p=335,20;is=s");
+            @display("p=475,320;is=s");
         }
 }

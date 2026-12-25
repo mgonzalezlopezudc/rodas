@@ -36,14 +36,20 @@ module FlexRayNode extends NodeBase
         clock.typename = default("OscillatorBasedClock"); // Clock module type used for FlexRay microtick and cycle timing.
         clock.oscillator.typename = default("ConstantDriftOscillator"); // Oscillator type driving the local clock.
         clock.oscillator.nominalTickLength = default(25ns); // Nominal oscillator microtick duration required by the FlexRay controller and PHY.
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1");
     gates:
         inout channelA; // Bidirectional physical wire interface for FlexRay Channel A (active when `hasChannelA` is `true`).
         inout channelB; // Bidirectional physical wire interface for FlexRay Channel B (active when `hasChannelB` is `true`).
     submodules:
-        host: <default("")> like IFlexRayHost if typename != "";
-        interfaceTable: InterfaceTable;
+        host: <default("")> like IFlexRayHost if typename != "" {
+            @display("p=280,320");
+        }
+        interfaceTable: InterfaceTable {
+            @display("p=125,240;is=s");
+        }
         dispatcher: MessageDispatcher {
             interfaceTableModule = "^.interfaceTable";
+            @display("p=430,320;b=8,65");
         }
         flexray: FlexRayInterface {
             configurationModule = parent.configurationPath;
@@ -52,6 +58,7 @@ module FlexRayNode extends NodeBase
             hasChannelA = parent.hasChannelA;
             hasChannelB = parent.hasChannelB;
             initiallyAwake = parent.initiallyAwake;
+            @display("p=580,320");
         }
     connections allowunconnected:
         host.flexrayOut --> dispatcher.in++ if exists(host);

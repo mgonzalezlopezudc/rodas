@@ -13,7 +13,7 @@ import inet.visualizer.canvas.physicallayer.PhysicalLinkCanvasVisualizer;
 network ItsG5Layers extends ItsG5Road
 {
     parameters:
-        @figure[key](text="Gold ring  Forward    Olive  PHY    Cyan  MAC");
+        @figure[key](type=text; pos=481,22; text="Gold ring  Forward    Olive  PHY    Cyan  MAC"; font=Sans,10; color=#bce9e5);
         @display("bgb=830,490,#edf4f4");
     submodules:
         forwardingVisualizer: PacketExchangeCanvasVisualizer {

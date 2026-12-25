@@ -13,17 +13,18 @@ module AutomotiveIntegratedMultiCanvasVisualizer extends IntegratedMultiCanvasVi
         int numPacketExchangeVisualizers = default(0);
         int numAutomotiveBusVisualizers = default(0);
         int numAutomotiveEventChainVisualizers = default(0);
+        @display("bgb=,,#f4f7fa,#b8c5d0,1");
     submodules:
         packetExchangeVisualizer[numPacketExchangeVisualizers]: <default("PacketExchangeCanvasVisualizer")> like IPacketExchangeVisualizer {
             parameters:
-                @display("p=750,700,row,100");
+                @display("p=1330,700,row,260");
         }
         automotiveBusVisualizer[numAutomotiveBusVisualizers]: <default("AutomotiveBusCanvasVisualizer")> like IAutomotiveBusVisualizer {
             parameters:
-                @display("p=750,800,row,100");
+                @display("p=1330,800,row,260");
         }
         automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers]: <default("AutomotiveEventChainCanvasVisualizer")> like IAutomotiveEventChainVisualizer {
             parameters:
-                @display("p=750,900,row,100");
+                @display("p=1330,900,row,260");
         }
 }

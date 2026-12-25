@@ -27,6 +27,7 @@ module FlexRayInterface extends Module
         bool hasChannelA; // Enables instantiation and wiring of the Channel A ~FlexRayPhy (`phyA`).
         bool hasChannelB; // Enables instantiation and wiring of the Channel B ~FlexRayPhy (`phyB`).
         bool initiallyAwake; // Whether attached channel bus drivers start awake (`true`) or asleep (`false`).
+        @display("bgb=400,280,#f4f7fa,#b8c5d0,1");
     gates:
         input hostIn; // Host-side input connected to `controller.hostIn`.
         output hostOut; // Host-side output connected from `controller.hostOut`.
@@ -38,14 +39,17 @@ module FlexRayInterface extends Module
             nodeName = parent.nodeName;
             clockModule = parent.clockModule;
             initiallyAwake = parent.initiallyAwake;
+            @display("p=85,130");
         }
         phyA: FlexRayPhy if hasChannelA {
             clockModule = parent.clockModule;
             initiallyAwake = parent.initiallyAwake;
+            @display("p=345,70");
         }
         phyB: FlexRayPhy if hasChannelB {
             clockModule = parent.clockModule;
             initiallyAwake = parent.initiallyAwake;
+            @display("p=345,190");
         }
     connections allowunconnected:
         hostIn --> controller.hostIn;

@@ -15,22 +15,29 @@ network EcuScheduling
 {
     parameters:
         bool packetBackground = default(false);
+        @display("bgb=620,360,#f4f7fa,#b8c5d0,1");
     submodules:
-        scenarioManager: ScenarioManager;
+        scenarioManager: ScenarioManager {
+            @display("p=120,55");
+        }
         source: ActivePacketSource {
             packetRepresentation = "bytes";
             packetLength = 8B;
             packetData = 170;
+            @display("p=120,165");
         }
         background: ActivePacketSource if packetBackground {
             packetLength = 2B;
             initialProductionOffset = 1ms;
             productionInterval = 100ms;
+            @display("p=120,275");
         }
         ecu: AutomotiveEcu {
-            @display("i=automotive/realistic/ecu");
+            @display("p=320,165;i=automotive/realistic/ecu");
         }
-        sink: PassivePacketSink;
+        sink: PassivePacketSink {
+            @display("p=520,165");
+        }
     connections:
         source.out --> ecu.in;
         background.out --> ecu.backgroundIn if packetBackground;

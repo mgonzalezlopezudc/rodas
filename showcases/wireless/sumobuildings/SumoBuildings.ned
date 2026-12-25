@@ -13,20 +13,24 @@ import inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer;
 network SumoBuildings
 {
     parameters:
-        @display("bgb=240,140");
+        @display("bgb=640,235,#f4f7fa,#b8c5d0,1");
     submodules:
         configurator: Ipv4NetworkConfigurator {
-            @display("p=25,25");
+            @display("p=335,50");
         }
         physicalEnvironment: PhysicalEnvironment {
-            @display("p=95,25");
+            @display("p=335,155");
         }
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=160,25");
+            @display("p=525,50");
         }
         environmentVisualizer: PhysicalEnvironmentCanvasVisualizer {
-            @display("p=210,25");
+            @display("p=525,155");
         }
-        sender: AdhocHost;
-        receiver: AdhocHost;
+        sender: AdhocHost {
+            @display("p=55,80");
+        }
+        receiver: AdhocHost {
+            @display("p=150,80");
+        }
 }

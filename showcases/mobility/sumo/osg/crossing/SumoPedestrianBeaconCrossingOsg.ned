@@ -12,17 +12,19 @@ import rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
 
 network SumoPedestrianBeaconCrossingOsg extends SumoPedestrianBeaconCrossing
 {
+    parameters:
+        @display("bgb=735,455,#edf2eb,#aab6ab");
     submodules:
         roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
-            @display("p=75,95;is=s");
+            @display("p=635,250;is=s");
         }
         trafficOsgVisualizer: SumoTrafficOsgVisualizer {
-            @display("p=75,135;is=s");
+            @display("p=635,320;is=s");
         }
         lightOsgVisualizer: SumoTrafficLightOsgVisualizer {
-            @display("p=330,95;is=s");
+            @display("p=635,390;is=s");
         }
         networkNodeVisualizer: NetworkNodeOsgVisualizer {
-            @display("p=330,135;is=s");
+            @display("p=475,390;is=s");
         }
 }

@@ -15,5 +15,6 @@ network AdaptiveBraking extends WirelessBraking
             mobility.initialY = 25m;
             mobility.initialZ = 0m;
             wlan.dccEnabled = false;
+            @display("p=725,440");
         }
 }

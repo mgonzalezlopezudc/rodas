@@ -21,3 +21,35 @@ come from the original INET simulations.
 
 GitHub Pages serves the root of the `gh-pages` branch. Publish the contents of
 `doc/_build/html/`, including `.nojekyll`, after checking the build.
+
+## Preview the NED layouts
+
+The NED reference shows optional components together and prints full vector
+expressions. For these diagrams, the build spaces out inherited INET components
+in a temporary copy. The IDE and Qtenv use the original INET files.
+
+Run the following from the repository root with an X display available.
+Adjust the OMNeT++ and INET paths for your installation. Open
+`doc/_build/preview/rodas/doc/neddoc/index.html` to inspect the diagrams.
+
+```bash
+source ~/omnetpp-6.5.0/setenv
+doc/_build/venv/bin/python - <<'PYTHON'
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from doc.build import stage_inet_reference
+
+with TemporaryDirectory() as work:
+    reference = Path(work) / "inet"
+    stage_inet_reference(Path.home() / "workspace/inet-4.8.0", reference)
+    subprocess.run(["opp_neddoc", "--raster-images", "--no-automatic-hyperlinks",
+                    "-r", reference, "-l", "inet=https://inet.omnetpp.org/docs/4.8/api/types",
+                    "-o", Path.cwd() / "doc/_build/preview", Path.cwd()], check=True)
+PYTHON
+```
+
+If OMNeT++ 6.5.0 reports `SWTException: Invalid thread access` while starting
+`opp_neddoc`, prefix the Python command with `OMNETPP_DISABLE_DEADLOCK_DETECTION=1`.
+This prevents the IDE's background deadlock detector from opening the display
+before the NED generator starts.

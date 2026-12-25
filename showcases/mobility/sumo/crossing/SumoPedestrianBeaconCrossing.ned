@@ -11,18 +11,20 @@ import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMed
 
 network SumoPedestrianBeaconCrossing extends SumoPedestrianCrossing
 {
+    parameters:
+        @display("bgb=720,455,#edf2eb,#aab6ab");
     submodules:
         configurator: Ipv4NetworkConfigurator {
-            @display("p=35,55;is=s");
+            @display("p=635,40;is=s");
         }
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=95,55;is=s");
+            @display("p=635,110;is=s");
         }
         nodeManager: SumoNodeManager {
             pedestrianHostType = default("rodas.showcases.mobility.sumo.crossing.SumoPedestrianHost");
-            @display("p=185,55;is=s");
+            @display("p=635,180;is=s");
         }
         roadsideUnit: AdhocHost {
-            @display("i=automotive/realistic/roadside");
+            @display("p=195,315;i=automotive/realistic/roadside");
         }
 }

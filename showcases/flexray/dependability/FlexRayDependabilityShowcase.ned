@@ -15,29 +15,42 @@ import rodas.physicallayer.wired.flexray.FlexRayWire;
 // Symmetric 3-ECU dual active-star FlexRay topology with link/star fault injection on ECU 2.
 network FlexRayDependabilityShowcase
 {
+    parameters:
+        @display("bgb=720,500,#f4f7fa,#b8c5d0,1");
     submodules:
-        configuration: FlexRayClusterConfiguration;
-        scenarioManager: ScenarioManager;
-        recorder: FlexRayEventRecorder;
+        configuration: FlexRayClusterConfiguration {
+            @display("p=100,55");
+        }
+        scenarioManager: ScenarioManager {
+            @display("p=360,55");
+        }
+        recorder: FlexRayEventRecorder {
+            @display("p=620,55");
+        }
         node[3]: FlexRayNode {
             configurationModule = "^.configuration";
             hasChannelA = true;
             hasChannelB = true;
             initiallyAwake = true;
+            @display("p=105,250,column,85");
         }
         starA: FlexRayActiveStar {
             initiallyAsleep = false;
             forwardingDelay = 100ns;
+            @display("p=350,150");
         }
         starB: FlexRayActiveStar {
             initiallyAsleep = false;
             forwardingDelay = 100ns;
+            @display("p=350,390");
         }
         faultLinkA: FlexRayFaultLink {
             initiallyEnabled = true;
+            @display("p=600,245");
         }
         faultLinkB: FlexRayFaultLink {
             initiallyEnabled = true;
+            @display("p=600,365");
         }
     connections allowunconnected:
         for i = 0..1 {

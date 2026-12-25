@@ -23,6 +23,7 @@ module SumoIntersectionVehicle extends SumoItsVehicle
             managerModule = parent.sumoManagerModule;
             lightId = "crossing";
             linkIndex = parent.vehicleId == "west" ? 1 : 0;
+            @display("p=250,395");
         }
 }
 
@@ -39,6 +40,6 @@ network ItsG5Intersection extends ItsG5Sumo
         @display("bgb=830,710,#edf4f4");
         provider.utcOriginMilliseconds = this.utcOriginMilliseconds;
     submodules:
-        provider: SumoIntersectionStateProvider if intersectionProviderEnabled { @display("p=70,170;is=vs"); }
-        lightVisualizer: SumoTrafficLightCanvasVisualizer { @display("p=751,170;is=vs"); }
+        provider: SumoIntersectionStateProvider if intersectionProviderEnabled { @display("p=65,170;is=vs"); }
+        lightVisualizer: SumoTrafficLightCanvasVisualizer { @display("p=745,245;is=vs"); }
 }

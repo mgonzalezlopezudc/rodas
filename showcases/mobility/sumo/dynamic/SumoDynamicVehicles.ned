@@ -13,22 +13,22 @@ import rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer;
 network SumoDynamicVehicles
 {
     parameters:
-        @display("bgb=1060,190");
+        @display("bgb=1060,190,#f4f7fa,#b8c5d0,1");
     submodules:
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=100,35");
+            @display("p=110,38");
         }
         sumoManager: SumoScenarioManager {
-            @display("p=235,35");
+            @display("p=320,38");
         }
         nodeManager: SumoNodeManager {
             hostType = default("rodas.showcases.mobility.sumo.dynamic.SumoBroadcastHost");
-            @display("p=365,35");
+            @display("p=530,38");
         }
         sceneVisualizer: SceneCanvasVisualizer {
-            @display("p=500,35");
+            @display("p=740,38");
         }
         roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-            @display("p=635,35");
+            @display("p=950,38");
         }
 }

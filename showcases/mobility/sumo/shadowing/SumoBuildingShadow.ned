@@ -10,11 +10,13 @@ import inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer;
 
 network SumoBuildingShadow extends SumoRoadsideTelemetry
 {
+    parameters:
+        @display("bgb=650,380,#f4f7fa,#b8c5d0,1");
     submodules:
         physicalEnvironment: PhysicalEnvironment {
-            @display("p=115,202;is=s");
+            @display("p=165,320;is=s");
         }
         environmentVisualizer: PhysicalEnvironmentCanvasVisualizer {
-            @display("p=395,202;is=s");
+            @display("p=485,320;is=s");
         }
 }

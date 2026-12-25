@@ -54,21 +54,22 @@ module ItsG5Interface extends Ieee80211Interface
         radio.transmitter.analogModel.typename = "ItsG5ScalarTransmitterAnalogModel";
         radio.receiver.bandwidth = 10MHz;
         @class(ItsG5Interface);
+        @display("bgb=785,550,#f4f7fa,#b8c5d0,1");
     submodules:
         localBusyRatio: ItsG5LocalBusyRatio if profile == 1 {
             parameters:
                 radioModule = "^.radio";
-                @display("p=500,400");
+                @display("p=500,380");
         }
         radioEnvironmentMeasurement: ItsG5RadioEnvironmentMeasurement if profile == 2 {
             parameters:
                 radioModule = "^.radio";
-                @display("p=500,400");
+                @display("p=585,475");
         }
         dcc: ItsG5Dcc if dccEnabled {
             parameters:
                 radioModule = "^.radio";
                 localBusyRatioModule = parent.profile == 1 ? "^.localBusyRatio" : "^.radioEnvironmentMeasurement";
-                @display("p=500,300");
+                @display("p=700,380");
         }
 }

@@ -14,16 +14,30 @@ import rodas.visualizer.osg.sumo.traffic.SumoTrafficLightOsgVisualizer;
 network ItsG5SumoOsg extends ItsG5Sumo
 {
     submodules:
-        physicalEnvironment: SumoPhysicalEnvironment;
-        roadOsgVisualizer: SumoRoadNetworkOsgVisualizer;
-        networkNodeVisualizer: NetworkNodeOsgVisualizer;
+        physicalEnvironment: SumoPhysicalEnvironment {
+            @display("p=155,410;is=vs");
+        }
+        roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
+            @display("p=415,410;is=vs");
+        }
+        networkNodeVisualizer: NetworkNodeOsgVisualizer {
+            @display("p=675,410;is=vs");
+        }
 }
 
 network ItsG5IntersectionOsg extends ItsG5Intersection
 {
     submodules:
-        physicalEnvironment: SumoPhysicalEnvironment;
-        roadOsgVisualizer: SumoRoadNetworkOsgVisualizer;
-        networkNodeVisualizer: NetworkNodeOsgVisualizer;
-        lightOsgVisualizer: SumoTrafficLightOsgVisualizer;
+        physicalEnvironment: SumoPhysicalEnvironment {
+            @display("p=155,530;is=vs");
+        }
+        roadOsgVisualizer: SumoRoadNetworkOsgVisualizer {
+            @display("p=415,530;is=vs");
+        }
+        networkNodeVisualizer: NetworkNodeOsgVisualizer {
+            @display("p=675,530;is=vs");
+        }
+        lightOsgVisualizer: SumoTrafficLightOsgVisualizer {
+            @display("p=675,445;is=vs");
+        }
 }

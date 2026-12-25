@@ -10,8 +10,12 @@ import rodas.visualizer.contract.IAutomotiveBusVisualizer;
 
 network LinBodyNetwork
 {
+    parameters:
+        @display("bgb=510,310,#f4f7fa,#b8c5d0,1");
     submodules:
-        busVisualizer: <default("")> like IAutomotiveBusVisualizer if typename != "";
+        busVisualizer: <default("")> like IAutomotiveBusVisualizer if typename != "" {
+            @display("p=415,90;is=vs");
+        }
         master: LinBus {
             frameIds = [0x12, 0x23];
             dataLengths = [2, 4];

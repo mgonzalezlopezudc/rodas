@@ -17,16 +17,21 @@ module PerceptionStation extends ItsStation
         mapemEnabled = false;
         spatemEnabled = false;
         btp.localPorts = [2001, 2002, 60001, 60002];
+        @display("bgb=720,700,#f4f7fa,#b8c5d0,1");
     submodules:
         vam: PerceptionService {
             service = "vam";
             stationId = parent.stationId;
+            @display("p=75,505");
         }
         cpm: PerceptionService {
             service = "cpm";
             stationId = parent.stationId;
+            @display("p=75,615");
         }
-        detector: CamStoppedVehicleDetector if roadsideUnit;
+        detector: CamStoppedVehicleDetector if roadsideUnit {
+            @display("p=450,505");
+        }
     connections:
         vam.lowerLayerOut --> btp.upperLayerIn++;
         vam.lowerLayerIn <-- btp.upperLayerOut++;
@@ -38,27 +43,32 @@ module PerceptionStation extends ItsStation
 // samples both the pedestrian and the vehicle advertising via CAM.
 network TrafficAwareness
 {
+    parameters:
+        @display("bgb=680,270,#f4f7fa,#b8c5d0,1");
     submodules:
         coordinateSystem: SimpleGeographicCoordinateSystem {
             sceneLatitude = 42deg;
             sceneLongitude = -8deg;
+            @display("p=200,60");
         }
-        radioMedium: Ieee80211ScalarRadioMedium;
+        radioMedium: Ieee80211ScalarRadioMedium {
+            @display("p=480,60");
+        }
         pedestrian: PerceptionStation {
             stationId = 101;
-            @display("i=automotive/realistic/pedestrian");
+            @display("p=100,180;i=automotive/realistic/pedestrian");
         }
         roadside: PerceptionStation {
             stationId = 102;
             roadsideUnit = true;
-            @display("i=automotive/realistic/roadside");
+            @display("p=260,180;i=automotive/realistic/roadside");
         }
         vehicle: ItsStation {
-            @display("i=automotive/realistic/vehicle");
+            @display("p=420,180;i=automotive/realistic/vehicle");
             stationId = 103;
         }
         receiver: PerceptionStation {
-            @display("i=automotive/realistic/vehicle");
+            @display("p=580,180;i=automotive/realistic/vehicle");
             stationId = 104;
         }
 }

@@ -23,5 +23,5 @@ module SumoAdhocHost extends AdhocHost
         ipv4.configurator.netmask = "255.255.0.0";
         ipv4.ip.limitedBroadcast = true;
         wlan[0].address = "auto";
-        @display("i=automotive/realistic/vehicle");
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle");
 }

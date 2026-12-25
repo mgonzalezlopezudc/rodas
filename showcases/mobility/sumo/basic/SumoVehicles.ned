@@ -15,31 +15,31 @@ import rodas.visualizer.canvas.sumo.traffic.SumoTrafficCanvasVisualizer;
 network SumoVehicles
 {
     parameters:
-        @display("bgb=1060,190");
+        @display("bgb=1060,210,#f4f7fa,#b8c5d0,1");
     submodules:
         configurator: Ipv4NetworkConfigurator {
-            @display("p=100,35");
+            @display("p=90,38");
         }
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=235,35");
+            @display("p=260,38");
         }
         sumoManager: SumoScenarioManager {
-            @display("p=365,35");
+            @display("p=430,38");
         }
         sceneVisualizer: SceneCanvasVisualizer {
-            @display("p=500,35");
+            @display("p=605,38");
         }
         roadVisualizer: SumoRoadNetworkCanvasVisualizer {
-            @display("p=635,35");
+            @display("p=785,38");
         }
         trafficVisualizer: SumoTrafficCanvasVisualizer {
             vehicleIcon = default("automotive/realistic/vehicle_s");
-            @display("p=770,35");
+            @display("p=965,38");
         }
         lead: AdhocHost {
-            @display("i=automotive/realistic/vehicle");
+            @display("p=630,135;i=automotive/realistic/vehicle");
         }
         follow: AdhocHost {
-            @display("i=automotive/realistic/vehicle");
+            @display("p=430,135;i=automotive/realistic/vehicle");
         }
 }

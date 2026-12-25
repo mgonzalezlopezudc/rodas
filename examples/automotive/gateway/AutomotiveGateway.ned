@@ -39,21 +39,34 @@ module GatewayNode extends NodeBase
         clock.oscillator.typename = "ConstantDriftOscillator";
         clock.oscillator.nominalTickLength = 25ns;
         *.interfaceTableModule = default(absPath(".interfaceTable"));
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1");
     gates:
         inout canBus;
         inout channelA;
         inout channelB;
         inout ethernet;
     submodules:
-        interfaceTable: InterfaceTable;
-        host: CanGateway;
-        ecu: AutomotiveEcu if hasProcessor {
-            @display("i=automotive/realistic/ecu");
+        interfaceTable: InterfaceTable {
+            @display("p=125,240;is=s");
         }
-        canDispatcher: MessageDispatcher;
-        flexDispatcher: MessageDispatcher;
-        ethernetDispatcher: MessageDispatcher;
-        can: CanInterface;
+        host: CanGateway {
+            @display("p=280,300");
+        }
+        ecu: AutomotiveEcu if hasProcessor {
+            @display("p=665,80;i=automotive/realistic/ecu");
+        }
+        canDispatcher: MessageDispatcher {
+            @display("p=565,180;b=8,65");
+        }
+        flexDispatcher: MessageDispatcher {
+            @display("p=565,300;b=8,65");
+        }
+        ethernetDispatcher: MessageDispatcher {
+            @display("p=650,480;b=8,65");
+        }
+        can: CanInterface {
+            @display("p=810,180");
+        }
         flexray: FlexRayInterface {
             configurationModule = parent.configurationPath;
             nodeName = parent.nodeName;
@@ -61,13 +74,20 @@ module GatewayNode extends NodeBase
             hasChannelA = true;
             hasChannelB = parent.hasChannelB;
             initiallyAwake = parent.initiallyAwake;
+            @display("p=810,300");
         }
         ethernetSocket: EthernetSocketIo {
             interface = "eth";
             remoteAddress = "FF:FF:FF:FF:FF:FF";
+            @display("p=485,480");
         }
-        encapsulation: EthernetEncapsulation { registerProtocol = true; }
-        eth: EthernetInterface;
+        encapsulation: EthernetEncapsulation {
+            registerProtocol = true;
+            @display("p=810,480");
+        }
+        eth: EthernetInterface {
+            @display("p=970,480");
+        }
     connections allowunconnected:
         host.canOut --> canDispatcher.in++;
         canDispatcher.out++ --> host.canIn;
@@ -96,20 +116,33 @@ module GatewayEthernetReceiver extends NodeBase
 {
     parameters:
         *.interfaceTableModule = default(absPath(".interfaceTable"));
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1");
     gates:
         inout ethernet;
     submodules:
-        interfaceTable: InterfaceTable;
-        dispatcher: MessageDispatcher;
+        interfaceTable: InterfaceTable {
+            @display("p=125,240;is=s");
+        }
+        dispatcher: MessageDispatcher {
+            @display("p=540,320;b=8,65");
+        }
         socket: EthernetSocketIo {
             interface = "eth";
             localAddress = "FF:FF:FF:FF:FF:FF";
             protocol = "automotiveGatewayPayload";
             steal = true;
+            @display("p=400,320");
         }
-        sink: GatewayPayloadVerifier;
-        encapsulation: EthernetEncapsulation { registerProtocol = true; }
-        eth: EthernetInterface;
+        sink: GatewayPayloadVerifier {
+            @display("p=260,320");
+        }
+        encapsulation: EthernetEncapsulation {
+            registerProtocol = true;
+            @display("p=680,320");
+        }
+        eth: EthernetInterface {
+            @display("p=820,320");
+        }
     connections allowunconnected:
         socket.trafficOut --> sink.in;
         socket.socketOut --> dispatcher.in++;
@@ -126,13 +159,22 @@ module GatewayScenario
     parameters:
         bool dualChannel = default(false); // Use two independently switchable active stars
         bool hasBackgroundTraffic = default(false);
+        @display("bgb=790,470,#f4f7fa,#b8c5d0,1");
     submodules:
-        configuration: FlexRayClusterConfiguration;
-        bus: CanBus;
-        source: CanNode;
-        background: CanNode if hasBackgroundTraffic;
+        configuration: FlexRayClusterConfiguration {
+            @display("p=100,60");
+        }
+        bus: CanBus {
+            @display("p=245,220");
+        }
+        source: CanNode {
+            @display("p=90,165");
+        }
+        background: CanNode if hasBackgroundTraffic {
+            @display("p=90,275");
+        }
         gateway: GatewayNode {
-            @display("i=automotive/realistic/gateway");
+            @display("p=390,220;i=automotive/realistic/gateway");
             configurationModule = "^.configuration";
             hasChannelB = parent.dualChannel;
         }
@@ -140,12 +182,19 @@ module GatewayScenario
             configurationModule = "^.configuration";
             hasChannelB = parent.dualChannel;
             host.typename = default("rodas.applications.flexray.FlexRayDemoApp");
+            @display("p=720,220,column,105");
         }
-        tap[3]: WireJunction if !dualChannel;
-        starA: FlexRayActiveStar if dualChannel;
-        starB: FlexRayActiveStar if dualChannel;
+        tap[3]: WireJunction if !dualChannel {
+            @display("p=550,220,column,85");
+        }
+        starA: FlexRayActiveStar if dualChannel {
+            @display("p=550,80");
+        }
+        starB: FlexRayActiveStar if dualChannel {
+            @display("p=550,360");
+        }
         receiver: GatewayEthernetReceiver {
-            @display("i=automotive/realistic/monitor");
+            @display("p=160,380;i=automotive/realistic/monitor");
         }
     connections allowunconnected:
         source.cang[0] <--> bus.port++;
