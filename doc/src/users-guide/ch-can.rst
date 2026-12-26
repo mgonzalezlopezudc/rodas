@@ -3,8 +3,9 @@
 Controller Area Network (CAN) and ISO-TP
 ========================================
 
-.. figure:: figures/openings/bus-priority.svg
-   :alt: Both controllers send two zeros. On the third identifier bit the brake controller sends zero and the engine controller sends one. The brake frame continues.
+.. figure:: figures/landscapes/can.webp
+   :alt: An engineer connects a diagnostic tablet to a parked car. Three
+         controllers share the same pair of CAN wires.
    :align: center
    :width: 100%
 

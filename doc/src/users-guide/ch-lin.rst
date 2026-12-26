@@ -3,8 +3,9 @@
 Local Interconnect Network (LIN)
 ================================
 
-.. figure:: figures/openings/polling.svg
-   :alt: A switch press just misses the door poll. The master polls the mirror before the door can report the change.
+.. figure:: figures/landscapes/lin.webp
+   :alt: A passenger presses the window switch. A cutaway of the door shows the
+         signal wire linking the switch to the window motor controller.
    :align: center
    :width: 100%
 

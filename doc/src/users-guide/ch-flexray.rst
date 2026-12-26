@@ -3,8 +3,9 @@
 FlexRay
 =======
 
-.. figure:: figures/openings/recurring-slot.svg
-   :alt: In this example the same slot is reserved on channels A and B every 5 ms.
+.. figure:: figures/landscapes/flexray.webp
+   :alt: Two rows of pulses along a car echo the evenly spaced bridge piers
+         below, illustrating scheduled slots on two FlexRay channels.
    :align: center
    :width: 100%
 

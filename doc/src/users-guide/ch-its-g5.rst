@@ -3,8 +3,9 @@
 ETSI ITS-G5 vehicular networking
 ================================
 
-.. figure:: figures/openings/warning-area.svg
-   :alt: A roadside station sends a warning. A vehicle outside the target area relays it to a vehicle inside.
+.. figure:: figures/landscapes/its-g5.webp
+   :alt: A roadside unit broadcasts a lane closure warning to cars approaching a
+         maintenance truck on a coastal motorway.
    :align: center
    :width: 100%
 

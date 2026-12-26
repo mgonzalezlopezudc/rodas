@@ -3,8 +3,9 @@
 Traffic Co-Simulation with Eclipse SUMO
 =======================================
 
-.. figure:: figures/openings/traffic-steps.svg
-   :alt: A warning arrives at 135 ms. The manager submits the speed request at 200 ms. The first chance to observe its effect is at 300 ms.
+.. figure:: figures/landscapes/sumo.webp
+   :alt: A bus and cars wait while pedestrians cross a seafront street. Marks
+         behind a yellow car illustrate successive positions in SUMO.
    :align: center
    :width: 100%
 
