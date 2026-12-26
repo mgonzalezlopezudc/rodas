@@ -23,7 +23,7 @@ simple SomeIpApp extends SimpleModule like IApp
 {
     parameters:
         @class(SomeIpApp);
-        @display("i=block/app");
+        @display("i=rodas/someip_app");
         @lifecycleSupport;
         bool provider = default(false); // True for a server.
         string discoveryAddress = default(""); // Client's unicast peer or a literal IPv4 multicast group on both sides.

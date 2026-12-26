@@ -30,7 +30,7 @@ simple ItsG5ReplayEndpoint extends SimpleModule
         string radioModule; // Module path to the local radio monitored for `transmissionEnded` events and airtime.
         string channelAccessModule; // Module path to the MAC/DCC channel access module monitored for `dataTransmissionDeferred` signals.
         @class(ItsG5ReplayEndpoint);
-        @display("i=block/app");
+        @display("i=rodas/its_perception");
     gates:
         input in; // Incoming packets received from the ~ItsG5Interface upper layer gate.
         output out; // Outgoing broadcast workload packets sent to the ~ItsG5Interface upper layer gate.

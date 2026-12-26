@@ -66,17 +66,17 @@ module ZonePort extends NodeBase
             remoteAddress = parent.transmit ? "FF:FF:FF:FF:FF:FF" : "";
             protocol = parent.transmit ? "" : "automotiveGatewayPayload";
             steal = !parent.transmit;
-            @display("p=260,165");
+            @display("p=285,125");
         }
         dispatcher: MessageDispatcher {
-            @display("p=430,320;b=8,65");
+            @display("p=560,200;b=150,10");
         }
         encapsulation: EthernetEncapsulation {
             registerProtocol = true;
-            @display("p=580,320");
+            @display("p=615,360");
         }
         eth: EthernetInterface {
-            @display("p=730,320");
+            @display("p=335,445");
         }
     connections allowunconnected:
         in --> socket.trafficIn if transmit;

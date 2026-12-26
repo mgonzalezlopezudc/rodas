@@ -41,6 +41,7 @@ simple CanMac extends MacProtocolBase like ICanMac
 {
     parameters:
         @class(CanMac);
+        @display("i=rodas/can_mac");
         double bitrate @unit(bps) = default(500kbps); // nominal CAN arbitration bit rate advertised on NetworkInterface
         string acceptanceFilter = default(""); // comma-separated "id/mask" (or "id/mask@vcid/mask:af/mask" for XL); empty accepts all frames
         bool oneShotMode = default(false); // Disable retries after a transmission error. A frame that loses arbitration can still bid again.

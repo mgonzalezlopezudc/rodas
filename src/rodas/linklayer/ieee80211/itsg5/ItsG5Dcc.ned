@@ -28,7 +28,7 @@ simple ItsG5Dcc extends SimpleModule
         string localBusyRatioModule = default("^.localBusyRatio"); // Module path emitting `localChannelBusyRatio` (e.g., ~ItsG5LocalBusyRatio or ~ItsG5RadioEnvironmentMeasurement).
         string globalBusyRatioModule = default(""); // Optional module path emitting `globalChannelBusyRatio` (such as ~GeoNetworking); takes precedence when finite.
         @class(ItsG5Dcc);
-        @display("i=block/cogwheel");
+        @display("i=rodas/itsg5_dcc");
         @signal[admissionChanged](type=bool); // Emitted when DCC admission availability or timing state changes.
         @signal[effectiveChannelBusyRatio](type=double); // Emitted whenever the effective channel busy ratio updates (global if finite, else local).
         @statistic[effectiveChannelBusyRatio](record=vector?); // Recorded time series of the effective channel busy ratio used by DCC.

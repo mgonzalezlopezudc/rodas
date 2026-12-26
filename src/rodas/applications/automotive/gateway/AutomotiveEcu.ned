@@ -31,7 +31,7 @@ simple AutomotiveEcu
         int outputCapacity = default(16); // Maximum number of completed packets including output service
         double outputTime @unit(s) = default(0s); // Per-packet output service, independent of CPU time
         @class(::inet::automotive::AutomotiveEcu);
-        @display("i=block/process");
+        @display("i=rodas/automotive_ecu");
         @lifecycleSupport;
         @signal[ecuBusy](type=bool);
         @signal[ecuReleased](type=long); // Job ID with the foreground input packet in details, or null for background work.

@@ -33,5 +33,5 @@ simple FlexRayEventRecorder extends SimpleModule
         string wireSources = default(""); // Space-separated ~FlexRayPhy module paths emitting wire reception signals (each containing node requires `hasStatus = true`).
         string rejectionSources = default(""); // Space-separated module paths emitting `frameRejected` signals (typically ~FlexRayController).
         @class(::inet::flexray::FlexRayEventRecorder);
-        @display("i=block/sink");
+        @display("i=rodas/probe_recorder");
 }

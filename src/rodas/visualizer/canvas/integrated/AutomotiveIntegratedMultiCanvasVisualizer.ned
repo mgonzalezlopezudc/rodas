@@ -20,7 +20,7 @@ module AutomotiveIntegratedMultiCanvasVisualizer extends IntegratedMultiCanvasVi
         int numPacketExchangeVisualizers = default(0);
         int numAutomotiveBusVisualizers = default(0);
         int numAutomotiveEventChainVisualizers = default(0);
-        @display("bgb=,,#f4f7fa,#b8c5d0,1");
+        @display("bgb=,,#f4f7fa,#b8c5d0,1;i=rodas/vis_integrated");
     submodules:
         packetExchangeVisualizer[numPacketExchangeVisualizers]: <default("PacketExchangeCanvasVisualizer")> like IPacketExchangeVisualizer {
             parameters:

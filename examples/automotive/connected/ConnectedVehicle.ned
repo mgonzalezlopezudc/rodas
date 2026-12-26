@@ -17,23 +17,23 @@ import rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle;
 module BrakeVehicle extends SumoItsVehicle
 {
     parameters:
-        @display("bgb=720,590,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle");
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle");
         bool brakeSource = default(false);
         bool directResponse = default(false);
         int predecessorId = default(-1);
         sumoManagerModule = "^.^.sumoManager";
     submodules:
         brake: EmergencyBrakeApp if brakeSource {
-            @display("p=250,395");
+            @display("p=100,45");
         }
         cruise: CooperativeCruiseControl if predecessorId >= 0 {
             predecessorId = parent.predecessorId;
-            @display("p=250,505");
+            @display("p=235,45");
         }
         response: DenmHazardResponseApp {
             respondToHazard = parent.directResponse;
             warningSpeed = 0mps;
-            @display("p=450,505");
+            @display("p=760,45");
         }
 }
 

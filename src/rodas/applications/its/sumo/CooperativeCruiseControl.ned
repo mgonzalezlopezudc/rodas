@@ -21,6 +21,7 @@ simple CooperativeCruiseControl extends SimpleModule
         double speedCeiling @unit(mps) = default(15mps);
         double maxCamAge @unit(s) = default(600ms);
         @class(CooperativeCruiseControl);
+        @display("i=rodas/its_perception");
         @signal[spacingError](type=double);
         @signal[cruiseTarget](type=double);
         @statistic[spacingError](unit=m; record=vector); // Observed minus desired spacing.

@@ -26,7 +26,7 @@ simple Btp extends SimpleModule
     parameters:
         object localPorts = default([]); // Array of distinct 16-bit BTP port numbers (1..65535), one for each `upperLayerIn`/`upperLayerOut` gate pair.
         @class(Btp);
-        @display("i=block/transport");
+        @display("i=rodas/btp");
         @signal[packetDropped](type=inet::Packet); // Emitted when a packet has a missing/invalid BTP tag, unbound port, or malformed BTP header.
     gates:
         input upperLayerIn[]; // Incoming packets from upper-layer facilities services tagged with ~BtpReq.

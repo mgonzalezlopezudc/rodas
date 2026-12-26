@@ -31,7 +31,7 @@ simple PerceptionService extends SimpleModule
         string observedMobilityModules = default(""); // Space-separated paths, in stable local object ID order, for CPM.
         double sensorRange @unit(m) = default(60m); // Inclusive 3D range for CPM.
         @class(PerceptionService);
-        @display("i=block/app");
+        @display("i=rodas/its_perception");
         @signal[reportSubmitted](type=inet::Packet);
         @signal[reportReceived](type=inet::Packet);
         @signal[reportAge](type=simtime_t);

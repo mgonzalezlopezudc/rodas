@@ -38,5 +38,5 @@ simple SumoScenarioManager extends SimpleModule
         string laneAreaDetectorIds = default(""); // Space-separated SUMO E2 lane-area detector IDs whose vehicle and halting counts are sampled at each step
         @class(SumoScenarioManager);
         @signal[stepCompleted](type=simtime_t);
-        @display("i=block/control");
+        @display("i=rodas/sumo_manager");
 }

@@ -31,5 +31,5 @@ simple DenmEventSource extends SimpleModule
         double repetitionInterval @unit(s) = default(250ms); // Interval between repeated DENM transmissions (0 disables repetition).
         double repetitionDuration @unit(s) = default(1s); // Total duration over which DENM repetitions are sent.
         @class(DenmEventSource);
-        @display("i=block/source");
+        @display("i=rodas/its_denm");
 }

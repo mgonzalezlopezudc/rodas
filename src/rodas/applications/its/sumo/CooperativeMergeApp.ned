@@ -24,6 +24,7 @@ simple CooperativeMergeApp extends SimpleModule
         double targetGap @unit(s) = default(2s); // Desired separation of front-bumper arrivals.
         double maxCamAge @unit(s) = default(500ms); // Expire from generation, independently of receipt.
         @class(CooperativeMergeApp);
+        @display("i=rodas/its_perception");
         @signal[mergeTarget](type=double); // Target in m/s, or -1 on withdrawal.
         @signal[mergeCrossing](type=simtime_t); // First SUMO sample at or beyond mergeX.
         @signal[mergeApproachSpeed](type=double); // Measured speed before crossing.

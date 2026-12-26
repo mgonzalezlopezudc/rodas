@@ -18,7 +18,7 @@ simple LinNode extends SimpleModule
 {
     parameters:
         @class(LinNode);
-        @display("i=block/ifcard");
+        @display("i=rodas/lin_node");
         int frameId = default(-1); // Published frame ID (0..59), or -1 for a monitor.
         object data @mutable = default([]); // Data bytes to publish. For event publishers the node fills the first byte with the unconditional PID.
         object dataUpdates = default([]); // Ordered, timestamped replacements, e.g. [{time: 5ms, data: [1, 2]}].

@@ -24,4 +24,5 @@ simple ItsG5RateSelection extends QosRateSelection
 {
     double legacyDataBitrate @unit(bps) = default(6Mbps); // IEEE 802.11p 10 MHz OFDM bitrate used for `ITS_G5_NON_NGV_10` transmissions.
     @class(ItsG5RateSelection);
+    @display("i=rodas/itsg5_dcc");
 }

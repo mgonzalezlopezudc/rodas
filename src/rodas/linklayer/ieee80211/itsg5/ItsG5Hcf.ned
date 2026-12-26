@@ -11,4 +11,5 @@ module ItsG5Hcf extends Hcf
     parameters:
         string dataAdmissionModule = default("");
         @class(ItsG5Hcf);
+        @display("i=rodas/itsg5_mac");
 }

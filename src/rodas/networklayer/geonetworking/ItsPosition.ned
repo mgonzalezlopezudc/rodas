@@ -25,5 +25,5 @@ simple ItsPosition extends SimpleModule
         int epochMilliseconds = default(0); // Nonnegative TAI milliseconds elapsed since the ITS epoch (2004-01-01T00:00:00Z) at simulation time `t = 0`.
         @signal[positionSampledX](type=double); // Scene x coordinate (m) read from mobility during sample().
         @class(ItsPosition);
-        @display("i=misc/globe");
+        @display("i=rodas/its_position");
 }

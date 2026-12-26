@@ -32,4 +32,5 @@ simple SumoTrafficLightCanvasVisualizer extends VisualizerBase
         xml roadNetwork; // Root `<net>` XML element of the SUMO `.net.xml` document defining signalized connections
         double zIndex = default(-4); // Canvas figure Z-index controlling draw order relative to road and vehicle layers
         @class(SumoTrafficLightCanvasVisualizer);
+        @display("i=rodas/vis_sumo_canvas");
 }

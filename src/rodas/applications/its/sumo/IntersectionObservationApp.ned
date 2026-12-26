@@ -46,7 +46,7 @@ simple IntersectionObservationApp extends SimpleModule
         string lightId = default(""); // SUMO controller corresponding to the observed intersection.
         int linkIndex = default(-1); // SUMO link corresponding to the configured movement.
         @class(IntersectionObservationApp);
-        @display("i=block/app");
+        @display("i=rodas/its_spat");
         @signal[movementPhase](type=long); // Observed `MovementPhase` code (0..9), or `-1` when no compatible fresh forecast is available.
         @signal[movementTimingBound](type=simtime_t); // Minimum phase end time as an absolute simulation time, or `-1s` when unavailable.
         @signal[movementObservationAge](type=simtime_t); // Elapsed time since SPATEM publication at observation, or `-1s` when unavailable.

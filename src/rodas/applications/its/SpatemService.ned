@@ -22,7 +22,7 @@ simple SpatemService extends SimpleModule
     parameters:
         int stationId; // Originating 32-bit RSU ITS station identifier stamped into published SPATEM PDUs.
         @class(SpatemService);
-        @display("i=block/app");
+        @display("i=rodas/its_spat");
         @signal[spatemSubmitted](type=inet::Packet); // Emitted whenever a SPATEM packet is submitted to BTP.
         @signal[spatemReceived](type=inet::Packet); // Emitted with an `InfrastructureMessageIndication<its::Spatem>` details object upon valid reception.
         @statistic[spatemSubmitted](record=count); // Total number of SPATEM packets submitted to BTP.

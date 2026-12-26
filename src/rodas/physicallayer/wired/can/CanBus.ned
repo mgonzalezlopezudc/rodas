@@ -35,7 +35,7 @@ simple CanBus extends SimpleModule like ICanBus
 {
     parameters:
         @class(CanBus);
-        @display("i=misc/node_vs");
+        @display("i=rodas/can_bus");
         double arbitrationWindow @unit(s) = default(0s); // coincidence window for simultaneous arbitration bids (<= half nominal bit time)
         double nominalBitrate @unit(bps) = default(500kbps); // bus-wide nominal bit rate used for arbitration, IFS, error/overload timing, and occupancy
         bool enablePropagationDelay = default(false); // enable analytical propagation-segment budget checks and propagation-delayed ACK/delivery timing

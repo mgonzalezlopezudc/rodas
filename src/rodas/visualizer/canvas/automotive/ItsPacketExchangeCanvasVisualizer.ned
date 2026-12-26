@@ -27,7 +27,7 @@ module ItsPacketExchangeCanvasVisualizer like IPacketExchangeVisualizer
         *.displayCounters = default(this.displayCounters);
         *.panelPosition = default(this.panelPosition);
         *.fadeOutTime = default(this.fadeOutTime);
-        @display("bgb=620,200,#f4f7fa,#b8c5d0,1;i=block/app");
+        @display("bgb=620,200,#f4f7fa,#b8c5d0,1;i=rodas/vis_exchange");
     submodules:
         cam: PacketExchangeCanvasVisualizer {
             serviceName = "CAM";

@@ -78,8 +78,8 @@ def stage_inet_reference(inet, reference):
     # Keep the bidirectional connections clear of the LLC and MAC names.
     interface = src / "linklayer/ieee80211/Ieee80211Interface.ned"
     position_submodules(interface, {
-        "mib": (150, 300), "llc": (315, 100), "mac": (445, 235),
-        "mgmt": (575, 235), "agent": (700, 235), "radio": (240, 400),
+        "mib": (150, 300), "llc": (310, 100), "mac": (435, 215),
+        "mgmt": (565, 215), "agent": (700, 215), "radio": (285, 340),
     })
     # Bring the antenna connection in from the left, clear of the radio name.
     interface.write_text(interface.read_text().replace(

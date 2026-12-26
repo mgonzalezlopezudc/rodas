@@ -31,10 +31,10 @@ network ItsG5Road
         coordinateSystem: SimpleGeographicCoordinateSystem {
             sceneLatitude = 42deg;
             sceneLongitude = -8deg;
-            @display("p=705,335;is=vs");
+            @display("p=705,331;is=vs");
         }
         radioMedium: Ieee80211ScalarRadioMedium {
-            @display("p=515,335;is=vs");
+            @display("p=515,331;is=vs");
         }
         roadside: ItsStation {
             stationId = 100;
@@ -57,12 +57,12 @@ network ItsG5Road
             viewScale = "3.5 3.5";
             viewTranslation = "83 -110";
             animationSpeed = default(0.25);
-            @display("p=515,389;is=vs");
+            @display("p=515,393;is=vs");
         }
         exchangeVisualizer: ItsPacketExchangeCanvasVisualizer {
             panelPosition = "20 329";
             displayDelays = default(true);
-            @display("p=705,389;is=vs");
+            @display("p=705,393;is=vs");
         }
 }
 

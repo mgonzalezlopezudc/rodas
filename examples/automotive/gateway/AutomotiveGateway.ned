@@ -50,22 +50,22 @@ module GatewayNode extends NodeBase
             @display("p=125,240;is=s");
         }
         host: CanGateway {
-            @display("p=280,300");
+            @display("p=500,100;is=l");
         }
         ecu: AutomotiveEcu if hasProcessor {
-            @display("p=665,80;i=automotive/realistic/ecu");
+            @display("p=360,350;i=automotive/realistic/ecu");
         }
         canDispatcher: MessageDispatcher {
-            @display("p=565,180;b=8,65");
+            @display("p=300,245;b=165,12");
         }
         flexDispatcher: MessageDispatcher {
-            @display("p=565,300;b=8,65");
+            @display("p=700,245;b=165,12");
         }
         ethernetDispatcher: MessageDispatcher {
-            @display("p=650,480;b=8,65");
+            @display("p=1035,245;b=210,14");
         }
         can: CanInterface {
-            @display("p=810,180");
+            @display("p=235,445");
         }
         flexray: FlexRayInterface {
             configurationModule = parent.configurationPath;
@@ -74,19 +74,19 @@ module GatewayNode extends NodeBase
             hasChannelA = true;
             hasChannelB = parent.hasChannelB;
             initiallyAwake = parent.initiallyAwake;
-            @display("p=810,300");
+            @display("p=350,525");
         }
         ethernetSocket: EthernetSocketIo {
             interface = "eth";
             remoteAddress = "FF:FF:FF:FF:FF:FF";
-            @display("p=485,480");
+            @display("p=670,185");
         }
         encapsulation: EthernetEncapsulation {
             registerProtocol = true;
-            @display("p=810,480");
+            @display("p=1120,365");
         }
         eth: EthernetInterface {
-            @display("p=970,480");
+            @display("p=835,445");
         }
     connections allowunconnected:
         host.canOut --> canDispatcher.in++;
@@ -124,24 +124,24 @@ module GatewayEthernetReceiver extends NodeBase
             @display("p=125,240;is=s");
         }
         dispatcher: MessageDispatcher {
-            @display("p=540,320;b=8,65");
+            @display("p=560,280;b=150,10");
         }
         socket: EthernetSocketIo {
             interface = "eth";
             localAddress = "FF:FF:FF:FF:FF:FF";
             protocol = "automotiveGatewayPayload";
             steal = true;
-            @display("p=400,320");
+            @display("p=285,205");
         }
         sink: GatewayPayloadVerifier {
-            @display("p=260,320");
+            @display("p=435,110");
         }
         encapsulation: EthernetEncapsulation {
             registerProtocol = true;
-            @display("p=680,320");
+            @display("p=615,440");
         }
         eth: EthernetInterface {
-            @display("p=820,320");
+            @display("p=335,525");
         }
     connections allowunconnected:
         socket.trafficOut --> sink.in;

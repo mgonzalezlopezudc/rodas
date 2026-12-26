@@ -14,5 +14,5 @@ package rodas.linklayer.ieee80211.mac.contract;
 moduleinterface IQosRateSelection
 {
     parameters:
-        @display("i=block/cogwheel");
+        @display("i=rodas/itsg5_dcc");
 }

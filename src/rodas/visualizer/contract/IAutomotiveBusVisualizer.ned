@@ -6,4 +6,6 @@ import inet.visualizer.contract.IVisualizer;
 // Displays observations from an automotive bus model.
 moduleinterface IAutomotiveBusVisualizer extends IVisualizer
 {
+    parameters:
+        @display("i=rodas/vis_bus");
 }

@@ -19,5 +19,5 @@ import inet.protocolelement.contract.IProtocolLayer;
 moduleinterface IIsoTp extends IProtocolLayer
 {
     parameters:
-        @display("i=block/transport");
+        @display("i=rodas/isotp");
 }

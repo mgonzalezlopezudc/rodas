@@ -25,4 +25,5 @@ simple SumoTrafficLightOsgVisualizer extends VisualizerBase
         string sumoManagerModule = default("^.sumoManager"); // Module path of the coordinating ~SumoScenarioManager
         xml roadNetwork; // Root `<net>` XML element of the SUMO `.net.xml` document defining signalized connections
         @class(SumoTrafficLightOsgVisualizer);
+        @display("i=rodas/vis_sumo_osg");
 }

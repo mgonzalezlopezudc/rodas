@@ -21,7 +21,7 @@ simple UdsReadDataApp like IApp
 {
     parameters:
         @class(::inet::can::UdsReadDataApp);
-        @display("i=block/app");
+        @display("i=rodas/can_app");
         bool server = default(false);
         int txCanId;
         int rxCanId;

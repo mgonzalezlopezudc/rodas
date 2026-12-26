@@ -35,6 +35,7 @@ simple FlexRayController extends SimpleModule
         string clockModule; // Path to the node's ~OscillatorBasedClock module (requires future event set scheduling and a 25 ns ~ConstantDriftOscillator).
         bool initiallyAwake; // Whether attached channel bus drivers start awake (`true`) or asleep awaiting wakeup (`false`).
         @class(flexray::FlexRayController);
+        @display("i=rodas/flexray_controller");
         @signal[cycleStarted](type=long);
         @signal[staticSlotStarted](type=long);
         @signal[frameAssembled](type=inet::Packet);

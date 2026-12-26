@@ -25,6 +25,7 @@ simple FlexRayFaultLink extends WireJunction
     parameters:
         bool initiallyEnabled = default(true); // Initial link forwarding state (`true` forwards signals; `false` drops new transmissions).
         @class(::inet::flexray::FlexRayFaultLink);
+        @display("i=rodas/fault_link");
         @signal[linkStateChanged](type=long);
         @signal[frameCorrupted](type=long);
         @statistic[linkStateChanged](record=vector?);

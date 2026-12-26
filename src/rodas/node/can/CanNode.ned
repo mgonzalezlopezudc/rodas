@@ -46,7 +46,7 @@ module CanNode extends NodeBase
         pcapRecorder[*].dumpProtocols = default("can");
         pcapRecorder[*].helpers = default("inet::can::CanSocketCanPcapRecorderHelper");
         *.interfaceTableModule = default(absPath(".interfaceTable"));
-        @display("bgb=-,-,#f4f7fa,#b8c5d0,1;i=device/card");
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/can_node");
     gates:
         inout cang[numCanInterfaces] @allowUnconnected; // bidirectional physical CAN bus gates wired to each can[] interface
     submodules:
@@ -57,19 +57,19 @@ module CanNode extends NodeBase
             @display("p=135,720;is=s");
         }
         app[numApps]: <default("CanApp")> like IApp {
-            @display("p=290,230,column,100");
+            @display("p=270,140,row,250");
         }
         at: MessageDispatcher {
-            @display("p=405,330;b=6,300");
+            @display("p=645,205;b=120,12");
         }
         isotp: <default("")> like IProtocolLayer if typename != "" {
-            @display("p=520,230");
+            @display("p=385,320");
         }
         li: MessageDispatcher {
-            @display("p=635,330;b=6,300");
+            @display("p=645,425;b=120,12");
         }
         can[sizeof(cang)]: <default("CanInterface")> like ICanInterface {
-            @display("p=750,230,column,100");
+            @display("p=610,560,row,165");
         }
     connections allowunconnected:
         for i=0..numApps-1 {

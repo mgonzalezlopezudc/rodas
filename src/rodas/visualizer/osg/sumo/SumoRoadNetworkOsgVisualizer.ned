@@ -27,4 +27,5 @@ simple SumoRoadNetworkOsgVisualizer extends VisualizerBase
         string roadColor = default("#666B70"); // Fill color for asphalt road lanes and junctions (OMNeT++ color name or `#RRGGBB` hex string)
         string homeView = default(""); // Initial 3D camera viewpoint as six coordinates (`eyeX eyeY eyeZ targetX targetY targetZ` in metres); empty frames the network automatically
         @class(SumoRoadNetworkOsgVisualizer);
+        @display("i=rodas/vis_sumo_osg");
 }

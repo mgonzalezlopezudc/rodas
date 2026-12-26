@@ -33,4 +33,5 @@ module SumoPhysicalEnvironment extends PhysicalEnvironment
         string sumoManagerModule = default("^.sumoManager"); // Module path of the coordinating ~SumoScenarioManager supplying live vehicle poses
         xml vehicleGeometry = default(xml("<vehicles/>")); // Optional per-type geometry in metres; unspecified types use the default car
         @class(SumoPhysicalEnvironment);
+        @display("i=rodas/sumo_environment");
 }

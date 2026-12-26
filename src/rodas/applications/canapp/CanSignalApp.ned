@@ -26,5 +26,6 @@ simple CanSignalApp extends CanApp
         payloadPattern = "constant";
         dlc = -1;
         @class(CanSignalApp);
+        @display("i=rodas/can_app");
         @signal[signalReceived*](type=double); // One signal per field, named signalReceived followed by the field name.
 }

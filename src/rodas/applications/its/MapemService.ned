@@ -24,7 +24,7 @@ simple MapemService extends SimpleModule
         int stationId; // Originating 32-bit RSU ITS station identifier stamped into published MAPEM PDUs.
         double repeatInterval @unit(s) = default(1s); // Period between repeated transmissions of the active intersection topology.
         @class(MapemService);
-        @display("i=block/app");
+        @display("i=rodas/its_map");
         @signal[mapemSubmitted](type=inet::Packet); // Emitted whenever a MAPEM packet is submitted to BTP.
         @signal[mapemReceived](type=inet::Packet); // Emitted with an `InfrastructureMessageIndication<its::Mapem>` details object upon valid reception.
         @statistic[mapemSubmitted](record=count); // Total number of MAPEM packets submitted to BTP.

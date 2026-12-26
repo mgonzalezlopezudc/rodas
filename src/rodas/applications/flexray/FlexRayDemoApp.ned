@@ -42,7 +42,7 @@ simple FlexRayDemoApp extends SimpleModule like IFlexRayHost
         int dynamicCycleRepetition = default(8); // Cycle repetition period used for legacy dynamic buffer writes.
         double dynamicWriteInterval @unit(s) = default(40ms); // Legacy periodic write interval for `dynamicSlot`.
         @class(::inet::flexray::FlexRayDemoApp);
-        @display("i=block/app");
+        @display("i=rodas/flexray_app");
         @signal[runIssued](type=long);
         @signal[remoteWakeupChannel](type=long);
         @signal[wakeupCompletedChannel](type=long);

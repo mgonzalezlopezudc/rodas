@@ -17,7 +17,7 @@ module MergeVehicle extends SumoItsVehicle
         sumoManagerModule = "^.^.sumoManager";
     submodules:
         advice: CooperativeMergeApp {
-            @display("p=250,395");
+            @display("p=235,45");
         }
 }
 

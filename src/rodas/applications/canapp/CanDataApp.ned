@@ -18,4 +18,5 @@ simple CanDataApp extends CanApp
         payloadPattern = "constant";
         dlc = -1;
         @class(CanDataApp);
+        @display("i=rodas/can_app");
 }

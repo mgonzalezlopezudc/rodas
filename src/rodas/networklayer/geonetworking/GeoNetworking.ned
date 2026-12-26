@@ -45,7 +45,7 @@ simple GeoNetworking extends SimpleModule
         double maxPacketDataRate @unit(Bps) = default(100000Bps); // Maximum smoothed incoming byte rate allowed per sender before rate limiting.
         int maxForwardingBufferBytes @unit(B) = default(1024kB); // Maximum byte capacity of the GeoBroadcast forwarding buffer.
         @class(GeoNetworking);
-        @display("i=block/network2");
+        @display("i=rodas/geonetworking");
         @signal[packetSentToUpper](type=inet::Packet); // Accepted payload, including geographic delivery metadata, before transport processing.
         @signal[packetDropped](type=inet::Packet); // Emitted when an outgoing or incoming packet fails validation, rate, area, buffer, or lifetime checks.
         @signal[geoBroadcastAreaMatched](type=bool); // Destination membership after duplicate filtering, with the transport packet as details.

@@ -40,7 +40,7 @@ simple DenmHazardResponseApp extends SimpleModule
         double releaseDelay @unit(s) = default(0s); // Optional positive duration after which speed control is released; 0 disables timed release.
         bool releaseOnCancelOrExpire = default(true); // Removes only the matching action on cancellation or expiry.
         @class(DenmHazardResponseApp);
-        @display("i=block/app");
+        @display("i=rodas/its_denm");
         @signal[hazardReactionTriggered](type=double); // Emitted with the requested `warningSpeed` when a DENM triggers speed adaptation.
         @signal[hazardReactionCleared](type=long); // Emitted with 1 when the active DENM speed adaptation is released.
         @signal[vehicleSpeed](type=double); // Emitted with the vehicle scalar speed in m/s on each mobility state change.

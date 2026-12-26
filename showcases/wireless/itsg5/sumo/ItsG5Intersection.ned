@@ -23,7 +23,7 @@ module SumoIntersectionVehicle extends SumoItsVehicle
             managerModule = parent.sumoManagerModule;
             lightId = "crossing";
             linkIndex = parent.vehicleId == "west" ? 1 : 0;
-            @display("p=250,395");
+            @display("p=235,45");
         }
 }
 

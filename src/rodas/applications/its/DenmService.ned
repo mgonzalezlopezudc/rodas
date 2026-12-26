@@ -28,7 +28,7 @@ simple DenmService extends SimpleModule
         string positionModule = default("^.position"); // Module path to ~ItsPosition providing ITS timestamps.
         int trafficClass = default(0); // GeoNetworking traffic class (0..3) assigned to outgoing DENMs.
         @class(DenmService);
-        @display("i=block/app");
+        @display("i=rodas/its_denm");
         @signal[denmSubmitted](type=inet::Packet); // Emitted whenever an originated, updated, repeated, or cancelled DENM is submitted to BTP.
         @signal[denmReceived](type=inet::Packet); // Emitted when a non-duplicate, valid incoming DENM is accepted.
         @signal[denmExpired](type=long); // Expired sequence number, with full action ID in DenmService::Expiration details.

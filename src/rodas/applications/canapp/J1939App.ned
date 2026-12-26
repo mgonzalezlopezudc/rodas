@@ -16,6 +16,7 @@ simple J1939App extends CanApp
 {
     parameters:
         @class(::inet::can::J1939App);
+        @display("i=rodas/can_app");
         int priority = default(6);
         int pgn;
         int sourceAddress;

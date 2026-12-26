@@ -22,7 +22,7 @@ simple LinBus extends SimpleModule
 {
     parameters:
         @class(LinBus);
-        @display("i=block/bus");
+        @display("i=rodas/lin_bus");
         double bitrate @unit(bps) = default(19200bps); // Nominal bit rate.
         double slotDuration @unit(s) = default(10ms); // Time between header starts.
         object frameIds = default([]); // Legacy ordered list of signal identifiers (0..59).

@@ -26,4 +26,5 @@ simple FlexRayClusterConfiguration extends SimpleModule
     parameters:
         xml schedule; // XML `<cluster>` configuration document defining global cycle parameters, `<node>` settings, and `<transmit>` buffer assignments.
         @class(flexray::FlexRayClusterConfiguration);
+        @display("i=rodas/flexray_config");
 }

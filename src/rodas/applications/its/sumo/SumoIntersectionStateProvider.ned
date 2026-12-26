@@ -27,5 +27,5 @@ simple SumoIntersectionStateProvider extends SimpleModule
         int utcOriginMilliseconds; // UTC timestamp in milliseconds since the start of the year corresponding to simulation time `t = 0`.
         xml intersection; // XML intersection definition (`light`, `id`, optional `region`, `revision`, `x`, `y`, `<lane>`, `<node>`, `<connection>`).
         @class(SumoIntersectionStateProvider);
-        @display("i=block/app");
+        @display("i=rodas/its_spat");
 }

@@ -37,7 +37,7 @@ simple IsoTp extends SimpleModule like IIsoTp
 {
     parameters:
         @class(IsoTp);
-        @display("i=block/transport");
+        @display("i=rodas/isotp");
         string interfaceTableModule; // path to the host node's InterfaceTable module
         string interfaceName = default("can0"); // target CAN interface name in InterfaceTable (empty omits interface pinning)
         string frameFormat @enum("cbff","ceff","fbff","feff","xl") = default("cbff"); // CAN frame format used for outgoing ISO-TP PDUs (cbff, ceff, fbff, feff, or xl)

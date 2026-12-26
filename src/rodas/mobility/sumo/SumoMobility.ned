@@ -36,4 +36,5 @@ simple SumoMobility extends MobilityBase
         double initialBank @unit(deg) = 0deg; // Initial roll/bank angle (fixed at 0deg)
         coordinateSystemModule = ""; // Disabled because SUMO reports metric Cartesian coordinates
         @class(SumoMobility);
+        @display("i=rodas/sumo_mobility");
 }

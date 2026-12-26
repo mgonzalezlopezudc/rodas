@@ -26,4 +26,5 @@ simple SumoRoadNetworkCanvasVisualizer extends VisualizerBase
         xml roadNetwork; // Root `<net>` XML element of the SUMO `.net.xml` document shared with the traffic simulation
         double zIndex = default(-10); // Canvas figure Z-index controlling draw order relative to other layers
         @class(SumoRoadNetworkCanvasVisualizer);
+        @display("i=rodas/vis_sumo_canvas");
 }

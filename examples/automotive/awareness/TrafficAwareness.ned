@@ -18,20 +18,20 @@ module PerceptionStation extends ItsStation
         mapemEnabled = false;
         spatemEnabled = false;
         btp.localPorts = [2001, 2002, 2018, 60002];
-        @display("bgb=720,700,#f4f7fa,#b8c5d0,1");
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1");
     submodules:
         vam: VamService {
             stationType = parent.stationType;
             stationId = parent.stationId;
-            @display("p=75,505");
+            @display("p=55,210");
         }
         cpm: PerceptionService {
             service = "cpm";
             stationId = parent.stationId;
-            @display("p=75,615");
+            @display("p=805,210");
         }
         detector: CamStoppedVehicleDetector if roadsideUnit {
-            @display("p=450,505");
+            @display("p=235,45");
         }
     connections:
         vam.lowerLayerOut --> btp.upperLayerIn++;

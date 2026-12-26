@@ -33,7 +33,7 @@ simple CorridorPriorityApp extends SimpleModule
         double advanceDistance @unit(m) = default(90m); // Request priority within this distance before each stop line.
         double maxCamAge @unit(s) = default(300ms); // Ignore older reports.
         @class(CorridorPriorityApp);
-        @display("i=block/control");
+        @display("i=rodas/its_spat");
         @signal[priorityRequested](type=long); // Zero-based index of the controller asked to start yellow.
         @statistic[priorityRequested](record=count,vector);
 }

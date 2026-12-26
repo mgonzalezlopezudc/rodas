@@ -13,7 +13,7 @@ simple VehicleCommandAdapter extends SimpleModule
     parameters:
         bool canInput = default(true);
         @class(::inet::automotive::VehicleCommandAdapter);
-        @display("i=block/fork");
+        @display("i=rodas/automotive_gateway");
     gates:
         input in;
         output out[];
@@ -25,7 +25,7 @@ simple LinTelemetry extends SimpleModule
     parameters:
         string sourceModule = default("^.master"); // Bus or cluster that emits linFrame
         @class(::inet::automotive::LinTelemetry);
-        @display("i=block/source");
+        @display("i=rodas/lin_app");
     gates:
         output out;
 }

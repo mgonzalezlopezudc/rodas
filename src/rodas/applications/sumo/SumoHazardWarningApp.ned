@@ -22,4 +22,5 @@ simple SumoHazardWarningApp extends UdpSink
         bool respondToWarning = default(true); // Whether receiving a warning packet triggers a SUMO speed request
         double warningSpeed @unit(mps); // Target vehicle speed requested from SUMO when a warning is received
         @class(SumoHazardWarningApp);
+        @display("i=rodas/its_denm");
 }

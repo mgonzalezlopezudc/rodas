@@ -33,7 +33,7 @@ import rodas.visualizer.osg.sumo.traffic.SumoTrafficOsgVisualizer;
 module SumoHighwayVehicle extends ItsStation
 {
     parameters:
-        @display("bgb=720,590,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=vs");
+        @display("bgb=-,-,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=vs");
         string vehicleId;
         string sumoManagerModule;
         int utcOriginMilliseconds = default(3599500);
@@ -57,14 +57,14 @@ module SumoHighwayVehicle extends ItsStation
     submodules:
         hazardResponse: DenmHazardResponseApp {
             respondToHazard = parent.hazardResponseEnabled;
-            @display("p=250,395");
+            @display("p=235,45");
         }
         rampObserver: IntersectionObservationApp if observeRampSignal {
             sourceStationId = 101;
             ingressLane = 1;
             egressLane = 2;
             utcOriginMilliseconds = parent.utcOriginMilliseconds;
-            @display("p=250,505");
+            @display("p=760,45");
         }
 }
 

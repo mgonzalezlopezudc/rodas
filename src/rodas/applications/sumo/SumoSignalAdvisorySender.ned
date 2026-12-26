@@ -23,4 +23,5 @@ simple SumoSignalAdvisorySender extends UdpBasicApp
         string sumoManagerModule; // Module path of the coordinating ~SumoScenarioManager
         string controllerId; // SUMO traffic light controller ID to sample and broadcast (must appear in `trafficLightIds`)
         @class(SumoSignalAdvisorySender);
+        @display("i=rodas/its_spat");
 }

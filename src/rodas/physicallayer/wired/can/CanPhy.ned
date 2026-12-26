@@ -32,7 +32,7 @@ simple CanPhy extends SimpleModule like ICanPhy
 {
     parameters:
         @class(CanPhy);
-        @display("i=block/wrxtx");
+        @display("i=rodas/can_phy");
         double nominalBitrate @unit(bps) = default(500kbps); // nominal CAN bit rate for arbitration, control fields, and Classical CAN
         double fdDataBitrate @unit(bps) = default(2Mbps); // fast data-phase bit rate used when CAN FD Bit Rate Switch (BRS) is active
         double xlDataBitrate @unit(bps) = default(10Mbps); // fast data-phase bit rate used for CAN XL frames

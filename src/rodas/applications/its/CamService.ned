@@ -42,7 +42,7 @@ simple CamService extends SimpleModule
         double dccMinimumInterval @unit(s) = default(100ms); // Baseline minimum CAM generation interval in `[100ms, 1s]`.
         double roadsideInterval @unit(s) = default(500ms); // Fixed CAM transmission interval in RSU mode (must be >= `500ms`).
         @class(CamService);
-        @display("i=block/app");
+        @display("i=rodas/its_cam");
         @signal[camPositionSampled](type=long); // TimestampIts in milliseconds from the position provider, before triggering a CAM.
         @signal[camGenerated](type=inet::Packet); // Emitted when a CAM is generated and submitted to BTP.
         @signal[camTransmitted](type=inet::Packet); // Emitted when a generated CAM begins PHY transmission on the radio.

@@ -46,6 +46,7 @@ simple EmergencyBrakeApp extends SimpleModule
         double deadlineStep @unit(s) = default(10ms);
         double processingAllowance @unit(s) = default(0s);
         @class(EmergencyBrakeApp);
+        @display("i=rodas/brake_actuator");
         @signal[brakeEngaged](type=long);
         @statistic[brakeEngaged](record=vector);
 }

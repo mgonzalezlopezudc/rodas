@@ -24,4 +24,5 @@ simple ItsG5Llc extends Ieee80211LlcLpd
     parameters:
         int legacyEtherType = default(-1); // EtherType whose packets default to `ITS_G5_NON_NGV_10` when no ~ItsG5TransmissionReq tag is present (-1 disables).
         @class(ItsG5Llc);
+        @display("i=rodas/itsg5_mac");
 }

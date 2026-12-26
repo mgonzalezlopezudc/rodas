@@ -21,5 +21,6 @@ module ItsG5Mac extends Ieee80211Mac
 {
     parameters:
         @class(ItsG5Mac);
+        @display("i=rodas/itsg5_mac");
         tx.typename = "ItsG5Tx"; // Uses the ITS-G5 transmitter supporting non-NGV duration signaling and repetitions.
 }

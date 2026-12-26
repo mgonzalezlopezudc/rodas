@@ -32,4 +32,5 @@ simple SumoSignalAdvisoryReceiver extends UdpSink
         double maximumAge @unit(s); // Nonnegative maximum allowed age of an incoming advisory relative to simulation time
         double holdTime @unit(s); // Positive duration for which `advisorySpeed` is held before releasing speed control to SUMO
         @class(SumoSignalAdvisoryReceiver);
+        @display("i=rodas/its_spat");
 }

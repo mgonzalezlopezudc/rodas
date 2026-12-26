@@ -22,7 +22,7 @@ simple ItsG5RadioEnvironmentMeasurement extends SimpleModule
     parameters:
         string radioModule = default("^.radio"); // Module path to the observed IEEE 802.11 radio.
         @class(ItsG5RadioEnvironmentMeasurement);
-        @display("i=block/timer");
+        @display("i=rodas/itsg5_cbr");
         @signal[channelBusyPercentage](type=long); // Integer channel busy percentage [0, 100] emitted every 100 ms.
         @signal[localChannelBusyRatio](type=double); // Normalized local CBR in [0, 1] emitted every 100 ms (NaN when unavailable).
         @statistic[channelBusyPercentage](record=vector); // Recorded time series of integer channel busy percentage.

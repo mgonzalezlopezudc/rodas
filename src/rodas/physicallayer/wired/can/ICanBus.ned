@@ -17,7 +17,7 @@ package rodas.physicallayer.wired.can;
 moduleinterface ICanBus
 {
     parameters:
-        @display("i=misc/node_vs");
+        @display("i=rodas/can_bus");
     gates:
         inout port[]; // bidirectional bus port vector connecting attached CAN transceivers
 }

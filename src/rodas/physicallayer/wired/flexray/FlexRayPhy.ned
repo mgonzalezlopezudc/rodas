@@ -28,6 +28,7 @@ simple FlexRayPhy extends SimpleModule
         string clockModule; // Path to the node's ~OscillatorBasedClock module used for bit timing and reference strobe capture.
         bool initiallyAwake; // Whether the bus driver starts enabled (`true`) or asleep listening for remote wakeup (`false`).
         @class(::inet::flexray::FlexRayPhy);
+        @display("i=rodas/flexray_phy");
         @signal[wireTransmissionStarted](type=cPacket);
         @signal[wireTransmissionEnded](type=long);
         @signal[wireReceptionStarted](type=cPacket);

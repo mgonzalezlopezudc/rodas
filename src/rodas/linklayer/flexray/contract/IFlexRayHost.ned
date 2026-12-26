@@ -16,6 +16,8 @@ package rodas.linklayer.flexray.contract;
 //
 moduleinterface IFlexRayHost
 {
+    parameters:
+        @display("i=rodas/flexray_app");
     gates:
         input flexrayIn; // Receives FlexRay frame indications (~FlexRayInd) and controller status indications (~FlexRayStatusInd).
         output flexrayOut; // Sends FlexRay buffer writes (~FlexRayReq) and controller commands (~FlexRayCommandReq).

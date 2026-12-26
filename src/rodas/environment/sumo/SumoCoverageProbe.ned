@@ -34,6 +34,7 @@ simple SumoCoverageProbe extends SimpleModule
         double startTime @unit(s) = default(0s); // First measurement time
         double interval @unit(s); // Time between measurements
         @class(SumoCoverageProbe);
+        @display("i=rodas/probe_recorder");
         @signal[receivedPower](type=double; unit=W);
         @statistic[receivedPower](unit=W; record=vector; interpolationmode=none);
 }

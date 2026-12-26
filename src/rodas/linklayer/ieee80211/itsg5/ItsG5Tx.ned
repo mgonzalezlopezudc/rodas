@@ -20,4 +20,5 @@ import inet.linklayer.ieee80211.mac.Tx;
 simple ItsG5Tx extends Tx
 {
     @class(ItsG5Tx);
+    @display("i=rodas/itsg5_mac");
 }

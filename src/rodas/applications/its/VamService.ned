@@ -22,7 +22,7 @@ simple VamService extends SimpleModule
         double lowFrequencyInterval @unit(s) = default(2s); // Minimum elapsed time before including the profile again.
         string positionModule = default("^.position");
         @class(VamService);
-        @display("i=block/app");
+        @display("i=rodas/its_perception");
         @signal[reportSubmitted](type=inet::Packet);
         @signal[reportReceived](type=inet::Packet);
         @signal[reportAge](type=simtime_t);

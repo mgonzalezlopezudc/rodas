@@ -38,29 +38,29 @@ module CanInterface extends NetworkInterface like ICanInterface
         *.interfaceTableModule = default(absPath(this.interfaceTableModule));
         mac.bitrate = default(this.bitrate);
         phy.nominalBitrate = default(this.bitrate);
-        @display("bgb=790,340,#f4f7fa,#b8c5d0,1");
+        @display("bgb=745,425,#f4f7fa,#b8c5d0,1;i=rodas/can_interface");
     gates:
         input upperLayerIn; // input gate for outgoing packets from upper layers or dispatchers
         output upperLayerOut; // output gate delivering accepted incoming CAN frames to upper layers
         inout phys; // bidirectional physical connection to the shared CAN bus (ICanBus)
     submodules:
         egressTC: <default("")> like ITrafficConditioner if typename != "" {
-            @display("p=315,90");
+            @display("p=465,65");
         }
         ingressTC: <default("")> like ITrafficConditioner if typename != "" {
-            @display("p=730,160");
+            @display("p=675,150");
         }
         queue: <default("PacketQueue")> like IPacketQueue {
             parameters:
                 comparatorClass = default("inet::can::CanIdPacketComparator");
                 packetCapacity = default(1000);
-                @display("p=450,175");
+                @display("p=315,150");
         }
         mac: <default("CanMac")> like ICanMac {
-            @display("p=570,250");
+            @display("p=525,250");
         }
         phy: <default("CanPhy")> like ICanPhy {
-            @display("p=730,250");
+            @display("p=395,350");
         }
     connections:
         upperLayerIn --> { @display("m=n"); } --> egressTC.in if exists(egressTC);

@@ -29,4 +29,5 @@ simple SumoTrafficCanvasVisualizer extends VisualizerBase
         double zIndex = default(-5); // Canvas figure Z-index for the unbound vehicle marker layer
         double pedestrianZIndex = default(this.zIndex + 2); // Canvas figure Z-index for the unbound pedestrian marker layer (defaults above the signal overlay)
         @class(SumoTrafficCanvasVisualizer);
+        @display("i=rodas/vis_sumo_canvas");
 }

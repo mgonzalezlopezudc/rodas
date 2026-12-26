@@ -24,4 +24,5 @@ simple AutomotiveEventChainCanvasVisualizer extends VisualizerBase like IAutomot
         string monitorModule = default(".onboard.receiver.sink");
         string mobilityModule = default(".rear.mobility");
         @class(AutomotiveEventChainCanvasVisualizer);
+        @display("i=rodas/vis_eventchain");
 }

@@ -32,5 +32,5 @@ simple SumoNodeManager extends SimpleModule
         double equipmentRate = default(1); // Per-vehicle selection probability in [0, 1] applied after `vehicleIds` and `vehicleTypeIds` filtering
         int equipmentSeed = default(0); // Unsigned 32-bit seed combined with each vehicle ID for deterministic `equipmentRate` sampling
         @class(SumoNodeManager);
-        @display("i=block/control");
+        @display("i=rodas/sumo_manager");
 }

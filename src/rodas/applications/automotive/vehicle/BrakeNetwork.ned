@@ -29,6 +29,7 @@ simple BrakeCanApp extends CanApp
         autoReplyRtr = false;
         useIsoTp = false;
         @class(::inet::automotive::BrakeCanApp);
+        @display("i=rodas/brake_actuator");
         @lifecycleSupport;
         @signal[brakeCommand](type=long);
         @signal[brakeCommandSerial](type=long); // Snapshot serial. Details carry the DENM that triggered this snapshot.
@@ -51,6 +52,7 @@ simple BrakeActuator extends FlexRayDemoApp
         int brakeChannel = default(0); // A (0), B (1), or either (-1) with duplicate suppression.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates in multi-event mode.
         @class(::inet::automotive::BrakeActuator);
+        @display("i=rodas/brake_actuator");
         @lifecycleSupport;
         @signal[brakeApplied](type=long);
         @signal[brakeReleased](type=long);
@@ -70,7 +72,7 @@ simple BrakeCommandSink extends SimpleModule
         string transport = default("Ethernet"); // Transport name in event logs.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates.
         @class(::inet::automotive::BrakeCommandSink);
-        @display("i=block/control");
+        @display("i=rodas/brake_actuator");
         @lifecycleSupport;
         @signal[brakeApplied](type=long);
         @signal[brakeReleased](type=long);

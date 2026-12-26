@@ -36,7 +36,7 @@ simple CrossingRiskDetector extends SimpleModule
         bool broadcast = default(true);
         bool monitorOnly = default(false); // Record motion for comparison without performing roadside detection.
         @class(CrossingRiskDetector);
-        @display("i=block/app");
+        @display("i=rodas/its_denm");
         @signal[turningDistance](type=double);
         @signal[throughDistance](type=double);
         @signal[turningSpeed](type=double);

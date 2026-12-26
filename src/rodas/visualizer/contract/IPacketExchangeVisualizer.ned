@@ -14,4 +14,6 @@ import inet.visualizer.contract.IVisualizer;
 //
 moduleinterface IPacketExchangeVisualizer extends IVisualizer
 {
+    parameters:
+        @display("i=rodas/vis_exchange");
 }

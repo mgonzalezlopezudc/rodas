@@ -31,6 +31,7 @@ simple FlexRayActiveStar extends SimpleModule
         double setupWindow @unit(s) = default(500ns); // Contention admission window (up to `500ns`) following the first selected ingress for admitting concurrent contenders.
         double wakeupReactionTime @unit(s) = default(70us); // Delay (up to `70us`) after wakeup pattern detection before forwarding becomes enabled.
         @class(::inet::flexray::FlexRayActiveStar);
+        @display("i=rodas/flexray_star");
         @signal[starWakeupDetected](type=long);
         @signal[starState](type=long);
         @signal[branchForwarded](type=cPacket);

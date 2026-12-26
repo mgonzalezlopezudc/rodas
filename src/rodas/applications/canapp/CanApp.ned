@@ -31,7 +31,7 @@ simple CanApp like IApp
 {
     parameters:
         @class(CanApp);
-        @display("i=block/app");
+        @display("i=rodas/can_app");
         string interfaceTableModule = default("^.interfaceTable"); // path to the InterfaceTable module used to resolve interfaceName
         string clockModule = default(""); // relative path to an optional IClock module (empty uses simulation time)
         string interfaceName = default("can0"); // target CAN interface name in InterfaceTable (empty uses default routing)

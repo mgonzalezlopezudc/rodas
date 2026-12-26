@@ -16,23 +16,23 @@ module ItsG5LoadStation
         string osgModel = default("");
         string osgModelColor = default("");
         @networkNode;
-        @display("bgb=390,250,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=s");
+        @display("bgb=500,260,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=s");
     submodules:
         mobility: StationaryMobility {
-            @display("p=95,60");
+            @display("p=410,70");
         }
         interfaceTable: InterfaceTable {
-            @display("p=295,60");
+            @display("p=410,170");
         }
         endpoint: ItsG5ReplayEndpoint {
             radioModule = "^.wlan.radio";
             channelAccessModule = "^.wlan.mac.hcf";
-            @display("p=95,170");
+            @display("p=90,70");
         }
         wlan: ItsG5Interface {
             interfaceTableModule = absPath("^.interfaceTable");
             radio.antenna.mobilityModule = "^.^.^.mobility";
-            @display("p=295,170");
+            @display("p=260,170");
         }
     connections allowunconnected:
         endpoint.out --> wlan.upperLayerIn;

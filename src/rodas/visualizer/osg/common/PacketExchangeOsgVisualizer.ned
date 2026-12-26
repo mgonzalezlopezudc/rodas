@@ -24,4 +24,5 @@ simple PacketExchangeOsgVisualizer extends PacketExchangeVisualizerBase like IPa
         double senderOffsetZ @unit(m) = default(0m); // Height above the sender's mobility reference
         double receiverOffsetZ @unit(m) = default(0m); // Height above the receiving node
         @class(PacketExchangeOsgVisualizer);
+        @display("i=rodas/vis_exchange");
 }

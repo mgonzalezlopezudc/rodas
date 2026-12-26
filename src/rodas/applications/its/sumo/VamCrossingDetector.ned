@@ -24,7 +24,7 @@ simple VamCrossingDetector extends SimpleModule
         double maxReportAge @unit(s) = default(250ms);
         double maxLateralDistance @unit(m) = default(2m);
         @class(VamCrossingDetector);
-        @display("i=block/app");
+        @display("i=rodas/its_perception");
         @signal[crossingRisk](type=long);
         @signal[staleReport](type=long);
         @signal[turningEta](type=double);

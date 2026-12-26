@@ -24,6 +24,7 @@ simple CamStoppedVehicleDetector extends SimpleModule
         int validity @unit(s) = default(30s); // DENM validity in seconds.
         int radius @unit(m) = default(500m); // GeoBroadcast radius in metres.
         @class(CamStoppedVehicleDetector);
+        @display("i=rodas/its_cam");
         @signal[nearbyStoppedVehicles](type=long); // Number of fresh, sustained stops near each qualified CAM.
         @statistic[nearbyStoppedVehicles](record=vector,max);
 }

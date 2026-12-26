@@ -25,7 +25,7 @@ simple ItsG5LocalBusyRatio extends SimpleModule
     parameters:
         string radioModule = default("^.radio"); // Module path to the observed IEEE 802.11 scalar radio.
         @class(ItsG5LocalBusyRatio);
-        @display("i=block/timer");
+        @display("i=rodas/itsg5_cbr");
         @signal[localChannelBusyRatio](type=double); // Measured local CBR in [0, 1] per 100 ms window, or NaN when unavailable.
         @statistic[localChannelBusyRatio](record=vector; interpolationmode=sample-hold); // Recorded local channel busy ratio time series.
 }

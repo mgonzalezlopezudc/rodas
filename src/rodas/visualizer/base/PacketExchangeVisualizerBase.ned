@@ -23,4 +23,5 @@ simple PacketExchangeVisualizerBase extends VisualizerBase
         int maxExchanges = default(8); // Recent distinct directed pairs
         double fadeOutTime @unit(s) = default(450ms); // Persistence in simulation time
         @class(-);
+        @display("i=rodas/vis_exchange");
 }

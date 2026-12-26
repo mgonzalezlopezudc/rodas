@@ -27,4 +27,5 @@ simple CanLatestValueQueue extends PacketQueue
 {
     parameters:
         @class(CanLatestValueQueue);
+        @display("i=rodas/can_queue");
 }

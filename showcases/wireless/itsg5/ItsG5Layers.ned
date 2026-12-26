@@ -13,8 +13,8 @@ import inet.visualizer.canvas.physicallayer.PhysicalLinkCanvasVisualizer;
 network ItsG5Layers extends ItsG5Road
 {
     parameters:
-        @figure[key](type=text; pos=481,22; text="Gold ring  Forward    Olive  PHY    Cyan  MAC"; font=Sans,10; color=#bce9e5);
-        @display("bgb=830,490,#edf4f4");
+        @figure[key](type=text; pos=481,22; text="Gold ring  Forward    Cyan  MAC    Olive  PHY"; font=Sans,10; color=#bce9e5);
+        @display("bgb=830,620,#edf4f4");
     submodules:
         forwardingVisualizer: PacketExchangeCanvasVisualizer {
             displayExchanges = true;
@@ -22,7 +22,7 @@ network ItsG5Layers extends ItsG5Road
             endSignal = "";
             lineColor = "#d8a100";
             fadeOutTime = 180ms;
-            @display("p=145,445;is=vs");
+            @display("p=615,454;is=vs");
         }
         physicalLinkVisualizer: PhysicalLinkCanvasVisualizer {
             displayLinks = true;
@@ -32,7 +32,7 @@ network ItsG5Layers extends ItsG5Road
             lineColor = "olive";
             labelColor = "olive";
             labelFormat = "";
-            @display("p=415,445;is=vs");
+            @display("p=615,576;is=vs");
         }
         dataLinkVisualizer: DataLinkCanvasVisualizer {
             displayLinks = true;
@@ -42,6 +42,6 @@ network ItsG5Layers extends ItsG5Road
             lineColor = "darkcyan";
             labelColor = "darkcyan";
             labelFormat = "";
-            @display("p=685,445;is=vs");
+            @display("p=615,515;is=vs");
         }
 }

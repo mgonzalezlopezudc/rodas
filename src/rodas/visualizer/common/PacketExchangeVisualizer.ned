@@ -18,7 +18,7 @@ module PacketExchangeVisualizer like IPacketExchangeVisualizer
     parameters:
         string visualizationTargetModule = default("^");
         string visualizationSubjectModule = default("^");
-        @display("bgb=300,200,#f4f7fa,#b8c5d0,1;i=block/app");
+        @display("bgb=300,200,#f4f7fa,#b8c5d0,1;i=rodas/vis_exchange");
     submodules:
         canvasVisualizer: <default(firstAvailableOrEmpty("PacketExchangeCanvasVisualizer"))> like IPacketExchangeVisualizer if typename != "" {
             visualizationTargetModule = default(absPath(parent.visualizationTargetModule));

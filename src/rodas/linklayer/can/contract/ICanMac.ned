@@ -19,5 +19,5 @@ import inet.linklayer.contract.IMacProtocol;
 moduleinterface ICanMac extends IMacProtocol
 {
     parameters:
-        @display("i=block/rxtx");
+        @display("i=rodas/can_mac");
 }

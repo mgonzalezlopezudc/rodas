@@ -22,4 +22,5 @@ simple PacketExchangeCanvasVisualizer extends PacketExchangeVisualizerBase like 
         string panelPosition = default("20 20"); // Canvas x and y
         int panelIndex = default(0); // Column in the row of counters
         @class(PacketExchangeCanvasVisualizer);
+        @display("i=rodas/vis_exchange");
 }

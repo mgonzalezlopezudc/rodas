@@ -20,4 +20,5 @@ simple Ieee80211MgmtOcb extends Ieee80211MgmtAdhoc
 {
     parameters:
         @class(Ieee80211MgmtOcb);
+        @display("i=rodas/itsg5_mac");
 }

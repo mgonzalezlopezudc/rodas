@@ -25,4 +25,5 @@ simple SumoTrafficOsgVisualizer extends VisualizerBase
         bool displayPedestrianMarkers = default(false); // Enables 3D OSG pedestrian models for unbound active SUMO pedestrians
         string sumoManagerModule = default("^.sumoManager"); // Module path of the coordinating ~SumoScenarioManager
         @class(SumoTrafficOsgVisualizer);
+        @display("i=rodas/vis_sumo_osg");
 }

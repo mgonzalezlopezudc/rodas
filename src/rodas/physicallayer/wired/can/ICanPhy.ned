@@ -17,7 +17,7 @@ package rodas.physicallayer.wired.can;
 moduleinterface ICanPhy
 {
     parameters:
-        @display("i=block/wrxtx");
+        @display("i=rodas/can_phy");
     gates:
         input upperLayerIn; // input gate from the CAN MAC sublayer
         output upperLayerOut; // output gate to the CAN MAC sublayer

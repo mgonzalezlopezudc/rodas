@@ -21,4 +21,5 @@ simple AutomotiveBusCanvasVisualizer extends VisualizerBase like IAutomotiveBusV
         string moduleFilter = default("**"); // pattern matched against the source module's full path
         string panelPosition = default("20 20"); // canvas x and y coordinates
         @class(AutomotiveBusCanvasVisualizer);
+        @display("i=rodas/vis_bus");
 }

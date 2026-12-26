@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="768" viewBox="0 0 512 384" fill="none"
+     stroke="#122d49" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <title>RODAS NED module icons</title>
+  <!-- Export each top-level group by ID from the repository root:
+       rsvg-convert -i can_node -w 44 images/rodas/icons.svg -o images/rodas/can_node.png
+       Use widths 18, 28, 44, 66 and 110 for _vs, _s, base, _l and _vl. -->
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#57d8ff"/><stop offset="1" stop-color="#1d6feb"/>
+    </linearGradient>
+    <linearGradient id="teal" x2="0" y2="1">
+      <stop stop-color="#5cf2cf"/><stop offset="1" stop-color="#009f95"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffdf6b"/><stop offset="1" stop-color="#f07d1a"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#94e2ff"/><stop offset="1" stop-color="#3b82b8"/>
+    </linearGradient>
+    <linearGradient id="coral" x2="0" y2="1">
+      <stop stop-color="#ff836b"/><stop offset="1" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="emerald" x2="0" y2="1">
+      <stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#0f8a5f"/>
+    </linearGradient>
+    <linearGradient id="indigo" x2="0" y2="1">
+      <stop stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="violet" x2="0" y2="1">
+      <stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.8" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#b7ddf5"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#36587c"/><stop offset="1" stop-color="#122d49"/>
+    </linearGradient>
+    <clipPath id="tileClip"><rect x="7" y="7" width="50" height="50" rx="10"/></clipPath>
+    <rect id="bounds" width="64" height="64" stroke="none" fill="transparent"/>
+  </defs>
+  <g id="can_node" transform="translate(0 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Rugged automotive CAN ECU housing with mounting flanges, heatsink ribs & teal harness plugs -->
+    <rect x="4" y="20" width="56" height="16" rx="4" fill="url(#glass)" stroke-width="2.4"/>
+    <circle cx="8.5" cy="28" r="1.8" fill="#122d49" stroke="none"/>
+    <circle cx="55.5" cy="28" r="1.8" fill="#122d49" stroke="none"/>
+    <rect x="11" y="9" width="42" height="37" rx="6" fill="url(#ink)"/>
+    <path d="M18 14v5M25 14v5M32 14v5M39 14v5M46 14v5" stroke="#5d84ab" stroke-width="2.4"/>
+    <rect x="16" y="23" width="32" height="17" rx="3.5" fill="url(#teal)" stroke-width="2.2"/>
+    <path d="M21 31.5h5l3-5 5 10 3-5h6" stroke="#ffffff" stroke-width="2.6"/>
+    <rect x="16" y="46" width="13" height="9" rx="2" fill="url(#teal)" stroke-width="2.4"/>
+    <rect x="35" y="46" width="13" height="9" rx="2" fill="url(#teal)" stroke-width="2.4"/>
+    <path d="M20 50.5h5M39 50.5h5" stroke="#122d49" stroke-width="2.2"/>
+  </g>
+  <g id="flexray_node" transform="translate(64 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Dual-channel deterministic FlexRay ECU housing with mounting flanges & amber TDMA dial -->
+    <rect x="4" y="20" width="56" height="16" rx="4" fill="url(#glass)" stroke-width="2.4"/>
+    <circle cx="8.5" cy="28" r="1.8" fill="#122d49" stroke="none"/>
+    <circle cx="55.5" cy="28" r="1.8" fill="#122d49" stroke="none"/>
+    <rect x="11" y="9" width="42" height="37" rx="6" fill="url(#ink)"/>
+    <path d="M18 14v4M25 14v4M32 14v4M39 14v4M46 14v4" stroke="#8a7456" stroke-width="2.4"/>
+    <rect x="16" y="21" width="32" height="20" rx="3.5" fill="url(#amber)" stroke-width="2.2"/>
+    <circle cx="32" cy="31" r="7.5" fill="#ffffff" stroke-width="2.1"/>
+    <path d="M32 26.5v4.5l3.5 2.2" stroke="#122d49" stroke-width="2.3"/>
+    <rect x="16" y="46" width="13" height="9" rx="2" fill="url(#amber)" stroke-width="2.4"/>
+    <rect x="35" y="46" width="13" height="9" rx="2" fill="url(#amber)" stroke-width="2.4"/>
+    <circle cx="22.5" cy="50.5" r="2" fill="#122d49" stroke="none"/>
+    <circle cx="41.5" cy="50.5" r="2" fill="#122d49" stroke="none"/>
+  </g>
+  <g id="its_station" transform="translate(128 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Connected ITS-G5 vehicle with V2X radio arcs -->
+    <path d="M18 13q14-10 28 0" stroke="#1d6feb" stroke-width="3.2"/>
+    <path d="M23 19q9-6 18 0" stroke="#00b6a9" stroke-width="3.2"/>
+    <path d="M7 36l8-10q2-2.5 6-2.5h15q4 0 7 3l7 8.5 7 2q4 1.2 4 6.5v4.5q0 3-3.5 3H9.5q-3.5 0-3.5-3.5v-8z" fill="url(#blue)"/>
+    <path d="M13 35l7-8.5h14q3 0 5 2l5.5 6.5z" fill="url(#glass)" stroke-width="2.2"/>
+    <path d="M29 26.5v8.5" stroke-width="2.2"/>
+    <path d="M7 42h3" stroke="#ff6b57" stroke-width="3.4"/>
+    <path d="M53 42h4" stroke="#fff3a8" stroke-width="3.4"/>
+    <circle cx="17" cy="51" r="6.5" fill="url(#ink)"/>
+    <circle cx="17" cy="51" r="2.6" fill="#dff7ff" stroke="none"/>
+    <circle cx="47" cy="51" r="6.5" fill="url(#ink)"/>
+    <circle cx="47" cy="51" r="2.6" fill="#dff7ff" stroke="none"/>
+  </g>
+  <g id="lin_node" transform="translate(192 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Compact single-wire LIN body electronics responder module -->
+    <rect x="9" y="11" width="46" height="35" rx="8" fill="url(#steel)"/>
+    <rect x="15" y="17" width="34" height="23" rx="4" fill="url(#glass)" stroke-width="2.2"/>
+    <circle cx="23" cy="28.5" r="3.5" fill="url(#steel)" stroke-width="2"/>
+    <path d="M30 25h13M30 32h9" stroke="#122d49" stroke-width="2.6"/>
+    <path d="M32 46v11" stroke="#122d49" stroke-width="3.4"/>
+    <rect x="25" y="45" width="14" height="7" rx="2" fill="url(#ink)" stroke-width="2.2"/>
+    <circle cx="32" cy="57" r="3" fill="url(#steel)" stroke-width="2"/>
+  </g>
+  <g id="can_bus" transform="translate(256 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Dual-wire terminated CAN differential bus with drop taps -->
+    <path d="M10 26h44" stroke="#009f95" stroke-width="4.2"/>
+    <path d="M10 38h44" stroke="#122d49" stroke-width="4.2"/>
+    <rect x="5" y="21" width="7" height="22" rx="2" fill="url(#teal)" stroke-width="2.4"/>
+    <rect x="52" y="21" width="7" height="22" rx="2" fill="url(#teal)" stroke-width="2.4"/>
+    <path d="M21 12v14M32 12v26M43 12v14" stroke="#122d49" stroke-width="2.8"/>
+    <path d="M21 38v14M43 38v14" stroke="#122d49" stroke-width="2.8"/>
+    <circle cx="21" cy="11" r="4" fill="url(#teal)" stroke-width="2.4"/>
+    <circle cx="32" cy="11" r="4" fill="url(#teal)" stroke-width="2.4"/>
+    <circle cx="43" cy="11" r="4" fill="url(#teal)" stroke-width="2.4"/>
+    <circle cx="21" cy="53" r="4" fill="url(#glass)" stroke-width="2.4"/>
+    <circle cx="43" cy="53" r="4" fill="url(#glass)" stroke-width="2.4"/>
+  </g>
+  <g id="lin_bus" transform="translate(320 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Single-wire LIN bus with master header node and scheduled responder taps -->
+    <path d="M17 32h41" stroke="#3b82b8" stroke-width="4.4"/>
+    <path d="M17 32h41" stroke="#122d49" stroke-width="1.6"/>
+    <rect x="5" y="20" width="16" height="24" rx="4" fill="url(#ink)"/>
+    <circle cx="13" cy="32" r="3.5" fill="#7be0ff" stroke="none"/>
+    <path d="M31 32v-15M44 32v15M55 32v-15" stroke="#122d49" stroke-width="2.8"/>
+    <rect x="26" y="10" width="10" height="9" rx="2.5" fill="url(#steel)" stroke-width="2.2"/>
+    <rect x="39" y="45" width="10" height="9" rx="2.5" fill="url(#steel)" stroke-width="2.2"/>
+    <rect x="50" y="10" width="10" height="9" rx="2.5" fill="url(#steel)" stroke-width="2.2"/>
+  </g>
+  <g id="flexray_star" transform="translate(384 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- FlexRay Active Star coupler radiating four active branches -->
+    <path d="M13 13l12 12M51 13L39 25M13 51l12-12M51 51L39 39" stroke="#122d49" stroke-width="3.6"/>
+    <circle cx="11" cy="11" r="5" fill="url(#glass)" stroke-width="2.5"/>
+    <circle cx="53" cy="11" r="5" fill="url(#glass)" stroke-width="2.5"/>
+    <circle cx="11" cy="53" r="5" fill="url(#glass)" stroke-width="2.5"/>
+    <circle cx="53" cy="53" r="5" fill="url(#glass)" stroke-width="2.5"/>
+    <polygon points="32,14 47,22.5 47,41.5 32,50 17,41.5 17,22.5" fill="url(#amber)"/>
+    <circle cx="32" cy="32" r="6" fill="#ffffff" stroke-width="2.4"/>
+  </g>
+  <g id="fault_link" transform="translate(448 0)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Fault-injecting wire junction with high-contrast coral lightning bolt -->
+    <path d="M5 32h16M43 32h16" stroke="#122d49" stroke-width="4.4"/>
+    <circle cx="10" cy="32" r="4.5" fill="url(#glass)" stroke-width="2.5"/>
+    <circle cx="54" cy="32" r="4.5" fill="url(#glass)" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="18" fill="url(#coral)"/>
+    <path d="M35 17L23 33h8l-3 14 13-17h-8z" fill="#fff7d6" stroke="#122d49" stroke-width="2.2"/>
+  </g>
+  <g id="can_interface" transform="translate(0 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- CAN network interface card (NIC) with differential controller chip & edge connector fingers -->
+    <rect x="7" y="11" width="50" height="35" rx="6" fill="url(#teal)"/>
+    <rect x="13" y="17" width="24" height="23" rx="3.5" fill="url(#ink)" stroke-width="2.2"/>
+    <path d="M16 28.5h3l2.5-5h6l2.5 5h4" stroke="#66f3d4" stroke-width="2.4"/>
+    <path d="M16 28.5h3l2.5 5h6l2.5-5h4" stroke="#57d8ff" stroke-width="2.2"/>
+    <rect x="42" y="18" width="9" height="8" rx="2" fill="url(#glass)" stroke-width="2"/>
+    <rect x="42" y="31" width="9" height="8" rx="2" fill="url(#glass)" stroke-width="2"/>
+    <rect x="15" y="46" width="34" height="9" rx="2" fill="url(#amber)" stroke-width="2.4"/>
+    <path d="M22 46v9M29 46v9M36 46v9M43 46v9" stroke="#122d49" stroke-width="2"/>
+  </g>
+  <g id="can_mac" transform="translate(64 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- CAN MAC arbitration & frame control block -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#teal)"/>
+    <rect x="13" y="13" width="38" height="38" rx="6" fill="url(#glass)" stroke-width="2.2"/>
+    <!-- Arbitration priority bars + dominant arrow -->
+    <rect x="18" y="34" width="6" height="11" rx="1.5" fill="url(#ink)" stroke-width="1.8"/>
+    <rect x="29" y="26" width="6" height="19" rx="1.5" fill="url(#ink)" stroke-width="1.8"/>
+    <rect x="40" y="19" width="6" height="26" rx="1.5" fill="url(#teal)" stroke-width="1.8"/>
+    <path d="M18 22h14m-4-4 4 4-4 4" stroke="#00897b" stroke-width="2.8"/>
+  </g>
+  <g id="can_phy" transform="translate(128 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- CAN differential physical transceiver (CAN_H / CAN_L mirrored signals) -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#ink)"/>
+    <rect x="12" y="12" width="40" height="40" rx="6" fill="#0e3b43" stroke="#5cf2cf" stroke-width="2"/>
+    <path d="M16 32h6l3-10h14l3 10h6" stroke="#66f3d4" stroke-width="3.2"/>
+    <path d="M16 32h6l3 10h14l3-10h6" stroke="#57d8ff" stroke-width="3.2"/>
+    <path d="M15 32h34" stroke="#3b6e78" stroke-width="1.4" stroke-dasharray="3 3"/>
+  </g>
+  <g id="can_queue" transform="translate(192 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- CAN latest-value mailbox queue -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#teal)"/>
+    <rect x="14" y="14" width="36" height="9" rx="3" fill="url(#glass)" stroke-width="2.2"/>
+    <rect x="14" y="27.5" width="36" height="9" rx="3" fill="url(#glass)" stroke-width="2.2"/>
+    <rect x="14" y="41" width="36" height="9" rx="3" fill="url(#amber)" stroke-width="2.2"/>
+    <circle cx="43" cy="45.5" r="2.2" fill="#122d49" stroke="none"/>
+    <path d="M20 18.5h14M20 32h18M20 45.5h16" stroke="#122d49" stroke-width="2.4"/>
+  </g>
+  <g id="flexray_interface" transform="translate(256 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Dual-channel (A/B) FlexRay network interface card -->
+    <rect x="7" y="11" width="50" height="35" rx="6" fill="url(#amber)"/>
+    <rect x="13" y="17" width="21" height="23" rx="3.5" fill="url(#ink)" stroke-width="2.2"/>
+    <circle cx="23.5" cy="28.5" r="5.5" fill="none" stroke="#ffdf6b" stroke-width="2.4"/>
+    <path d="M23.5 25v3.5l2.5 1.8" stroke="#ffdf6b" stroke-width="2.2"/>
+    <rect x="39" y="17" width="12" height="10" rx="2.5" fill="url(#glass)" stroke-width="2"/>
+    <rect x="39" y="30" width="12" height="10" rx="2.5" fill="url(#glass)" stroke-width="2"/>
+    <rect x="13" y="46" width="16" height="9" rx="2" fill="url(#ink)" stroke-width="2.4"/>
+    <rect x="35" y="46" width="16" height="9" rx="2" fill="url(#ink)" stroke-width="2.4"/>
+  </g>
+  <g id="flexray_controller" transform="translate(320 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- FlexRay TDMA protocol controller with static/dynamic cycle ring -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#amber)"/>
+    <circle cx="32" cy="32" r="17" fill="url(#glass)" stroke-width="2.6"/>
+    <!-- TDMA cycle divisions -->
+    <path d="M32 15v6M49 32h-6M32 49v-6M15 32h6" stroke="#122d49" stroke-width="2.4"/>
+    <path d="M32 18a14 14 0 0 1 14 14" stroke="#e06700" stroke-width="4.2"/>
+    <path d="M32 32l8-6M32 32v9" stroke="#122d49" stroke-width="2.8"/>
+    <circle cx="32" cy="32" r="3" fill="#122d49" stroke="none"/>
+  </g>
+  <g id="flexray_phy" transform="translate(384 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- FlexRay physical bus driver with differential bus wave -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#ink)"/>
+    <rect x="12" y="12" width="40" height="40" rx="6" fill="#3a230b" stroke="#ffdf6b" stroke-width="2"/>
+    <path d="M15 32h5l3-11h7l3 22h7l3-11h6" stroke="#ffdf6b" stroke-width="3.2"/>
+    <path d="M15 32h5l3 11h7l3-22h7l3 11h6" stroke="#ff8734" stroke-width="2.6"/>
+  </g>
+  <g id="flexray_config" transform="translate(448 64)">
+    <use xlink:href="#bounds"/>
+
+    <!-- FlexRay cluster schedule table & timing configuration -->
+    <rect x="8" y="7" width="44" height="50" rx="6" fill="url(#glass)"/>
+    <rect x="8" y="7" width="44" height="12" rx="5" fill="url(#amber)"/>
+    <path d="M15 26h10M30 26h15M15 34h16M36 34h9M15 42h12M32 42h13" stroke="#122d49" stroke-width="2.6"/>
+    <!-- Precision timing badge -->
+    <circle cx="47" cy="46" r="11" fill="url(#amber)"/>
+    <circle cx="47" cy="46" r="6" fill="#ffffff" stroke-width="2"/>
+    <path d="M47 42.5v3.5l2.5 1.5" stroke="#122d49" stroke-width="2.2"/>
+  </g>
+  <g id="itsg5_interface" transform="translate(0 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- ITS-G5 5.9 GHz wireless NIC card with radio waves -->
+    <path d="M35 8a17 17 0 0 1 19 19" stroke="#1d6feb" stroke-width="3.2"/>
+    <path d="M35 15a10 10 0 0 1 12 12" stroke="#00b6a9" stroke-width="3.2"/>
+    <rect x="7" y="20" width="44" height="30" rx="6" fill="url(#blue)"/>
+    <rect x="13" y="26" width="18" height="18" rx="3" fill="url(#ink)" stroke-width="2.2"/>
+    <circle cx="38" cy="35" r="3.5" fill="#dff7ff" stroke-width="2"/>
+    <rect x="14" y="50" width="28" height="7" rx="2" fill="url(#amber)" stroke-width="2.2"/>
+    <path d="M21 50v7M28 50v7M35 50v7" stroke="#122d49" stroke-width="1.8"/>
+  </g>
+  <g id="itsg5_mac" transform="translate(64 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- ITS-G5 MAC / OCB / LLC / Tx wireless frame block -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#blue)"/>
+    <rect x="13" y="13" width="38" height="38" rx="6" fill="url(#glass)" stroke-width="2.2"/>
+    <path d="M19 25h24m-6-5 6 5-6 5" stroke="#1d6feb" stroke-width="3.2"/>
+    <path d="M45 39H21m6-5-6 5 6 5" stroke="#122d49" stroke-width="3.2"/>
+  </g>
+  <g id="itsg5_dcc" transform="translate(128 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- ITS-G5 Decentralized Congestion Control (DCC) throttle gauge -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#blue)"/>
+    <rect x="12" y="12" width="40" height="40" rx="6" fill="url(#glass)" stroke-width="2.2"/>
+    <!-- Speedometer / admission arc -->
+    <path d="M19 39a14 14 0 1 1 26 0" stroke="#122d49" stroke-width="3"/>
+    <path d="M19 39a14 14 0 0 1 13-19" stroke="#00b6a9" stroke-width="4.2"/>
+    <path d="M32 20a14 14 0 0 1 13 19" stroke="#ff6b57" stroke-width="4.2"/>
+    <path d="M32 38l8-11" stroke="#122d49" stroke-width="3"/>
+    <circle cx="32" cy="38" r="3.5" fill="url(#ink)" stroke-width="2"/>
+  </g>
+  <g id="itsg5_cbr" transform="translate(192 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Channel Busy Ratio (CBR) / Radio Environment Measurement (REM) meter -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#ink)"/>
+    <rect x="12" y="12" width="40" height="40" rx="6" fill="#0f2c48" stroke="#57d8ff" stroke-width="2"/>
+    <rect x="17" y="34" width="6" height="12" rx="1.5" fill="#66f3d4" stroke="none"/>
+    <rect x="26" y="26" width="6" height="20" rx="1.5" fill="#57d8ff" stroke="none"/>
+    <rect x="35" y="20" width="6" height="26" rx="1.5" fill="#ffdf6b" stroke="none"/>
+    <rect x="44" y="29" width="5" height="17" rx="1.5" fill="#ff7e6b" stroke="none"/>
+    <path d="M16 19h32" stroke="#ff7e6b" stroke-width="2" stroke-dasharray="3 3"/>
+  </g>
+  <g id="geonetworking" transform="translate(256 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- GeoNetworking geographic multi-hop routing globe + forward arrows -->
+    <circle cx="32" cy="32" r="23" fill="url(#blue)"/>
+    <ellipse cx="32" cy="32" rx="11" ry="23" fill="none" stroke="#bfe7ff" stroke-width="2.2"/>
+    <path d="M10 25h44M10 39h44" stroke="#bfe7ff" stroke-width="2"/>
+    <circle cx="32" cy="32" r="23" fill="none" stroke="#122d49" stroke-width="2.8"/>
+    <!-- Directional geo-broadcast arrow badge -->
+    <path d="M21 37l10-16 12 16-11-4z" fill="#ffffff" stroke="#122d49" stroke-width="2.4"/>
+  </g>
+  <g id="its_position" transform="translate(320 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- ITS Position / GNSS geolocation pin & target crosshair -->
+    <ellipse cx="32" cy="51" rx="18" ry="6" fill="url(#glass)" stroke-width="2.4"/>
+    <path d="M32 8c-9.5 0-16 7-16 15.5C16 35 32 49 32 49s16-14 16-25.5C48 15 41.5 8 32 8z" fill="url(#blue)"/>
+    <circle cx="32" cy="23" r="6.5" fill="#ffffff" stroke-width="2.4"/>
+    <circle cx="32" cy="23" r="2.2" fill="#00b6a9" stroke="none"/>
+  </g>
+  <g id="btp" transform="translate(384 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Basic Transport Protocol (BTP) port multiplexer block -->
+    <rect x="7" y="13" width="50" height="38" rx="8" fill="url(#blue)"/>
+    <rect x="13" y="19" width="38" height="26" rx="4" fill="url(#glass)" stroke-width="2.2"/>
+    <!-- Three upper facility ports converging to lower GeoNetworking port -->
+    <path d="M20 7v12M32 7v12M44 7v12M32 45v12" stroke="#122d49" stroke-width="3"/>
+    <path d="M20 24l12 10 12-10M32 24v16" stroke="#1d6feb" stroke-width="2.8"/>
+    <circle cx="20" cy="24" r="2.5" fill="#122d49" stroke="none"/>
+    <circle cx="32" cy="24" r="2.5" fill="#122d49" stroke="none"/>
+    <circle cx="44" cy="24" r="2.5" fill="#122d49" stroke="none"/>
+    <circle cx="32" cy="40" r="3" fill="#009f95" stroke="none"/>
+  </g>
+  <g id="isotp" transform="translate(448 128)">
+    <use xlink:href="#bounds"/>
+
+    <!-- ISO-TP segmented multi-frame CAN transport block -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#teal)"/>
+    <!-- Segmented payload chunks reassembling into one message -->
+    <rect x="14" y="15" width="36" height="10" rx="3" fill="url(#glass)" stroke-width="2.2"/>
+    <path d="M32 25v9m-4-4 4 4 4-4" stroke="#ffffff" stroke-width="2.8"/>
+    <rect x="13" y="38" width="10" height="11" rx="2.5" fill="url(#glass)" stroke-width="2.2"/>
+    <rect x="27" y="38" width="10" height="11" rx="2.5" fill="url(#glass)" stroke-width="2.2"/>
+    <rect x="41" y="38" width="10" height="11" rx="2.5" fill="url(#amber)" stroke-width="2.2"/>
+  </g>
+  <g id="its_cam" transform="translate(0 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- CAM Cooperative Awareness beacon (vehicle heartbeat & awareness rings) -->
+    <circle cx="32" cy="34" r="22" fill="url(#glass)" stroke="#1d6feb" stroke-width="2.6"/>
+    <circle cx="32" cy="34" r="14" fill="none" stroke="#00b6a9" stroke-width="2.4" stroke-dasharray="5 3.5"/>
+    <path d="M14 14a25 25 0 0 1 36 0" stroke="#1d6feb" stroke-width="3.2"/>
+    <!-- Compact centered vehicle badge -->
+    <path d="M21 37l3-6q1-1.5 3-1.5h10q2 0 3 1.5l3 6v4.5q0 1.5-1.5 1.5h-19q-1.5 0-1.5-1.5z" fill="url(#blue)" stroke-width="2.2"/>
+    <circle cx="25.5" cy="43" r="2.6" fill="url(#ink)" stroke-width="1.8"/>
+    <circle cx="38.5" cy="43" r="2.6" fill="url(#ink)" stroke-width="1.8"/>
+  </g>
+  <g id="its_denm" transform="translate(64 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- DENM Decentralized Environmental Notification (broadcast hazard warning) -->
+    <path d="M12 14a25 25 0 0 1 40 0" stroke="#dc2626" stroke-width="3.2"/>
+    <path d="M19 20a17 17 0 0 1 26 0" stroke="#f07d1a" stroke-width="2.8"/>
+    <path d="M29.6 19.8L9.8 53.2Q8.2 56 11.4 56H52.6Q55.8 56 54.2 53.2L34.4 19.8Q32 15.8 29.6 19.8Z" fill="url(#coral)"/>
+    <path d="M32 29v12.5" stroke="#ffffff" stroke-width="4.4"/>
+    <circle cx="32" cy="48.5" r="2.8" fill="#ffffff" stroke="none"/>
+  </g>
+  <g id="its_map" transform="translate(128 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- MAPEM intersection lane topology map -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#emerald)"/>
+    <g clip-path="url(#tileClip)">
+      <path d="M24 7v17H7v16h17v17h16V40h17V24H40V7z" fill="url(#ink)" stroke="#122d49" stroke-width="2"/>
+      <path d="M32 12v8M32 44v8M12 32h8M44 32h8" stroke="#ffdf6b" stroke-width="2.6"/>
+      <circle cx="32" cy="32" r="4.2" fill="#66f3d4" stroke="none"/>
+    </g>
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#122d49" stroke-width="2.8"/>
+  </g>
+  <g id="its_spat" transform="translate(192 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SPATEM Signal Phase and Timing traffic signal + broadcast waves -->
+    <path d="M46 18a15 15 0 0 1 0 24" stroke="#009f95" stroke-width="3"/>
+    <path d="M52 13a22 22 0 0 1 0 34" stroke="#1d6feb" stroke-width="3"/>
+    <rect x="13" y="7" width="24" height="50" rx="7" fill="url(#ink)"/>
+    <circle cx="25" cy="18" r="5" fill="#ff5b4d" stroke="#122d49" stroke-width="1.8"/>
+    <circle cx="25" cy="32" r="5" fill="#ffcf4a" stroke="#122d49" stroke-width="1.8"/>
+    <circle cx="25" cy="46" r="5" fill="#46e39b" stroke="#122d49" stroke-width="1.8"/>
+  </g>
+  <g id="its_perception" transform="translate(256 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Collective Perception / Cooperative Radar Sweep -->
+    <circle cx="32" cy="32" r="24" fill="url(#ink)"/>
+    <circle cx="32" cy="32" r="17" fill="none" stroke="#2c5d85" stroke-width="2"/>
+    <circle cx="32" cy="32" r="9" fill="none" stroke="#2c5d85" stroke-width="2"/>
+    <path d="M32 32L49 15A24 24 0 0 1 56 32Z" fill="url(#teal)" opacity="0.85" stroke="none"/>
+    <path d="M32 32l17-17" stroke="#66f3d4" stroke-width="2.8"/>
+    <circle cx="32" cy="32" r="3.5" fill="#ffffff" stroke="none"/>
+    <circle cx="43" cy="24" r="3.2" fill="#ffdf6b" stroke="none"/>
+    <circle cx="23" cy="22" r="2.8" fill="#57d8ff" stroke="none"/>
+    <circle cx="41" cy="43" r="2.8" fill="#57d8ff" stroke="none"/>
+  </g>
+  <g id="automotive_ecu" transform="translate(320 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Automotive ECU processor execution module -->
+    <path d="M19 6v52M32 6v52M45 6v52M6 19h52M6 32h52M6 45h52" stroke="#122d49" stroke-width="3.8"/>
+    <rect x="12" y="12" width="40" height="40" rx="7" fill="url(#ink)"/>
+    <rect x="20" y="20" width="24" height="24" rx="4" fill="url(#teal)" stroke-width="2.2"/>
+    <path d="M34 24l-8 9h6l-2 7 8-9h-6z" fill="#122d49" stroke="none"/>
+  </g>
+  <g id="automotive_gateway" transform="translate(384 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Multi-bus automotive gateway routing cube -->
+    <path d="M7 20l25-14 25 14v24L32 58 7 44z" fill="url(#blue)"/>
+    <path d="M7 20l25 14 25-14L32 6z" fill="url(#glass)"/>
+    <path d="M32 34v24l25-14V20z" fill="url(#teal)"/>
+    <path d="M21 20h22m-6-4.5 6 4.5-6 4.5" stroke="#122d49" stroke-width="2.6"/>
+    <path d="M25 41l-11-6.5m1 7.5-1-7.5 6.5-1" stroke="#ffffff" stroke-width="2.5"/>
+    <path d="M39 41l11-6.5m-1 7.5 1-7.5-6.5-1" stroke="#122d49" stroke-width="2.5"/>
+  </g>
+  <g id="brake_actuator" transform="translate(448 192)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Safety brake disc & coral caliper actuator -->
+    <circle cx="30" cy="33" r="21" fill="url(#glass)"/>
+    <circle cx="30" cy="33" r="10" fill="url(#ink)" stroke-width="2.4"/>
+    <circle cx="30" cy="33" r="4" fill="#dff7ff" stroke="none"/>
+    <!-- Ventilated rotor slots -->
+    <circle cx="17" cy="25" r="2" fill="#36587c" stroke="none"/>
+    <circle cx="17" cy="41" r="2" fill="#36587c" stroke="none"/>
+    <circle cx="30" cy="47" r="2" fill="#36587c" stroke="none"/>
+    <!-- High-visibility brake caliper -->
+    <path d="M36 12q16 4 19 20l-9 4q-2-11-11-14z" fill="url(#coral)"/>
+    <path d="M44 21l3 6" stroke="#ffffff" stroke-width="2.6"/>
+  </g>
+  <g id="can_app" transform="translate(0 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- CAN / J1939 / UDS application module -->
+    <rect x="7" y="9" width="50" height="46" rx="8" fill="url(#glass)"/>
+    <path d="M7 17q0-8 8-8h34q8 0 8 8v5H7z" fill="url(#teal)"/>
+    <circle cx="15" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <circle cx="22" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <path d="M15 39h8l5-10 6 15 5-10h10" stroke="#00897b" stroke-width="3.2"/>
+  </g>
+  <g id="flexray_app" transform="translate(64 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- FlexRay deterministic host application -->
+    <rect x="7" y="9" width="50" height="46" rx="8" fill="url(#glass)"/>
+    <path d="M7 17q0-8 8-8h34q8 0 8 8v5H7z" fill="url(#amber)"/>
+    <circle cx="15" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <circle cx="22" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <!-- Scheduled slot blocks -->
+    <rect x="14" y="29" width="10" height="16" rx="2.5" fill="url(#amber)" stroke-width="2.2"/>
+    <rect x="27" y="34" width="10" height="11" rx="2.5" fill="url(#ink)" stroke-width="2.2"/>
+    <rect x="40" y="29" width="10" height="16" rx="2.5" fill="url(#amber)" stroke-width="2.2"/>
+  </g>
+  <g id="lin_app" transform="translate(128 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- LIN telemetry & body-bus adapter app -->
+    <rect x="7" y="9" width="50" height="46" rx="8" fill="url(#glass)"/>
+    <path d="M7 17q0-8 8-8h34q8 0 8 8v5H7z" fill="url(#steel)"/>
+    <circle cx="15" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <circle cx="22" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <circle cx="20" cy="38" r="5" fill="url(#steel)" stroke-width="2.2"/>
+    <path d="M25 38h23m-6-5 6 5-6 5" stroke="#122d49" stroke-width="3"/>
+  </g>
+  <g id="someip_app" transform="translate(192 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SOME/IP Service-Oriented Ethernet RPC application -->
+    <rect x="7" y="9" width="50" height="46" rx="8" fill="url(#glass)"/>
+    <path d="M7 17q0-8 8-8h34q8 0 8 8v5H7z" fill="url(#indigo)"/>
+    <circle cx="15" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <circle cx="22" cy="15.5" r="2" fill="#ffffff" stroke="none"/>
+    <!-- Service discovery / client-server exchange -->
+    <circle cx="20" cy="38" r="5.5" fill="url(#indigo)" stroke-width="2.2"/>
+    <circle cx="44" cy="38" r="5.5" fill="url(#teal)" stroke-width="2.2"/>
+    <path d="M26 35h12M38 41H26" stroke="#122d49" stroke-width="2.6"/>
+  </g>
+  <g id="sumo_manager" transform="translate(256 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SUMO Scenario / Node Manager (traffic network orchestrator) -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#emerald)"/>
+    <g clip-path="url(#tileClip)">
+      <path d="M23 7v50M7 28h50" stroke="#1b3a4b" stroke-width="10"/>
+      <path d="M23 11v42M11 28h42" stroke="#ffdf6b" stroke-width="2.2" stroke-dasharray="4 4"/>
+    </g>
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#122d49" stroke-width="2.8"/>
+    <!-- Orchestration play/control badge -->
+    <circle cx="45" cy="45" r="12" fill="url(#ink)"/>
+    <polygon points="42,39.5 51,45 42,50.5" fill="#66f3d4" stroke="none"/>
+  </g>
+  <g id="sumo_mobility" transform="translate(320 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SUMO vehicle & pedestrian trajectory mobility model -->
+    <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#glass)"/>
+    <path d="M16 48c0-15 11-14 19-22 4-4 7-7 11-9" stroke="url(#emerald)" stroke-width="8"/>
+    <path d="M16 48c0-15 11-14 19-22 4-4 7-7 11-9" stroke="#ffffff" stroke-width="2" stroke-dasharray="3.5 3.5"/>
+    <polygon points="51,14 39,13 46,24" fill="url(#emerald)"/>
+    <circle cx="16" cy="48" r="5" fill="url(#ink)" stroke-width="2.2"/>
+    <circle cx="16" cy="48" r="2" fill="#66f3d4" stroke="none"/>
+  </g>
+  <g id="sumo_environment" transform="translate(384 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SUMO Physical Environment (3D buildings & RF obstacle scene) -->
+    <rect x="6" y="42" width="52" height="14" rx="4" fill="url(#emerald)"/>
+    <!-- Isometric urban buildings casting RF shadows -->
+    <rect x="11" y="18" width="16" height="30" rx="2.5" fill="url(#ink)"/>
+    <rect x="31" y="10" width="20" height="38" rx="2.5" fill="url(#steel)"/>
+    <path d="M16 24h6M16 31h6M16 38h6" stroke="#8bdcff" stroke-width="2.4"/>
+    <path d="M36 17h10M36 24h10M36 31h10M36 38h10" stroke="#ffffff" stroke-width="2.4"/>
+  </g>
+  <g id="probe_recorder" transform="translate(448 256)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Diagnostic probe, event recorder & payload verifier -->
+    <rect x="10" y="10" width="44" height="47" rx="7" fill="url(#glass)"/>
+    <rect x="21" y="5" width="22" height="10" rx="3.5" fill="url(#violet)"/>
+    <path d="M17 28h6l4-7 5 14 4-7h11" stroke="#6d28d9" stroke-width="3"/>
+    <path d="M18 44h16" stroke="#122d49" stroke-width="2.8"/>
+    <circle cx="44" cy="44" r="5" fill="url(#coral)" stroke-width="2.2"/>
+  </g>
+  <g id="vis_integrated" transform="translate(0 320)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Integrated Automotive Canvas Visualizer (layered viewport) -->
+    <rect x="6" y="8" width="52" height="38" rx="7" fill="url(#violet)"/>
+    <rect x="11" y="13" width="42" height="28" rx="3.5" fill="#151b3d" stroke-width="2"/>
+    <path d="M26 46l-3 9h18l-3-9" fill="url(#glass)"/>
+    <path d="M19 55h26" stroke-width="3.4"/>
+    <!-- Stacked visualization layers -->
+    <polygon points="32,17 44,23 32,29 20,23" fill="#66f3d4" stroke="#122d49" stroke-width="1.8"/>
+    <path d="M20 29l12 6 12-6M20 34l12 6 12-6" stroke="#c4b5fd" stroke-width="2.4"/>
+  </g>
+  <g id="vis_exchange" transform="translate(64 320)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Packet Exchange Canvas Visualizer (curved delivery arc) -->
+    <rect x="6" y="8" width="52" height="38" rx="7" fill="url(#violet)"/>
+    <rect x="11" y="13" width="42" height="28" rx="3.5" fill="#151b3d" stroke-width="2"/>
+    <path d="M26 46l-3 9h18l-3-9" fill="url(#glass)"/>
+    <path d="M19 55h26" stroke-width="3.4"/>
+    <circle cx="19" cy="33" r="3.5" fill="#57d8ff" stroke="none"/>
+    <circle cx="45" cy="33" r="3.5" fill="#66f3d4" stroke="none"/>
+    <path d="M20 29q12-14 24 0" stroke="#ff9d5c" stroke-width="3"/>
+    <path d="M40 26l4.5 3.5-5 1.5" stroke="#ff9d5c" stroke-width="2.4"/>
+  </g>
+  <g id="vis_eventchain" transform="translate(128 320)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Automotive Event Chain Canvas Visualizer (end-to-end causality chain) -->
+    <rect x="6" y="8" width="52" height="38" rx="7" fill="url(#violet)"/>
+    <rect x="11" y="13" width="42" height="28" rx="3.5" fill="#151b3d" stroke-width="2"/>
+    <path d="M26 46l-3 9h18l-3-9" fill="url(#glass)"/>
+    <path d="M19 55h26" stroke-width="3.4"/>
+    <path d="M19 20v14M19 20h26M19 27h20M19 34h26" stroke="#c4b5fd" stroke-width="2.2"/>
+    <circle cx="19" cy="20" r="3" fill="#ff7e6b" stroke="none"/>
+    <circle cx="19" cy="27" r="3" fill="#ffdf6b" stroke="none"/>
+    <circle cx="19" cy="34" r="3" fill="#66f3d4" stroke="none"/>
+  </g>
+  <g id="vis_bus" transform="translate(192 320)">
+    <use xlink:href="#bounds"/>
+
+    <!-- Automotive Bus Canvas Visualizer (CAN / LIN / FlexRay live frame slots) -->
+    <rect x="6" y="8" width="52" height="38" rx="7" fill="url(#violet)"/>
+    <rect x="11" y="13" width="42" height="28" rx="3.5" fill="#151b3d" stroke-width="2"/>
+    <path d="M26 46l-3 9h18l-3-9" fill="url(#glass)"/>
+    <path d="M19 55h26" stroke-width="3.4"/>
+    <rect x="15" y="18" width="13" height="6" rx="2" fill="#66f3d4" stroke="none"/>
+    <rect x="31" y="18" width="18" height="6" rx="2" fill="#ff9d5c" stroke="none"/>
+    <rect x="15" y="29" width="20" height="6" rx="2" fill="#57d8ff" stroke="none"/>
+    <rect x="38" y="29" width="11" height="6" rx="2" fill="#ffdf6b" stroke="none"/>
+  </g>
+  <g id="vis_sumo_canvas" transform="translate(256 320)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SUMO 2D Canvas Visualizer (roads, vehicles & traffic lights) -->
+    <rect x="6" y="8" width="52" height="38" rx="7" fill="url(#violet)"/>
+    <rect x="11" y="13" width="42" height="28" rx="3.5" fill="#173b3a" stroke-width="2"/>
+    <path d="M26 46l-3 9h18l-3-9" fill="url(#glass)"/>
+    <path d="M19 55h26" stroke-width="3.4"/>
+    <path d="M13 27h38" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="16" y="19" width="11" height="5.5" rx="2" fill="#57d8ff" stroke="none"/>
+    <rect x="34" y="30" width="11" height="5.5" rx="2" fill="#ffdf6b" stroke="none"/>
+  </g>
+  <g id="vis_sumo_osg" transform="translate(320 320)">
+    <use xlink:href="#bounds"/>
+
+    <!-- SUMO 3D OSG Visualizer (3D viewport prism over road) -->
+    <rect x="6" y="8" width="52" height="38" rx="7" fill="url(#violet)"/>
+    <rect x="11" y="13" width="42" height="28" rx="3.5" fill="#151b3d" stroke-width="2"/>
+    <path d="M26 46l-3 9h18l-3-9" fill="url(#glass)"/>
+    <path d="M19 55h26" stroke-width="3.4"/>
+    <!-- Isometric 3D scene cube -->
+    <polygon points="32,16 44,22 32,28 20,22" fill="#66f3d4" stroke="#122d49" stroke-width="1.6"/>
+    <polygon points="20,22 32,28 32,38 20,32" fill="#57d8ff" stroke="#122d49" stroke-width="1.6"/>
+    <polygon points="44,22 32,28 32,38 44,32" fill="#a78bfa" stroke="#122d49" stroke-width="1.6"/>
+  </g>
+</svg>

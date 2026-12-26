@@ -19,7 +19,7 @@ import inet.linklayer.contract.INetworkInterface;
 moduleinterface ICanInterface extends INetworkInterface
 {
     parameters:
-        @display("i=block/ifcard");
+        @display("i=rodas/can_interface");
     gates:
         input upperLayerIn; // input gate for outgoing packets from upper layers
         output upperLayerOut; // output gate delivering received CAN frames to upper layers

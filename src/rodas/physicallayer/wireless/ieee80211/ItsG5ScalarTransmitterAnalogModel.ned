@@ -14,4 +14,5 @@ module ItsG5ScalarTransmitterAnalogModel extends ScalarTransmitterAnalogModel
 {
     parameters:
         @class(ItsG5ScalarTransmitterAnalogModel);
+        @display("i=rodas/itsg5_mac");
 }
