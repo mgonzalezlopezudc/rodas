@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**All native fixtures passed in the last recorded extended run. Seven standards questions remain open.** Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**All seven fixtures in the latest targeted run passed in debug and release. Seven standards questions remain open.** Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Targeted coverage checks, 26 December 2026](reports/black-box/12/coverage-followup/README.md) | Six changed fixtures and the existing SOME/IP discovery fixture passed in each build. Seven negative controls failed as expected per build. | The runner verified 19 protocol verdicts per build. The VAM unit test separately checked four reference vectors. The last full run predates these changes. |
 | [Local follow-up, 26 December 2026](reports/black-box/12/followup/README.md) | All 198 native fixtures passed in each build. The runner verified 272 protocol verdicts and 117 probe completions per build. | 163 files have per-run checks. The other 35 rely on fixture output expectations. Both builds passed 12 smoke scenarios and all five traffic awareness cases. |
 | [Earlier GitHub Actions verification](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51604738269) | 197 native fixtures passed in each of debug and release. Each mode verified 272 protocol verdicts. | [CAN and FlexRay verification record](model-performance.md). A fixture can select several runs. Some unit fixtures use output comparisons instead of protocol verdicts. |
 | Local Python checks, 26 December 2026 | All 106 tests in `make check-python` and three separate feature migration tests passed. | The runner tests use stand-ins. The local follow-up also exercised real simulator output. |
@@ -19,6 +20,8 @@ The [ordinary push and pull request jobs](README.md#continuous-integration) run 
 The [review history](reports/README.md) links each independent assessment to its findings and follow-up evidence.
 
 The [twelfth black-box review](reports/black-box/12/README.md) covered 237 files at `85c6f4a`. Its [follow-up](reports/black-box/12/followup/README.md) includes a separate review of each of the 15 files with source or claim changes. The additional claim covers per-run completion in the native runner.
+
+The [coverage follow-up](reports/black-box/12/coverage-followup/README.md) adds ISO-TP wrong-sequence, CAN listen-only and SOME/IP provider fixtures. It also extends the VAM, LIN and FlexRay checks. Each of the six files received an independent review against its final claims.
 
 The register starts with the independent black-box review of 943 claims in 229 files at `cdd9f86`. Reviewers used test sources, configuration, helpers and reference material. The review also challenged the tests with 47 native mutations, 16 CAM trace edits and seven other negative controls. Each failed for the intended reason. Those controls cover selected claims.
 
@@ -46,16 +49,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**28 files** have a [recorded review](quality/reviews.csv). The remaining **209** match the [initial baseline](quality/baseline.sha256).
+**33 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 32 | 308 |
-| Regression | 121 | 662 |
-| Mixed | 77 | — |
+| Supported | 32 | 311 |
+| Regression | 122 | 666 |
+| Mixed | 79 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **237** | **977** |
+| **Total** | **240** | **984** |
 
 ## Open claims
 
@@ -123,13 +126,13 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 30 | 0 | 29 | 1 | 0 | 0 |
 | [`tests/module`](#testsmodule) | 20 | 0 | 19 | 1 | 0 | 0 |
-| [`tests/protocol/can`](#testsprotocolcan) | 38 | 4 | 8 | 26 | 0 | 0 |
+| [`tests/protocol/can`](#testsprotocolcan) | 39 | 4 | 8 | 27 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 69 | 28 | 28 | 13 | 0 | 0 |
-| [`tests/protocol/isotp`](#testsprotocolisotp) | 5 | 0 | 1 | 2 | 0 | 2 |
+| [`tests/protocol/isotp`](#testsprotocolisotp) | 6 | 0 | 2 | 2 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 14 | 0 | 3 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/protocol/lin`](#testsprotocollin) | 3 | 0 | 0 | 3 | 0 | 0 |
-| [`tests/protocol/someip`](#testsprotocolsomeip) | 1 | 0 | 0 | 1 | 0 | 0 |
+| [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
 | [`tests/unit`](#testsunit) | 12 | 0 | 5 | 7 | 0 | 0 |
@@ -321,6 +324,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso11898ErrorConfinement.test](protocol/can/Iso11898ErrorConfinement.test) | Baseline | Mixed | 3 | 1 | 0 | TEC crosses the passive threshold and returns to 127 while REC rises to 16 then falls |
 | [Iso11898FaultInjection.test](protocol/can/Iso11898FaultInjection.test) | gpt-6.2-sol | Mixed | 10 | 21 | 0 | Bad Classical CRC suppresses ACK and triggers the receiver at the first EOF bit |
 | [Iso11898FdAckTiming.test](protocol/can/Iso11898FdAckTiming.test) | Baseline | Mixed | 4 | 1 | 0 | FD accepts one or two recessive CRC delimiter bits |
+| [Iso11898ListenOnlyCrc.test](protocol/can/Iso11898ListenOnlyCrc.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | A listen-only receiver neither requests an active error flag for the corrupted frame nor contributes to ACK on the clean frame |
 | [Iso11898MalformedFrameAck.test](protocol/can/Iso11898MalformedFrameAck.test) | Baseline | Mixed | 4 | 2 | 0 | Receiver receives dynamic stuff detector indication |
 | [Iso11898MixedGenerationAndAck.test](protocol/can/Iso11898MixedGenerationAndAck.test) | Baseline | Mixed | 3 | 1 | 0 | No eligible XL acknowledger produces ACK failure |
 | [Iso11898NominalSampling.test](protocol/can/Iso11898NominalSampling.test) | Baseline | Mixed | 1 | 2 | 0 | Receiver originates the active error flag |
@@ -398,7 +402,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [FlexRayTtdLifecycle.test](protocol/flexray/FlexRayTtdLifecycle.test) | Baseline | Regression | 0 | 2 | 0 | Restart requires a fresh grid and payload |
 | [FlexRayTtdPartialWakeup.test](protocol/flexray/FlexRayTtdPartialWakeup.test) | Baseline | Regression | 0 | 1 | 0 | Sleeping B retains both pending messages |
 | [FlexRayTtdSimultaneousColdstart.test](protocol/flexray/FlexRayTtdSimultaneousColdstart.test) | Baseline | Supported | 2 | 0 | 0 | Simultaneous CAS resolves on the leader header |
-| [FlexRayTtdStartupChannelSelection.test](protocol/flexray/FlexRayTtdStartupChannelSelection.test) | Baseline | Supported | 2 | 0 | 0 | Earlier B start controls provisional synchronization |
+| [FlexRayTtdStartupChannelSelection.test](protocol/flexray/FlexRayTtdStartupChannelSelection.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | The earlier odd prefix selects the provisional grid on either channel |
 | [FlexRayWakeupFrameDuringIdle.test](protocol/flexray/FlexRayWakeupFrameDuringIdle.test) | Baseline | Regression | 0 | 1 | 0 | Frame interrupts idle qualification |
 | [FlexRayWakeupHeader.test](protocol/flexray/FlexRayWakeupHeader.test) | Baseline | Regression | 0 | 2 | 0 | Listen recognizes only a valid header before truncation |
 | [FlexRayWakeupHeaderLongListen.test](protocol/flexray/FlexRayWakeupHeaderLongListen.test) | Baseline | Mixed | 4 | 1 | 0 | With B selected a valid header on A or B ends wakeup listen |
@@ -418,6 +422,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso15765InternalLoopback.test](protocol/isotp/Iso15765InternalLoopback.test) | Baseline | Regression | 0 | 4 | 0 | Internal loopback leaves the bus silent and a normal sender activates the observers |
 | [Iso15765SingleAndMultiFrame.test](protocol/isotp/Iso15765SingleAndMultiFrame.test) | gpt-6.2-sol | Unresolved | 8 | 6 | 1 | Which filler values does the applicable padding profile permit? |
 | [Iso15765Timeouts.test](protocol/isotp/Iso15765Timeouts.test) | Baseline | Mixed | 3 | 3 | 0 | The sender flow-control timer starts at FF confirmation and reaches its configured one-second lower bound without a grant |
+| [Iso15765WrongSequence.test](protocol/isotp/Iso15765WrongSequence.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Reject a skipped or repeated consecutive frame and accept a fresh segmented message |
 
 ### `tests/protocol/itsg5`
 
@@ -449,7 +454,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [LinMasterPolling.test](protocol/lin/LinMasterPolling.test) | Baseline | Mixed | 2 | 1 | 0 | Direct polling repeats the previous master sample and picks up the updated one |
-| [LinSchedules.test](protocol/lin/LinSchedules.test) | Baseline | Mixed | 5 | 2 | 0 | Collision resolution starts at the next slot and resumes at the following normal entry |
+| [LinSchedules.test](protocol/lin/LinSchedules.test) | gpt-6.2-sol | Mixed | 5 | 2 | 0 | Collision resolution starts at the next slot and resumes at the following normal entry |
 | [LinUnconditional.test](protocol/lin/LinUnconditional.test) | Baseline | Mixed | 3 | 1 | 0 | Nominal unconditional transfers carry independently specified sync, parity, data and enhanced checksums |
 
 ### `tests/protocol/someip`
@@ -457,6 +462,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [SomeIpDiscovery.test](protocol/someip/SomeIpDiscovery.test) | Baseline | Mixed | 7 | 10 | 0 | One Find encodes service 0x1234, instance 1 and version 1.0 |
+| [SomeIpProvider.test](protocol/someip/SomeIpProvider.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | The multicast provider matches any instance and its own instance but ignores a different concrete instance |
 
 ### `tests/protocol/wifi/itsg5`
 
@@ -499,4 +505,4 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
-| [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one cyclist VAM and read its principal fields |
+| [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

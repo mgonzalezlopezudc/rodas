@@ -3,9 +3,10 @@ A collision in an event-triggered slot must start resolution at the following sl
 Check resumption, sporadic priority and silence, classic checksum, delayed responses,
 a switch during an active transfer and sleep/wake timing. The wake model
 represents only the pulse trailing edge, not its leading edge or waveform.
-Compare a wake-enabled run with a run without a wake source.
+Runs 0 and 1 compare wake enabled and disabled. Run 2 repeats run 0
+with the sporadic list reversed and identical pending updates.
 
-%extraargs: -r 0..1
+%extraargs: -r 0..2
 
 %file: LinSchedules.cc
 #include "ProtocolTest.h"
@@ -14,7 +15,9 @@ namespace inet::protocoltest {
 
 Define_ProtocolTest(lin_schedules)
 {
-    const bool wakeEnabled = getEnvir()->getConfigEx()->getActiveRunNumber() == 0;
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const bool wakeEnabled = run != 1;
+    const bool reversed = run == 2;
     ProtocolTest test("lin_schedules");
     auto header = [&](int microseconds, int pid) {
         test.once(on("master").signal("linHeader").assertValue(pid).assertEvent([=](const MatchContext& c) {
@@ -38,13 +41,18 @@ Define_ProtocolTest(lin_schedules)
     frame(6, {0x55, 0x92, 0x92, 0x10, 0xca});
     header(11000, 0xa3);
     frame(11, {0x55, 0xa3, 0xa3, 0x20, 0x98});
-    header(18000, 0xc1);
-    frame(18, {0x55, 0xc1, 0x11, 0x2d});
+    auto sporadic = [&](int milliseconds, bool firstId) {
+        header(milliseconds * 1000, firstId ? 0xc1 : 0x42);
+        if (firstId)
+            frame(milliseconds, {0x55, 0xc1, 0x11, 0x2d});
+        else
+            frame(milliseconds, {0x55, 0x42, 0x22, 0x9b});
+    };
+    sporadic(18, !reversed);
     header(24000, 0x47);
     frame(24, {0x55, 0x47, 1, 0xfe});
     header(32000, 0x20);
-    header(38000, 0x42);
-    frame(38, {0x55, 0x42, 0x22, 0x9b});
+    sporadic(38, reversed);
     header(44000, 0x47);
     frame(44, {0x55, 0x47, 1, 0xfe});
     header(52000, 0x20);
@@ -122,6 +130,11 @@ network LinScheduleNetwork
         <sporadic members="1 2" duration="6ms"/>
         <slot id="7" duration="8ms"/>
     </schedule>
+    <schedule name="reversed">
+        <event id="0x20" members="0x12 0x23" resolve="doors" duration="6ms"/>
+        <sporadic members="2 1" duration="6ms"/>
+        <slot id="7" duration="8ms"/>
+    </schedule>
     <schedule name="doors">
         <slot id="0x12" duration="5ms"/>
         <slot id="0x23" duration="7ms"/>
@@ -141,7 +154,8 @@ seed-set = 0
 *.master.responseDelay = 100us
 *.master.masterUpdates = [{id: 2, time: 1ms, data: [0x22]}, {id: 1, time: 3ms, data: [0x11]}]
 *.master.wakeDelay = 2ms
-*.rightDoor.wakeTime = ${90ms,-1s}
+*.rightDoor.wakeTime = ${wake=90ms,-1s,90ms}
+*.master.activeSchedule = ${"normal","normal","reversed" ! wake}
 *.leftDoor.dataUpdates = [{time: 51ms, data: [0, 0x33]}]
 
 %contains: stdout

@@ -1,7 +1,10 @@
 %description:
-The earlier B prefix selects the provisional grid and then truncates.
-The complete odd frame on A cannot confirm it. A complete B copy confirms
-the next attempt and advances to the following coldstart check.
+The earlier odd prefix selects the provisional grid and then truncates.
+The complete copy on the other channel cannot confirm it. Repeat with
+B leading in run 0 and A leading in run 1. On the next attempt the
+leading channel carries a complete frame.
+
+%extraargs: -r 0..1
 
 %includes:
 #include "FlexRayTestSupport.h"
@@ -14,36 +17,52 @@ using namespace inet::protocoltest;
 Define_ProtocolTestProgram()
 {
     // The startupGrid signal reports channel indices: A = 0, B = 1.
-    constexpr int channelB = 1;
+    const bool bFirst = getEnvir()->getConfigEx()->getActiveRunNumber() == 0;
+    const int leading = bFirst ? 1 : 0;
+    const int trailing = 1 - leading;
+    const char *firstPhy = bFirst ? "node[0].flexray.phyB" : "node[0].flexray.phyA";
+    const char *secondPhy = bFirst ? "node[0].flexray.phyA" : "node[0].flexray.phyB";
+    const char *receiver = bFirst ? "node[1].flexray.phyB" : "node[1].flexray.phyA";
+    const char *otherReceiver = bFirst ? "node[1].flexray.phyA" : "node[1].flexray.phyB";
     return ProtocolTest("flexray_ttd_startup_channel_selection")
-        .meanwhile(never(on("node[1].flexray.controller").signal("startupGrid").filterValue(0).within(0.015129)))
+        .meanwhile(never(on("node[1].flexray.controller").signal("startupGrid").filterValue(trailing).within(0.015129)))
         .meanwhile(exactlyTimes(0, on("node[1].flexray.controller").signal("controllerState")
             .filterEvent([](const MatchContext& c) {
                 return c.event.time < SimTime(15128525, SIMTIME_NS) &&
                     (c.event.value == 1 || c.event.value == 14 || c.event.value == 15 || c.event.value == 16);
             }).within(0.015129)))
+        .meanwhile(exactlyTimes(1, on(otherReceiver).signal("packetReceivedFromLower")
+            .filterEvent([](const MatchContext& c) {
+                const auto header = c.event.packet->peekAtFront<FlexRayHeader>();
+                return header->getFrameId() == 1 && header->getCycleCount() == 1 &&
+                    c.event.time == SimTime(5129525, SIMTIME_NS);
+            }).within(0.006)))
         .act(FlexRayTestSupport::command("node[1].host", SimTime(1, SIMTIME_US), FLEXRAY_CONFIG_COMPLETE, 0))
         .act(FlexRayTestSupport::command("node[1].host", SimTime(2, SIMTIME_US), FLEXRAY_RUN, 0))
         .act(action().at(104e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 0, 0, true, true, true, false, false, false, -1, false, 8); }))
         .act(action().at(104e-6).run<FlexRayPhy>("node[0].flexray.phyB",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 0, 1, true, true, true, false, false, false, -1, false, 8); }))
-        .act(action().at(5103e-6).run<FlexRayPhy>("node[0].flexray.phyB",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 1, 1, true, true, true, false, false, false, 90, false, 8); }))
-        .act(action().at(5104e-6).run<FlexRayPhy>("node[0].flexray.phyA",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 1, 0, true, true, true, false, false, false, -1, false, 8); }))
-        .once(on("node[1].flexray.controller").signal("startupGrid").filterValue(channelB).within(0.00001))
-        .once(on("node[1].flexray.controller").signal("controllerState").filterValue(12).within(0.00005))
+        .act(action().at(5103e-6).run<FlexRayPhy>(firstPhy,
+            [leading](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 1, leading, true, true, true, false, false, false, 90, false, 8); }))
+        .act(action().at(5104e-6).run<FlexRayPhy>(secondPhy,
+            [trailing](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 1, trailing, true, true, true, false, false, false, -1, false, 8); }))
+        .once(on("node[1].flexray.controller").signal("startupGrid").filterValue(leading).within(0.00001))
+        .once(on("node[1].flexray.controller").signal("controllerState").filterValue(12).within(0.00005)
+            .assertEvent([](const MatchContext& c) {
+                // 90 bits at 10 Mbit/s plus the 125 ns propagation delay.
+                return c.event.time >= SimTime(5112125, SIMTIME_NS);
+            }))
         .act(action().at(10104e-6).run<FlexRayPhy>("node[0].flexray.phyA",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 2, 0, true, true, true, false, false, false, -1, false, 8); }))
         .act(action().at(10104e-6).run<FlexRayPhy>("node[0].flexray.phyB",
             [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 2, 1, true, true, true, false, false, false, -1, false, 8); }))
-        .act(action().at(15103e-6).run<FlexRayPhy>("node[0].flexray.phyB",
-            [](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 3, 1, true, true, true, false, false, false, -1, false, 8); }))
-        .once(on("node[1].flexray.controller").signal("startupGrid").filterValue(channelB).within(0.00001))
+        .act(action().at(15103e-6).run<FlexRayPhy>(firstPhy,
+            [leading](FlexRayPhy& phy) { FlexRayTestSupport::sendFrame(phy, 1, 3, leading, true, true, true, false, false, false, -1, false, 8); }))
+        .once(on("node[1].flexray.controller").signal("startupGrid").filterValue(leading).within(0.00001))
         // The earlier copy of the same ID ended after its header. This
-        // complete frame takes 254 bits plus 125 ns propagation on B.
-        .once(on("node[1].flexray.phyB").signal("packetReceivedFromLower").within(0.00004)
+        // complete frame takes 254 bits plus 125 ns propagation.
+        .once(on(receiver).signal("packetReceivedFromLower").within(0.00004)
             .assertEvent([](const MatchContext& c) {
                 const auto header = c.event.packet->peekAtFront<FlexRayHeader>();
                 return header->getFrameId() == 1 && header->getCycleCount() == 3 &&
@@ -61,6 +80,7 @@ EV << "flexray_ttd_startup_channel_selection compiled\n";
 network = rodas.tests.flexray.FlexRayPassiveTestNetwork
 simtime-resolution = fs
 sim-time-limit = 80ms
+repeat = 2
 seed-set = 0
 *.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.dualChannel = true
@@ -69,3 +89,6 @@ seed-set = 0
 
 %contains: stdout
 PROTOCOLTEST flexray_ttd_startup_channel_selection: PASS
+
+%not-contains: stdout
+PROTOCOLTEST flexray_ttd_startup_channel_selection: FAIL

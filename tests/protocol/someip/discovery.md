@@ -2,11 +2,17 @@
 
 [SomeIpDiscovery.test](SomeIpDiscovery.test) connects two production applications over UDP, IPv4 and Ethernet. It compares transmitted application bytes with explicit vectors derived from [AUTOSAR FO R22-11 SOME/IP §4.1.2](https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf#page=24) and [FO R21-11 SOME/IP-SD §4.1.2 and Table 4.7](https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPServiceDiscoveryProtocol.pdf#page=21).
 
-Run all nine cases from the checkout root with a release build and the `Someip` feature enabled.
+Run the nine application cases and the scripted provider case from the checkout root with a release build and the `Someip` feature enabled.
 
 ```sh
-MODE=release tests/run-test tests/protocol/someip/SomeIpDiscovery.test
+MODE=release tests/run-test tests/protocol/someip/SomeIpDiscovery.test tests/protocol/someip/SomeIpProvider.test
 ```
+
+## Matching a wildcard instance
+
+[SomeIpProvider.test](SomeIpProvider.test) uses a scripted UDP peer to ask for service `0x1234`. Its provider offers instance 7. A Find for instance 8 must get no answer. A Find for any instance (`0xFFFF`) and a Find for instance 7 must each elicit a directed Offer identifying instance 7. The same wildcard for service `0x1235` must get no answer. This checks instance matching under [AUTOSAR SD R24-11 requirement 00825](https://www.autosar.org/fileadmin/standards/R24-11/FO/AUTOSAR_FO_PRS_SOMEIPServiceDiscoveryProtocol.pdf). Service ID and version wildcards remain outside this model.
+
+The peer then calls the echo method twice, changing every byte of the Request ID. The test compares each full response at the provider and again at the peer. Returning a fixed ID would fail one of these comparisons. The calls are sequential.
 
 ## Directed discovery
 

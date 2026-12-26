@@ -118,7 +118,11 @@ class SomeIpApp : public ApplicationBase, public UdpSocket::ICallback
     void processDiscovery(const SomeIpMessage& message, const L3Address& source, const L3Address& destination)
     {
         bool multicastMode = !group.isUnspecified();
-        if (message.instance != settings.instance || source.isUnspecified() || source.isMulticast() || source.isBroadcast() ||
+        // PRS_SOMEIPSD_00825 allows any instance in a Find. Offers still
+        // identify a concrete instance, including replies to wildcard Finds.
+        const bool anyInstance = provider && message.kind == SomeIpMessage::FIND && message.instance == 0xFFFF;
+        if ((!anyInstance && message.instance != settings.instance) ||
+                source.isUnspecified() || source.isMulticast() || source.isBroadcast() ||
                 (destination.isMulticast() && destination != group) || (multicastMode && !message.unicast))
             return;
         if (provider && message.kind == SomeIpMessage::FIND) {

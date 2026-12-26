@@ -5,6 +5,7 @@ Included tests:
 - [Iso15765SingleAndMultiFrame.test](Iso15765SingleAndMultiFrame.test) (`iso15765_single_and_multi_frame`)
 - [Iso15765FlowControlAndTimers.test](Iso15765FlowControlAndTimers.test) (`iso15765_flow_control_and_timers`)
 - [Iso15765CanFdAndAddressing.test](Iso15765CanFdAndAddressing.test) (`iso15765_canfd_and_addressing`)
+- [Iso15765WrongSequence.test](Iso15765WrongSequence.test) (`iso15765_wrong_sequence`)
 - [Iso15765Timeouts.test](Iso15765Timeouts.test) (`iso15765_timeouts`)
 - [Iso15765InternalLoopback.test](Iso15765InternalLoopback.test) (`iso15765_internal_loopback`)
 
@@ -35,7 +36,7 @@ sequenceDiagram
 
 ## Execution and evidence
 
-Build with `make -j2 MODE=debug` and run `Iso15765SingleAndMultiFrame`, `Iso15765FlowControlAndTimers`, `Iso15765CanFdAndAddressing`, `Iso15765Timeouts`, and `Iso15765InternalLoopback`.
+Build with `make -j2 MODE=debug` and run `MODE=debug tests/run-test tests/protocol/isotp/*.test` from the repository root.
 
 ## What the tests distinguish
 
@@ -48,6 +49,8 @@ The extended-address fixture follows each ISO-TP submission by packet tree ID th
 Run 0 exercises the RODAS default filler `CC` in both directions. Run 1 overrides only ECU A with `A5`. ECU B must keep `CC`. This checks the scope of the model parameter. The [available text](../../STATUS.md#open-claims) leaves the requirements for address position and filler selection unresolved.
 
 The segmentation fixture checks the default filler before reassembly at ECU B. The five-byte Classical CAN Single Frame has two filler bytes. The last Consecutive Frame of the 112-byte transfer carries sequence number 0, one data byte and six filler bytes. The 5,000-byte CAN FD transfer ends with sequence number 15, 28 data bytes and three filler bytes.
+
+The [wrong-sequence fixture](Iso15765WrongSequence.test) challenges the receiver with sequence 2 when 1 is due and with a repeated 15 when 0 is due. It then sends the originally expected frame. A receiver that merely skipped the offending frame could still deliver the old message at this point. Only the subsequent fresh transfer may reach the application. The test checks the model’s wrong-sequence diagnostic. The service error indication in ISO 15765-2:2024 §9.6.4.4 remains unverified.
 
 The timeout fixture uses one-second deadlines for the unanswered First Frame (N_Bs) and missing local confirmation (N_As). Run 3 injects a dominant final EOF bit. The peer sends CTS before the sender detects failure. The test requires the original N_As deadline to hold and the receiver's N_Cr deadline to run from CTS completion. Run 1 alone shortens N_Cr to 10 ms to provoke a timeout during a 30 ms separation. This stress case checks recovery with a later Single Frame. It cannot establish the nominal timeout value.
 

@@ -4,6 +4,8 @@ Use [test status and quality](../STATUS.md) to see what the current suite checks
 
 The [twelfth review](black-box/12/README.md) showed that a file could pass after just one of 14 requested runs. The [follow-up](black-box/12/followup/README.md) explains how the runner now checks each run and how the reviewers verified the correction. Its [native results](black-box/12/followup/native.csv) list the checks applied to each fixture in debug and release.
 
+The [coverage follow-up](black-box/12/coverage-followup/README.md) records six independent fixture reviews and seven negative controls. It explains how a wildcard Find exposed a SOME/IP provider defect and which checks distinguish the corrected behavior.
+
 ## Black-box review history
 
 Reviewers first read each test, its inputs and its helpers to determine what would make it fail. They then compared those observations with the stated claims. Each row describes the suite at the time of that review. The early reviews grouped assertions differently, so the counts alone cannot measure progress.

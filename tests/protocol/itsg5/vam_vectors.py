@@ -21,10 +21,25 @@ def fixtures():
                   longitudinalAcceleration=dict(longitudinalAccelerationValue=161,
                                                 longitudinalAccelerationConfidence=102))
     parameters = dict(basicContainer=dict(stationType=2, referencePosition=point), vruHighFrequencyContainer=motion)
-    message = dict(header=dict(protocolVersion=3, messageId=16, stationId=0xABCDEF01),
-                   vam=dict(generationDeltaTime=65535, vamParameters=parameters))
-    yield "basic", message
 
+    def message(containers):
+        return dict(header=dict(protocolVersion=3, messageId=16, stationId=0xABCDEF01),
+                    vam=dict(generationDeltaTime=65535, vamParameters=containers))
+
+    yield "basic", message(parameters)
+
+    # Keep the new choices independent of the rich optional fields below.
+    pedestrian = dict(parameters, basicContainer=dict(stationType=1, referencePosition=point),
+                      vruLowFrequencyContainer=dict(profileAndSubprofile=("pedestrian", 2)))
+    yield "pedestrian", message(pedestrian)
+
+    rectangle = dict(semiLength=73, semiBreadth=19, orientation=1275, height=28)
+    group = dict(clusterId=23, clusterBoundingBoxShape=("rectangular", rectangle), clusterCardinalitySize=5)
+    rectangular = dict(parameters, vruClusterInformationContainer=dict(vruClusterInformation=group))
+    yield "rectangular", message(rectangular)
+
+    motion = motion.copy()
+    parameters = dict(parameters, vruHighFrequencyContainer=motion)
     motion.update(curvature=dict(curvatureValue=-3, curvatureConfidence="unavailable"),
                   curvatureCalculationMode="yawRateNotUsed",
                   yawRate=dict(yawRateValue=35, yawRateConfidence="degSec-001-00"),
@@ -56,7 +71,7 @@ def fixtures():
         accelerationChangeIndication=dict(accelOrDecel="decelerate", actionDeltaTime=4),
         headingChangeIndication=dict(direction="right", actionDeltaTime=6),
         stabilityChangeIndication=dict(lossProbability=5, actionDeltaTime=12))
-    yield "rich", message
+    yield "rich", message(parameters)
 
 
 if __name__ == "__main__":

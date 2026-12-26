@@ -1,0 +1,119 @@
+%description:
+A raw CAN peer skips sequence 1 in run 0 and repeats 15 instead of wrapping
+to 0 in run 1. After the wrong-sequence diagnostic, the originally expected
+frame must no longer complete the message. A fresh transfer must succeed.
+The diagnostic signal does not establish an upper-layer error primitive.
+
+%extraargs: -r 0..1
+
+%includes:
+#include "ProtocolTest.h"
+#include "inet/common/ProtocolTag_m.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::isotp;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const bool wrap = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    const int prefix = wrap ? 15 : 0;
+    const auto incoming = on("receiver.isotp").signal("packetReceivedFromLower");
+    const auto outgoing = on("receiver.isotp").signal("packetSentToLower");
+    const auto errors = on("receiver.isotp").signal("isotpError");
+    const auto delivered = on("receiver.isotp").signal("packetSentToUpper");
+    const auto received = on("receiver.app[0]").signal("packetReceived");
+    ProtocolTest test("iso15765_wrong_sequence");
+    test.meanwhile(exactlyTimes(prefix + 5, EventPattern(incoming).within(0.04)))
+        .meanwhile(exactlyTimes(2, EventPattern(outgoing).within(0.04)))
+        .meanwhile(exactlyTimes(1, EventPattern(errors).within(0.04)))
+        .meanwhile(exactlyTimes(1, EventPattern(delivered).within(0.04)))
+        .meanwhile(exactlyTimes(1, EventPattern(received).within(0.04)));
+
+    auto send = [&](int ms, std::vector<uint8_t> bytes) {
+        test.act(action().at(ms * 0.001).run<cSimpleModule>("peer.app[0]", [bytes](cSimpleModule& app) {
+            cContextSwitcher context(&app);
+            auto packet = new Packet("scripted-frame", makeShared<BytesChunk>(bytes));
+            auto req = packet->addTag<can::CanReq>();
+            req->setFrameFormat(can::CAN_CBFF);
+            req->setCanId(0x7e0);
+            req->setDlc(8);
+            packet->addTag<DispatchProtocolReq>()->setProtocol(&can::protocol);
+            app.send(packet, "socketOut");
+        })).once(EventPattern(incoming).assertEvent([bytes](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes() == bytes;
+        }).within(0.0009));
+    };
+    auto first = [&](int ms, uint8_t length, uint8_t data) {
+        send(ms, {0x10, length, data, data, data, data, data, data});
+        test.once(EventPattern(outgoing).assertEvent([](const MatchContext& c) {
+            const auto h = c.event.packet->peekAtFront<IsoTpHeader>();
+            return h->getPciType() == ISOTP_FC && h->getFlowStatus() == ISOTP_FS_CTS &&
+                h->getBlockSize() == 0 && h->getStMin() == 0;
+        }).within(0.0009));
+    };
+    // Six bytes in the first frame and seven per consecutive frame.
+    first(1, 6 + 7 * (prefix + 1), 0xaa);
+    for (int i = 1; i <= prefix; ++i)
+        send(i + 1, {uint8_t(0x20 + i), 1, 2, 3, 4, 5, 6, 7});
+    send(prefix + 2, {uint8_t(wrap ? 0x2f : 0x22), 1, 2, 3, 4, 5, 6, 7});
+    test.once(EventPattern(errors).assertValue(ISOTP_N_WRONG_SN).within(0.0001));
+    send(prefix + 3, {uint8_t(wrap ? 0x20 : 0x21), 8, 9, 10, 11, 12, 13, 14});
+
+    first(25, 13, 0x55);
+    send(26, {0x21, 21, 22, 23, 24, 25, 26, 27});
+    auto recovered = [](const MatchContext& c) {
+        return c.event.packet->peekDataAsBytes()->getBytes() ==
+            std::vector<uint8_t>({0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 21, 22, 23, 24, 25, 26, 27});
+    };
+    return test.once(EventPattern(delivered).assertEvent(recovered).within(0.001))
+        .once(EventPattern(received).assertEvent(recovered).within(0.001));
+}
+
+%activity:
+EV << "iso15765_wrong_sequence compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.physicallayer.wired.can.CanBus;
+
+network IsoTpWrongSequenceNet
+{
+    submodules:
+        tester: RodasProtocolTester;
+        bus: CanBus;
+        peer: CanNode;
+        receiver: CanNode;
+    connections:
+        peer.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = IsoTpWrongSequenceNet
+sim-time-limit = 41ms
+repeat = 2
+seed-set = 0
+*.bus.nominalBitrate = 500kbps
+*.*.can[0].bitrate = 500kbps
+*.peer.numApps = 1
+*.receiver.isotp.typename = "IsoTp"
+*.receiver.isotp.txCanId = 0x7e8
+*.receiver.isotp.rxCanId = 0x7e0
+*.receiver.numApps = 1
+*.receiver.app[0].useIsoTp = true
+*.receiver.app[0].receiveEnabled = true
+
+%contains: stdout
+PROTOCOLTEST iso15765_wrong_sequence: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso15765_wrong_sequence: FAIL

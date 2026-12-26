@@ -1,6 +1,6 @@
 %description:
-Compare VAM UPER with two external fixtures from tests/protocol/itsg5/vam_vectors.py.
-The second is a codec exercise, not a cluster scenario.
+Compare VAM UPER with four external fixtures from tests/protocol/itsg5/vam_vectors.py.
+The synthetic cluster examples check wire layout and decoded fields only.
 
 %includes:
 #include "rodas/applications/its/VamCodec.h"
@@ -26,6 +26,10 @@ auto rejects = [](auto action) {
 };
 const auto basic = bytes(
     "0310abcdef01ffff000a9120a72b9899d9afffffff088c3507800232fe0aebf50730");
+const auto pedestrian = bytes(
+    "0310abcdef01ffff40069120a72b9899d9afffffff088c3507800232fe0aebf5073004");
+const auto rectangular = bytes(
+    "0310abcdef01ffff200a9120a72b9899d9afffffff088c3507800232fe0aebf5073185c1824809a7d80e0280");
 const auto rich = bytes(
     "0310abcdef01ffff780a9120a72b9899d9afffffff088c3507bffa32fe0aebf50733fce60084"
     "d2e0944111210254001012a099a903017084c89a0508e2220208263c18040b1101843f837ff8"
@@ -53,6 +57,21 @@ require(single.header.protocolVersion == 3 && single.header.messageId == 16 &&
         parameters.vruHighFrequencyContainer.heading.value == 1125 &&
         parameters.vruHighFrequencyContainer.speed.speedValue == 698 &&
         !parameters.vruLowFrequencyContainer && !parameters.vruMotionPredictionContainer, "cyclist fields");
+
+const auto walker = decode(pedestrian);
+const auto& walkerFields = walker.vam.vamParameters;
+require(walkerFields.basicContainer.stationType == 1 &&
+        walkerFields.vruLowFrequencyContainer.value().profileAndSubprofile.pedestrian == 2,
+        "pedestrian road worker");
+require(encode(walker) == pedestrian, "pedestrian re-encoding");
+
+const auto group = decode(rectangular);
+const auto& info = group.vam.vamParameters.vruClusterInformationContainer.value().vruClusterInformation;
+const auto& box = info.clusterBoundingBoxShape.value().rectangular.value();
+require(info.clusterId == 23 && info.clusterCardinalitySize == 5 && !box.shapeReferencePoint &&
+        box.semiLength == 73 && box.semiBreadth == 19 && box.orientation == 1275 && box.height == 28,
+        "rectangular cluster");
+require(encode(group) == rectangular, "rectangular cluster re-encoding");
 
 auto full = decode(rich);
 auto& fields = full.vam.vamParameters;
@@ -85,7 +104,7 @@ require(prediction.pathHistory.value().at(0).pathDeltaTime == 65536 && path.size
         prediction.stabilityChangeIndication.value().lossProbability == 5, "prediction fields and defaults");
 require(encode(full) == rich, "full fixture re-encoding");
 
-for (const auto& reference : {basic, rich}) {
+for (const auto& reference : {basic, pedestrian, rectangular, rich}) {
     for (size_t n = 0; n < reference.size(); ++n)
         require(rejects([&] { decode(std::vector<uint8_t>(reference.begin(), reference.begin() + n)); }), "truncated PDU");
     auto bad = reference;

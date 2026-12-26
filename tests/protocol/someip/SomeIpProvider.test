@@ -1,0 +1,183 @@
+%description:
+A scripted UDP peer multicasts four Finds. Check an exact instance
+mismatch, any instance, the advertised instance and a different service.
+Then issue two distinct echo calls and compare each complete response.
+
+%file: SomeIpProvider.cc
+#include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "inet/networklayer/common/L3AddressResolver.h"
+#include "inet/networklayer/common/L3AddressTag_m.h"
+#include "inet/transportlayer/common/L4PortTag_m.h"
+#include "inet/transportlayer/contract/udp/UdpSocket.h"
+
+namespace inet::protocoltest {
+
+using Bytes = std::vector<uint8_t>;
+
+class ScriptedPeer : public cSimpleModule
+{
+    UdpSocket sd, rpc;
+
+    void handleMessage(cMessage *msg) override
+    {
+        auto packet = check_and_cast<Packet *>(msg);
+        emit(registerSignal("packetReceived"), packet);
+        delete packet;
+    }
+
+  public:
+    void open()
+    {
+        Enter_Method_Silent();
+        sd.setOutputGate(gate("socketOut"));
+        rpc.setOutputGate(gate("socketOut"));
+        sd.bind(30490);
+        rpc.bind(30500);
+        auto interface = L3AddressResolver().interfaceTableOf(getParentModule())->findInterfaceByName("eth0");
+        sd.setMulticastOutputInterface(interface->getInterfaceId());
+    }
+
+    void transmit(const Bytes& data, bool discovery)
+    {
+        Enter_Method_Silent();
+        auto packet = new Packet("scripted-someip", makeShared<BytesChunk>(data));
+        if (discovery)
+            sd.sendTo(packet, L3Address("239.255.0.1"), 30490);
+        else
+            rpc.sendTo(packet, L3AddressResolver().resolve("server"), 30501);
+    }
+};
+Define_Module(ScriptedPeer);
+
+Define_ProtocolTest(someip_provider)
+{
+    ProtocolTest test("someip_provider");
+    const auto request = on("server.app[0]").signal("packetReceived");
+    const auto reply = on("server.app[0]").signal("packetSent");
+    const auto receipt = on("client.app[0]").signal("packetReceived");
+    test.meanwhile(exactlyTimes(6, EventPattern(request).within(0.08)))
+        .meanwhile(exactlyTimes(5, EventPattern(reply).within(0.08)))
+        .meanwhile(exactlyTimes(4, EventPattern(receipt).within(0.08)))
+        .act(action().at(0.001).run<ScriptedPeer>("client.app[0]", [](ScriptedPeer& peer) { peer.open(); }));
+
+    auto offer = [](uint8_t session) {
+        const auto ip = L3AddressResolver().resolve("server").toIpv4().getInt();
+        return Bytes{0xff, 0xff, 0x81, 0, 0, 0, 0, 48, 0, 0, 0, session, 1, 1, 2, 0,
+            0xc0, 0, 0, 0, 0, 0, 0, 16, 1, 0, 0, 0x10, 0x12, 0x34, 0, 7,
+            1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 12, 0, 9, 4, 0,
+            uint8_t(ip >> 24), uint8_t(ip >> 16), uint8_t(ip >> 8), uint8_t(ip), 0, 17, 0x77, 0x25};
+    };
+    auto exchange = [&](double time, Bytes input, bool discovery, std::function<Bytes()> expected) {
+        test.act(action().at(time).run<ScriptedPeer>("client.app[0]", [=](ScriptedPeer& peer) {
+            peer.transmit(input, discovery);
+        })).once(EventPattern(request).assertEvent([=](const MatchContext& c) {
+            auto packet = c.event.packet;
+            const auto addr = packet->getTag<L3AddressInd>();
+            const auto ports = packet->getTag<L4PortInd>();
+            return packet->peekDataAsBytes()->getBytes() == input &&
+                addr->getSrcAddress() == L3AddressResolver().resolve("client") &&
+                addr->getDestAddress() == (discovery ? L3Address("239.255.0.1") : L3AddressResolver().resolve("server")) &&
+                ports->getSrcPort() == (discovery ? 30490 : 30500) && ports->getDestPort() == (discovery ? 30490 : 30501);
+        }).capture("arrival", [](const PacketEvent& e) { return e.time.dbl(); }).within(0.001));
+        if (!expected) {
+            test.never(EventPattern(reply).within(0.009));
+            return;
+        }
+        test.once(EventPattern(reply).assertEvent([=](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes() == expected() &&
+                c.event.time == SimTime(c.get("arrival").doubleValue()) + SimTime(discovery ? 5 : 0, SIMTIME_MS);
+        }).within(0.006)).once(EventPattern(receipt).assertEvent([=](const MatchContext& c) {
+            auto packet = c.event.packet;
+            const auto addr = packet->getTag<L3AddressInd>();
+            const auto ports = packet->getTag<L4PortInd>();
+            return packet->peekDataAsBytes()->getBytes() == expected() &&
+                addr->getSrcAddress() == L3AddressResolver().resolve("server") &&
+                addr->getDestAddress() == L3AddressResolver().resolve("client") &&
+                ports->getSrcPort() == (discovery ? 30490 : 30501) && ports->getDestPort() == (discovery ? 30490 : 30500);
+        }).within(0.001));
+    };
+
+    // Initial multicast Offer and directed replies use separate session counters.
+    test.once(EventPattern(reply).assertEvent([offer](const MatchContext& c) {
+        return c.event.time == SimTime(5, SIMTIME_MS) && c.event.packet->peekDataAsBytes()->getBytes() == offer(1);
+    }).within(0.006));
+    auto find = [](uint8_t session, uint16_t instance) {
+        return Bytes{0xff, 0xff, 0x81, 0, 0, 0, 0, 36, 0, 0, 0, session, 1, 1, 2, 0,
+            0xc0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0x12, 0x34, uint8_t(instance >> 8), uint8_t(instance),
+            1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
+    };
+    exchange(0.010, find(1, 8), true, {});
+    exchange(0.025, find(2, 0xffff), true, [offer] { return offer(1); });
+    exchange(0.040, find(3, 7), true, [offer] { return offer(2); });
+
+    auto otherService = find(4, 0xffff);
+    otherService[29] = 0x35;
+    exchange(0.050, otherService, true, {});
+
+    auto call = [&](double time, uint16_t client, uint16_t session, uint8_t argument) {
+        Bytes data{0x12, 0x34, 0, 1, 0, 0, 0, 12, uint8_t(client >> 8), uint8_t(client),
+            uint8_t(session >> 8), uint8_t(session), 1, 1, 0, 0, 1, 2, 3, argument};
+        auto response = data;
+        response[14] = 0x80;
+        exchange(time, data, false, [response] { return response; });
+    };
+    call(0.062, 0x1234, 0xab56, 0x78);
+    call(0.072, 0x4535, 0xcd57, 0x79);
+    return test;
+}
+
+} // namespace inet::protocoltest
+
+%file: SomeIpProvider.ned
+@namespace(inet::protocoltest);
+
+import inet.applications.contract.IApp;
+import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
+import inet.node.ethernet.Eth100M;
+import inet.node.inet.StandardHost;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple ScriptedPeer like IApp
+{
+    parameters:
+        @signal[packetReceived](type=inet::Packet);
+    gates:
+        input socketIn @labels(UdpCommand/up);
+        output socketOut @labels(UdpCommand/down);
+}
+
+network SomeIpProviderNetwork
+{
+    submodules:
+        tester: RodasProtocolTester;
+        configurator: Ipv4NetworkConfigurator;
+        client: StandardHost;
+        server: StandardHost;
+    connections:
+        client.ethg++ <--> Eth100M <--> server.ethg++;
+}
+
+%inifile: test.ini
+[General]
+network = SomeIpProviderNetwork
+sim-time-limit = 81ms
+seed-set = 0
+*.tester.testName = "someip_provider"
+*.client.numApps = 1
+*.client.app[0].typename = "ScriptedPeer"
+*.server.numApps = 1
+*.server.app[0].typename = "SomeIpApp"
+*.server.app[0].provider = true
+*.server.app[0].localPort = 30501
+*.server.app[0].instanceId = 7
+*.server.app[0].discoveryAddress = "239.255.0.1"
+*.server.app[0].startDelay = 5ms
+*.server.app[0].repetitionsMax = 0
+*.server.app[0].responseDelay = 5ms
+
+%contains: stdout
+PROTOCOLTEST someip_provider: PASS
+
+%not-contains: stdout
+PROTOCOLTEST someip_provider: FAIL
