@@ -10,15 +10,22 @@ Where did the extra time go? :doc:`Follow the command through the car
 <users-guide/ch-automotive-platform>` and see when the SUMO traffic simulator
 can act on it.
 
+.. figure:: rodas-coast-day.webp
+   :figclass: only-light
+   :alt: On a coastal road, the yellow car brakes at a red light. Blue arcs show radio links to the signal and the following car, where a line connects the controllers to the brakes.
+   :align: center
+   :width: 100%
+
+.. figure:: rodas-coast-night.webp
+   :figclass: only-dark
+   :alt: On a coastal road at night, the yellow car brakes at a red light. Blue arcs show radio links to the signal and the following car, where a line connects the controllers to the brakes.
+   :align: center
+   :width: 100%
+
 :doc:`Build RODAS and run your first CAN example <README>`. Then use the
 :doc:`network overview <users-guide/ch-automotive-overview>` to choose a
 network for your own experiment. Each showcase gives you a simulation to run,
 and the developer guide traces the messages through the code.
-
-.. figure:: rodas-connected-traffic.svg
-   :alt: Vehicles exchange messages on a bridge and a car sends a braking warning near a pedestrian crossing and a connected traffic signal.
-   :align: center
-   :width: 100%
 
 Choose a first experiment
 -------------------------
