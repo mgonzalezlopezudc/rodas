@@ -62,6 +62,19 @@ The [extended overlap trial](https://github.com/mgonzalezlopezudc/rodas/actions/
 
 ### Simulation checkout
 
+The simulation jobs initially check out only `_scripts/`, which contains
+the package installer and framework setup scripts. While those scripts run,
+Git fetches the rest of the simulation inputs. The workflow waits for Git
+before hashing the compiler inputs. A failed checkout stops the job.
+
+A [two-runner comparison](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51979497054)
+timed each checkout twice per runner, reversing the order on the second
+runner. The median initial checkout fell from 3.29 s to 0.74 s. Expanding
+the checkout took another 2.99 s at the median. This moves work into the
+installation window. The saving depends on how much of that window is
+available. Git index flags and hashes of the checked-out files matched in
+all eight trials.
+
 Keep sparse checkout. In [six paired checkouts](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51857121055), three runners fetched the full tree first and three fetched the sparse tree first. Git reported 22.11 MiB of packed objects for sparse checkout and 45.46 MiB for full checkout. The index and simulation inputs matched on all six runners. Sparse checkout finished first on five runners, with median step times of 1.68 versus 1.83 s. The slowest sparse checkout took 5.09 s. The [earlier stall](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51854066178) did not recur, so this sample cannot tell whether a full checkout would prevent it.
 
 ### Loading network definitions in extended fixtures
