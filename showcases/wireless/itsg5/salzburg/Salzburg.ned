@@ -55,11 +55,12 @@ module VamVehicle extends SumoItsVehicle
         mapemEnabled = false;
         spatemEnabled = false;
         btp.localPorts = this.vamEnabled ? [2001, 2002, 2018] : [2001, 2002];
+        @display("bgb=850,660");
     submodules:
         vam: VamService if vamEnabled {
             stationId = parent.stationId;
             stationType = parent.stationType;
-            @display("p=60,205");
+            @display("p=75,585");
         }
     connections:
         vam.lowerLayerOut --> btp.upperLayerIn++ if vamEnabled;
@@ -76,12 +77,12 @@ module TurningCar extends VamVehicle
         mobility.initialHeading = -14.44885deg;
     submodules:
         risk: VamCrossingDetector if vamEnabled {
-            @display("p=235,45");
+            @display("p=315,585");
         }
         response: DenmHazardResponseApp {
             warningSpeed = 0mps;
             respondToHazard = default(false);
-            @display("p=770,45");
+            @display("p=610,585");
         }
 }
 
@@ -94,7 +95,7 @@ network Salzburg
         bool infrastructure = default(true);
         int backgroundStations = default(0);
         @display("bgb=1030,756,#f2f6f7");
-        @figure[header](type=rectangle; size=1030,68; fillColor=#16344a; lineOpacity=0);
+        @figure[header](type=rectangle; pos=0,0; size=1030,68; fillColor=#16344a; lineOpacity=0);
         @figure[title](type=text; pos=20,10; text="BOTH HAD GREEN   /   Salzburg"; color=#ffffff; font=Sans,15,bold);
         @figure[caption](type=text; pos=20,40; text=""; color=#d4f1ef; font=Sans,10);
         @figure[light](type=oval; pos=786,24; size=18,18; fillColor=#44dca0; lineOpacity=0);
@@ -115,13 +116,15 @@ network Salzburg
             displayRoadSurfaces = true;
             @display("p=177,680;is=s");
         }
+        // The NED reference shows all alternatives at once. At run time
+        // the mobility modules place the active pair on the road.
         recordedCar: RecordedUser if recorded {
             track = 0;
-            @display("p=145,205;i=automotive/realistic/vehicle;is=s");
+            @display("p=125,155;i=automotive/realistic/vehicle;is=s");
         }
         recordedRider: RecordedUser if recorded {
             track = 1;
-            @display("p=88,263;b=23,12,oval,#ee8725,#974014");
+            @display("p=125,285;b=23,12,oval,#ee8725,#974014");
         }
         coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem if !recorded {
             sceneBank = 180deg;
@@ -150,7 +153,7 @@ network Salzburg
             mobility.initialZ = 0m;
             stationId = 100;
             roadsideUnit = true;
-            @display("p=380,162;i=automotive/realistic/roadside;is=s");
+            @display("p=520,147;i=automotive/realistic/roadside;is=s");
         }
         car: TurningCar if !recorded {
             stationId = 10;
@@ -160,10 +163,10 @@ network Salzburg
             risk.turningCrossing = parent.detector.turningCrossing;
             risk.horizon = parent.detector.horizon;
             risk.maxSeparation = parent.detector.maxSeparation;
-            @display("p=145,205;i=automotive/realistic/vehicle;is=s");
+            @display("p=315,155;i=automotive/realistic/vehicle;is=s");
         }
         rider: ThroughRider if !recorded && !d2d {
-            @display("p=88,263;b=23,12,oval,#ee8725,#974014");
+            @display("p=315,285;b=23,12,oval,#ee8725,#974014");
         }
         connectedRider: VamVehicle if !recorded && d2d {
             stationId = 20;
@@ -175,7 +178,7 @@ network Salzburg
             mobility.initialHeading = -16.81837deg;
             mobility.maxSpeed = 10mps;
             vam.generationEnabled = true;
-            @display("p=88,263;b=23,12,oval,#ee8725,#974014;i=-;is=s");
+            @display("p=315,405;b=23,12,oval,#ee8725,#974014;i=-;is=s");
         }
         background[backgroundStations]: ItsStation {
             mobility.initFromDisplayString = false;
@@ -183,7 +186,7 @@ network Salzburg
             mobility.initialX = -12m + 3m * index;
             mobility.initialY = 13m;
             mobility.initialZ = 0m;
-            @display("i=automotive/realistic/roadside;is=vs");
+            @display("p=635,405;i=automotive/realistic/roadside;is=vs");
         }
         riderExchange: PacketExchangeCanvasVisualizer if !recorded && d2d {
             displayExchanges = true;
@@ -195,7 +198,7 @@ network Salzburg
             lineColor = "#b85103";
             panelPosition = "30 420";
             panelIndex = parent.infrastructure ? 1 : 0;
-            @display("p=421,680;is=s");
+            @display("p=480,680;is=s");
         }
         exchange: PacketExchangeCanvasVisualizer if !recorded && infrastructure {
             displayExchanges = true;
