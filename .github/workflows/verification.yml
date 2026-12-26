@@ -57,11 +57,8 @@ jobs:
         with:
           path: rodas
           sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/doc/
-            !/audit/
-            !/plan/
+          # Only the setup scripts are needed to start the package install.
+          sparse-checkout: /_scripts/
       - uses: actions/checkout@v6
         id: tools
         with:
@@ -85,7 +82,12 @@ jobs:
           INET_REVISION: *inet_release
         run: |
           echo "start=$EPOCHSECONDS" >> "$GITHUB_OUTPUT"
+          # Fetch the simulation inputs alongside apt and both frameworks.
+          # Complete the checkout before hashing any build or fixture files.
+          git -C rodas sparse-checkout set --no-cone '/*' '!/doc/' '!/audit/' '!/plan/' &
+          checkout=$!
           rodas/_scripts/ci-setup ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
+          wait "$checkout"
       - name: Identify the source trees
         id: sources
         run: |
