@@ -17,12 +17,14 @@ simple BrakeCanApp extends CanApp
         string denmModule = default("^.^.rear.denm");
         string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.
         bool acceptCrossingRisk = default(false); // Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
+        bool protectedSnapshot = default(false);
+        int dataId = default(4660);
         bool multiEvent = default(false); // Encode active warnings and cancellations as numbered snapshots.
         double deceleration @unit(mps2) = default(4.5mps2); // Requested magnitude in 0.1 m/s² increments (0.1 to 12.7).
         startTime = -1s;
         frameFormat = default("cbff");
         dlc = -1;
-        payloadLength = 8B;
+        payloadLength = this.protectedSnapshot ? 12B : 8B;
         payloadPattern = "constant";
         fillByte = 170;
         rtr = false;
@@ -47,7 +49,14 @@ simple BrakeActuator extends FlexRayDemoApp
     parameters:
         string mobilityModule = default("^.^.^.rear.mobility");
         double holdTime @unit(s) = default(1s); // Used only in single-command mode.
+        bool protectedSnapshot = default(false);
+        int dataId = default(4660);
         bool multiEvent = default(false);
+        bool bypassProtection = default(false);
+        @signal[profileResult](type=long);
+        @signal[receiverState](type=long);
+        @statistic[profileResult](record=vector);
+        @statistic[receiverState](record=vector);
         int brakeSlot = default(3); // FlexRay slot containing brake commands.
         int brakeChannel = default(0); // A (0), B (1), or either (-1) with duplicate suppression.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates in multi-event mode.
@@ -69,6 +78,11 @@ simple BrakeCommandSink extends SimpleModule
 {
     parameters:
         string mobilityModule = default("^.rear.mobility");
+        bool protectedSnapshot = default(false);
+        bool bypassProtection = default(false);
+        int dataId = default(4660);
+        @signal[profileResult](type=long);
+        @signal[receiverState](type=long);
         string transport = default("Ethernet"); // Transport name in event logs.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates.
         @class(::inet::automotive::BrakeCommandSink);
@@ -81,5 +95,5 @@ simple BrakeCommandSink extends SimpleModule
         @statistic[brakeReleased](record=vector,count);
         @statistic[brakeSerial](record=vector);
     gates:
-        input in; // Eight application bytes, optionally padded.
+        input in; // Eight application bytes, optionally padded, or exactly 12 bytes for Profile 5.
 }

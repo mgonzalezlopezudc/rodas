@@ -5,6 +5,8 @@ warning to both followers. Watch the rear car at 1 s. With two of the three
 controller layouts it’s already slowing down. With the third it’s still doing
 15 m/s.
 
+See [protected braking](../communications.md#2-detecting-a-damaged-brake-command) for a CAN FD and FlexRay fault comparison.
+
 The distributed and zonal layouts delivered the brake command just before the
 900 ms traffic update. The domain controller delivered it just after. **A 2.66
 ms difference in delivery delayed the first visible speed change by 100 ms.**

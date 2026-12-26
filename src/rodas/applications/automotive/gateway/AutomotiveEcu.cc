@@ -51,7 +51,7 @@ class AutomotiveEcu : public ApplicationBase, public TransparentProtocolRegistra
         // Inspect only the prefix, without serializing unrelated chunk types.
         if (job.kind != FOREGROUND || job.packet->getDataLength() == b(0))
             return "none";
-        const auto length = std::min(job.packet->getDataLength(), b(B(8)));
+        const auto length = job.packet->getDataLength() == B(12) ? b(B(12)) : std::min(job.packet->getDataLength(), b(B(8)));
         const auto data = dynamicPtrCast<const BytesChunk>(job.packet->peekAtFront(length));
         if (!data)
             return "none";

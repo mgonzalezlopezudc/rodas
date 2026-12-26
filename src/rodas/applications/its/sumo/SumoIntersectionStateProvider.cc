@@ -132,17 +132,20 @@ class SumoIntersectionStateProvider : public SimpleModule, public cListener
     {
         Enter_Method_Silent();
         const auto& snapshot = manager->getSnapshot();
+        if (time < par("startTime"))
+            return;
         const auto light = snapshot.trafficLights.find(lightId);
         if (light == snapshot.trafficLights.end())
             throw cRuntimeError("SUMO snapshot lacks configured traffic light '%s'", lightId.c_str());
         its::Spatem phases;
         phases.intersection = topology.intersection;
         phases.geometryRevision = topology.geometryRevision;
-        phases.status = 0x0400; // IntersectionStatusObject.fixedTimeOperation.
+        const bool controlled = par("controlled");
+        phases.status = controlled ? 0 : 0x0400; // IntersectionStatusObject.fixedTimeOperation.
         phases.setPublicationTime(utcOriginMilliseconds + time.inUnit(SIMTIME_MS));
         const auto timing = snapshot.trafficLightTiming.find(lightId);
         const auto nextSwitch = timing == snapshot.trafficLightTiming.end() ? std::nullopt : timing->second.nextSwitch;
-        const auto endMark = nextSwitch && *nextSwitch >= time ? std::optional<uint16_t>(phases.getEndTimeMark(
+        const auto endMark = !controlled && nextSwitch && *nextSwitch >= time ? std::optional<uint16_t>(phases.getEndTimeMark(
             utcOriginMilliseconds + nextSwitch->inUnit(SIMTIME_MS))) : std::nullopt;
         for (const auto& [group, index] : linkIndices) {
             if (index >= light->second.size())

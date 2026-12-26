@@ -1,0 +1,62 @@
+%description:
+E2eProtection wire and boundary checks
+
+%includes:
+#include "rodas/applications/automotive/e2e/Protection.h"
+
+%activity:
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+using namespace inet::automotive::e2e;
+Stream p1{Profile::P01, 0x123, 8};
+Stream p4{Profile::P04, 0x0a0b0c0d, 16};
+Stream p5{Profile::P05, 0x1234, 8};
+require(p1.protect(Bytes(6), 0) == Bytes({0xcc,0,0,0,0,0,0,0}), "Table 6.6");
+require(p4.protect(Bytes(4), 0) == Bytes({0,16,0,0,10,11,12,13,0x86,0x2b,5,0x56,0,0,0,0}), "Table 6.21");
+require(p5.protect(Bytes(5), 0) == Bytes({0x1c,0xca,0,0,0,0,0,0}), "Table 6.27");
+for (auto stream : {p1, p4, p5}) {
+    Receiver r(stream);
+    Bytes data(stream.profile == Profile::P01 ? 6 : stream.profile == Profile::P04 ? 4 : 5);
+    auto last = stream.protect(data, stream.modulus() - 2);
+    r.check(&last);
+    last = stream.protect(data, stream.modulus() - 1);
+    auto result = r.check(&last);
+    require(result == Status::OK, "last counter");
+    auto first = stream.protect(data, 0);
+    result = r.check(&first);
+    require(result == Status::OK, "wrap");
+    first.back() ^= 1;
+    result = r.check(&first);
+    require(result == Status::ERROR, "bit flip");
+}
+Stream route{Profile::P05, 0x1234, 12};
+Receiver r(route), independent(route);
+auto check = [&](unsigned count, Status status, State state, bool accepted) {
+    auto unit = route.protect(Bytes(9), count);
+    auto result = r.check(&unit);
+    require(result == status && r.getState() == state && r.accepts(result) == accepted, "check window");
+};
+check(0, Status::OK, State::INIT, false);
+check(1, Status::OK, State::VALID, true);
+check(3, Status::OKSOMELOST, State::VALID, true);
+check(2, Status::WRONGSEQUENCE, State::VALID, false);
+for (int i = 0; i < 100; ++i)
+    check(2, Status::REPEATED, State::INVALID, false);
+check(3, Status::OK, State::INVALID, false);
+check(4, Status::OK, State::VALID, true);
+auto result = r.check(nullptr);
+require(result == Status::NONEWDATA && !r.accepts(result), "no data");
+auto first = route.protect(Bytes(9), 0);
+result = independent.check(&first);
+require(result == Status::OK && independent.getState() == State::INIT, "independent receiver");
+++route.dataId;
+auto other = route.protect(Bytes(9), 1);
+result = independent.check(&other);
+require(result == Status::ERROR, "Data ID");
+EV << "Verified E2eProtection\n";
+
+%contains: stdout
+Verified E2eProtection

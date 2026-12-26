@@ -1,0 +1,50 @@
+%description:
+SignalPriority wire and boundary checks
+
+%includes:
+#include "rodas/applications/its/SignalPriority.h"
+
+%activity:
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+using namespace inet::its::priority;
+// ETSI TS 103 301 V2.3.1 with CDD V2.4.1 via Pycrate 0.8.1.
+auto hex = [](const std::string& value) {
+    Bytes bytes;
+    for (size_t i = 0; i < value.size(); i += 2)
+        bytes.push_back(std::stoul(value.substr(i, 2), nullptr, 16));
+    return bytes;
+};
+auto request = hex("02090000006570000081f403039000a81c80100400002271007d000800000328");
+auto status = hex("020a00000032600001044c08002800a80f84000001941c180100400002271007d080");
+Message m{101, 42, 3, 0, 61000, Action::REQUEST, {{101, 7, 3, 1, 2, 65000, 1000}}};
+require(encode(m, 2007) == request, "request bytes");
+auto received = decode(request, 2007);
+require(received.sender == 101 && received.entries.at(0).expiry() == 66000, "expiry");
+m.sender = 50;
+m.timeMs = 61100;
+m.sequence = 4;
+m.revision = 5;
+m.entries[0].decision = Decision::GRANTED;
+require(encode(m, 2008) == status, "status bytes");
+received = decode(status, 2008);
+require(received.revision == 5 && received.entries.at(0).version == 3 &&
+        received.entries.at(0).decision == Decision::GRANTED, "status fields");
+m.entries.push_back({102, 7, 1, 2, 3, 66000, 500, Decision::REJECTED});
+received = decode(encode(m, 2008), 2008);
+require(received.entries.size() == 2 && received.entries[0].requester == 101 &&
+        received.entries[0].id == 7 && received.entries[1].id == 7 &&
+        received.entries[1].requester == 102 && received.entries[1].decision == Decision::REJECTED, "two requesters");
+for (int port : {2007, 2008}) {
+    bool rejected = false;
+    try { decode(port == 2007 ? status : request, port); } catch (const cRuntimeError&) { rejected = true; }
+    require(rejected, "wrong port");
+}
+require(newer(0, 127) && !newer(127, 0) && !newer(64, 0) && !newer(0, 0), "serial arithmetic");
+EV << "Verified SignalPriority\n";
+
+%contains: stdout
+Verified SignalPriority

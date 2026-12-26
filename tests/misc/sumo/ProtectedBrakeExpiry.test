@@ -1,0 +1,107 @@
+%description:
+Deliver Profile 5 snapshots to the application sink on both sides of the
+integrity check. The final snapshot arrives at its exact expiry.
+
+%file: Expiry.cc
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+using namespace inet;
+namespace ProtectedBrakeExpiry {
+
+
+class Expiry : public cSimpleModule, public cListener
+{
+    std::vector<std::pair<simtime_t, long>> applied, released, results;
+    using Bytes = std::vector<uint8_t>;
+
+    void submit(int ms, Bytes data)
+    {
+        sendDelayed(new Packet("snapshot", makeShared<BytesChunk>(data)), SimTime(ms, SIMTIME_MS), "out");
+    }
+
+    void initialize() override
+    {
+        auto sink = getParentModule()->getSubmodule("sink");
+        for (auto name : {"brakeApplied", "brakeReleased", "profileResult"})
+            sink->subscribe(name, this);
+        // autosar-e2e 1.0.0, Data ID 0x1234, counters 0, 1, 2.
+        submit(790, {0x81,0x24,0,1,0,0,3,0x16,0,0,0x80,0});
+        submit(800, {0x03,0x5a,1,2,0,0,3,0x20,2,0xbc,45,0});
+        Bytes expired{0x93,0x3d,2,3,0,0,3,0x84,0,100,45,0};
+        if (par("damage"))
+            expired[10] ^= 1;
+        submit(1000, expired);
+    }
+
+    void receiveSignal(cComponent *, simsignal_t id, intval_t value, cObject *) override
+    {
+        auto& events = id == registerSignal("brakeApplied") ? applied :
+                       id == registerSignal("brakeReleased") ? released : results;
+        events.emplace_back(simTime(), value);
+    }
+
+    void finish() override
+    {
+        bool damage = par("damage");
+        bool valid = applied.size() == 1 && applied[0].first == SimTime(800, SIMTIME_MS) &&
+                     released.size() == 1 && released[0].first == SimTime(damage ? 1500 : 1000, SIMTIME_MS) &&
+                     results.size() == 3 && results[0].second == 0 && results[1].second == 0 &&
+                     results[2].first == SimTime(1) && results[2].second == (damage ? 4 : 0);
+        ASSERT(valid);
+        if (!valid)
+            throw cRuntimeError("Unexpected protection result or release time");
+        EV << "Expiry verified damage=" << int(damage) << endl;
+    }
+};
+Define_Module(Expiry);
+} // namespace ProtectedBrakeExpiry
+
+%file: test.ned
+import rodas.examples.automotive.connected.ConnectedVehicle;
+import rodas.applications.automotive.vehicle.BrakeCommandSink;
+
+simple Expiry
+{
+    parameters:
+        bool damage;
+    gates:
+        output out;
+}
+
+network ProtectedExpiry extends ConnectedVehicle
+{
+    submodules:
+        trace: Expiry;
+        sink: BrakeCommandSink {
+            protectedSnapshot = true;
+            transport = "script";
+        }
+    connections:
+        trace.out --> sink.in;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = ProtectedExpiry
+simtime-resolution = fs
+sim-time-limit = 1600ms
+*.trace.damage = ${damage=false,true}
+*.sumoManager.sumoConfiguration = absFilePath("../../../../../examples/automotive/connected/cars.sumocfg")
+*.sumoManager.backend = "embedded"
+*.front.brake.brakeTime = 3s
+*.front.mobility.initialX = 120m
+*.middle.mobility.initialX = 70m
+*.rear.mobility.initialX = 20m
+**.mobility.initialY = 10m
+**.cam.generationEnabled = false
+**.position.epochMilliseconds = 710000001234
+*.radioMedium.communicationCache.typename = "VectorCommunicationCache"
+*.radioMedium.neighborCache.typename = ""
+
+%extraargs: -r 0..1
+
+%contains: stdout
+Expiry verified damage=0
+
+%contains: stdout
+Expiry verified damage=1

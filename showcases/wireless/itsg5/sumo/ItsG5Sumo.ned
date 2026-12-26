@@ -52,7 +52,7 @@ network ItsG5Sumo
             hostType = default("rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle");
             @display("p=715,96;is=vs");
         }
-        roadside: ItsStation {
+        roadside: CorridorRoadside {
             stationId = 100;
             roadsideUnit = true;
             @display("p=415,300;i=automotive/realistic/roadside;is=s");

@@ -19,6 +19,8 @@ import inet.common.SimpleModule;
 simple CrossingRiskDetector extends SimpleModule
 {
     parameters:
+        string sensorModule = default(""); // Optional local CPM sensor. SUMO lane observations then supply evaluation traces only.
+        xml lanes = default(xml("<net/>"));
         string managerModule = default("^.sumoManager");
         string denmModule = default("^.roadside.denm");
         string turningVehicle;

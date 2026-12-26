@@ -95,6 +95,10 @@ void SumoScenarioManager::initialize()
             throw cRuntimeError("Cannot represent the SUMO step length %lld ms at the configured simulation time resolution",
                 static_cast<long long>(milliseconds));
         stepLength = SimTime(milliseconds, SIMTIME_MS);
+        int initialPhase = par("initialTrafficLightPhase");
+        if (initialPhase >= 0)
+            for (const auto& id : trafficLightIds)
+                session->setTrafficLightPhase(id, initialPhase);
         stepTimer = new cMessage("stepTimer");
         stepTimer->setSchedulingPriority(-1);
         scheduleAt(stepLength, stepTimer);
@@ -377,15 +381,20 @@ void SumoScenarioManager::requestRoute(const SumoMobility& mobility, const std::
     EV_DETAIL << "SUMO requested route " << id << " " << edges.front() << endl;
 }
 
-void SumoScenarioManager::requestTrafficLightPhase(const std::string& id, const std::string& expectedProgram, int expectedPhase, int phaseIndex)
+std::shared_ptr<SumoScenarioManager::PhaseTicket> SumoScenarioManager::requestTrafficLightPhase(
+        const std::string& id, const std::string& expectedProgram, int expectedPhase, int phaseIndex, simtime_t expiry)
 {
     Enter_Method_Silent();
     if (snapshot.trafficLightTiming.count(id) == 0)
         throw cRuntimeError("SUMO traffic light '%s' needs a live timing sample before requesting a phase", id.c_str());
     if (expectedProgram.empty() || expectedPhase < 0 || phaseIndex < 0 || expectedPhase == phaseIndex)
         throw cRuntimeError("SUMO phase request for '%s' needs a program ID and two distinct nonnegative phases", id.c_str());
-    trafficRequests.push_back({simTime(), PhaseRequest{id, expectedProgram, expectedPhase, phaseIndex}});
+    auto ticket = std::make_shared<PhaseTicket>();
+    ticket->id = getSimulation()->getUniqueNumber();
+    ticket->expiry = expiry;
+    trafficRequests.push_back({simTime(), PhaseRequest{id, expectedProgram, expectedPhase, phaseIndex, ticket}});
     EV_DETAIL << "SUMO requested phase " << id << " " << phaseIndex << endl;
+    return ticket;
 }
 
 void SumoScenarioManager::submitTrafficRequests()
@@ -442,12 +451,23 @@ void SumoScenarioManager::submit(const RouteRequest& request)
 void SumoScenarioManager::submit(const PhaseRequest& request, std::set<std::string>& changedLights)
 {
     const auto& id = request.lightId;
+    auto& ticket = *request.ticket;
+    auto discard = [&]() {
+        ticket.outcome = PhaseTicket::DISCARDED;
+        emit(registerSignal("phaseDiscarded"), ticket.id);
+    };
+    if (ticket.outcome == PhaseTicket::CANCELLED || ticket.expiry <= snapshot.time) {
+        discard();
+        return;
+    }
     auto timing = snapshot.trafficLightTiming.find(id);
     if (timing == snapshot.trafficLightTiming.end() || timing->second.programId != request.expectedProgram || timing->second.phaseIndex != request.expectedPhase) {
+        discard();
         EV_DETAIL << "SUMO discarded stale phase request for " << id << endl;
         return;
     }
     if (!changedLights.insert(id).second) {
+        discard();
         EV_DETAIL << "SUMO discarded additional phase request for " << id << endl;
         return;
     }
@@ -457,6 +477,9 @@ void SumoScenarioManager::submit(const PhaseRequest& request, std::set<std::stri
     catch (const std::exception& error) {
         throw cRuntimeError("Cannot submit SUMO phase request for '%s': %s", id.c_str(), error.what());
     }
+    ticket.outcome = PhaseTicket::SUBMITTED;
+    ticket.submittedAt = snapshot.time;
+    emit(registerSignal("phaseSubmitted"), ticket.id);
     EV_DETAIL << "SUMO set phase " << id << " " << request.phaseIndex << endl;
 }
 

@@ -49,16 +49,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**33 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**41 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 32 | 311 |
-| Regression | 122 | 666 |
-| Mixed | 79 | — |
+| Supported | 32 | 315 |
+| Regression | 127 | 691 |
+| Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **240** | **984** |
+| **Total** | **248** | **1013** |
 
 ## Open claims
 
@@ -110,6 +110,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Directory | Files | Supported | Regression | Mixed | Weak | Unresolved |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [`examples/automotive`](#examplesautomotive) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/awareness`](#examplesautomotiveawareness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/connected`](#examplesautomotiveconnected) | 2 | 0 | 1 | 1 | 0 | 0 |
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -124,18 +125,24 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/sumo`](#testsmiscsumo) | 30 | 0 | 29 | 1 | 0 | 0 |
+| [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
 | [`tests/module`](#testsmodule) | 20 | 0 | 19 | 1 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 39 | 4 | 8 | 27 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 69 | 28 | 28 | 13 | 0 | 0 |
-| [`tests/protocol/isotp`](#testsprotocolisotp) | 6 | 0 | 2 | 2 | 0 | 2 |
+| [`tests/protocol/isotp`](#testsprotocolisotp) | 7 | 0 | 3 | 2 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 14 | 0 | 3 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/protocol/lin`](#testsprotocollin) | 3 | 0 | 0 | 3 | 0 | 0 |
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 12 | 0 | 5 | 7 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 17 | 0 | 7 | 10 | 0 | 0 |
+
+### `examples/automotive`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_communications.py](../examples/automotive/check_communications.py) | gpt-6.2-sol | Regression | 0 | 12 | 0 | Salzburg reception and braking controls |
 
 ### `examples/automotive/awareness`
 
@@ -241,6 +248,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [AutomotiveEventChainCanvasVisualizer_1.test](misc/sumo/AutomotiveEventChainCanvasVisualizer_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Panel presence follows display setting in both gateway states |
 | [AutomotiveEventChainCanvasVisualizer_2.test](misc/sumo/AutomotiveEventChainCanvasVisualizer_2.test) | Baseline | Regression | 0 | 2 | 0 | One exact Ethernet verification and no slot 3 receipt or brake acceptance during the cut scenario |
+| [ProtectedBrakeExpiry.test](misc/sumo/ProtectedBrakeExpiry.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Exact expiry after checking a protected snapshot |
 | [SumoDynamicHost.test](misc/sumo/SumoDynamicHost.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Sampled hosts have distinct bindings, addresses and antenna positions before sending |
 | [SumoDynamicPedestrian.test](misc/sumo/SumoDynamicPedestrian.test) | Baseline | Regression | 0 | 4 | 0 | Pedestrian creation requires observation |
 | [SumoEmbeddedSession.test](misc/sumo/SumoEmbeddedSession.test) | Baseline | Regression | 0 | 4 | 0 | Two embedded opens restart the same initial traffic |
@@ -417,6 +425,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [DiagnosticConfirmations.test](protocol/isotp/DiagnosticConfirmations.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | One unconfirmed data frame and terminal indication for a scripted diagnostic route |
 | [Iso15765CanFdAndAddressing.test](protocol/isotp/Iso15765CanFdAndAddressing.test) | Baseline | Unresolved | 1 | 1 | 1 | Does extended addressing require the target in the first CAN data byte? |
 | [Iso15765FlowControlAndTimers.test](protocol/isotp/Iso15765FlowControlAndTimers.test) | Baseline | Mixed | 5 | 3 | 0 | Exceeding the receiver buffer by one byte produces overflow and stops further segmented transmission |
 | [Iso15765InternalLoopback.test](protocol/isotp/Iso15765InternalLoopback.test) | Baseline | Regression | 0 | 4 | 0 | Internal loopback leaves the bus silent and a normal sender activates the observers |
@@ -498,11 +507,16 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [CanBitTiming_1.test](unit/CanBitTiming_1.test) | gpt-6.2-sol | Mixed | 8 | 13 | 0 | DLC and payload length conversion |
 | [CanFrameVectors_1.test](unit/CanFrameVectors_1.test) | Baseline | Mixed | 7 | 1 | 0 | Classical data and extended remote encoding and acceptance |
 | [CanProtocolPrinter_1.test](unit/CanProtocolPrinter_1.test) | Baseline | Regression | 0 | 2 | 0 | CAN and ISO-TP packet summaries |
+| [CpmCodec_1.test](unit/CpmCodec_1.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Encode a cyclist and a car and decode selected fields of the cyclist |
+| [DiagnosticWire_1.test](unit/DiagnosticWire_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Read, extended session refresh and expiry |
+| [E2eProtection_1.test](unit/E2eProtection_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Three first-counter CRC vectors |
 | [FlexRayApplicationMessageCodec_1.test](unit/FlexRayApplicationMessageCodec_1.test) | Baseline | Regression | 0 | 2 | 0 | Big-endian minimum and invalid lengths |
 | [FlexRayClockCorrection_1.test](unit/FlexRayClockCorrection_1.test) | Baseline | Mixed | 5 | 2 | 0 | Trimming and signed truncation |
 | [FlexRayFrameCodec_1.test](unit/FlexRayFrameCodec_1.test) | Baseline | Mixed | 2 | 1 | 0 | Serialize five headers and calculate startup header CRC |
 | [GeoNetworkingArea_1.test](unit/GeoNetworkingArea_1.test) | Baseline | Mixed | 3 | 1 | 0 | Include the rectangular corner and exclude its outer neighbor |
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
+| [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.1-terra | Mixed | 1 | 1 | 0 | Encode one request and one grant with selected field decoding |
+| [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

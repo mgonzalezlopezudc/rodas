@@ -25,6 +25,8 @@ simple SumoIntersectionStateProvider extends SimpleModule
         string spatemModule = default("^.roadside.spatem"); // Module path to the RSU ~SpatemService publishing per-step signal phase updates.
         string coordinateSystemModule = default("^.coordinateSystem"); // Module path to ~IGeographicCoordinateSystem converting scene `(x, y)` to WGS-84.
         int utcOriginMilliseconds; // UTC timestamp in milliseconds since the start of the year corresponding to simulation time `t = 0`.
+        double startTime @unit(s) = default(0s);
+        volatile bool controlled = default(false); // Omit fixed-time status and timing while intervention is possible.
         xml intersection; // XML intersection definition (`light`, `id`, optional `region`, `revision`, `x`, `y`, `<lane>`, `<node>`, `<connection>`).
         @class(SumoIntersectionStateProvider);
         @display("i=rodas/its_spat");

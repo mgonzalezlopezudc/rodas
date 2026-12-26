@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package rodas.applications.someip;
+import inet.common.SimpleModule;
+import inet.applications.contract.IApp;
+
+simple WheelSpeed extends SimpleModule like IApp
+{
+    parameters:
+        @class(WheelSpeed);
+        @lifecycleSupport;
+        bool provider = default(false);
+        string peer = default("server");
+        string transport = default("udp") @enum(udp,tp,tcp);
+        string actuator = default("");
+        bool multicast = default(false);
+        bool reject = default(false);
+        bool dropAcks = default(false);
+        bool dropFirstRenewalAck = default(false);
+        bool corrupt = default(false);
+        double restartAt @unit(s) = default(-1s);
+        double blockFrom @unit(s) = default(-1s);
+        double blockUntil @unit(s) = default(-1s);
+        double stopAt @unit(s) = default(-1s);
+        double processTime @unit(s) = default(200us);
+        double offerInterval @unit(s) = default(400ms);
+        double samplePeriod @unit(s) = default(10ms);
+        @signal[sampleCreated](type=long);
+        @signal[sampleAccepted](type=long);
+        @signal[sampleDelay](type=simtime_t);
+        @signal[subscriptionCount](type=long);
+        @signal[subscribeSent](type=long);
+        @signal[rebootDetected](type=long);
+        @statistic[sampleCreated](record=count,vector);
+        @statistic[sampleAccepted](record=count,vector);
+        @statistic[sampleDelay](record=vector; unit=s);
+        @statistic[subscriptionCount](record=vector);
+        @statistic[subscribeSent](record=count,vector);
+        @statistic[rebootDetected](record=count,vector);
+    gates:
+        input socketIn;
+        output socketOut;
+}

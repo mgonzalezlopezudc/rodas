@@ -1,0 +1,145 @@
+%description:
+Script local CAN confirmations for a Single Frame and the two Consecutive
+Frames of a 20-byte diagnostic message. Observe the upper transport result.
+
+%extraargs: -r 0..8
+
+%file: Driver.cc
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+
+namespace DiagnosticConfirmations {
+using namespace inet;
+
+class Driver : public cSimpleModule
+{
+    int target, mode;
+    std::vector<std::pair<simtime_t, int>> sent, results;
+    using Bytes = std::vector<uint8_t>;
+
+    void initialize() override
+    {
+        target = par("target");
+        mode = par("mode");
+        auto data = Bytes(target ? 20 : 3, 0x55);
+        sendDelayed(new Packet("first", makeShared<BytesChunk>(data)), SimTime(1, SIMTIME_MS), "request");
+        sendDelayed(new Packet("second", makeShared<BytesChunk>(Bytes{0x3e,0})), SimTime(7, SIMTIME_MS), "request");
+    }
+
+    void handleMessage(cMessage *msg) override
+    {
+        std::unique_ptr<cMessage> owned(msg);
+        if (msg->isSelfMessage()) {
+            emit(registerSignal("canTransmissionConfirmed"), msg->par("tree").longValue());
+            return;
+        }
+        if (msg->arrivedOn("transportIn")) {
+            if (msg->par("canId").longValue() != 0x7e0 ||
+                !(msg->isName("sent") || msg->isName("txFailure")))
+                throw cRuntimeError("Unexpected upper indication");
+            results.emplace_back(simTime(), msg->isName("sent") ? 0 : 100 + msg->getKind());
+            return;
+        }
+        auto packet = check_and_cast<Packet *>(msg);
+        auto bytes = packet->peekDataAsBytes()->getBytes();
+        int pci = bytes.at(0);
+        bool selected = int(sent.size()) == target;
+        sent.emplace_back(simTime(), pci);
+        if (pci == 0x10) {
+            auto grant = new Packet("CTS", makeShared<BytesChunk>(Bytes{0x30,0,0}));
+            grant->addTag<can::CanInd>()->setCanId(0x7e8);
+            sendDelayed(grant, SimTime(500, SIMTIME_US), "control");
+        }
+        if (selected) {
+            auto wrong = new cMessage("unrelated");
+            wrong->addPar("tree") = long(packet->getTreeId() + 50000);
+            scheduleAfter(SimTime(50, SIMTIME_US), wrong);
+            if (mode == 2)
+                return;
+        }
+        auto confirmation = new cMessage("confirmation");
+        confirmation->addPar("tree") = long(packet->getTreeId());
+        int delay = selected ? (mode == 0 ? 2000 : 8000) : 100;
+        scheduleAfter(SimTime(delay, SIMTIME_US), confirmation);
+    }
+
+    void finish() override
+    {
+        auto us = [](int t) { return SimTime(t, SIMTIME_US); };
+        decltype(sent) expected, outcomes;
+        int selected = target == 0 ? 1000 : target == 1 ? 1500 : 1600;
+        if (target == 0)
+            expected.emplace_back(us(1000), 3);
+        else {
+            expected.emplace_back(us(1000), 0x10);
+            expected.emplace_back(us(1500), 0x21);
+            if (target == 2 || mode == 0)
+                expected.emplace_back(us(target == 2 ? 1600 : 3500), 0x22);
+        }
+        if (mode == 0)
+            outcomes.emplace_back(us(selected + 2000 + (target == 1 ? 100 : 0)), 0);
+        else
+            outcomes.emplace_back(us(selected + 3000), 101);
+        if (mode != 2) {
+            int next = mode == 0 ? 7000 : selected + 8000;
+            expected.emplace_back(us(next), 2);
+            outcomes.emplace_back(us(next + 100), 0);
+        }
+        bool ok = sent == expected && results == outcomes;
+        ASSERT(ok);
+        if (!ok)
+            throw cRuntimeError("Unexpected PDU or upper result timeline");
+        EV << "Confirmation timeline verified" << endl;
+    }
+};
+Define_Module(Driver);
+}
+
+%file: test.ned
+import inet.networklayer.common.InterfaceTable;
+import rodas.transportlayer.isotp.IsoTp;
+
+simple Driver
+{
+    parameters:
+        int target;
+        int mode;
+        @signal[canTransmissionConfirmed](type=long);
+    gates:
+        output request;
+        input response;
+        input lower;
+        output control;
+        input transportIn @directIn;
+}
+
+network ConfirmationNetwork
+{
+    parameters:
+        @networkNode;
+    submodules:
+        interfaceTable: InterfaceTable;
+        driver: Driver;
+        tp: IsoTp {
+            interfaceTableModule = "^.interfaceTable";
+            confirmEveryFrame = true;
+            resultModule = "^.driver";
+            nAsTimeout = 3ms;
+        }
+    connections:
+        driver.request --> tp.upperLayerIn;
+        driver.response <-- tp.upperLayerOut;
+        driver.lower <-- tp.lowerLayerOut;
+        driver.control --> tp.lowerLayerIn;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = ConfirmationNetwork
+sim-time-limit = 15ms
+*.driver.target = ${target=0,1,2}
+*.driver.mode = ${mode=0,1,2}
+
+%contains: stdout
+Confirmation timeline verified

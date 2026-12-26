@@ -5,6 +5,8 @@
 #ifndef __INET_SOMEIPMESSAGE_H
 #define __INET_SOMEIPMESSAGE_H
 
+#include "inet/networklayer/contract/ipv4/Ipv4Address.h"
+#include "rodas/applications/someip/SomeIpTransport.h"
 #include "inet/common/MemoryInputStream.h"
 #include "inet/common/MemoryOutputStream.h"
 
@@ -36,16 +38,12 @@ struct SomeIpMessage
         MemoryOutputStream out;
         bool discovery = kind == FIND || kind == OFFER;
         bool offer = kind == OFFER;
-        // AUTOSAR FO R22-11 SOME/IP 4.1.2. Length starts at Request ID.
-        out.writeUint16Be(discovery ? 0xFFFF : service);
-        out.writeUint16Be(discovery ? 0x8100 : method);
-        out.writeUint32Be(discovery ? (offer ? 48 : 36) : 12);
-        out.writeUint16Be(discovery ? 0 : client);
-        out.writeUint16Be(session);
-        out.writeUint8(1);
-        out.writeUint8(1);
-        out.writeUint8(discovery ? 0x02 : (kind == RESPONSE ? 0x80 : 0));
-        out.writeUint8(0);
+        Frame frame;
+        frame.service = discovery ? 0xffff : service;
+        frame.method = discovery ? 0x8100 : method;
+        frame.client = discovery ? 0 : client;
+        frame.session = session;
+        frame.type = discovery ? 2 : (kind == RESPONSE ? 0x80 : 0);
         if (!discovery)
             out.writeUint32Be(argument);
         else {
@@ -74,25 +72,29 @@ struct SomeIpMessage
                 out.writeUint16Be(port);
             }
         }
-        return out.getData();
+        frame.payload = out.getData();
+        return frame.encode();
     }
 
     bool decode(const std::vector<uint8_t>& bytes)
     {
         if (bytes.size() != 20 && bytes.size() != 44 && bytes.size() != 56)
             return false;
-        MemoryInputStream in(bytes);
-        service = in.readUint16Be();
-        method = in.readUint16Be();
-        if (in.readUint32Be() != bytes.size() - 8)
+        Frame frame;
+        try {
+            frame = Frame::decode(bytes);
+        }
+        catch (const std::invalid_argument&) {
             return false;
-        client = in.readUint16Be();
-        session = in.readUint16Be();
-        if (session == 0 || in.readUint8() != 1 || in.readUint8() != 1)
+        }
+        if (!frame.session || frame.code)
             return false;
-        auto type = in.readUint8();
-        if (in.readUint8() != 0)
-            return false;
+        service = frame.service;
+        method = frame.method;
+        client = frame.client;
+        session = frame.session;
+        auto type = frame.type;
+        MemoryInputStream in(frame.payload);
         if (bytes.size() == 20) {
             if (type != 0 && type != 0x80)
                 return false;

@@ -31,6 +31,11 @@ simple SumoScenarioManager extends SimpleModule
         string sumoConfiguration; // Path to the SUMO .sumocfg file, resolved relative to the simulation working directory
         int sumoSeed = default(42); // Random seed passed to SUMO
         int traciPort = default(0); // TCP port for the TraCI connection; 0 selects an available ephemeral port automatically
+        @signal[phaseSubmitted](type=long);
+        @signal[phaseDiscarded](type=long);
+        @statistic[phaseSubmitted](record=count,vector);
+        @statistic[phaseDiscarded](record=count,vector);
+        int initialTrafficLightPhase = default(-1); // Optional starting phase for all observed lights, before the first step
         string trafficLightIds = default(""); // Space-separated SUMO traffic light controller IDs sampled at each step
         bool observeVehicleLanes = default(false); // Enables sampling of each vehicle's current edge, lane, lane position, and next controlled signal
         bool observePedestrians = default(false); // Enables sampling of active pedestrian poses and person departure/arrival events

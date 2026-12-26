@@ -26,10 +26,16 @@ class INET_API CanGateway : public flexray::FlexRayDemoApp
         int slotId;
         std::string channels;
         bool ethernet;
+        bool fd = false;
+        int bytes = 8;
     };
 
     std::map<unsigned, Route> routes;
     cPacketQueue pending;
+    Packet *held = nullptr;
+    cMessage *swapTimer = nullptr;
+    std::vector<uint8_t> previous;
+    void deliver(Packet *packet);
     cMessage *processingTimer = nullptr;
     simtime_t processingTime;
     int capacity = -1;

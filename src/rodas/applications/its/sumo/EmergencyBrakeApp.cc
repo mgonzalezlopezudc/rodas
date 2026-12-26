@@ -33,6 +33,35 @@ class EmergencyBrakeApp : public SimpleModule, public cListener
     cMessage *timer = nullptr;
     opp_component_ptr<SumoMobility> mobility;
     bool braking = false;
+    size_t snapshot = 0;
+
+    void submitSnapshot()
+    {
+        // Milliseconds after the first warning. Leave the slot following
+        // counter four free for the gateway to deliver a held unit.
+        static constexpr int times[] = {0, 5, 10, 15, 20, 30, 35, 40, 45};
+        auto service = getModuleFromPar<DenmService>(par("denmModule"), this);
+        if (snapshot == 2 || snapshot == 8)
+            service->cancel(action);
+        else {
+            auto sender = getModuleFromPar<ItsPosition>(par("positionModule"), this)->sample();
+            DenmService::Event event;
+            event.position = its::ReferencePosition::fromGeographic(sender.geographicPosition);
+            event.area.latitude = event.position.latitude;
+            event.area.longitude = event.position.longitude;
+            event.area.distanceA = par("radius").intValue();
+            event.validityDuration = par("duration").intValue();
+            event.cause = 99;
+            event.subCause = 1;
+            event.approachingPath = {{0, 0, 0}};
+            if (snapshot == 0 || snapshot == 3)
+                action = service->trigger(event);
+            else
+                service->update(action, event);
+        }
+        if (++snapshot < std::size(times))
+            scheduleAfter(SimTime(times[snapshot] - times[snapshot - 1], SIMTIME_MS), timer);
+    }
     its::DenmActionId action;
     simtime_t cancelAfter;
 
@@ -165,6 +194,10 @@ class EmergencyBrakeApp : public SimpleModule, public cListener
     {
         if (message != timer)
             throw cRuntimeError("Unexpected brake input");
+        if (par("snapshotSequence")) {
+            submitSnapshot();
+            return;
+        }
         if (braking) {
             mobility->releaseSpeedLimit(this);
             if (cancelAfter > SIMTIME_ZERO && par("broadcast").boolValue())

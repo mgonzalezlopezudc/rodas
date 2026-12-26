@@ -9,6 +9,11 @@ radio, the vehicle network and the road traffic simulator (SUMO). Then move
 the warning closer to a traffic update in the [vehicle platform](platform/)
 and change where the car processes it.
 
+[Five communication experiments](communications.md) follow a roadside
+observation, a protected brake command, two priority requests, a wheel
+sample and a diagnostic read. Each includes the run configuration and
+a trace showing how the outcome was measured.
+
 ## Choose an experiment
 
 | Question | Example | What to compare |

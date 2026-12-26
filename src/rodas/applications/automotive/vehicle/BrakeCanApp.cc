@@ -12,6 +12,8 @@
 #include "inet/common/packet/Packet.h"
 #include "rodas/networklayer/geonetworking/ItsPosition.h"
 
+#include "rodas/applications/automotive/e2e/Protection.h"
+
 namespace inet::automotive {
 
 class BrakeCanApp : public can::CanApp, public cListener
@@ -23,6 +25,8 @@ class BrakeCanApp : public can::CanApp, public cListener
     std::map<its::DenmActionId, int64_t> deadlinesMs;
     bool multiEvent = false;
     uint8_t decelerationTenths = 0;
+    std::optional<e2e::Stream> protection;
+    uint8_t counter = 0;
     BrakeCommand command = {};
 
     void initialize(int stage) override
@@ -30,6 +34,14 @@ class BrakeCanApp : public can::CanApp, public cListener
         CanApp::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
             multiEvent = par("multiEvent");
+            if (par("protectedSnapshot")) {
+                if (!multiEvent || par("dataId").intValue() < 0 || par("dataId").intValue() > 65535)
+                    throw cRuntimeError("Protection requires multi-event snapshots and a 16-bit Data ID");
+                e2e::Stream stream{e2e::Profile::P05, static_cast<uint32_t>(par("dataId").intValue()), 12};
+                if (frameFormat != can::CAN_FBFF)
+                    throw cRuntimeError("Protected snapshots require CAN FD base format");
+                protection = stream;
+            }
             if (frameFormat != can::CAN_CBFF && !(multiEvent && frameFormat == can::CAN_FBFF))
                 throw cRuntimeError("Brake commands require Classical CAN base format or multi-event CAN FD base format");
             if (multiEvent) {
@@ -57,6 +69,11 @@ class BrakeCanApp : public can::CanApp, public cListener
 
     std::vector<uint8_t> buildPayloadBytes(uint16_t len, can::CanFrameFormat fmt, uint16_t dlc) override
     {
+        if (protection) {
+            auto bytes = command.encode();
+            bytes.push_back(0);
+            return protection->protect(bytes, counter++);
+        }
         return multiEvent ? command.encode() : CanApp::buildPayloadBytes(len, fmt, dlc);
     }
 

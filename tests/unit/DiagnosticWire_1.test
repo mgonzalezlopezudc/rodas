@@ -1,0 +1,79 @@
+%description:
+DiagnosticWire wire and boundary checks
+
+%includes:
+#include "rodas/applications/automotive/diagnostics/Diagnostics.h"
+
+%activity:
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+using namespace inet::automotive::diagnostics;
+UdsServer server;
+require(server.read({0x22,0x12,0x34}, 0) == Bytes({0x62,0x12,0x34,42}), "legacy read");
+require(server.read({0x22,0x44,0x55}, 0) == Bytes({0x7f,0x22,0x31}), "unknown");
+require(server.read({0x22,0x12,0x35}, 0) == Bytes({0x7f,0x22,0x31}), "default session");
+auto session = server.read({0x10,3}, 1);
+require(session == Bytes({0x50,3,0,50,1,0xf4}), "extended");
+auto untouched = server;
+auto old = untouched.read({0x22,0x12,0x35}, 6000);
+require(old == Bytes({0x7f,0x22,0x31}), "without refresh");
+auto keep = server.read({0x3e,0}, 4000);
+require(keep == Bytes({0x7e,0}), "tester present");
+auto positive = server.read({0x22,0x12,0x35}, 6000);
+require(positive == Bytes({0x62,0x12,0x35,0x78}), "refreshed");
+auto before = server;
+auto stillActive = before.read({0x22,0x12,0x35}, 10999);
+require(stillActive == positive, "just before expiry");
+auto expired = server.read({0x22,0x12,0x35}, 11000);
+require(expired == Bytes({0x7f,0x22,0x31}), "expiry equality");
+UdsClient client;
+client.start({0x22,0x12,0x35}, 0, 50);
+bool done = client.receive({0x7f,0x22,0x78}, 45, 5000);
+require(!done && client.active && client.deadlineMs == 5045, "pending");
+done = client.receive(positive, 60, 5000);
+require(done && !client.active, "positive ending in 78");
+client.start({0x22,0x12,0x35}, 100, 50);
+done = client.receive(positive, 150, 5000);
+require(!done && client.timedOut(150), "deadline equality");
+// doipclient 1.3.0 and udsoncan 1.26.1 reference requests from peers.py
+Bytes activation{3,252,0,5,0,0,0,7,14,0,0,0,0,0,0};
+Bytes query{3,252,128,1,0,0,0,7,14,0,16,0,0x22,0xf1,0x90};
+Bytes ack{3,252,128,2,0,0,0,5,16,0,14,0,0};
+require(headerError({255,0,0,1,0,0,0,0}, true) == -1, "wildcard");
+auto bad = query;
+bad[1] ^= 1;
+require(headerError(bad, false) == 0, "version first");
+Router r;
+auto result = r.accept(query, false);
+require(result.empty() && !r.busy, "inactive");
+result = r.accept(activation, false);
+require(r.active && result.at(12) == 0x10, "activation");
+for (uint8_t code : {3,6,8}) {
+    auto other = query;
+    other[11] = code == 3 ? 2 : code == 6 ? 1 : 0;
+    result = r.accept(other, code == 8);
+    require(!r.busy && result.size() == 13 && result[2] == 128 && result[3] == 3 && result.back() == code, "routing refusal");
+}
+result = r.accept(query, false);
+require(result == ack && r.busy && r.request == Bytes({0x22,0xf1,0x90}), "accepted");
+result = r.accept(query, false);
+require(result == Bytes({3,252,128,3,0,0,0,5,16,0,14,0,8}) && r.busy, "outstanding exchange");
+result = r.reply({0x7f,0x22,0x78});
+require(r.busy && result == Bytes({3,252,128,1,0,0,0,7,16,0,14,0,0x7f,0x22,0x78}), "forward pending");
+r.disconnect();
+r.accept(activation, false);
+result = r.accept(query, false);
+require(result.back() == 8 && r.quarantined, "quarantine");
+result = r.reply({0x7f,0x22,0x78});
+require(result.empty() && r.busy && r.quarantined, "pending after disconnect");
+result = r.reply({0x62,0xf1,0x90,0x78});
+require(result.empty() && !r.busy && !r.quarantined, "drain");
+result = r.accept(query, false);
+require(result == ack, "reuse");
+EV << "Verified DiagnosticWire\n";
+
+%contains: stdout
+Verified DiagnosticWire

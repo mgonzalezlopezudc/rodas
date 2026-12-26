@@ -13,6 +13,10 @@ import inet.common.SimpleModule;
 simple VamCrossingDetector extends SimpleModule
 {
     parameters:
+        double decisionTime @unit(s) = default(-1s); // Optional one-shot evaluation of the latest received cyclist.
+        @signal[decisionAge](type=simtime_t);
+        @statistic[decisionAge](record=vector; unit=s);
+        bool useCpm = default(false);
         string vamModule = default("^.vam");
         string mobilityModule = default("^.mobility");
         string positionModule = default("^.position");

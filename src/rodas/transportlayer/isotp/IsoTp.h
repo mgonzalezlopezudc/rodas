@@ -37,6 +37,7 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
      */
     enum class TxState {
         IDLE,    ///< No segmented transmission in progress.
+        WAIT_FINAL, // Single frame or final CF pending local confirmation.
         WAIT_FC, ///< Waiting for a Flow Control (FC) frame from the receiver.
         SEND_CF  ///< Sending Consecutive Frames spaced by STmin.
     };
@@ -89,6 +90,9 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
     int txCfSentInBlock = 0;                         ///< Consecutive Frames sent in the current block.
     simtime_t txStMinDelay = SIMTIME_ZERO;           ///< Decoded STmin delay requested by the remote peer.
     long txConfirmationTreeId = -1;                 ///< Frame awaiting CAN transmission confirmation.
+    void notifyTransport(const char *event, uint32_t canId, int result = 0);
+    bool confirmEveryFrame = false;
+    long quarantinedTreeId = -1;
     bool txConfirmationIsCf = false;                 ///< Pending confirmation belongs to a CF.
     bool haveCfCompletion = false;                   ///< A preceding CF has completed in this transfer.
     simtime_t lastCfCompletion = SIMTIME_ZERO;       ///< Completion time of the preceding CF.

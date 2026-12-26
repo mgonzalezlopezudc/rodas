@@ -1,0 +1,106 @@
+%description:
+SomeIpTransport wire and boundary checks
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+#include "rodas/applications/automotive/e2e/Protection.h"
+
+%activity:
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+using namespace inet::someip;
+using inet::automotive::wire::StreamReader;
+namespace protection = inet::automotive::e2e;
+Subscription s{false, false, 0x1234, 1, 1, 1, 0x0a000001, 30502};
+auto message = s.encode(1);
+auto sub = Subscription::decode(Frame::decode(message.encode()));
+require(!sub.ack && sub.port == 30502 && sub.ttl == 1 && sub.group == 1, "subscription fields");
+// Two entries reference a shared option. The second entry selects group 2.
+auto combined = message;
+auto& list = combined.payload;
+list.insert(list.begin() + 24, message.payload.begin() + 8, message.payload.begin() + 24);
+list[7] = 32;
+list[39] = 2;
+auto entries = Frame::decode(combined.encode()).discoveryEntries();
+require(entries.size() == 2 && entries[0].payload == message.payload, "first entry");
+auto second = Subscription::decode(entries[1]);
+require(second.group == 2 && second.port == 30502 && second.address == 0x0a000001, "shared option");
+list[25] = 1;
+bool invalid = false;
+try { combined.discoveryEntries(); } catch (const std::invalid_argument&) { invalid = true; }
+require(invalid, "second entry out of range");
+message.payload[9] = 1;
+bool failed = false;
+try { Subscription::decode(message); } catch (const std::invalid_argument&) { failed = true; }
+require(failed, "bad option reference");
+Frame f{0x1234, 0x8001, 1, 2, 2, 0, Bytes(3000)};
+auto bytes = f.encode();
+protection::Stream p{protection::Profile::P04, 0x0a0b0c0d, 3020, 8};
+auto unit = p.protect(Bytes(bytes.begin() + 8, bytes.end()), 0);
+// autosar-e2e 1.0.0, offset 8, increment_counter=False.
+Bytes prefix{0,1,0,2,1,1,2,0,0x0b,0xcc,0,0,10,11,12,13,0x11,0x84,0x1a,0x25};
+require(unit.size() == 3020 && std::equal(prefix.begin(), prefix.end(), unit.begin()), "protected header");
+f.payload.assign(unit.begin() + 8, unit.end());
+auto parts = f.segment();
+require(parts.size() == 3 && parts[0].payload.size() == 1396 && parts[1].payload.size() == 1396 &&
+        parts[2].payload.size() == 232 && parts[1].payload[2] == 5 && parts[1].payload[3] == 0x71, "segment sizes and offset");
+Assembler a(f.service, f.method);
+for (unsigned peer : {1, 2}) {
+    auto result = a.accept(peer, 30502, parts[peer == 1 ? 0 : 2], 0);
+    require(!result, "first piece");
+    result = a.accept(peer, 30502, parts[1], 1);
+    require(!result, "second piece");
+    result = a.accept(peer, 30502, parts[peer == 1 ? 2 : 0], 2);
+    require(result && result->encode() == f.encode(), "complete event");
+    for (auto part : parts) {
+        result = a.accept(peer, 30502, part, 3);
+        require(!result, "replay");
+    }
+}
+auto result = a.accept(3, 30502, parts[0], 0);
+require(!result, "before gap");
+result = a.accept(3, 30502, parts[2], 1);
+require(!result, "gap");
+result = a.accept(3, 30502, parts[1], 2);
+require(!result, "cancelled assembly");
+Assembler damaged(f.service, f.method);
+for (auto part : parts) {
+    if (part.payload.size() == 232)
+        part.payload.back() ^= 1;
+    result = damaged.accept(4, 30502, part, 1);
+}
+require(result.has_value(), "damaged but complete");
+auto wire = result->encode();
+Bytes received(wire.begin() + 8, wire.end());
+protection::Receiver rx(p);
+auto status = rx.check(&unit);
+require(status == protection::Status::OK, "intact telemetry");
+protection::Receiver fresh(p);
+status = fresh.check(&received);
+require(status == protection::Status::ERROR, "damaged telemetry");
+Assembler expiring(f.service, f.method);
+expiring.accept(5, 30502, parts[0], 0);
+expiring.accept(5, 30502, parts[1], 1);
+result = expiring.accept(5, 30502, parts[2], 100);
+require(!result, "timeout at 100 ms");
+StreamReader reader;
+int count = 0;
+auto feed = [&](Bytes data) {
+    reader.feed(data, [](const Bytes&) {}, [&](const Bytes& packet) {
+        require(packet == bytes, "stream packet");
+        ++count;
+    });
+};
+feed(Bytes(bytes.begin(), bytes.begin() + 5));
+require(count == 0, "partial header");
+Bytes rest(bytes.begin() + 5, bytes.end());
+rest.insert(rest.end(), bytes.begin(), bytes.end());
+feed(rest);
+require(count == 2, "coalesced");
+EV << "Verified SomeIpTransport\n";
+
+%contains: stdout
+Verified SomeIpTransport

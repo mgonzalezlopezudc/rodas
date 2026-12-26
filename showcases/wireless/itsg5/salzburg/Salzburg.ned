@@ -11,6 +11,7 @@ import inet.visualizer.canvas.scene.SceneCanvasVisualizer;
 import rodas.applications.its.sumo.CrossingRiskDetector;
 import rodas.applications.its.sumo.DenmHazardResponseApp;
 import rodas.applications.its.VamService;
+import rodas.applications.its.CpmService;
 import rodas.applications.its.sumo.VamCrossingDetector;
 import rodas.examples.automotive.gateway.GatewayScenario;
 import rodas.mobility.sumo.SumoMobility;
@@ -48,13 +49,29 @@ module ThroughRider
         }
 }
 
+module CpmRoadside extends ItsStation
+{
+    parameters:
+        bool cpmEnabled = default(false);
+        btp.localPorts = this.cpmEnabled ? [2001, 2002, 2009] : [2001, 2002];
+    submodules:
+        cpm: CpmService if cpmEnabled {
+            stationId = parent.stationId;
+            managerModule = "^.^.sumoManager";
+        }
+    connections:
+        cpm.lowerLayerOut --> btp.upperLayerIn++ if cpmEnabled;
+        cpm.lowerLayerIn <-- btp.upperLayerOut++ if cpmEnabled;
+}
+
 module VamVehicle extends SumoItsVehicle
 {
     parameters:
+        bool cpmEnabled = default(false);
         bool vamEnabled = default(true);
         mapemEnabled = false;
         spatemEnabled = false;
-        btp.localPorts = this.vamEnabled ? [2001, 2002, 2018] : [2001, 2002];
+        btp.localPorts = this.cpmEnabled ? (this.vamEnabled ? [2001, 2002, 2018, 2009] : [2001, 2002, 2009]) : (this.vamEnabled ? [2001, 2002, 2018] : [2001, 2002]);
         @display("bgb=850,660");
     submodules:
         vam: VamService if vamEnabled {
@@ -62,9 +79,14 @@ module VamVehicle extends SumoItsVehicle
             stationType = parent.stationType;
             @display("p=75,585");
         }
+        cpm: CpmService if cpmEnabled {
+            stationId = parent.stationId;
+        }
     connections:
         vam.lowerLayerOut --> btp.upperLayerIn++ if vamEnabled;
         vam.lowerLayerIn <-- btp.upperLayerOut++ if vamEnabled;
+        cpm.lowerLayerOut --> btp.upperLayerIn++ if cpmEnabled;
+        cpm.lowerLayerIn <-- btp.upperLayerOut++ if cpmEnabled;
 }
 
 module TurningCar extends VamVehicle
@@ -76,7 +98,9 @@ module TurningCar extends VamVehicle
         mobility.initialY = 6.65399m;
         mobility.initialHeading = -14.44885deg;
     submodules:
-        risk: VamCrossingDetector if vamEnabled {
+        risk: VamCrossingDetector if vamEnabled || cpmEnabled {
+            useCpm = parent.cpmEnabled;
+            vamModule = parent.cpmEnabled ? "^.cpm" : "^.vam";
             @display("p=315,585");
         }
         response: DenmHazardResponseApp {
@@ -92,6 +116,8 @@ network Salzburg
         bool recorded = default(false);
         bool onboardNetwork = default(false);
         bool d2d = default(false);
+        bool matchedSensor = default(false);
+        bool collective = default(false);
         bool infrastructure = default(true);
         int backgroundStations = default(0);
         @display("bgb=1030,756,#f2f6f7");
@@ -137,7 +163,7 @@ network Salzburg
             @display("p=920,147;is=s");
         }
         detector: CrossingRiskDetector if !recorded {
-            monitorOnly = !parent.infrastructure;
+            monitorOnly = !parent.infrastructure || parent.collective;
             latitude = parent.coordinateSystem.sceneLatitude;
             longitude = parent.coordinateSystem.sceneLongitude;
             turningVehicle = "car";
@@ -146,7 +172,8 @@ network Salzburg
             throughLane = "rider_0";
             @display("p=725,147;is=s");
         }
-        roadside: ItsStation if !recorded && infrastructure {
+        roadside: CpmRoadside if !recorded && infrastructure {
+            cpmEnabled = parent.collective || parent.matchedSensor;
             mobility.initFromDisplayString = false;
             mobility.initialX = -2m;
             mobility.initialY = 9m;
@@ -158,6 +185,7 @@ network Salzburg
         car: TurningCar if !recorded {
             stationId = 10;
             vamEnabled = parent.d2d;
+            cpmEnabled = parent.collective;
             risk.riderId = 20;
             risk.turningLane = parent.detector.turningLane;
             risk.turningCrossing = parent.detector.turningCrossing;

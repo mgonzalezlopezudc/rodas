@@ -38,17 +38,19 @@ std::string formatGatewayPayload(const Packet& packet)
 {
     if (packet.getDataLength() < B(8))
         return " serial=-1 payload=-";
-    const auto data = packet.peekAtFront<BytesChunk>(B(8));
+    const auto data = packet.peekAtFront<BytesChunk>(packet.getDataLength() == B(12) ? B(12) : B(8));
     std::string hex;
     for (auto byte : data->getBytes()) {
         hex += "0123456789abcdef"[byte >> 4];
         hex += "0123456789abcdef"[byte & 15];
     }
-    return " serial=" + std::to_string(data->getByte(0)) + " payload=" + hex;
+    return " serial=" + std::to_string(data->getByte(packet.getDataLength() == B(12) ? 3 : 0)) + " payload=" + hex;
 }
 
 CanGateway::~CanGateway()
 {
+    cancelAndDelete(swapTimer);
+    delete held;
     cancelAndDelete(processingTimer);
 }
 
@@ -101,7 +103,7 @@ void CanGateway::parseRoutes()
         if (strcmp(element->getTagName(), "route") || element->getFirstChild() || !opp_isblank(element->getNodeValue()))
             throw cRuntimeError("Expected an empty <route> element in %s", location);
         for (const auto& [name, value] : element->getAttributes())
-            if (name != "canId" && name != "slot" && name != "channels" && name != "ethernet")
+            if (name != "canId" && name != "slot" && name != "channels" && name != "ethernet" && name != "format")
                 throw cRuntimeError("Unknown gateway route attribute '%s' in %s", name.c_str(), location);
         auto idText = element->getAttribute("canId");
         if (opp_isblank(idText))
@@ -127,6 +129,12 @@ void CanGateway::parseRoutes()
                 throw cRuntimeError("Gateway ethernet must be true or false in %s", location);
             route.ethernet = !strcmp(ethernet, "true");
         }
+        if (auto format = element->getAttribute("format")) {
+            if ((strcmp(format, "fd8") && strcmp(format, "fd12")) || route.ethernet || route.channels.empty())
+                throw cRuntimeError("Expected fd8 or fd12 on a FlexRay-only route");
+            route.fd = true;
+            route.bytes = !strcmp(format, "fd12") ? 12 : 8;
+        }
         if (route.channels.empty() && !route.ethernet)
             throw cRuntimeError("Gateway route for canId %ld has no destination in %s", id, location);
         if (!routes.emplace(id, route).second)
@@ -151,8 +159,8 @@ void CanGateway::handleStartOperation(LifecycleOperation *operation)
             });
             if (attachedChannels.find(channel) == std::string::npos || buffer == node.transmit.end())
                 throw cRuntimeError("Missing gateway transmit buffer for CAN %u, FlexRay slot %d on %c", id, route.slotId, channel);
-            if (route.slotId <= cycle.staticSlots ? cycle.staticPayloadWords < 4 : buffer->payloadWords != 4)
-                throw cRuntimeError("FlexRay slot %d on %c cannot carry eight gateway bytes", route.slotId, channel);
+            if (route.slotId <= cycle.staticSlots ? cycle.staticPayloadWords * 2 < route.bytes : (route.fd || buffer->payloadWords != 4))
+                throw cRuntimeError("FlexRay slot %d on %c cannot carry configured gateway payload", route.slotId, channel);
         }
     }
 }
@@ -161,6 +169,11 @@ void CanGateway::handleStopOperation(LifecycleOperation *operation)
 {
     if (processingTimer)
         cancelEvent(processingTimer);
+    if (swapTimer)
+        cancelEvent(swapTimer);
+    delete held;
+    held = nullptr;
+    previous.clear();
     pending.clear();
     FlexRayDemoApp::handleStopOperation(operation);
 }
@@ -169,6 +182,11 @@ void CanGateway::handleCrashOperation(LifecycleOperation *operation)
 {
     if (processingTimer)
         cancelEvent(processingTimer);
+    if (swapTimer)
+        cancelEvent(swapTimer);
+    delete held;
+    held = nullptr;
+    previous.clear();
     pending.clear();
     FlexRayDemoApp::handleCrashOperation(operation);
 }
@@ -179,6 +197,11 @@ void CanGateway::handleMessageWhenUp(cMessage *message)
         forwardPacket(check_and_cast<Packet *>(pending.pop()));
         if (!pending.isEmpty())
             scheduleAfter(processingTime, processingTimer);
+        return;
+    }
+    if (message == swapTimer) {
+        deliver(held);
+        held = nullptr;
         return;
     }
     if (message->getArrivalGate() != gate("canIn")) {
@@ -198,8 +221,8 @@ void CanGateway::handleMessageWhenUp(cMessage *message)
         return;
     }
     auto route = ind ? routes.find(ind->getCanId()) : routes.end();
-    if (route == routes.end() || ind->getFrameFormat() != can::CAN_CBFF || ind->getRtr() ||
-            packet->getDataLength() != B(8) || (!started && !route->second.channels.empty())) {
+    if (route == routes.end() || ind->getFrameFormat() != (route->second.fd ? can::CAN_FBFF : can::CAN_CBFF) || ind->getRtr() ||
+            packet->getDataLength() != B(route->second.bytes) || (!started && !route->second.channels.empty())) {
         trace("rejected");
         emit(rejectedSignal, 1L, packet);
         delete packet;
@@ -224,6 +247,42 @@ void CanGateway::handleMessageWhenUp(cMessage *message)
 }
 
 void CanGateway::forwardPacket(Packet *packet)
+{
+    auto fault = par("fault").stdstringValue();
+    if (packet->getDataLength() == B(12) && !fault.empty()) {
+        auto bytes = packet->peekDataAsBytes()->getBytes();
+        if (bytes[2] == par("faultCounter").intValue()) {
+            if (fault == "drop") {
+                delete packet;
+                return;
+            }
+            if (fault == "swap") {
+                if (held)
+                    throw cRuntimeError("Overlapping gateway swaps");
+                held = packet;
+                return;
+            }
+            if (fault == "flip")
+                bytes[10] ^= 1;
+            else if (fault == "repeat" && !previous.empty())
+                bytes = previous;
+            else
+                throw cRuntimeError("Invalid gateway fault or no previous unit");
+            packet->removeAtFront(B(12));
+            packet->insertAtFront(makeShared<BytesChunk>(bytes));
+        }
+        else if (held) {
+            if (!swapTimer)
+                swapTimer = new cMessage("swap");
+            if (!swapTimer->isScheduled())
+                scheduleAfter(par("swapDelay"), swapTimer);
+        }
+        previous = bytes;
+    }
+    deliver(packet);
+}
+
+void CanGateway::deliver(Packet *packet)
 {
     const auto id = packet->getTag<can::CanInd>()->getCanId();
     const auto& route = routes.at(id);

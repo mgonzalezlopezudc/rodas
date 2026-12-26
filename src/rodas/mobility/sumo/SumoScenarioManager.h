@@ -33,6 +33,13 @@ class INET_API SumoScenarioManager : public SimpleModule
      * Signal emitted after each SUMO simulation step snapshot is committed.
      */
     static const simsignal_t stepCompletedSignal;
+    struct PhaseTicket {
+        enum Outcome { QUEUED, CANCELLED, SUBMITTED, DISCARDED };
+        long id;
+        simtime_t expiry;
+        Outcome outcome = QUEUED;
+        simtime_t submittedAt = -1;
+    };
 
     /**
      * Active program and phase timing for a traffic light in simulation time units.
@@ -82,6 +89,7 @@ class INET_API SumoScenarioManager : public SimpleModule
         std::string expectedProgram; ///< Program ID that must still be active when submitted.
         int expectedPhase; ///< Phase index that must still be active when submitted.
         int phaseIndex; ///< Target phase index to activate.
+        std::shared_ptr<PhaseTicket> ticket;
     };
 
     /**
@@ -262,7 +270,8 @@ class INET_API SumoScenarioManager : public SimpleModule
      * @param expectedPhase Current phase index required when the command is submitted.
      * @param phaseIndex Target phase index to switch to (distinct from `expectedPhase`).
      */
-    void requestTrafficLightPhase(const std::string& id, const std::string& expectedProgram, int expectedPhase, int phaseIndex);
+    std::shared_ptr<PhaseTicket> requestTrafficLightPhase(const std::string& id, const std::string& expectedProgram,
+            int expectedPhase, int phaseIndex, simtime_t expiry = SimTime::getMaxTime());
 
     /**
      * Checks whether a SumoMobility module is currently bound to the given vehicle ID.

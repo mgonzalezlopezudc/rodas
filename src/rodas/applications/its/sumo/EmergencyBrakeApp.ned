@@ -18,6 +18,7 @@ simple EmergencyBrakeApp extends SimpleModule
         string mobilityModule = default("^.mobility");
         string denmModule = default("^.denm");
         string positionModule = default("^.position");
+        bool snapshotSequence = default(false); // Two scripted DENM actions for the domain gateway experiment.
         double brakeTime @unit(s);
         int duration @unit(s) = default(1s);
         double cancelAfter @unit(s) = default(0s); // End braking and cancel the warning early, or 0 for expiry.

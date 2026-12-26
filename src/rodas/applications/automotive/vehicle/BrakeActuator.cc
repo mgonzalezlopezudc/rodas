@@ -4,8 +4,11 @@
 
 #include "rodas/applications/automotive/vehicle/BrakeCommand.h"
 #include "rodas/applications/flexray/FlexRayDemoApp.h"
+#include "rodas/linklayer/flexray/FlexRayClusterConfiguration.h"
 #include "inet/common/ModuleAccess.h"
 #include "rodas/mobility/sumo/SumoMobility.h"
+
+#include "rodas/applications/automotive/e2e/Protection.h"
 
 namespace inet::automotive {
 
@@ -74,6 +77,22 @@ class BrakeControl
         return true;
     }
 
+    void checkSnapshot(Packet& packet, e2e::Receiver& receiver, const char *path, int length, int channel = -1, int slot = 0)
+    {
+        if (packet.getDataLength() != B(length))
+            throw cRuntimeError("Unexpected static payload length");
+        auto bytes = packet.peekDataAsBytes()->getBytes();
+        bytes.resize(12);
+        auto result = receiver.check(&bytes);
+        owner->emit(cComponent::registerSignal("profileResult"), long(result));
+        owner->emit(cComponent::registerSignal("receiverState"), long(receiver.getState()));
+        EV_INFO << "Profile5 counter=" << unsigned(bytes[2]) << " serial=" << unsigned(bytes[3])
+                << " result=" << int(result) << " state=" << int(receiver.getState()) << endl;
+        if (bytes.back() != 0 || (!owner->par("bypassProtection").boolValue() && !receiver.accepts(result)))
+            return;
+        Packet snapshot("BrakeSnapshot", makeShared<BytesChunk>(e2e::Bytes(bytes.begin() + 3, bytes.begin() + 11)));
+        receive(snapshot, path, channel, slot);
+    }
     void receive(Packet& packet, const char *path, int channel = -1, int slot = 0)
     {
         const auto candidate = BrakeCommand::decode(packet.peekDataAsBytes()->getBytes());
@@ -123,12 +142,20 @@ class BrakeCommandSink : public ApplicationBase
 {
   protected:
     BrakeControl control{this};
+    std::optional<e2e::Receiver> receiver;
 
     void initialize(int stage) override
     {
         ApplicationBase::initialize(stage);
-        if (stage == INITSTAGE_LOCAL)
+        if (stage == INITSTAGE_LOCAL) {
             control.initialize(getModuleFromPar<SumoMobility>(par("mobilityModule"), this));
+            if (par("protectedSnapshot")) {
+                auto id = par("dataId").intValue();
+                if (id < 0 || id > 65535)
+                    throw cRuntimeError("Protection requires a 16-bit Data ID");
+                receiver.emplace(e2e::Stream{e2e::Profile::P05, static_cast<uint32_t>(id), 12});
+            }
+        }
     }
 
     void handleStartOperation(LifecycleOperation *operation) override {}
@@ -147,7 +174,10 @@ class BrakeCommandSink : public ApplicationBase
     {
         if (!control.handleTimer(message)) {
             std::unique_ptr<Packet> packet(check_and_cast<Packet *>(message));
-            control.receive(*packet, par("transport").stringValue());
+            if (receiver)
+                control.checkSnapshot(*packet, *receiver, par("transport").stringValue(), 12);
+            else
+                control.receive(*packet, par("transport").stringValue());
         }
     }
 };
@@ -161,6 +191,21 @@ class BrakeActuator : public flexray::FlexRayDemoApp
     cMessage *release = nullptr;
     BrakeControl control{this};
     bool multiEvent = false;
+    std::optional<e2e::Receiver> receiver;
+    int staticBytes = 0;
+
+    void handleStartOperation(LifecycleOperation *operation) override
+    {
+        FlexRayDemoApp::handleStartOperation(operation);
+        if (receiver) {
+            auto cluster = getModuleFromPar<flexray::FlexRayClusterConfiguration>(par("configurationModule"), this);
+            const auto& cycle = cluster->getCycle();
+            staticBytes = 2 * cycle.staticPayloadWords;
+            if (staticBytes < 12 || brakeSlot > cycle.staticSlots)
+                throw cRuntimeError("Protected snapshot requires at least six static words");
+        }
+    }
+
     int brakeSlot = 3;
     int brakeChannel = 0;
 
@@ -170,6 +215,12 @@ class BrakeActuator : public flexray::FlexRayDemoApp
         if (stage == INITSTAGE_LOCAL) {
             mobility = getModuleFromPar<SumoMobility>(par("mobilityModule"), this);
             multiEvent = par("multiEvent");
+            if (par("protectedSnapshot")) {
+                if (!multiEvent || par("dataId").intValue() < 0 || par("dataId").intValue() > 65535)
+                    throw cRuntimeError("Protection requires multi-event snapshots and a 16-bit Data ID");
+                e2e::Stream stream{e2e::Profile::P05, static_cast<uint32_t>(par("dataId").intValue()), 12};
+                receiver.emplace(stream);
+            }
             brakeSlot = par("brakeSlot");
             brakeChannel = par("brakeChannel");
             if (brakeSlot < 1 || brakeSlot > 2047 || brakeChannel < -1 || brakeChannel > 1)
@@ -215,7 +266,9 @@ class BrakeActuator : public flexray::FlexRayDemoApp
             if (auto packet = dynamic_cast<Packet *>(message)) {
                 const auto& ind = packet->getTag<flexray::FlexRayInd>();
                 if ((brakeChannel == -1 || ind->getChannel() == brakeChannel) && ind->getSlotId() == brakeSlot && mobility->hasLiveSample()) {
-                    if (multiEvent)
+                    if (receiver)
+                        control.checkSnapshot(*packet, *receiver, "FlexRay", staticBytes, ind->getChannel(), ind->getSlotId());
+                    else if (multiEvent)
                         control.receive(*packet, "FlexRay", ind->getChannel(), ind->getSlotId());
                     else {
                         auto data = packet->peekDataAsBytes();

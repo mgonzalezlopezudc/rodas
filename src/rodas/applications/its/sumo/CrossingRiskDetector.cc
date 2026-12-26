@@ -3,6 +3,8 @@
 //
 
 #include <cmath>
+#include <sstream>
+#include "rodas/applications/its/CpmCodec.h"
 
 #include "inet/common/ModuleAccess.h"
 #include "rodas/applications/its/DenmService.h"
@@ -16,6 +18,71 @@ class CrossingRiskDetector : public SimpleModule, public cListener
     opp_component_ptr<SumoScenarioManager> manager;
     opp_component_ptr<DenmService> denm;
     bool detected = false;
+    opp_component_ptr<cModule> sensor;
+    std::vector<Coord> turnShape, throughShape;
+
+    std::vector<Coord> laneShape(const char *id)
+    {
+        for (auto edge : par("lanes").xmlValue()->getChildrenByTagName("edge")) {
+            for (auto lane : edge->getChildrenByTagName("lane")) {
+                if (!lane->getAttribute("id") || strcmp(id, lane->getAttribute("id")) || !lane->getAttribute("shape"))
+                    continue;
+                std::vector<Coord> points;
+                std::istringstream input(lane->getAttribute("shape"));
+                double x, y;
+                char comma;
+                while (input >> x >> comma >> y) {
+                    if (comma != ',')
+                        throw cRuntimeError("Invalid lane coordinates for %s", id);
+                    points.emplace_back(x, y, 0);
+                }
+                if (points.size() >= 2 && input.eof())
+                    return points;
+            }
+        }
+        throw cRuntimeError("Missing or incomplete lane shape for %s", id);
+    }
+
+    // Salzburg uses metre coordinates without a network offset. Project
+    // onto the nearest segment and accumulate arc length from the start.
+    static double project(const std::vector<Coord>& shape, const Coord& point)
+    {
+        double arc = 0, nearest = INFINITY, result = 0;
+        for (size_t i = 1; i < shape.size(); ++i) {
+            Coord delta = shape[i] - shape[i - 1];
+            double length = delta.length();
+            if (length == 0)
+                continue;
+            auto p = point - shape[i - 1];
+            double u = std::clamp((p.x * delta.x + p.y * delta.y) / (length * length), 0., 1.);
+            double distance = (p - delta * u).length();
+            if (distance < nearest) {
+                nearest = distance;
+                result = arc + u * length;
+            }
+            arc += length;
+        }
+        return result;
+    }
+
+    void receiveSignal(cComponent *, simsignal_t, cObject *value, cObject *) override
+    {
+        Enter_Method_Silent();
+        auto frame = check_and_cast<its::cpm::SensorFrame *>(value);
+        const its::cpm::Object *car = nullptr, *bike = nullptr;
+        for (const auto& o : frame->objects) {
+            if (o.kind == its::cpm::Kind::CAR)
+                car = &o;
+            if (o.kind == its::cpm::Kind::CYCLIST)
+                bike = &o;
+        }
+        if (!car || !bike)
+            return;
+        double age = (simTime() - frame->measured).dbl();
+        double a = car->speedCms / 100., b = bike->speedCms / 100.;
+        evaluate(par("turningCrossing").doubleValue() - project(turnShape, front(frame->origin, *car)) - a * age,
+                 par("throughCrossing").doubleValue() - project(throughShape, front(frame->origin, *bike)) - b * age, a, b);
+    }
 
     void initialize() override
     {
@@ -35,6 +102,12 @@ class CrossingRiskDetector : public SimpleModule, public cListener
                 par("validity").intValue() < 1 || par("validity").intValue() > 86400 ||
                 par("radius").intValue() < 1 || par("radius").intValue() > 65535)
             throw cRuntimeError("Invalid crossing pair, location or warning parameters");
+        if (!par("sensorModule").stdstringValue().empty()) {
+            sensor = getModuleFromPar<cModule>(par("sensorModule"), this);
+            turnShape = laneShape(par("turningLane"));
+            throughShape = laneShape(par("throughLane"));
+            sensor->subscribe("observation", this);
+        }
         manager->subscribe(SumoScenarioManager::stepCompletedSignal, this);
     }
 
@@ -58,10 +131,16 @@ class CrossingRiskDetector : public SimpleModule, public cListener
         emit(registerSignal("throughDistance"), throughDistance);
         emit(registerSignal("turningSpeed"), a.speed);
         emit(registerSignal("throughSpeed"), b.speed);
-        if (par("monitorOnly") || detected || turnDistance <= 0 || throughDistance <= 0 || a.speed <= 0 || b.speed <= 0)
+        if (!sensor)
+            evaluate(turnDistance, throughDistance, a.speed, b.speed);
+    }
+
+    void evaluate(double turnDistance, double throughDistance, double carSpeed, double riderSpeed)
+    {
+        if (par("monitorOnly") || detected || turnDistance <= 0 || throughDistance <= 0 || carSpeed <= 0 || riderSpeed <= 0)
             return;
-        const double turnTime = turnDistance / a.speed;
-        const double throughTime = throughDistance / b.speed;
+        const double turnTime = turnDistance / carSpeed;
+        const double throughTime = throughDistance / riderSpeed;
         if (std::max(turnTime, throughTime) > par("horizon").doubleValue() ||
                 std::abs(turnTime - throughTime) > par("maxSeparation").doubleValue())
             return;
@@ -88,6 +167,8 @@ class CrossingRiskDetector : public SimpleModule, public cListener
   public:
     ~CrossingRiskDetector() override
     {
+        if (sensor)
+            sensor->unsubscribe("observation", this);
         if (manager)
             manager->unsubscribe(SumoScenarioManager::stepCompletedSignal, this);
     }

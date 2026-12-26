@@ -76,6 +76,7 @@ void IsoTp::initialize(int stage)
         rxMaxBufferSize = static_cast<uint32_t>(par("rxMaxBufferSize").intValue());
         rxFcWaitCount = par("rxFcWaitCount");
         rxFcWaitInterval = par("rxFcWaitInterval");
+        confirmEveryFrame = par("confirmEveryFrame");
         nAsTimeout = par("nAsTimeout");
         nArTimeout = par("nArTimeout");
         if (nAsTimeout <= SIMTIME_ZERO || nArTimeout <= SIMTIME_ZERO)
@@ -178,7 +179,7 @@ void IsoTp::handleUpperPacket(Packet *packet)
         return;
     }
 
-    if (txState != TxState::IDLE) {
+    if (txState != TxState::IDLE || quarantinedTreeId != -1) {
         txPendingQueue.push_back(packet);
         return;
     }
@@ -215,8 +216,14 @@ void IsoTp::startNextTx(Packet *packet)
         hdr->setDataLength(static_cast<uint32_t>(txBuf.size()));
         int pciLen = (txBuf.size() <= 7 && !(activeTxExtAddr && txBuf.size() == 7)) ? 1 : 2;
         hdr->setChunkLength(B(pciLen + extBytes));
-        sendCanPdu(activeTxCanId, hdr, txBuf);
-        resetTx();
+        auto treeId = sendCanPdu(activeTxCanId, hdr, txBuf);
+        if (confirmEveryFrame) {
+            txState = TxState::WAIT_FINAL;
+            txConfirmationTreeId = treeId;
+            scheduleAfter(nAsTimeout, nBsTimer);
+        }
+        else
+            resetTx();
         return;
     }
 
@@ -253,11 +260,23 @@ void IsoTp::receiveSignal(cComponent *, simsignal_t signal, intval_t treeId, cOb
 {
     if (signal != canTransmissionConfirmedSignal)
         return;
+    if (treeId == quarantinedTreeId && treeId != -1) {
+        Enter_Method_Silent();
+        quarantinedTreeId = -1;
+        resetTx();
+        return;
+    }
     if (treeId != txConfirmationTreeId && treeId != rxConfirmationTreeId)
         return;
     Enter_Method_Silent();
     if (treeId == txConfirmationTreeId) {
         txConfirmationTreeId = -1;
+        if (txState == TxState::WAIT_FINAL) {
+            notifyTransport("sent", activeTxCanId);
+            emit(registerSignal("transmissionComplete"), long(activeTxCanId));
+            resetTx();
+            return;
+        }
         if (txConfirmationIsCf) {
             haveCfCompletion = true;
             lastCfCompletion = simTime();
@@ -301,7 +320,12 @@ void IsoTp::sendNextCf()
     txConfirmationTreeId = sendCanPdu(activeTxCanId, hdr, chunk);
 
     if (txOffset >= txBuf.size()) {
-        resetTx();
+        if (confirmEveryFrame) {
+            txState = TxState::WAIT_FINAL;
+            scheduleAfter(nAsTimeout, nBsTimer);
+        }
+        else
+            resetTx();
         return;
     }
 
@@ -311,7 +335,7 @@ void IsoTp::sendNextCf()
         cancelEvent(nBsTimer);
         scheduleAfter(nAsTimeout, nBsTimer);
     }
-    else if (txStMinDelay == SIMTIME_ZERO) {
+    else if (!confirmEveryFrame && txStMinDelay == SIMTIME_ZERO) {
         scheduleAfter(SIMTIME_ZERO, stMinTimer);
     }
     else {
@@ -418,7 +442,9 @@ void IsoTp::handleLowerPacket(Packet *packet)
         case ISOTP_SF: handleIncomingSf(hdr, payload, canId); break;
         case ISOTP_FF: handleIncomingFf(hdr, payload, canId); break;
         case ISOTP_CF: handleIncomingCf(hdr, payload, canId); break;
-        case ISOTP_FC: handleIncomingFc(hdr, canId); break;
+        case ISOTP_FC:
+            handleIncomingFc(hdr, canId);
+            break;
     }
 }
 
@@ -428,6 +454,10 @@ void IsoTp::handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
         resetRx();
     uint32_t len = std::min<uint32_t>(hdr->getDataLength(), static_cast<uint32_t>(payload.size()));
     std::vector<uint8_t> sdu(payload.begin(), payload.begin() + len);
+    if (confirmEveryFrame) {
+        notifyTransport("receiving", canId);
+        emit(registerSignal("receptionStarted"), long(canId));
+    }
     deliverSdu(sdu, canId, hdr->getExtendedAddressing(), hdr->getTargetAddress());
 }
 
@@ -444,6 +474,10 @@ void IsoTp::handleIncomingFf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
         return;
     }
 
+    if (confirmEveryFrame) {
+        notifyTransport("receiving", canId);
+        emit(registerSignal("receptionStarted"), long(canId));
+    }
     size_t copyLen = std::min<size_t>(payload.size(), rxExpectedLen);
     rxBuf.assign(payload.begin(), payload.begin() + copyLen);
     rxExpectedSn = 1;
@@ -499,7 +533,7 @@ void IsoTp::handleIncomingCf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
 
 void IsoTp::handleIncomingFc(const Ptr<const IsoTpHeader>& hdr, uint32_t canId)
 {
-    if (txState != TxState::WAIT_FC || canId != activeRxCanId)
+    if (par("suppressFlowControl").boolValue() || txState != TxState::WAIT_FC || canId != activeRxCanId)
         return;
     // A receiver can respond before the local MAC confirms transmission.
     // Remember its grant or WAIT without moving the local N_As deadline.
@@ -555,8 +589,21 @@ void IsoTp::deliverSdu(const std::vector<uint8_t>& data, uint32_t canId, bool ex
     send(pkt, "upperLayerOut");
 }
 
+void IsoTp::notifyTransport(const char *event, uint32_t canId, int result)
+{
+    if (!confirmEveryFrame || par("resultModule").stdstringValue().empty())
+        return;
+    auto adapter = getModuleByPath(par("resultModule"));
+    if (!adapter)
+        throw cRuntimeError("Cannot find ISO-TP result module %s", par("resultModule").stringValue());
+    auto indication = new cMessage(event, result);
+    indication->addPar("canId") = long(canId);
+    sendDirect(indication, adapter->gate("transportIn"));
+}
+
 void IsoTp::reportError(IsoTpResult result, uint32_t canId)
 {
+    notifyTransport(canId == defaultRxCanId ? "rxFailure" : "txFailure", canId, result);
     emit(isotpErrorSignal, static_cast<long>(result));
 }
 
@@ -580,7 +627,7 @@ void IsoTp::resetTx(bool drainQueue)
     txCfSentInBlock = 0;
     txWaitCount = 0;
 
-    if (drainQueue && operationalState == OPERATING && !txPendingQueue.empty()) {
+    if (drainQueue && quarantinedTreeId == -1 && operationalState == OPERATING && !txPendingQueue.empty()) {
         Packet *next = txPendingQueue.front();
         txPendingQueue.pop_front();
         startNextTx(next);
@@ -606,6 +653,8 @@ void IsoTp::handleSelfMessage(cMessage *message)
         sendNextCf();
     }
     else if (message == nBsTimer) {
+        if (confirmEveryFrame)
+            quarantinedTreeId = txConfirmationTreeId;
         reportError(txConfirmationTreeId != -1 ? ISOTP_N_TIMEOUT_A : ISOTP_N_TIMEOUT_BS, activeTxCanId);
         resetTx();
     }

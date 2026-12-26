@@ -7,6 +7,9 @@ Compare both runs with `Echo`. The client must first find the right
 **instance** (a particular provider of a service). Then it can call a
 **method** (an operation that provider implements) and wait for an answer.
 
+For event subscriptions, telemetry and Ethernet scheduling, see the
+[wheel-speed comparison](../communications.md#4-wheel-speed-on-a-shared-ethernet-link).
+
 SOME/IP is an automotive protocol for exchanging service messages over IP.
 In [this network](SomeIpNetwork.ned) two INET `StandardHost` nodes run the
 RODAS [SomeIpApp](../../../src/rodas/applications/someip/SomeIpApp.ned)

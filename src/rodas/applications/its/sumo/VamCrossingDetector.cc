@@ -3,6 +3,7 @@
 //
 
 #include <cmath>
+#include "rodas/applications/its/CpmCodec.h"
 
 #include "inet/common/ModuleAccess.h"
 #include "rodas/applications/its/VamReport.h"
@@ -18,6 +19,35 @@ class VamCrossingDetector : public SimpleModule, public cListener
     opp_component_ptr<ItsPosition> position;
     std::optional<simtime_t> lastFix;
     bool detected = false;
+    cMessage *timer = nullptr;
+    std::optional<its::cpm::Report> pending;
+
+    void evaluate(const its::cpm::Report& message)
+    {
+        if (message.reference.latitude == 900000001 || message.reference.longitude == 1800000001)
+            return;
+        auto origin = position->toScene(GeoCoord(deg(1e-7 * message.reference.latitude), deg(1e-7 * message.reference.longitude), m(0)));
+        for (const auto& o : message.objects) {
+            if (detected || o.kind != its::cpm::Kind::CYCLIST || o.speedCms <= 0 || o.speedCms >= 16382 ||
+                o.directionDecideg < 0 || o.directionDecideg >= 3600 || o.yawDecideg < 0 || o.yawDecideg >= 3600 ||
+                o.lengthDm <= 0 || o.lengthDm >= 255 || std::abs(o.eastCm) >= 131071 || std::abs(o.northCm) >= 131071)
+                continue;
+            auto age = simTime() - position->toSimulationTime(message.timeMs + o.deltaMs);
+            emit(registerSignal("decisionAge"), age);
+            if (age < SIMTIME_ZERO || age > par("maxReportAge")) {
+                emit(registerSignal("staleReport"), 1L);
+                continue;
+            }
+            // Restore SUMO's front reference from a centred bounding box.
+            predict(its::cpm::front(origin, o), (900 - o.directionDecideg) * M_PI / 1800, 0.01 * o.speedCms, age);
+        }
+    }
+
+    void handleMessage(cMessage *) override
+    {
+        if (pending)
+            evaluate(*pending);
+    }
 
     void initialize() override
     {
@@ -29,11 +59,24 @@ class VamCrossingDetector : public SimpleModule, public cListener
         mobility = getModuleFromPar<SumoMobility>(par("mobilityModule"), this);
         position = getModuleFromPar<ItsPosition>(par("positionModule"), this);
         vam->subscribe("reportReceived", this);
+        if (par("useCpm").boolValue() && par("decisionTime").doubleValue() >= 0) {
+            timer = new cMessage("evaluateCyclist");
+            scheduleAt(par("decisionTime"), timer);
+        }
     }
 
     void receiveSignal(cComponent *, simsignal_t, cObject *, cObject *details) override
     {
         Enter_Method_Silent();
+        if (par("useCpm")) {
+            const auto& m = check_and_cast<its::cpm::CpmReport *>(details)->message;
+            if (!timer)
+                evaluate(m);
+            else if (timer->isScheduled() && std::any_of(m.objects.begin(), m.objects.end(),
+                    [](const auto& o) { return o.kind == its::cpm::Kind::CYCLIST; }))
+                pending = m;
+            return;
+        }
         const auto& report = *check_and_cast<VamReport *>(details);
         const auto& parameters = report.message.vam.vamParameters;
         if (detected || report.message.header.stationId != par("riderId").intValue() ||
@@ -50,6 +93,12 @@ class VamCrossingDetector : public SimpleModule, public cListener
         if (point.latitude == 900000001 || point.longitude == 1800000001 || motion.heading.value > 3600 ||
                 motion.speed.speedValue == 0 || motion.speed.speedValue >= 16382)
             return;
+        auto p = position->toScene(GeoCoord(deg(1e-7 * point.latitude), deg(1e-7 * point.longitude), m(0)));
+        predict(p, motion.heading.value * M_PI / 1800, 0.01 * motion.speed.speedValue, age);
+    }
+
+    void predict(const Coord& p, double heading, double speed, simtime_t age)
+    {
         const auto approach = mobility->getApproach();
         if (!approach || !approach->lanePosition || approach->laneId != par("turningLane").stringValue())
             return;
@@ -58,15 +107,13 @@ class VamCrossingDetector : public SimpleModule, public cListener
         if (carDistance <= 0 || carSpeed <= 0)
             return;
 
-        const auto p = position->toScene(GeoCoord(deg(1e-7 * point.latitude), deg(1e-7 * point.longitude), m(0)));
         // Project the displacement to the origin onto and across the reported
         // direction of travel. WGS-84 headings count clockwise from north.
-        const double heading = motion.heading.value * M_PI / 1800;
         const double along = -p.x * std::sin(heading) - p.y * std::cos(heading);
         const double across = p.x * std::cos(heading) - p.y * std::sin(heading);
         if (std::abs(across) > par("maxLateralDistance").doubleValue())
             return;
-        const double riderEta = along / (0.01 * motion.speed.speedValue) - age.dbl();
+        const double riderEta = along / speed - age.dbl();
         const double carEta = carDistance / carSpeed;
         emit(registerSignal("turningEta"), carEta);
         emit(registerSignal("throughEta"), riderEta);
@@ -80,6 +127,7 @@ class VamCrossingDetector : public SimpleModule, public cListener
   public:
     ~VamCrossingDetector() override
     {
+        cancelAndDelete(timer);
         if (vam)
             vam->unsubscribe("reportReceived", this);
     }
