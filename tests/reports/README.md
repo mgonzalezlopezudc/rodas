@@ -1,0 +1,37 @@
+# Independent test reviews
+
+Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
+
+The [twelfth review](black-box/12/README.md) showed that a file could pass after just one of 14 requested runs. The [follow-up](black-box/12/followup/README.md) explains how the runner now checks each run and how the reviewers verified the correction. Its [native results](black-box/12/followup/native.csv) list the checks applied to each fixture in debug and release.
+
+## Black-box review history
+
+Reviewers first read each test, its inputs and its helpers to determine what would make it fail. They then compared those observations with the stated claims. Each row describes the suite at the time of that review. The early reviews grouped assertions differently, so the counts alone cannot measure progress.
+
+| Review | Files | Groups or claims | Findings and subsequent work |
+| --- | ---: | ---: | --- |
+| [05](black-box/05/README.md) | 222 | 647 | [69 open groups](black-box/05/assessments.csv) included duplicate FlexRay notifications that could pass unnoticed. [Review 06 tracked each correction](black-box/06/dispositions.csv). |
+| [06](black-box/06/README.md) | 222 | 900 | Stronger tests exposed early GeoBroadcast expiry and duplicate ISO-TP reception. The [assessment](black-box/06/assessments.csv) recorded 94 open claims. |
+| [07](black-box/07/README.md) | 222 | 908 | The [finding register](black-box/07/findings.csv) traced 76 resolved items and 48 open claims, including new findings. |
+| [08](black-box/08/README.md) | 222 | 913 | [47 claims remained open](black-box/08/findings.csv). The [timing and padding comparisons](black-box/08/standards.md) identified two framework issues. |
+| [09](black-box/09/README.md) | 222 | 915 | The extended framework adopted the timing and padding corrections. [16 claims remained open](black-box/09/findings.csv). |
+| [10](black-box/10/README.md) | 224 | 927 | [24 findings](black-box/10/findings.csv) included remaining CAN evidence gaps and seven standards questions. |
+| [11](black-box/11/README.md) | 229 | 943 | The [five CAN findings](black-box/11/findings.csv) prompted a [CAN follow-up](black-box/11/can-followup/README.md). Separate reports cover [standards evidence](black-box/11/standards-followup/README.md) and [unfinished observation windows](black-box/11/guard-followup/README.md). |
+| [12](black-box/12/README.md) | 237 | 976 | [Controlled changes](black-box/12/controls.md) exposed missing run and sample checks. The [follow-up](black-box/12/followup/README.md) records 389 individually verified runs per build and a new runner claim. |
+
+The [corrections plan](../../plan/pending/automotive-test-corrections.md#first-review-decisions-and-evidence-limits) preserves the first four reviews. The [open questions](../STATUS.md#open-claims) track the current status of disputed or unavailable requirements.
+
+## Reproducing a result
+
+Start with the revision and environment in the report. Source line numbers and input hashes refer to that snapshot. Run commands from the repository root unless the report specifies another directory. Some controls require a particular INET checkout, standards files or saved simulation recordings. A control that changes a specific source line can stop applying after a fixture changes.
+
+For an exact historical replay, use the commands and control scripts from the same revision as the report. Older revisions stored the reports under `audit/`. The copies here use the current directory layout.
+
+## Adding a report
+
+1. Create `black-box/NN/README.md` for the next review. Record the reviewed revision, selected files, build modes, reference editions and limits. Separate source review from executed checks.
+2. Keep the assessment tables, input hashes and small reproduction scripts with the report. Use names such as `controls.py` for historical experiments. The [test inventory](../quality/README.md#what-the-check-covers) reserves names such as `check_*.py` for active tests.
+3. Put later corrections in a `followup/` subdirectory or a named follow-up directory when several investigations share a review. Link the original finding to the new evidence.
+4. Update this index and the execution evidence in [STATUS.md](../STATUS.md). Keep the current verdicts in the [claim register](../quality/claims.csv). Check links from a clean checkout and run `make check-python`.
+
+Keep working notes in the repository's ignored `audit/` directory and generated runs in `out/`. Store lasting explanations of protocol behavior in [project evidence](../../doc/project/evidence/).

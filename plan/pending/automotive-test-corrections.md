@@ -1,46 +1,52 @@
 # Automotive test corrections
 
+See the [review history](../../tests/reports/README.md) for the independent reports and [test status](../../tests/STATUS.md) for the current classifications.
+
+## Twelfth independent review of standalone RODAS
+
+The [twelfth review](../../tests/reports/black-box/12/README.md) found that a shortened selection or an unfinished observation window could still pass. The [follow-up](../../tests/reports/black-box/12/followup/README.md) records the runner and fixture corrections, the controls that challenged them and the remaining limits.
+
 ## Observation windows
 
-The [guard follow-up](../../audit/automotive-guard-followup/README.md) addresses premature success when simulation ends during a timed concurrent check. It includes the ISO-TP and FlexRay timing corrections, a CAN boundary test and stricter per-run verdict validation.
+The [guard follow-up](../../tests/reports/black-box/11/guard-followup/README.md) addresses premature success when simulation ends during a timed concurrent check. It includes the ISO-TP and FlexRay timing corrections, a CAN boundary test and stricter per-run verdict validation.
 
 ## Standards follow-up
 
-The [seven open questions](../../audit/automotive-standards-followup/README.md) now distinguish the checked RODAS and peer behavior from the missing or conflicting requirements. Three fixtures gained byte comparisons at the CAN and GeoNetworking boundaries. Keep the standards verdicts open until the missing clauses or authoritative clarifications are available.
+The [seven open questions](../../tests/reports/black-box/11/standards-followup/README.md) now distinguish the checked RODAS and peer behavior from the missing or conflicting requirements. Three fixtures gained byte comparisons at the CAN and GeoNetworking boundaries. Keep the standards verdicts open until the missing clauses or authoritative clarifications are available.
 
 ## CAN follow-up
 
-The [follow-up](../../audit/automotive-can-followup/README.md) addresses the five CAN findings from review eleven. It separates the two error counter increments, checks both arbitration stuff-bit polarities, traces overlapping ACK and CRC errors, distinguishes a shared bus abort from controller detection and expands the CAN XL probability checks. The findings apply to the observed configurations. The seven [standards questions](../../audit/automotive-eleventh-review/standards.md) remain open.
+The [follow-up](../../tests/reports/black-box/11/can-followup/README.md) addresses the five CAN findings from review eleven. It separates the two error counter increments, checks both arbitration stuff-bit polarities, traces overlapping ACK and CRC errors, distinguishes a shared bus abort from controller detection and expands the CAN XL probability checks. The findings apply to the observed configurations. The seven [standards questions](../../tests/reports/black-box/11/standards.md) remain open.
 
 ## Eleventh independent review of standalone RODAS
 
-The [eleventh review](../../audit/automotive-eleventh-review/README.md) covers 943 claims in 229 files. The [register](../../audit/automotive-eleventh-review/findings.csv) tracks all 24 earlier findings and the corrections made during this review. Five CAN claims still exceed the observations. The next work is to distinguish both arbitration stuff-bit polarities, separate receiver counter events, account for an abort without a local detector, and observe a missing ACK alongside the receiver CRC error. The CAN XL sweep remains finite. Seven [standards questions](../../audit/automotive-eleventh-review/standards.md) remain open.
+The [eleventh review](../../tests/reports/black-box/11/README.md) covers 943 claims in 229 files. The [register](../../tests/reports/black-box/11/findings.csv) tracks all 24 earlier findings and the corrections made during this review. Five CAN claims still exceed the observations. The next work is to distinguish both arbitration stuff-bit polarities, separate receiver counter events, account for an abort without a local detector, and observe a missing ACK alongside the receiver CRC error. The CAN XL sweep remains finite. Seven [standards questions](../../tests/reports/black-box/11/standards.md) remain open.
 
 ## Tenth independent review of standalone RODAS
 
-The [tenth review](../../audit/automotive-tenth-review/README.md) covers 927 claims. The [register](../../audit/automotive-tenth-review/findings.csv) tracks the 16 earlier findings and the [assessments](../../audit/automotive-tenth-review/assessments.csv) identify 24 open claims. Multicast discovery now runs alongside the original directed exchange. The priorities identified then were controller decisions and frame outcomes on CAN, FlexRay null frames, directed discovery, ACK timeout notifications and independently timed CAM position fixes. Seven [standards questions](../../audit/automotive-tenth-review/standards.md) remain open.
+The [tenth review](../../tests/reports/black-box/10/README.md) covers 927 claims. The [register](../../tests/reports/black-box/10/findings.csv) tracks the 16 earlier findings and the [assessments](../../tests/reports/black-box/10/assessments.csv) identify 24 open claims. Multicast discovery now runs alongside the original directed exchange. The priorities identified then were controller decisions and frame outcomes on CAN, FlexRay null frames, directed discovery, ACK timeout notifications and independently timed CAM position fixes. Seven [standards questions](../../tests/reports/black-box/10/standards.md) remain open.
 
 ## Ninth independent review of standalone RODAS
 
-The [ninth review](../../audit/automotive-ninth-review/README.md) traces all 47 earlier findings. The extended framework now includes both [wireless corrections](../../audit/automotive-ninth-review/standards.md). The [register](../../audit/automotive-ninth-review/findings.csv) identifies seven partial fixes, six unresolved reference questions and three new gaps. The remaining work concerns what individual CAN controllers observe, live error rates, multicast discovery, DENM table deletion, NGV error reporting and conflicting or missing references.
+The [ninth review](../../tests/reports/black-box/09/README.md) traces all 47 earlier findings. The extended framework now includes both [wireless corrections](../../tests/reports/black-box/09/standards.md). The [register](../../tests/reports/black-box/09/findings.csv) identifies seven partial fixes, six unresolved reference questions and three new gaps. The remaining work concerns what individual CAN controllers observe, live error rates, multicast discovery, DENM table deletion, NGV error reporting and conflicting or missing references.
 
 ## Eighth independent review of standalone RODAS
 
-The [eighth review](../../audit/automotive-eighth-review/README.md) traces all 48 open findings from review seven and records the new observations and controls in the [finding register](../../audit/automotive-eighth-review/findings.csv). The [framework investigation](../../audit/automotive-eighth-review/standards.md) separates the tested OFDM timing patch from the NGV padding discrepancy. The ninth review records their adoption.
+The [eighth review](../../tests/reports/black-box/08/README.md) traces all 48 open findings from review seven and records the new observations and controls in the [finding register](../../tests/reports/black-box/08/findings.csv). The [framework investigation](../../tests/reports/black-box/08/standards.md) separates the tested OFDM timing patch from the NGV padding discrepancy. The ninth review records their adoption.
 
 ## Seventh independent review of standalone RODAS
 
-The [seventh review](../../audit/automotive-seventh-review/README.md) keeps the 900 claim IDs from review six. Use the [finding register](../../audit/automotive-seventh-review/findings.csv) to follow the 94 earlier findings individually and distinguish them from new ones. The [reference notes](../../audit/automotive-seventh-review/standards.md) explain the remaining limits on conformance claims.
+The [seventh review](../../tests/reports/black-box/07/README.md) keeps the 900 claim IDs from review six. Use the [finding register](../../tests/reports/black-box/07/findings.csv) to follow the 94 earlier findings individually and distinguish them from new ones. The [reference notes](../../tests/reports/black-box/07/standards.md) explain the remaining limits on conformance claims.
 
 ## Sixth independent review of standalone RODAS
 
-See the [sixth review](../../audit/automotive-sixth-review/README.md) for the corrected tests, two production fixes and remaining coverage gaps. The [dispositions](../../audit/automotive-sixth-review/dispositions.csv) trace all 69 earlier findings. The [standards notes](../../audit/automotive-sixth-review/standards.md) distinguish the requirements checked from model choices. Earlier counts below describe the versions reviewed at the time.
+See the [sixth review](../../tests/reports/black-box/06/README.md) for the corrected tests, two production fixes and remaining coverage gaps. The [dispositions](../../tests/reports/black-box/06/dispositions.csv) trace all 69 earlier findings. The [standards notes](../../tests/reports/black-box/06/standards.md) distinguish the requirements checked from model choices. Earlier counts below describe the versions reviewed at the time.
 
 ## Fifth independent review of standalone RODAS
 
-The [fifth review](../../audit/automotive-fifth-review/README.md) found **69 open groups of related assertions in 53 of 222 files**. Six reviewers examined the test sources independently of the simulation results. Of 647 groups, 203 support the cited requirements and 375 check model behavior. The remaining groups include 60 gaps in the test setup or observations and nine unresolved standards questions. The selection and grouping differ from the fourth review.
+The [fifth review](../../tests/reports/black-box/05/README.md) found **69 open groups of related assertions in 53 of 222 files**. Six reviewers examined the test sources independently of the simulation results. Of 647 groups, 203 support the cited requirements and 375 check model behavior. The remaining groups include 60 gaps in the test setup or observations and nine unresolved standards questions. The selection and grouping differ from the fourth review.
 
-Start with the FlexRay event counts. A temporary listener repeated a PHY reception notification. The original check still accepted one notification because the assertion selected the first occurrence. A separate count over the same window detected both. The [controls](../../audit/automotive-fifth-review/probes.py) also demonstrate a missing 12-byte CAN FD stimulus and an angle comparison that only runs in debug. The review left the fixtures unchanged.
+Start with the FlexRay event counts. A temporary listener repeated a PHY reception notification. The original check still accepted one notification because the assertion selected the first occurrence. A separate count over the same window detected both. The [controls](../../tests/reports/black-box/05/probes.py) also demonstrate a missing 12-byte CAN FD stimulus and an angle comparison that only runs in debug. The review left the fixtures unchanged.
 
 ## Extended framework results before the sixth review
 
@@ -457,7 +463,7 @@ Three release-mode unit files passed. Deliberately changing the expected CAN pay
 
 | Original question | Disposition |
 |---|---|
-| Local FlexRay identifier | The arithmetic interface retains the local identifier across an active-even to passive-odd change. Injecting an odd measurement of 100 produces offset 2 and rate −4. Including that value as a qualified observation would give 51 and 45. The direct injection bypasses frame qualification, so the result does not establish a live protocol violation. See [the unit fixture](../../tests/unit/FlexRayClockCorrection_1.test) and [PS10 Figures 8-13 and 8-14](../../../inet-standards/flexray-protocol-3.0.1.pdf#page=211). |
+| Local FlexRay identifier | The arithmetic interface retains the local identifier across an active-even to passive-odd change. Injecting an odd measurement of 100 produces offset 2 and rate −4. Including that value as a qualified observation would give 51 and 45. The direct injection bypasses frame qualification, so the result does not establish a live protocol violation. See [the unit fixture](../../tests/unit/FlexRayClockCorrection_1.test) and [PS10](../../doc/project/evidence/protocol/flexray/standards.md), Figures 8-13 and 8-14 (PDF page 211). |
 | Ellipse axes | The [geometry fixture](../../tests/unit/GeoNetworkingArea_1.test) uses the detailed construction in [TS 103 899 V2.1.1 §4.4](https://www.etsi.org/deliver/etsi_ts/103800_103899/103899/02.01.01_60/ts_103899v020101p.pdf). Section 3.2 reverses the ellipse symbols. |
 | GeoBroadcast distance B | The [oriented test](../../tests/protocol/itsg5/GeoNetworkingOrientedGbc.test) checks preservation of 40 m and 20 m. TS 103 836-4-1 V2.2.1 Table 36 conflicts with Tables 14 and 38. The fixture records the chosen interpretation. |
 | SHB media field | The [peer-vector test](../../tests/protocol/itsg5/VanetzaInteroperability.test) checks bytes 36–39. TS 103 836-4-1 V2.2.1 Table 13 and TS 103 836-4-2 V2.1.1 §6.3.3 number the field differently. Compatibility with the tested bytes cannot settle this discrepancy. |

@@ -20,3 +20,15 @@ Follow [the review workflow](tests/quality/README.md#review-a-change).
 - Run `python3 tests/quality/report.py --write` and `make check-python`.
   Include the test, claims, review and report changes together. Check the
   [pre-push hook setup](tests/quality/README.md#before-pushing) in new clones.
+
+## Publishing test reports
+
+- Keep finished suite reviews and their evidence in
+  [tests/reports/](tests/reports/README.md). Add each black-box review under
+  `tests/reports/black-box/NN/` and put its follow-ups beside the report.
+  Update the index and link the latest evidence from `tests/STATUS.md` above
+  the generated section. Keep earlier results tied to their original inputs.
+- Use the ignored top-level `audit/` for local working material and `out/`
+  for generated runs. Published reports must work without either directory
+  for navigation. Keep runnable regression tests in the active suite and
+  follow the review workflow above when changing them.

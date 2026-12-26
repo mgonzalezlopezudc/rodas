@@ -6,7 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
-| [Local follow-up, 26 December 2026](../audit/automotive-twelfth-followup/README.md) | All 198 native fixtures passed in each build. The runner verified 272 protocol verdicts and 117 probe completions per build. | 163 files have per-run checks. The other 35 rely on fixture output expectations. Both builds passed 12 smoke scenarios and all five traffic awareness cases. |
+| [Local follow-up, 26 December 2026](reports/black-box/12/followup/README.md) | All 198 native fixtures passed in each build. The runner verified 272 protocol verdicts and 117 probe completions per build. | 163 files have per-run checks. The other 35 rely on fixture output expectations. Both builds passed 12 smoke scenarios and all five traffic awareness cases. |
 | [Earlier GitHub Actions verification](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51604738269) | 197 native fixtures passed in each of debug and release. Each mode verified 272 protocol verdicts. | [CAN and FlexRay verification record](model-performance.md). A fixture can select several runs. Some unit fixtures use output comparisons instead of protocol verdicts. |
 | Local Python checks, 26 December 2026 | All 106 tests in `make check-python` and three separate feature migration tests passed. | The runner tests use stand-ins. The local follow-up also exercised real simulator output. |
 | Scenario checks | At `cdd9f86`, 17 scripts passed in 33 invocations. The repetition check ran only in release. | This is an earlier result. These scripts were not rerun for the inventory change. |
@@ -16,7 +16,9 @@ The [ordinary push and pull request jobs](README.md#continuous-integration) run 
 
 ## Review basis
 
-The [twelfth black-box review](../audit/automotive-twelfth-review/README.md) covered 237 files at `85c6f4a`. Its [follow-up](../audit/automotive-twelfth-followup/README.md) includes a separate review of each of the 15 files with source or claim changes. The additional claim covers per-run completion in the native runner.
+The [review history](reports/README.md) links each independent assessment to its findings and follow-up evidence.
+
+The [twelfth black-box review](reports/black-box/12/README.md) covered 237 files at `85c6f4a`. Its [follow-up](reports/black-box/12/followup/README.md) includes a separate review of each of the 15 files with source or claim changes. The additional claim covers per-run completion in the native runner.
 
 The register starts with the independent black-box review of 943 claims in 229 files at `cdd9f86`. Reviewers used test sources, configuration, helpers and reference material. The review also challenged the tests with 47 native mutations, 16 CAM trace edits and seven other negative controls. Each failed for the intended reason. Those controls cover selected claims.
 

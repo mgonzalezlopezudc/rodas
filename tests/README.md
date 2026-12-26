@@ -1,6 +1,8 @@
 # Running RODAS checks
 
-See [test status and quality](STATUS.md) for the latest recorded results, the classification of every test file and the open standards questions. For every new or changed test, [classify its claims and record one independent review](quality/README.md#review-a-change). Use Terra 6.1 High for routine checks and Sol 6.2 Medium for complex ones. [Enable the pre-push hook](quality/README.md#before-pushing) once per clone and run `make check-python` before pushing. GitHub Actions checks the same records on pull requests and pushes to main.
+See [test status and quality](STATUS.md) for the latest recorded results, the classification of every test file and the open standards questions. The [independent review reports](reports/README.md) trace findings, corrections and verification across successive reviews.
+
+For every new or changed test, [classify its claims and record one independent review](quality/README.md#review-a-change). Use Terra 6.1 High for routine checks and Sol 6.2 Medium for complex ones. [Enable the pre-push hook](quality/README.md#before-pushing) once per clone and run `make check-python` before pushing. GitHub Actions checks the same records on pull requests and pushes to main.
 
 From the repository root, load the [build environments](../README.md#build-on-linux) and run `make check`. This runs Python tests covering the native runner, historical feature migration, the automotive helpers, platform study definitions, FlexRay analysis, connected replay and SUMO building conversion. The [simulation checks](smoke) verify scalars in eleven configurations, then run profile 2. Stock INET must produce a clear diagnostic. The extended framework must deliver the warning to the receiver. These counts do not establish standards conformance.
 
