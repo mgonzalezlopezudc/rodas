@@ -672,8 +672,10 @@
         <article role="main" id="furo-main-content">
           <section id="which-can-frame-goes-first">
 <h1>Which CAN frame goes first?<a class="headerlink" href="#which-can-frame-goes-first" title="Link to this heading">¶</a></h1>
-<p>At 1 ms, four electronic control units (ECUs) all have a frame ready.
-The brake controller wins. What happens to the other three frames?</p>
+<p>At 1 ms, four electronic control units (ECUs) have a frame ready. The
+brake controller wins. The powertrain controller loses, waits 226 µs and
+sends. It does this 100 times in 200 ms. Every lost bid costs time, yet
+it sends just as many frames as the winner.</p>
 <p>Each <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> supplies a frame to its interface. <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> offers a
 candidate through <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>. The shared <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> compares identifiers
 from the most significant bit. A dominant zero overrides a recessive one.
@@ -784,9 +786,10 @@ delays in <code class="docutils literal notranslate"><span class="pre">PriorityA
 the end of the run. For example, 6,368 × 8 / 0.199 gives 256,000 bit/s. Bit rate
 switching (BRS) lets CAN FD send the data portion faster while keeping
 arbitration at 500 kbit/s.</p>
-<p>Read the 31.8-fold gain as a comparison of these workloads. The payload
-size, data rate <strong>and send interval</strong> change across the four runs.
-These values describe achieved goodput under the configured loads.</p>
+<p>The CAN XL run delivers 31.8 times as many payload bits per second as
+the Classical run. The payload size, data rate <strong>and send interval</strong> all
+change. Use that ratio to compare the configured workloads. To isolate
+one setting, hold the others fixed.</p>
 <div class="table-wrapper docutils container" id="id4">
 <table class="docutils align-default" id="id4">
 <caption><span class="caption-text">Payload goodput across CAN protocol generations (0.199 s active window)</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>

@@ -1,9 +1,14 @@
 Sending a 256-byte diagnostic message over CAN
 ==============================================
 
-An engine controller needs a 256-byte message. A Classical CAN frame
-holds at most eight bytes. The ISO transport protocol (ISO-TP, ISO 15765-2)
-splits the message at the tester and reassembles it at the engine.
+The engine application receives one 256-byte diagnostic message in each
+run. Open the two captures and you’ll find 46 frames in one and just six
+in the other.
+
+A Classical CAN frame holds at most eight bytes. The ISO transport
+protocol (ISO-TP, ISO 15765-2) splits the message at the tester and
+reassembles it at the engine. Some of the frames on the wire carry
+permission to send more data.
 
 Start with the CAN FD run. The First Frame announces the message length.
 The receiver answers with a Flow Control frame authorizing up to four

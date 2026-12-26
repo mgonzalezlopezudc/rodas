@@ -8,11 +8,13 @@ FlexRay Architecture
    :align: center
    :width: 100%
 
-Why can a host write a value before the first bit goes out and still
-miss the slot? The controller takes the value from its buffer **at the
-start of the static slot**. Transmission begins later, at the action
-point. Follow those events separately when debugging a delay.
-:doc:`/users-guide/ch-flexray` introduces the schedule and cluster setup.
+The host writes sample 42 before the first bit goes out. Why does the frame
+still carry sample 41?
+
+The controller selects the value **at the start of the static slot**.
+Transmission begins later, at the action point. Check the write time
+against the slot boundary. See :doc:`/users-guide/ch-flexray` for the
+schedule and cluster setup.
 
 .. _dg:sec:flexray:design-rationale:
 
@@ -53,7 +55,7 @@ Start in ``src/rodas/linklayer/flexray/`` for the schedule and controller,
 * :cpp:`FlexRayClusterConfiguration` validates the cluster XML and
   supplies per-node parameters and transmit slot descriptions.
 * :cpp:`FlexRayController` owns the buffers, timers and per-channel
-  state. Start with ``FlexRayController.cc` for lifecycle and static
+  state. Start with ``FlexRayController.cc`` for lifecycle and static
   slots. The files ending in ``Dynamic.cc``, ``Wakeup.cc``,
   ``Startup.cc`` and ``Sync.cc`` handle the corresponding phases.
 * :cpp:`FlexRayClockCorrection` pairs timing samples from even and odd
@@ -105,12 +107,14 @@ Clock Synchronization and Event Priority Ordering
 
 :cpp:`FlexRayController::handleStartOperation()` requires an
 :ned:`OscillatorBasedClock` with ``useFutureEventSet = true`` and a
-:ned:`ConstantDriftOscillator` configured with a ``25ns`` nominal microtick.
-:cpp:`FlexRayPhy` derives bit durations directly from the local oscillator
-(4 microticks/bit = 100 ns nominal), while :cpp:`FlexRayController` schedules
-slot boundaries through :fun:`timeAtMacrotick()`, applying the active rate
-correction across the cycle and the odd-cycle offset correction linearly from
-``pOffsetCorrectionStart`` to cycle end.
+:ned:`ConstantDriftOscillator` with a ``25ns`` nominal microtick.
+
+The PHY and the controller use that clock differently. :cpp:`FlexRayPhy`
+counts four local microticks per bit, nominally 100 ns.
+:cpp:`FlexRayController` schedules slot boundaries through
+:fun:`timeAtMacrotick()`. It spreads the active rate correction across
+the cycle. In odd cycles it also applies the offset correction linearly
+from ``pOffsetCorrectionStart`` to the end of the cycle.
 
 At the same timestamp OMNeT++ processes smaller priority numbers
 first. A PHY indication at priority −5 therefore precedes a static
@@ -205,8 +209,7 @@ even number of bytes and exactly ``2 * payloadWords`` for a dynamic
 slot. To invalidate a buffer, send an empty packet with
 ``invalidate = true``.
 
-When changing controller behavior, trace the command through
-:fun:`handleHostCommand()` and data through :fun:`assembleFrame()`,
-:fun:`receiveFrame()` and :fun:`deliverFrame()`. These internal methods
-describe where the work happens. The host interface above is the
-extension point for a new application.
+For a new application, use the host interface above. If you change the
+controller itself, trace commands through :fun:`handleHostCommand()` and
+data through :fun:`assembleFrame()`, :fun:`receiveFrame()` and
+:fun:`deliverFrame()`.

@@ -9,10 +9,13 @@ ETSI ITS-G5 vehicular networking
    :align: center
    :width: 100%
 
-A vehicle announces its speed to neighbors. A roadside unit warns all
-drivers approaching a blocked lane. Both messages use the same radio,
-but only the second may need several hops. How does a station decide
-whether to relay a message or act on it?
+A car receives a warning about a blocked lane. Its router forwards the packet,
+but the car's own warning service never sees it. The car is outside the area
+the warning addresses. The next car is inside it.
+
+The same radio also carries routine speed reports. Those usually go just
+one hop. To follow either message, separate the decision to relay a
+packet from the decision to deliver it locally.
 
 ITS-G5 is a direct wireless system for intelligent transport systems.
 In RODAS, vehicles and roadside units (RSUs) share a 5.9 GHz channel.
@@ -212,9 +215,10 @@ short interframe spaces. :ned:`ItsG5Mac` suppresses duplicates.
 Configuring Decentralized Congestion Control (DCC)
 --------------------------------------------------
 
-The **channel busy ratio** (CBR) is the fraction of a measurement
-window during which the channel was busy. Follow it through three
-decisions in the extended build.
+A busy channel can delay a report at two points. The interface can hold
+a packet that's already waiting, and the application can postpone
+creating the next one. In the extended build, check how each uses the
+channel busy ratio (CBR).
 
 1. Can the interface transmit now? With ``wlan.dccEnabled = true``,
    :ned:`ItsG5Dcc` enforces an off-time between transmissions, a 4 ms

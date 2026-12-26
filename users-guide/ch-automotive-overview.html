@@ -676,22 +676,24 @@
 <a class="reference internal image-reference" href="../_images/automotive-overview.webp"><img alt="A braking car sends a wireless warning to the car behind it. A cutaway shows the link from a controller to a wheel." src="../_images/automotive-overview.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>A car sends a warning when it brakes. The following car receives the
-packet. Has it started braking yet?</p>
-<p>Inside the following car an <strong>electronic control unit (ECU)</strong>, a
-computer dedicated to one or more vehicle functions, processes the
-warning. A <strong>gateway</strong> passes the command between networks. An
-<strong>actuator</strong> converts the command into a physical action. Each stage can
-introduce a wait. RODAS lets you measure those waits separately.</p>
+<p>The car ahead brakes. Your car receives the warning, but the brake
+actuator is still waiting for a command. Where would you look for the
+delay?</p>
+<p>An <strong>electronic control unit (ECU)</strong>, a computer that handles one or
+more vehicle functions, processes the warning. A <strong>gateway</strong> passes the
+command from one network to another. An <strong>actuator</strong> turns it into
+physical action. RODAS lets you measure how long the command spends at
+each stage.</p>
 <p>Communication <strong>inside</strong> a car connects sensors, computers and actuators.
 <strong>Vehicle-to-everything (V2X)</strong> communication connects the car to other
 vehicles, roadside equipment and other road users. A study can model
 either part or join them, as in the braking example.</p>
 <section id="what-determines-the-delay">
 <span id="ug-sec-automotive-why-different"></span><h2>What determines the delay?<a class="headerlink" href="#what-determines-the-delay" title="Link to this heading">¶</a></h2>
-<p>A door switch may need to report a single bit. A camera may produce a
-continuous stream. A brake command may be small but have a short deadline.
-A useful way to choose the network is to ask three questions.</p>
+<p>A door switch may have just one bit to report. A camera can keep a link
+busy with a continuous stream. A brake command takes little space, yet
+it may have the tightest deadline. Before choosing a network, work
+through these questions.</p>
 <ul class="simple">
 <li><p><strong>When can a sender start?</strong> On a shared bus, several devices use the
 same wires. CAN resolves simultaneous requests by priority. LIN polls
@@ -714,11 +716,11 @@ encounter.</p>
 </section>
 <section id="build-a-delay-budget">
 <span id="ug-sec-automotive-latency-budget"></span><h2>Build a delay budget<a class="headerlink" href="#build-a-delay-budget" title="Link to this heading">¶</a></h2>
-<p>Choose two events, for example the original transmission and acceptance
-at the brake actuator. A <strong>latency budget</strong> allocates the allowed time
-between these events. For a path whose stages run in sequence, add the
-time spent in each stage. If two paths run in parallel, follow the one
-that actually controls the actuator.</p>
+<p>Start the clock when the first car transmits its warning. Stop it when the
+second car’s brake actuator accepts the command. A <strong>latency budget</strong> sets out
+how much of that time each stage can use. Add the durations of stages that run
+in sequence. Where paths run in parallel, follow the one that controls the
+actuator.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[T_{\mathrm{path}} = T_{\mathrm{radio}} + T_{\mathrm{packing}}

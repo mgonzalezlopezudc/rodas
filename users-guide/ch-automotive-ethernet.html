@@ -679,11 +679,13 @@
 <p>A camera frame has just started crossing a switch port when a brake
 command arrives. The command has the higher priority. How soon can it
 leave the switch?</p>
-<p>Two choices matter. The physical link sets the transmission time.
-The output queue decides when the next frame may start. Automotive
-Ethernet carries ordinary Ethernet frames over links chosen for vehicle
-wiring. Time-Sensitive Networking (TSN) adds ways to coordinate access
-to those links.</p>
+<p>At 100 Mbit/s, the camera can tie up the port for 120 µs just sending
+1,500 bytes of payload. Priority decides which waiting frame goes next.
+How much of the camera frame must finish first depends on whether the
+link permits preemption.</p>
+<p>Automotive Ethernet carries ordinary Ethernet frames over links designed
+for vehicle wiring. Time-Sensitive Networking (TSN) gives switches ways
+to coordinate access to those links.</p>
 <section id="which-links-share-the-wire">
 <span id="ug-sec-autoeth-phy"></span><h2>Which links share the wire?<a class="headerlink" href="#which-links-share-the-wire" title="Link to this heading">¶</a></h2>
 <p>The T1 family uses a single twisted pair. In the multidrop 10BASE-T1S
@@ -758,17 +760,17 @@ frame and fragment lengths.</span><a class="headerlink" href="#id2" title="Link 
 </section>
 <section id="how-long-can-a-small-command-wait">
 <span id="ug-sec-autoeth-why-tsn"></span><h2>How long can a small command wait?<a class="headerlink" href="#how-long-can-a-small-command-wait" title="Link to this heading">¶</a></h2>
-<p>Sending 1,500 bytes at 100 Mbit/s takes 120 µs for the payload alone.
-An urgent frame arriving just after that transmission starts waits for
-the occupied link. Raising the priority only helps when the scheduler
-chooses the next frame. Repeat the calculation at each output port on
-the route and include overhead, propagation and processing.</p>
+<p>Without preemption, the brake command waits for the rest of the camera
+frame. It can face the same wait again at the next switch. For each
+output port on the route, calculate how long the largest competing frame
+can occupy the link. Include frame overhead, then account for
+propagation and processing along the route.</p>
 </section>
 <section id="how-tsn-controls-the-wait">
 <span id="ug-sec-autoeth-tsn-pillars"></span><h2>How TSN controls the wait<a class="headerlink" href="#how-tsn-controls-the-wait" title="Link to this heading">¶</a></h2>
-<p>Read the figure as a set of choices. The first question is whether
-the switches share a common clock. The second is what each port does
-with that time.</p>
+<p>A switch can reserve a window for the brake command and still send it
+too late for the next switch’s window. Check whether the switches agree
+on the time and when each port allows the command through.</p>
 <figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../_images/automotive_ethernet_tsn.png"><img alt="A sender uses two paths to a receiver. Gate schedules control access to switch ports along the way." src="../_images/automotive_ethernet_tsn.png" style="width: 100%;" />
 </a>

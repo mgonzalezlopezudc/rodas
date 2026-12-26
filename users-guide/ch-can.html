@@ -677,13 +677,12 @@
 </a>
 </figure>
 <p>Three electronic control units (ECUs) share a pair of wires. The brake
-controller and the engine controller both want to send. How can one
-continue transmitting while the other stops, without corrupting the
-winner’s frame?</p>
-<p>A <strong>Controller Area Network</strong> (CAN) uses a frame identifier to describe
-the data and resolve this competition. After looking at the bits on the
-bus, we will configure two nodes, follow one transfer and see how a
-diagnostic message can span many frames.</p>
+and powertrain controllers start transmitting together. Three identifier
+bits later, the powertrain controller has stopped and the brake
+controller is still sending its original frame.</p>
+<p>On a <strong>Controller Area Network</strong> (CAN), the frame identifier tells
+listeners what the data means. Those same bits decide which controller
+gets to keep talking.</p>
 <section id="how-the-bus-chooses-a-sender">
 <span id="ug-sec-can-theory"></span><h2>How the bus chooses a sender<a class="headerlink" href="#how-the-bus-chooses-a-sender" title="Link to this heading">¶</a></h2>
 <p>A CAN frame is visible to every node on the bus. A receiver can use
@@ -887,10 +886,11 @@ listener. For a ready-made three-node network, see <a class="reference internal"
 </section>
 <section id="priority-arbitration-non-preemptive-blocking-and-bit-stuffing">
 <span id="ug-sec-can-arbitration"></span><h2>Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing<a class="headerlink" href="#priority-arbitration-non-preemptive-blocking-and-bit-stuffing" title="Link to this heading">¶</a></h2>
-<p>There are two competitions. First, the interface chooses a frame from
-its own queue. Then the bus chooses among interfaces. A command may
-wait behind a frame that has already started, even if the command has
-the highest priority. This is <strong>non-preemptive blocking</strong>.</p>
+<p>A brake command can have the highest priority on the bus and still wait
+behind a diagnostic frame. First the interface chooses a frame from its
+own queue. Then the bus chooses among interfaces. Once a frame starts
+transmitting, a newly arrived command has to wait for it to finish. This
+is <strong>non-preemptive blocking</strong>.</p>
 <p>For a particular message, separate the remaining time on an occupied
 bus, time spent waiting for other contenders and the message’s own
 wire time. Include the required intermission between frames. In the
@@ -1054,12 +1054,13 @@ See <a class="reference internal" href="ch-automotive-platform.html"><span class
 </section>
 <section id="inspection-pcap-recording-and-statistics">
 <span id="ug-sec-can-results"></span><h2>Inspection, PCAP Recording, and Statistics<a class="headerlink" href="#inspection-pcap-recording-and-statistics" title="Link to this heading">¶</a></h2>
-<p>In Qtenv, <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> displays its live error state and counters
-(<code class="docutils literal notranslate"><span class="pre">ACTIVE|PASSIVE|BUS_OFF</span> <span class="pre">T:&lt;tec&gt;</span> <span class="pre">R:&lt;rec&gt;</span></code>) and <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> displays its
-current bus phase (<code class="docutils literal notranslate"><span class="pre">IDLE|ARB|DATA|ERR|OVL|IFS</span></code>). You can also attach
-<code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> (<code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;CAN&quot;</span></code>) to overlay live
-arbitration bids, wins, losses, and latest transmitted/received IDs directly on
-the 2D network canvas.</p>
+<p>In Qtenv, check <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> for the controller’s error state and
+counters (<code class="docutils literal notranslate"><span class="pre">ACTIVE|PASSIVE|BUS_OFF</span> <span class="pre">T:&lt;tec&gt;</span> <span class="pre">R:&lt;rec&gt;</span></code>). Read the current
+phase on <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> (<code class="docutils literal notranslate"><span class="pre">IDLE|ARB|DATA|ERR|OVL|IFS</span></code>). To watch
+arbitration on the 2D canvas, attach
+<code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> (<code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;CAN&quot;</span></code>). It shows who
+bids, wins and loses, along with the latest identifiers sent and
+received.</p>
 <p>To record a SocketCAN capture for Wireshark (DLT 227), set
 <code class="docutils literal notranslate"><span class="pre">*.*Ecu.recordPcap</span> <span class="pre">=</span> <span class="pre">true</span></code> for <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> instances whose names
 end in <code class="docutils literal notranslate"><span class="pre">Ecu</span></code>. The node configures <code class="docutils literal notranslate"><span class="pre">PcapRecorder</span></code> with

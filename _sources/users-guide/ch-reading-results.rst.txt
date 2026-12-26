@@ -7,17 +7,16 @@ Reading a simulation result
    :align: center
    :width: 100%
 
-In the :doc:`first CAN example </README>` the diagnostic controller loses
-arbitration 20 times. How much does that delay a message? A count alone
-cannot tell us. We need to find when the message became ready, when it
-won access and when the sender learned it had succeeded.
+In the :doc:`first CAN example </README>` the diagnostic controller
+loses arbitration 20 times. Its first frame takes 718 µs from release to
+confirmation, yet the controller reports a delay of just 266 µs. Where
+did the other 452 µs go?
 
 Repeat one run
 --------------
 
-After activating RODAS, start at the repository root. The following
-commands keep the output in a fresh directory so a previous run cannot
-contribute samples to the comparison.
+Activate RODAS and run the example from the repository root. Use a fresh
+directory to keep samples from earlier runs out of the results.
 
 .. code-block:: sh
 
@@ -75,11 +74,14 @@ a 266 µs interval at 1.718 ms.
    The diagnostic frame waits through two other transmissions.
    The 6 µs gaps are the three bit times between frames at 500 kbit/s.
 
-Look at ``diagEcu.can[0].queue``. Its first ``queueingTime`` sample
-is 452 µs at 1.452 ms. With the default queue policy the controller
-leaves the frame in the queue when it loses. It takes the frame out
-when it wins. In this round the total from release to confirmation is
-**452 + 266 = 718 µs**. You can also subtract 1 ms from 1.718 ms.
+The missing 452 µs turn up in ``diagEcu.can[0].queue``. It records its
+first ``queueingTime`` sample at 1.452 ms, when the controller wins
+arbitration. Under the default policy, the frame stays in the queue
+through both losses. Only then does the controller take it out.
+
+Add the wait to the controller delay to get **452 + 266 = 718 µs**.
+Check the sum against the timestamps. The frame was ready at 1 ms and
+the controller confirmed success at 1.718 ms.
 
 This sum works because the two intervals meet exactly in this run.
 A different queue policy or a retry after an error can change which

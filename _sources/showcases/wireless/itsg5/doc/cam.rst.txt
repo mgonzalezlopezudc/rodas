@@ -1,18 +1,17 @@
 Cooperative awareness messages
 ==============================
 
-What triggers a new position report? Watch ``CamService`` sample the
-vehicle's motion, then compare its generation count with the transmitting
-interface's capture and the listener's receive count.
+Leave a car parked for four seconds and the listener receives three position
+reports. Drive it toward the listener at 15 m/s and the listener receives ten.
+To see why, compare the generation count at ``CamService`` with the
+transmitting interface's capture and the listener's receive count.
 
-A vehicle sends Cooperative Awareness Messages (CAMs) to advertise its
-position, heading, and speed. Compare a parked vehicle with the same
-vehicle approaching a listener at 15 m/s. Only ``vehicle`` originates
-CAMs in these runs. It starts at x = 120 m and the listening ``receiver``
-stays at x = 180 m. The nearby ``relay`` can also hear the sender while
-within range. ``GeoNetworking`` sends each CAM just one hop.
-``Btp`` uses destination port 2001 to hand it to the receiving ``CamService``.
-The station called ``relay`` does not retransmit CAMs.
+Each Cooperative Awareness Message (CAM) carries position, heading and
+speed. Only ``vehicle`` originates CAMs here. It starts at x = 120 m and
+the listening ``receiver`` stays at x = 180 m. The nearby ``relay`` can
+hear the sender while in range, but ``GeoNetworking`` sends each CAM
+just one hop. The relay never retransmits it. At each listener, ``Btp``
+delivers the report to ``CamService`` on port 2001.
 
 .. figure:: figures/road-topology.png
    :align: center

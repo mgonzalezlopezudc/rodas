@@ -1,14 +1,19 @@
 RODAS Automotive Network Simulator
 ==================================
 
-How long does it take a car to respond when the vehicle ahead brakes?
-RODAS connects wireless communication, in-vehicle networks and SUMO traffic
-simulation so you can trace the warning from the radio to the brakes.
+The car ahead brakes and sends a wireless warning. In one RODAS
+experiment, changing the layout of the following car's electronics
+delays the brake command by **2.66 ms**. The first drop in speed shows
+up **100 ms later**.
 
-Start with :doc:`README` to build the simulator and run a CAN example.
-Read the :doc:`users-guide/ch-automotive-overview` to choose a network for
-a particular job. Each showcase pairs a question with a simulation you can
-run. The developer guide follows messages through the code.
+Where did the extra time go? :doc:`Follow the command through the car
+<users-guide/ch-automotive-platform>` and see when the SUMO traffic simulator
+can act on it.
+
+:doc:`Build RODAS and run your first CAN example <README>`. Then use the
+:doc:`network overview <users-guide/ch-automotive-overview>` to choose a
+network for your own experiment. Each showcase gives you a simulation to run,
+and the developer guide traces the messages through the code.
 
 .. figure:: rodas-connected-traffic.svg
    :alt: Vehicles exchange messages on a bridge and a car sends a braking warning near a pedestrian crossing and a connected traffic signal.

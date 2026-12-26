@@ -1,10 +1,13 @@
 Coldstart and Late Integration
 ==============================
 
-Can three woken ECUs start communicating immediately? This showcase varies
-when the hosts issue ``RUN`` on the same passive bus. Two coldstart-capable
-ECUs have distinct startup frame IDs. The ordinary ECU listens for a
-consistent schedule before it can receive application data.
+ECU 2 can hear startup frames on the bus and still spend the entire 140
+ms run waiting to join. It needs evidence that two controllers agree on
+the schedule. Hearing one controller repeat itself won’t do.
+
+Keep the passive bus and the two distinct startup frame IDs fixed.
+Change when each host issues ``RUN`` and watch when ECU 2 first receives
+application data.
 
 Setup
 -----

@@ -1,14 +1,16 @@
 How a motorway warning changes vehicle speed
 ============================================
 
-A roadside unit (RSU) sends a warning from a gantry. Its intended
-audience is **upstream**, partly beyond direct radio reach. Can vehicles
-carry the warning back past the bridge? When they do, how many slow down?
+The gantry sends a warning to traffic **upstream**. A car passing right
+under it can hear the message and drive on. A car beyond the bridge can
+be out of direct radio range and still slow down. The warning names a
+stretch of road, and vehicles can relay it back toward that stretch.
 
-Start with ``HighwayProfile1`` and ``HighwayNoHazardResponse``. In both
-runs six vehicles accept the warning. Only the first run lets those
-vehicles request a lower speed. Compare the warning counter, the speed
-request and the subsequent speed trace, in that order.
+Compare ``HighwayProfile1`` with ``HighwayNoHazardResponse``. Six
+vehicles accept the warning in each run. Only the first lets them
+request a lower speed. Start with the roadside unit (RSU), then match
+each vehicle's warning counter to its speed request and subsequent speed
+trace.
 
 .. figure:: response.svg
    :alt: Traffic positions influence radio reception and forwarding. Accepted warnings can change the next speed request and later vehicle positions.
@@ -197,10 +199,10 @@ can contribute a reception at several vehicles.
 Compare the radio profiles and SUMO backends
 --------------------------------------------
 
-The table gives totals over 16 s for run 0, OMNeT++ seed set 0 and SUMO
-seed 42. Each row counts CAMs generated and transmitted, all CAM
-receptions, the subset at roadside units, accepted warnings, speed
-requests and received map and phase messages.
+Use the roadside counts to check compatibility. They already contribute to the
+total CAM receptions. Compare the number of warnings the cars accepted with
+the number of speed requests they made. All counts cover 16 s of run 0 with
+OMNeT++ seed set 0 and SUMO seed 42.
 
 .. figure:: media/profiles-and-obstacles.png
    :align: center

@@ -672,10 +672,14 @@
         <article role="main" id="furo-main-content">
           <section id="its-g5-vehicle-and-roadside-communication">
 <h1>ITS-G5 vehicle and roadside communication<a class="headerlink" href="#its-g5-vehicle-and-roadside-communication" title="Link to this heading">¶</a></h1>
-<p>ITS-G5 lets a vehicle send a message directly to nearby vehicles or a
-roadside unit (RSU). Start with four studies on a 10 MHz radio
-channel at 5.900 GHz. Then add moving traffic to see how a message
-can change a trip.</p>
+<p>Pause the roadside warning at 0.8 s. Two orange arrows leave the
+roadside unit (RSU). Neither points to the relay that carried the
+warning to both cars. Each arrow tells you where an application accepted
+the message. To see the radio hops, you need the packet captures.</p>
+<p>ITS-G5 lets a vehicle exchange messages directly with nearby vehicles
+and roadside units. Try the first four studies on a 10 MHz channel at
+5.900 GHz, then add moving traffic to see how a message can change a
+trip.</p>
 <ul class="simple">
 <li><p><strong>Awareness</strong> — How often does a moving car announce its position?</p></li>
 <li><p><strong>Road warning</strong> — Why does a relay forward a warning its own
@@ -754,16 +758,18 @@ in the same INI file or <code class="docutils literal notranslate"><span class="
 <code class="docutils literal notranslate"><span class="pre">highway/</span></code>, select <code class="docutils literal notranslate"><span class="pre">HighwayEmbeddedVisualized</span></code> and pause near 4.28 s in the
 2D module view. These opt-in configurations leave module numbering in
 the original SUMO experiments unchanged.</p>
-<p>For each service, the display matches against the last 512 submissions and
-shows up to eight recent origin–receiver pairs. Arrows fade over 450 ms
-of simulation time (200 ms on the motorway). A loop marks endpoints whose
-icons overlap. A reception requires a matching submission in the history
-and an origin still present in the simulation. Removing a faded arrow
-does not reduce the count. Use <code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.displayDelays</span></code>,
-<code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.fadeOutTime</span></code> and <code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.displayExchanges</span></code>
-to adjust labels, persistence and visibility. To limit one service, set
-for example <code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.cam.maxExchanges</span> <span class="pre">=</span> <span class="pre">4</span></code>.
-The separate <code class="docutils literal notranslate"><span class="pre">Load</span></code> benchmark bypasses the facilities services.</p>
+<p>Each service keeps the last 512 submissions and displays up to eight
+recent origin–receiver pairs. To count a reception, the display needs a
+matching submission in that history and an origin still present in the
+simulation.</p>
+<p>Arrows fade after 450 ms of simulation time (200 ms on the motorway).
+The count stays put. A loop means the endpoint icons overlap. Adjust
+labels, persistence and visibility with
+<code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.displayDelays</span></code>,
+<code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.fadeOutTime</span></code> and
+<code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.displayExchanges</span></code>. To limit one service, set for
+example <code class="docutils literal notranslate"><span class="pre">*.exchangeVisualizer.cam.maxExchanges</span> <span class="pre">=</span> <span class="pre">4</span></code>. The separate
+<code class="docutils literal notranslate"><span class="pre">Load</span></code> benchmark bypasses the facilities services.</p>
 </section>
 <section id="d-views-in-qtenv">
 <h2>3D views in Qtenv<a class="headerlink" href="#d-views-in-qtenv" title="Link to this heading">¶</a></h2>

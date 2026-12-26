@@ -689,11 +689,13 @@ selects the value to send. Two active stars carry channels A and B to ECU 2,
 where the receiving application accepts a newer sequence and suppresses
 duplicates. <code class="docutils literal notranslate"><span class="pre">FlexRayEventRecorder</span></code> records the application, transmit
 buffer and incoming wire events separately.</p>
-<p>Look at cycles 20–29, from 100.138 ms up to 150.138 ms. <strong>Latency</strong> runs
-from a sample’s generation to its first acceptance. <strong>Age of information</strong>
-measures how old the latest accepted sample is as time passes. When a
-sample goes missing, age continues to grow even if the remaining samples
-arrive quickly.</p>
+<p>Use cycles 20–29, from 100.138 ms up to 150.138 ms. For <strong>latency</strong>,
+start the clock when ECU 0 generates a sample and stop when ECU 2 first
+accepts it.</p>
+<p>For <strong>age of information</strong>, ask how old ECU 2’s newest accepted sample
+is at each instant. If a sample goes missing, that age keeps growing. A
+short latency for the samples that do arrive can hide a long stretch
+without fresh data.</p>
 </section>
 <section id="five-comparisons">
 <h2>Five comparisons<a class="headerlink" href="#five-comparisons" title="Link to this heading">¶</a></h2>

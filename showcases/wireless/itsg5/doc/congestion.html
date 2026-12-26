@@ -672,9 +672,9 @@
         <article role="main" id="furo-main-content">
           <section id="decentralized-congestion-control">
 <h1>Decentralized congestion control<a class="headerlink" href="#decentralized-congestion-control" title="Link to this heading">¶</a></h1>
-<p>Did the channel lose the packets, or did the sender discard them
-before transmission? Compare the sender’s expiry counter with the
-receiver’s delivery count.</p>
+<p>The sender offers 40 packets. The receiver gets 23. Before changing the
+radio settings, look at the sender’s queue. The other 17 packets never
+went on air.</p>
 <p>Replay the same burst at an ITS-G5 interface with local decentralized
 congestion control (DCC) enabled and disabled. The sender offers 40
 broadcast packets of 1,200 bytes at 4 ms intervals starting at 120 ms.
@@ -794,12 +794,11 @@ creating fewer messages. These are different offered loads, so use
 Each point is one 25 s run. The line marks the mean of seed sets 0–4.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>The two counts agree for every profile 1 run. In profile 2 without
-feedback, the sender transmitted 176 or 177 CAMs and the receiver
-decoded 173 to 177. With feedback, all five runs transmitted 153 and
-the receiver decoded 152 or 153. Fewer missing updates between
-generation and transmission can coexist with a lower update rate at
-the receiver.</p>
+<p>In profile 1 the receiver decoded every transmitted CAM in every run. In
+profile 2 without feedback, the sender transmitted 176 or 177 CAMs and
+the receiver decoded 173 to 177. With feedback, all five runs
+transmitted 153 and the receiver decoded 152 or 153. Check how often the
+receiver gets an update even when the sender clears its queue.</p>
 </section>
 </section>
 

@@ -672,11 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="can-bus-showcases">
 <h1>CAN Bus Showcases<a class="headerlink" href="#can-bus-showcases" title="Link to this heading">¶</a></h1>
-<p>A Controller Area Network (CAN) lets several electronic control units
-(ECUs) share one bus. A frame’s identifier says what it carries and helps
-decide who goes first. Start with <strong>arbitration</strong> to see how four senders
-take turns. Then try <strong>background traffic</strong> to see why even the winner can
-be late.</p>
+<p>Four electronic control units (ECUs) start sending at once. The brake
+controller wins every contest it enters. In a separate run, a command
+with the same priority arrives more than a millisecond late.</p>
+<p>Start with <strong>arbitration</strong> to see how the frame identifier decides who
+goes first on a shared Controller Area Network (CAN). Then try
+<strong>background traffic</strong> to see what happens when the command arrives
+after another frame has started.</p>
 <figure class="align-default" id="id1">
 <img alt="Each sender queues a frame. The bus selects one bid. A receiving controller checks the frame before deciding whether to give it to the application." src="../../_images/can-path.svg" />
 <figcaption>

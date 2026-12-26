@@ -672,11 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="static-slots-and-independent-dynamic-channels">
 <h1>Static Slots and Independent Dynamic Channels<a class="headerlink" href="#static-slots-and-independent-dynamic-channels" title="Link to this heading">¶</a></h1>
-<p>A static slot has a fixed transmission time within the cycle. In the
-dynamic part, <code class="docutils literal notranslate"><span class="pre">FlexRayController</span></code> spends one short interval (a <strong>minislot</strong>)
-on an empty slot. A transmission keeps that channel busy for longer.
-This showcase changes a single transmit buffer and follows the effect on
-both channels through delivery to the application.</p>
+<p>ECU 1 sends two copies of the same frame in slot 87. Fill slot 86 on
+channel A and the next copy on A arrives about 27 µs later. The copy on
+B arrives at exactly the same time as before.</p>
+<p>A static slot has a fixed place in the cycle. In the dynamic segment,
+<code class="docutils literal notranslate"><span class="pre">FlexRayController</span></code> spends just one short interval (a <strong>minislot</strong>) on
+an empty slot. A transmission takes longer, and only the channel
+carrying it has to wait.</p>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
 <p>Channel A is a passive bus and channel B uses an active star. Both

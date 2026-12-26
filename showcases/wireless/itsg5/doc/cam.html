@@ -672,17 +672,16 @@
         <article role="main" id="furo-main-content">
           <section id="cooperative-awareness-messages">
 <h1>Cooperative awareness messages<a class="headerlink" href="#cooperative-awareness-messages" title="Link to this heading">¶</a></h1>
-<p>What triggers a new position report? Watch <code class="docutils literal notranslate"><span class="pre">CamService</span></code> sample the
-vehicle’s motion, then compare its generation count with the transmitting
-interface’s capture and the listener’s receive count.</p>
-<p>A vehicle sends Cooperative Awareness Messages (CAMs) to advertise its
-position, heading, and speed. Compare a parked vehicle with the same
-vehicle approaching a listener at 15 m/s. Only <code class="docutils literal notranslate"><span class="pre">vehicle</span></code> originates
-CAMs in these runs. It starts at x = 120 m and the listening <code class="docutils literal notranslate"><span class="pre">receiver</span></code>
-stays at x = 180 m. The nearby <code class="docutils literal notranslate"><span class="pre">relay</span></code> can also hear the sender while
-within range. <code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code> sends each CAM just one hop.
-<code class="docutils literal notranslate"><span class="pre">Btp</span></code> uses destination port 2001 to hand it to the receiving <code class="docutils literal notranslate"><span class="pre">CamService</span></code>.
-The station called <code class="docutils literal notranslate"><span class="pre">relay</span></code> does not retransmit CAMs.</p>
+<p>Leave a car parked for four seconds and the listener receives three position
+reports. Drive it toward the listener at 15 m/s and the listener receives ten.
+To see why, compare the generation count at <code class="docutils literal notranslate"><span class="pre">CamService</span></code> with the
+transmitting interface’s capture and the listener’s receive count.</p>
+<p>Each Cooperative Awareness Message (CAM) carries position, heading and
+speed. Only <code class="docutils literal notranslate"><span class="pre">vehicle</span></code> originates CAMs here. It starts at x = 120 m and
+the listening <code class="docutils literal notranslate"><span class="pre">receiver</span></code> stays at x = 180 m. The nearby <code class="docutils literal notranslate"><span class="pre">relay</span></code> can
+hear the sender while in range, but <code class="docutils literal notranslate"><span class="pre">GeoNetworking</span></code> sends each CAM
+just one hop. The relay never retransmits it. At each listener, <code class="docutils literal notranslate"><span class="pre">Btp</span></code>
+delivers the report to <code class="docutils literal notranslate"><span class="pre">CamService</span></code> on port 2001.</p>
 <figure class="align-center" id="id1">
 <img alt="Qtenv canvas showing the roadside station, relay, sending vehicle, and receiver from left to right." src="../../../../_images/road-topology.png" />
 <figcaption>

@@ -672,10 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="why-equally-long-can-payloads-can-take-different-times">
 <h1>Why equally long CAN payloads can take different times<a class="headerlink" href="#why-equally-long-can-payloads-can-take-different-times" title="Link to this heading">¶</a></h1>
-<p>Compare two eight-byte payloads. The bits in <code class="docutils literal notranslate"><span class="pre">0xAA</span></code> alternate, whereas
-<code class="docutils literal notranslate"><span class="pre">0x00</span></code> contains eight zeros. In the dynamically stuffed part of a CAN
-frame, the sender inserts a complementary bit after five identical bits
-to give the receiver a timing edge. The receiver removes these extra bits.</p>
+<p>Replace eight bytes of <code class="docutils literal notranslate"><span class="pre">0xAA</span></code> with eight bytes of <code class="docutils literal notranslate"><span class="pre">0x00</span></code>. The first
+Classical CAN frame now reaches the receiver 26 µs later. The same
+change makes no difference to the CAN XL time in this run.</p>
+<p>The bits of <code class="docutils literal notranslate"><span class="pre">0xAA</span></code> alternate. A byte of <code class="docutils literal notranslate"><span class="pre">0x00</span></code> gives the sender
+eight zeros in a row. In the dynamically stuffed part of a frame, the
+sender inserts the opposite bit after five identical bits to give the
+receiver a timing edge. The receiver removes those extra bits.</p>
 <p><code class="docutils literal notranslate"><span class="pre">CanApp</span></code> sets the payload with <code class="docutils literal notranslate"><span class="pre">fillByte</span></code>. <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> uses the resulting
 bit pattern to calculate how long <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> stays occupied. Compare the
 two <code class="docutils literal notranslate"><span class="pre">exact</span></code> columns first. The <code class="docutils literal notranslate"><span class="pre">none</span></code> and <code class="docutils literal notranslate"><span class="pre">worst-case</span></code> timing modes
@@ -683,11 +686,10 @@ give reference values for the same format.</p>
 <p>See the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/bitstuffing">rodas/showcases/can/bitstuffing</a> directory for the complete setup.</p>
 <section id="how-the-nodes-interact">
 <h2>How the nodes interact<a class="headerlink" href="#how-the-nodes-interact" title="Link to this heading">¶</a></h2>
-<p>The network <code class="docutils literal notranslate"><span class="pre">CanBitStuffingShowcase</span></code> connects two <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> ECUs (<code class="docutils literal notranslate"><span class="pre">txEcu</span></code>
-and <code class="docutils literal notranslate"><span class="pre">rxEcu</span></code>) across a <code class="docutils literal notranslate"><span class="pre">CanBus</span></code> configured at 500 kbps nominal, 2 Mbps
-CAN FD data phase, and 10 Mbps CAN XL data phase. Twelve configurations in
-<a class="reference download internal" download="" href="../../../../_downloads/59d7008cbfef505ae20bd246e93997f2/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">omnetpp.ini</span></code></a> sweep the four stuffing cases across
-each protocol generation. <code class="docutils literal notranslate"><span class="pre">rxEcu</span></code> records when it accepts each frame.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">CanBitStuffingShowcase</span></code>, <code class="docutils literal notranslate"><span class="pre">txEcu</span></code> sends and <code class="docutils literal notranslate"><span class="pre">rxEcu</span></code> records
+when it accepts each frame. Both are <code class="docutils literal notranslate"><span class="pre">CanNode</span></code> ECUs on a <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.
+The nominal rate is 500 kbps. CAN FD sends data at 2 Mbps and CAN XL at
+10 Mbps. The twelve configurations in <a class="reference download internal" download="" href="../../../../_downloads/59d7008cbfef505ae20bd246e93997f2/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">omnetpp.ini</span></code></a> try four stuffing cases for each format.</p>
 <figure class="align-center" id="id1">
 <a class="reference internal image-reference" href="../../../../_images/topology.png"><img alt="One controller sends frames with a chosen byte pattern. A second controller records reception." src="../../../../_images/topology.png" style="width: 75%;" />
 </a>

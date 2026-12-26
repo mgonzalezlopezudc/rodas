@@ -1,10 +1,10 @@
 Access profiles on a shared channel
 ===================================
 
-Start with ``Mixed`` and ``MixedNgv``. The last receiver uses an older
-radio in both cases. Change only the format the other stations use for
-GeoNetworking packets and check whether that receiver can still decode
-position reports (CAMs) and road warnings (DENMs).
+In ``Mixed`` the last receiver gets three position reports (CAMs) and
+one road warning (DENM). In ``MixedNgv`` it gets neither. The receiver
+still uses the same older radio on the same channel. Only the format the
+other stations use for GeoNetworking packets has changed.
 
 Profile 1 uses legacy 10 MHz OFDM. Profile 2 also supports next-generation
 vehicular (NGV) frames. On a profile 2 station, ``ItsG5Llc`` chooses how

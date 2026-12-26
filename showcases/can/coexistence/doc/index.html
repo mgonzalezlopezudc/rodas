@@ -672,10 +672,12 @@
         <article role="main" id="furo-main-content">
           <section id="how-background-traffic-delays-a-high-priority-can-frame">
 <h1>How background traffic delays a high-priority CAN frame<a class="headerlink" href="#how-background-traffic-delays-a-high-priority-can-frame" title="Link to this heading">¶</a></h1>
-<p>A controller releases a command every millisecond. Suppose a large
-background frame starts just before the command becomes ready. CAN lets
-the command win the next arbitration, but the current frame must finish
-first. This wait is called <strong>non-preemptive blocking</strong>.</p>
+<p>A controller releases a command every millisecond. In the CAN XL run,
+one command reaches the monitor 1,786 µs behind schedule. By then the
+controller has already released the next one.</p>
+<p>A large background frame can start just before a command becomes ready.
+The command can win the next arbitration, but the frame on the wire must
+finish first. This wait is called <strong>non-preemptive blocking</strong>.</p>
 <p>Compare a quiet bus with two diagnostic transfers and a stream of large
 CAN XL frames. <code class="docutils literal notranslate"><span class="pre">CanMac</span></code> gives the command priority at arbitration.
 <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> determines how long each winning frame occupies <code class="docutils literal notranslate"><span class="pre">CanBus</span></code>.

@@ -1,9 +1,10 @@
 Geographic delivery of a road warning
 =====================================
 
-Follow one warning from the roadside unit to two vehicles. Count the
-radio hops first, then count how many new events the vehicles report.
-A relay can help the warning travel without accepting it locally.
+The relay forwards four packets and accepts zero warnings. Each of the
+two cars farther down the road accepts one warning. To reconcile the
+counts, follow the first packet across three radio hops, then check
+which event the next three packets describe.
 
 At 750 ms a roadside station issues a Decentralized Environmental
 Notification Message (DENM) about a stationary vehicle. CAM generation

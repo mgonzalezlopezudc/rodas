@@ -91,7 +91,9 @@
 // Discovers a SOME/IP service and calls a 32-bit echo method over UDP and IPv4.
 //
 // Use one instance as a provider and another as a client. Discovery can use a
-// directed request or multicast. The client selects the first matching offer,
+// directed request or multicast. A provider also answers FindService entries
+// for instance 0xFFFF with its configured instance. Service ID and version
+// must still match. The client selects the first matching offer,
 // calls its advertised endpoint once per period of availability and resumes
 // discovery when the offer expires. It can wait for only one reply at a time.
 //

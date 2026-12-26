@@ -9,15 +9,16 @@ SOME/IP Service-Oriented Middleware
    :align: center
    :width: 100%
 
-Suppose the display in a car needs a parking camera service. It knows
-which service to ask for. How does it learn where to send the request?
-SOME/IP (Scalable service-Oriented Middleware over IP) separates **finding
-a service** from **calling a method** on that service.
-Discovery traffic can continue even when nobody calls a method.
+The dashboard display knows which parking camera service it needs. It
+still needs an address and a port. Even after it finds both, the camera
+may never answer the call.
 
-The RODAS example uses a small echo request so you can follow both
-exchanges in a capture. The camera illustrates a use for discovery.
-The example sends a four-byte value and models no video stream.
+SOME/IP (Scalable service-Oriented Middleware over IP) separates
+**finding a service** from **calling a method**. You can see discovery
+packets in a capture even when nobody calls a method. To make the two
+exchanges easy to spot, the RODAS example echoes a four-byte value. The
+camera illustrates why a client needs discovery. The simulation carries
+no video.
 
 .. _ug:sec:someip:theory:
 
@@ -173,9 +174,9 @@ port 30490 for discovery. The server advertises port 30501 for calls.
 Failure Modes, Lifecycle, and Statistics
 ----------------------------------------
 
-An offer proves the client found a matching service. It can still fail
-to complete the call. Compare ``serviceAvailable``, ``rpcRoundTripTime``
-and ``rpcTimeout`` at the client.
+If the client gets an offer but no reply, check how far the call got.
+Compare ``serviceAvailable``, ``rpcRoundTripTime`` and ``rpcTimeout`` at
+the client.
 
 Run these configurations in ``examples/automotive/someip`` with
 ``rodas --release -u Cmdenv -c Echo -r 0``, replacing ``Echo`` with

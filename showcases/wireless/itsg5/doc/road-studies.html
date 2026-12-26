@@ -672,9 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="junctions-moving-obstacles-and-connected-braking">
 <h1>Junctions, moving obstacles and connected braking<a class="headerlink" href="#junctions-moving-obstacles-and-connected-braking" title="Link to this heading">¶</a></h1>
-<p>How does a received packet change a trip? Use the extended build from
-<a class="reference internal" href="../../../../README.html"><span class="doc">RODAS – Automotive Network Simulator</span></a>. Start each command block at the repository root. Unless
-stated otherwise these examples use OMNeT++ seed set 0 and SUMO seed 42.</p>
+<p>A car spends 2.7 fewer seconds waiting at a red light and still takes
+31.6 s to finish the trip. It spent the time approaching the junction
+more slowly. To tell who benefits from a message, follow the whole trip
+and check what happened to the cars on the other road.</p>
+<p>Use the extended build from <a class="reference internal" href="../../../../README.html"><span class="doc">RODAS – Automotive Network Simulator</span></a>. Start each command block at
+the repository root. Unless stated otherwise, these examples use OMNeT++
+seed set 0 and SUMO seed 42.</p>
 <section id="which-moving-car-accepts-the-warning">
 <h2>Which moving car accepts the warning?<a class="headerlink" href="#which-moving-car-accepts-the-warning" title="Link to this heading">¶</a></h2>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>showcases/wireless/itsg5/sumo

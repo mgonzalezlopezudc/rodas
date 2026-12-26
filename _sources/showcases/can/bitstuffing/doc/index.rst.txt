@@ -1,10 +1,14 @@
 Why equally long CAN payloads can take different times
 ======================================================
 
-Compare two eight-byte payloads. The bits in ``0xAA`` alternate, whereas
-``0x00`` contains eight zeros. In the dynamically stuffed part of a CAN
-frame, the sender inserts a complementary bit after five identical bits
-to give the receiver a timing edge. The receiver removes these extra bits.
+Replace eight bytes of ``0xAA`` with eight bytes of ``0x00``. The first
+Classical CAN frame now reaches the receiver 26 µs later. The same
+change makes no difference to the CAN XL time in this run.
+
+The bits of ``0xAA`` alternate. A byte of ``0x00`` gives the sender
+eight zeros in a row. In the dynamically stuffed part of a frame, the
+sender inserts the opposite bit after five identical bits to give the
+receiver a timing edge. The receiver removes those extra bits.
 
 ``CanApp`` sets the payload with ``fillByte``. ``CanPhy`` uses the resulting
 bit pattern to calculate how long ``CanBus`` stays occupied. Compare the
@@ -16,11 +20,11 @@ See the `rodas/showcases/can/bitstuffing <https://github.com/mgonzalezlopezudc/r
 How the nodes interact
 ----------------------
 
-The network ``CanBitStuffingShowcase`` connects two ``CanNode`` ECUs (``txEcu``
-and ``rxEcu``) across a ``CanBus`` configured at 500 kbps nominal, 2 Mbps
-CAN FD data phase, and 10 Mbps CAN XL data phase. Twelve configurations in
-:download:`omnetpp.ini <../omnetpp.ini>` sweep the four stuffing cases across
-each protocol generation. ``rxEcu`` records when it accepts each frame.
+In ``CanBitStuffingShowcase``, ``txEcu`` sends and ``rxEcu`` records
+when it accepts each frame. Both are ``CanNode`` ECUs on a ``CanBus``.
+The nominal rate is 500 kbps. CAN FD sends data at 2 Mbps and CAN XL at
+10 Mbps. The twelve configurations in :download:`omnetpp.ini
+<../omnetpp.ini>` try four stuffing cases for each format.
 
 .. figure:: media/topology.png
    :align: center

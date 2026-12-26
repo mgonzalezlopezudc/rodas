@@ -9,14 +9,15 @@ Automotive and Vehicular Communications
    :align: center
    :width: 100%
 
-A car sends a warning when it brakes. The following car receives the
-packet. Has it started braking yet?
+The car ahead brakes. Your car receives the warning, but the brake
+actuator is still waiting for a command. Where would you look for the
+delay?
 
-Inside the following car an **electronic control unit (ECU)**, a
-computer dedicated to one or more vehicle functions, processes the
-warning. A **gateway** passes the command between networks. An
-**actuator** converts the command into a physical action. Each stage can
-introduce a wait. RODAS lets you measure those waits separately.
+An **electronic control unit (ECU)**, a computer that handles one or
+more vehicle functions, processes the warning. A **gateway** passes the
+command from one network to another. An **actuator** turns it into
+physical action. RODAS lets you measure how long the command spends at
+each stage.
 
 Communication **inside** a car connects sensors, computers and actuators.
 **Vehicle-to-everything (V2X)** communication connects the car to other
@@ -28,9 +29,10 @@ either part or join them, as in the braking example.
 What determines the delay?
 --------------------------
 
-A door switch may need to report a single bit. A camera may produce a
-continuous stream. A brake command may be small but have a short deadline.
-A useful way to choose the network is to ask three questions.
+A door switch may have just one bit to report. A camera can keep a link
+busy with a continuous stream. A brake command takes little space, yet
+it may have the tightest deadline. Before choosing a network, work
+through these questions.
 
 * **When can a sender start?** On a shared bus, several devices use the
   same wires. CAN resolves simultaneous requests by priority. LIN polls
@@ -56,11 +58,11 @@ encounter.
 Build a delay budget
 --------------------
 
-Choose two events, for example the original transmission and acceptance
-at the brake actuator. A **latency budget** allocates the allowed time
-between these events. For a path whose stages run in sequence, add the
-time spent in each stage. If two paths run in parallel, follow the one
-that actually controls the actuator.
+Start the clock when the first car transmits its warning. Stop it when the
+second car's brake actuator accepts the command. A **latency budget** sets out
+how much of that time each stage can use. Add the durations of stages that run
+in sequence. Where paths run in parallel, follow the one that controls the
+actuator.
 
 .. math::
 

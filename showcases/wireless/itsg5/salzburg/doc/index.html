@@ -712,10 +712,10 @@ part of the road that both passed through.</p>
 <strong>post-encroachment time</strong> was 5.298 − 4.899 = 0.399 s.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>The scanner sampled at about 10 Hz, so read that gap as roughly four
-tenths of a second. It describes two passages that already happened.
-It tells us neither when the driver saw the rider nor how much time a
-warning had to arrive.</p>
+<p>At about 10 samples per second, the scanner puts that gap at roughly
+four tenths of a second. It measures the time between the car leaving
+and the rider entering. We still don’t know when the driver saw the
+rider or how much time a warning had to arrive.</p>
 </section>
 <section id="what-if-the-rider-kept-going">
 <span id="salzburg-player"></span><h2>What if the rider kept going?<a class="headerlink" href="#what-if-the-rider-kept-going" title="Link to this heading">¶</a></h2>
@@ -1192,13 +1192,13 @@ the car holds 4.73 m/s and the rider holds 6.98 m/s.</p>
 offline in a browser. The player interpolates positions between samples.
 The recorded clock starts at the first observation. In the live views
 the clock shows simulation time, with the first observation at 0.050 s.</p>
-<p>Press <strong>Rider clears</strong> and switch between <strong>No warning</strong> and
-<strong>Rider VAM · 100 ms</strong> and <strong>Roadside · CAN and FlexRay</strong>. Look at
-the front of the blue car relative to the dashed circle.
-At 2.95 s, the first traffic sample with the rider’s rear beyond the
-crossing point, the unwarned car is already 0.34 m past it. The car
-stops <strong>6.51 m short</strong> using the rider’s reports alone and <strong>6.75 m
-short</strong> with the roadside warning.</p>
+<p>Press <strong>Rider clears</strong> and switch among <strong>No warning</strong>, <strong>Rider VAM ·
+100 ms</strong> and <strong>Roadside · CAN and FlexRay</strong>. Watch the front of the blue
+car relative to the dashed circle.</p>
+<p>At 2.95 s, the first traffic sample with the rider’s rear beyond the
+crossing point, the unwarned car is already 0.34 m past it. With the
+rider’s reports alone the car stops <strong>6.51 m short</strong>. With the roadside
+warning it stops <strong>6.75 m short</strong>.</p>
 <p>The simulations measure distance along a lane to a <strong>point</strong>. The
 recording measures time between visits to an <strong>area</strong>. The point
 comparison isolates the effect of the command. It cannot establish
@@ -1356,10 +1356,10 @@ remains valid for three seconds.</p>
 </section>
 <section id="where-does-the-warning-spend-its-time">
 <h2>Where does the warning spend its time?<a class="headerlink" href="#where-does-the-warning-spend-its-time" title="Link to this heading">¶</a></h2>
-<p>The car accepts the DENM and generates an eight-byte CAN brake command.
-A gateway passes the command to the
-FlexRay controller. FlexRay gives that controller a scheduled time to
-transmit, so a command can be ready before it can go onto the wire.</p>
+<p>Once the car accepts the DENM, it sends an eight-byte brake command over
+CAN. The gateway hands the command to the FlexRay controller. Watch the
+clock between that handoff and the start of transmission in slot 3. That
+wait takes longer than the radio and CAN deliveries combined.</p>
 <figure class="align-default" id="id7">
 <video class="no-scaled-link" controls="controls" src="../../../../../_images/salzburg-warning.mp4" style="width: 100%;" title="The DENM reaches the car, the CAN command reaches the gateway and the FlexRay controller waits for slot 3. The actuator requests a stop at 0.902146 seconds.">
 <a href="../../../../../_images/salzburg-warning.mp4">The DENM reaches the car, the CAN command reaches the gateway and the FlexRay controller waits for slot 3. The actuator requests a stop at 0.902146 seconds.</a>

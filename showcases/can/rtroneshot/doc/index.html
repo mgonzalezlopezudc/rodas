@@ -672,14 +672,15 @@
         <article role="main" id="furo-main-content">
           <section id="polling-a-can-sensor-and-retrying-after-contention">
 <h1>Polling a CAN sensor and retrying after contention<a class="headerlink" href="#polling-a-can-sensor-and-retrying-after-contention" title="Link to this heading">¶</a></h1>
-<p>Compare two ways to get a reading. In the first, the master sends a
-Remote Transmission Request (RTR) carrying a frame identifier and the
-requested length. The sensor’s <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> replies with data under the same
-identifier. In the second, the sensor sends readings periodically.</p>
-<p>Then compare two settings of <code class="docutils literal notranslate"><span class="pre">CanMac.oneShotMode</span></code>. One-shot mode disables
-retries after a transmission error. Losing arbitration leaves a frame
-pending in both modes. The last two runs isolate this distinction by
-introducing a competing sender without injecting errors.</p>
+<p>A sensor loses 50 bids for the bus. Switch on one-shot mode and it still
+sends all 100 readings. Losing a bid leaves a frame pending.
+<code class="docutils literal notranslate"><span class="pre">CanMac.oneShotMode</span></code> disables retries after a transmission error, and
+neither of the two competing-sender runs injects one.</p>
+<p>First compare two ways to get the reading. The master can send a Remote
+Transmission Request (RTR) with a frame identifier and the requested
+length. The sensor’s <code class="docutils literal notranslate"><span class="pre">CanApp</span></code> replies under the same identifier. Or
+the sensor can send periodically. Then use the last two runs to see what
+happens when a second sender competes for the bus.</p>
 <p>See the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot">rodas/showcases/can/rtroneshot</a> directory for the complete setup.</p>
 <section id="how-the-nodes-interact">
 <h2>How the nodes interact<a class="headerlink" href="#how-the-nodes-interact" title="Link to this heading">¶</a></h2>

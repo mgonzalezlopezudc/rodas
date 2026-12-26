@@ -1,14 +1,15 @@
 FlexRay timing and fault recovery
 =================================
 
-Imagine three electronic control units (ECUs) sharing a timetable. Each
-uses its own oscillator. They first need to wake up, agree on the start of
-a cycle and keep their clocks aligned. Then a sender can use its assigned
-**slot**, a recurring opportunity to transmit.
+Three electronic control units (ECUs) share a timetable. All three are
+awake. None can send scheduled data yet. Each runs on its own
+oscillator, so they first need to agree on when a cycle starts.
 
-The first three studies explain how this group of nodes (the **cluster**)
-gets a common time base. The last three show what happens when another
-sender uses an earlier slot, a link fails or a sample arrives too late.
+Follow the **cluster**, the group of ECUs, through wakeup, startup and
+clock synchronization. Once the clocks agree, each sender can use its
+assigned **slot**, a recurring opportunity to transmit. The last three
+studies show how delivery changes when a sender fills an earlier slot, a
+link fails or a sample arrives too late.
 
 .. toctree::
    :maxdepth: 1

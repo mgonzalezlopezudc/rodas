@@ -9,14 +9,15 @@ FlexRay
    :align: center
    :width: 100%
 
-A brake controller generates one sample every 5 ms. Can the network
-reserve time for that sample even while other controllers are busy?
-FlexRay gives a group of electronic control units (a **cluster**) a
-shared schedule. Each unit follows that schedule using its own clock.
+A brake controller produces a sample every 5 ms. It has a slot of its
+own, and no other controller can take it. Even so, a fresh sample can
+sit in the buffer for nearly a full cycle.
 
-The key question for a sender is when its data becomes ready. A sample
-can wait nearly a full cycle if it arrives just after the controller
-chooses what to send.
+The controller chooses what to send at the start of the slot. A sample
+that arrives just after that decision has to wait. To work out how long,
+find the slot in the shared FlexRay schedule. Each electronic control
+unit in the group (the **cluster**) follows that schedule using its own
+clock.
 
 .. _ug:sec:flexray:theory:
 
@@ -283,13 +284,15 @@ To see what happens when a link fails, insert :ned:`FlexRayFaultLink` on a
 wire segment and schedule ``<set-link-state>`` (omission) or
 ``<corrupt-next-frame>`` (single-bit flip) events from :ned:`ScenarioManager`.
 
-In Qtenv, frames traveling on :ned:`FlexRayWire` can be inspected directly to
-view decoded :msg:`FlexRayHeader` fields (slot ID, cycle count, sync/startup/null
-flags, payload length, header CRC) alongside controller state watches. Attach
-:ned:`AutomotiveBusCanvasVisualizer` with ``busType = "FlexRay"`` to overlay
-live slot/cycle activity on the canvas, or enable :ned:`FlexRayEventRecorder`
-to export structured application, buffer, and wire TSV traces alongside a JSON
-manifest.
+In Qtenv, open a frame on :ned:`FlexRayWire`. Compare the decoded
+:msg:`FlexRayHeader` with the controller state. Check the slot ID and
+cycle count first, then the sync, startup and null flags, payload length
+and header CRC.
+
+Attach :ned:`AutomotiveBusCanvasVisualizer` with ``busType = "FlexRay"``
+to watch slots and cycles on the canvas. For a trace you can analyze
+after the run, enable :ned:`FlexRayEventRecorder`. It writes
+application, buffer and wire events to TSV files and a JSON manifest.
 
 .. figure:: figures/flexray_qtenv_mixed_slot87.png
    :align: center

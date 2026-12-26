@@ -672,13 +672,14 @@
         <article role="main" id="furo-main-content">
           <section id="choosing-an-inet-build-for-rodas">
 <h1>Choosing an INET build for RODAS<a class="headerlink" href="#choosing-an-inet-build-for-rodas" title="Link to this heading">¶</a></h1>
-<p>Choose the INET build that supports the behavior you want to measure. Keep
-that same checkout for compiling and running RODAS. Each build has its own
-RODAS library. The launcher loads it through INET’s runner and adds the
-RODAS images and NED folders.</p>
-<p>The <a class="reference internal" href="README.html#build-on-linux"><span class="std std-ref">build instructions</span></a> use Linux, OMNeT++ 6.5.0
-and INET 4.8.0. Install both SUMO C++ client libraries even if your first
-simulation uses no live traffic.</p>
+<p>A car can receive an ITS-G5 warning with either build of INET. To
+measure whether a sender stays within its airtime budget, you need the
+extended build. Stock INET 4.8.0 works for the first CAN example.</p>
+<p>Follow the <a class="reference internal" href="README.html#build-on-linux"><span class="std std-ref">build instructions</span></a> for Linux,
+OMNeT++ 6.5.0 and INET 4.8.0. Install both SUMO C++ client libraries
+even for a run without live traffic. Compile and run RODAS with the same
+INET checkout. Each build has its own RODAS library. The launcher loads
+it through INET’s runner and adds the RODAS images and NED folders.</p>
 <section id="which-build-do-i-need">
 <h2>Which build do I need?<a class="headerlink" href="#which-build-do-i-need" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">

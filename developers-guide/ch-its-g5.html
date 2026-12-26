@@ -676,10 +676,14 @@
 <a class="reference internal image-reference" href="../_images/dev-delivery.svg"><img alt="A station inside the target area can forward a received warning and also deliver it to a local service." src="../_images/dev-delivery.svg" style="width: 100%;" />
 </a>
 </figure>
-<p>A radio transmission can succeed without an application acting on it.
-The receiving station might be a relay outside the target area, or its
-application might already know about the event. Follow one warning from
-the service that creates it to the service that accepts it.</p>
+<p>A packet capture shows two transmissions of a road warning. Did the
+radio repeat a frame, did a relay forward it, or did the originating
+service send another reminder? Counting packets alone can’t tell you how
+many events the application saw.</p>
+<p>Follow one warning from the service that creates it to the service that
+accepts it. A relay outside the target area can forward the packet
+without acting on it. A receiver inside the area may already know about
+the event.</p>
 <p>See <a class="reference internal" href="../users-guide/ch-its-g5.html"><span class="doc">ETSI ITS-G5 vehicular networking</span></a> for radio settings and
 <a class="reference internal" href="../users-guide/ch-cooperative-driving.html"><span class="doc">Cooperative Driving Applications and Connected Vehicle Studies</span></a> for the traffic response.</p>
 <div class="admonition important">
@@ -759,12 +763,13 @@ frame separated by short interframe spaces. <code class="docutils literal notran
 <code class="docutils literal notranslate"><span class="pre">ItsG5RepetitionTag</span></code> to suppress duplicates. These copies belong
 to one MAC exchange. Repeated DENM submissions start higher up.</p></li>
 </ul>
-<p><strong>Decentralized congestion control (DCC)</strong> regulates airtime. Follow
-<code class="docutils literal notranslate"><span class="pre">IDataTransmissionAdmission</span></code> from <code class="docutils literal notranslate"><span class="pre">Hcf</span></code> to <code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code>.
-<code class="docutils literal notranslate"><span class="pre">isAvailable()</span></code> checks for a usable measurement. <code class="docutils literal notranslate"><span class="pre">canEverAdmit()</span></code>
-checks whether an exchange can fit. <code class="docutils literal notranslate"><span class="pre">getEarliestStart()</span></code> determines
-when it can start. The 4 ms limit for one exchange and the 30 ms
-allowance in a rolling second answer different questions.</p>
+<p>When a packet waits at the interface, follow <strong>decentralized congestion
+control (DCC)</strong> through <code class="docutils literal notranslate"><span class="pre">IDataTransmissionAdmission</span></code> from
+<code class="docutils literal notranslate"><span class="pre">Hcf</span></code> to <code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code>. First check <code class="docutils literal notranslate"><span class="pre">isAvailable()</span></code> for a
+usable measurement. Then inspect <code class="docutils literal notranslate"><span class="pre">canEverAdmit()</span></code>. An exchange that
+exceeds 4 ms can never fit. A shorter one may still have to wait for
+airtime under the 30 ms allowance in a rolling second. Check
+<code class="docutils literal notranslate"><span class="pre">getEarliestStart()</span></code> for the earliest time it can start.</p>
 <p>Compare <code class="docutils literal notranslate"><span class="pre">localChannelBusyRatio</span></code> with <code class="docutils literal notranslate"><span class="pre">effectiveChannelBusyRatio</span></code>
 when global feedback is enabled. With CAM feedback, <code class="docutils literal notranslate"><span class="pre">CamService</span></code>
 also adjusts how often it generates Cooperative Awareness Messages

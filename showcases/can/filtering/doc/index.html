@@ -672,9 +672,10 @@
         <article role="main" id="furo-main-content">
           <section id="which-can-frames-reach-each-application">
 <h1>Which CAN frames reach each application?<a class="headerlink" href="#which-can-frames-reach-each-application" title="Link to this heading">¶</a></h1>
-<p>A radar application and an entertainment system share the same cable.
-Each sees the same traffic at its controller. How much data reaches the
-software if the controller selects just the frames it needs?</p>
+<p>The radar controller receives 190 frames. Its application sees 50. The
+entertainment system, on the same cable, gets 80. To account for the
+difference, inspect each controller just before and just after it
+filters incoming traffic.</p>
 <p><code class="docutils literal notranslate"><span class="pre">CanMac</span></code> counts incoming frames before applying <code class="docutils literal notranslate"><span class="pre">CanAcceptanceFilter</span></code>.
 For CAN XL, the filter can inspect a virtual channel identifier (VCID)
 and an acceptance field (AF) as well as the frame identifier. For example,

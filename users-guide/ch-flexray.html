@@ -676,13 +676,14 @@
 <a class="reference internal image-reference" href="../_images/flexray.webp"><img alt="Two rows of pulses along a car echo the evenly spaced bridge piers below, illustrating scheduled slots on two FlexRay channels." src="../_images/flexray.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>A brake controller generates one sample every 5 ms. Can the network
-reserve time for that sample even while other controllers are busy?
-FlexRay gives a group of electronic control units (a <strong>cluster</strong>) a
-shared schedule. Each unit follows that schedule using its own clock.</p>
-<p>The key question for a sender is when its data becomes ready. A sample
-can wait nearly a full cycle if it arrives just after the controller
-chooses what to send.</p>
+<p>A brake controller produces a sample every 5 ms. It has a slot of its
+own, and no other controller can take it. Even so, a fresh sample can
+sit in the buffer for nearly a full cycle.</p>
+<p>The controller chooses what to send at the start of the slot. A sample
+that arrives just after that decision has to wait. To work out how long,
+find the slot in the shared FlexRay schedule. Each electronic control
+unit in the group (the <strong>cluster</strong>) follows that schedule using its own
+clock.</p>
 <section id="read-one-communication-cycle">
 <span id="ug-sec-flexray-theory"></span><h2>Read one communication cycle<a class="headerlink" href="#read-one-communication-cycle" title="Link to this heading">¶</a></h2>
 <p>The schedule repeats. The cycle counter lets a controller distinguish
@@ -913,13 +914,14 @@ on A and B.</p>
 <p>To see what happens when a link fails, insert <code class="docutils literal notranslate"><span class="pre">FlexRayFaultLink</span></code> on a
 wire segment and schedule <code class="docutils literal notranslate"><span class="pre">&lt;set-link-state&gt;</span></code> (omission) or
 <code class="docutils literal notranslate"><span class="pre">&lt;corrupt-next-frame&gt;</span></code> (single-bit flip) events from <code class="docutils literal notranslate"><span class="pre">ScenarioManager</span></code>.</p>
-<p>In Qtenv, frames traveling on <code class="docutils literal notranslate"><span class="pre">FlexRayWire</span></code> can be inspected directly to
-view decoded <code class="docutils literal notranslate"><span class="pre">FlexRayHeader</span></code> fields (slot ID, cycle count, sync/startup/null
-flags, payload length, header CRC) alongside controller state watches. Attach
-<code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> with <code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;FlexRay&quot;</span></code> to overlay
-live slot/cycle activity on the canvas, or enable <code class="docutils literal notranslate"><span class="pre">FlexRayEventRecorder</span></code>
-to export structured application, buffer, and wire TSV traces alongside a JSON
-manifest.</p>
+<p>In Qtenv, open a frame on <code class="docutils literal notranslate"><span class="pre">FlexRayWire</span></code>. Compare the decoded
+<code class="docutils literal notranslate"><span class="pre">FlexRayHeader</span></code> with the controller state. Check the slot ID and
+cycle count first, then the sync, startup and null flags, payload length
+and header CRC.</p>
+<p>Attach <code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> with <code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;FlexRay&quot;</span></code>
+to watch slots and cycles on the canvas. For a trace you can analyze
+after the run, enable <code class="docutils literal notranslate"><span class="pre">FlexRayEventRecorder</span></code>. It writes
+application, buffer and wire events to TSV files and a JSON manifest.</p>
 <figure class="align-center" id="id6">
 <a class="reference internal image-reference" href="../_images/flexray_qtenv_mixed_slot87.png"><img alt="A channel B frame occupies dynamic slot 87. The packet inspector shows its decoded header." src="../_images/flexray_qtenv_mixed_slot87.png" style="width: 90%;" />
 </a>

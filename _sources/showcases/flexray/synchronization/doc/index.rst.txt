@@ -1,10 +1,14 @@
 Keeping FlexRay Cycles Aligned
 ==============================
 
-Each FlexRay ECU schedules slots on its local oscillator. A relative drift
-of 200 ppm would separate two free-running clocks by about 1 µs per nominal
-5 ms communication cycle. This study measures how closely the controllers
-stay aligned when they receive synchronization frames from each other.
+Let two clocks run freely, one 100 parts per million fast and the other just
+as slow. At 200 ppm relative drift they move about 1 µs apart in one 5 ms
+FlexRay cycle. With synchronization, even the widest gap between the three
+cycle starts in the drift experiment stays below 0.237 µs over cycles 24–39.
+
+Each ECU still schedules slots on its own oscillator. Look at how the
+controllers use one another's synchronization frames to keep those
+schedules aligned.
 
 Setup
 -----

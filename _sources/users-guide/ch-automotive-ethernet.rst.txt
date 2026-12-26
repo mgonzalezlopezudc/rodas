@@ -13,11 +13,14 @@ A camera frame has just started crossing a switch port when a brake
 command arrives. The command has the higher priority. How soon can it
 leave the switch?
 
-Two choices matter. The physical link sets the transmission time.
-The output queue decides when the next frame may start. Automotive
-Ethernet carries ordinary Ethernet frames over links chosen for vehicle
-wiring. Time-Sensitive Networking (TSN) adds ways to coordinate access
-to those links.
+At 100 Mbit/s, the camera can tie up the port for 120 µs just sending
+1,500 bytes of payload. Priority decides which waiting frame goes next.
+How much of the camera frame must finish first depends on whether the
+link permits preemption.
+
+Automotive Ethernet carries ordinary Ethernet frames over links designed
+for vehicle wiring. Time-Sensitive Networking (TSN) gives switches ways
+to coordinate access to those links.
 
 .. _ug:sec:autoeth:phy:
 
@@ -85,20 +88,20 @@ link experiences a collision.
 How long can a small command wait?
 ----------------------------------
 
-Sending 1,500 bytes at 100 Mbit/s takes 120 µs for the payload alone.
-An urgent frame arriving just after that transmission starts waits for
-the occupied link. Raising the priority only helps when the scheduler
-chooses the next frame. Repeat the calculation at each output port on
-the route and include overhead, propagation and processing.
+Without preemption, the brake command waits for the rest of the camera
+frame. It can face the same wait again at the next switch. For each
+output port on the route, calculate how long the largest competing frame
+can occupy the link. Include frame overhead, then account for
+propagation and processing along the route.
 
 .. _ug:sec:autoeth:tsn-pillars:
 
 How TSN controls the wait
 -------------------------
 
-Read the figure as a set of choices. The first question is whether
-the switches share a common clock. The second is what each port does
-with that time.
+A switch can reserve a window for the brake command and still send it
+too late for the next switch's window. Check whether the switches agree
+on the time and when each port allows the command through.
 
 .. figure:: figures/automotive_ethernet_tsn.png
    :align: center

@@ -1,15 +1,16 @@
 Polling a CAN sensor and retrying after contention
 ==================================================
 
-Compare two ways to get a reading. In the first, the master sends a
-Remote Transmission Request (RTR) carrying a frame identifier and the
-requested length. The sensor's ``CanApp`` replies with data under the same
-identifier. In the second, the sensor sends readings periodically.
+A sensor loses 50 bids for the bus. Switch on one-shot mode and it still
+sends all 100 readings. Losing a bid leaves a frame pending.
+``CanMac.oneShotMode`` disables retries after a transmission error, and
+neither of the two competing-sender runs injects one.
 
-Then compare two settings of ``CanMac.oneShotMode``. One-shot mode disables
-retries after a transmission error. Losing arbitration leaves a frame
-pending in both modes. The last two runs isolate this distinction by
-introducing a competing sender without injecting errors.
+First compare two ways to get the reading. The master can send a Remote
+Transmission Request (RTR) with a frame identifier and the requested
+length. The sensor's ``CanApp`` replies under the same identifier. Or
+the sensor can send periodically. Then use the last two runs to see what
+happens when a second sender competes for the bus.
 
 See the `rodas/showcases/can/rtroneshot <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__ directory for the complete setup.
 

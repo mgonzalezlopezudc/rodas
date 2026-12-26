@@ -8,22 +8,25 @@ CAN and ISO-TP Architecture
    :align: center
    :width: 100%
 
-Start with a packet on the sending node and decide what to measure.
-An application submission, an arbitration win and a frame accepted by
-the destination are three distinct events. This chapter identifies the
-code and signals for each. See :doc:`/users-guide/ch-can` for CAN frame
-formats and the ISO-TP transport protocol.
+The sender wins arbitration. The receiving controller reports a frame.
+The receiving application sees nothing. Before you look for a fault on
+the bus, check where the receiver counted the frame. Its first signal
+fires before the acceptance filter runs.
+
+Trace one application submission through arbitration to the receiving
+application. For CAN frame formats and the ISO-TP transport protocol,
+see :doc:`/users-guide/ch-can`.
 
 .. _dg:sec:can:design-rationale:
 
 How RODAS accounts for bits without scheduling every bit
 --------------------------------------------------------
 
-A frame occupies the bus until its bits have gone out, including the
-extra bits inserted to break up long runs of equal values. :cpp:`CanPhy`
-calls :cpp:`CanBitTiming::computeFrameDuration()` for a transmission bid.
-In exact mode, payloads of equal length can therefore take different
-times. For CAN FD and CAN XL, check the nominal and data rates separately.
+Two eight-byte frames can occupy the bus for different lengths of time.
+A long run of equal bits forces the sender to insert extra bits. In
+exact mode, :cpp:`CanPhy` accounts for them when it calls
+:cpp:`CanBitTiming::computeFrameDuration()` for a bid. For CAN FD and
+CAN XL, check the nominal and data rates separately.
 
 :cpp:`CanBus` collects competing bids during the arbitration window.
 It compares arbitration bits most significant first. At the first

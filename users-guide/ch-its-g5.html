@@ -676,10 +676,12 @@
 <a class="reference internal image-reference" href="../_images/its-g5.webp"><img alt="A roadside unit broadcasts a lane closure warning to cars approaching a maintenance truck on a coastal motorway." src="../_images/its-g5.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>A vehicle announces its speed to neighbors. A roadside unit warns all
-drivers approaching a blocked lane. Both messages use the same radio,
-but only the second may need several hops. How does a station decide
-whether to relay a message or act on it?</p>
+<p>A car receives a warning about a blocked lane. Its router forwards the packet,
+but the car’s own warning service never sees it. The car is outside the area
+the warning addresses. The next car is inside it.</p>
+<p>The same radio also carries routine speed reports. Those usually go just
+one hop. To follow either message, separate the decision to relay a
+packet from the decision to deliver it locally.</p>
 <p>ITS-G5 is a direct wireless system for intelligent transport systems.
 In RODAS, vehicles and roadside units (RSUs) share a 5.9 GHz channel.
 They use <strong>facilities services</strong>, the software that creates and
@@ -871,9 +873,10 @@ configure <code class="docutils literal notranslate"><span class="pre">Ieee80211
 </section>
 <section id="configuring-decentralized-congestion-control-dcc">
 <span id="ug-sec-itsg5-dcc"></span><h2>Configuring Decentralized Congestion Control (DCC)<a class="headerlink" href="#configuring-decentralized-congestion-control-dcc" title="Link to this heading">¶</a></h2>
-<p>The <strong>channel busy ratio</strong> (CBR) is the fraction of a measurement
-window during which the channel was busy. Follow it through three
-decisions in the extended build.</p>
+<p>A busy channel can delay a report at two points. The interface can hold
+a packet that’s already waiting, and the application can postpone
+creating the next one. In the extended build, check how each uses the
+channel busy ratio (CBR).</p>
 <ol class="arabic simple">
 <li><p>Can the interface transmit now? With <code class="docutils literal notranslate"><span class="pre">wlan.dccEnabled</span> <span class="pre">=</span> <span class="pre">true</span></code>,
 <code class="docutils literal notranslate"><span class="pre">ItsG5Dcc</span></code> enforces an off-time between transmissions, a 4 ms

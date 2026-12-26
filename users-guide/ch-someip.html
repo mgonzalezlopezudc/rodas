@@ -676,14 +676,15 @@
 <a class="reference internal image-reference" href="../_images/someip.webp"><img alt="A car faces the marina while its dashboard display shows the bollards and bicycle behind it through the reversing camera." src="../_images/someip.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>Suppose the display in a car needs a parking camera service. It knows
-which service to ask for. How does it learn where to send the request?
-SOME/IP (Scalable service-Oriented Middleware over IP) separates <strong>finding
-a service</strong> from <strong>calling a method</strong> on that service.
-Discovery traffic can continue even when nobody calls a method.</p>
-<p>The RODAS example uses a small echo request so you can follow both
-exchanges in a capture. The camera illustrates a use for discovery.
-The example sends a four-byte value and models no video stream.</p>
+<p>The dashboard display knows which parking camera service it needs. It
+still needs an address and a port. Even after it finds both, the camera
+may never answer the call.</p>
+<p>SOME/IP (Scalable service-Oriented Middleware over IP) separates
+<strong>finding a service</strong> from <strong>calling a method</strong>. You can see discovery
+packets in a capture even when nobody calls a method. To make the two
+exchanges easy to spot, the RODAS example echoes a four-byte value. The
+camera illustrates why a client needs discovery. The simulation carries
+no video.</p>
 <section id="what-does-the-client-need-to-know">
 <span id="ug-sec-someip-theory"></span><h2>What does the client need to know?<a class="headerlink" href="#what-does-the-client-need-to-know" title="Link to this heading">¶</a></h2>
 <p>On a CAN bus, a receiver might know that bits 0–11 of a certain frame
@@ -822,9 +823,9 @@ port 30490 for discovery. The server advertises port 30501 for calls.</p>
 </section>
 <section id="failure-modes-lifecycle-and-statistics">
 <span id="ug-sec-someip-failure-modes"></span><h2>Failure Modes, Lifecycle, and Statistics<a class="headerlink" href="#failure-modes-lifecycle-and-statistics" title="Link to this heading">¶</a></h2>
-<p>An offer proves the client found a matching service. It can still fail
-to complete the call. Compare <code class="docutils literal notranslate"><span class="pre">serviceAvailable</span></code>, <code class="docutils literal notranslate"><span class="pre">rpcRoundTripTime</span></code>
-and <code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code> at the client.</p>
+<p>If the client gets an offer but no reply, check how far the call got.
+Compare <code class="docutils literal notranslate"><span class="pre">serviceAvailable</span></code>, <code class="docutils literal notranslate"><span class="pre">rpcRoundTripTime</span></code> and <code class="docutils literal notranslate"><span class="pre">rpcTimeout</span></code> at
+the client.</p>
 <p>Run these configurations in <code class="docutils literal notranslate"><span class="pre">examples/automotive/someip</span></code> with
 <code class="docutils literal notranslate"><span class="pre">rodas</span> <span class="pre">--release</span> <span class="pre">-u</span> <span class="pre">Cmdenv</span> <span class="pre">-c</span> <span class="pre">Echo</span> <span class="pre">-r</span> <span class="pre">0</span></code>, replacing <code class="docutils literal notranslate"><span class="pre">Echo</span></code> with
 the name of each comparison. Inspect the client over the full run.</p>

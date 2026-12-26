@@ -672,9 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="when-can-a-second-flexray-channel-keep-data-flowing">
 <h1>When can a second FlexRay channel keep data flowing?<a class="headerlink" href="#when-can-a-second-flexray-channel-keep-data-flowing" title="Link to this heading">¶</a></h1>
+<p>Reconnect both wires after a 20 ms outage and ECU 2 accepts data almost
+immediately. Reconnect them after 50 ms and it stays silent for the rest
+of the run. To explain the difference, watch what happens to the
+controller’s clock while the wires are down.</p>
 <p>ECU 0 sends the same numbered 16-byte sample on channels A and B in
-static slot 3 every 5 ms. If one path breaks, can ECU 2 still receive a
-fresh value? If both paths break, does restoring the wires restore service?</p>
+static slot 3 every 5 ms. Follow the sample to ECU 2, first with one
+path broken and then with both.</p>
 <section id="how-the-two-paths-work">
 <h2>How the two paths work<a class="headerlink" href="#how-the-two-paths-work" title="Link to this heading">¶</a></h2>
 <p>Each channel has a separate <code class="docutils literal notranslate"><span class="pre">FlexRayActiveStar</span></code>. On ECU 2’s branches,

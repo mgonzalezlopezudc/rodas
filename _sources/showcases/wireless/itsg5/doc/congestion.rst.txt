@@ -1,9 +1,9 @@
 Decentralized congestion control
 ================================
 
-Did the channel lose the packets, or did the sender discard them
-before transmission? Compare the sender's expiry counter with the
-receiver's delivery count.
+The sender offers 40 packets. The receiver gets 23. Before changing the
+radio settings, look at the sender's queue. The other 17 packets never
+went on air.
 
 Replay the same burst at an ITS-G5 interface with local decentralized
 congestion control (DCC) enabled and disabled. The sender offers 40
@@ -123,9 +123,8 @@ creating fewer messages. These are different offered loads, so use
    Compare the two panels for the same profile and feedback setting.
    Each point is one 25 s run. The line marks the mean of seed sets 0–4.
 
-The two counts agree for every profile 1 run. In profile 2 without
-feedback, the sender transmitted 176 or 177 CAMs and the receiver
-decoded 173 to 177. With feedback, all five runs transmitted 153 and
-the receiver decoded 152 or 153. Fewer missing updates between
-generation and transmission can coexist with a lower update rate at
-the receiver.
+In profile 1 the receiver decoded every transmitted CAM in every run. In
+profile 2 without feedback, the sender transmitted 176 or 177 CAMs and
+the receiver decoded 173 to 177. With feedback, all five runs
+transmitted 153 and the receiver decoded 152 or 153. Check how often the
+receiver gets an update even when the sender clears its queue.

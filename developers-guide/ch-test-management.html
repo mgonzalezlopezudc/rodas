@@ -672,7 +672,8 @@
         <article role="main" id="furo-main-content">
           <section id="how-rodas-verifies-its-models">
 <h1>How RODAS verifies its models<a class="headerlink" href="#how-rodas-verifies-its-models" title="Link to this heading">¶</a></h1>
-<p>A controller on a Controller Area Network (CAN) should acknowledge a valid frame even when its acceptance filter prevents delivery to the application. Watching the application alone leaves a question unanswered. Did the controller filter the frame, or did the frame never arrive?</p>
+<p>A sender puts two valid frames on a Controller Area Network (CAN). The receiver’s application sees only the first. Did the second frame get lost on the bus, or did the receiver filter it out?</p>
+<p>The distinction matters because a controller should acknowledge a valid frame even when its filter blocks delivery to the application. To tell what happened, you need to watch the controller as well as the application.</p>
 <p>A <strong>claim</strong> states one behavior a test is intended to distinguish. To assess a result, find the test in <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/STATUS.md">test status and quality</a>, then look up its path in the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/quality/claims.csv">claim register</a>. Read the observation and its limits alongside the verdict.</p>
 <section id="trace-two-can-frames">
 <h2>Trace two CAN frames<a class="headerlink" href="#trace-two-can-frames" title="Link to this heading">¶</a></h2>
@@ -707,7 +708,7 @@
 </section>
 <section id="choose-where-to-observe-the-behavior">
 <h2>Choose where to observe the behavior<a class="headerlink" href="#choose-where-to-observe-the-behavior" title="Link to this heading">¶</a></h2>
-<p>Start with a failure you want to detect. Choose an observation point where the correct and incorrect behaviors produce different results.</p>
+<p>Pick a mistake the model could make. Where would you see a different result if it made that mistake?</p>
 <ul class="simple">
 <li><p><strong>Unit tests</strong> isolate a calculation or encoding. For example, compare the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/unit/VamCodec_1.test">encoded message for a cyclist</a> with independently supplied bytes. A round trip through two routines that share the same mistake can succeed.</p></li>
 <li><p><strong>Module and protocol tests</strong> observe component outputs and exchanges between participants. Check identities and event order when a later event must belong to a particular request.</p></li>
@@ -779,7 +780,7 @@ make<span class="w"> </span>check-python
 </div>
 </li>
 </ol>
-<p>The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/quality/README.md#before-pushing">pre-push hook</a> checks the outgoing commit. An uncommitted review cannot satisfy it. Automated checks detect stale records and missing files. The independent reviewer judges whether the evidence supports the claim.</p>
+<p>The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/quality/README.md#before-pushing">pre-push hook</a> reads the outgoing commit, so a review that exists only in your working tree won’t count. The hook can find stale records and missing files. The independent reviewer decides whether the evidence supports the claim.</p>
 <section id="read-a-continuous-integration-result">
 <h3>Read a continuous integration result<a class="headerlink" href="#read-a-continuous-integration-result" title="Link to this heading">¶</a></h3>
 <p>Check the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/README.md#continuous-integration">GitHub Actions selection</a> before interpreting a green continuous integration (CI) run. Ordinary pushes to main and pull requests run Python checks, smoke scenarios and focused native fixtures with stock INET. The weekly job and manual runs with the extended option use extended INET and select every native fixture in debug and release. A separate scenario campaign or a live peer exchange needs its own execution record.</p>

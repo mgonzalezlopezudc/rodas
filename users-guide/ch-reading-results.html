@@ -676,15 +676,14 @@
 <a class="reference internal image-reference" href="../_images/reading-results.webp"><img alt="At a roadside lookout, an engineer compares the timing of three signals on a laptop." src="../_images/reading-results.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>In the <a class="reference internal" href="../README.html"><span class="doc">first CAN example</span></a> the diagnostic controller loses
-arbitration 20 times. How much does that delay a message? A count alone
-cannot tell us. We need to find when the message became ready, when it
-won access and when the sender learned it had succeeded.</p>
+<p>In the <a class="reference internal" href="../README.html"><span class="doc">first CAN example</span></a> the diagnostic controller
+loses arbitration 20 times. Its first frame takes 718 µs from release to
+confirmation, yet the controller reports a delay of just 266 µs. Where
+did the other 452 µs go?</p>
 <section id="repeat-one-run">
 <h2>Repeat one run<a class="headerlink" href="#repeat-one-run" title="Link to this heading">¶</a></h2>
-<p>After activating RODAS, start at the repository root. The following
-commands keep the output in a fresh directory so a previous run cannot
-contribute samples to the comparison.</p>
+<p>Activate RODAS and run the example from the repository root. Use a fresh
+directory to keep samples from earlier runs out of the results.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>examples/can
 <span class="nv">out</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
 rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-c<span class="w"> </span>ClassicalCanArbitration<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
@@ -734,11 +733,13 @@ a 266 µs interval at 1.718 ms.</p>
 The 6 µs gaps are the three bit times between frames at 500 kbit/s.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>Look at <code class="docutils literal notranslate"><span class="pre">diagEcu.can[0].queue</span></code>. Its first <code class="docutils literal notranslate"><span class="pre">queueingTime</span></code> sample
-is 452 µs at 1.452 ms. With the default queue policy the controller
-leaves the frame in the queue when it loses. It takes the frame out
-when it wins. In this round the total from release to confirmation is
-<strong>452 + 266 = 718 µs</strong>. You can also subtract 1 ms from 1.718 ms.</p>
+<p>The missing 452 µs turn up in <code class="docutils literal notranslate"><span class="pre">diagEcu.can[0].queue</span></code>. It records its
+first <code class="docutils literal notranslate"><span class="pre">queueingTime</span></code> sample at 1.452 ms, when the controller wins
+arbitration. Under the default policy, the frame stays in the queue
+through both losses. Only then does the controller take it out.</p>
+<p>Add the wait to the controller delay to get <strong>452 + 266 = 718 µs</strong>.
+Check the sum against the timestamps. The frame was ready at 1 ms and
+the controller confirmed success at 1.718 ms.</p>
 <p>This sum works because the two intervals meet exactly in this run.
 A different queue policy or a retry after an error can change which
 intervals the controller records. To measure delivery at a receiver,

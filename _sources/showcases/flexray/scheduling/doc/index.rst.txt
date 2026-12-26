@@ -1,11 +1,14 @@
 Static Slots and Independent Dynamic Channels
 =============================================
 
-A static slot has a fixed transmission time within the cycle. In the
-dynamic part, ``FlexRayController`` spends one short interval (a **minislot**)
-on an empty slot. A transmission keeps that channel busy for longer.
-This showcase changes a single transmit buffer and follows the effect on
-both channels through delivery to the application.
+ECU 1 sends two copies of the same frame in slot 87. Fill slot 86 on
+channel A and the next copy on A arrives about 27 µs later. The copy on
+B arrives at exactly the same time as before.
+
+A static slot has a fixed place in the cycle. In the dynamic segment,
+``FlexRayController`` spends just one short interval (a **minislot**) on
+an empty slot. A transmission takes longer, and only the channel
+carrying it has to wait.
 
 Setup
 -----

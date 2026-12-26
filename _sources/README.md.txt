@@ -1,6 +1,8 @@
 # RODAS – Automotive Network Simulator
 
-A car ahead brakes. How long does it take for a following vehicle to receive the warning, deliver a command over its in-vehicle network and start braking? RODAS lets you trace that sequence across the wireless link, the vehicle electronics and a SUMO traffic simulation.
+In your first RODAS run, the diagnostic controller loses access to the bus 20 times. It still sends every frame. The first one spends more time waiting for the bus than it does on the wire.
+
+You can follow the same kind of delay through a whole car. When the vehicle ahead brakes, trace the warning across the wireless link, follow the command through the vehicle electronics and check when the following car slows down in SUMO.
 
 *Rodas* is Galician for *wheels*. RODAS builds as a separate OMNeT++ library against the [INET Framework](https://github.com/inet-framework/inet). The [compatibility notes](COMPATIBILITY.md) describe the differences from the original automotive branch, including limits on ITS-G5.
 
@@ -18,11 +20,15 @@ A car ahead brakes. How long does it take for a following vehicle to receive the
 
 ## Build on Linux
 
-Use OMNeT++ 6.5.0. Choose stock INET 4.8.0 for the first example. Choose the [extended framework](#extended-framework) for the full vehicular radio model (ITS-G5), including both radio profiles and congestion control. Install Eclipse SUMO with its executable, C++ headers and both libraries (`libtracicpp` and `libsumocpp`). The RODAS build links both backends. Use a single compiler and build mode throughout.
+For the first CAN run, use OMNeT++ 6.5.0 and stock INET 4.8.0. For the full vehicular radio model (ITS-G5), including both radio profiles and congestion control, use the [extended framework](#extended-framework).
+
+Install Eclipse SUMO even for the CAN example. The RODAS build links both backends, so you need the executable, C++ headers and both libraries (`libtracicpp` and `libsumocpp`). Use the same compiler and build mode throughout.
 
 If you already built both frameworks, run `source setenv` from the RODAS root in Bash and then `make -j4 MODE=release`. You can reuse the same framework builds across RODAS and ARDORA checkouts.
 
-RODAS uses the selected `OMNETPP_ROOT` and `INET_ROOT` or the already loaded environments. With neither selected, it looks for `~/omnetpp-6.5.0` and the first INET library under `~/workspace/inet-4.8.0-osg`, `~/workspace/inet-4.8.0` or `../inet`, in that order. To choose another installation, export its root before sourcing `setenv`. For example, use `export INET_ROOT="$HOME/workspace/inet-rodas"` for a prepared extended build. The script checks versions and available Git revisions. The extended build also needs the staged tree left by the preparation script.
+RODAS uses the selected `OMNETPP_ROOT` and `INET_ROOT` or the environments you already loaded. With neither selected, it looks for `~/omnetpp-6.5.0` and the first INET library under `~/workspace/inet-4.8.0-osg`, `~/workspace/inet-4.8.0` or `../inet`, in that order.
+
+To choose another installation, export its root before sourcing `setenv`. For example, use `export INET_ROOT="$HOME/workspace/inet-rodas"` for a prepared extended build. The script checks versions and available Git revisions. The extended build also needs the staged tree left by the preparation script.
 
 For a first build with OMNeT++ installed, start in the directory that will contain the two repositories.
 
@@ -55,7 +61,7 @@ source setenv
 make -j4 MODE=release
 ```
 
-The current extended build includes [wireless corrections](https://github.com/mgonzalezlopezudc/rodas/tree/main/_scripts/inet-wireless.patch) for OFDM response timing, NGV padding and CRC error reporting. If you have an earlier prepared tree, use a fresh destination in the commands above and rebuild both INET and RODAS. The generated PHY header has changed.
+If you prepared INET with an earlier script, choose a fresh destination and rebuild both INET and RODAS. The generated PHY header has changed. The current [wireless corrections](https://github.com/mgonzalezlopezudc/rodas/tree/main/_scripts/inet-wireless.patch) cover OFDM response timing, NGV padding and CRC error reporting.
 
 The script takes an optional second argument pointing to a local repository containing the original automotive branch. It leaves the framework changes staged on a detached base and enables `VisualizationOsg`. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects `libRODAS` for stock INET and `libRODAS_ext` for the extended framework. Check the path with `rodas --release --print-library`. See [compatibility](COMPATIBILITY.md) for the revisions and behavior.
 
@@ -83,7 +89,7 @@ opp_scavetool query -l -T s \
 | `bodyEcu` | 10 | 20 |
 | `diagEcu` | 20 | 20 |
 
-The diagnostic controller waits twice in every round. All three eventually send ten frames each. Each application receives the other two controllers’ frames. To watch a round, replace `-u Cmdenv` with `-u Qtenv` in the simulation command.
+Read the diagnostic row across. The controller waits twice in every round and still sends ten frames, just like its peers. Each application receives ten frames from each of the other two controllers. To watch a round, replace `-u Cmdenv` with `-u Qtenv` in the simulation command.
 
 The [other four configurations](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/can/) use the same network to carry larger frames, inject errors and split a diagnostic message into several frames.
 

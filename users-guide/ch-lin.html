@@ -676,11 +676,12 @@
 <a class="reference internal image-reference" href="../_images/lin.webp"><img alt="A passenger presses the window switch. A cutaway of the door shows the signal wire linking the switch to the window motor controller." src="../_images/lin.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>When you press a window switch, how long until the door controller
-can report it? On a Local Interconnect Network (LIN), one controller
-(the <strong>master</strong>) sends a sequence of questions called <strong>headers</strong>.
-Each device knows which questions to answer. A change just after a
-poll usually waits until the next one.</p>
+<p>Press the window switch just before the door controller’s turn to speak
+and it can report the change almost at once. Press it just after that
+turn and the same report usually waits a whole round.</p>
+<p>On a Local Interconnect Network (LIN), one controller (the <strong>master</strong>)
+sets the pace by sending a series of <strong>headers</strong>. Each header asks for a
+particular response. Each device knows which requests to answer.</p>
 <p>The example uses a single signal wire at 19.2 kbit/s. A group of nodes
 on that wire is a <strong>cluster</strong>. RODAS models the schedule, frame timing
 and responses. The electrical details below explain the frame design.</p>
@@ -921,11 +922,12 @@ of a frame. Use <code class="docutils literal notranslate"><span class="pre">pyt
 physical units. It fills unused bits with ones. See
 <a class="reference internal" href="ch-automotive-platform.html"><span class="doc">Gateways, ECU scheduling and brake commands</span></a> for an example in which processing LIN
 traffic competes with other work at the gateway.</p>
-<p>Key statistics on <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> include <code class="docutils literal notranslate"><span class="pre">linHeader</span></code>, <code class="docutils literal notranslate"><span class="pre">linFrame</span></code>,
-<code class="docutils literal notranslate"><span class="pre">linMissingResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">linInvalidResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">linCollision</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">linSleeping</span></code>. Each <code class="docutils literal notranslate"><span class="pre">LinNode</span></code> records <code class="docutils literal notranslate"><span class="pre">linFrameReceived</span></code>. In Qtenv,
-enabling <code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code> with <code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;LIN&quot;</span></code> displays
-live header/response status and highlights the active header source.</p>
+<p>Compare <code class="docutils literal notranslate"><span class="pre">linHeader</span></code> and <code class="docutils literal notranslate"><span class="pre">linFrame</span></code> on <code class="docutils literal notranslate"><span class="pre">LinBus</span></code> with
+<code class="docutils literal notranslate"><span class="pre">linFrameReceived</span></code> on each <code class="docutils literal notranslate"><span class="pre">LinNode</span></code>. If the counts differ, check
+<code class="docutils literal notranslate"><span class="pre">linMissingResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">linInvalidResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">linCollision</span></code> and
+<code class="docutils literal notranslate"><span class="pre">linSleeping</span></code>. In Qtenv, enable <code class="docutils literal notranslate"><span class="pre">AutomotiveBusCanvasVisualizer</span></code>
+with <code class="docutils literal notranslate"><span class="pre">busType</span> <span class="pre">=</span> <span class="pre">&quot;LIN&quot;</span></code> to see the header and response status and which
+node sent the header.</p>
 </section>
 <section id="compare-valid-silence-with-a-fault">
 <span id="ug-sec-lin-next"></span><h2>Compare valid silence with a fault<a class="headerlink" href="#compare-valid-silence-with-a-fault" title="Link to this heading">¶</a></h2>

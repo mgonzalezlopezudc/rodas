@@ -672,10 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="how-a-can-controller-isolates-a-faulty-transmitter">
 <h1>How a CAN controller isolates a faulty transmitter<a class="headerlink" href="#how-a-can-controller-isolates-a-faulty-transmitter" title="Link to this heading">¶</a></h1>
-<p>Can the healthy controller still send while its neighbor repeatedly
-fails? Follow <code class="docutils literal notranslate"><span class="pre">faultyEcu</span></code> through two runs. Its physical layer (<code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>)
-injects errors on selected attempts. Its controller (<code class="docutils literal notranslate"><span class="pre">CanMac</span></code>) counts
-transmit errors (TEC) and each receiver counts receive errors (REC).</p>
+<p>The faulty controller fails to send 32 times in a row. The observer
+still gets all 15 frames from the healthy controller. To find out how
+the two share the bus during the fault, follow <code class="docutils literal notranslate"><span class="pre">faultyEcu</span></code> through two
+runs.</p>
+<p>Its physical layer (<code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>) injects errors on selected attempts. Its
+controller (<code class="docutils literal notranslate"><span class="pre">CanMac</span></code>) counts transmit errors (TEC) and each receiver
+counts receive errors (REC).</p>
 <p>The first 16 injected errors move the sender from <strong>error active</strong> to
 <strong>error passive</strong>. It can still send, but its error flag no longer drives
 the bus dominant. Another 16 errors take it <strong>bus-off</strong>, where it stops

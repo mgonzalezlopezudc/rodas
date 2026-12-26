@@ -676,11 +676,12 @@
 <a class="reference internal image-reference" href="../_images/dev-slot-boundary.svg"><img alt="At slot start the controller selects sample 41. The host writes 42 before transmission starts, but the outgoing frame still carries 41." src="../_images/dev-slot-boundary.svg" style="width: 100%;" />
 </a>
 </figure>
-<p>Why can a host write a value before the first bit goes out and still
-miss the slot? The controller takes the value from its buffer <strong>at the
-start of the static slot</strong>. Transmission begins later, at the action
-point. Follow those events separately when debugging a delay.
-<a class="reference internal" href="../users-guide/ch-flexray.html"><span class="doc">FlexRay</span></a> introduces the schedule and cluster setup.</p>
+<p>The host writes sample 42 before the first bit goes out. Why does the frame
+still carry sample 41?</p>
+<p>The controller selects the value <strong>at the start of the static slot</strong>.
+Transmission begins later, at the action point. Check the write time
+against the slot boundary. See <a class="reference internal" href="../users-guide/ch-flexray.html"><span class="doc">FlexRay</span></a> for the
+schedule and cluster setup.</p>
 <section id="three-timing-decisions">
 <span id="dg-sec-flexray-design-rationale"></span><h2>Three timing decisions<a class="headerlink" href="#three-timing-decisions" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -716,8 +717,8 @@ channels A and B. A star can isolate a branch of one channel.</span><a class="he
 <li><p><code class="docutils literal notranslate"><span class="pre">FlexRayClusterConfiguration</span></code> validates the cluster XML and
 supplies per-node parameters and transmit slot descriptions.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">FlexRayController</span></code> owns the buffers, timers and per-channel
-state. Start with <code class="docutils literal notranslate"><span class="pre">FlexRayController.cc`</span> <span class="pre">for</span> <span class="pre">lifecycle</span> <span class="pre">and</span> <span class="pre">static</span>
-<span class="pre">slots.</span> <span class="pre">The</span> <span class="pre">files</span> <span class="pre">ending</span> <span class="pre">in</span> <span class="pre">``Dynamic.cc</span></code>, <code class="docutils literal notranslate"><span class="pre">Wakeup.cc</span></code>,
+state. Start with <code class="docutils literal notranslate"><span class="pre">FlexRayController.cc</span></code> for lifecycle and static
+slots. The files ending in <code class="docutils literal notranslate"><span class="pre">Dynamic.cc</span></code>, <code class="docutils literal notranslate"><span class="pre">Wakeup.cc</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Startup.cc</span></code> and <code class="docutils literal notranslate"><span class="pre">Sync.cc</span></code> handle the corresponding phases.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">FlexRayClockCorrection</span></code> pairs timing samples from even and odd
 cycles. Its fault-tolerant midpoint calculation limits the influence
@@ -763,12 +764,13 @@ Two channel arrivals can carry the same application update.</p></li>
 <span id="dg-sec-flexray-timing"></span><h2>Clock Synchronization and Event Priority Ordering<a class="headerlink" href="#clock-synchronization-and-event-priority-ordering" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">FlexRayController::handleStartOperation()</span></code> requires an
 <code class="docutils literal notranslate"><span class="pre">OscillatorBasedClock</span></code> with <code class="docutils literal notranslate"><span class="pre">useFutureEventSet</span> <span class="pre">=</span> <span class="pre">true</span></code> and a
-<code class="docutils literal notranslate"><span class="pre">ConstantDriftOscillator</span></code> configured with a <code class="docutils literal notranslate"><span class="pre">25ns</span></code> nominal microtick.
-<code class="docutils literal notranslate"><span class="pre">FlexRayPhy</span></code> derives bit durations directly from the local oscillator
-(4 microticks/bit = 100 ns nominal), while <code class="docutils literal notranslate"><span class="pre">FlexRayController</span></code> schedules
-slot boundaries through <code class="docutils literal notranslate"><span class="pre">timeAtMacrotick()</span></code>, applying the active rate
-correction across the cycle and the odd-cycle offset correction linearly from
-<code class="docutils literal notranslate"><span class="pre">pOffsetCorrectionStart</span></code> to cycle end.</p>
+<code class="docutils literal notranslate"><span class="pre">ConstantDriftOscillator</span></code> with a <code class="docutils literal notranslate"><span class="pre">25ns</span></code> nominal microtick.</p>
+<p>The PHY and the controller use that clock differently. <code class="docutils literal notranslate"><span class="pre">FlexRayPhy</span></code>
+counts four local microticks per bit, nominally 100 ns.
+<code class="docutils literal notranslate"><span class="pre">FlexRayController</span></code> schedules slot boundaries through
+<code class="docutils literal notranslate"><span class="pre">timeAtMacrotick()</span></code>. It spreads the active rate correction across
+the cycle. In odd cycles it also applies the offset correction linearly
+from <code class="docutils literal notranslate"><span class="pre">pOffsetCorrectionStart</span></code> to the end of the cycle.</p>
 <p>At the same timestamp OMNeT++ processes smaller priority numbers
 first. A PHY indication at priority −5 therefore precedes a static
 boundary at +10. This ordering only resolves ties.</p>
@@ -871,11 +873,10 @@ one, offset zero). Set both fields for a multiplexed buffer. Use an
 even number of bytes and exactly <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">payloadWords</span></code> for a dynamic
 slot. To invalidate a buffer, send an empty packet with
 <code class="docutils literal notranslate"><span class="pre">invalidate</span> <span class="pre">=</span> <span class="pre">true</span></code>.</p>
-<p>When changing controller behavior, trace the command through
-<code class="docutils literal notranslate"><span class="pre">handleHostCommand()</span></code> and data through <code class="docutils literal notranslate"><span class="pre">assembleFrame()</span></code>,
-<code class="docutils literal notranslate"><span class="pre">receiveFrame()</span></code> and <code class="docutils literal notranslate"><span class="pre">deliverFrame()</span></code>. These internal methods
-describe where the work happens. The host interface above is the
-extension point for a new application.</p>
+<p>For a new application, use the host interface above. If you change the
+controller itself, trace commands through <code class="docutils literal notranslate"><span class="pre">handleHostCommand()</span></code> and
+data through <code class="docutils literal notranslate"><span class="pre">assembleFrame()</span></code>, <code class="docutils literal notranslate"><span class="pre">receiveFrame()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">deliverFrame()</span></code>.</p>
 </section>
 </section>
 

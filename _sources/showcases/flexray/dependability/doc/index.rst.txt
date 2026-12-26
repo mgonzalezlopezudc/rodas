@@ -1,9 +1,14 @@
 When can a second FlexRay channel keep data flowing?
 ====================================================
 
+Reconnect both wires after a 20 ms outage and ECU 2 accepts data almost
+immediately. Reconnect them after 50 ms and it stays silent for the rest
+of the run. To explain the difference, watch what happens to the
+controller's clock while the wires are down.
+
 ECU 0 sends the same numbered 16-byte sample on channels A and B in
-static slot 3 every 5 ms. If one path breaks, can ECU 2 still receive a
-fresh value? If both paths break, does restoring the wires restore service?
+static slot 3 every 5 ms. Follow the sample to ECU 2, first with one
+path broken and then with both.
 
 How the two paths work
 ----------------------

@@ -672,10 +672,12 @@
         <article role="main" id="furo-main-content">
           <section id="waking-a-flexray-cluster">
 <h1>Waking a FlexRay Cluster<a class="headerlink" href="#waking-a-flexray-cluster" title="Link to this heading">¶</a></h1>
-<p>How long does it take a wakeup pattern to reach sleeping bus drivers, and
-how does the choice of channel affect who wakes? This showcase keeps all
-controllers out of startup for the entire 24 ms run, so the wakeup events
-can be read independently of the communication schedule.</p>
+<p>ECU 0 finishes sending its wakeup pattern at exactly the same time in
+two runs. Yet its neighbors wake about 120 µs later in one of them. The
+difference is a sleeping star between the sender and its peers.</p>
+<p>Keep all controllers out of startup for the full 24 ms run. That lets
+you time the wakeup on each channel before anyone starts the
+communication schedule.</p>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
 <p>A bus driver is the circuit that sends and receives signals on a channel.

@@ -672,10 +672,10 @@
         <article role="main" id="furo-main-content">
           <section id="access-profiles-on-a-shared-channel">
 <h1>Access profiles on a shared channel<a class="headerlink" href="#access-profiles-on-a-shared-channel" title="Link to this heading">¶</a></h1>
-<p>Start with <code class="docutils literal notranslate"><span class="pre">Mixed</span></code> and <code class="docutils literal notranslate"><span class="pre">MixedNgv</span></code>. The last receiver uses an older
-radio in both cases. Change only the format the other stations use for
-GeoNetworking packets and check whether that receiver can still decode
-position reports (CAMs) and road warnings (DENMs).</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">Mixed</span></code> the last receiver gets three position reports (CAMs) and
+one road warning (DENM). In <code class="docutils literal notranslate"><span class="pre">MixedNgv</span></code> it gets neither. The receiver
+still uses the same older radio on the same channel. Only the format the
+other stations use for GeoNetworking packets has changed.</p>
 <p>Profile 1 uses legacy 10 MHz OFDM. Profile 2 also supports next-generation
 vehicular (NGV) frames. On a profile 2 station, <code class="docutils literal notranslate"><span class="pre">ItsG5Llc</span></code> chooses how
 to identify the enclosed protocol and <code class="docutils literal notranslate"><span class="pre">ItsG5RateSelection</span></code> selects the

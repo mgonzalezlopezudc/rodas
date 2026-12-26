@@ -676,18 +676,20 @@
 <a class="reference internal image-reference" href="../_images/dev-frame-path.svg"><img alt="The sender queues frame 0x080. It wins arbitration against 0x100 and passes the receiver’s filter." src="../_images/dev-frame-path.svg" style="width: 100%;" />
 </a>
 </figure>
-<p>Start with a packet on the sending node and decide what to measure.
-An application submission, an arbitration win and a frame accepted by
-the destination are three distinct events. This chapter identifies the
-code and signals for each. See <a class="reference internal" href="../users-guide/ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a> for CAN frame
-formats and the ISO-TP transport protocol.</p>
+<p>The sender wins arbitration. The receiving controller reports a frame.
+The receiving application sees nothing. Before you look for a fault on
+the bus, check where the receiver counted the frame. Its first signal
+fires before the acceptance filter runs.</p>
+<p>Trace one application submission through arbitration to the receiving
+application. For CAN frame formats and the ISO-TP transport protocol,
+see <a class="reference internal" href="../users-guide/ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a>.</p>
 <section id="how-rodas-accounts-for-bits-without-scheduling-every-bit">
 <span id="dg-sec-can-design-rationale"></span><h2>How RODAS accounts for bits without scheduling every bit<a class="headerlink" href="#how-rodas-accounts-for-bits-without-scheduling-every-bit" title="Link to this heading">¶</a></h2>
-<p>A frame occupies the bus until its bits have gone out, including the
-extra bits inserted to break up long runs of equal values. <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>
-calls <code class="docutils literal notranslate"><span class="pre">CanBitTiming::computeFrameDuration()</span></code> for a transmission bid.
-In exact mode, payloads of equal length can therefore take different
-times. For CAN FD and CAN XL, check the nominal and data rates separately.</p>
+<p>Two eight-byte frames can occupy the bus for different lengths of time.
+A long run of equal bits forces the sender to insert extra bits. In
+exact mode, <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code> accounts for them when it calls
+<code class="docutils literal notranslate"><span class="pre">CanBitTiming::computeFrameDuration()</span></code> for a bid. For CAN FD and
+CAN XL, check the nominal and data rates separately.</p>
 <p><code class="docutils literal notranslate"><span class="pre">CanBus</span></code> collects competing bids during the arbitration window.
 It compares arbitration bits most significant first. At the first
 difference a dominant zero wins over a recessive one. The bus schedules

@@ -672,13 +672,14 @@
         <article role="main" id="furo-main-content">
           <section id="flexray-timing-and-fault-recovery">
 <h1>FlexRay timing and fault recovery<a class="headerlink" href="#flexray-timing-and-fault-recovery" title="Link to this heading">¶</a></h1>
-<p>Imagine three electronic control units (ECUs) sharing a timetable. Each
-uses its own oscillator. They first need to wake up, agree on the start of
-a cycle and keep their clocks aligned. Then a sender can use its assigned
-<strong>slot</strong>, a recurring opportunity to transmit.</p>
-<p>The first three studies explain how this group of nodes (the <strong>cluster</strong>)
-gets a common time base. The last three show what happens when another
-sender uses an earlier slot, a link fails or a sample arrives too late.</p>
+<p>Three electronic control units (ECUs) share a timetable. All three are
+awake. None can send scheduled data yet. Each runs on its own
+oscillator, so they first need to agree on when a cycle starts.</p>
+<p>Follow the <strong>cluster</strong>, the group of ECUs, through wakeup, startup and
+clock synchronization. Once the clocks agree, each sender can use its
+assigned <strong>slot</strong>, a recurring opportunity to transmit. The last three
+studies show how delivery changes when a sender fills an earlier slot, a
+link fails or a sample arrives too late.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="wakeup/doc/index.html">Waking a FlexRay Cluster</a></li>

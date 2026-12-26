@@ -676,15 +676,15 @@
 <a class="reference internal image-reference" href="../_images/automotive-platform.webp"><img alt="A gateway above the front wheel routes a brake command along two paths. The highlighted gold path leads to the brake actuator." src="../_images/automotive-platform.webp" style="width: 100%;" />
 </a>
 </figure>
-<p>A following car receives a wireless brake warning. When does its brake
-actuator get the command? Start with <code class="docutils literal notranslate"><span class="pre">Domain</span></code> in
-<code class="docutils literal notranslate"><span class="pre">examples/automotive/platform</span></code>. Follow the numbered command through
-the Controller Area Network (CAN), a processor and a gateway. The
-gateway sends one copy over Ethernet to a monitor and writes another
-to a scheduled FlexRay slot. The FlexRay copy drives the actuator.</p>
-<p>Compare the two arrival times before looking at speed. An early Ethernet
-arrival confirms that the gateway processed the command. The actuator
-may still be waiting for its slot.</p>
+<p>Pause the simulation at 813 ms. The Ethernet monitor has a copy of the
+brake command. In one run the actuator has it too. In another, a cut
+wire has left it waiting. Both runs look the same from the monitor.</p>
+<p>Start with <code class="docutils literal notranslate"><span class="pre">Domain</span></code> in <code class="docutils literal notranslate"><span class="pre">examples/automotive/platform</span></code>. The following
+car receives a wireless warning. Trace its numbered command through the
+Controller Area Network (CAN), a processor and a gateway. The gateway
+sends a copy over Ethernet to the monitor and writes another to a
+scheduled FlexRay slot. <strong>Only the FlexRay copy drives the actuator.</strong>
+Even on a healthy link, that copy may have to wait for its slot.</p>
 <section id="what-happens-at-the-gateway">
 <span id="ug-sec-platform-gateway"></span><h2>What happens at the gateway?<a class="headerlink" href="#what-happens-at-the-gateway" title="Link to this heading">¶</a></h2>
 <p>A gateway receives a frame on one network and passes its data to another.
@@ -857,9 +857,9 @@ an intermediate update was overwritten. It cannot reconstruct the
 history of the missing updates.</p>
 <section id="when-do-a-few-milliseconds-matter">
 <h3>When do a few milliseconds matter?<a class="headerlink" href="#when-do-a-few-milliseconds-matter" title="Link to this heading">¶</a></h3>
-<p>In the recorded platform comparison the traffic simulation uses 100 ms
-steps. The two actuator columns show <strong>elapsed</strong> times from the warning. The last column gives <strong>simulation times</strong> for the first
-observed speed decrease.</p>
+<p>The traffic simulator updates the cars every 100 ms in these runs. Read
+the two actuator columns as <strong>elapsed time</strong> since the warning. The last
+column gives the <strong>simulation time</strong> when the car first slowed down.</p>
 <div class="table-wrapper docutils container" id="id3">
 <table class="docutils align-default" id="id3">
 <caption><span class="caption-text">Two warning times on the same road</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
@@ -889,10 +889,11 @@ observed speed decrease.</p>
 </tbody>
 </table>
 </div>
-<p>The RODAS manager samples motion from the traffic simulator (SUMO)
-before it submits the queued speed requests at each step. A request submitted at 900 ms can
-first affect the sample at 1,000 ms. All three layouts make that
-submission for the 810 ms warning.</p>
+<p>At each step the RODAS manager reads the cars’ motion from the traffic
+simulator (SUMO) before submitting queued speed requests. All three
+layouts get the 810 ms warning to the actuator in time for submission at
+900 ms. By then the manager has already read the speed at 900 ms. The
+first sample that can change is the one at 1,000 ms.</p>
 <p>Now run <code class="docutils literal notranslate"><span class="pre">DistributedLate</span></code>, <code class="docutils literal notranslate"><span class="pre">ZonalLate</span></code> and <code class="docutils literal notranslate"><span class="pre">DomainLate</span></code>. Follow
 the 898 ms warning across the 900 ms boundary. Times below are absolute.</p>
 <figure class="align-center" id="id4">

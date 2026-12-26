@@ -672,13 +672,15 @@
         <article role="main" id="furo-main-content">
           <section id="how-a-motorway-warning-changes-vehicle-speed">
 <h1>How a motorway warning changes vehicle speed<a class="headerlink" href="#how-a-motorway-warning-changes-vehicle-speed" title="Link to this heading">¶</a></h1>
-<p>A roadside unit (RSU) sends a warning from a gantry. Its intended
-audience is <strong>upstream</strong>, partly beyond direct radio reach. Can vehicles
-carry the warning back past the bridge? When they do, how many slow down?</p>
-<p>Start with <code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> and <code class="docutils literal notranslate"><span class="pre">HighwayNoHazardResponse</span></code>. In both
-runs six vehicles accept the warning. Only the first run lets those
-vehicles request a lower speed. Compare the warning counter, the speed
-request and the subsequent speed trace, in that order.</p>
+<p>The gantry sends a warning to traffic <strong>upstream</strong>. A car passing right
+under it can hear the message and drive on. A car beyond the bridge can
+be out of direct radio range and still slow down. The warning names a
+stretch of road, and vehicles can relay it back toward that stretch.</p>
+<p>Compare <code class="docutils literal notranslate"><span class="pre">HighwayProfile1</span></code> with <code class="docutils literal notranslate"><span class="pre">HighwayNoHazardResponse</span></code>. Six
+vehicles accept the warning in each run. Only the first lets them
+request a lower speed. Start with the roadside unit (RSU), then match
+each vehicle’s warning counter to its speed request and subsequent speed
+trace.</p>
 <figure class="align-default" id="id1">
 <img alt="Traffic positions influence radio reception and forwarding. Accepted warnings can change the next speed request and later vehicle positions." src="../../../../../_images/response.svg" />
 <figcaption>
@@ -863,10 +865,10 @@ can contribute a reception at several vehicles.</p>
 </section>
 <section id="compare-the-radio-profiles-and-sumo-backends">
 <h2><a class="toc-backref" href="#id20" role="doc-backlink">Compare the radio profiles and SUMO backends</a><a class="headerlink" href="#compare-the-radio-profiles-and-sumo-backends" title="Link to this heading">¶</a></h2>
-<p>The table gives totals over 16 s for run 0, OMNeT++ seed set 0 and SUMO
-seed 42. Each row counts CAMs generated and transmitted, all CAM
-receptions, the subset at roadside units, accepted warnings, speed
-requests and received map and phase messages.</p>
+<p>Use the roadside counts to check compatibility. They already contribute to the
+total CAM receptions. Compare the number of warnings the cars accepted with
+the number of speed requests they made. All counts cover 16 s of run 0 with
+OMNeT++ seed set 0 and SUMO seed 42.</p>
 <figure class="align-center" id="id11">
 <img alt="Roadside reception falls to zero for native NGV car transmissions in the mixed network. Disabling obstacle loss increases the number of decoded reports at nine cars." src="../../../../../_images/profiles-and-obstacles.png" />
 <figcaption>

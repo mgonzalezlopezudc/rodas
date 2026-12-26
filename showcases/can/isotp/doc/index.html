@@ -672,9 +672,13 @@
         <article role="main" id="furo-main-content">
           <section id="sending-a-256-byte-diagnostic-message-over-can">
 <h1>Sending a 256-byte diagnostic message over CAN<a class="headerlink" href="#sending-a-256-byte-diagnostic-message-over-can" title="Link to this heading">¶</a></h1>
-<p>An engine controller needs a 256-byte message. A Classical CAN frame
-holds at most eight bytes. The ISO transport protocol (ISO-TP, ISO 15765-2)
-splits the message at the tester and reassembles it at the engine.</p>
+<p>The engine application receives one 256-byte diagnostic message in each
+run. Open the two captures and you’ll find 46 frames in one and just six
+in the other.</p>
+<p>A Classical CAN frame holds at most eight bytes. The ISO transport
+protocol (ISO-TP, ISO 15765-2) splits the message at the tester and
+reassembles it at the engine. Some of the frames on the wire carry
+permission to send more data.</p>
 <p>Start with the CAN FD run. The First Frame announces the message length.
 The receiver answers with a Flow Control frame authorizing up to four
 Consecutive Frames per block (<code class="docutils literal notranslate"><span class="pre">BS</span> <span class="pre">=</span> <span class="pre">4</span></code>) and requesting a minimum separation

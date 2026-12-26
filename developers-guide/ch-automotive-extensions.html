@@ -676,13 +676,14 @@
 <a class="reference internal image-reference" href="../_images/dev-command-trace.svg"><img alt="The processor finishes its job and the gateway forwards the command. The trace shows a wait before the bus slot opens." src="../_images/dev-command-trace.svg" style="width: 100%;" />
 </a>
 </figure>
-<p>When a brake command arrives late, first find where it waited. The
-electronic control unit (ECU) schedules CPU work, the gateway translates
-between buses and the destination bus determines when the command can
-travel. Each records a different part of the delay.</p>
-<p>Use <a class="reference internal" href="../users-guide/ch-automotive-platform.html"><span class="doc">Gateways, ECU scheduling and brake commands</span></a> to build the network and
-<a class="reference internal" href="../users-guide/ch-cooperative-driving.html"><span class="doc">Cooperative Driving Applications and Connected Vehicle Studies</span></a> for the radio and traffic
-response. This chapter follows the interfaces between modules.</p>
+<p>The electronic control unit (ECU) finishes on time, yet the brake command
+arrives late. If the FlexRay controller has already chosen the payload for its
+slot when the gateway writes the command, the new value may wait nearly a full
+cycle.</p>
+<p>Compare the ECU’s completion time with the gateway’s output and the
+actuator’s arrival time. For the network setup, see
+<a class="reference internal" href="../users-guide/ch-automotive-platform.html"><span class="doc">Gateways, ECU scheduling and brake commands</span></a>. For the radio and traffic
+response, see <a class="reference internal" href="../users-guide/ch-cooperative-driving.html"><span class="doc">Cooperative Driving Applications and Connected Vehicle Studies</span></a>.</p>
 <section id="follow-a-lin-schedule-slot">
 <span id="dg-sec-autoext-lin"></span><h2>Follow a LIN schedule slot<a class="headerlink" href="#follow-a-lin-schedule-slot" title="Link to this heading">¶</a></h2>
 <p>The Local Interconnect Network (LIN) has one master. In
@@ -733,7 +734,9 @@ See <a class="reference internal" href="../users-guide/ch-someip.html"><span cla
 </section>
 <section id="trace-a-command-through-the-ecu-and-gateway">
 <span id="dg-sec-autoext-gateway-ecu"></span><h2>Trace a command through the ECU and gateway<a class="headerlink" href="#trace-a-command-through-the-ecu-and-gateway" title="Link to this heading">¶</a></h2>
-<p>The following classes live in <code class="docutils literal notranslate"><span class="pre">src/rodas/applications/automotive/</span></code>.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">src/rodas/applications/automotive/</span></code>, start with the command’s
+serial number. Use it to match the job the ECU ran to the value the
+gateway wrote.</p>
 <ul class="simple">
 <li><p>In <code class="docutils literal notranslate"><span class="pre">vehicle/BrakeCommand.h</span></code>, an eight-byte snapshot carries a serial
 number, generation time in milliseconds, validity in milliseconds and
