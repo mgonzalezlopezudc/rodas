@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" role="img" aria-labelledby="title description">
+  <title id="title">The first intersection</title>
+  <desc id="description">Two requests share the same request ID. The controller replies separately for each requester. The eastbound vehicle receives a grant after yellow begins.</desc>
+  <style>text { font: 18px "DejaVu Sans",sans-serif; fill:#14334b; text-anchor:middle } .head { fill:#fff; font-weight:700 } .time { font-size:16px; font-weight:700 }</style>
+  <rect width="940" height="430" rx="14" fill="#f3f7fa"/>
+  <path d="M146,60 V414" stroke="#94aebd" stroke-dasharray="4 5"/>
+  <rect x="20" y="14" width="252" height="46" rx="8" fill="#14334b"/>
+  <text x="146" y="43" class="head">Eastbound · 501</text>
+  <path d="M470,60 V414" stroke="#94aebd" stroke-dasharray="4 5"/>
+  <rect x="344" y="14" width="252" height="46" rx="8" fill="#14334b"/>
+  <text x="470" y="43" class="head">Intersection · 42</text>
+  <path d="M794,60 V414" stroke="#94aebd" stroke-dasharray="4 5"/>
+  <rect x="668" y="14" width="252" height="46" rx="8" fill="#14334b"/>
+  <text x="794" y="43" class="head">Side road · 502</text>
+  <text x="308" y="103">Request ID 7</text>
+  <path d="M146,116 H454" stroke="#255c93" stroke-width="3"/>
+  <circle cx="146" cy="116" r="5" fill="#255c93"/>
+  <path d="M464,116 l-14,-8 v16 z" fill="#255c93"/>
+  <rect x="663" y="87" width="262" height="36" rx="18" fill="#fff" stroke="#255c93"/>
+  <text class="time" x="794" y="111" style="fill:#255c93">0.401 s  ·  submitted</text>
+  <text x="632" y="171">Request ID 7</text>
+  <path d="M794,184 H486" stroke="#255c93" stroke-width="3"/>
+  <circle cx="794" cy="184" r="5" fill="#255c93"/>
+  <path d="M476,184 l14,-8 v16 z" fill="#255c93"/>
+  <rect x="15" y="155" width="262" height="36" rx="18" fill="#fff" stroke="#255c93"/>
+  <text class="time" x="146" y="179" style="fill:#255c93">0.402 s  ·  submitted</text>
+  <text x="308" y="239">Processing</text>
+  <path d="M470,252 H162" stroke="#255c93" stroke-width="3"/>
+  <circle cx="470" cy="252" r="5" fill="#255c93"/>
+  <path d="M152,252 l14,-8 v16 z" fill="#255c93"/>
+  <rect x="663" y="223" width="262" height="36" rx="18" fill="#fff" stroke="#255c93"/>
+  <text class="time" x="794" y="247" style="fill:#255c93">0.405 s  ·  first reply</text>
+  <text x="632" y="307">Rejected</text>
+  <path d="M470,320 H778" stroke="#b73e1a" stroke-width="3"/>
+  <circle cx="470" cy="320" r="5" fill="#b73e1a"/>
+  <path d="M788,320 l-14,-8 v16 z" fill="#b73e1a"/>
+  <rect x="15" y="291" width="262" height="36" rx="18" fill="#fff" stroke="#b73e1a"/>
+  <text class="time" x="146" y="315" style="fill:#b73e1a">0.405 s  ·  same status</text>
+  <text x="308" y="375">Granted</text>
+  <path d="M470,388 H162" stroke="#00766d" stroke-width="3"/>
+  <circle cx="470" cy="388" r="5" fill="#00766d"/>
+  <path d="M152,388 l14,-8 v16 z" fill="#00766d"/>
+  <rect x="663" y="359" width="262" height="36" rx="18" fill="#fff" stroke="#00766d"/>
+  <text class="time" x="794" y="383" style="fill:#00766d">1.305 s  ·  during yellow</text>
+</svg>

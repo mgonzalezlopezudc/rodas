@@ -131,8 +131,8 @@ Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a03018282283230f5272821365cd9b00e" id="r_a03018282283230f5272821365cd9b00e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03018282283230f5272821365cd9b00e">reapChild</a> () noexcept</td></tr>
 <tr class="memitem:aa7674895efe77f6d999fe79db6ef1364" id="r_aa7674895efe77f6d999fe79db6ef1364"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7674895efe77f6d999fe79db6ef1364">releaseClient</a> () noexcept</td></tr>
-<tr class="memitem:aa80f30da8b12aca32ac0ebaaa80c4b97" id="r_aa80f30da8b12aca32ac0ebaaa80c4b97"><td class="memTemplParams" colspan="2">template&lt;typename Action&gt; </td></tr>
-<tr class="memitem:aa80f30da8b12aca32ac0ebaaa80c4b97 template"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa80f30da8b12aca32ac0ebaaa80c4b97">call</a> (const char *operation, Action action)</td></tr>
+<tr class="memitem:aa80f30da8b12aca32ac0ebaaa80c4b97" id="r_aa80f30da8b12aca32ac0ebaaa80c4b97"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespaceinet_1_1its_1_1priority.html#a74019cfc8c309689734a522ca6f173fb">Action</a>&gt; </td></tr>
+<tr class="memitem:aa80f30da8b12aca32ac0ebaaa80c4b97 template"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa80f30da8b12aca32ac0ebaaa80c4b97">call</a> (const char *operation, <a class="el" href="namespaceinet_1_1its_1_1priority.html#a74019cfc8c309689734a522ca6f173fb">Action</a> action)</td></tr>
 <tr class="inherit_header pro_methods_classinet_1_1SumoSession"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classinet_1_1SumoSession')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classinet_1_1SumoSession.html">inet::SumoSession</a></td></tr>
 <tr class="memitem:afe26725ad4c981f4acaf10c4c2d3f635 inherit pro_methods_classinet_1_1SumoSession" id="r_afe26725ad4c981f4acaf10c4c2d3f635"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinet_1_1SumoSession.html#afe26725ad4c981f4acaf10c4c2d3f635">claimSession</a> ()</td></tr>
 <tr class="memitem:a5851109e1c9f05ffea9e9bbbb09f4a30 inherit pro_methods_classinet_1_1SumoSession" id="r_a5851109e1c9f05ffea9e9bbbb09f4a30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinet_1_1SumoSession.html#a5851109e1c9f05ffea9e9bbbb09f4a30">releaseSession</a> () noexcept</td></tr>
@@ -271,7 +271,7 @@ Protected Attributes</h2></td></tr>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Action&gt; </div>
+template&lt;typename <a class="el" href="namespaceinet_1_1its_1_1priority.html#a74019cfc8c309689734a522ca6f173fb">Action</a>&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -284,7 +284,7 @@ template&lt;typename Action&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>action</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="namespaceinet_1_1its_1_1priority.html#a74019cfc8c309689734a522ca6f173fb">Action</a></td>          <td class="paramname"><span class="paramname"><em>action</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -296,7 +296,7 @@ template&lt;typename Action&gt; </div>
 <p>Executes a TraCI client operation with <span class="tt">SIGPIPE</span> masked and cleans up on exception.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Action</td><td>Callable type implementing the TraCI operation. </td></tr>
+    <tr><td class="paramname"><a class="el" href="namespaceinet_1_1its_1_1priority.html#a74019cfc8c309689734a522ca6f173fb">Action</a></td><td>Callable type implementing the TraCI operation. </td></tr>
   </table>
   </dd>
 </dl>

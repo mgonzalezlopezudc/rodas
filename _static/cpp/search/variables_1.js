@@ -51,6 +51,8 @@ var searchData=
   ['busoffrecessiveseqcount_48',['busOffRecessiveSeqCount',['../classinet_1_1can_1_1CanMac.html#a112d5db7fa30b5db3474c0b469654fe9',1,'inet::can::CanMac']]],
   ['busoffrestartrequested_49',['busOffRestartRequested',['../classinet_1_1can_1_1CanMac.html#a20eddd0ae046a94d719559b4820f0bdd',1,'inet::can::CanMac']]],
   ['bustype_50',['busType',['../classinet_1_1visualizer_1_1AutomotiveBusCanvasVisualizer.html#aa72a839a216742aa09c705c129283d8a',1,'inet::visualizer::AutomotiveBusCanvasVisualizer']]],
-  ['busyintervals_51',['busyIntervals',['../classinet_1_1ieee80211_1_1ItsG5LocalBusyRatio.html#a9df2c3618006bf7ac72cdadadf459935',1,'inet::ieee80211::ItsG5LocalBusyRatio']]],
-  ['busyratiosource_52',['busyRatioSource',['../classinet_1_1GeoNetworking.html#a7e0593a823e2f787666b315f120a53bd',1,'inet::GeoNetworking']]]
+  ['busy_51',['busy',['../structinet_1_1automotive_1_1diagnostics_1_1Router.html#aa389a2561f7f34365507930a0e2fc377',1,'inet::automotive::diagnostics::Router']]],
+  ['busyintervals_52',['busyIntervals',['../classinet_1_1ieee80211_1_1ItsG5LocalBusyRatio.html#a9df2c3618006bf7ac72cdadadf459935',1,'inet::ieee80211::ItsG5LocalBusyRatio']]],
+  ['busyratiosource_53',['busyRatioSource',['../classinet_1_1GeoNetworking.html#a7e0593a823e2f787666b315f120a53bd',1,'inet::GeoNetworking']]],
+  ['bytes_54',['bytes',['../structinet_1_1automotive_1_1CanGateway_1_1Route.html#accf9c041ca31108bf353f4356986d595',1,'inet::automotive::CanGateway::Route']]]
 ];

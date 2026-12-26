@@ -650,6 +650,14 @@ The separate noise source inherited from WirelessBraking affects reception.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.initialTrafficLightPhase</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Optional starting phase for all observed lights, before the first step</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.trafficLightIds</td>
       <td>string</td>
       <td>""</td>
@@ -1315,6 +1323,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>string</td>
       <td>"^.position"</td>
       <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">brake</a>.snapshotSequence</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Two scripted DENM actions for the domain gateway experiment.</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">brake</a>.brakeTime</td>
@@ -2247,6 +2263,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td></td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">brake</a>.snapshotSequence</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Two scripted DENM actions for the domain gateway experiment.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">brake</a>.brakeTime</td>
       <td>double</td>
       <td></td>
@@ -3175,6 +3199,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>string</td>
       <td>"^.position"</td>
       <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">rear</a>.<a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">brake</a>.snapshotSequence</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Two scripted DENM actions for the domain gateway experiment.</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">rear</a>.<a title="rodas.applications.its.sumo.EmergencyBrakeApp" href="rodas.applications.its.sumo.EmergencyBrakeApp.html">brake</a>.brakeTime</td>
@@ -4431,6 +4463,24 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>
 <p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.fault</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.faultCounter</td>
+      <td>int</td>
+      <td>3</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.swapDelay</td>
+      <td>double</td>
+      <td>5ms</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.routes</td>
@@ -6807,6 +6857,24 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.protectedSnapshot</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.bypassProtection</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.dataId</td>
+      <td>int</td>
+      <td>4660</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.controlInterval</td>

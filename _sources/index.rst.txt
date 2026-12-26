@@ -72,6 +72,7 @@ Choose a first experiment
    :caption: Showcases
    :maxdepth: 4
 
+   showcases/automotive/communications/doc/index
    showcases/can/index
    showcases/flexray/index
    showcases/mobility/sumo/doc/index

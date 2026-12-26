@@ -106,6 +106,11 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
    </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.RequestedPriority" href="rodas.showcases.wireless.itsg5.sumo.RequestedPriority.html">RequestedPriority</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
 </table>
 <h3 class="subtitle">Extends</h3>
 <table class="typestable">
@@ -179,6 +184,20 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
 </td>
    </tr>
    <tr class="local">
+      <td>startTime</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>controlled</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Omit fixed-time status and timing while intervention is possible.</p>
+</td>
+   </tr>
+   <tr class="local">
       <td>intersection</td>
       <td>xml</td>
       <td></td>
@@ -226,6 +245,8 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.roadside.spatem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to the RSU ~SpatemService publishing per-step signal phase updates.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">coordinateSystemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.coordinateSystem&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Module path to ~IGeographicCoordinateSystem converting scene `(x, y)` to WGS-84.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">utcOriginMilliseconds</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// UTC timestamp in milliseconds since the start of the year corresponding to simulation time `t = 0`.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">startTime</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">volatile</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">controlled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Omit fixed-time status and timing while intervention is possible.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">intersection</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// XML intersection definition (`light`, `id`, optional `region`, `revision`, `x`, `y`, `&lt;lane&gt;`, `&lt;node&gt;`, `&lt;connection&gt;`).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">SumoIntersectionStateProvider</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=rodas/its_spat&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);

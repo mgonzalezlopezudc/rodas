@@ -9,5 +9,8 @@ var searchData=
   ['denmeventsource_6',['DenmEventSource',['../classinet_1_1DenmEventSource.html',1,'inet']]],
   ['denmhazardresponseapp_7',['DenmHazardResponseApp',['../classinet_1_1DenmHazardResponseApp.html',1,'inet']]],
   ['denmservice_8',['DenmService',['../classinet_1_1DenmService.html',1,'inet']]],
-  ['dynamicchannel_9',['DynamicChannel',['../structinet_1_1flexray_1_1FlexRayController_1_1DynamicChannel.html',1,'inet::flexray::FlexRayController']]]
+  ['diagnosticapp_9',['DiagnosticApp',['../classinet_1_1automotive_1_1diagnostics_1_1DiagnosticApp.html',1,'inet::automotive::diagnostics']]],
+  ['diagnosticcan_10',['DiagnosticCan',['../classinet_1_1automotive_1_1diagnostics_1_1DiagnosticCan.html',1,'inet::automotive::diagnostics']]],
+  ['diagnosticload_11',['DiagnosticLoad',['../classinet_1_1automotive_1_1diagnostics_1_1DiagnosticLoad.html',1,'inet::automotive::diagnostics']]],
+  ['dynamicchannel_12',['DynamicChannel',['../structinet_1_1flexray_1_1FlexRayController_1_1DynamicChannel.html',1,'inet::flexray::FlexRayController']]]
 ];

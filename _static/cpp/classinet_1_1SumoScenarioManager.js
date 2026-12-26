@@ -1,5 +1,6 @@
 var classinet_1_1SumoScenarioManager =
 [
+    [ "PhaseTicket", "structinet_1_1SumoScenarioManager_1_1PhaseTicket.html", "structinet_1_1SumoScenarioManager_1_1PhaseTicket" ],
     [ "TrafficLightTiming", "structinet_1_1SumoScenarioManager_1_1TrafficLightTiming.html", "structinet_1_1SumoScenarioManager_1_1TrafficLightTiming" ],
     [ "Snapshot", "structinet_1_1SumoScenarioManager_1_1Snapshot.html", "structinet_1_1SumoScenarioManager_1_1Snapshot" ],
     [ "SpeedRequest", "structinet_1_1SumoScenarioManager_1_1SpeedRequest.html", "structinet_1_1SumoScenarioManager_1_1SpeedRequest" ],
@@ -24,7 +25,7 @@ var classinet_1_1SumoScenarioManager =
     [ "readOptionalObservations", "classinet_1_1SumoScenarioManager.html#a0f63d196e61ae358be06a3dfcaeacca2", null ],
     [ "requestRoute", "classinet_1_1SumoScenarioManager.html#aaa0fcca954a3caec8a6187fad39d0233", null ],
     [ "requestSpeed", "classinet_1_1SumoScenarioManager.html#aeec16c45700f4e81cdaa40c16a21b33c", null ],
-    [ "requestTrafficLightPhase", "classinet_1_1SumoScenarioManager.html#a7a96079283f806d61c052b31f85959aa", null ],
+    [ "requestTrafficLightPhase", "classinet_1_1SumoScenarioManager.html#a8429c0953bfecbbf36cd01d4b1202546", null ],
     [ "requestVehicleTypes", "classinet_1_1SumoScenarioManager.html#a331a880a3812f2592c1a6aef8cb11163", null ],
     [ "submit", "classinet_1_1SumoScenarioManager.html#a026b29bebb6b021c98bd43f1d312c4a4", null ],
     [ "submit", "classinet_1_1SumoScenarioManager.html#ac8c058ccc462e14758c6d66111e0821e", null ],

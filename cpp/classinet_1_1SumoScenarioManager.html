@@ -106,6 +106,7 @@ Collaboration diagram for inet::SumoScenarioManager:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:PhaseTicket" id="r_PhaseTicket"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structinet_1_1SumoScenarioManager_1_1PhaseTicket.html">PhaseTicket</a></td></tr>
 <tr class="memitem:TrafficLightTiming" id="r_TrafficLightTiming"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structinet_1_1SumoScenarioManager_1_1TrafficLightTiming.html">TrafficLightTiming</a></td></tr>
 <tr class="memitem:Snapshot" id="r_Snapshot"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structinet_1_1SumoScenarioManager_1_1Snapshot.html">Snapshot</a></td></tr>
 <tr class="memitem:SpeedRequest" id="r_SpeedRequest"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structinet_1_1SumoScenarioManager_1_1SpeedRequest.html">SpeedRequest</a></td></tr>
@@ -124,7 +125,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa1b0a390767dee177402a2f7420ec552" id="r_aa1b0a390767dee177402a2f7420ec552"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structinet_1_1SumoVehicleState.html">SumoVehicleState</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1b0a390767dee177402a2f7420ec552">findBoundVehicle</a> (const <a class="el" href="classinet_1_1SumoMobility.html">SumoMobility</a> &amp;mobility) const</td></tr>
 <tr class="memitem:aeec16c45700f4e81cdaa40c16a21b33c" id="r_aeec16c45700f4e81cdaa40c16a21b33c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeec16c45700f4e81cdaa40c16a21b33c">requestSpeed</a> (const <a class="el" href="classinet_1_1SumoMobility.html">SumoMobility</a> &amp;mobility, std::optional&lt; double &gt; speed)</td></tr>
 <tr class="memitem:aaa0fcca954a3caec8a6187fad39d0233" id="r_aaa0fcca954a3caec8a6187fad39d0233"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa0fcca954a3caec8a6187fad39d0233">requestRoute</a> (const <a class="el" href="classinet_1_1SumoMobility.html">SumoMobility</a> &amp;mobility, const std::vector&lt; std::string &gt; &amp;edges)</td></tr>
-<tr class="memitem:a7a96079283f806d61c052b31f85959aa" id="r_a7a96079283f806d61c052b31f85959aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a96079283f806d61c052b31f85959aa">requestTrafficLightPhase</a> (const std::string &amp;id, const std::string &amp;expectedProgram, int expectedPhase, int phaseIndex)</td></tr>
+<tr class="memitem:a8429c0953bfecbbf36cd01d4b1202546" id="r_a8429c0953bfecbbf36cd01d4b1202546"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="structinet_1_1SumoScenarioManager_1_1PhaseTicket.html">PhaseTicket</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8429c0953bfecbbf36cd01d4b1202546">requestTrafficLightPhase</a> (const std::string &amp;id, const std::string &amp;expectedProgram, int expectedPhase, int phaseIndex, simtime_t expiry=SimTime::getMaxTime())</td></tr>
 <tr class="memitem:a3aa0632ca3eaea29829707fdcaa3d9db" id="r_a3aa0632ca3eaea29829707fdcaa3d9db"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aa0632ca3eaea29829707fdcaa3d9db">isVehicleBound</a> (const std::string &amp;vehicleId) const</td></tr>
 <tr class="memitem:aafa947eabeadbd41a021529074987d83" id="r_aafa947eabeadbd41a021529074987d83"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafa947eabeadbd41a021529074987d83">isPedestrianObservationEnabled</a> () const</td></tr>
 <tr class="memitem:a2756c7f81c310b0afe45b3c74b13027d" id="r_a2756c7f81c310b0afe45b3c74b13027d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2756c7f81c310b0afe45b3c74b13027d">isPedestrianBound</a> (const std::string &amp;personId) const</td></tr>
@@ -702,14 +703,14 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a7a96079283f806d61c052b31f85959aa" name="a7a96079283f806d61c052b31f85959aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a96079283f806d61c052b31f85959aa">&#9670;&#160;</a></span>requestTrafficLightPhase()</h2>
+<a id="a8429c0953bfecbbf36cd01d4b1202546" name="a8429c0953bfecbbf36cd01d4b1202546"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8429c0953bfecbbf36cd01d4b1202546">&#9670;&#160;</a></span>requestTrafficLightPhase()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void inet::SumoScenarioManager::requestTrafficLightPhase </td>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="structinet_1_1SumoScenarioManager_1_1PhaseTicket.html">SumoScenarioManager::PhaseTicket</a> &gt; inet::SumoScenarioManager::requestTrafficLightPhase </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
@@ -726,7 +727,12 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>phaseIndex</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>phaseIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">simtime_t</td>          <td class="paramname"><span class="paramname"><em>expiry</em></span><span class="paramdefsep"> = </span><span class="paramdefval">SimTime::getMaxTime()</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

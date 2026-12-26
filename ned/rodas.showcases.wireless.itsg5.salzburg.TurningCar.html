@@ -323,19 +323,38 @@ vam: VamService if vamEnabled {
     stationType = parent.stationType;
     @display(&quot;p=75,585&quot;);
 }" coords="35,458,83,527">
+<area shape="rect" href="rodas.applications.its.CpmService.html" title="cpm : CpmService
+
+Fixed lidar on a Salzburg crossing.
+
+Source:
+cpm: CpmService if cpmEnabled {
+    stationId = parent.stationId;
+}" alt="cpm : CpmService
+
+Fixed lidar on a Salzburg crossing.
+
+Source:
+cpm: CpmService if cpmEnabled {
+    stationId = parent.stationId;
+}" coords="335,238,375,299">
 <area shape="rect" href="rodas.applications.its.sumo.VamCrossingDetector.html" title="risk : VamCrossingDetector
 
 One car, one equipped rider and a mapped crossing.
 
 Source:
-risk: VamCrossingDetector if vamEnabled {
+risk: VamCrossingDetector if vamEnabled || cpmEnabled {
+    useCpm = parent.cpmEnabled;
+    vamModule = parent.cpmEnabled ? &quot;^.cpm&quot; : &quot;^.vam&quot;;
     @display(&quot;p=315,585&quot;);
 }" alt="risk : VamCrossingDetector
 
 One car, one equipped rider and a mapped crossing.
 
 Source:
-risk: VamCrossingDetector if vamEnabled {
+risk: VamCrossingDetector if vamEnabled || cpmEnabled {
+    useCpm = parent.cpmEnabled;
+    vamModule = parent.cpmEnabled ? &quot;^.cpm&quot; : &quot;^.vam&quot;;
     @display(&quot;p=315,585&quot;);
 }" coords="216,458,264,527">
 <area shape="rect" href="rodas.applications.its.sumo.DenmHazardResponseApp.html" title="response : DenmHazardResponseApp
@@ -516,6 +535,12 @@ Unresolved types are missing from the diagram.</p>
       <td>sumoManagerModule</td>
       <td>string</td>
       <td>"^.^.sumoManager"</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>cpmEnabled</td>
+      <td>bool</td>
+      <td>false</td>
       <td></td>
    </tr>
    <tr class="inherited">
@@ -1193,6 +1218,106 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td></td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.managerModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.rider</td>
+      <td>string</td>
+      <td>"rider"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.car</td>
+      <td>string</td>
+      <td>"car"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.riderLength</td>
+      <td>double</td>
+      <td>1.95m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.carLength</td>
+      <td>double</td>
+      <td>4.76m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.sensorOnly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.obstructed</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.radius</td>
+      <td>double</td>
+      <td>40m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.timestampLagMs</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Measurement timestamp bias for the age experiment.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.delay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.interval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.eastError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.northError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.budget</td>
+      <td>int</td>
+      <td>1394B</td>
+      <td></td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
@@ -1201,10 +1326,12 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.vamModule</td>
-      <td>string</td>
-      <td>"^.vam"</td>
-      <td></td>
+      <td><a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.decisionTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Optional one-shot evaluation of the latest received cyclist.</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.mobilityModule</td>
@@ -1344,7 +1471,9 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initialY</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">6</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">65399</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initialHeading</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">14</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">44885</span><span style="color: #1a1a1a; ">deg</span><span style="color: #1a1a1a; font-style: italic; ">;
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; ">risk</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">VamCrossingDetector</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
+        </span><span style="color: #1a1a1a; ">risk</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">VamCrossingDetector</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> || </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">useCpm</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">vamModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.cpm&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;^.vam&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,585&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">response</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">DenmHazardResponseApp</span><span style="color: #1a1a1a; font-style: italic; "> {

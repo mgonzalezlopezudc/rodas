@@ -7,14 +7,23 @@ var hierarchy =
     [ "ApplicationBase", null, [
       [ "inet::automotive::AutomotiveEcu", "classinet_1_1automotive_1_1AutomotiveEcu.html", null ],
       [ "inet::automotive::BrakeCommandSink", "classinet_1_1automotive_1_1BrakeCommandSink.html", null ],
+      [ "inet::automotive::TcpEndpoint", "classinet_1_1automotive_1_1TcpEndpoint.html", [
+        [ "inet::automotive::diagnostics::DiagnosticApp", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticApp.html", null ],
+        [ "inet::someip::WheelSpeed", "classinet_1_1someip_1_1WheelSpeed.html", null ]
+      ] ],
+      [ "inet::automotive::diagnostics::DiagnosticCan", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticCan.html", null ],
+      [ "inet::automotive::diagnostics::DiagnosticLoad", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticLoad.html", null ],
+      [ "inet::can::J1939TransportApp", "classinet_1_1can_1_1J1939TransportApp.html", null ],
       [ "inet::can::UdsReadDataApp", "classinet_1_1can_1_1UdsReadDataApp.html", null ],
       [ "inet::flexray::FlexRayDemoApp", "classinet_1_1flexray_1_1FlexRayDemoApp.html", [
         [ "inet::automotive::BrakeActuator", "classinet_1_1automotive_1_1BrakeActuator.html", null ],
         [ "inet::automotive::CanGateway", "classinet_1_1automotive_1_1CanGateway.html", null ],
         [ "inet::automotive::SignalFlexRayReceiver", "classinet_1_1automotive_1_1SignalFlexRayReceiver.html", null ]
       ] ],
+      [ "inet::someip::CommandEndpoint", "classinet_1_1someip_1_1CommandEndpoint.html", null ],
       [ "inet::someip::SomeIpApp", "classinet_1_1someip_1_1SomeIpApp.html", null ]
     ] ],
+    [ "inet::someip::Assembler", "classinet_1_1someip_1_1Assembler.html", null ],
     [ "inet::its::vam::BasicContainer", "structinet_1_1its_1_1vam_1_1BasicContainer.html", null ],
     [ "inet::anonymous_namespace{SumoTraCISession.cc}::BlockSigpipe", "classinet_1_1anonymous__namespace_02SumoTraCISession_8cc_03_1_1BlockSigpipe.html", null ],
     [ "inet::automotive::BrakeCommand", "structinet_1_1automotive_1_1BrakeCommand.html", null ],
@@ -41,18 +50,22 @@ var hierarchy =
       [ "inet::CooperativeCruiseControl", "classinet_1_1CooperativeCruiseControl.html", null ],
       [ "inet::CooperativeMergeApp", "classinet_1_1CooperativeMergeApp.html", null ],
       [ "inet::CorridorPriorityApp", "classinet_1_1CorridorPriorityApp.html", null ],
+      [ "inet::CpmService", "classinet_1_1CpmService.html", null ],
       [ "inet::CrossingRiskDetector", "classinet_1_1CrossingRiskDetector.html", null ],
       [ "inet::DenmHazardResponseApp", "classinet_1_1DenmHazardResponseApp.html", null ],
       [ "inet::EmergencyBrakeApp", "classinet_1_1EmergencyBrakeApp.html", null ],
       [ "inet::GeoNetworking", "classinet_1_1GeoNetworking.html", null ],
       [ "inet::IntersectionObservationApp", "classinet_1_1IntersectionObservationApp.html", null ],
       [ "inet::ItsG5ReplayEndpoint", "classinet_1_1ItsG5ReplayEndpoint.html", null ],
+      [ "inet::SignalPriorityService", "classinet_1_1SignalPriorityService.html", null ],
       [ "inet::SumoIntersectionStateProvider", "classinet_1_1SumoIntersectionStateProvider.html", null ],
       [ "inet::SumoNodeManager", "classinet_1_1SumoNodeManager.html", null ],
       [ "inet::VamCrossingDetector", "classinet_1_1VamCrossingDetector.html", null ],
       [ "inet::automotive::AutomotiveEcu", "classinet_1_1automotive_1_1AutomotiveEcu.html", null ],
       [ "inet::automotive::BrakeCanApp", "classinet_1_1automotive_1_1BrakeCanApp.html", null ],
       [ "inet::automotive::LinTelemetry", "classinet_1_1automotive_1_1LinTelemetry.html", null ],
+      [ "inet::automotive::diagnostics::DiagnosticLoad", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticLoad.html", null ],
+      [ "inet::can::J1939TransportApp", "classinet_1_1can_1_1J1939TransportApp.html", null ],
       [ "inet::flexray::FlexRayEventRecorder", "classinet_1_1flexray_1_1FlexRayEventRecorder.html", null ],
       [ "inet::ieee80211::ItsG5Dcc", "classinet_1_1ieee80211_1_1ItsG5Dcc.html", null ],
       [ "inet::ieee80211::ItsG5LocalBusyRatio", "classinet_1_1ieee80211_1_1ItsG5LocalBusyRatio.html", null ],
@@ -89,6 +102,8 @@ var hierarchy =
       [ "inet::flexray::FlexRayBufferEvent", "classinet_1_1flexray_1_1FlexRayBufferEvent.html", null ],
       [ "inet::flexray::FlexRaySyncMeasurement", "classinet_1_1flexray_1_1FlexRaySyncMeasurement.html", null ],
       [ "inet::its::InfrastructureMessageIndication< Message >", "classinet_1_1its_1_1InfrastructureMessageIndication.html", null ],
+      [ "inet::its::cpm::CpmReport", "structinet_1_1its_1_1cpm_1_1CpmReport.html", null ],
+      [ "inet::its::cpm::SensorFrame", "structinet_1_1its_1_1cpm_1_1SensorFrame.html", null ],
       [ "inet::physicallayer::CanAckPulse", "structinet_1_1physicallayer_1_1CanAckPulse.html", null ]
     ] ],
     [ "inet::its::vam::anonymous_namespace{VamCodec.cc}::Codec", "classinet_1_1its_1_1vam_1_1anonymous__namespace_02VamCodec_8cc_03_1_1Codec.html", null ],
@@ -129,6 +144,7 @@ var hierarchy =
     [ "inet::flexray::FlexRayTransmitConfiguration", "structinet_1_1flexray_1_1FlexRayTransmitConfiguration.html", null ],
     [ "inet::flexray::FlexRayWakeupDetector", "classinet_1_1flexray_1_1FlexRayWakeupDetector.html", null ],
     [ "inet::lin::LinSchedule::Frame", "structinet_1_1lin_1_1LinSchedule_1_1Frame.html", null ],
+    [ "inet::someip::Frame", "structinet_1_1someip_1_1Frame.html", null ],
     [ "inet::can::anonymous_namespace{CanBitTiming.cc}::FrameSampler", "classinet_1_1can_1_1anonymous__namespace_02CanBitTiming_8cc_03_1_1FrameSampler.html", null ],
     [ "inet::its::vam::GeneralizedLanePosition", "structinet_1_1its_1_1vam_1_1GeneralizedLanePosition.html", null ],
     [ "Hcf", null, [
@@ -143,14 +159,22 @@ var hierarchy =
     ] ],
     [ "inet::BtpSocket::ICallback", "classinet_1_1BtpSocket_1_1ICallback.html", [
       [ "inet::CamService", "classinet_1_1CamService.html", null ],
+      [ "inet::CpmService", "classinet_1_1CpmService.html", null ],
       [ "inet::DenmService", "classinet_1_1DenmService.html", null ],
       [ "inet::MapemService", "classinet_1_1MapemService.html", null ],
       [ "inet::PerceptionService", "classinet_1_1PerceptionService.html", null ],
+      [ "inet::SignalPriorityService", "classinet_1_1SignalPriorityService.html", null ],
       [ "inet::SpatemService", "classinet_1_1SpatemService.html", null ],
       [ "inet::VamService", "classinet_1_1VamService.html", null ]
     ] ],
+    [ "TcpSocket::ICallback", null, [
+      [ "inet::automotive::TcpEndpoint", "classinet_1_1automotive_1_1TcpEndpoint.html", null ]
+    ] ],
     [ "UdpSocket::ICallback", null, [
-      [ "inet::someip::SomeIpApp", "classinet_1_1someip_1_1SomeIpApp.html", null ]
+      [ "inet::automotive::diagnostics::DiagnosticApp", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticApp.html", null ],
+      [ "inet::someip::CommandEndpoint", "classinet_1_1someip_1_1CommandEndpoint.html", null ],
+      [ "inet::someip::SomeIpApp", "classinet_1_1someip_1_1SomeIpApp.html", null ],
+      [ "inet::someip::WheelSpeed", "classinet_1_1someip_1_1WheelSpeed.html", null ]
     ] ],
     [ "inet::ieee80211::IDataTransmissionAdmission", "classinet_1_1ieee80211_1_1IDataTransmissionAdmission.html", [
       [ "inet::ieee80211::ItsG5Dcc", "classinet_1_1ieee80211_1_1ItsG5Dcc.html", null ]
@@ -219,6 +243,7 @@ var hierarchy =
     [ "inet::its::Mapem", "structinet_1_1its_1_1Mapem.html", null ],
     [ "inet::its::vam::MapPosition", "structinet_1_1its_1_1vam_1_1MapPosition.html", null ],
     [ "inet::its::vam::MapReference", "structinet_1_1its_1_1vam_1_1MapReference.html", null ],
+    [ "inet::its::priority::Message", "structinet_1_1its_1_1priority_1_1Message.html", null ],
     [ "inet::its::vam::MetaInformation", "structinet_1_1its_1_1vam_1_1MetaInformation.html", null ],
     [ "MobilityBase", null, [
       [ "inet::SumoMobilityBase", "classinet_1_1SumoMobilityBase.html", [
@@ -226,11 +251,14 @@ var hierarchy =
         [ "inet::SumoPedestrianMobility", "classinet_1_1SumoPedestrianMobility.html", null ]
       ] ]
     ] ],
+    [ "inet::its::priority::Movement", "structinet_1_1its_1_1priority_1_1Movement.html", null ],
     [ "NetworkInterface", null, [
       [ "inet::ieee80211::ItsG5Interface", "classinet_1_1ieee80211_1_1ItsG5Interface.html", null ]
     ] ],
+    [ "inet::its::cpm::Object", "structinet_1_1its_1_1cpm_1_1Object.html", null ],
     [ "inet::CamStoppedVehicleDetector::Observation", "structinet_1_1CamStoppedVehicleDetector_1_1Observation.html", null ],
     [ "inet::EmergencyBrakeApp::Observation", "structinet_1_1EmergencyBrakeApp_1_1Observation.html", null ],
+    [ "inet::its::cpm::ObservationHistory", "classinet_1_1its_1_1cpm_1_1ObservationHistory.html", null ],
     [ "OperationalBase", null, [
       [ "inet::flexray::FlexRayController", "classinet_1_1flexray_1_1FlexRayController.html", null ],
       [ "inet::flexray::FlexRayPhy", "classinet_1_1flexray_1_1FlexRayPhy.html", null ]
@@ -244,6 +272,7 @@ var hierarchy =
     [ "inet::its::vam::PathPoint", "structinet_1_1its_1_1vam_1_1PathPoint.html", null ],
     [ "inet::its::vam::PathPointPredicted", "structinet_1_1its_1_1vam_1_1PathPointPredicted.html", null ],
     [ "inet::SumoScenarioManager::PhaseRequest", "structinet_1_1SumoScenarioManager_1_1PhaseRequest.html", null ],
+    [ "inet::SumoScenarioManager::PhaseTicket", "structinet_1_1SumoScenarioManager_1_1PhaseTicket.html", null ],
     [ "PhysicalEnvironment", null, [
       [ "inet::physicalenvironment::SumoPhysicalEnvironment", "classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html", null ]
     ] ],
@@ -274,6 +303,7 @@ var hierarchy =
     [ "inet::its::vam::RadialShapeDetails", "structinet_1_1its_1_1vam_1_1RadialShapeDetails.html", null ],
     [ "inet::its::vam::RadialShapes", "structinet_1_1its_1_1vam_1_1RadialShapes.html", null ],
     [ "inet::DenmService::ReceivedAction", "structinet_1_1DenmService_1_1ReceivedAction.html", null ],
+    [ "inet::automotive::e2e::Receiver", "classinet_1_1automotive_1_1e2e_1_1Receiver.html", null ],
     [ "inet::physicallayer::CanBus::ReceiverTrailerEvent", "structinet_1_1physicallayer_1_1CanBus_1_1ReceiverTrailerEvent.html", null ],
     [ "inet::flexray::FlexRayPhy::Reception", "structinet_1_1flexray_1_1FlexRayPhy_1_1Reception.html", null ],
     [ "inet::flexray::FlexRayDemoApp::ReceptionConfig", "structinet_1_1flexray_1_1FlexRayDemoApp_1_1ReceptionConfig.html", null ],
@@ -282,8 +312,10 @@ var hierarchy =
     [ "inet::its::ReferencePosition", "structinet_1_1its_1_1ReferencePosition.html", null ],
     [ "inet::its::vam::ReferencePositionWithConfidence", "structinet_1_1its_1_1vam_1_1ReferencePositionWithConfidence.html", null ],
     [ "inet::its::RelativePosition", "structinet_1_1its_1_1RelativePosition.html", null ],
+    [ "inet::its::cpm::Report", "structinet_1_1its_1_1cpm_1_1Report.html", null ],
     [ "inet::its::vam::RoadSegmentReferenceId", "structinet_1_1its_1_1vam_1_1RoadSegmentReferenceId.html", null ],
     [ "inet::automotive::CanGateway::Route", "structinet_1_1automotive_1_1CanGateway_1_1Route.html", null ],
+    [ "inet::automotive::diagnostics::Router", "structinet_1_1automotive_1_1diagnostics_1_1Router.html", null ],
     [ "inet::SumoScenarioManager::RouteRequest", "structinet_1_1SumoScenarioManager_1_1RouteRequest.html", null ],
     [ "inet::can::CanAcceptanceFilter::Rule", "structinet_1_1can_1_1CanAcceptanceFilter_1_1Rule.html", null ],
     [ "inet::its::vam::SafeDistanceIndication", "structinet_1_1its_1_1vam_1_1SafeDistanceIndication.html", null ],
@@ -303,6 +335,7 @@ var hierarchy =
       [ "inet::CooperativeCruiseControl", "classinet_1_1CooperativeCruiseControl.html", null ],
       [ "inet::CooperativeMergeApp", "classinet_1_1CooperativeMergeApp.html", null ],
       [ "inet::CorridorPriorityApp", "classinet_1_1CorridorPriorityApp.html", null ],
+      [ "inet::CpmService", "classinet_1_1CpmService.html", null ],
       [ "inet::CrossingRiskDetector", "classinet_1_1CrossingRiskDetector.html", null ],
       [ "inet::DenmEventSource", "classinet_1_1DenmEventSource.html", null ],
       [ "inet::DenmHazardResponseApp", "classinet_1_1DenmHazardResponseApp.html", null ],
@@ -314,6 +347,7 @@ var hierarchy =
       [ "inet::ItsPosition", "classinet_1_1ItsPosition.html", null ],
       [ "inet::MapemService", "classinet_1_1MapemService.html", null ],
       [ "inet::PerceptionService", "classinet_1_1PerceptionService.html", null ],
+      [ "inet::SignalPriorityService", "classinet_1_1SignalPriorityService.html", null ],
       [ "inet::SpatemService", "classinet_1_1SpatemService.html", null ],
       [ "inet::SumoIntersectionStateProvider", "classinet_1_1SumoIntersectionStateProvider.html", null ],
       [ "inet::SumoNodeManager", "classinet_1_1SumoNodeManager.html", null ],
@@ -344,7 +378,13 @@ var hierarchy =
     [ "inet::SumoScenarioManager::SpeedRequest", "structinet_1_1SumoScenarioManager_1_1SpeedRequest.html", null ],
     [ "inet::its::vam::StabilityChangeIndication", "structinet_1_1its_1_1vam_1_1StabilityChangeIndication.html", null ],
     [ "inet::flexray::FlexRayController::StartupCandidate", "structinet_1_1flexray_1_1FlexRayController_1_1StartupCandidate.html", null ],
+    [ "StepClockServo", null, [
+      [ "inet::ObservedStepClockServo", "classinet_1_1ObservedStepClockServo.html", null ]
+    ] ],
+    [ "inet::automotive::e2e::Stream", "structinet_1_1automotive_1_1e2e_1_1Stream.html", null ],
+    [ "inet::automotive::wire::StreamReader", "classinet_1_1automotive_1_1wire_1_1StreamReader.html", null ],
     [ "inet::visualizer::PacketExchangeVisualizerBase::Submission", "structinet_1_1visualizer_1_1PacketExchangeVisualizerBase_1_1Submission.html", null ],
+    [ "inet::someip::Subscription", "structinet_1_1someip_1_1Subscription.html", null ],
     [ "inet::SumoLaneAreaCounts", "structinet_1_1SumoLaneAreaCounts.html", null ],
     [ "inet::SumoObservation", "structinet_1_1SumoObservation.html", null ],
     [ "inet::SumoPedestrianObservation", "structinet_1_1SumoPedestrianObservation.html", null ],
@@ -359,6 +399,7 @@ var hierarchy =
     [ "inet::SumoVehicleApproach", "structinet_1_1SumoVehicleApproach.html", null ],
     [ "inet::SumoVehicleState", "structinet_1_1SumoVehicleState.html", null ],
     [ "inet::flexray::FlexRayClockCorrection::Term", "structinet_1_1flexray_1_1FlexRayClockCorrection_1_1Term.html", null ],
+    [ "inet::its::cpm::Track", "structinet_1_1its_1_1cpm_1_1Track.html", null ],
     [ "inet::its::vam::TrafficIslandPosition", "structinet_1_1its_1_1vam_1_1TrafficIslandPosition.html", null ],
     [ "inet::visualizer::SumoTrafficOsgVisualizer::TrafficLayer", "structinet_1_1visualizer_1_1SumoTrafficOsgVisualizer_1_1TrafficLayer.html", null ],
     [ "inet::SumoScenarioManager::TrafficLightTiming", "structinet_1_1SumoScenarioManager_1_1TrafficLightTiming.html", null ],
@@ -378,6 +419,8 @@ var hierarchy =
       [ "inet::SumoHazardWarningApp", "classinet_1_1SumoHazardWarningApp.html", null ],
       [ "inet::SumoSignalAdvisoryReceiver", "classinet_1_1SumoSignalAdvisoryReceiver.html", null ]
     ] ],
+    [ "inet::automotive::diagnostics::UdsClient", "structinet_1_1automotive_1_1diagnostics_1_1UdsClient.html", null ],
+    [ "inet::automotive::diagnostics::UdsServer", "structinet_1_1automotive_1_1diagnostics_1_1UdsServer.html", null ],
     [ "inet::its::UperRange", "structinet_1_1its_1_1UperRange.html", null ],
     [ "inet::its::UperReader", "classinet_1_1its_1_1UperReader.html", null ],
     [ "inet::its::UperWriter", "classinet_1_1its_1_1UperWriter.html", null ],

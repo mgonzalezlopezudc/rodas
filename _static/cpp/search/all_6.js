@@ -91,7 +91,7 @@ var searchData=
   ['getnodesarraysize_88',['getNodesArraySize',['../structinet_1_1its_1_1IntersectionLane.html#a01d562674114cf8503cbb57359444fcd',1,'inet::its::IntersectionLane']]],
   ['getnumberofspatialstreams_89',['getNumberOfSpatialStreams',['../classinet_1_1physicallayer_1_1Ieee80211NgvDataMode.html#a6d0756b06f6fdbeafa198ed4c3b98e86',1,'inet::physicallayer::Ieee80211NgvDataMode']]],
   ['getnumobjects_90',['getNumObjects',['../classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html#af12891990fc2fe2856f8f89b19250938',1,'inet::physicalenvironment::SumoPhysicalEnvironment']]],
-  ['getobject_91',['getObject',['../classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html#a1374509e0bf0a9635bffadca570a792e',1,'inet::physicalenvironment::SumoPhysicalEnvironment']]],
+  ['getobject_91',['getObject',['../classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html#a1374509e0bf0a9635bffadca570a792e',1,'inet::physicalenvironment::SumoPhysicalEnvironment::getObject()'],['../namespaceinet_1_1its_1_1cpm_1_1anonymous__namespace_02CpmCodec_8cc_03.html#a803a85f2db8d0c3cfc07ff62d7daa0b6',1,'inet::its::cpm::anonymous_namespace{CpmCodec.cc}::getObject()']]],
   ['getoccupiedairtimesince_92',['getOccupiedAirtimeSince',['../classinet_1_1ieee80211_1_1ItsG5Dcc.html#aaa45a155ec661c2a0037c88f444fd455',1,'inet::ieee80211::ItsG5Dcc']]],
   ['getoffset_93',['getOffset',['../classinet_1_1flexray_1_1FlexRayClockCorrection.html#a9500872d73e5ac2db476feec35628a21',1,'inet::flexray::FlexRayClockCorrection']]],
   ['getofftime_94',['getOffTime',['../classinet_1_1ieee80211_1_1ItsG5Dcc.html#ac2afcca7b663e18788d5d72a73b140f2',1,'inet::ieee80211::ItsG5Dcc']]],
@@ -116,7 +116,7 @@ var searchData=
   ['getsnapshot_113',['getSnapshot',['../classinet_1_1SumoScenarioManager.html#a18885dcf7672818da378adf5c9b01e74',1,'inet::SumoScenarioManager']]],
   ['getsocketid_114',['getSocketId',['../classinet_1_1BtpSocket.html#a60a6216151983b7112ff0e3a89641d61',1,'inet::BtpSocket']]],
   ['getsporadicmembers_115',['getSporadicMembers',['../classinet_1_1lin_1_1LinSchedule.html#a173c8118f68876a5168b3b4641be849e',1,'inet::lin::LinSchedule']]],
-  ['getstate_116',['getState',['../structinet_1_1visualizer_1_1SumoTrafficLightMovement.html#aa582f78bad50444a4960da6a1d9a1416',1,'inet::visualizer::SumoTrafficLightMovement']]],
+  ['getstate_116',['getState',['../classinet_1_1automotive_1_1e2e_1_1Receiver.html#a147dc9b443edcfcbce269ca9487b92f1',1,'inet::automotive::e2e::Receiver::getState()'],['../structinet_1_1visualizer_1_1SumoTrafficLightMovement.html#aa582f78bad50444a4960da6a1d9a1416',1,'inet::visualizer::SumoTrafficLightMovement::getState()']]],
   ['getstatename_117',['getStateName',['../classinet_1_1flexray_1_1FlexRayController.html#a6bdf17d7af8564a1e47c3de8071845a1',1,'inet::flexray::FlexRayController']]],
   ['getstaticend_118',['getStaticEnd',['../structinet_1_1flexray_1_1FlexRayCycleConfiguration.html#aeadcc1b3904a9778aa7b99d48512ae39',1,'inet::flexray::FlexRayCycleConfiguration']]],
   ['getsumosignalaspect_119',['getSumoSignalAspect',['../namespaceinet_1_1visualizer.html#a531e930675b67d92416b69d3deb33c81',1,'inet::visualizer']]],
@@ -132,6 +132,7 @@ var searchData=
   ['globalchannelbusyratiosignal_129',['globalChannelBusyRatioSignal',['../classinet_1_1GeoNetworking.html#a7dbf40bb3dfa1645d96a574332b8c814',1,'inet::GeoNetworking']]],
   ['globalratio_130',['globalRatio',['../classinet_1_1ieee80211_1_1ItsG5Dcc.html#abd63f063a51a4a6e4a0dfde48c361bf8',1,'inet::ieee80211::ItsG5Dcc']]],
   ['go_131',['GO',['../namespaceinet_1_1visualizer.html#acde0c2a9f32862feb5611fac3758ca21a3d6954dd72e53b9015d2a6e6546058f8',1,'inet::visualizer']]],
-  ['group_132',['group',['../structinet_1_1its_1_1SignalMovement.html#a95490f794e121ea2d57f3bce9ea76e6f',1,'inet::its::SignalMovement::group'],['../structinet_1_1visualizer_1_1SumoTrafficOsgVisualizer_1_1TrafficLayer.html#a6bdd00b42df5ab882d5a4ccecde53f17',1,'inet::visualizer::SumoTrafficOsgVisualizer::TrafficLayer::group']]],
-  ['groupradius_133',['groupRadius',['../classinet_1_1CamStoppedVehicleDetector.html#a25b496c622e2dafbac44ded63cba5932',1,'inet::CamStoppedVehicleDetector']]]
+  ['granted_132',['GRANTED',['../namespaceinet_1_1its_1_1priority.html#ab0f6c092ef75385247a194b3a9eda140a1cc3141d803b7887a88aa3955391260e',1,'inet::its::priority']]],
+  ['group_133',['group',['../structinet_1_1its_1_1SignalMovement.html#a95490f794e121ea2d57f3bce9ea76e6f',1,'inet::its::SignalMovement::group'],['../structinet_1_1someip_1_1Subscription.html#aaddbd6111836d02c41562f336dbc9812',1,'inet::someip::Subscription::group'],['../structinet_1_1visualizer_1_1SumoTrafficOsgVisualizer_1_1TrafficLayer.html#a6bdd00b42df5ab882d5a4ccecde53f17',1,'inet::visualizer::SumoTrafficOsgVisualizer::TrafficLayer::group']]],
+  ['groupradius_134',['groupRadius',['../classinet_1_1CamStoppedVehicleDetector.html#a25b496c622e2dafbac44ded63cba5932',1,'inet::CamStoppedVehicleDetector']]]
 ];

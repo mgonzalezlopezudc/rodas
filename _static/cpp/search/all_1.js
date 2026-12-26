@@ -105,8 +105,10 @@ var searchData=
   ['busoffrestartrequested_102',['busOffRestartRequested',['../classinet_1_1can_1_1CanMac.html#a20eddd0ae046a94d719559b4820f0bdd',1,'inet::can::CanMac']]],
   ['busphase_103',['BusPhase',['../classinet_1_1physicallayer_1_1CanBus.html#aa2647a39b0dd6a930079fe717e52dd9a',1,'inet::physicallayer::CanBus']]],
   ['bustype_104',['busType',['../classinet_1_1visualizer_1_1AutomotiveBusCanvasVisualizer.html#aa72a839a216742aa09c705c129283d8a',1,'inet::visualizer::AutomotiveBusCanvasVisualizer']]],
-  ['busyinterval_105',['BusyInterval',['../structinet_1_1ieee80211_1_1ItsG5LocalBusyRatio_1_1BusyInterval.html',1,'inet::ieee80211::ItsG5LocalBusyRatio']]],
-  ['busyintervals_106',['busyIntervals',['../classinet_1_1ieee80211_1_1ItsG5LocalBusyRatio.html#a9df2c3618006bf7ac72cdadadf459935',1,'inet::ieee80211::ItsG5LocalBusyRatio']]],
-  ['busyratiosource_107',['busyRatioSource',['../classinet_1_1GeoNetworking.html#a7e0593a823e2f787666b315f120a53bd',1,'inet::GeoNetworking']]],
-  ['bytes_108',['bytes',['../classinet_1_1its_1_1UperWriter.html#aba258e71048283cf46a554f4cc407479',1,'inet::its::UperWriter']]]
+  ['busy_105',['busy',['../structinet_1_1automotive_1_1diagnostics_1_1Router.html#aa389a2561f7f34365507930a0e2fc377',1,'inet::automotive::diagnostics::Router']]],
+  ['busyinterval_106',['BusyInterval',['../structinet_1_1ieee80211_1_1ItsG5LocalBusyRatio_1_1BusyInterval.html',1,'inet::ieee80211::ItsG5LocalBusyRatio']]],
+  ['busyintervals_107',['busyIntervals',['../classinet_1_1ieee80211_1_1ItsG5LocalBusyRatio.html#a9df2c3618006bf7ac72cdadadf459935',1,'inet::ieee80211::ItsG5LocalBusyRatio']]],
+  ['busyratiosource_108',['busyRatioSource',['../classinet_1_1GeoNetworking.html#a7e0593a823e2f787666b315f120a53bd',1,'inet::GeoNetworking']]],
+  ['bytes_109',['Bytes',['../namespaceinet_1_1automotive_1_1e2e.html#ad6bf7547fe56cc53959fc376cd5815e4',1,'inet::automotive::e2e::Bytes'],['../namespaceinet_1_1automotive_1_1wire.html#a6f4f172188c9f5d3994207cc9d8fecdc',1,'inet::automotive::wire::Bytes'],['../namespaceinet_1_1its_1_1cpm.html#a1b9e75ee385b9136c15f5f915e526151',1,'inet::its::cpm::Bytes'],['../namespaceinet_1_1its_1_1priority.html#a66a4ad0294a99e070cca4bf634cb43fa',1,'inet::its::priority::Bytes'],['../namespaceinet_1_1automotive_1_1diagnostics.html#a6f4f172188c9f5d3994207cc9d8fecdc',1,'inet::automotive::diagnostics::Bytes'],['../namespaceinet_1_1someip.html#a6f4f172188c9f5d3994207cc9d8fecdc',1,'inet::someip::Bytes']]],
+  ['bytes_110',['bytes',['../structinet_1_1automotive_1_1CanGateway_1_1Route.html#accf9c041ca31108bf353f4356986d595',1,'inet::automotive::CanGateway::Route::bytes'],['../classinet_1_1its_1_1UperWriter.html#aba258e71048283cf46a554f4cc407479',1,'inet::its::UperWriter::bytes()']]]
 ];

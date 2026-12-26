@@ -67,9 +67,10 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Routes eight-byte base-format Classical CAN data frames to FlexRay,
+<p>The default route carries eight-byte Classical CAN base frames to FlexRay,
 Ethernet or both. Each CAN ID can have one route. For example,
 <tt>&lt;routes&gt;&lt;route canId="0x100" slot="3" channels="A" ethernet="true"/&gt;&lt;/routes&gt;</tt>.
+For static FlexRay alone, format="fd8" or "fd12" selects CAN FD base frames.
 Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
 FlexRay buffers have a repetition of one and offset zero. Writes replace
 earlier values until the slot starts. The FIFO models serial processing
@@ -256,6 +257,24 @@ Unresolved types are missing from the diagram.</p>
       <td>
 <p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
 </td>
+   </tr>
+   <tr class="local">
+      <td>fault</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>faultCounter</td>
+      <td>int</td>
+      <td>3</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>swapDelay</td>
+      <td>double</td>
+      <td>5ms</td>
+      <td></td>
    </tr>
    <tr class="local">
       <td>routes</td>
@@ -571,9 +590,10 @@ Unresolved types are missing from the diagram.</p>
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
-<span style="color: #a9a9a9; font-style: italic; ">// Routes eight-byte base-format Classical CAN data frames to FlexRay,
+<span style="color: #a9a9a9; font-style: italic; ">// The default route carries eight-byte Classical CAN base frames to FlexRay,
 // Ethernet or both. Each CAN ID can have one route. For example,
 // `&lt;routes&gt;&lt;route canId=&quot;0x100&quot; slot=&quot;3&quot; channels=&quot;A&quot; ethernet=&quot;true&quot;/&gt;&lt;/routes&gt;`.
+// For static FlexRay alone, format=&quot;fd8&quot; or &quot;fd12&quot; selects CAN FD base frames.
 // Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
 // FlexRay buffers have a repetition of one and offset zero. Writes replace
 // earlier values until the slot starts. The FIFO models serial processing
@@ -581,6 +601,9 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanGateway</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">FlexRayDemoApp</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">fault</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@enum</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">flip</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">repeat</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">drop</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">swap</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">faultCounter</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">swapDelay</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; ">ms</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">routes</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #00008b; font-weight: bold; ">xml</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&lt;routes/&gt;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)); </span><span style="color: #a9a9a9; font-style: italic; ">// Empty selects the single legacy route to channel A and Ethernet.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">256</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Legacy input identifier.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">gatewaySlot</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Legacy output slot.

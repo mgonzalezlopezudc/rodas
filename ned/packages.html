@@ -96,6 +96,30 @@
       <td><i>(no description)</i></td>
    </tr>
 </table>
+<span id="rodas_applications_automotive_diagnostics"> </span>
+<h2 class="subtitle">rodas.applications.automotive.diagnostics</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.diagnostics.DiagnosticApp" href="rodas.applications.automotive.diagnostics.DiagnosticApp.html">DiagnosticApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.diagnostics.DiagnosticCan" href="rodas.applications.automotive.diagnostics.DiagnosticCan.html">DiagnosticCan</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.diagnostics.DiagnosticLoad" href="rodas.applications.automotive.diagnostics.DiagnosticLoad.html">DiagnosticLoad</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
 <span id="rodas_applications_automotive_gateway"> </span>
 <h2 class="subtitle">rodas.applications.automotive.gateway</h2>
 <table class="typestable">
@@ -117,9 +141,10 @@ leaves through out after computation and FIFO output service.</p>
       <td><a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">CanGateway</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Routes eight-byte base-format Classical CAN data frames to FlexRay,
+<p>The default route carries eight-byte Classical CAN base frames to FlexRay,
 Ethernet or both. Each CAN ID can have one route. For example,
 <tt>&lt;routes&gt;&lt;route canId="0x100" slot="3" channels="A" ethernet="true"/&gt;&lt;/routes&gt;</tt>.
+For static FlexRay alone, format="fd8" or "fd12" selects CAN FD base frames.
 Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
 FlexRay buffers have a repetition of one and offset zero. Writes replace
 earlier values until the slot starts. The FIFO models serial processing
@@ -237,6 +262,15 @@ The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.canapp.J1939TransportApp" href="rodas.applications.canapp.J1939TransportApp.html">J1939TransportApp</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>One Classical CAN transport session per run. Both endpoints configure
+the same source, destination and PDU1 parameter group. The receiver
+learns the record length from the announcement. See also <a title="rodas.applications.canapp.J1939App" href="rodas.applications.canapp.J1939App.html">J1939App</a>.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.canapp.UdsReadDataApp" href="rodas.applications.canapp.UdsReadDataApp.html">UdsReadDataApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -304,6 +338,13 @@ nearby stopped stations. This heuristic does not determine lane or cause.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">CpmService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Fixed lidar on a Salzburg crossing. With no SUMO manager this is a receiver.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -345,6 +386,14 @@ perception) traffic for a common Cartesian simulation scene. Each instance
 binds one private BTP-B port. The application bytes use a RODAS-specific
 layout, incompatible with ETSI VAM and CPM encodings. For ETSI VAM
 on BTP-B port 2018 use <a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">VamService</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.SignalPriorityService" href="rodas.applications.its.SignalPriorityService.html">SignalPriorityService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Two-movement corridor experiment. Both sides use simulation time as
+milliseconds since the start of the same year.</p>
 </td>
    </tr>
    <tr>
@@ -472,11 +521,21 @@ must be east/north in metres, with the origin at the crossing.</p>
       <th class="description">Description</th>
    </tr>
    <tr>
+      <td><a title="rodas.applications.someip.CommandEndpoint" href="rodas.applications.someip.CommandEndpoint.html">CommandEndpoint</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.someip.SomeIpApp" href="rodas.applications.someip.SomeIpApp.html">SomeIpApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
 <p>Discovers a SOME/IP service and calls a 32-bit echo method over UDP and IPv4.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.someip.WheelSpeed" href="rodas.applications.someip.WheelSpeed.html">WheelSpeed</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
    </tr>
 </table>
 <span id="rodas_applications_sumo"> </span>
@@ -509,6 +568,24 @@ phase ends. Enable <tt>observeVehicleLanes</tt> and <tt>observeTrafficLightTimin
       <td>
 <p>Broadcasts the state and next scheduled change of one SUMO traffic light over
 UDP.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_clock"> </span>
+<h2 class="subtitle">rodas.clock</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.clock.ObservedStepClockServo" href="rodas.clock.ObservedStepClockServo.html">ObservedStepClockServo</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Observe completed gPTP updates and expose a receipt timeout on the
+simulation timeline. The clock keeps its previous compensation until
+the next update. No change of grandmaster is attempted.</p>
 </td>
    </tr>
 </table>
@@ -582,6 +659,39 @@ samples both the pedestrian and the vehicle advertising via CAM.</p>
       <td><i>(no description)</i></td>
    </tr>
 </table>
+<span id="rodas_examples_automotive_diagnostics"> </span>
+<h2 class="subtitle">rodas.examples.automotive.diagnostics</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.diagnostics.DiagnosticNetwork" href="rodas.examples.automotive.diagnostics.DiagnosticNetwork.html">DiagnosticNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.diagnostics.EdgeController" href="rodas.examples.automotive.diagnostics.EdgeController.html">EdgeController</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Foreground brake commands and completed LIN frames compete for one CPU.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.diagnostics.TimingNetwork" href="rodas.examples.automotive.diagnostics.TimingNetwork.html">TimingNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A separate gPTP ingress lets wheel data flow during loss of the time source.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.diagnostics.ZonalNetwork" href="rodas.examples.automotive.diagnostics.ZonalNetwork.html">ZonalNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
 <span id="rodas_examples_automotive_ecu"> </span>
 <h2 class="subtitle">rodas.examples.automotive.ecu</h2>
 <table class="typestable">
@@ -626,6 +736,22 @@ The optional background source substitutes a packet for the periodic timer.</p>
       <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">GatewayScenario</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_j1939"> </span>
+<h2 class="subtitle">rodas.examples.automotive.j1939</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.j1939.TransportNetwork" href="rodas.examples.automotive.j1939.TransportNetwork.html">TransportNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>The monitor hears both directions, independently of the brake filter.</p>
+</td>
    </tr>
 </table>
 <span id="rodas_examples_automotive_lin"> </span>
@@ -1724,6 +1850,11 @@ and optional MAPEM/SPATEM ramp-meter signal observation.</p>
       <th class="description">Description</th>
    </tr>
    <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">CpmRoadside</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
       <td><a title="rodas.showcases.wireless.itsg5.salzburg.RecordedUser" href="rodas.showcases.wireless.itsg5.salzburg.RecordedUser.html">RecordedUser</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td><i>(no description)</i></td>
@@ -1758,6 +1889,11 @@ and optional MAPEM/SPATEM ramp-meter signal observation.</p>
       <th class="description">Description</th>
    </tr>
    <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.CorridorRoadside" href="rodas.showcases.wireless.itsg5.sumo.CorridorRoadside.html">CorridorRoadside</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
       <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection.html">ItsG5Intersection</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
@@ -1773,6 +1909,16 @@ right angles and follow SUMO's regular traffic-light model.</p>
    <tr>
       <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html">ItsG5Sumo</a></td>
       <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.RequestedPriority" href="rodas.showcases.wireless.itsg5.sumo.RequestedPriority.html">RequestedPriority</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.sumo.RequestVehicle" href="rodas.showcases.wireless.itsg5.sumo.RequestVehicle.html">RequestVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
       <td><i>(no description)</i></td>
    </tr>
    <tr>

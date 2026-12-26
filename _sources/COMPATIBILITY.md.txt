@@ -65,3 +65,35 @@ Change automotive NED names to `rodas.*`, for example `rodas.networklayer.geonet
 The source was [the original automotive branch at 9f3774cc43](https://github.com/mgonzalezlopezudc/inet/tree/9f3774cc43736e4bdff329a621dab4c388291e67). The [filtered snapshot](https://github.com/mgonzalezlopezudc/rodas/tree/01f11689eb048c17d41232fa2918468c00bd8a99) contains 352 commits. All 1,515 selected files matched the original blobs before the package migration. The extraction kept automotive additions and excluded shared INET files. The [original changes](https://github.com/mgonzalezlopezudc/inet/compare/413f502e0db5d3bb6f1e8c37e8776fc2a9fea551...9f3774cc43736e4bdff329a621dab4c388291e67) include 59 edits to existing framework source files.
 
 The Linux release checks used OMNeT++ 6.5.0, SUMO 1.25.0 and an existing INET checkout at `c2d59cfea2`. Its Git `src` tree matched [INET v4.8.0](https://github.com/inet-framework/inet/tree/v4.8.0) exactly. See [test results and limits](https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/README.md).
+
+## Automotive Ethernet
+
+Use [the zonal comparisons](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/communications.md#4-wheel-speed-on-a-shared-ethernet-link)
+to study latency, clock alignment and loss of one link. Stock INET 4.8.0
+and the extended build support these experiments. RODAS supplies the
+workload and configuration. INET supplies `TsnDevice`, `TsnSwitch`,
+gPTP, queues, gates and stream processing.
+
+IEEE 802.1DG-2025 Clause 5 distinguishes bridge and end station
+requirements. The table maps selected capabilities to
+[the configuration](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/diagnostics/zonal.ini) using
+Clause 8 for configuration guidance. Gaps remain in the Annex A
+conformance checklist. All variants are experimental.
+
+| Clause and role | Configuration and observation | Limits |
+| --- | --- | --- |
+| 5.3, all ports | `Eth100M` and `bitrate = 100Mbps` set serialization time | No automotive PHY qualification |
+| 5.4 and 5.6 (SR-A), zone and backbone bridges | Classify the wheel stream by UDP port 30502. In `Scheduled` the provider encodes PCP 4. Inspect the 576-bit wheel dequeue from queue 1 at `zone.eth[0]` | No complete VLAN admission, priority regeneration, filtering or capacity assessment |
+| 5.5.1 and 5.7 (SR-B), receiving end stations and bridge ingress | The client accepts wheel events. The redundant backbone filters VLANs 1 and 2 | Frame acceptance, maximum SDU filtering and metering requirements remain unverified |
+| 5.4, 5.5.2 and 5.8 (SR-C), bridge and end station egress | Two traffic classes at the scheduled bridge. Observe separate camera and wheel departures | No demonstration of eight end station classes, all strict priority capabilities, credit-based shaping or asynchronous traffic shaping |
+| 5.9 (SR-D), optional scheduled traffic | `hasEgressTrafficShaping` and `transmissionGate` on the zone bridge exercise the 802.1Q-2022 §8.6.8.4 mechanism. Compare `GuardFit`, `GuardLate` and `NoGuard` | No scheduled end station result under 802.1DC-2024 §7.2.4 or ingress stream gate qualification |
+| 5.9 and D.5, optional synchronization | `Synchronized` selects the provider as gPTP master and feeds the local bridge clock to the gates. Compare with `Scheduled` and `OffsetClock`. [SyncOutage](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/timing-transport.md) interrupts a separate time source | 802.1AS-2020 interval and receipt defaults with a local observer. Fixed roles, no master selection or accuracy guarantee |
+| 5.6 and 802.1CB-2017 Clause 6, stream identification | `streamIdentifier.identifier.mapping` selects the wheel flow at the originating station or zone bridge | No general claim for 802.1CBdb-2021 identification functions |
+
+Frame replication and elimination for reliability is a separate
+experiment outside this automotive profile (802.1DG C.9 and Annex F).
+`Replication` uses sequence numbering, two parallel links and a
+32-entry `StreamMerger` history. The copies share both bridges.
+The 80 ms cut exercises one failed link with a surviving path.
+It does not cover bridge failures, arbitrary differential delay or
+sequence wrap.

@@ -136,6 +136,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a500bb440614b5bbbb8585cbd29590a44" id="r_a500bb440614b5bbbb8585cbd29590a44"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="structinet_1_1its_1_1DenmActionId.html">its::DenmActionId</a>, int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a500bb440614b5bbbb8585cbd29590a44">deadlinesMs</a></td></tr>
 <tr class="memitem:a188c21f059eba2a6f65f25b773b7af73" id="r_a188c21f059eba2a6f65f25b773b7af73"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a188c21f059eba2a6f65f25b773b7af73">multiEvent</a> = false</td></tr>
 <tr class="memitem:a62a89d83c732602c6e6fa4887fabf9b7" id="r_a62a89d83c732602c6e6fa4887fabf9b7"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62a89d83c732602c6e6fa4887fabf9b7">decelerationTenths</a> = 0</td></tr>
+<tr class="memitem:ae4b2edba9ff27bce08ded39c123fb070" id="r_ae4b2edba9ff27bce08ded39c123fb070"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structinet_1_1automotive_1_1e2e_1_1Stream.html">e2e::Stream</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4b2edba9ff27bce08ded39c123fb070">protection</a></td></tr>
+<tr class="memitem:a6badb506ee3b59e396dd3b59b6568f73" id="r_a6badb506ee3b59e396dd3b59b6568f73"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6badb506ee3b59e396dd3b59b6568f73">counter</a> = 0</td></tr>
 <tr class="memitem:aa5205e674338cc704fb75e8bb37fee07" id="r_aa5205e674338cc704fb75e8bb37fee07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structinet_1_1automotive_1_1BrakeCommand.html">BrakeCommand</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5205e674338cc704fb75e8bb37fee07">command</a> = {}</td></tr>
 <tr class="inherit_header pro_attribs_classinet_1_1can_1_1CanApp"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classinet_1_1can_1_1CanApp')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classinet_1_1can_1_1CanApp.html">inet::can::CanApp</a></td></tr>
 <tr class="memitem:a4f2995279953795735fb5c4d1eed1b59 inherit pro_attribs_classinet_1_1can_1_1CanApp" id="r_a4f2995279953795735fb5c4d1eed1b59"><td class="memItemLeft" align="right" valign="top">CanFrameFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinet_1_1can_1_1CanApp.html#a4f2995279953795735fb5c4d1eed1b59">frameFormat</a> = CAN_CBFF</td></tr>
@@ -480,6 +482,28 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a6badb506ee3b59e396dd3b59b6568f73" name="a6badb506ee3b59e396dd3b59b6568f73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6badb506ee3b59e396dd3b59b6568f73">&#9670;&#160;</a></span>counter</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t inet::automotive::BrakeCanApp::counter = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa49b19ae55ba0f472afedcb1fa4d8543" name="aa49b19ae55ba0f472afedcb1fa4d8543"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa49b19ae55ba0f472afedcb1fa4d8543">&#9670;&#160;</a></span>crossingDetector</h2>
 
@@ -601,6 +625,28 @@ Additional Inherited Members</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">opp_component_ptr&lt;<a class="el" href="classinet_1_1ItsPosition.html">ItsPosition</a>&gt; inet::automotive::BrakeCanApp::position</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae4b2edba9ff27bce08ded39c123fb070" name="ae4b2edba9ff27bce08ded39c123fb070"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4b2edba9ff27bce08ded39c123fb070">&#9670;&#160;</a></span>protection</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structinet_1_1automotive_1_1e2e_1_1Stream.html">e2e::Stream</a>&gt; inet::automotive::BrakeCanApp::protection</td>
         </tr>
       </table>
   </td>

@@ -111,6 +111,7 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:a450351ab5585ddaf0c15c9c822707b1d" id="r_a450351ab5585ddaf0c15c9c822707b1d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a450351ab5585ddaf0c15c9c822707b1d">handleStartOperation</a> (LifecycleOperation *operation) override</td></tr>
 <tr class="memitem:a1ab80992b9059632cbce3e3d92069ac3" id="r_a1ab80992b9059632cbce3e3d92069ac3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ab80992b9059632cbce3e3d92069ac3">initialize</a> (int stage) override</td></tr>
 <tr class="memitem:a27655c93d3bc94656c193220ee2461e5" id="r_a27655c93d3bc94656c193220ee2461e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27655c93d3bc94656c193220ee2461e5">clearBrake</a> ()</td></tr>
 <tr class="memitem:aebeebd87caf15bd73c28dc7ce2cfcfac" id="r_aebeebd87caf15bd73c28dc7ce2cfcfac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebeebd87caf15bd73c28dc7ce2cfcfac">handleStopOperation</a> (LifecycleOperation *operation) override</td></tr>
@@ -151,6 +152,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a5c13bec3d3b9337a4941387f4f1bf3c1" id="r_a5c13bec3d3b9337a4941387f4f1bf3c1"><td class="memItemLeft" align="right" valign="top">cMessage *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c13bec3d3b9337a4941387f4f1bf3c1">release</a> = nullptr</td></tr>
 <tr class="memitem:ada0c40caef12aa3b65dd76ac280eb94e" id="r_ada0c40caef12aa3b65dd76ac280eb94e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classinet_1_1automotive_1_1BrakeControl.html">BrakeControl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada0c40caef12aa3b65dd76ac280eb94e">control</a> {this}</td></tr>
 <tr class="memitem:a4dcefc842b24f5ea74d9d14a5f419152" id="r_a4dcefc842b24f5ea74d9d14a5f419152"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4dcefc842b24f5ea74d9d14a5f419152">multiEvent</a> = false</td></tr>
+<tr class="memitem:a3493ed4fd315de25ec5071d39285ea36" id="r_a3493ed4fd315de25ec5071d39285ea36"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classinet_1_1automotive_1_1e2e_1_1Receiver.html">e2e::Receiver</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3493ed4fd315de25ec5071d39285ea36">receiver</a></td></tr>
+<tr class="memitem:a1e503e0516ab94793b31d17b52d20bbe" id="r_a1e503e0516ab94793b31d17b52d20bbe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e503e0516ab94793b31d17b52d20bbe">staticBytes</a> = 0</td></tr>
 <tr class="memitem:a81f5bd75cafdf722ce1b1ffcecfd5d3f" id="r_a81f5bd75cafdf722ce1b1ffcecfd5d3f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81f5bd75cafdf722ce1b1ffcecfd5d3f">brakeSlot</a> = 3</td></tr>
 <tr class="memitem:ab532a54bb5cd1783c2726f0d9486f6be" id="r_ab532a54bb5cd1783c2726f0d9486f6be"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab532a54bb5cd1783c2726f0d9486f6be">brakeChannel</a> = 0</td></tr>
 <tr class="inherit_header pro_attribs_classinet_1_1flexray_1_1FlexRayDemoApp"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classinet_1_1flexray_1_1FlexRayDemoApp')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classinet_1_1flexray_1_1FlexRayDemoApp.html">inet::flexray::FlexRayDemoApp</a></td></tr>
@@ -301,6 +304,31 @@ Additional Inherited Members</h2></td></tr>
           <td class="memname">void inet::automotive::BrakeActuator::handleMessageWhenUp </td>
           <td>(</td>
           <td class="paramtype">cMessage *</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a450351ab5585ddaf0c15c9c822707b1d" name="a450351ab5585ddaf0c15c9c822707b1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a450351ab5585ddaf0c15c9c822707b1d">&#9670;&#160;</a></span>handleStartOperation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inet::automotive::BrakeActuator::handleStartOperation </td>
+          <td>(</td>
+          <td class="paramtype">LifecycleOperation *</td>          <td class="paramname"><span class="paramname"><em>operation</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -474,6 +502,28 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a3493ed4fd315de25ec5071d39285ea36" name="a3493ed4fd315de25ec5071d39285ea36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3493ed4fd315de25ec5071d39285ea36">&#9670;&#160;</a></span>receiver</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="classinet_1_1automotive_1_1e2e_1_1Receiver.html">e2e::Receiver</a>&gt; inet::automotive::BrakeActuator::receiver</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a5c13bec3d3b9337a4941387f4f1bf3c1" name="a5c13bec3d3b9337a4941387f4f1bf3c1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5c13bec3d3b9337a4941387f4f1bf3c1">&#9670;&#160;</a></span>release</h2>
 
@@ -485,6 +535,28 @@ Additional Inherited Members</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">cMessage* inet::automotive::BrakeActuator::release = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e503e0516ab94793b31d17b52d20bbe" name="a1e503e0516ab94793b31d17b52d20bbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e503e0516ab94793b31d17b52d20bbe">&#9670;&#160;</a></span>staticBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int inet::automotive::BrakeActuator::staticBytes = 0</td>
         </tr>
       </table>
   </td>

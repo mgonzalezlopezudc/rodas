@@ -1,9 +1,13 @@
 var namespaceinet_1_1automotive =
 [
+    [ "diagnostics", "namespaceinet_1_1automotive_1_1diagnostics.html", "namespaceinet_1_1automotive_1_1diagnostics" ],
+    [ "e2e", "namespaceinet_1_1automotive_1_1e2e.html", "namespaceinet_1_1automotive_1_1e2e" ],
+    [ "wire", "namespaceinet_1_1automotive_1_1wire.html", "namespaceinet_1_1automotive_1_1wire" ],
     [ "AutomotiveEcu", "classinet_1_1automotive_1_1AutomotiveEcu.html", "classinet_1_1automotive_1_1AutomotiveEcu" ],
     [ "CanGateway", "classinet_1_1automotive_1_1CanGateway.html", "classinet_1_1automotive_1_1CanGateway" ],
     [ "GatewayPayloadVerifier", "classinet_1_1automotive_1_1GatewayPayloadVerifier.html", "classinet_1_1automotive_1_1GatewayPayloadVerifier" ],
     [ "SignalFlexRayReceiver", "classinet_1_1automotive_1_1SignalFlexRayReceiver.html", "classinet_1_1automotive_1_1SignalFlexRayReceiver" ],
+    [ "TcpEndpoint", "classinet_1_1automotive_1_1TcpEndpoint.html", "classinet_1_1automotive_1_1TcpEndpoint" ],
     [ "BrakeControl", "classinet_1_1automotive_1_1BrakeControl.html", "classinet_1_1automotive_1_1BrakeControl" ],
     [ "BrakeCommandSink", "classinet_1_1automotive_1_1BrakeCommandSink.html", "classinet_1_1automotive_1_1BrakeCommandSink" ],
     [ "BrakeActuator", "classinet_1_1automotive_1_1BrakeActuator.html", "classinet_1_1automotive_1_1BrakeActuator" ],

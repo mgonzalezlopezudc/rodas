@@ -197,73 +197,69 @@ Ideal roadside observation of a single pair on known, intersecting SUMO lanes.
 
 Source:
 detector: CrossingRiskDetector if !recorded {
-    monitorOnly = !parent.infrastructure;
+    monitorOnly = !parent.infrastructure || parent.collective;
     latitude = parent.coordinateSystem.sceneLatitude;
     longitude = parent.coordinateSystem.sceneLongitude;
     turningVehicle = &quot;car&quot;;
     throughVehicle = &quot;rider&quot;;
-    turningLane = &quot;car_0&quot;;
-    throughLan..." alt="detector : CrossingRiskDetector
+    turningLane = &quot;c..." alt="detector : CrossingRiskDetector
 
 Ideal roadside observation of a single pair on known, intersecting SUMO lanes.
 
 Source:
 detector: CrossingRiskDetector if !recorded {
-    monitorOnly = !parent.infrastructure;
+    monitorOnly = !parent.infrastructure || parent.collective;
     latitude = parent.coordinateSystem.sceneLatitude;
     longitude = parent.coordinateSystem.sceneLongitude;
     turningVehicle = &quot;car&quot;;
     throughVehicle = &quot;rider&quot;;
-    turningLane = &quot;car_0&quot;;
-    throughLan..." coords="450,122,507,175">
-<area shape="rect" href="rodas.node.its.ItsStation.html" title="roadside : ItsStation
-
-Models an ITS-G5 station on one radio channel.
+    turningLane = &quot;c..." coords="450,122,507,175">
+<area shape="rect" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html" title="roadside : CpmRoadside
 
 Source:
-roadside: ItsStation if !recorded && infrastructure {
+roadside: CpmRoadside if !recorded && infrastructure {
+    cpmEnabled = parent.collective || parent.matchedSensor;
     mobility.initFromDisplayString = false;
     mobility.initialX = -2m;
     mobility.initialY = 9m;
     mobility.initialZ = 0m;
     stationId = 100;
     roadsideUnit = true;
-    @display(&quot;p=520,147;i=automotive/realistic/roadside;is=s&quot;);
-}" alt="roadside : ItsStation
-
-Models an ITS-G5 station on one radio channel.
+    @di..." alt="roadside : CpmRoadside
 
 Source:
-roadside: ItsStation if !recorded && infrastructure {
+roadside: CpmRoadside if !recorded && infrastructure {
+    cpmEnabled = parent.collective || parent.matchedSensor;
     mobility.initFromDisplayString = false;
     mobility.initialX = -2m;
     mobility.initialY = 9m;
     mobility.initialZ = 0m;
     stationId = 100;
     roadsideUnit = true;
-    @display(&quot;p=520,147;i=automotive/realistic/roadside;is=s&quot;);
-}" coords="314,121,374,176">
+    @di..." coords="314,121,374,176">
 <area shape="rect" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html" title="car : TurningCar
 
 Source:
 car: TurningCar if !recorded {
     stationId = 10;
     vamEnabled = parent.d2d;
+    cpmEnabled = parent.collective;
     risk.riderId = 20;
     risk.turningLane = parent.detector.turningLane;
     risk.turningCrossing = parent.detector.turningCrossing;
     risk.horizon = parent.detector.horizon;
-    risk.maxSeparation = parent.detect..." alt="car : TurningCar
+  ..." alt="car : TurningCar
 
 Source:
 car: TurningCar if !recorded {
     stationId = 10;
     vamEnabled = parent.d2d;
+    cpmEnabled = parent.collective;
     risk.riderId = 20;
     risk.turningLane = parent.detector.turningLane;
     risk.turningCrossing = parent.detector.turningCrossing;
     risk.horizon = parent.detector.horizon;
-    risk.maxSeparation = parent.detect..." coords="191,131,231,177">
+  ..." coords="191,131,231,177">
 <area shape="rect" href="rodas.showcases.wireless.itsg5.salzburg.ThroughRider.html" title="rider : ThroughRider
 
 Source:
@@ -392,22 +388,23 @@ onboard: GatewayScenario if onboardNetwork && !recorded {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.showcases.wireless.itsg5.salzburg.Salzburg-usage.png" width="2468" height="114" usemap="#rodas.showcases.wireless.itsg5.salzburg.Salzburg-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.salzburg.Salzburg-usage.png" width="2602" height="114" usemap="#rodas.showcases.wireless.itsg5.salzburg.Salzburg-usage"/>
 <map id="rodas.showcases.wireless.itsg5.salzburg.Salzburg-usage" name="rodas.showcases.wireless.itsg5.salzburg.Salzburg-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="1095,6,1172,33"/>
-<area shape="rect" id="node2" href="rodas.showcases.wireless.itsg5.salzburg.RecordedUser.html" target="_parent" title="Compound Module RecordedUser" alt="" coords="6,81,118,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="142,81,315,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="339,81,558,109"/>
-<area shape="rect" id="node5" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="583,81,666,109"/>
-<area shape="rect" id="node6" href="rodas.showcases.wireless.itsg5.salzburg.ThroughRider.html" target="_parent" title="Compound Module ThroughRider" alt="" coords="690,81,799,109"/>
-<area shape="rect" id="node7" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" target="_parent" title="Simple Module PacketExchangeCanvasVisualizer" alt="" coords="823,81,1061,109"/>
-<area shape="rect" id="node8" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html" target="_parent" title="Compound Module VamVehicle" alt="" coords="1085,81,1182,109"/>
-<area shape="rect" id="node9" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="1206,81,1341,109"/>
-<area shape="rect" id="node10" href="rodas.applications.its.sumo.CrossingRiskDetector.html" target="_parent" title="Simple Module CrossingRiskDetector" alt="" coords="1365,81,1526,109"/>
-<area shape="rect" id="node11" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="1551,81,1871,109"/>
-<area shape="rect" id="node12" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="1895,81,2154,109"/>
-<area shape="rect" id="node13" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="2177,81,2349,109"/>
-<area shape="rect" id="node14" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html" target="_parent" title="Compound Module TurningCar" alt="" coords="2373,81,2463,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="1143,6,1221,33"/>
+<area shape="rect" id="node2" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="6,81,89,109"/>
+<area shape="rect" id="node3" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html" target="_parent" title="Compound Module VamVehicle" alt="" coords="113,81,211,109"/>
+<area shape="rect" id="node4" href="rodas.showcases.wireless.itsg5.salzburg.ThroughRider.html" target="_parent" title="Compound Module ThroughRider" alt="" coords="234,81,343,109"/>
+<area shape="rect" id="node5" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="367,81,626,109"/>
+<area shape="rect" id="node6" href="rodas.applications.its.sumo.CrossingRiskDetector.html" target="_parent" title="Simple Module CrossingRiskDetector" alt="" coords="649,81,811,109"/>
+<area shape="rect" id="node7" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html" target="_parent" title="Compound Module TurningCar" alt="" coords="834,81,924,109"/>
+<area shape="rect" id="node8" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" target="_parent" title="Simple Module PacketExchangeCanvasVisualizer" alt="" coords="948,81,1186,109"/>
+<area shape="rect" id="node9" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="1211,81,1382,109"/>
+<area shape="rect" id="node10" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="1406,81,1726,109"/>
+<area shape="rect" id="node11" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="1750,81,1923,109"/>
+<area shape="rect" id="node12" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html" target="_parent" title="Compound Module CpmRoadside" alt="" coords="1946,81,2058,109"/>
+<area shape="rect" id="node13" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="2082,81,2301,109"/>
+<area shape="rect" id="node14" href="rodas.showcases.wireless.itsg5.salzburg.RecordedUser.html" target="_parent" title="Compound Module RecordedUser" alt="" coords="2324,81,2437,109"/>
+<area shape="rect" id="node15" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="2461,81,2596,109"/>
 </map>
 <h3 class="subtitle">Parameters</h3>
 <table class="paramstable">
@@ -431,6 +428,18 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr class="local">
       <td>d2d</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>matchedSensor</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>collective</td>
       <td>bool</td>
       <td>false</td>
       <td></td>
@@ -925,6 +934,14 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.initialTrafficLightPhase</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Optional starting phase for all observed lights, before the first step</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.mobility.sumo.SumoScenarioManager" href="rodas.mobility.sumo.SumoScenarioManager.html">sumoManager</a>.trafficLightIds</td>
       <td>string</td>
       <td>""</td>
@@ -971,6 +988,20 @@ Unresolved types are missing from the diagram.</p>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CrossingRiskDetector" href="rodas.applications.its.sumo.CrossingRiskDetector.html">detector</a>.sensorModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional local CPM sensor. SUMO lane observations then supply evaluation traces only.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.CrossingRiskDetector" href="rodas.applications.its.sumo.CrossingRiskDetector.html">detector</a>.lanes</td>
+      <td>xml</td>
+      <td>xml("<net/>")</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.applications.its.sumo.CrossingRiskDetector" href="rodas.applications.its.sumo.CrossingRiskDetector.html">detector</a>.managerModule</td>
@@ -1027,7 +1058,7 @@ Unresolved types are missing from the diagram.</p>
       <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>"{numInterfaces} interfaces"</td>
       <td>
@@ -1035,7 +1066,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
       <td>bool</td>
       <td>false</td>
       <td>
@@ -1043,7 +1074,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">position</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">position</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1051,7 +1082,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">position</a>.epochMilliseconds</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">position</a>.epochMilliseconds</td>
       <td>int</td>
       <td>0</td>
       <td>
@@ -1059,7 +1090,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>"rec: %n pks"</td>
       <td>
@@ -1067,7 +1098,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1075,7 +1106,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1083,7 +1114,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1091,7 +1122,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1099,13 +1130,13 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
       <td>string</td>
       <td>"pcapng"</td>
       <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
       <td>int</td>
       <td>65535</td>
       <td>
@@ -1113,7 +1144,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
       <td>int</td>
       <td>6</td>
       <td>
@@ -1121,7 +1152,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1129,7 +1160,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
       <td>string</td>
       <td>"transmissionEnded"</td>
       <td>
@@ -1137,7 +1168,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
       <td>string</td>
       <td>"receptionEnded"</td>
       <td>
@@ -1145,7 +1176,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
       <td>string</td>
       <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
       <td>
@@ -1153,7 +1184,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
       <td>object</td>
       <td>"*"</td>
       <td>
@@ -1161,7 +1192,7 @@ Unresolved types are missing from the diagram.</p>
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1171,7 +1202,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
       <td>bool</td>
       <td>false</td>
       <td>
@@ -1179,7 +1210,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>"Address: {address}{ssidStr}\n{modeStr}{stationTypeStr}{qosStr}{associatedStr}"</td>
       <td>
@@ -1187,7 +1218,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htMaxAmpduLengthExponent</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htMaxAmpduLengthExponent</td>
       <td>int</td>
       <td>0</td>
       <td>
@@ -1195,7 +1226,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htSecondaryChannelOffset</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htSecondaryChannelOffset</td>
       <td>int</td>
       <td>0</td>
       <td>
@@ -1203,7 +1234,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htProtectionMode</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mib.Ieee80211Mib [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mib.Ieee80211Mib.html">mib</a>.htProtectionMode</td>
       <td>int</td>
       <td>0</td>
       <td>
@@ -1211,7 +1242,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mgmt.IIeee80211Mgmt [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.IIeee80211Mgmt.html">mgmt</a>.macModule</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a class="externaltype" title="inet.linklayer.ieee80211.mgmt.IIeee80211Mgmt [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ieee80211.mgmt.IIeee80211Mgmt.html">mgmt</a>.macModule</td>
       <td>string</td>
       <td></td>
       <td>
@@ -1219,7 +1250,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">localBusyRatio</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio" href="rodas.linklayer.ieee80211.itsg5.ItsG5LocalBusyRatio.html">localBusyRatio</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1227,7 +1258,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">radioEnvironmentMeasurement</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement" href="rodas.linklayer.ieee80211.itsg5.ItsG5RadioEnvironmentMeasurement.html">radioEnvironmentMeasurement</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1235,7 +1266,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">dcc</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">dcc</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1243,7 +1274,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">dcc</a>.globalBusyRatioModule</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">wlan</a>.<a title="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc" href="rodas.linklayer.ieee80211.itsg5.ItsG5Dcc.html">dcc</a>.globalBusyRatioModule</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1251,7 +1282,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1259,7 +1290,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconEnabled</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconEnabled</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1267,7 +1298,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconInterval</td>
       <td>double</td>
       <td>3s</td>
       <td>
@@ -1275,7 +1306,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconJitter</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.beaconJitter</td>
       <td>double</td>
       <td>this.beaconInterval / 4</td>
       <td>
@@ -1283,7 +1314,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.locationLifetime</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.locationLifetime</td>
       <td>double</td>
       <td>20s</td>
       <td>
@@ -1291,7 +1322,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.congestionEnabled</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.congestionEnabled</td>
       <td>bool</td>
       <td>parent.globalCongestionEnabled</td>
       <td>
@@ -1299,7 +1330,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxAreaKm2</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxAreaKm2</td>
       <td>double</td>
       <td>10</td>
       <td>
@@ -1307,7 +1338,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxPacketDataRate</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxPacketDataRate</td>
       <td>double</td>
       <td>100000Bps</td>
       <td>
@@ -1315,7 +1346,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxForwardingBufferBytes</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">router</a>.maxForwardingBufferBytes</td>
       <td>int</td>
       <td>1024kB</td>
       <td>
@@ -1323,7 +1354,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">btp</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">btp</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1331,7 +1362,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">btp</a>.localPorts</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">btp</a>.localPorts</td>
       <td>object</td>
       <td>parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002])</td>
@@ -1340,7 +1371,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1348,7 +1379,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.generationEnabled</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.generationEnabled</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1356,7 +1387,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.trafficClass</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.trafficClass</td>
       <td>int</td>
       <td>2</td>
       <td>
@@ -1364,7 +1395,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.positionUpdateInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.positionUpdateInterval</td>
       <td>double</td>
       <td>0s</td>
       <td>
@@ -1372,7 +1403,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.checkInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.checkInterval</td>
       <td>double</td>
       <td>100ms</td>
       <td>
@@ -1380,7 +1411,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.dccMinimumInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.dccMinimumInterval</td>
       <td>double</td>
       <td>100ms</td>
       <td>
@@ -1388,7 +1419,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.roadsideInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">cam</a>.roadsideInterval</td>
       <td>double</td>
       <td>500ms</td>
       <td>
@@ -1396,7 +1427,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1404,7 +1435,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.trafficClass</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.trafficClass</td>
       <td>int</td>
       <td>0</td>
       <td>
@@ -1412,7 +1443,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">mapem</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">mapem</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1420,7 +1451,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">mapem</a>.repeatInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">mapem</a>.repeatInterval</td>
       <td>double</td>
       <td>1s</td>
       <td>
@@ -1428,7 +1459,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">spatem</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">spatem</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1436,7 +1467,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1444,7 +1475,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.triggerTime</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.triggerTime</td>
       <td>double</td>
       <td>-1s</td>
       <td>
@@ -1452,7 +1483,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.latitude</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.latitude</td>
       <td>double</td>
       <td>0deg</td>
       <td>
@@ -1460,7 +1491,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.longitude</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.longitude</td>
       <td>double</td>
       <td>0deg</td>
       <td>
@@ -1468,7 +1499,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.radius</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.radius</td>
       <td>int</td>
       <td>35m</td>
       <td>
@@ -1476,7 +1507,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.destinationShape</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.destinationShape</td>
       <td>string</td>
       <td>"circle"</td>
       <td>
@@ -1484,7 +1515,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.distanceA</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.distanceA</td>
       <td>int</td>
       <td>40m</td>
       <td>
@@ -1492,7 +1523,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.distanceB</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.distanceB</td>
       <td>int</td>
       <td>20m</td>
       <td>
@@ -1500,7 +1531,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.azimuth</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.azimuth</td>
       <td>int</td>
       <td>0deg</td>
       <td>
@@ -1508,7 +1539,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.validity</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.validity</td>
       <td>int</td>
       <td>2s</td>
       <td>
@@ -1516,7 +1547,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.repetitionInterval</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.repetitionInterval</td>
       <td>double</td>
       <td>250ms</td>
       <td>
@@ -1524,7 +1555,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.repetitionDuration</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">eventSource</a>.repetitionDuration</td>
       <td>double</td>
       <td>1s</td>
       <td>
@@ -1532,7 +1563,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>"rec: %n pks"</td>
       <td>
@@ -1540,7 +1571,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1548,7 +1579,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1556,7 +1587,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1564,13 +1595,13 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
       <td>string</td>
       <td>"pcapng"</td>
       <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
       <td>int</td>
       <td>65535</td>
       <td>
@@ -1578,7 +1609,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
       <td>int</td>
       <td>6</td>
       <td>
@@ -1586,7 +1617,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
       <td>bool</td>
       <td>true</td>
       <td>
@@ -1594,7 +1625,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
       <td>string</td>
       <td>"transmissionEnded"</td>
       <td>
@@ -1602,7 +1633,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
       <td>object</td>
       <td>"*"</td>
       <td>
@@ -1610,7 +1641,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1620,12 +1651,106 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.node.its.ItsStation" href="rodas.node.its.ItsStation.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
       <td>bool</td>
       <td>false</td>
       <td>
 <p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.rider</td>
+      <td>string</td>
+      <td>"rider"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.car</td>
+      <td>string</td>
+      <td>"car"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.riderLength</td>
+      <td>double</td>
+      <td>1.95m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.carLength</td>
+      <td>double</td>
+      <td>4.76m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.sensorOnly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.obstructed</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.radius</td>
+      <td>double</td>
+      <td>40m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.timestampLagMs</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Measurement timestamp bias for the age experiment.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.delay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.interval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.eastError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.northError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside" href="rodas.showcases.wireless.itsg5.salzburg.CpmRoadside.html">roadside</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.budget</td>
+      <td>int</td>
+      <td>1394B</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
@@ -2269,6 +2394,106 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td></td>
    </tr>
    <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.managerModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.rider</td>
+      <td>string</td>
+      <td>"rider"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.car</td>
+      <td>string</td>
+      <td>"car"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.riderLength</td>
+      <td>double</td>
+      <td>1.95m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.carLength</td>
+      <td>double</td>
+      <td>4.76m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.sensorOnly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.obstructed</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.radius</td>
+      <td>double</td>
+      <td>40m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.timestampLagMs</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Measurement timestamp bias for the age experiment.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.delay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.interval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.eastError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.northError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.budget</td>
+      <td>int</td>
+      <td>1394B</td>
+      <td></td>
+   </tr>
+   <tr>
       <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
@@ -2277,10 +2502,12 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.vamModule</td>
-      <td>string</td>
-      <td>"^.vam"</td>
-      <td></td>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.decisionTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Optional one-shot evaluation of the latest received cyclist.</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">car</a>.<a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">risk</a>.mobilityModule</td>
@@ -3127,6 +3354,106 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.positionModule</td>
       <td>string</td>
       <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.managerModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.rider</td>
+      <td>string</td>
+      <td>"rider"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.car</td>
+      <td>string</td>
+      <td>"car"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.riderLength</td>
+      <td>double</td>
+      <td>1.95m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.carLength</td>
+      <td>double</td>
+      <td>4.76m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.sensorOnly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.obstructed</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.radius</td>
+      <td>double</td>
+      <td>40m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.timestampLagMs</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Measurement timestamp bias for the age experiment.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.delay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.interval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.eastError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.northError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">connectedRider</a>.<a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.budget</td>
+      <td>int</td>
+      <td>1394B</td>
       <td></td>
    </tr>
    <tr>
@@ -4894,6 +5221,24 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.fault</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.faultCounter</td>
+      <td>int</td>
+      <td>3</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.swapDelay</td>
+      <td>double</td>
+      <td>5ms</td>
+      <td></td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.routes</td>
       <td>xml</td>
       <td>xml("<routes/>")</td>
@@ -6218,6 +6563,8 @@ ones with matching destination MAC address</p>
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">recorded</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">onboardNetwork</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">d2d</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">matchedSensor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">collective</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">infrastructure</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">backgroundStations</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=1030,756,#f2f6f7&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
@@ -6263,7 +6610,7 @@ ones with matching destination MAC address</p>
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=920,147;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">detector</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CrossingRiskDetector</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">recorded</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; ">monitorOnly</span><span style="color: #1a1a1a; font-style: italic; "> = !</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">infrastructure</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">monitorOnly</span><span style="color: #1a1a1a; font-style: italic; "> = !</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">infrastructure</span><span style="color: #1a1a1a; font-style: italic; "> || </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">collective</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">latitude</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">coordinateSystem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">sceneLatitude</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">longitude</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">coordinateSystem</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">sceneLongitude</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">turningVehicle</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;car&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -6272,7 +6619,8 @@ ones with matching destination MAC address</p>
             </span><span style="color: #1a1a1a; ">throughLane</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;rider_0&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=725,147;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
-        </span><span style="color: #1a1a1a; ">roadside</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsStation</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">recorded</span><span style="color: #1a1a1a; font-style: italic; "> &amp;&amp; </span><span style="color: #1a1a1a; ">infrastructure</span><span style="color: #1a1a1a; font-style: italic; "> {
+        </span><span style="color: #1a1a1a; ">roadside</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CpmRoadside</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">recorded</span><span style="color: #1a1a1a; font-style: italic; "> &amp;&amp; </span><span style="color: #1a1a1a; ">infrastructure</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">collective</span><span style="color: #1a1a1a; font-style: italic; "> || </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">matchedSensor</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initFromDisplayString</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initialX</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initialY</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">9</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -6284,6 +6632,7 @@ ones with matching destination MAC address</p>
         </span><span style="color: #1a1a1a; ">car</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">TurningCar</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> !</span><span style="color: #1a1a1a; ">recorded</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">10</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">d2d</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">collective</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">risk</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">riderId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">20</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">risk</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">turningLane</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">detector</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">turningLane</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">risk</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">turningCrossing</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">detector</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">turningCrossing</span><span style="color: #1a1a1a; font-style: italic; ">;

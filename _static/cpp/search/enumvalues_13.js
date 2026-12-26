@@ -1,15 +1,6 @@
 var searchData=
 [
-  ['wait_5fcf_0',['WAIT_CF',['../classinet_1_1isotp_1_1IsoTp.html#a0a1f5a196d7cb6a26f4d37f01844768cad90a0044ccbc605359e85dbb3a40c898',1,'inet::isotp::IsoTp']]],
-  ['wait_5ffc_1',['WAIT_FC',['../classinet_1_1isotp_1_1IsoTp.html#a560b171a6b45209c020a4aacfd8873e8adccb89a1d27fda8e053a8556ff7f7d42',1,'inet::isotp::IsoTp']]],
-  ['waiting_5fbus_5fidle_2',['WAITING_BUS_IDLE',['../classinet_1_1can_1_1CanMac.html#aa1f426c40620efb0cbd8d82c74d31afca1ede8541cad74fe6c188798bdc747dad',1,'inet::can::CanMac']]],
-  ['wakeup_5fcollision_3',['WAKEUP_COLLISION',['../classinet_1_1flexray_1_1FlexRayPhyEvent.html#a370e552c1e0a694d3e847fb938b09bb3acb53fe6718eb81ae44be888431c2eee5',1,'inet::flexray::FlexRayPhyEvent']]],
-  ['wakeup_5fdetect_4',['WAKEUP_DETECT',['../classinet_1_1flexray_1_1FlexRayController.html#a0540703c8c9ee731d93f66443c078619ac1215365611d6031942246a481b05f87',1,'inet::flexray::FlexRayController']]],
-  ['wakeup_5flisten_5',['WAKEUP_LISTEN',['../classinet_1_1flexray_1_1FlexRayController.html#a0540703c8c9ee731d93f66443c078619ab19479c417619c7d166d97574fbc94fa',1,'inet::flexray::FlexRayController']]],
-  ['wakeup_5fpattern_6',['WAKEUP_PATTERN',['../classinet_1_1flexray_1_1FlexRayPhyEvent.html#a370e552c1e0a694d3e847fb938b09bb3adc4c2659594fc7d8325ae7403d57039a',1,'inet::flexray::FlexRayPhyEvent']]],
-  ['wakeup_5fsend_7',['WAKEUP_SEND',['../classinet_1_1flexray_1_1FlexRayController.html#a0540703c8c9ee731d93f66443c078619abaf18d8c5c8ad05a9cf34f3a229670b3',1,'inet::flexray::FlexRayController']]],
-  ['walking_5farea_8',['WALKING_AREA',['../structinet_1_1visualizer_1_1SumoRoadGeometry.html#afc52b37442c280c79d7e3da7ecf21fc5a26706672e76694d654139cf82ddf766c',1,'inet::visualizer::SumoRoadGeometry']]],
-  ['worst_5fcase_9',['WORST_CASE',['../namespaceinet_1_1can.html#af6e6be4611d2d89109392dfe492ff6aeae8ad7a1dc5c55bb7c7716be4b85175c6',1,'inet::can']]],
-  ['worst_5fcase_5fstuffing_10',['WORST_CASE_STUFFING',['../classinet_1_1can_1_1CanApp.html#a72b63679a2b5a46f26c66ad1ac67edbdadc806074b3742d59a7d46eaa6a26f0c5',1,'inet::can::CanApp']]],
-  ['write_5frejected_11',['WRITE_REJECTED',['../classinet_1_1flexray_1_1FlexRayBufferEvent.html#a5c551ef662c349e2d750f0ce02af5ed1a7d949183813a1f64a51bbb07a8a0b65a',1,'inet::flexray::FlexRayBufferEvent']]]
+  ['valid_0',['VALID',['../classinet_1_1flexray_1_1FlexRayClockCorrection.html#a341b604e967b4071319e35333cac9334a0c2053db375b4365a45da4b2e3a0c03c',1,'inet::flexray::FlexRayClockCorrection::VALID'],['../namespaceinet_1_1automotive_1_1e2e.html#acf85ef7b0ad58469f5d3e87c0484cd6dac9f1a6384b1c466d4612f513bd8e13ea',1,'inet::automotive::e2e::VALID']]],
+  ['vehicle_1',['VEHICLE',['../namespaceinet_1_1automotive_1_1diagnostics.html#affcb51c0d638e35bbc4282a25e2eb158adae98912fed5ea4b38af9d137e1087d5',1,'inet::automotive::diagnostics']]],
+  ['velocity_2',['VELOCITY',['../namespaceinet_1_1its_1_1cpm_1_1anonymous__namespace_02CpmCodec_8cc_03.html#ab7c09624f4567a6b9b6a57e65239385fa622c55c07c5f2cf08cbbdc54eb50af66',1,'inet::its::cpm::anonymous_namespace{CpmCodec.cc}']]]
 ];

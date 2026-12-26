@@ -6,5 +6,6 @@ var classinet_1_1automotive_1_1BrakeCommandSink =
     [ "handleStartOperation", "classinet_1_1automotive_1_1BrakeCommandSink.html#a59ef581517d18dcce0d9294632832bc3", null ],
     [ "handleStopOperation", "classinet_1_1automotive_1_1BrakeCommandSink.html#a09f785ebee19aae887ebd565ea95bda3", null ],
     [ "initialize", "classinet_1_1automotive_1_1BrakeCommandSink.html#a2aec72a6e08909ad91700a3d9bb71b82", null ],
-    [ "control", "classinet_1_1automotive_1_1BrakeCommandSink.html#a6cfee966a4aff1ee1dcdeaa3f59d6bcc", null ]
+    [ "control", "classinet_1_1automotive_1_1BrakeCommandSink.html#a6cfee966a4aff1ee1dcdeaa3f59d6bcc", null ],
+    [ "receiver", "classinet_1_1automotive_1_1BrakeCommandSink.html#ac74a82ddff054788cac7f481dcd2fcd0", null ]
 ];

@@ -26,6 +26,6 @@ var searchData=
   ['flexraytransmitconfiguration_23',['FlexRayTransmitConfiguration',['../structinet_1_1flexray_1_1FlexRayTransmitConfiguration.html',1,'inet::flexray']]],
   ['flexraywakeupdetector_24',['FlexRayWakeupDetector',['../classinet_1_1flexray_1_1FlexRayWakeupDetector.html',1,'inet::flexray']]],
   ['flexraywiresignal_25',['FlexRayWireSignal',['../classinet_1_1flexray_1_1FlexRayWireSignal.html',1,'inet::flexray']]],
-  ['frame_26',['Frame',['../structinet_1_1lin_1_1LinSchedule_1_1Frame.html',1,'inet::lin::LinSchedule']]],
+  ['frame_26',['Frame',['../structinet_1_1lin_1_1LinSchedule_1_1Frame.html',1,'inet::lin::LinSchedule::Frame'],['../structinet_1_1someip_1_1Frame.html',1,'inet::someip::Frame']]],
   ['framesampler_27',['FrameSampler',['../classinet_1_1can_1_1anonymous__namespace_02CanBitTiming_8cc_03_1_1FrameSampler.html',1,'inet::can::anonymous_namespace{CanBitTiming.cc}']]]
 ];

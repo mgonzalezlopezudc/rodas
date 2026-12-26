@@ -2,10 +2,26 @@ var annotated_dup =
 [
     [ "inet", "namespaceinet.html", [
       [ "automotive", "namespaceinet_1_1automotive.html", [
+        [ "diagnostics", "namespaceinet_1_1automotive_1_1diagnostics.html", [
+          [ "DiagnosticCan", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticCan.html", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticCan" ],
+          [ "DiagnosticApp", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticApp.html", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticApp" ],
+          [ "DiagnosticLoad", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticLoad.html", "classinet_1_1automotive_1_1diagnostics_1_1DiagnosticLoad" ],
+          [ "UdsServer", "structinet_1_1automotive_1_1diagnostics_1_1UdsServer.html", "structinet_1_1automotive_1_1diagnostics_1_1UdsServer" ],
+          [ "UdsClient", "structinet_1_1automotive_1_1diagnostics_1_1UdsClient.html", "structinet_1_1automotive_1_1diagnostics_1_1UdsClient" ],
+          [ "Router", "structinet_1_1automotive_1_1diagnostics_1_1Router.html", "structinet_1_1automotive_1_1diagnostics_1_1Router" ]
+        ] ],
+        [ "e2e", "namespaceinet_1_1automotive_1_1e2e.html", [
+          [ "Stream", "structinet_1_1automotive_1_1e2e_1_1Stream.html", "structinet_1_1automotive_1_1e2e_1_1Stream" ],
+          [ "Receiver", "classinet_1_1automotive_1_1e2e_1_1Receiver.html", "classinet_1_1automotive_1_1e2e_1_1Receiver" ]
+        ] ],
+        [ "wire", "namespaceinet_1_1automotive_1_1wire.html", [
+          [ "StreamReader", "classinet_1_1automotive_1_1wire_1_1StreamReader.html", "classinet_1_1automotive_1_1wire_1_1StreamReader" ]
+        ] ],
         [ "AutomotiveEcu", "classinet_1_1automotive_1_1AutomotiveEcu.html", "classinet_1_1automotive_1_1AutomotiveEcu" ],
         [ "CanGateway", "classinet_1_1automotive_1_1CanGateway.html", "classinet_1_1automotive_1_1CanGateway" ],
         [ "GatewayPayloadVerifier", "classinet_1_1automotive_1_1GatewayPayloadVerifier.html", "classinet_1_1automotive_1_1GatewayPayloadVerifier" ],
         [ "SignalFlexRayReceiver", "classinet_1_1automotive_1_1SignalFlexRayReceiver.html", "classinet_1_1automotive_1_1SignalFlexRayReceiver" ],
+        [ "TcpEndpoint", "classinet_1_1automotive_1_1TcpEndpoint.html", "classinet_1_1automotive_1_1TcpEndpoint" ],
         [ "BrakeControl", "classinet_1_1automotive_1_1BrakeControl.html", "classinet_1_1automotive_1_1BrakeControl" ],
         [ "BrakeCommandSink", "classinet_1_1automotive_1_1BrakeCommandSink.html", "classinet_1_1automotive_1_1BrakeCommandSink" ],
         [ "BrakeActuator", "classinet_1_1automotive_1_1BrakeActuator.html", "classinet_1_1automotive_1_1BrakeActuator" ],
@@ -23,6 +39,7 @@ var annotated_dup =
         [ "CanDataApp", "classinet_1_1can_1_1CanDataApp.html", "classinet_1_1can_1_1CanDataApp" ],
         [ "CanSignalApp", "classinet_1_1can_1_1CanSignalApp.html", "classinet_1_1can_1_1CanSignalApp" ],
         [ "J1939App", "classinet_1_1can_1_1J1939App.html", "classinet_1_1can_1_1J1939App" ],
+        [ "J1939TransportApp", "classinet_1_1can_1_1J1939TransportApp.html", "classinet_1_1can_1_1J1939TransportApp" ],
         [ "UdsReadDataApp", "classinet_1_1can_1_1UdsReadDataApp.html", "classinet_1_1can_1_1UdsReadDataApp" ],
         [ "CanArbitrationKey", "structinet_1_1can_1_1CanArbitrationKey.html", "structinet_1_1can_1_1CanArbitrationKey" ],
         [ "CanFrameDuration", "structinet_1_1can_1_1CanFrameDuration.html", "structinet_1_1can_1_1CanFrameDuration" ],
@@ -66,12 +83,24 @@ var annotated_dup =
         [ "FlexRayPhyEvent", "classinet_1_1flexray_1_1FlexRayPhyEvent.html", "classinet_1_1flexray_1_1FlexRayPhyEvent" ]
       ] ],
       [ "its", "namespaceinet_1_1its.html", [
+        [ "cpm", "namespaceinet_1_1its_1_1cpm.html", [
+          [ "Object", "structinet_1_1its_1_1cpm_1_1Object.html", "structinet_1_1its_1_1cpm_1_1Object" ],
+          [ "Report", "structinet_1_1its_1_1cpm_1_1Report.html", "structinet_1_1its_1_1cpm_1_1Report" ],
+          [ "CpmReport", "structinet_1_1its_1_1cpm_1_1CpmReport.html", "structinet_1_1its_1_1cpm_1_1CpmReport" ],
+          [ "SensorFrame", "structinet_1_1its_1_1cpm_1_1SensorFrame.html", "structinet_1_1its_1_1cpm_1_1SensorFrame" ],
+          [ "ObservationHistory", "classinet_1_1its_1_1cpm_1_1ObservationHistory.html", "classinet_1_1its_1_1cpm_1_1ObservationHistory" ],
+          [ "Track", "structinet_1_1its_1_1cpm_1_1Track.html", "structinet_1_1its_1_1cpm_1_1Track" ]
+        ] ],
         [ "anonymous_namespace{ItsFacilitiesPacketSerializer.cc}", "namespaceinet_1_1its_1_1anonymous__namespace_02ItsFacilitiesPacketSerializer_8cc_03.html", [
           [ "ItsFacilitiesPacketSerializer", "classinet_1_1its_1_1anonymous__namespace_02ItsFacilitiesPacketSerializer_8cc_03_1_1ItsFacilitiesPacketSerializer.html", "classinet_1_1its_1_1anonymous__namespace_02ItsFacilitiesPacketSerializer_8cc_03_1_1ItsFacilitiesPacketSerializer" ]
         ] ],
         [ "anonymous_namespace{ItsInfrastructureProtocol.cc}", "namespaceinet_1_1its_1_1anonymous__namespace_02ItsInfrastructureProtocol_8cc_03.html", [
           [ "InfrastructureProtocolDissector", "classinet_1_1its_1_1anonymous__namespace_02ItsInfrastructureProtocol_8cc_03_1_1InfrastructureProtocolDissector.html", "classinet_1_1its_1_1anonymous__namespace_02ItsInfrastructureProtocol_8cc_03_1_1InfrastructureProtocolDissector" ],
           [ "InfrastructureProtocolPrinter", "classinet_1_1its_1_1anonymous__namespace_02ItsInfrastructureProtocol_8cc_03_1_1InfrastructureProtocolPrinter.html", "classinet_1_1its_1_1anonymous__namespace_02ItsInfrastructureProtocol_8cc_03_1_1InfrastructureProtocolPrinter" ]
+        ] ],
+        [ "priority", "namespaceinet_1_1its_1_1priority.html", [
+          [ "Movement", "structinet_1_1its_1_1priority_1_1Movement.html", "structinet_1_1its_1_1priority_1_1Movement" ],
+          [ "Message", "structinet_1_1its_1_1priority_1_1Message.html", "structinet_1_1its_1_1priority_1_1Message" ]
         ] ],
         [ "vam", "namespaceinet_1_1its_1_1vam.html", [
           [ "anonymous_namespace{VamCodec.cc}", "namespaceinet_1_1its_1_1vam_1_1anonymous__namespace_02VamCodec_8cc_03.html", [
@@ -154,8 +183,13 @@ var annotated_dup =
         [ "UperReader", "classinet_1_1its_1_1UperReader.html", "classinet_1_1its_1_1UperReader" ]
       ] ],
       [ "someip", "namespaceinet_1_1someip.html", [
+        [ "CommandEndpoint", "classinet_1_1someip_1_1CommandEndpoint.html", null ],
         [ "SomeIpApp", "classinet_1_1someip_1_1SomeIpApp.html", "classinet_1_1someip_1_1SomeIpApp" ],
-        [ "SomeIpMessage", "structinet_1_1someip_1_1SomeIpMessage.html", "structinet_1_1someip_1_1SomeIpMessage" ]
+        [ "SomeIpMessage", "structinet_1_1someip_1_1SomeIpMessage.html", "structinet_1_1someip_1_1SomeIpMessage" ],
+        [ "Frame", "structinet_1_1someip_1_1Frame.html", "structinet_1_1someip_1_1Frame" ],
+        [ "Subscription", "structinet_1_1someip_1_1Subscription.html", "structinet_1_1someip_1_1Subscription" ],
+        [ "Assembler", "classinet_1_1someip_1_1Assembler.html", "classinet_1_1someip_1_1Assembler" ],
+        [ "WheelSpeed", "classinet_1_1someip_1_1WheelSpeed.html", "classinet_1_1someip_1_1WheelSpeed" ]
       ] ],
       [ "physicalenvironment", "namespaceinet_1_1physicalenvironment.html", [
         [ "SumoCoverageProbe", "classinet_1_1physicalenvironment_1_1SumoCoverageProbe.html", "classinet_1_1physicalenvironment_1_1SumoCoverageProbe" ],
@@ -221,11 +255,13 @@ var annotated_dup =
       ] ],
       [ "CamService", "classinet_1_1CamService.html", "classinet_1_1CamService" ],
       [ "CamStoppedVehicleDetector", "classinet_1_1CamStoppedVehicleDetector.html", "classinet_1_1CamStoppedVehicleDetector" ],
+      [ "CpmService", "classinet_1_1CpmService.html", "classinet_1_1CpmService" ],
       [ "DenmEventSource", "classinet_1_1DenmEventSource.html", "classinet_1_1DenmEventSource" ],
       [ "DenmService", "classinet_1_1DenmService.html", "classinet_1_1DenmService" ],
       [ "ItsG5ReplayEndpoint", "classinet_1_1ItsG5ReplayEndpoint.html", "classinet_1_1ItsG5ReplayEndpoint" ],
       [ "MapemService", "classinet_1_1MapemService.html", "classinet_1_1MapemService" ],
       [ "PerceptionService", "classinet_1_1PerceptionService.html", "classinet_1_1PerceptionService" ],
+      [ "SignalPriorityService", "classinet_1_1SignalPriorityService.html", "classinet_1_1SignalPriorityService" ],
       [ "SpatemService", "classinet_1_1SpatemService.html", "classinet_1_1SpatemService" ],
       [ "CooperativeCruiseControl", "classinet_1_1CooperativeCruiseControl.html", "classinet_1_1CooperativeCruiseControl" ],
       [ "CooperativeMergeApp", "classinet_1_1CooperativeMergeApp.html", "classinet_1_1CooperativeMergeApp" ],
@@ -241,6 +277,7 @@ var annotated_dup =
       [ "SumoHazardWarningApp", "classinet_1_1SumoHazardWarningApp.html", "classinet_1_1SumoHazardWarningApp" ],
       [ "SumoSignalAdvisoryReceiver", "classinet_1_1SumoSignalAdvisoryReceiver.html", "classinet_1_1SumoSignalAdvisoryReceiver" ],
       [ "SumoSignalAdvisorySender", "classinet_1_1SumoSignalAdvisorySender.html", "classinet_1_1SumoSignalAdvisorySender" ],
+      [ "ObservedStepClockServo", "classinet_1_1ObservedStepClockServo.html", "classinet_1_1ObservedStepClockServo" ],
       [ "SumoEmbeddedSession", "classinet_1_1SumoEmbeddedSession.html", "classinet_1_1SumoEmbeddedSession" ],
       [ "SumoMobility", "classinet_1_1SumoMobility.html", "classinet_1_1SumoMobility" ],
       [ "SumoMobilityBase", "classinet_1_1SumoMobilityBase.html", "classinet_1_1SumoMobilityBase" ],

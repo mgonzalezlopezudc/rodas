@@ -323,16 +323,32 @@ vam: VamService if vamEnabled {
     stationType = parent.stationType;
     @display(&quot;p=75,585&quot;);
 }" coords="35,458,83,527">
+<area shape="rect" href="rodas.applications.its.CpmService.html" title="cpm : CpmService
+
+Fixed lidar on a Salzburg crossing.
+
+Source:
+cpm: CpmService if cpmEnabled {
+    stationId = parent.stationId;
+}" alt="cpm : CpmService
+
+Fixed lidar on a Salzburg crossing.
+
+Source:
+cpm: CpmService if cpmEnabled {
+    stationId = parent.stationId;
+}" coords="335,238,375,299">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage.png" width="240" height="190" usemap="#rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage.png" width="363" height="190" usemap="#rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage"/>
 <map id="rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage" name="rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html" target="_parent" title="Compound Module VamVehicle" alt="" coords="73,81,170,109"/>
-<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,157,112,185"/>
-<area shape="rect" id="node3" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="136,157,235,185"/>
-<area shape="rect" id="node4" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="83,6,160,33"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html" target="_parent" title="Compound Module VamVehicle" alt="" coords="133,81,230,109"/>
+<area shape="rect" id="node2" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="6,157,104,185"/>
+<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="128,157,235,185"/>
+<area shape="rect" id="node4" href="rodas.applications.its.CpmService.html" target="_parent" title="Simple Module CpmService" alt="" coords="258,157,358,185"/>
+<area shape="rect" id="node5" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="143,6,220,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -496,6 +512,12 @@ Unresolved types are missing from the diagram.</p>
       <td>sumoManagerModule</td>
       <td>string</td>
       <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>cpmEnabled</td>
+      <td>bool</td>
+      <td>false</td>
       <td></td>
    </tr>
    <tr class="local">
@@ -1172,16 +1194,117 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>"^.position"</td>
       <td></td>
    </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.managerModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.rider</td>
+      <td>string</td>
+      <td>"rider"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.car</td>
+      <td>string</td>
+      <td>"car"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.riderLength</td>
+      <td>double</td>
+      <td>1.95m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.carLength</td>
+      <td>double</td>
+      <td>4.76m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.sensorOnly</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.obstructed</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.radius</td>
+      <td>double</td>
+      <td>40m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.timestampLagMs</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Measurement timestamp bias for the age experiment.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.delay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.interval</td>
+      <td>double</td>
+      <td>100ms</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.eastError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.northError</td>
+      <td>double</td>
+      <td>0m</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.CpmService" href="rodas.applications.its.CpmService.html">cpm</a>.budget</td>
+      <td>int</td>
+      <td>1394B</td>
+      <td></td>
+   </tr>
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">VamVehicle</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">SumoItsVehicle</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; ">mapemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">spatemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">localPorts</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2018</span><span style="color: #1a1a1a; font-style: italic; ">] : [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">];
+        </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">localPorts</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? (</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2018</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2009</span><span style="color: #1a1a1a; font-style: italic; ">] : [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2009</span><span style="color: #1a1a1a; font-style: italic; ">]) : (</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2018</span><span style="color: #1a1a1a; font-style: italic; ">] : [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">]);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=850,660&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">vam</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">VamService</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
@@ -1189,9 +1312,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,585&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
+        </span><span style="color: #1a1a1a; ">cpm</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CpmService</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
+        }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">vam</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">vam</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">vamEnabled</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">cpm</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">cpm</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cpmEnabled</span><span style="color: #1a1a1a; font-style: italic; ">;
 }
 
 </span></pre>

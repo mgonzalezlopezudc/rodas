@@ -14,6 +14,6 @@ var searchData=
   ['globalbusyratio_11',['globalBusyRatio',['../classinet_1_1ieee80211_1_1ItsG5Dcc.html#ad670c7a1404ba1d44c9f7d496c5e9d6f',1,'inet::ieee80211::ItsG5Dcc']]],
   ['globalchannelbusyratiosignal_12',['globalChannelBusyRatioSignal',['../classinet_1_1GeoNetworking.html#a7dbf40bb3dfa1645d96a574332b8c814',1,'inet::GeoNetworking']]],
   ['globalratio_13',['globalRatio',['../classinet_1_1ieee80211_1_1ItsG5Dcc.html#abd63f063a51a4a6e4a0dfde48c361bf8',1,'inet::ieee80211::ItsG5Dcc']]],
-  ['group_14',['group',['../structinet_1_1its_1_1SignalMovement.html#a95490f794e121ea2d57f3bce9ea76e6f',1,'inet::its::SignalMovement::group'],['../structinet_1_1visualizer_1_1SumoTrafficOsgVisualizer_1_1TrafficLayer.html#a6bdd00b42df5ab882d5a4ccecde53f17',1,'inet::visualizer::SumoTrafficOsgVisualizer::TrafficLayer::group']]],
+  ['group_14',['group',['../structinet_1_1its_1_1SignalMovement.html#a95490f794e121ea2d57f3bce9ea76e6f',1,'inet::its::SignalMovement::group'],['../structinet_1_1someip_1_1Subscription.html#aaddbd6111836d02c41562f336dbc9812',1,'inet::someip::Subscription::group'],['../structinet_1_1visualizer_1_1SumoTrafficOsgVisualizer_1_1TrafficLayer.html#a6bdd00b42df5ab882d5a4ccecde53f17',1,'inet::visualizer::SumoTrafficOsgVisualizer::TrafficLayer::group']]],
   ['groupradius_15',['groupRadius',['../classinet_1_1CamStoppedVehicleDetector.html#a25b496c622e2dafbac44ded63cba5932',1,'inet::CamStoppedVehicleDetector']]]
 ];

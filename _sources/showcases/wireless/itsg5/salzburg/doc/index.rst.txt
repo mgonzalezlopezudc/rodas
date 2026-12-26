@@ -445,6 +445,29 @@ marks the crossing. The sender's coordinates differ because the unit
 stands beside the road. The capture verifies the transmitted contents.
 Check reception separately at the car.
 
+Let the car assess a roadside observation
+-----------------------------------------
+
+Run this additional comparison from the same directory.
+
+.. code-block:: bash
+
+   rodas --release -u Cmdenv -c CpmCapture -r 0 --result-dir=results --sim-time-limit=3.2s
+
+Open ``results/roadside.pcap`` and look for BTP-B port 2009. The roadside
+unit sends Collective Perception Messages (CPMs). The first report
+describes a fixed sensor and two objects. Later reports can list one
+object even while the unit tracks two. The car uses the rider's reported
+centre, length, orientation and velocity to estimate when the rider's
+front will reach the crossing. The rider carries no radio.
+
+The report at 1.1 s triggers braking at about 1.102 s. At 2.95 s the
+front of the car is still 5.80 m upstream. Compare ``CpmLoss``, where
+the receiver listens on a different channel, with ``CpmBlocked``, where
+the roadside sensor cannot see the rider. Neither produces a brake
+command. In the second case the car still receives reports. Both the
+blind spot and the sensor coverage are assumptions of this experiment.
+
 What comes from Salzburg?
 -------------------------
 

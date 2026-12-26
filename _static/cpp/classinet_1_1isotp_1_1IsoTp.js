@@ -6,6 +6,7 @@ var classinet_1_1isotp_1_1IsoTp =
     ] ],
     [ "TxState", "classinet_1_1isotp_1_1IsoTp.html#a560b171a6b45209c020a4aacfd8873e8", [
       [ "IDLE", "classinet_1_1isotp_1_1IsoTp.html#a560b171a6b45209c020a4aacfd8873e8aa5daf7f2ebbba4975d61dab1c40188c7", null ],
+      [ "WAIT_FINAL", "classinet_1_1isotp_1_1IsoTp.html#a560b171a6b45209c020a4aacfd8873e8a6dd7114b6139a3393ca7c6bd5c7b2251", null ],
       [ "WAIT_FC", "classinet_1_1isotp_1_1IsoTp.html#a560b171a6b45209c020a4aacfd8873e8adccb89a1d27fda8e053a8556ff7f7d42", null ],
       [ "SEND_CF", "classinet_1_1isotp_1_1IsoTp.html#a560b171a6b45209c020a4aacfd8873e8a65455acfad6f4e11bf9c1a869f4a1dd0", null ]
     ] ],
@@ -29,6 +30,7 @@ var classinet_1_1isotp_1_1IsoTp =
     [ "isModuleStartStage", "classinet_1_1isotp_1_1IsoTp.html#ac5d2280ceb2436514455084f67ef9a85", null ],
     [ "isModuleStopStage", "classinet_1_1isotp_1_1IsoTp.html#ae104708f29c56592e99fea071a7fc000", null ],
     [ "isUpperMessage", "classinet_1_1isotp_1_1IsoTp.html#a053d0288ffb450e861b86aebc191ae4c", null ],
+    [ "notifyTransport", "classinet_1_1isotp_1_1IsoTp.html#a8fc77bb9e9afb09525827e037b7eda49", null ],
     [ "numInitStages", "classinet_1_1isotp_1_1IsoTp.html#ab15857964cb1b757be656274b63929a0", null ],
     [ "receiveSignal", "classinet_1_1isotp_1_1IsoTp.html#a8bd2122875d4de24e7fa7e3115eeb1f6", null ],
     [ "reportError", "classinet_1_1isotp_1_1IsoTp.html#a92a9f63ad228d6367ed0c68c60584c23", null ],
@@ -46,6 +48,7 @@ var classinet_1_1isotp_1_1IsoTp =
     [ "activeTxTargetAddr", "classinet_1_1isotp_1_1IsoTp.html#adef565fc7f42405dfd63dea41436bfd4", null ],
     [ "blockSize", "classinet_1_1isotp_1_1IsoTp.html#ad7106ab850b224f0bd894e5675c1cde6", null ],
     [ "brs", "classinet_1_1isotp_1_1IsoTp.html#a7c5e2961faea591e08827f168e00ba1c", null ],
+    [ "confirmEveryFrame", "classinet_1_1isotp_1_1IsoTp.html#adcfc2a7f32791c4d93165361b4e27af0", null ],
     [ "defaultRxCanId", "classinet_1_1isotp_1_1IsoTp.html#aab6a900990022fc10257f92657ec1f50", null ],
     [ "defaultTxCanId", "classinet_1_1isotp_1_1IsoTp.html#a090efdd7bce0c5f66e3a0730600286ed", null ],
     [ "extendedAddressing", "classinet_1_1isotp_1_1IsoTp.html#a29e7b1813fd2defdef55da2c66be08e7", null ],
@@ -63,6 +66,7 @@ var classinet_1_1isotp_1_1IsoTp =
     [ "nWftMax", "classinet_1_1isotp_1_1IsoTp.html#afad2be46d12797015d3ff5e536a7f7d1", null ],
     [ "paddingByte", "classinet_1_1isotp_1_1IsoTp.html#a754267be68446ea037539f4af1f02f2a", null ],
     [ "paddingEnabled", "classinet_1_1isotp_1_1IsoTp.html#af15e55181de1749d7822f509dbc25426", null ],
+    [ "quarantinedTreeId", "classinet_1_1isotp_1_1IsoTp.html#aa5939cf4208f3d88b6751db0c7aed6f7", null ],
     [ "rxActiveCanId", "classinet_1_1isotp_1_1IsoTp.html#aba4653d0b21acfc4074f216ee10b17d6", null ],
     [ "rxBuf", "classinet_1_1isotp_1_1IsoTp.html#aa84b938f5c6d66a00cb89e8887fbc993", null ],
     [ "rxCfInBlock", "classinet_1_1isotp_1_1IsoTp.html#aea59cafe96df5a8a5b553bb48458a299", null ],

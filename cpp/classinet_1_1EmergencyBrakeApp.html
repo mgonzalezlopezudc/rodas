@@ -112,6 +112,7 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:adb67708c6371567bf5f964db6b9699ff" id="r_adb67708c6371567bf5f964db6b9699ff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb67708c6371567bf5f964db6b9699ff">submitSnapshot</a> ()</td></tr>
 <tr class="memitem:a054e9233a2c383af14377bff2926283d" id="r_a054e9233a2c383af14377bff2926283d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a054e9233a2c383af14377bff2926283d">initialize</a> () override</td></tr>
 <tr class="memitem:a09e620bab71404989c782c63b1774b90" id="r_a09e620bab71404989c782c63b1774b90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09e620bab71404989c782c63b1774b90">receiveSignal</a> (cComponent *, simsignal_t, cObject *value, cObject *) override</td></tr>
 <tr class="memitem:a485c58338e620279bf696d4efa145320" id="r_a485c58338e620279bf696d4efa145320"><td class="memItemLeft" align="right" valign="top">simtime_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a485c58338e620279bf696d4efa145320">selectInterval</a> (simtime_t fallback, bool congested, const <a class="el" href="structinet_1_1ItsPositionSample.html">ItsPositionSample</a> &amp;sender) const</td></tr>
@@ -128,6 +129,7 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:abf0c17551a70f90c9a696992b4a65076" id="r_abf0c17551a70f90c9a696992b4a65076"><td class="memItemLeft" align="right" valign="top">cMessage *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf0c17551a70f90c9a696992b4a65076">timer</a> = nullptr</td></tr>
 <tr class="memitem:a48179dfebee8f712c6995cb3aad41c89" id="r_a48179dfebee8f712c6995cb3aad41c89"><td class="memItemLeft" align="right" valign="top">opp_component_ptr&lt; <a class="el" href="classinet_1_1SumoMobility.html">SumoMobility</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48179dfebee8f712c6995cb3aad41c89">mobility</a></td></tr>
 <tr class="memitem:a9d2e3b379dd6ee9ef22ddda0c7e4986f" id="r_a9d2e3b379dd6ee9ef22ddda0c7e4986f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d2e3b379dd6ee9ef22ddda0c7e4986f">braking</a> = false</td></tr>
+<tr class="memitem:a98919ed40e83f47e68f7b79de1f242cd" id="r_a98919ed40e83f47e68f7b79de1f242cd"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98919ed40e83f47e68f7b79de1f242cd">snapshot</a> = 0</td></tr>
 <tr class="memitem:ae5487b7686ba3b907f41d854c3be6519" id="r_ae5487b7686ba3b907f41d854c3be6519"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structinet_1_1its_1_1DenmActionId.html">its::DenmActionId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5487b7686ba3b907f41d854c3be6519">action</a></td></tr>
 <tr class="memitem:a4870596afab32eb6174725048e41f0d9" id="r_a4870596afab32eb6174725048e41f0d9"><td class="memItemLeft" align="right" valign="top">simtime_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4870596afab32eb6174725048e41f0d9">cancelAfter</a></td></tr>
 </table>
@@ -270,6 +272,31 @@ Protected Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const <a class="el" href="structinet_1_1ItsPositionSample.html">ItsPositionSample</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sender</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adb67708c6371567bf5f964db6b9699ff" name="adb67708c6371567bf5f964db6b9699ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb67708c6371567bf5f964db6b9699ff">&#9670;&#160;</a></span>submitSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inet::EmergencyBrakeApp::submitSnapshot </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -491,6 +518,28 @@ Protected Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">opp_component_ptr&lt;<a class="el" href="classinet_1_1ItsPosition.html">ItsPosition</a>&gt; inet::EmergencyBrakeApp::position</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a98919ed40e83f47e68f7b79de1f242cd" name="a98919ed40e83f47e68f7b79de1f242cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98919ed40e83f47e68f7b79de1f242cd">&#9670;&#160;</a></span>snapshot</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t inet::EmergencyBrakeApp::snapshot = 0</td>
         </tr>
       </table>
   </td>
