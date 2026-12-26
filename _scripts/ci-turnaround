@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compare completed verification runs of the same suite using GitHub CLI."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import json
+from pathlib import Path
 from statistics import median
 import subprocess
 
@@ -69,19 +69,47 @@ def fetch_run(number):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=int, nargs="+", help="verification run IDs")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--save", type=Path, metavar="FILE",
+                        help="save the fetched records in a new JSON file")
+    source.add_argument("--offline", type=Path, metavar="FILE",
+                        help="read only the saved records, without contacting GitHub")
+    args = parser.parse_args()
+    numbers = args.runs
+    if args.offline:
+        try:
+            records = json.loads(args.offline.read_text())
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        if not isinstance(records, dict):
+            parser.error("expected a JSON object keyed by run ID")
+        for number in numbers:
+            if str(number) not in records:
+                parser.error(f"run {number} is missing from {args.offline}")
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+
+        # Fetch each run once, retaining the requested order and repetitions below.
+        unique = dict.fromkeys(map(str, numbers))
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            records = dict(zip(unique, pool.map(fetch_run, unique)))
+
     samples = {"workflow": [], "debug": [], "release": []}
-    numbers = parser.parse_args().runs
-    # Limit concurrent GitHub requests and print runs in the requested order.
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for number, run in zip(numbers, pool.map(fetch_run, numbers)):
-            print(f"Run {number} (seconds)")
-            try:
-                rows = list(timings(run))
-            except (ValueError, KeyError) as error:
-                parser.error(f"{number} requires a completed verification workflow ({error})")
-            for mode, row in rows:
-                samples[mode].append(row)
-                show(mode, row)
+    for number in numbers:
+        print(f"Run {number} (seconds)")
+        try:
+            rows = list(timings(records[str(number)]))
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            parser.error(f"{number} requires a completed verification workflow ({error})")
+        for mode, row in rows:
+            samples[mode].append(row)
+            show(mode, row)
+    if args.save:
+        try:
+            with args.save.open("x") as output:
+                json.dump(records, output)
+        except OSError as error:
+            parser.error(str(error))
     if len(samples["debug"]) > 1:
         print("Median seconds [minimum to maximum]")
         for mode, rows in samples.items():

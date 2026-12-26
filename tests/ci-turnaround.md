@@ -12,6 +12,16 @@ _scripts/ci-turnaround 51770565283 51770692236 51770806816
 
 The script fetches up to four run records concurrently and prints them in argument order. Across eight local invocations covering five stock or five extended runs each, median time fell from 6.34 s to 2.53 s. The order of the serial and concurrent trials was reversed for the two suites. Output was byte-identical for each set of run IDs. This improves the time to inspect completed runs. It has no effect on the hosted workflow.
 
+When comparing several subsets, fetch the runs once and reuse the same snapshots. Choose a new file under `out/` for each collection.
+
+```sh
+mkdir -p out
+_scripts/ci-turnaround --save out/extended.json 51770565283 51770692236 51770806816
+_scripts/ci-turnaround --offline out/extended.json 51770806816 51770565283
+```
+
+Offline mode reads only the named file. It rejects missing IDs and applies the same first-attempt and success checks. A later rerun on GitHub will not appear in the snapshot. Omit both options to fetch current results.
+
 GitHub reports whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. Setup covers package installation, concurrent source fetches and all restores during installation, counting overlapping work once. Restores sum all cache restore steps, including those already counted in setup. Checks cover feature migration, smoke and native fixtures. Compare the columns separately.
 
 Total measures elapsed time from workflow creation to its final update. Runner seconds sum the job durations, including work running in parallel. Use this sum to compare resource use. It excludes queue time and billing rounding.
