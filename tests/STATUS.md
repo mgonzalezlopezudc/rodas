@@ -6,14 +6,17 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
-| [Extended verification](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51604738269) | 197 native fixtures passed in each of debug and release. Each mode verified 272 protocol verdicts. | [CAN and FlexRay verification record](model-performance.md). A fixture can select several runs. Some unit fixtures use output comparisons instead of protocol verdicts. |
-| Python checks | All 97 tests run by `make check-python` passed when this register was introduced. | Includes eleven inventory and review tests. The feature migration checks run separately with the simulator environment. |
+| [Local follow-up, 26 December 2026](../audit/automotive-twelfth-followup/README.md) | All 198 native fixtures passed in each build. The runner verified 272 protocol verdicts and 117 probe completions per build. | 163 files have per-run checks. The other 35 rely on fixture output expectations. Both builds passed 12 smoke scenarios and all five traffic awareness cases. |
+| [Earlier GitHub Actions verification](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51604738269) | 197 native fixtures passed in each of debug and release. Each mode verified 272 protocol verdicts. | [CAN and FlexRay verification record](model-performance.md). A fixture can select several runs. Some unit fixtures use output comparisons instead of protocol verdicts. |
+| Local Python checks, 26 December 2026 | All 106 tests in `make check-python` and three separate feature migration tests passed. | The runner tests use stand-ins. The local follow-up also exercised real simulator output. |
 | Scenario checks | At `cdd9f86`, 17 scripts passed in 33 invocations. The repetition check ran only in release. | This is an earlier result. These scripts were not rerun for the inventory change. |
 | Smoke and interoperability | The smoke suite checks scalar outcomes. The native suite includes replay of stored Vanetza messages. | The [external peer driver](protocol/itsg5/vanetza/run_interop.py) requires a separate run. A successful replay alone cannot establish live interoperability. |
 
 The [ordinary push and pull request jobs](README.md#continuous-integration) run Python, smoke checks and five focused native fixtures with stock INET. A green push alone does not establish a full extended run. The figures above are snapshots. See the [file classifications](#quality-by-test-file) for the current inventory.
 
 ## Review basis
+
+The [twelfth black-box review](../audit/automotive-twelfth-review/README.md) covered 237 files at `85c6f4a`. Its [follow-up](../audit/automotive-twelfth-followup/README.md) includes a separate review of each of the 15 files with source or claim changes. The additional claim covers per-run completion in the native runner.
 
 The register starts with the independent black-box review of 943 claims in 229 files at `cdd9f86`. Reviewers used test sources, configuration, helpers and reference material. The review also challenged the tests with 47 native mutations, 16 CAM trace edits and seven other negative controls. Each failed for the intended reason. Those controls cover selected claims.
 
@@ -41,16 +44,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**14 files** have a [recorded review](quality/reviews.csv). The remaining **223** match the [initial baseline](quality/baseline.sha256).
+**28 files** have a [recorded review](quality/reviews.csv). The remaining **209** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 308 |
-| Regression | 121 | 661 |
+| Regression | 121 | 662 |
 | Mixed | 77 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **237** | **976** |
+| **Total** | **237** | **977** |
 
 ## Open claims
 
@@ -64,7 +67,7 @@ Both MACs check the complete CAN payload for the same packet tree, starting with
 
 Which filler values does the applicable padding profile permit? · ISO 15765-2:2024 preview 11.3.2 unavailable
 
-The receiver sees default CC padding before reassembly on the short and final frames. A separate addressing case exercises A5. The available preview omits the padding rules. Consult full padding and optimization clauses before asserting configurability.
+The receiver sees 0xCC padding before reassembly on the Classical Single Frame and both final Consecutive Frames. The available preview omits the padding rules. Consult full padding and optimization clauses before asserting configurability.
 
 **radio-057** · [GeoNetworkingOrientedGbc.test](protocol/itsg5/GeoNetworkingOrientedGbc.test) · unresolved
 
@@ -133,7 +136,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check.py](../examples/automotive/awareness/check.py) | Baseline | Regression | 0 | 6 | 0 | VAM totals and motion extrema |
+| [check.py](../examples/automotive/awareness/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | VAM totals and motion extrema |
 
 ### `examples/automotive/connected`
 
@@ -231,14 +234,14 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [AutomotiveEventChainCanvasVisualizer_1.test](misc/sumo/AutomotiveEventChainCanvasVisualizer_1.test) | Baseline | Regression | 0 | 3 | 0 | Panel presence follows display setting in both gateway states |
+| [AutomotiveEventChainCanvasVisualizer_1.test](misc/sumo/AutomotiveEventChainCanvasVisualizer_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Panel presence follows display setting in both gateway states |
 | [AutomotiveEventChainCanvasVisualizer_2.test](misc/sumo/AutomotiveEventChainCanvasVisualizer_2.test) | Baseline | Regression | 0 | 2 | 0 | One exact Ethernet verification and no slot 3 receipt or brake acceptance during the cut scenario |
-| [SumoDynamicHost.test](misc/sumo/SumoDynamicHost.test) | Baseline | Regression | 0 | 4 | 0 | Sampled hosts have distinct bindings, addresses and antenna positions before sending |
+| [SumoDynamicHost.test](misc/sumo/SumoDynamicHost.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Sampled hosts have distinct bindings, addresses and antenna positions before sending |
 | [SumoDynamicPedestrian.test](misc/sumo/SumoDynamicPedestrian.test) | Baseline | Regression | 0 | 4 | 0 | Pedestrian creation requires observation |
 | [SumoEmbeddedSession.test](misc/sumo/SumoEmbeddedSession.test) | Baseline | Regression | 0 | 4 | 0 | Two embedded opens restart the same initial traffic |
-| [SumoItsG5.test](misc/sumo/SumoItsG5.test) | Baseline | Mixed | 9 | 2 | 0 | Encoded CAM time equals configured position determination time modulo 65536 |
+| [SumoItsG5.test](misc/sumo/SumoItsG5.test) | gpt-6.2-sol | Mixed | 9 | 2 | 0 | Encoded CAM time equals configured position determination time modulo 65536 |
 | [SumoItsG5Intersection.test](misc/sumo/SumoItsG5Intersection.test) | Baseline | Regression | 0 | 8 | 0 | Both live vehicles receive the configured MAPEM ingress connection and signal group |
-| [SumoLaneAreaDetector.test](misc/sumo/SumoLaneAreaDetector.test) | Baseline | Regression | 0 | 2 | 0 | Both backends report detector entry, halt, movement and exit |
+| [SumoLaneAreaDetector.test](misc/sumo/SumoLaneAreaDetector.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Both backends report detector entry, halt, movement and exit |
 | [SumoMobility.test](misc/sumo/SumoMobility.test) | Baseline | Regression | 0 | 4 | 0 | Step completion follows paired mobility notifications and exposes current poses for accepted ticks only |
 | [SumoPedestrianMobility.test](misc/sumo/SumoPedestrianMobility.test) | Baseline | Regression | 0 | 4 | 0 | Vehicle and pedestrian share a name with independent bindings and invalid binds rejected |
 | [SumoPedestrianObservation.test](misc/sumo/SumoPedestrianObservation.test) | Baseline | Regression | 0 | 3 | 0 | Unavailable and riding people retain trip events without usable samples |
@@ -268,17 +271,17 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [AutomotiveBusCanvasVisualizer_1.test](module/AutomotiveBusCanvasVisualizer_1.test) | Baseline | Regression | 0 | 2 | 0 | LIN panel switches with displayBus and reports the synthetic header and missing response |
 | [FlexRayApplicationEvents_1.test](module/FlexRayApplicationEvents_1.test) | Baseline | Regression | 0 | 5 | 0 | All selected AB pairs after integration arrive exactly once |
-| [FlexRayApplicationMessageIdentity_1.test](module/FlexRayApplicationMessageIdentity_1.test) | Baseline | Regression | 0 | 4 | 0 | Sequence overflow at maximum plus one |
+| [FlexRayApplicationMessageIdentity_1.test](module/FlexRayApplicationMessageIdentity_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Sequence overflow at maximum plus one |
 | [FlexRayBufferRecording_1.test](module/FlexRayBufferRecording_1.test) | Baseline | Regression | 0 | 2 | 0 | Complete buffer TSV sequence |
 | [FlexRayFaultLinkConfiguration_1.test](module/FlexRayFaultLinkConfiguration_1.test) | Baseline | Regression | 0 | 5 | 0 | Low leaves corruption armed and a later arm replaces its predecessor |
 | [FlexRayInvalidConfiguration_1.test](module/FlexRayInvalidConfiguration_1.test) | Baseline | Mixed | 2 | 2 | 0 | Odd cycle maximum at 62 and 63 |
-| [FlexRayLatestValueReception_1.test](module/FlexRayLatestValueReception_1.test) | Baseline | Regression | 0 | 6 | 0 | One missing redundant copy still allows delivery |
+| [FlexRayLatestValueReception_1.test](module/FlexRayLatestValueReception_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | One missing redundant copy still allows delivery |
 | [FlexRayMultiStreamTraffic_1.test](module/FlexRayMultiStreamTraffic_1.test) | Baseline | Regression | 0 | 4 | 0 | Static periodic releases, redundant equality and reset |
 | [FlexRaySporadicTraffic_1.test](module/FlexRaySporadicTraffic_1.test) | Baseline | Regression | 0 | 4 | 0 | Seeded sporadic timing and periodic coexistence |
 | [FlexRayStarBranchState_1.test](module/FlexRayStarBranchState_1.test) | Baseline | Regression | 0 | 2 | 0 | Sleeping and busy command handling and strict XML |
 | [FlexRayWireRecording_1.test](module/FlexRayWireRecording_1.test) | Baseline | Regression | 0 | 3 | 0 | Recording a PHY requires node status |
 | [Ieee80211RadioRemoval_1.test](module/Ieee80211RadioRemoval_1.test) | Baseline | Regression | 0 | 1 | 0 | ERP broadcast survives removal of the transmitter |
-| [PacketExchangeCanvasVisualizer_1.test](module/PacketExchangeCanvasVisualizer_1.test) | Baseline | Regression | 0 | 2 | 0 | The roadside source resubmits identical bytes and the relay and recipients have distinct signal counts |
+| [PacketExchangeCanvasVisualizer_1.test](module/PacketExchangeCanvasVisualizer_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Two roadside submissions carry matching bytes. The vehicle and receiver each signal one acceptance and the relay signals forwarding without acceptance. |
 | [PacketExchangeCanvasVisualizer_2.test](module/PacketExchangeCanvasVisualizer_2.test) | Baseline | Regression | 0 | 4 | 0 | Both layers ignore the background packet |
 | [WireJunctionTransmissionTracking_1.test](module/WireJunctionTransmissionTracking_1.test) | Baseline | Regression | 0 | 2 | 0 | Sequential traffic leaves one tracked transmission per tap after each callback |
 | [can_lifecycle.test](module/can_lifecycle.test) | Baseline | Regression | 0 | 1 | 0 | Sender lifecycle changes deliveries |
@@ -314,17 +317,17 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso11898DataPhaseSampling.test](protocol/can/Iso11898DataPhaseSampling.test) | Baseline | Regression | 0 | 4 | 0 | Small mismatches and a matched FD control allow delivery |
 | [Iso11898ErrorAndOverloadFrames.test](protocol/can/Iso11898ErrorAndOverloadFrames.test) | Baseline | Supported | 3 | 0 | 0 | Lone sender progresses to passive |
 | [Iso11898ErrorConfinement.test](protocol/can/Iso11898ErrorConfinement.test) | Baseline | Mixed | 3 | 1 | 0 | TEC crosses the passive threshold and returns to 127 while REC rises to 16 then falls |
-| [Iso11898FaultInjection.test](protocol/can/Iso11898FaultInjection.test) | Baseline | Mixed | 10 | 21 | 0 | Bad Classical CRC suppresses ACK and triggers the receiver at the first EOF bit |
+| [Iso11898FaultInjection.test](protocol/can/Iso11898FaultInjection.test) | gpt-6.2-sol | Mixed | 10 | 21 | 0 | Bad Classical CRC suppresses ACK and triggers the receiver at the first EOF bit |
 | [Iso11898FdAckTiming.test](protocol/can/Iso11898FdAckTiming.test) | Baseline | Mixed | 4 | 1 | 0 | FD accepts one or two recessive CRC delimiter bits |
 | [Iso11898MalformedFrameAck.test](protocol/can/Iso11898MalformedFrameAck.test) | Baseline | Mixed | 4 | 2 | 0 | Receiver receives dynamic stuff detector indication |
 | [Iso11898MixedGenerationAndAck.test](protocol/can/Iso11898MixedGenerationAndAck.test) | Baseline | Mixed | 3 | 1 | 0 | No eligible XL acknowledger produces ACK failure |
 | [Iso11898NominalSampling.test](protocol/can/Iso11898NominalSampling.test) | Baseline | Mixed | 1 | 2 | 0 | Receiver originates the active error flag |
 | [Iso11898PassiveErrorAndOverload.test](protocol/can/Iso11898PassiveErrorAndOverload.test) | Baseline | Regression | 0 | 3 | 0 | Passive receiver’s local error allows a peer to validate |
-| [Iso11898QueueingAndLoopback.test](protocol/can/Iso11898QueueingAndLoopback.test) | Baseline | Mixed | 1 | 6 | 0 | One-shot mode still permits re-arbitration |
+| [Iso11898QueueingAndLoopback.test](protocol/can/Iso11898QueueingAndLoopback.test) | gpt-6.2-sol | Mixed | 1 | 6 | 0 | One-shot mode still permits re-arbitration |
 | [Iso11898RateSwitchEdges.test](protocol/can/Iso11898RateSwitchEdges.test) | Baseline | Supported | 1 | 0 | 0 | FD samples before and through BRS and CRC delimiter |
 | [Iso11898ReceiverTrailerSampling.test](protocol/can/Iso11898ReceiverTrailerSampling.test) | Baseline | Mixed | 4 | 2 | 0 | Dominant Classical ACK delimiter causes form error |
 | [Iso11898SaturatedBusOffRecovery.test](protocol/can/Iso11898SaturatedBusOffRecovery.test) | Baseline | Mixed | 2 | 1 | 0 | A reports error-passive at TEC 128 and bus-off at TEC 256 |
-| [Iso11898SuspendAndExceptions.test](protocol/can/Iso11898SuspendAndExceptions.test) | Baseline | Mixed | 5 | 8 | 0 | A enters passive at TEC 128 and reaches 136 on the seventeenth scheduled error |
+| [Iso11898SuspendAndExceptions.test](protocol/can/Iso11898SuspendAndExceptions.test) | gpt-6.2-sol | Mixed | 5 | 8 | 0 | A enters passive at TEC 128 and reaches 136 on the seventeenth scheduled error |
 | [Iso11898TransmitterDelayCompensation.test](protocol/can/Iso11898TransmitterDelayCompensation.test) | Baseline | Mixed | 3 | 4 | 0 | Bit comparison occurs at SSP and reaction at the following sample point |
 | [Iso11898XlAckTiming.test](protocol/can/Iso11898XlAckTiming.test) | Baseline | Mixed | 3 | 3 | 0 | Receiver samples DAS including AH2 before acknowledging |
 | [Iso11898XlBerSweep.test](protocol/can/Iso11898XlBerSweep.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | CAN XL data error law across payload lengths and held-out rates |
@@ -342,7 +345,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [FlexRayActiveStarOverrun.test](protocol/flexray/FlexRayActiveStarOverrun.test) | Baseline | Regression | 0 | 2 | 0 | Star-connected sender aborts a late dynamic transmission |
 | [FlexRayActiveStarRuntimeIsolation.test](protocol/flexray/FlexRayActiveStarRuntimeIsolation.test) | Baseline | Regression | 0 | 2 | 0 | Busy no-op and quiescent changes emit only two events |
 | [FlexRayActiveStarWakeup.test](protocol/flexray/FlexRayActiveStarWakeup.test) | Baseline | Mixed | 2 | 1 | 0 | Single symbol fails and a full pattern wakes the star |
-| [FlexRayActiveStarWakeupInFlight.test](protocol/flexray/FlexRayActiveStarWakeupInFlight.test) | Baseline | Regression | 0 | 2 | 0 | Wake during transmission forwards the remaining suffix |
+| [FlexRayActiveStarWakeupInFlight.test](protocol/flexray/FlexRayActiveStarWakeupInFlight.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Wake during transmission forwards the remaining suffix |
 | [FlexRayBufferOutcomes.test](protocol/flexray/FlexRayBufferOutcomes.test) | Baseline | Regression | 0 | 4 | 0 | Write rejection reasons and unwritten null behavior |
 | [FlexRayConfiguredHeaderCrc.test](protocol/flexray/FlexRayConfiguredHeaderCrc.test) | Baseline | Supported | 2 | 0 | 0 | Configured bad header CRC is transmitted with correct frame CRC |
 | [FlexRayDigitalBitCorruption.test](protocol/flexray/FlexRayDigitalBitCorruption.test) | Baseline | Regression | 0 | 4 | 0 | Fault link flips exactly the selected bits |
@@ -411,7 +414,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso15765CanFdAndAddressing.test](protocol/isotp/Iso15765CanFdAndAddressing.test) | Baseline | Unresolved | 1 | 1 | 1 | Does extended addressing require the target in the first CAN data byte? |
 | [Iso15765FlowControlAndTimers.test](protocol/isotp/Iso15765FlowControlAndTimers.test) | Baseline | Mixed | 5 | 3 | 0 | Exceeding the receiver buffer by one byte produces overflow and stops further segmented transmission |
 | [Iso15765InternalLoopback.test](protocol/isotp/Iso15765InternalLoopback.test) | Baseline | Regression | 0 | 4 | 0 | Internal loopback leaves the bus silent and a normal sender activates the observers |
-| [Iso15765SingleAndMultiFrame.test](protocol/isotp/Iso15765SingleAndMultiFrame.test) | Baseline | Unresolved | 8 | 6 | 1 | Which filler values does the applicable padding profile permit? |
+| [Iso15765SingleAndMultiFrame.test](protocol/isotp/Iso15765SingleAndMultiFrame.test) | gpt-6.2-sol | Unresolved | 8 | 6 | 1 | Which filler values does the applicable padding profile permit? |
 | [Iso15765Timeouts.test](protocol/isotp/Iso15765Timeouts.test) | Baseline | Mixed | 3 | 3 | 0 | The sender flow-control timer starts at FF confirmation and reaches its configured one-second lower bound without a grant |
 
 ### `tests/protocol/itsg5`
@@ -430,7 +433,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [ItsG5EndToEnd.test](protocol/itsg5/ItsG5EndToEnd.test) | Baseline | Mixed | 2 | 1 | 0 | Use format-appropriate GeoNetworking encapsulation at every observed hop |
 | [ItsPosition.test](protocol/itsg5/ItsPosition.test) | Baseline | Regression | 0 | 2 | 0 | Sample at a nonzero geographic origin and epoch |
 | [MapemDissemination.test](protocol/itsg5/MapemDissemination.test) | Baseline | Mixed | 2 | 4 | 0 | Use MAPEM port 2003 in the selected SHB stack |
-| [SpatemDissemination.test](protocol/itsg5/SpatemDissemination.test) | Baseline | Unresolved | 3 | 3 | 1 | Does TimeMark require the indefinite value at exactly one hour? |
+| [SpatemDissemination.test](protocol/itsg5/SpatemDissemination.test) | gpt-6.2-sol | Unresolved | 3 | 3 | 1 | Does TimeMark require the indefinite value at exactly one hour? |
 | [VanetzaInteroperability.test](protocol/itsg5/VanetzaInteroperability.test) | Baseline | Unresolved | 1 | 5 | 1 | Which single-hop broadcast octets carry DCC-MCO? |
 
 ### `tests/protocol/itsg5/vanetza`
@@ -473,7 +476,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [test_changed.py](runner/test_changed.py) | gpt-6.1-terra | Regression | 0 | 3 | 0 | Select local fixture edits relative to a Git revision |
-| [test_native_runner.py](runner/test_native_runner.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Native dispatch, selection, isolation, failure and profiling |
+| [test_native_runner.py](runner/test_native_runner.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Native dispatch, selection, isolation, failure and profiling |
 | [test_performance.py](runner/test_performance.py) | gpt-6.1-terra | Regression | 0 | 6 | 0 | Gate replay and per-mode timing comparisons and suppress new timing files on failure |
 | [test_quality.py](runner/test_quality.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Test classification catches missing files, incomplete records and stale reports |
 | [test_setenv.py](runner/test_setenv.py) | Baseline | Regression | 0 | 1 | 0 | Build environment selection and validation |

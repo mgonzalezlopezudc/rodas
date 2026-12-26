@@ -35,6 +35,8 @@ def warning_positions(capture):
             # Active DENM UPER layout: 48 header bits, 9 option bits, 48 ActionId bits
             # and two 42-bit timestamps precede the constrained 31/32-bit coordinates.
             bits = "".join(f"{byte:08b}" for byte in frame[94:])
+            if int(bits[57:89], 2) != 102:
+                raise ValueError("Unexpected originating station in DENM ActionID")
             sequence = int(bits[89:105], 2)
             detection = int(bits[105:147], 2)
             latitude = int(bits[189:220], 2) - 900000000

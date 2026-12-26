@@ -1,0 +1,199 @@
+file,release,debug,per_run_check,verified_runs_per_build
+tests/misc/sumo/AutomotiveEventChainCanvasVisualizer_1.test,PASS,PASS,probe marker,4
+tests/misc/sumo/AutomotiveEventChainCanvasVisualizer_2.test,PASS,PASS,,
+tests/misc/sumo/SumoDynamicHost.test,PASS,PASS,probe marker,3
+tests/misc/sumo/SumoDynamicPedestrian.test,PASS,PASS,probe marker,3
+tests/misc/sumo/SumoEmbeddedSession.test,PASS,PASS,,
+tests/misc/sumo/SumoItsG5.test,PASS,PASS,,
+tests/misc/sumo/SumoItsG5Intersection.test,PASS,PASS,probe marker,7
+tests/misc/sumo/SumoLaneAreaDetector.test,PASS,PASS,probe marker,4
+tests/misc/sumo/SumoMobility.test,PASS,PASS,probe marker,3
+tests/misc/sumo/SumoPedestrianMobility.test,PASS,PASS,probe marker,3
+tests/misc/sumo/SumoPedestrianObservation.test,PASS,PASS,probe marker,3
+tests/misc/sumo/SumoPhysicalEnvironment.test,PASS,PASS,probe marker,2
+tests/misc/sumo/SumoRoadOsgVisualization.test,PASS,PASS,probe marker,5
+tests/misc/sumo/SumoRouteControl.test,PASS,PASS,probe marker,10
+tests/misc/sumo/SumoSignalAdvisory.test,PASS,PASS,probe marker,8
+tests/misc/sumo/SumoSpeedControl.test,PASS,PASS,probe marker,14
+tests/misc/sumo/SumoSynchronization.test,PASS,PASS,probe marker,9
+tests/misc/sumo/SumoTraCISession.test,PASS,PASS,,
+tests/misc/sumo/SumoTrafficLightControl.test,PASS,PASS,probe marker,6
+tests/misc/sumo/SumoTrafficLightOffsetTiming.test,PASS,PASS,probe marker,2
+tests/misc/sumo/SumoTrafficLightOsgVisualization.test,PASS,PASS,probe marker,3
+tests/misc/sumo/SumoTrafficLightTiming.test,PASS,PASS,probe marker,4
+tests/misc/sumo/SumoTrafficOsgVisualization.test,PASS,PASS,probe marker,2
+tests/misc/sumo/SumoVehicleApproach.test,PASS,PASS,probe marker,4
+tests/misc/sumo/SumoVehicleEquipment.test,PASS,PASS,probe marker,12
+tests/misc/sumo/SumoVehicleGeometry.test,PASS,PASS,,
+tests/module/AutomotiveBusCanvasVisualizer_1.test,PASS,PASS,probe marker,2
+tests/module/FlexRayApplicationEvents_1.test,PASS,PASS,,
+tests/module/FlexRayApplicationMessageIdentity_1.test,PASS,PASS,,
+tests/module/FlexRayBufferRecording_1.test,PASS,PASS,,
+tests/module/FlexRayFaultLinkConfiguration_1.test,PASS,PASS,,
+tests/module/FlexRayInvalidConfiguration_1.test,PASS,PASS,,
+tests/module/FlexRayLatestValueReception_1.test,PASS,PASS,,
+tests/module/FlexRayMultiStreamTraffic_1.test,PASS,PASS,,
+tests/module/FlexRaySporadicTraffic_1.test,PASS,PASS,,
+tests/module/FlexRayStarBranchState_1.test,PASS,PASS,,
+tests/module/FlexRayWireRecording_1.test,PASS,PASS,,
+tests/module/Ieee80211RadioRemoval_1.test,PASS,PASS,,
+tests/module/PacketExchangeCanvasVisualizer_1.test,PASS,PASS,probe marker,2
+tests/module/PacketExchangeCanvasVisualizer_2.test,PASS,PASS,probe marker,2
+tests/module/WireJunctionTransmissionTracking_1.test,PASS,PASS,,
+tests/module/can_lifecycle.test,PASS,PASS,,
+tests/module/can_pcap_socketcan.test,PASS,PASS,,
+tests/module/j1939_single_frame.test,PASS,PASS,,
+tests/module/uds_read_data.test,PASS,PASS,,
+tests/module/uds_unknown_did.test,PASS,PASS,,
+tests/protocol/can/Iso11898AcceptanceFilter.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898Arbitration.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ArbitrationNoAck.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ArbitrationTie.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898BitTimingModel.test,PASS,PASS,protocol verdict,3
+tests/protocol/can/Iso11898BitTimingViolations.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898BusOffRecovery.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CanAppFeatures.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CanFdBrs.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CanFdDlcAndEsi.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CanXlPayload.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CanXlPriorityAndVcid.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ClassicFormError.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ClassicalAckTiming.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ClassicalCanExchange.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CoWinnerAckTiming.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898CoWinnerTransmitterDelay.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ControllerDecisions.test,PASS,PASS,protocol verdict,2
+tests/protocol/can/Iso11898ControllerModes.test,PASS,PASS,protocol verdict,2
+tests/protocol/can/Iso11898CounterPolarity.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898DataPhaseSampling.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ErrorAndOverloadFrames.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ErrorConfinement.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898FaultInjection.test,PASS,PASS,protocol verdict,2
+tests/protocol/can/Iso11898FdAckTiming.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898MalformedFrameAck.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898MixedGenerationAndAck.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898NominalSampling.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898PassiveErrorAndOverload.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898QueueingAndLoopback.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898RateSwitchEdges.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898ReceiverTrailerSampling.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898SaturatedBusOffRecovery.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898SuspendAndExceptions.test,PASS,PASS,protocol verdict,4
+tests/protocol/can/Iso11898TransmitterDelayCompensation.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898XlAckTiming.test,PASS,PASS,protocol verdict,1
+tests/protocol/can/Iso11898XlBerSweep.test,PASS,PASS,protocol verdict,4
+tests/protocol/can/Iso11898XlResXlException.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarCluster.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarCollisionLevel.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarContention.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarForwarding.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarFrameDuringWakeupIdle.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarOverrun.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarRuntimeIsolation.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarWakeup.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayActiveStarWakeupInFlight.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayBufferOutcomes.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayConfiguredHeaderCrc.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDigitalBitCorruption.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDigitalLinkOmission.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicAlreadyBusy.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicCutoff.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicDualChannel.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicFinalMinislot.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicFrameAfterNoise.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicFrameValidation.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicLatestTx.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicMinislots.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicNoiseRecovery.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicOverrun.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicSegmentOffset.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayDynamicSlotRollover.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayFrameValidation.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayNormalCorrectionResult.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayNormalPassiveRecovery.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayPassiveClockMeasurement.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayScriptedDrift.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayStaticActionPoint.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayStaticDualChannel.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayStaticNullFrame.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayStaticSingleShot.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRaySyncBounds.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRaySyncCorrection.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRaySyncCrossChannelContentError.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRaySyncLoss.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRaySyncOffsetBoundary.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRaySyncRatePairing.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstart.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartAbort.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartAbortLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartBusyChannel.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartBusyChannelLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartCasAtIdle.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartCasAtIdleLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartInsufficientPeers.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartInsufficientPeersLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartNoiseAtIdleLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartOneIdleChannel.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdColdstartOneIdleChannelLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdLateIntegration.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdLateIntegrationBoundary.test,PASS,PASS,protocol verdict,2
+tests/protocol/flexray/FlexRayTtdLateIntegrationBoundaryB.test,PASS,PASS,protocol verdict,2
+tests/protocol/flexray/FlexRayTtdLifecycle.test,PASS,PASS,protocol verdict,2
+tests/protocol/flexray/FlexRayTtdPartialWakeup.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdSimultaneousColdstart.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayTtdStartupChannelSelection.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupFrameDuringIdle.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupHeader.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupHeaderLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupListenInterrupted.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupListenInterruptedLongListen.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupPattern.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupRejection.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWakeupWithoutHost.test,PASS,PASS,protocol verdict,1
+tests/protocol/flexray/FlexRayWireObservation.test,PASS,PASS,protocol verdict,1
+tests/protocol/isotp/Iso15765CanFdAndAddressing.test,PASS,PASS,protocol verdict,2
+tests/protocol/isotp/Iso15765FlowControlAndTimers.test,PASS,PASS,protocol verdict,3
+tests/protocol/isotp/Iso15765InternalLoopback.test,PASS,PASS,protocol verdict,2
+tests/protocol/isotp/Iso15765SingleAndMultiFrame.test,PASS,PASS,protocol verdict,2
+tests/protocol/isotp/Iso15765Timeouts.test,PASS,PASS,protocol verdict,4
+tests/protocol/itsg5/BtpDemultiplexing.test,PASS,PASS,protocol verdict,2
+tests/protocol/itsg5/CamCongestionFeedback.test,PASS,PASS,protocol verdict,5
+tests/protocol/itsg5/CamDissemination.test,PASS,PASS,protocol verdict,9
+tests/protocol/itsg5/DenmDissemination.test,PASS,PASS,protocol verdict,12
+tests/protocol/itsg5/DenmEventSourceCoordinates.test,PASS,PASS,,
+tests/protocol/itsg5/GeoNetworkingDccNet.test,PASS,PASS,protocol verdict,3
+tests/protocol/itsg5/GeoNetworkingGbc.test,PASS,PASS,protocol verdict,16
+tests/protocol/itsg5/GeoNetworkingOrientedGbc.test,PASS,PASS,protocol verdict,10
+tests/protocol/itsg5/GeoNetworkingShb.test,PASS,PASS,protocol verdict,7
+tests/protocol/itsg5/ItsG5EndToEnd.test,PASS,PASS,protocol verdict,3
+tests/protocol/itsg5/ItsPosition.test,PASS,PASS,protocol verdict,1
+tests/protocol/itsg5/MapemDissemination.test,PASS,PASS,protocol verdict,1
+tests/protocol/itsg5/SpatemDissemination.test,PASS,PASS,protocol verdict,4
+tests/protocol/itsg5/VanetzaInteroperability.test,PASS,PASS,protocol verdict,1
+tests/protocol/lin/LinMasterPolling.test,PASS,PASS,protocol verdict,1
+tests/protocol/lin/LinSchedules.test,PASS,PASS,protocol verdict,2
+tests/protocol/lin/LinUnconditional.test,PASS,PASS,protocol verdict,3
+tests/protocol/someip/SomeIpDiscovery.test,PASS,PASS,protocol verdict,9
+tests/protocol/wifi/itsg5/HcfDataAdmission.test,PASS,PASS,protocol verdict,2
+tests/protocol/wifi/itsg5/ItsG5DccAirtime.test,PASS,PASS,protocol verdict,8
+tests/protocol/wifi/itsg5/ItsG5LocalBusyRatio.test,PASS,PASS,protocol verdict,1
+tests/protocol/wifi/itsg5/ItsG5Profile1.test,PASS,PASS,protocol verdict,5
+tests/protocol/wifi/itsg5/ItsG5Profile2Congestion.test,PASS,PASS,protocol verdict,2
+tests/protocol/wifi/itsg5/ItsG5Profile2Formats.test,PASS,PASS,protocol verdict,13
+tests/protocol/wifi/itsg5/NgvPpdu.test,PASS,PASS,protocol verdict,8
+tests/protocol/wifi/itsg5/OcbDataExchange.test,PASS,PASS,protocol verdict,3
+tests/protocol/wifi/itsg5/OcbEdca.test,PASS,PASS,protocol verdict,4
+tests/protocol/wifi/itsg5/OcbReceiveFiltering.test,PASS,PASS,protocol verdict,3
+tests/unit/BrakeCommand_1.test,PASS,PASS,,
+tests/unit/CanBitTiming_1.test,PASS,PASS,,
+tests/unit/CanFrameVectors_1.test,PASS,PASS,,
+tests/unit/CanProtocolPrinter_1.test,PASS,PASS,,
+tests/unit/FlexRayApplicationMessageCodec_1.test,PASS,PASS,,
+tests/unit/FlexRayClockCorrection_1.test,PASS,PASS,,
+tests/unit/FlexRayFrameCodec_1.test,PASS,PASS,,
+tests/unit/GeoNetworkingArea_1.test,PASS,PASS,,
+tests/unit/GeoNetworkingIntrospection_1.test,PASS,PASS,,
+tests/unit/Ieee80211Ofdm10MHzBandwidth_1.test,PASS,PASS,,
+tests/unit/SumoRoadGeometry.test,PASS,PASS,,
+tests/unit/VamCodec_1.test,PASS,PASS,,

@@ -88,6 +88,7 @@ class IdentityDriver : public cSimpleModule, public LifecycleController, public 
     using cListener::finish;
     std::vector<uint32_t> sent[2];
     int observerWrites = 0;
+    bool overflowChecked = false;
 
     void receiveSignal(cComponent *source, simsignal_t, cObject *object, cObject *) override
     {
@@ -175,11 +176,14 @@ class IdentityDriver : public cSimpleModule, public LifecycleController, public 
             }
             if (!overflowCaught)
                 throw cRuntimeError("Expected sequence overflow error at UINT32_MAX + 1");
+            overflowChecked = true;
         }
     }
 
     void finish() override
     {
+        if (!overflowChecked)
+            throw cRuntimeError("Missing sequence overflow check");
         auto rxApp = check_and_cast<ObservedDemoApp *>(
                 getParentModule()->getSubmodule("observer")->getSubmodule("host"));
         // Verify wire deliveries: AB redundant slot 3 (id=1, usefulBytes=2 despite 16B static padding) and

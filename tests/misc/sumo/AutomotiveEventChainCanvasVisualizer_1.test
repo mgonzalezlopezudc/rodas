@@ -26,6 +26,7 @@ class ChainProbe : public cSimpleModule, public cListener
 {
     using cListener::finish;
     int64_t trigger = -1;
+    int samples = 0;
 
     void receiveSignal(cComponent *, simsignal_t, intval_t serial, cObject *details) override
     {
@@ -44,6 +45,11 @@ class ChainProbe : public cSimpleModule, public cListener
     {
         bool before = msg->isName("before");
         bool release = msg->isName("release");
+        if (!((samples == 0 && before && simTime() == SimTime(800, SIMTIME_MS)) ||
+              (samples == 1 && release && simTime() == SimTime(810600, SIMTIME_US)) ||
+              (samples == 2 && msg->isName("after") && simTime() == SimTime(813, SIMTIME_MS))))
+            throw cRuntimeError("Unexpected event chain sample at %s", simTime().str().c_str());
+        ++samples;
         delete msg;
         auto network = getParentModule();
         bool enabled = network->getSubmodule("eventChainVisualizer")->par("displayEventChain");
@@ -81,7 +87,12 @@ class ChainProbe : public cSimpleModule, public cListener
             }
         }
     }
-    void finish() override { EV_INFO << "Checked automotive event observations" << endl; }
+    void finish() override
+    {
+        if (samples != 3)
+            throw cRuntimeError("Expected 3 canvas samples, observed %d", samples);
+        EV_INFO << "Checked automotive event observations" << endl;
+    }
 };
 Define_Module(ChainProbe);
 }

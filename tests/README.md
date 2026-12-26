@@ -91,7 +91,7 @@ For a phase breakdown, run `tests/run-test --jobs 2 --profile timings.jsonl FILE
 
 Run the CI selection with `make check-focused MODE=debug JOBS=2` after building the libraries. For a custom selection use `tests/run-test --jobs 2 FILE.test ...`. The runner defaults to one worker. Use `--jobs 2 --keep-going` to finish the full selection. By default, after a failure it stops scheduling fixtures, waits for active tests and prints each fixture’s output together. Each probe builds in a disposable directory with a stable path so ccache can reuse debug objects. If the directory exists, the runner uses a fresh temporary path and leaves the existing one untouched.
 
-For a fixture with several runs, use `--runs` to select one run or a contiguous range. With no override the fixture keeps its original selection. For protocol fixtures with a numeric `-r` range in `%extraargs`, the runner verifies every run number in order and one PASS per prepared run. All output expectations still apply. A subset can fail if the fixture requires messages from the omitted runs.
+For a fixture with several runs, use `--runs` to select one run or a contiguous range. Otherwise the runner uses the fixture's selection. Declare at most one `-r` in `%extraargs`. For a numeric run or contiguous range the runner checks the number and order of all run headers. All `opp_test` output expectations still apply. A subset can fail if the fixture requires messages from omitted runs.
 
 ```bash
 tests/run-test --runs 0..4 tests/protocol/itsg5/GeoNetworkingShb.test
@@ -99,13 +99,17 @@ tests/run-test --runs 0..3 tests/protocol/itsg5/CamCongestionFeedback.test
 tests/run-test --runs 0 tests/protocol/itsg5/ItsG5EndToEnd.test
 ```
 
-For fixtures expecting a `PROTOCOLTEST` pass, the runner requires exactly one accepted PASS in each selected run. A conflicting FAIL, an unexpected PASS or a verdict before the first run header fails the check. A successful simulation exit alone can hide a missed deadline. For example, on stock INET the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
+For a numeric selection, declare a one-line completion marker in `%contains: stdout` and emit it only after the required checks finish. One marker applies to every run. When each run has a different marker, list them in the original run order. For example, [the filtered exchange test](module/PacketExchangeCanvasVisualizer_2.test) expects layer 1 in run 0 and layer 0 in run 1. Each selected run must emit its own marker exactly once. A Cmdenv log prefix ending in `|` is allowed. A fixture expecting an error on stderr can omit the stdout marker.
+
+For fixtures expecting a `PROTOCOLTEST` pass, the named verdict takes precedence over other stdout messages. The runner requires exactly one accepted PASS in each selected run. A conflicting FAIL, an unexpected PASS or a verdict before the first run header fails the check. A successful simulation exit alone can hide a missed deadline. For example, on stock INET the first five single-hop broadcast runs pass, but run 5 misses the packet drop expected at 51 ms. Run 6 requires profile 2 and stops during initialization. The original extraction report counted the six completed simulations as six passing tests.
 
 The [RODAS protocol tester](protocol/support/RodasProtocolTester.cc) extends the stock tester for fixtures that observe packet signals such as `linFrameReceived` and the OCB retry signal `retryLimitReached`. The unmodified INET protocol tester subscribes to those names as scalar signals and ignores their packet values. The extension forwards those packets to the same matcher. The stock tester still handles standard packet signals and scalar values. The [Vanetza driver](protocol/itsg5/vanetza-interoperability.md) uses the same fixture runner for a bidirectional exchange with an external peer.
 
 ### Completing an observation window
 
-Use `RodasProtocolTester` for programs with timed `meanwhile` checks. Declare one tester in the top-level network, including when several instances of the same cluster participate. The tester rejects a simulation that finishes with a guard timer still pending. For example, seeing one transmission by 2 ms cannot establish that exactly one occurs within 3 ms. A second transmission could still arrive.
+Use `RodasProtocolTester` for timed `meanwhile` checks and ordered observation windows. Declare one tester in the top-level network, including when several instances of the same cluster participate. The tester rejects a simulation that finishes with a guard timer still pending. For example, seeing one transmission by 2 ms cannot establish that exactly one occurs within 3 ms. A second transmission could still arrive.
+
+An ordered `never`, `atMostOnce` or count step with a positive `.within()` must resolve before shutdown. Reaching the minimum count early does not settle a bounded count. An untimed watch may last until shutdown, but a timed step following it still needs its own observation window.
 
 The duration in `.within()` starts when the program reaches the guard. For a window measured from simulation start, put the guard before the first ordered event. Allow enough simulation time for the last window to close. The [controller test](protocol/can/Iso11898ControllerDecisions.test) illustrates this boundary. Stopping at 2,999 µs leaves the window open. At 3,000 µs the guard timers run before the time-limit event.
 

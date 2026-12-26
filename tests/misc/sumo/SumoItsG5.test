@@ -45,6 +45,12 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
     std::set<Bytes> roadsideFrames, outsideFrames;
     std::set<Bytes> roadsidePayloads, outsideDecisions, insideDecisions, insideIndications;
 
+    static void require(bool condition, const char *check) {
+        ASSERT(condition);
+        if (!condition)
+            throw cRuntimeError("Failed SUMO ITS-G5 check: %s", check);
+    }
+
     void initialize() override {
         manager = getModuleFromPar<SumoScenarioManager>(par("managerModule"), this);
         nodes = getModuleFromPar<SumoNodeManager>(par("nodeManagerModule"), this);
@@ -194,9 +200,9 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
         const auto packet = check_and_cast<Packet *>(value);
         const auto station = check_and_cast<cModule *>(source)->getParentModule();
         if (signal == registerSignal("camGenerated")) {
-            ASSERT(station->hasPar("vehicleId"));
+            require(station->hasPar("vehicleId"), "vehicle identity parameter");
             const auto& id = station->par("vehicleId").stdstringValue();
-            ASSERT(nodes->getHostModuleId(id) == station->getId());
+            require(nodes->getHostModuleId(id) == station->getId(), "host binding");
             generators.insert(id);
             // The station and generation timestamp make every CAM unique in this short run.
             if (!origins.emplace(packet->peekDataAsBytes()->getBytes(), station->getId()).second)
@@ -214,19 +220,19 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
                 throw cRuntimeError("CAM must carry the last completed pose and generation-time stamp");
         }
         else if (signal == registerSignal("camReceived")) {
-            ASSERT(transmissions.count(packet->peekDataAsBytes()->getBytes()) == 1);
-            ASSERT(packet->getTag<BtpInd>()->getDestinationPort() == 2001);
-            ASSERT(!packet->getTag<GeoNetworkingInd>()->getGeoBroadcast());
+            require(transmissions.count(packet->peekDataAsBytes()->getBytes()) == 1, "transmitted CAM bytes");
+            require(packet->getTag<BtpInd>()->getDestinationPort() == 2001, "CAM port");
+            require(!packet->getTag<GeoNetworkingInd>()->getGeoBroadcast(), "CAM transport");
             if (station->isName("roadside") && leavingId != -1 && getSimulation()->getModule(leavingId) == nullptr)
                 ++camAfterRemoval;
         }
         else {
-            ASSERT(station->par("vehicleId").stdstringValue() == "inside");
+            require(station->par("vehicleId").stdstringValue() == "inside", "DENM recipient");
             const auto denm = its::Denm::decode(packet->peekDataAsBytes()->getBytes());
-            ASSERT(denm.actionId.stationId == actionId.stationId && denm.actionId.sequenceNumber == actionId.sequenceNumber);
-            ASSERT(denm.cancellation == (denmReceipts == 1));
-            ASSERT(packet->getTag<BtpInd>()->getDestinationPort() == 2002);
-            ASSERT(packet->getTag<GeoNetworkingInd>()->getGeoBroadcast());
+            require(denm.actionId.stationId == actionId.stationId && denm.actionId.sequenceNumber == actionId.sequenceNumber, "DENM action ID");
+            require(denm.cancellation == (denmReceipts == 1), "cancellation order");
+            require(packet->getTag<BtpInd>()->getDestinationPort() == 2002, "DENM port");
+            require(packet->getTag<GeoNetworkingInd>()->getGeoBroadcast(), "DENM transport");
             ++denmReceipts;
         }
     }
@@ -240,8 +246,9 @@ class SumoItsG5Probe : public cSimpleModule, public cListener
                 roadsidePayloads.size() != 2 || outsideDecisions != roadsidePayloads ||
                 insideDecisions != roadsidePayloads || insideIndications != roadsidePayloads)
             throw cRuntimeError("Expected both roadside payloads at each area decision and only at the inside transport");
-        ASSERT(leavingId != -1 && getSimulation()->getModule(leavingId) == nullptr);
-        ASSERT(camAfterRemoval > 0 && denmReceipts == 2);
+        require(leavingId != -1 && getSimulation()->getModule(leavingId) == nullptr, "station removal");
+        require(camAfterRemoval > 0, "roadside CAM after removal");
+        require(denmReceipts == 2, "DENM receipt count");
         EV << "SUMO ITS-G5 exchanges passed" << endl;
     }
 

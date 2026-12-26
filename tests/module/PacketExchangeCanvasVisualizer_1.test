@@ -38,6 +38,7 @@ class ExchangeProbe : public cSimpleModule, public cListener
     int receiverDeliveries = 0;
     int relayDeliveries = 0;
     int relayForwards = 0;
+    int samples = 0;
 
     void receiveSignal(cComponent *source, simsignal_t signal, cObject *object, cObject *) override
     {
@@ -68,7 +69,7 @@ class ExchangeProbe : public cSimpleModule, public cListener
         getModuleByPath("^.relay.router")->subscribe("geoBroadcastForwarded", this);
         scheduleAt(SimTime(700, SIMTIME_MS), new cMessage("before"));
         scheduleAt(SimTime(800, SIMTIME_MS), new cMessage("accepted"));
-        // Observe through the repeat, including a short-lived revived arrow.
+        // Sample for revived arrows after the repeat.
         for (int time = 1001; time <= 1100; ++time)
             scheduleAt(SimTime(time, SIMTIME_MS), new cMessage("repeated"));
     }
@@ -76,6 +77,12 @@ class ExchangeProbe : public cSimpleModule, public cListener
     void handleMessage(cMessage *message) override
     {
         bool accepted = message->isName("accepted");
+        // Samples 2 through 101 cover every millisecond from 1001 to 1100.
+        int expectedMs = samples == 0 ? 700 : samples == 1 ? 800 : 999 + samples;
+        const char *expectedName = samples == 0 ? "before" : samples == 1 ? "accepted" : "repeated";
+        if (!message->isName(expectedName) || simTime() != SimTime(expectedMs, SIMTIME_MS))
+            throw cRuntimeError("Unexpected exchange sample at %s", simTime().str().c_str());
+        ++samples;
         if (message->isName("repeated") && submissions != 2)
             throw cRuntimeError("Missing DENM repeat before checking expired arrows");
         if (simTime() >= SimTime(800, SIMTIME_MS) &&
@@ -107,7 +114,12 @@ class ExchangeProbe : public cSimpleModule, public cListener
             throw cRuntimeError("Unexpected warning recipients at %s", simTime().str().c_str());
     }
 
-    void finish() override { EV_INFO << "Checked roadside exchanges" << endl; }
+    void finish() override
+    {
+        if (samples != 102)
+            throw cRuntimeError("Expected 102 canvas samples, observed %d", samples);
+        EV_INFO << "Checked roadside exchanges" << endl;
+    }
 };
 
 Define_Module(ExchangeProbe);

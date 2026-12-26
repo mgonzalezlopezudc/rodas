@@ -34,10 +34,16 @@ for file in "$@"; do (
     cd "$(dirname "$file")"
     file=$(basename "$file")
     # Validate a fixture's contiguous default selection as strictly as --runs.
-    if [[ -z $first ]]; then
-        selection=$(awk '/^%extraargs:/ {for (i=2; i<NF; ++i) if ($i=="-r") print $(i+1)}' "$file")
-        if [[ $selection =~ ^[0-9]+(\.\.[0-9]+)?$ ]]; then
-            first=${selection%%..*}
+    selection=$(awk '/^%extraargs:/ {for (i=2; i<NF; ++i) if ($i=="-r") print $(i+1)}' "$file")
+    if [[ $selection == *$'\n'* ]]; then
+        echo "FAIL: $file declares more than one -r selection" >&2
+        exit 1
+    fi
+    origin=0
+    if [[ $selection =~ ^[0-9]+(\.\.[0-9]+)?$ ]]; then
+        origin=${selection%%..*}
+        if [[ -z $first ]]; then
+            first=$origin
             last=${selection##*..}
         fi
     fi
@@ -160,29 +166,53 @@ for file in "$@"; do (
         tail -n 30 "$work"/*/*.err >&2
         exit 1
     fi
-    # A single %contains match can hide a missing verdict in another run.
-    verdict=$(grep '^PROTOCOLTEST .*: PASS$' "$file" || true)
-    if [[ -n $verdict || ${#runs[@]} -gt 0 ]]; then
-        awk -v verdict="$verdict" -v first="$first" -v last="$last" '
+    # opp_test matches stdout across the whole file. Check each run separately.
+    markers=$(grep '^PROTOCOLTEST .*: PASS$' "$file" || true)
+    if [[ -z $markers && -n $first ]]; then
+        markers=$(awk '/^%contains: stdout$/ {getline; print}' "$file")
+    fi
+    if [[ -n $markers || -n $first ]]; then
+        awk -v markers="$markers" -v first="$first" -v last="$last" -v origin="$origin" '
             BEGIN {
-                # A fixture can use a different program name for each run.
-                n = split(verdict, names, "\n")
+                # One shared marker, or one per run in the declared range.
+                n = split(markers, names, "\n")
                 for (i = 1; i <= n; i++) expected[names[i]] = 1
             }
+            function checkCompletion() {
+                if (n && count && passes != 1) {
+                    print "Run #" run " expected one [" wanted "], observed " passes " markers" > "/dev/stderr"
+                    bad = 1
+                }
+            }
             /^Preparing for running configuration .* run #[0-9]+/ {
-                if (verdict && count && passes != 1) bad = 1
+                checkCompletion()
                 sub(/^.* run #/, "")
-                if (first != "" && $0 + 0 != first + count) bad = 1
+                run = $0 + 0
+                if (first != "" && run != first + count) bad = 1
+                wanted = names[n == 1 ? 1 : run - origin + 1]
                 count++
                 passes = 0
+                next
             }
-            verdict && /^PROTOCOLTEST .*: (PASS|FAIL)$/ {
-                if (!count || !($0 in expected)) bad = 1
-                passes++
+            n {
+                # A Cmdenv log prefix can precede a probe message.
+                line = $0
+                sub(/^.*[|]/, "", line)
+                if (line in expected || line ~ /^PROTOCOLTEST .*: (PASS|FAIL)$/) {
+                    if (!count || line != wanted) {
+                        print "Unexpected marker " (count ? "in run #" run : "before first run") ": " line > "/dev/stderr"
+                        bad = 1
+                    }
+                    passes++
+                }
             }
             END {
-                if (bad || !count || (verdict && passes != 1) || (first != "" && count != last - first + 1))
-                    exit 1
+                checkCompletion()
+                if (first != "" && count != last - first + 1) {
+                    print "Expected runs " first ".." last ", observed " (count + 0) " run headers" > "/dev/stderr"
+                    bad = 1
+                }
+                if (bad || !count) exit 1
                 print "Verified " count " run(s)"
             }
         ' "$work"/*/test.out || { echo "FAIL: $file had an unexpected run selection or verdict count, or conflicting verdict" >&2; exit 1; }

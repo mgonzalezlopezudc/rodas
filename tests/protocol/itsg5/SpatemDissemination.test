@@ -1,5 +1,7 @@
 %description:
-Observe one SPATEM per trigger, independent MAPEM/SPATEM gates, and timing across a UTC hour boundary.
+Check transmissions per trigger and movement times across a UTC hour boundary.
+With each MAPEM setting, check the initial BTP drop when SPATEM is disabled
+and both received SPATEM vectors when enabled.
 
 %extraargs: -r 0..3
 
@@ -64,17 +66,22 @@ Define_ProtocolTest(spatem_dissemination)
         if (publication != 3599900 || movement.minEndTime != 35998 || boundary.getMinEndTime(movement) != 7199800)
             throw cRuntimeError("SPATEM shortened a representable movement end time");
         // ETSI TS 103 301 V2.3.1 DSRC.asn TimeMark reserves 36001 for
-        // unknown and 36000 for more than one hour. INET also uses 36000
+        // unknown and 36000 for more than one hour. RODAS also uses 36000
         // at exactly one hour to avoid aliasing the publication tick.
+        const auto preservesMark = [&](uint16_t expected) {
+            const auto decoded = its::Spatem::decode(boundary.encode());
+            const auto& first = decoded.movements.at(0);
+            return first.minEndTime == expected && !decoded.getMinEndTime(first);
+        };
         movement.minEndTime = 36001;
-        if (boundary.getMinEndTime(movement))
-            throw cRuntimeError("SPATEM reported an unknown movement end time as finite");
+        if (boundary.getMinEndTime(movement) || !preservesMark(36001))
+            throw cRuntimeError("SPATEM did not preserve the unknown movement end time");
         movement.minEndTime = boundary.getEndTimeMark(publication + 3600000);
         if (movement.minEndTime != 36000 || boundary.getMinEndTime(movement))
             throw cRuntimeError("SPATEM reported a finite movement end time exactly one hour away");
         movement.minEndTime = boundary.getEndTimeMark(publication + 3700000);
-        if (movement.minEndTime != 36000 || boundary.getMinEndTime(movement))
-            throw cRuntimeError("SPATEM reported a finite movement end time beyond one hour");
+        if (movement.minEndTime != 36000 || boundary.getMinEndTime(movement) || !preservesMark(36000))
+            throw cRuntimeError("SPATEM did not preserve the indefinite movement end time");
         for (const bool wrongMessage : {false, true}) {
             auto bytes = bytesFromHex(beforeHourSpatem);
             if (wrongMessage)

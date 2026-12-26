@@ -74,6 +74,7 @@ class LatestValueDriver : public cSimpleModule, public LifecycleController
 {
   protected:
     EvListener obsListener;
+    std::vector<std::string> completed;
     simsignal_t appSig = -1;
 
     void initialize() override
@@ -232,8 +233,8 @@ class LatestValueDriver : public cSimpleModule, public LifecycleController
                     "<stream id='1' slotId='4' channels='B' payloadFormat='identified' payloadBytes='10' receptionPolicy='latestValue'/></reception>"))
                 throw cRuntimeError("Expected disagreeing receptionPolicy on same stream id to throw cRuntimeError");
         }
+        completed.emplace_back(msg->getName());
     }
-
 };
 
 class PersistentCheckDriver : public LatestValueDriver
@@ -264,6 +265,8 @@ class PersistentCheckDriver : public LatestValueDriver
     {
         getParentModule()->getSubmodule("observer")->getSubmodule("host")->unsubscribe(appSig, &fullListener);
         getModuleByPath("^.node[0].flexray.controller")->unsubscribe("cycleStarted", &cycles);
+        if (completed != std::vector<std::string>{"stopReceiver", "startReceiver", "restartPersistCheck", "syntheticChecks", "badConfigChecks"})
+            throw cRuntimeError("Missing or out-of-order latest-value checks");
         if (cycles.wrap == SIMTIME_ZERO)
             throw cRuntimeError("Missing 63 to 0 transition at the transmitting controller");
         std::optional<uint32_t> beforeWrap, afterWrap;

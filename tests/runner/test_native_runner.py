@@ -197,6 +197,51 @@ fi
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("unexpected run selection or verdict count, or conflicting verdict", result.stdout)
 
+    def test_default_range_requires_one_completion_per_run(self):
+        (self.directory / "probe.test").write_text("%extraargs: -r 2..3\n%contains: stdout\nFinished probe\n")
+        first = "Preparing for running configuration General, run #2...\n"
+        last = "Preparing for running configuration General, run #3...\n"
+        marker = "Finished probe\n"
+        output = self.directory / "probe.test.output"
+        output.write_text(first + "0.82|Check.probe|" + marker + last + marker)
+        result = self.invoke("probe.test")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("Verified 2 run(s)", result.stdout)
+        for text in (first + marker, last + marker + first + marker,
+                     first + marker + last, first + marker * 2 + last,
+                     first + marker + last + marker * 2, marker + first + marker + last + marker):
+            with self.subTest(text=text):
+                output.write_text(text)
+                result = self.invoke("probe.test")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("unexpected run selection", result.stdout)
+
+    def test_distinct_markers_follow_the_declared_run_order(self):
+        first = "Preparing for running configuration General, run #2...\n"
+        last = "Preparing for running configuration General, run #3...\n"
+        for pattern in ("Checked layer {}", "PROTOCOLTEST program{}: PASS"):
+            a, b = (pattern.format(i) + "\n" for i in (1, 0))
+            (self.directory / "probe.test").write_text(
+                f"%extraargs: -r 2..3\n%contains: stdout\n{a}\n%contains: stdout\n{b}")
+            for args, text, expected in (([], first + a + last + b, 0),
+                                         ([], first + b + last + a, 1),
+                                         ([], first + a + last + a, 1),
+                                         (["--runs", "3"], last + b, 0),
+                                         (["--runs", "3"], last + a, 1)):
+                with self.subTest(args=args, text=text):
+                    (self.directory / "probe.test.output").write_text(text)
+                    result = self.invoke(*args, "probe.test")
+                    self.assertEqual(result.returncode, expected, result.stdout)
+                    if expected:
+                        self.assertIn("unexpected run selection", result.stdout)
+
+    def test_expected_error_has_no_stdout_marker(self):
+        (self.directory / "probe.test").write_text("%exitcode: 1\n%contains: stderr\nExpected error\n")
+        (self.directory / "probe.test.output").write_text("Preparing for running configuration General, run #0...\n")
+        for args in ([], ["--runs", "0"]):
+            result = self.invoke(*args, "probe.test")
+            self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_profile_keeps_failed_and_successful_results_separate(self):
         profile = self.directory / "profile.jsonl"
         result = self.invoke("--jobs", "2", "--keep-going", "--profile", str(profile), "plain.test", "fail.test")

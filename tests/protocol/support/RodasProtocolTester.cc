@@ -17,6 +17,22 @@ class RodasProtocolTester : public ProtocolTester
             finishing = true;
             decide(false, "simulation ended before all meanwhile windows closed");
         }
+        // INET also accepts trailing optional steps at shutdown. Only untimed
+        // watches may use shutdown as their deadline, even behind another watch.
+        if (matchingMode && !decided) {
+            for (size_t i = currentStep; i < program->steps.size(); ++i) {
+                const auto& step = program->steps[i];
+                if (step.type == StepType::Intercept)
+                    continue;
+                if (step.type != StepType::Never && step.type != StepType::AtMostOnce && step.type != StepType::Count)
+                    break;
+                if (step.pattern.fltHasWithin && step.pattern.fltWithin > SIMTIME_ZERO) {
+                    finishing = true;
+                    decide(false, "simulation ended before ordered step " + std::to_string(i) + " completed its window");
+                    break;
+                }
+            }
+        }
         ProtocolTester::finish();
     }
 
