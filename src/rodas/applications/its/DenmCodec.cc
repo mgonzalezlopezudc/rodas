@@ -13,13 +13,14 @@ namespace {
 
 constexpr int denmMessageId = 1;
 constexpr int stationaryVehicle = 94;
+constexpr int collisionRisk = 97;
 constexpr int dangerousSituation = 99;
-// ETSI ITS CDD V2.4.1, CauseCodeChoice. Both alternatives use INTEGER (0..255).
+// ETSI ITS CDD V2.4.1, CauseCodeChoice. All three alternatives use INTEGER (0..255).
 constexpr UperRange subCauseRange {0, 255};
 
 void checkCause(uint8_t cause)
 {
-    if (cause != stationaryVehicle && cause != dangerousSituation)
+    if (cause != stationaryVehicle && cause != collisionRisk && cause != dangerousSituation)
         throw cRuntimeError("Unsupported DENM cause %d", cause);
 }
 constexpr UperRange pathLength {0, 40};

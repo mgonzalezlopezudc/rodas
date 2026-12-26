@@ -1,0 +1,7 @@
+<configuration>
+    <input>
+        <net-file value="paths.net.xml"/>
+        <route-files value="pair.rou.xml"/>
+    </input>
+    <time><step-length value="0.05"/></time>
+</configuration>

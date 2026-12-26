@@ -4,8 +4,8 @@ How can a receiver learn about a pedestrian before a roadside sensor
 can see them? A pedestrian station broadcasts its own position and speed
 in a vulnerable road user awareness message (VAM). A roadside station
 sends collective perception messages
-(CPMs) listing the objects within its sensor radius. Both stations run
-`PerceptionService` and sample motion independently.
+(CPMs) listing the objects within its sensor radius. The pedestrian's
+`VamService` and the roadside `PerceptionService` sample motion independently.
 
 There is also a third path. The roadside `CamStoppedVehicleDetector`
 listens to Cooperative Awareness Messages (CAMs) from vehicles. A sustained
@@ -99,21 +99,25 @@ height change and the reason for stopping are marked unavailable. Speed
 alone cannot explain why a vehicle stopped. Warnings lapse after 30 s by default. Motion resets the
 observation interval and does not send an early cancellation.
 
-## Experimental application bytes
+## What goes over the radio?
 
-The VAM and CPM applications use a private RODAS format. They do not implement ETSI VAM or CPM
-ASN.1, generation rules or on-air interoperability. The CAM and DENM services
-retain their existing encoding. In this example the private BTP-B destination
-ports are 60001 for VAM and 60002 for CPM. Both use a one-second packet
-lifetime. Each integer is big-endian.
+The pedestrian sends [ETSI TS 103 300-3 V2.4.1 VAM](../../../doc/project/design/its-g5-vam.md)
+on BTP-B port 2018. It sends its geographic position and a speed of
+150 cm/s every 500 ms. The receiver converts the position back into
+scene coordinates for the centimetre-resolution statistics. The first
+report and every fourth report after it include the pedestrian profile.
+
+The CPM here uses a private RODAS layout on port 60002. Both services
+use a one-second single-hop packet lifetime. The table describes only
+the experimental CPM. Each integer is big-endian.
 
 | Field | Bytes | Meaning |
 |---|---:|---|
-| Version and kind | 1 + 1 | Version 1, kind 1 for VAM or 2 for CPM |
+| Version and kind | 1 + 1 | Version 1, kind 2 |
 | Sender | 4 | Configured station ID |
 | Sample time | 8 | Elapsed simulation milliseconds, truncated |
-| Count | 1 | VAM carries one object. CPM carries 0 through 48 |
-| Object ID | 4 | VAM sender ID or one-based index in the sensor's target list |
+| Count | 1 | 0 through 48 objects |
+| Object ID | 4 | One-based index in the sensor's target list |
 | x, y, vx, vy | 4 each | Scene position in cm and velocity in cm/s, rounded then biased by 2³¹ |
 
 Repeat the last two rows once per object. A receiver records packet age and

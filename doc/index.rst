@@ -29,6 +29,9 @@ Choose a first experiment
   <showcases/mobility/sumo/doc/index>` first changes a car's speed.
   The :doc:`motorway study <showcases/wireless/itsg5/highway/doc/index>`
   combines traffic, radio coverage and driver response.
+* **At a crossing** — Replay :doc:`a right turn in Salzburg
+  <showcases/wireless/itsg5/salzburg/doc/index>`, then compare a rider's
+  direct ITS-G5 reports with a roadside warning. Follow both paths to the brakes.
 
 .. toctree::
    :caption: Getting started
@@ -61,6 +64,7 @@ Choose a first experiment
    showcases/flexray/index
    showcases/mobility/sumo/doc/index
    showcases/wireless/itsg5/doc/index
+   showcases/wireless/itsg5/salzburg/doc/index
    showcases/wireless/itsg5/highway/doc/index
 
 .. toctree::

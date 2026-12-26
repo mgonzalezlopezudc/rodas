@@ -41,16 +41,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**12 files** have a [recorded review](quality/reviews.csv). The remaining **223** match the [initial baseline](quality/baseline.sha256).
+**14 files** have a [recorded review](quality/reviews.csv). The remaining **223** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 32 | 307 |
-| Regression | 120 | 653 |
-| Mixed | 76 | — |
+| Supported | 32 | 308 |
+| Regression | 121 | 661 |
+| Mixed | 77 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **235** | **967** |
+| **Total** | **237** | **976** |
 
 ## Open claims
 
@@ -113,6 +113,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`python/rodas/automotive`](#pythonrodasautomotive) | 6 | 0 | 4 | 2 | 0 | 0 |
 | [`showcases/flexray/tests`](#showcasesflexraytests) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 30 | 0 | 29 | 1 | 0 | 0 |
@@ -126,7 +127,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 11 | 0 | 5 | 6 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 12 | 0 | 5 | 7 | 0 | 0 |
 
 ### `examples/automotive/awareness`
 
@@ -207,6 +208,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [test_connected.py](../showcases/wireless/itsg5/replay/test_connected.py) | Baseline | Regression | 0 | 6 | 0 | Control chain and observation joins |
+
+### `showcases/wireless/itsg5/salzburg`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../showcases/wireless/itsg5/salzburg/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Replay the two recorded paths at their sample times |
 
 ### `tests`
 
@@ -487,3 +494,4 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
+| [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one cyclist VAM and read its principal fields |

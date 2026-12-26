@@ -18,6 +18,7 @@ class BrakeCanApp : public can::CanApp, public cListener
 {
   protected:
     opp_component_ptr<DenmService> denm;
+    opp_component_ptr<cModule> crossingDetector;
     opp_component_ptr<ItsPosition> position;
     std::map<its::DenmActionId, int64_t> deadlinesMs;
     bool multiEvent = false;
@@ -41,6 +42,12 @@ class BrakeCanApp : public can::CanApp, public cListener
         else if (stage == INITSTAGE_LAST) {
             denm = getModuleFromPar<DenmService>(par("denmModule"), this);
             denm->subscribe("denmReceived", this);
+            if (!par("crossingDetectorModule").stdstringValue().empty()) {
+                if (multiEvent)
+                    throw cRuntimeError("A local crossing detector requires single-command mode");
+                crossingDetector = getModuleFromPar<cModule>(par("crossingDetectorModule"), this);
+                crossingDetector->subscribe("crossingRisk", this);
+            }
             if (multiEvent) {
                 position = getModuleFromPar<ItsPosition>(denm->par("positionModule"), denm);
                 denm->subscribe("denmExpired", this);
@@ -61,9 +68,20 @@ class BrakeCanApp : public can::CanApp, public cListener
         delete message;
     }
 
-    void receiveSignal(cComponent *, simsignal_t, intval_t, cObject *details) override
+    void submitCommand()
+    {
+        sendCanFrame(false, false);
+        emit(registerSignal("brakeCommand"), 1L);
+    }
+
+    void receiveSignal(cComponent *source, simsignal_t, intval_t value, cObject *details) override
     {
         Enter_Method_Silent();
+        if (source == crossingDetector.get()) {
+            if (value && isUp() && numSent == 0)
+                submitCommand();
+            return;
+        }
         // The actuator already has the absolute deadline, even if CAN is down.
         deadlinesMs.erase(check_and_cast<DenmService::Expiration *>(details)->actionId);
     }
@@ -75,7 +93,9 @@ class BrakeCanApp : public can::CanApp, public cListener
             return;
         const auto packet = check_and_cast<const Packet *>(value);
         const auto warning = its::Denm::decode(packet->peekDataAsBytes()->getBytes());
-        const bool withdrawal = warning.cancellation || warning.cause != 99 || warning.subCause != 1;
+        const bool electronicBrake = warning.cause == 99 && warning.subCause == 1;
+        const bool crossingRisk = warning.cause == 97 && warning.subCause == 2 && par("acceptCrossingRisk").boolValue();
+        const bool withdrawal = warning.cancellation || !(electronicBrake || crossingRisk);
         if (!multiEvent) {
             if (numSent != 0 || withdrawal)
                 return;
@@ -120,13 +140,14 @@ class BrakeCanApp : public can::CanApp, public cListener
             emit(registerSignal("brakeCommandSerial"), static_cast<long>(command.serial), value);
             emit(registerSignal("brakeActionCount"), static_cast<long>(deadlinesMs.size()));
         }
-        sendCanFrame(false, false);
-        emit(registerSignal("brakeCommand"), 1L);
+        submitCommand();
     }
 
   public:
     ~BrakeCanApp() override
     {
+        if (crossingDetector)
+            crossingDetector->unsubscribe("crossingRisk", this);
         if (denm) {
             denm->unsubscribe("denmReceived", this);
             if (multiEvent)

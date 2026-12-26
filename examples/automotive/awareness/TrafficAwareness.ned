@@ -6,6 +6,7 @@ package rodas.examples.automotive.awareness;
 
 import rodas.applications.its.CamStoppedVehicleDetector;
 import rodas.applications.its.PerceptionService;
+import rodas.applications.its.VamService;
 import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
 import rodas.node.its.ItsStation;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
@@ -16,11 +17,11 @@ module PerceptionStation extends ItsStation
     parameters:
         mapemEnabled = false;
         spatemEnabled = false;
-        btp.localPorts = [2001, 2002, 60001, 60002];
+        btp.localPorts = [2001, 2002, 2018, 60002];
         @display("bgb=720,700,#f4f7fa,#b8c5d0,1");
     submodules:
-        vam: PerceptionService {
-            service = "vam";
+        vam: VamService {
+            stationType = parent.stationType;
             stationId = parent.stationId;
             @display("p=75,505");
         }
@@ -56,6 +57,7 @@ network TrafficAwareness
         }
         pedestrian: PerceptionStation {
             stationId = 101;
+            stationType = 1;
             @display("p=100,180;i=automotive/realistic/pedestrian");
         }
         roadside: PerceptionStation {

@@ -1,0 +1,36 @@
+//
+// SPDX-License-Identifier: LGPL-3.0-or-later
+//
+
+package rodas.applications.its.sumo;
+
+import inet.common.SimpleModule;
+
+// One car, one equipped rider and a mapped crossing. At each VAM reception,
+// compare the car's remaining lane travel time with a straight-line prediction
+// from the rider's last reported position, heading and speed. Scene coordinates
+// must be east/north in metres, with the origin at the crossing.
+simple VamCrossingDetector extends SimpleModule
+{
+    parameters:
+        string vamModule = default("^.vam");
+        string mobilityModule = default("^.mobility");
+        string positionModule = default("^.position");
+        int riderId;
+        string turningLane;
+        double turningCrossing @unit(m);
+        double horizon @unit(s);
+        double maxSeparation @unit(s);
+        double maxReportAge @unit(s) = default(250ms);
+        double maxLateralDistance @unit(m) = default(2m);
+        @class(VamCrossingDetector);
+        @display("i=block/app");
+        @signal[crossingRisk](type=long);
+        @signal[staleReport](type=long);
+        @signal[turningEta](type=double);
+        @signal[throughEta](type=double);
+        @statistic[crossingRisk](record=count,vector);
+        @statistic[staleReport](record=count,vector);
+        @statistic[turningEta](record=vector; unit=s);
+        @statistic[throughEta](record=vector; unit=s);
+}

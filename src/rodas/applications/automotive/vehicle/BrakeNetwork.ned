@@ -8,13 +8,15 @@ import rodas.applications.canapp.CanApp;
 import rodas.applications.flexray.FlexRayDemoApp;
 import inet.common.SimpleModule;
 
-// Send an eight-byte CAN data frame when the DENM service accepts an
-// electronic brake warning. By default the first warning triggers one fixed
-// frame. Multi-event mode sends the combined state on each change.
+// Send an eight-byte CAN data frame for an electronic brake warning or,
+// when enabled, a crossing risk. By default the first accepted warning
+// triggers one frame. Multi-event mode sends the combined state on each change.
 simple BrakeCanApp extends CanApp
 {
     parameters:
         string denmModule = default("^.^.rear.denm");
+        string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.
+        bool acceptCrossingRisk = default(false); // Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
         bool multiEvent = default(false); // Encode active warnings and cancellations as numbered snapshots.
         double deceleration @unit(mps2) = default(4.5mps2); // Requested magnitude in 0.1 m/s² increments (0.1 to 12.7).
         startTime = -1s;

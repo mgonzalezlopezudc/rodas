@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="heading desc" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#153549">
+  <title id="heading">Onboard, run 0. From detection to the brake request.</title>
+  <desc id="desc">The roadside warning takes 248 microseconds to arrive. The gateway gets the CAN command 218 microseconds later. Another 1649 microseconds elapse before transmission and 31 more until actuator delivery.</desc>
+  <rect width="960" height="344" fill="#f3f7f9" rx="12"/>
+  <text x="26" y="36" font-weight="700">Elapsed time from detection (ms)</text>
+  <!-- 400 pixels per millisecond, with the origin at x = 50. -->
+  <g stroke="#879eab" stroke-width="1.5" fill="none">
+    <path d="M50 145V86 M149.21 145V118 M236.41 145V86H277"/>
+    <path d="M896.02 145V112H812 M908.43 145V82"/>
+  </g>
+  <text x="50" y="78" text-anchor="middle">0</text>
+  <text x="149" y="110" text-anchor="middle">0.248</text>
+  <text x="287" y="92">0.466</text>
+  <text x="802" y="118" text-anchor="end">2.115</text>
+  <text x="908" y="72" text-anchor="middle">2.146</text>
+  <rect x="50" y="145" width="99.21" height="64" fill="#1666a6"/>
+  <rect x="149.21" y="145" width="87.2" height="64" fill="#4a587c"/>
+  <rect x="236.41" y="145" width="659.61" height="64" fill="#b9e6dd"/>
+  <rect x="896.02" y="145" width="12.41" height="64" fill="#007769"/>
+  <g text-anchor="middle" font-weight="700">
+    <text x="99" y="184" fill="white">Radio</text>
+    <text x="193" y="184" fill="white">CAN</text>
+    <text x="566" y="184" fill="#00574e" font-size="22">Waiting for FlexRay slot 3</text>
+  </g>
+  <g fill="none" stroke="#8599aa" stroke-width="1.6">
+    <path d="M99 209V230 M193 209V268 M566 209V230 M902 209V275H858"/>
+  </g>
+  <text x="99" y="253" text-anchor="middle" fill="#165e98" font-weight="700">248 µs</text>
+  <text x="193" y="293" text-anchor="middle" fill="#4a587c" font-weight="700">218 µs</text>
+  <text x="566" y="253" text-anchor="middle" fill="#00685f" font-size="22" font-weight="700">1,649 µs</text>
+  <text x="846" y="282" text-anchor="end" fill="#00685f" font-weight="700">31 µs</text>
+  <text x="909" y="315" text-anchor="end">Transmission start to actuator delivery</text>
+</svg>

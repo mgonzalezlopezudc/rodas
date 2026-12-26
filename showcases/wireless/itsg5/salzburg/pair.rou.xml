@@ -1,0 +1,10 @@
+<routes>
+  <vType id="car" speedFactor="1" sigma="0" accel="2.6" decel="4.5" maxSpeed="4.73" length="4.76" width="1.97" vClass="passenger" />
+  <vehicle id="car" type="car" depart="0" departSpeed="4.73" departPos="2.38">
+    <route edges="car" />
+  </vehicle>
+  <vType id="rider" speedFactor="1" sigma="0" accel="2.6" decel="4.5" maxSpeed="6.98" length="1.95" width="0.88" vClass="bicycle" />
+  <vehicle id="rider" type="rider" depart="0" departSpeed="6.98" departPos="0.975">
+    <route edges="rider" />
+  </vehicle>
+</routes>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" width="960" height="392" role="img" fill="#153549" style="font-family:DejaVu Sans,sans-serif;font-size:19px">
+  <title>Stop request, next SUMO step and first lower speed for three configurations, run 0.</title>
+  <rect width="960" height="392" rx="12" fill="#f3f7f9" />
+  <text x="26" y="35" text-anchor="start" fill="#153549" font-weight="700">Simulation time (s)</text>
+  <text x="215.0" y="78" text-anchor="middle" fill="#496473" font-weight="400">0.90</text>
+  <line x1="215.0" y1="90" x2="215.0" y2="319" stroke="#cddce2" stroke-width="1" />
+  <text x="355.0" y="78" text-anchor="middle" fill="#496473" font-weight="400">0.95</text>
+  <line x1="355.0" y1="90" x2="355.0" y2="319" stroke="#cddce2" stroke-width="1" />
+  <text x="495.0" y="78" text-anchor="middle" fill="#496473" font-weight="400">1.00</text>
+  <line x1="495.0" y1="90" x2="495.0" y2="319" stroke="#cddce2" stroke-width="1" />
+  <text x="635.0" y="78" text-anchor="middle" fill="#496473" font-weight="400">1.05</text>
+  <line x1="635.0" y1="90" x2="635.0" y2="319" stroke="#cddce2" stroke-width="1" />
+  <text x="775.0" y="78" text-anchor="middle" fill="#496473" font-weight="400">1.10</text>
+  <line x1="775.0" y1="90" x2="775.0" y2="319" stroke="#cddce2" stroke-width="1" />
+  <text x="915.0" y="78" text-anchor="middle" fill="#496473" font-weight="400">1.15</text>
+  <line x1="915.0" y1="90" x2="915.0" y2="319" stroke="#cddce2" stroke-width="1" />
+  <text x="26" y="138" text-anchor="start" fill="#153549" font-weight="700">Direct</text>
+  <line x1="215.7" y1="131" x2="355.0" y2="131" stroke="#1269bc" stroke-width="4" />
+  <line x1="355.0" y1="131" x2="495.0" y2="131" stroke="#007769" stroke-width="4" />
+  <circle cx="215.7" cy="131" r="8" fill="#1269bc" />
+  <rect x="348.0" y="124" width="14" height="14" fill="#153549" />
+  <path d="M495.0 120 l11 11 -11 11 -11 -11Z" fill="#007769" />
+  <text x="227.7" y="116" text-anchor="start" fill="#1269bc" font-weight="400">0.900248</text>
+  <text x="514.0" y="138" text-anchor="start" fill="#007769" font-weight="700">1.00 s</text>
+  <text x="26" y="216" text-anchor="start" fill="#153549" font-weight="700">Onboard</text>
+  <line x1="221.0" y1="209" x2="355.0" y2="209" stroke="#1269bc" stroke-width="4" />
+  <line x1="355.0" y1="209" x2="495.0" y2="209" stroke="#007769" stroke-width="4" />
+  <circle cx="221.0" cy="209" r="8" fill="#1269bc" />
+  <rect x="348.0" y="202" width="14" height="14" fill="#153549" />
+  <path d="M495.0 198 l11 11 -11 11 -11 -11Z" fill="#007769" />
+  <text x="233.0" y="194" text-anchor="start" fill="#1269bc" font-weight="400">0.902146</text>
+  <text x="514.0" y="216" text-anchor="start" fill="#007769" font-weight="700">1.00 s</text>
+  <text x="26" y="294" text-anchor="start" fill="#153549" font-weight="700">Delayed</text>
+  <line x1="501.0" y1="287" x2="635.0" y2="287" stroke="#1269bc" stroke-width="4" />
+  <line x1="635.0" y1="287" x2="775.0" y2="287" stroke="#007769" stroke-width="4" />
+  <circle cx="501.0" cy="287" r="8" fill="#1269bc" />
+  <rect x="628.0" y="280" width="14" height="14" fill="#153549" />
+  <path d="M775.0 276 l11 11 -11 11 -11 -11Z" fill="#007769" />
+  <text x="513.0" y="272" text-anchor="start" fill="#1269bc" font-weight="400">1.002146</text>
+  <text x="794.0" y="294" text-anchor="start" fill="#007769" font-weight="700">1.10 s</text>
+  <circle cx="36" cy="354" r="8" fill="#1269bc" />
+  <text x="56" y="361" text-anchor="start" fill="#153549" font-weight="400">Stop request</text>
+  <rect x="299" y="347" width="14" height="14" fill="#153549" />
+  <text x="325" y="361" text-anchor="start" fill="#153549" font-weight="400">Next SUMO step</text>
+  <path d="M629 343 l11 11 -11 11 -11 -11Z" fill="#007769" />
+  <text x="650" y="361" text-anchor="start" fill="#153549" font-weight="400">First lower speed sample</text>
+</svg>

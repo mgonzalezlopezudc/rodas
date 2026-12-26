@@ -26,6 +26,7 @@ with stock INET 4.8.0 runs.
 | Learned locations and forwarding | `GeoNetworking` owns expiring location and neighbor records, packet-rate estimates and recent GeoBroadcast sequence numbers per originator. A direct announcement refreshes neighbor presence, and a newer position vector refreshes the location. The router owns buffered packets until it forwards, expires or evicts them. |
 | Transport endpoints | `Btp` owns the port-to-gate mapping and the active socket IDs. Each facilities service owns its `BtpSocket` and receive callback. |
 | CAM generation | `CamService` owns the generation timer and the record of motion encoded in the last CAM to start transmission. |
+| Rider and pedestrian reports | [VamService](its-g5-vam.md) sends periodic VRU Awareness Messages and passes decoded reports to local listeners. |
 | DENM actions | `DenmService` owns originated and received actions and tracks repetitions, updates, cancellations and expiry. |
 | Congestion and channel access | The measurement module owns channel observations. `GeoNetworking` owns peer reports and the global busy-ratio calculation. `ItsG5Dcc` owns airtime accounting and admission. `Hcf` and the EDCA functions own deferred frames, queues and contention. |
 

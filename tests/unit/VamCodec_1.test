@@ -1,0 +1,116 @@
+%description:
+Compare VAM UPER with two external fixtures from tests/protocol/itsg5/vam_vectors.py.
+The second is a codec exercise, not a cluster scenario.
+
+%includes:
+#include "rodas/applications/its/VamCodec.h"
+
+using namespace inet::its::vam;
+
+%activity:
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("VAM failed %s", description);
+};
+auto bytes = [](const std::string& hex) {
+    std::vector<uint8_t> result;
+    for (size_t i = 0; i < hex.size(); i += 2)
+        result.push_back(std::stoul(hex.substr(i, 2), nullptr, 16));
+    return result;
+};
+auto rejects = [](auto action) {
+    try { action(); }
+    catch (const cRuntimeError&) { return true; }
+    return false;
+};
+const auto basic = bytes(
+    "0310abcdef01ffff000a9120a72b9899d9afffffff088c3507800232fe0aebf50730");
+const auto rich = bytes(
+    "0310abcdef01ffff780a9120a72b9899d9afffffff088c3507bffa32fe0aebf50733fce60084"
+    "d2e0944111210254001012a099a903017084c89a0508e2220208263c18040b1101843f837ff8"
+    "600066339030100000807ffee000b3f0003c002ec688c0a0c04830000000a8c06000000150c8"
+    "44305180");
+
+VAM message;
+message.header.stationId = 0xabcdef01;
+message.vam.generationDeltaTime = 65535;
+auto& p = message.vam.vamParameters;
+p.basicContainer.stationType = 2;
+auto& point = p.basicContainer.referencePosition;
+point.latitude = 478096357;
+point.longitude = 130640181;
+point.altitude.altitudeValue = 0;
+p.vruHighFrequencyContainer.heading.value = 1125;
+p.vruHighFrequencyContainer.speed.speedValue = 698;
+require(encode(message) == basic, "cyclist bytes");
+const auto single = decode(basic);
+const auto& parameters = single.vam.vamParameters;
+require(single.header.protocolVersion == 3 && single.header.messageId == 16 &&
+        single.header.stationId == 0xabcdef01 && single.vam.generationDeltaTime == 65535 &&
+        parameters.basicContainer.stationType == 2 && parameters.basicContainer.referencePosition.latitude == 478096357 &&
+        parameters.basicContainer.referencePosition.longitude == 130640181 &&
+        parameters.vruHighFrequencyContainer.heading.value == 1125 &&
+        parameters.vruHighFrequencyContainer.speed.speedValue == 698 &&
+        !parameters.vruLowFrequencyContainer && !parameters.vruMotionPredictionContainer, "cyclist fields");
+
+auto full = decode(rich);
+auto& fields = full.vam.vamParameters;
+const auto& hf = fields.vruHighFrequencyContainer;
+require(hf.curvature.value().curvatureValue == -3 && hf.curvatureCalculationMode == 1 &&
+        hf.yawRate.value().yawRateValue == 35 && hf.lateralAcceleration.value().lateralAccelerationValue == -9 &&
+        hf.verticalAcceleration.value().verticalAccelerationValue == 2 &&
+        hf.vruLanePosition.value().lanePositionBased.simpleLaneType == 4 && hf.vruLanePosition.value().mapBased.value().laneId == 9 &&
+        hf.environment == 1 && hf.movementControl == 3 && hf.orientation.value().value == 850 &&
+        hf.rollAngle.value().value == 23 && hf.deviceUsage == 2, "high frequency options");
+auto& low = fields.vruLowFrequencyContainer.value();
+require(low.profileAndSubprofile.bicyclistAndLightVruVehicle == 1 && low.sizeClass == 3 &&
+        low.exteriorLights.value().vruSpecific == std::vector<bool>({0,1,0,0,0,0,1,0}), "profile and lights");
+auto& cluster = fields.vruClusterInformationContainer.value().vruClusterInformation;
+const auto& op = fields.vruClusterOperationContainer.value();
+require(cluster.clusterId == 17 && cluster.clusterBoundingBoxShape.value().circular.value().radius == 65 &&
+        cluster.clusterCardinalitySize == 4 && op.clusterJoinInfo.value().joinTime == 3 &&
+        op.clusterLeaveInfo.value().clusterId == 11 && op.clusterBreakupInfo.value().breakupTime == 4 &&
+        op.clusterIdChangeTimeInfo == 9, "cluster and operation");
+auto& prediction = fields.vruMotionPredictionContainer.value();
+const auto& path = prediction.pathPrediction.value();
+require(prediction.pathHistory.value().at(0).pathDeltaTime == 65536 && path.size() == 2 &&
+        path[0].deltaAltitude == 12800 && path[0].altitudeConfidence == 15 &&
+        path[1].deltaAltitude == 6 && path[1].altitudeConfidence == 3 &&
+        path[1].pathDeltaTime.value().deltaTimeHighPrecision == 5 && path[1].asymmetricAreaOffset == 9 &&
+        prediction.safeDistance.value().at(0).safeDistanceIndicator &&
+        prediction.trajectoryInterceptionIndication.value().at(0).trajectoryInterceptionProbability == 33 &&
+        prediction.accelerationChangeIndication.value().accelOrDecel == 1 &&
+        prediction.headingChangeIndication.value().direction == 1 &&
+        prediction.stabilityChangeIndication.value().lossProbability == 5, "prediction fields and defaults");
+require(encode(full) == rich, "full fixture re-encoding");
+
+for (const auto& reference : {basic, rich}) {
+    for (size_t n = 0; n < reference.size(); ++n)
+        require(rejects([&] { decode(std::vector<uint8_t>(reference.begin(), reference.begin() + n)); }), "truncated PDU");
+    auto bad = reference;
+    bad.push_back(0);
+    require(rejects([&] { decode(bad); }), "extra byte");
+    bad = reference;
+    bad.back() |= 1;
+    require(rejects([&] { decode(bad); }), "nonzero padding");
+    bad = reference;
+    bad[0] = 2;
+    require(rejects([&] { decode(bad); }), "wrong version");
+    bad = reference;
+    bad[1] = 2;
+    require(rejects([&] { decode(bad); }), "wrong message ID");
+}
+point.latitude = 900000002;
+require(rejects([&] { encode(message); }), "latitude beyond unavailable");
+cluster.clusterId = 0;
+require(rejects([&] { encode(full); }), "zero cluster ID");
+cluster.clusterId = 17;
+low.profileAndSubprofile.animal = 1;
+require(rejects([&] { encode(full); }), "two profiles selected");
+low.profileAndSubprofile = {};
+require(rejects([&] { encode(full); }), "no profile selected");
+EV << "Verified VAM fixtures and rejection cases\n";
+
+%contains: stdout
+Verified VAM fixtures and rejection cases

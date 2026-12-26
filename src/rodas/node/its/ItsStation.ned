@@ -41,6 +41,7 @@ module ItsStation
     parameters:
         int stationId = default(componentId()); // Originating 32-bit ITS station ID; override to assign a fixed on-wire identifier.
         bool roadsideUnit = default(false); // Configures RSU behavior (station type 15, non-mobile GN, and ~DenmEventSource) when true, or vehicle behavior when false.
+        int stationType = default(roadsideUnit ? 15 : 5); // GeoNetworking station type. Override for a VRU using VAM instead of CAM.
         bool globalCongestionEnabled = default(true); // Enables ETSI TS 103 836-4-2 global CBR exchange between ~GeoNetworking and ~ItsG5Dcc.
         bool camCongestionFeedbackEnabled = default(false); // Feeds ~ItsG5Dcc effective CBR back to ~CamService to adapt the minimum CAM generation interval.
         bool mapemEnabled = default(false); // Instantiates ~MapemService and binds BTP port 2003 when true.
@@ -75,7 +76,7 @@ module ItsStation
             positionModule = "^.position";
             interfaceModule = "^.wlan";
             mobile = !parent.roadsideUnit;
-            stationType = parent.roadsideUnit ? 15 : 5;
+            stationType = parent.stationType;
             congestionEnabled = default(parent.globalCongestionEnabled);
             radioModule = parent.globalCongestionEnabled ? "^.wlan.radio" : "";
             localBusyRatioModule = parent.globalCongestionEnabled ?
