@@ -1,11 +1,13 @@
 # RODAS test status and quality
 
-**All seven fixtures in the latest targeted run passed in debug and release. Seven standards questions remain open.** Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**All 24 native fixtures in the automotive comparison review passed in debug and release. Seven standards questions remain open.** Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Clock recovery and J1939 transport, 26 December 2026](reports/black-box/14/README.md) | 11 cases passed on stock and extended release builds. Extended debug results matched on replay. | Three timing and eight CAN scenarios. Seven altered observations failed as expected per build. Linux supplied two independent 20-byte exchanges. |
+| [Automotive communications, 26 December 2026](reports/black-box/13/README.md) | 24 selected fixtures passed per build. Release comparisons passed in 76 extended and 49 stock runs. | The 49 wired runs are a subset repeated on stock INET. Five native negative controls failed as expected per build and five altered scenario observations failed on replay. |
 | [Targeted coverage checks, 26 December 2026](reports/black-box/12/coverage-followup/README.md) | Six changed fixtures and the existing SOME/IP discovery fixture passed in each build. Seven negative controls failed as expected per build. | The runner verified 19 protocol verdicts per build. The VAM unit test separately checked four reference vectors. The last full run predates these changes. |
 | [Local follow-up, 26 December 2026](reports/black-box/12/followup/README.md) | All 198 native fixtures passed in each build. The runner verified 272 protocol verdicts and 117 probe completions per build. | 163 files have per-run checks. The other 35 rely on fixture output expectations. Both builds passed 12 smoke scenarios and all five traffic awareness cases. |
 | [Earlier GitHub Actions verification](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51604738269) | 197 native fixtures passed in each of debug and release. Each mode verified 272 protocol verdicts. | [CAN and FlexRay verification record](model-performance.md). A fixture can select several runs. Some unit fixtures use output comparisons instead of protocol verdicts. |
@@ -13,11 +15,13 @@
 | Scenario checks | At `cdd9f86`, 17 scripts passed in 33 invocations. The repetition check ran only in release. | This is an earlier result. These scripts were not rerun for the inventory change. |
 | Smoke and interoperability | The smoke suite checks scalar outcomes. The native suite includes replay of stored Vanetza messages. | The [external peer driver](protocol/itsg5/vanetza/run_interop.py) requires a separate run. A successful replay alone cannot establish live interoperability. |
 
-The [ordinary push and pull request jobs](README.md#continuous-integration) run Python, smoke checks and five focused native fixtures with stock INET. A green push alone does not establish a full extended run. The figures above are snapshots. See the [file classifications](#quality-by-test-file) for the current inventory.
+The [ordinary push and pull request jobs](README.md#continuous-integration) run Python, smoke checks and five focused native fixtures with stock INET. The release job also runs the two wired comparison phases and the clock recovery and J1939 checks. A green push alone does not establish a full extended run. The figures above are snapshots. See the [file classifications](#quality-by-test-file) for the current inventory.
 
 ## Review basis
 
 The [review history](reports/README.md) links each independent assessment to its findings and follow-up evidence.
+
+The [targeted communications review](reports/black-box/13/README.md) covers 37 claims across five native fixtures and one release comparison script. Each file received a separate review. Its input hashes identify the reviewed changes after `08684f9`.
 
 The [twelfth black-box review](reports/black-box/12/README.md) covered 237 files at `85c6f4a`. Its [follow-up](reports/black-box/12/followup/README.md) includes a separate review of each of the 15 files with source or claim changes. The additional claim covers per-run completion in the native runner.
 
@@ -49,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**41 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**42 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 127 | 691 |
+| Regression | 128 | 708 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **248** | **1013** |
+| **Total** | **249** | **1030** |
 
 ## Open claims
 
@@ -110,7 +114,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Directory | Files | Supported | Regression | Mixed | Weak | Unresolved |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [`examples/automotive`](#examplesautomotive) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive`](#examplesautomotive) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/awareness`](#examplesautomotiveawareness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/connected`](#examplesautomotiveconnected) | 2 | 0 | 1 | 1 | 0 | 0 |
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -142,7 +146,8 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check_communications.py](../examples/automotive/check_communications.py) | gpt-6.2-sol | Regression | 0 | 12 | 0 | Salzburg reception and braking controls |
+| [check_communications.py](../examples/automotive/check_communications.py) | gpt-6.2-sol | Regression | 0 | 15 | 0 | Salzburg reception and braking controls |
+| [check_timing_transport.py](../examples/automotive/check_timing_transport.py) | gpt-6.2-sol | Regression | 0 | 7 | 0 | Distinguish a missing update from a drifting clock |
 
 ### `examples/automotive/awareness`
 
@@ -507,16 +512,16 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [CanBitTiming_1.test](unit/CanBitTiming_1.test) | gpt-6.2-sol | Mixed | 8 | 13 | 0 | DLC and payload length conversion |
 | [CanFrameVectors_1.test](unit/CanFrameVectors_1.test) | Baseline | Mixed | 7 | 1 | 0 | Classical data and extended remote encoding and acceptance |
 | [CanProtocolPrinter_1.test](unit/CanProtocolPrinter_1.test) | Baseline | Regression | 0 | 2 | 0 | CAN and ISO-TP packet summaries |
-| [CpmCodec_1.test](unit/CpmCodec_1.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Encode a cyclist and a car and decode selected fields of the cyclist |
-| [DiagnosticWire_1.test](unit/DiagnosticWire_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Read, extended session refresh and expiry |
-| [E2eProtection_1.test](unit/E2eProtection_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Three first-counter CRC vectors |
+| [CpmCodec_1.test](unit/CpmCodec_1.test) | gpt-6.2-sol | Mixed | 2 | 2 | 0 | Encode a cyclist and a car and decode selected fields of the cyclist |
+| [DiagnosticWire_1.test](unit/DiagnosticWire_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Read, extended session refresh and expiry |
+| [E2eProtection_1.test](unit/E2eProtection_1.test) | gpt-6.2-sol | Mixed | 1 | 4 | 0 | Three first-counter CRC vectors |
 | [FlexRayApplicationMessageCodec_1.test](unit/FlexRayApplicationMessageCodec_1.test) | Baseline | Regression | 0 | 2 | 0 | Big-endian minimum and invalid lengths |
 | [FlexRayClockCorrection_1.test](unit/FlexRayClockCorrection_1.test) | Baseline | Mixed | 5 | 2 | 0 | Trimming and signed truncation |
 | [FlexRayFrameCodec_1.test](unit/FlexRayFrameCodec_1.test) | Baseline | Mixed | 2 | 1 | 0 | Serialize five headers and calculate startup header CRC |
 | [GeoNetworkingArea_1.test](unit/GeoNetworkingArea_1.test) | Baseline | Mixed | 3 | 1 | 0 | Include the rectangular corner and exclude its outer neighbor |
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
-| [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.1-terra | Mixed | 1 | 1 | 0 | Encode one request and one grant with selected field decoding |
-| [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Subscription option index and selected fields |
+| [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |
+| [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

@@ -44,6 +44,34 @@ for (int port : {2007, 2008}) {
     require(rejected, "wrong port");
 }
 require(newer(0, 127) && !newer(127, 0) && !newer(64, 0) && !newer(0, 0), "serial arithmetic");
+auto outstanding = decode(request, 2007);
+auto reply = decode(status, 2008);
+require(matchStatus(reply, outstanding, 50, 4, 61100) == Decision::GRANTED, "current grant");
+require(!matchStatus(reply, outstanding, 51, 4, 61100), "other controller");
+require(!matchStatus(reply, outstanding, 50, 5, 61100), "duplicate revision");
+require(!matchStatus(reply, outstanding, 50, 6, 61100), "old revision");
+require(!matchStatus(reply, outstanding, 50, 4, 66000), "expired request");
+auto changed = reply;
+changed.intersection++;
+require(!matchStatus(changed, outstanding, 50, 4, 61100), "other intersection");
+changed = reply;
+changed.entries.front().version--;
+require(!matchStatus(changed, outstanding, 50, 4, 61100), "old version");
+changed = reply;
+changed.timeMs = 60999;
+require(!matchStatus(changed, outstanding, 50, 4, 61100), "before request");
+auto update = outstanding;
+update.action = Action::UPDATE;
+update.entries.front().version = ++update.sequence;
+auto& original = outstanding.entries.front();
+require(canReplace(update, original, false, 61100) && !canReplace(update, original, true, 61100) &&
+        !canReplace(update, original, false, 66000), "update lifetime");
+for (int duration : {0, 60000}) {
+    original.durationMs = duration;
+    bool rejected = false;
+    try { encode(outstanding, 2007); } catch (const cRuntimeError&) { rejected = true; }
+    require(rejected, "duration outside profile");
+}
 EV << "Verified SignalPriority\n";
 
 %contains: stdout

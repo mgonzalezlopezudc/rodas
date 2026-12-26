@@ -155,19 +155,30 @@ std::vector<Frame> Frame::segment(size_t size) const
 
 std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f, int64_t nowMs)
 {
-    if (f.type != 0x22 || f.service != service || f.method != event || f.payload.size() <= 4 || f.payload.size() > 1396)
+    if (f.type != 0x22 || f.service != service || f.method != event)
         return {};
+    auto key = std::make_tuple(address, port, f.client);
+    auto malformed = [&]() -> std::optional<Frame> {
+        // PRS_SOMEIP_00754. Invalidate only the in-progress message.
+        auto it = buffers.find(key);
+        if (it != buffers.end() && it->second.session == f.session && !it->second.delivered)
+            buffers.erase(it);
+        return {};
+    };
+    if (f.payload.size() <= 4 || f.payload.size() > 1396)
+        return malformed();
     auto header = read(f.payload, 0, 4);
-    size_t pos = header & ~15u, length = f.payload.size() - 4, end = pos + length;
+    size_t pos = header & ~15u, length = f.payload.size() - 4;
     bool last = !(header & 1);
-    if ((header & 14) || (!last && length % 16) || end > 65528)
-        return {};
+    // PRS_SOMEIP_00726 requires receivers to ignore the three reserved bits.
+    if ((!last && length % 16) || pos > 65528 - length)
+        return malformed();
+    size_t end = pos + length;
     for (auto it = buffers.begin(); it != buffers.end(); )
         if (it->second.expiry <= nowMs)
             it = buffers.erase(it);
         else
             ++it;
-    auto key = std::make_tuple(address, port, f.client);
     if (!buffers.count(key) && buffers.size() == 32)
         return {};
     auto& b = buffers[key];

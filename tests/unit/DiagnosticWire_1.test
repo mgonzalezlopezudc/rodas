@@ -31,7 +31,11 @@ auto expired = server.read({0x22,0x12,0x35}, 11000);
 require(expired == Bytes({0x7f,0x22,0x31}), "expiry equality");
 UdsClient client;
 client.start({0x22,0x12,0x35}, 0, 50);
-bool done = client.receive({0x7f,0x22,0x78}, 45, 5000);
+bool done = client.receive({0x62,0x12,0x35}, 20, 5000);
+require(!done && client.active && client.deadlineMs == 50, "missing data");
+done = client.receive({0x7f,0x10,0x78}, 25, 5000);
+require(!done && client.active && client.deadlineMs == 50, "other service pending");
+done = client.receive({0x7f,0x22,0x78}, 45, 5000);
 require(!done && client.active && client.deadlineMs == 5045, "pending");
 done = client.receive(positive, 60, 5000);
 require(done && !client.active, "positive ending in 78");
@@ -69,10 +73,21 @@ result = r.accept(query, false);
 require(result.back() == 8 && r.quarantined, "quarantine");
 result = r.reply({0x7f,0x22,0x78});
 require(result.empty() && r.busy && r.quarantined, "pending after disconnect");
-result = r.reply({0x62,0xf1,0x90,0x78});
+for (const auto& unrelated : {Bytes{0x62,0x12,0x34,42}, Bytes{0x7f,0x10,0x31},
+                              Bytes{0x62,0xf1,0x90,0x78}, Bytes{0x7f,0x22,0x31,0}}) {
+    result = r.reply(unrelated);
+    require(result.empty() && r.busy && r.quarantined, "unrelated or malformed reply");
+}
+Bytes vin{0x62,0xf1,0x90};
+vin.resize(20, '1');
+result = r.reply(vin);
 require(result.empty() && !r.busy && !r.quarantined, "drain");
 result = r.accept(query, false);
 require(result == ack, "reuse");
+result = r.reply({0x62,0x12,0x34,42});
+require(result.empty() && r.busy, "unrelated active reply");
+result = r.reply({0x7f,0x22,0x31});
+require(!r.busy && result == Bytes({3,252,128,1,0,0,0,7,16,0,14,0,0x7f,0x22,0x31}), "negative final");
 EV << "Verified DiagnosticWire\n";
 
 %contains: stdout

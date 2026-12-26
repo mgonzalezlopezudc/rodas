@@ -2,6 +2,10 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [clock recovery and transport review](black-box/14/README.md) compares three synchronized Ethernet runs and eight J1939 and brake traffic runs on both INET builds.
+
+The [automotive communications review](black-box/13/README.md) covers six files. It traces five protocol changes to their source material and separates the black-box verdicts from the execution and packet evidence.
+
 The [twelfth review](black-box/12/README.md) showed that a file could pass after just one of 14 requested runs. The [follow-up](black-box/12/followup/README.md) explains how the runner now checks each run and how the reviewers verified the correction. Its [native results](black-box/12/followup/native.csv) list the checks applied to each fixture in debug and release.
 
 The [coverage follow-up](black-box/12/coverage-followup/README.md) records six independent fixture reviews and seven negative controls. It explains how a wildcard Find exposed a SOME/IP provider defect and which checks distinguish the corrected behavior.
@@ -20,6 +24,8 @@ Reviewers first read each test, its inputs and its helpers to determine what wou
 | [10](black-box/10/README.md) | 224 | 927 | [24 findings](black-box/10/findings.csv) included remaining CAN evidence gaps and seven standards questions. |
 | [11](black-box/11/README.md) | 229 | 943 | The [five CAN findings](black-box/11/findings.csv) prompted a [CAN follow-up](black-box/11/can-followup/README.md). Separate reports cover [standards evidence](black-box/11/standards-followup/README.md) and [unfinished observation windows](black-box/11/guard-followup/README.md). |
 | [12](black-box/12/README.md) | 237 | 976 | [Controlled changes](black-box/12/controls.md) exposed missing run and sample checks. The [follow-up](black-box/12/followup/README.md) records 389 individually verified runs per build and a new runner claim. |
+| [13](black-box/13/README.md) | 6 | 37 | Five targeted native fixtures and the release comparison script. The [input hashes](black-box/13/inputs.sha256) identify the reviewed snapshot. |
+| [14](black-box/14/README.md) | 1 | 7 | Clock loss and recovery, J1939 frame comparisons and brake delays. The [input hashes](black-box/14/inputs.sha256) cover the checker and experiment inputs. |
 
 The [corrections plan](../../plan/pending/automotive-test-corrections.md#first-review-decisions-and-evidence-limits) preserves the first four reviews. The [open questions](../STATUS.md#open-claims) track the current status of disputed or unavailable requirements.
 

@@ -1,0 +1,80 @@
+Phase 1
+Unwarned 1.0763000000000087 -0.34269999999999
+D2D 6.513049999999996 6.513049999999996
+Onboard 6.749549999999996 6.749549999999996
+MatchedDenm 6.749549999999996 6.749549999999996
+MatchedBlocked 1.0763000000000087 -0.34269999999999
+Cpm 5.803549999999996 5.803549999999996
+Cpm [(1.102146075, 1.0)]
+CpmLoss []
+CpmBlocked []
+CpmAtLimit [(1.352146075, 1.0)]
+CpmOverLimit []
+Phase 2
+CAN data phase (s) 0.0009830000000000001 0.0011385
+Protected-0 [0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0] ['4.5']
+Fault-0 [0.0, 0.0, 0.0, 4.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0] []
+Bypass-0 [0.0, 0.0, 0.0, 4.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0] ['4.4']
+Fault-1 [0.0, 0.0, 0.0, 2.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0] []
+Fault-2 [0.0, 0.0, 0.0, 2.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0] []
+Fault-3 [0.0, 0.0, 0.0, 2.0, 1.0, 3.0, 1.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0] []
+Phase 3
+AdviceWithdrawn (1.900200110111, 9.0) (2.000192108823, -1.0)
+Requests [(0.405224123419, 2.0), (1.305224093398, 4.0), (2.205200263516, 2.0), (2.405200256876, 4.0)]
+RequestTie [(0.405224123419, 2.0), (1.305224093398, 4.0), (2.205200263516, 2.0), (2.405200256876, 4.0)]
+RequestCancel [(0.405224123419, 2.0), (2.205200263516, 2.0)]
+RequestLost [(0.405200123419, 2.0), (2.205200263516, 2.0), (2.405200256876, 4.0)]
+RequestOneMap [(0.405224123419, 2.0), (1.305224093398, 4.0)]
+RequestSide [(0.105, 2.0), (1.305, 3.0), (3.305, 0.0)]
+RequestReversed [(0.405224123419, 2.0), (1.305224093398, 4.0), (2.205200263516, 2.0), (2.405200256876, 4.0)]
+RequestNatural [(0.105, 0.0), (15.105, 1.0), (17.105, 2.0)]
+RequestUpdate [(0.405224123419, 2.0), (1.155224100069, 2.0), (1.305224093398, 4.0), (2.205200263516, 2.0), (2.215200263516, 2.0), (2.405200256876, 4.0)]
+Phase 4
+Events 248
+Stream 248
+MulticastEvents 248
+Telemetry 248
+CorruptTelemetry 0
+NoAck 0
+Retry 248
+RetryLimit 0
+Reboot 248
+StopEvents 58
+Zonal max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.0003259 late 0
+Scheduled max subscriber delay (s) 0.000912900000000022 max actuator delay (s) 0.00113033 late 0
+LateWindow max subscriber delay (s) 0.0024129000000000234 max actuator delay (s) 0.0026303299999999997 late 13
+Synchronized max subscriber delay (s) 0.000912900000000022 max actuator delay (s) 0.00113033 late 0
+OffsetClock max subscriber delay (s) 0.0008129000000000053 max actuator delay (s) 0.0010303299999999999 late 0
+Replication max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.0003259 late 0
+Control max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.0005679 late 0
+Edge max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.0006679 late 0
+EdgeLin max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.001217 late 0
+SharedShort max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.00070726 late 0
+SharedLong max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.0007595799999999999 late 0
+SharedZeroGap max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.00067542 late 0
+SharedUnlimited max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.0007595799999999999 late 0
+SharedLowPriority max subscriber delay (s) 0.0001084699999999994 max actuator delay (s) 0.00122958 late 0
+TwoClients second subscriber resumes at sample 160
+TwoMulticast second subscriber resumes at sample 160
+GuardFit camera and wheel starts (ps) 25798720000 25900000000
+GuardLate camera and wheel starts (ps) 26000000000 25900000000
+NoGuard camera and wheel starts (ps) 25798720001 25900000001
+Phase 5
+Before brake win and delivery (us) 11376 11594
+BeforeControl brake win and delivery (us) 11376 11594
+After brake win and delivery (us) 11608 11826
+AfterControl brake win and delivery (us) 11400 11618
+AtDeadline brake win and delivery (us) 11608 11826
+BeforeActivation [] []
+BadVersion [0.0] []
+RetryRead [] [8.0]
+LongCan (0.011452, 2024.0) (0.032786, 0.022786)
+Reconnect [(0.01006448, 1.482e-05), (0.06514378, 1.482e-05)] (0.01512896, 8.0)
+DirectIp ['62f190524f444153303030303030303030303031']
+DirectCan ['62f190524f444153303030303030303030303031']
+Routed ['62f190524f444153303030303030303030303031']
+Slow ['62f190524f444153303030303030303030303031']
+LostFlowControl []
+UnknownRoute []
+Excluded []
+Refused []

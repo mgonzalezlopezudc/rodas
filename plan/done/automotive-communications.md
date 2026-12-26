@@ -1,15 +1,36 @@
 # RODAS automotive communications implementation plan
 
-**Proposed implementation plan · 26 December 2026 · Starting revision `cdea88ad4172`**
+**Archived on 26 December 2026.** The five simulation experiments landed in
+`08684f94685b`. The [implementation review](../../tests/reports/black-box/13/README.md)
+records the subsequent fixes, evidence and remaining limits. The starting
+revision was `cdea88ad4172`. The original design and acceptance targets
+below describe the intended experiments. Use the
+[experiment guide](../../examples/automotive/communications.md) for the actual
+configuration names and the [illustrated walkthrough](../../showcases/automotive/communications/doc/index.rst)
+for the captures.
 
-Start with collective perception. The Salzburg crossing already has a rider, a
-roadside observer and a car that can brake. A standard message carrying the
-observer's measurements would let the car make its own decision even when
-the rider carries no radio. Keep the existing roadside warning as a comparison.
+### What remains outside the evidence
 
-Each numbered change is a suggested commit with its own checks.
-Module and configuration names introduced here are proposals.
-The acceptance criteria describe future work.
+The release comparisons cover the scenarios in all five phases. They
+leave broader validation work open. In particular, the receiver fixtures
+supply some timing and tracking inputs directly. The gate checks correlate
+queue and transmitter events without proving every gate state. The peer
+checks use recorded bytes and a separate virtual CAN exchange. The six
+ISO diagnostic standards remain unavailable for clause-level review.
+The [compatibility table](../../COMPATIBILITY.md#automotive-ethernet)
+lists the limits of the selected IEEE profile.
+
+### Follow-up experiments
+
+The [timing and transport guide](../../examples/automotive/timing-transport.md)
+and [verification report](../../tests/reports/black-box/14/README.md)
+cover both follow-ups. A dedicated timing link lets the zone lose and
+regain synchronization while the wheel path remains available. A separate
+J1939 transport application compares broadcast and addressed delivery
+of the same record under competing brake traffic. The J1939 reference is
+a Linux socket capture. A clause-level review still requires J1939-21.
+
+## Original design
 
 | Phase | Question the implementation should answer | Dependency |
 | --- | --- | --- |

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 566" role="img" aria-labelledby="title description">
+  <title id="title">Read the vehicle identifier</title>
+  <desc id="description">The gateway acknowledges the request before the ECU finishes transmitting the VIN. If the ECU misses the Flow Control frame the final reply is absent.</desc>
+  <style>text { font: 18px "DejaVu Sans",sans-serif; fill:#14334b; text-anchor:middle } .head { fill:#fff; font-weight:700 } .time { font-size:16px; font-weight:700 }</style>
+  <rect width="940" height="566" rx="14" fill="#f3f7fa"/>
+  <path d="M146,60 V550" stroke="#94aebd" stroke-dasharray="4 5"/>
+  <rect x="20" y="14" width="252" height="46" rx="8" fill="#14334b"/>
+  <text x="146" y="43" class="head">Tester</text>
+  <path d="M470,60 V550" stroke="#94aebd" stroke-dasharray="4 5"/>
+  <rect x="344" y="14" width="252" height="46" rx="8" fill="#14334b"/>
+  <text x="470" y="43" class="head">Gateway</text>
+  <path d="M794,60 V550" stroke="#94aebd" stroke-dasharray="4 5"/>
+  <rect x="668" y="14" width="252" height="46" rx="8" fill="#14334b"/>
+  <text x="794" y="43" class="head">ECU</text>
+  <text x="308" y="103">Read F190</text>
+  <path d="M146,116 H454" stroke="#255c93" stroke-width="3"/>
+  <circle cx="146" cy="116" r="5" fill="#255c93"/>
+  <path d="M464,116 l-14,-8 v16 z" fill="#255c93"/>
+  <rect x="663" y="87" width="262" height="36" rx="18" fill="#fff" stroke="#255c93"/>
+  <text class="time" x="794" y="111" style="fill:#255c93">Ethernet frame 8</text>
+  <text x="308" y="171">DoIP acknowledgement</text>
+  <path d="M470,184 H162" stroke="#255c93" stroke-width="3"/>
+  <circle cx="470" cy="184" r="5" fill="#255c93"/>
+  <path d="M152,184 l14,-8 v16 z" fill="#255c93"/>
+  <rect x="663" y="155" width="262" height="36" rx="18" fill="#fff" stroke="#255c93"/>
+  <text class="time" x="794" y="179" style="fill:#255c93">Ethernet frame 9</text>
+  <text x="632" y="239">Read F190</text>
+  <path d="M470,252 H778" stroke="#255c93" stroke-width="3"/>
+  <circle cx="470" cy="252" r="5" fill="#255c93"/>
+  <path d="M788,252 l-14,-8 v16 z" fill="#255c93"/>
+  <rect x="15" y="223" width="262" height="36" rx="18" fill="#fff" stroke="#255c93"/>
+  <text class="time" x="146" y="247" style="fill:#255c93">CAN ID 0x7E0</text>
+  <text x="632" y="307">First Frame · 6 bytes</text>
+  <path d="M794,320 H486" stroke="#00766d" stroke-width="3"/>
+  <circle cx="794" cy="320" r="5" fill="#00766d"/>
+  <path d="M476,320 l14,-8 v16 z" fill="#00766d"/>
+  <rect x="15" y="291" width="262" height="36" rx="18" fill="#fff" stroke="#00766d"/>
+  <text class="time" x="146" y="315" style="fill:#00766d">CAN ID 0x7E8</text>
+  <text x="632" y="375">Flow Control</text>
+  <path d="M470,388 H778" stroke="#b73e1a" stroke-width="3"/>
+  <circle cx="470" cy="388" r="5" fill="#b73e1a"/>
+  <path d="M788,388 l-14,-8 v16 z" fill="#b73e1a"/>
+  <rect x="15" y="359" width="262" height="36" rx="18" fill="#fff" stroke="#b73e1a"/>
+  <text class="time" x="146" y="383" style="fill:#b73e1a">Ignored in LostFlowControl</text>
+  <text x="632" y="443">Two frames · 7 bytes each</text>
+  <path d="M794,456 H486" stroke="#00766d" stroke-width="3"/>
+  <circle cx="794" cy="456" r="5" fill="#00766d"/>
+  <path d="M476,456 l14,-8 v16 z" fill="#00766d"/>
+  <rect x="15" y="427" width="262" height="36" rx="18" fill="#fff" stroke="#00766d"/>
+  <text class="time" x="146" y="451" style="fill:#00766d">Only in Routed</text>
+  <text x="308" y="511">UDS reply · 20 bytes</text>
+  <path d="M470,524 H162" stroke="#00766d" stroke-width="3"/>
+  <circle cx="470" cy="524" r="5" fill="#00766d"/>
+  <path d="M152,524 l14,-8 v16 z" fill="#00766d"/>
+  <rect x="663" y="495" width="262" height="36" rx="18" fill="#fff" stroke="#00766d"/>
+  <text class="time" x="794" y="519" style="fill:#00766d">Ethernet frame 10</text>
+</svg>

@@ -56,21 +56,39 @@ void UdsClient::start(const Bytes& bytes, int64_t nowMs, int p2Ms)
     deadlineMs = nowMs + p2Ms;
 }
 
+// Only the single-DID and subfunction formats modeled by UdsServer can
+// complete a transaction. An unrelated reply cannot drain a closed route.
+static bool matchesResponse(const Bytes& request, const Bytes& response)
+{
+    if (request.empty() || response.empty())
+        return false;
+    if (response[0] == 0x7f)
+        return response.size() == 3 && response[1] == request[0];
+    if (response[0] != request[0] + 0x40 || response.size() < request.size() ||
+        !std::equal(request.begin() + 1, request.end(), response.begin() + 1))
+        return false;
+    if (request[0] == 0x10)
+        return request.size() == 2 && response.size() == 6;
+    if (request[0] == 0x3e)
+        return request.size() == 2 && response.size() == 2;
+    if (request[0] != 0x22 || request.size() != 3)
+        return false;
+    switch (read(request, 1, 2)) {
+        case 0x1234: case 0x1235: return response.size() == 4;
+        case 0xf190: return response.size() == 20;
+        case 0xf191: return response.size() == 131;
+        default: return false;
+    }
+}
+
 bool UdsClient::receive(const Bytes& response, int64_t nowMs, int p2StarMs)
 {
-    if (!active || timedOut(nowMs) || response.empty())
+    if (!active || timedOut(nowMs) || !matchesResponse(request, response))
         return false;
     if (pending(response, request[0])) {
         deadlineMs = nowMs + p2StarMs;
         return false;
     }
-    if (response[0] == 0x7f) {
-        if (response.size() != 3 || response[1] != request[0])
-            return false;
-    }
-    else if (response[0] != request[0] + 0x40 || response.size() < request.size() ||
-             !std::equal(request.begin() + 1, request.end(), response.begin() + 1))
-        return false;
     active = false;
     return true;
 }
@@ -133,7 +151,7 @@ Bytes Router::accept(const Bytes& data, bool refuse)
 
 Bytes Router::reply(const Bytes& uds)
 {
-    if (!busy || request.empty() || uds.empty())
+    if (!busy || !matchesResponse(request, uds))
         return {};
     bool discard = quarantined || !active;
     if (!pending(uds, request.front())) {

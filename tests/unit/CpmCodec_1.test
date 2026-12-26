@@ -33,6 +33,26 @@ require(received.totalObjects == 2 && received.objects.size() == 1, "map count")
 auto o = received.objects.front();
 require(received.timeMs + o.deltaMs == 960 && o.eastCm == -123 && o.northCm == 456 &&
         o.kind == Kind::CYCLIST && o.speedCms == 698 && o.yawDecideg == 900 && o.lengthDm == 20, "observation");
+require(received.timeMs == 1000 && o.deltaMs == -40 && o.id == 12 && o.directionDecideg == 900,
+        "reference and measurement fields");
+ObservationHistory history;
+auto sample = [&](int station, int id, int delta, int now = 1000) {
+    auto copy = received;
+    copy.station = station;
+    copy.objects.front().id = id;
+    copy.objects.front().deltaMs = delta;
+    return history.filter(copy, now) && !copy.objects.empty();
+};
+require(!sample(100, 12, 1) && sample(100, 12, -40), "future then valid");
+require(!sample(100, 12, -40) && !sample(100, 12, -41), "duplicate and older");
+require(sample(100, 12, -39) && sample(100, 13, -39) && sample(101, 12, -39), "track isolation");
+require(sample(102, 12, 0, 1999) && !sample(103, 12, 0, 2000), "report lifetime");
+auto point = front(inet::Coord(10, 20, 0), o);
+require(std::abs(point.x - 8.77) < 1e-8 && std::abs(point.y - 25.56) < 1e-8, "north-facing front");
+auto eastObject = o;
+eastObject.yawDecideg = 0;
+point = front(inet::Coord(10, 20, 0), eastObject);
+require(std::abs(point.x - 9.77) < 1e-8 && std::abs(point.y - 24.56) < 1e-8, "east-facing front");
 require(assemble(m, bike.size()) == std::vector<Bytes>{bike}, "exact fit");
 bike.pop_back();
 bool failed = false;
@@ -81,6 +101,12 @@ require(!t.due(999, false), "below angle");
 require(t.due(999, false), "angle equality");
 t.current = *t.last;
 require(!t.due(999, false) && t.due(1000, false), "refresh");
+Track cyclist;
+cyclist.observe(o, 0, 0.0, false);
+require(cyclist.current.quality == 0 && !cyclist.due(0, true), "undetected");
+cyclist.firstEvaluation = false;
+cyclist.observe(o, 100, 1.0, true);
+require(cyclist.current.quality == 5 && !cyclist.due(100, false) && cyclist.due(500, true), "group refresh");
 EV << "Verified CpmCodec\n";
 
 %contains: stdout

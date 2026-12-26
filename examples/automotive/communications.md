@@ -6,6 +6,11 @@ already on the wire delayed the brake by 208 µs. The same response waiting
 in a queue added no delay. The other four comparisons isolate information
 age, command integrity, signal control and Ethernet scheduling.
 
+The [illustrated walkthrough](../../showcases/automotive/communications/doc/index.rst)
+pairs the observations with [six packet captures](../../showcases/automotive/communications/doc/media/).
+The [targeted review](../../tests/reports/black-box/13/README.md) records
+the tested revisions, standards references and limits.
+
 ## Running the comparisons
 
 Follow the [Linux setup](../../README.md#build-on-linux). In a shell with
@@ -25,7 +30,8 @@ is the run index. An exception identifies the first failed comparison.
 Use the [native fixtures](../../tests/README.md#native-fixtures) for codec,
 timer and invalid-input boundaries.
 
-The reference runs use RODAS based on `cdea88ad4172` with these additions,
+The reviewed runs use RODAS based on `08684f94685b` with the changes
+identified in the [input manifest](../../tests/reports/black-box/13/inputs.sha256),
 OMNeT++ 6.5.0, extended INET `413f502e0db5`, SUMO 1.25.0, release mode,
 OMNeT++ seed set 0 and SUMO seed 42. The wired comparisons (4 and 5) also
 run with stock INET 4.8.0 (`d32fbda99f64`). Times and margins below are
@@ -203,7 +209,11 @@ In 2.5 s, unicast UDP, multicast UDP, TCP and segmented UDP each delivered
 248 samples. The speed is fixed at 12.5 m/s. Corrupting every telemetry
 unit or withholding all subscription acknowledgements gave zero accepted
 samples. Dropping the first renewal acknowledgement raised the subscribe
-count from seven to eight. In `TwoClients` and `TwoMulticast` the second
+count from seven to eight. In `RetryLimit`, withholding all acknowledgements
+and moving the next Offer outside the run isolates the retry policy. The client
+sends at 10.00885, 60.00885 and 110.00885 ms. The provider reports a
+subscriber at the first 109 samples and none at the remaining 139. The
+client accepts no samples. In `TwoClients` and `TwoMulticast` the second
 client missed samples 100–159 and resumed at 160. The first client
 accepted all 248. Application acceptance can cease while multicast
 frames still cross the link.
@@ -233,8 +243,8 @@ following application payloads.
 | Diagnostics | One new read 5 ms after completion | TCP 13400, CAN `0x7e0/0x7e8` | SharedShort or SharedLong |
 | Door | 4 B per 10 ms LIN slot | Edge controller | 1.5 ms background job per valid frame in EdgeLin |
 
-Each 150 ms run below delivered samples 1–13 once and missed no 2 ms
-deadline. The runner compares the full ID sequence so a missing command
+Each 150 ms run in the table delivered samples 1–13 once and met the
+2 ms deadline. The runner compares the full ID sequence so a missing command
 cannot improve the reported maximum unnoticed. To run additional controls,
 use `rodas --release -u Cmdenv -f zonal.ini -c EdgeLin -r 0` in
 `examples/automotive/diagnostics`, substituting the configuration name.
@@ -252,7 +262,11 @@ use `rodas --release -u Cmdenv -f zonal.ini -c EdgeLin -r 0` in
 
 The wheel waits for the last 100 µs of each 1 ms cycle in `Scheduled`.
 The other queue has the first 900 µs. A gate can increase latency for
-these release times. `OffsetClock` sets both local clock time and gate
+these release times. In the separate `LateWindow` control, the wheel queue
+opens for the last 100 µs of each 2.5 ms cycle. All 13 samples miss the
+deadline. The maximum delay is 2,412.90 µs at the subscriber and 2,630.33 µs
+at the actuator. See the [result plot](../../showcases/automotive/communications/doc/media/deadlines.svg).
+`OffsetClock` sets both local clock time and gate
 offset because INET schedules the first interval relative to startup.
 In `EdgeLin` 15 completed LIN frames compete with 13 commands at the CPU.
 
@@ -292,7 +306,9 @@ frames padded with `cc` and one physical route. For the identifier,
 the First Frame carries six bytes and two Consecutive Frames carry seven
 each. One Flow Control frame grants the whole transfer. `Block` reads
 a 128-byte value with four frames per block and a 1 ms separation time.
-The adapter receives local transmission confirmations. In `LostFlowControl`
+In `Block` the adapter sends six frames to CAN, consistent with one request
+and five Flow Control frames for 18 Consecutive Frames. The adapter receives
+local transmission confirmations. In `LostFlowControl`
 the ECU ignores the transmitted grant. The 25 ms wait for Flow Control
 starts at First Frame confirmation. The adapter waits 30 ms from grant
 confirmation for a Consecutive Frame. The resulting failures occur at

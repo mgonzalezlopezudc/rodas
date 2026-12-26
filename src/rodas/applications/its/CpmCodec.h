@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 #pragma once
 
+#include <map>
 #include <optional>
 #include "rodas/applications/its/ItsFacilitiesCodec.h"
 
@@ -45,6 +46,15 @@ using Bytes = std::vector<uint8_t>;
 Bytes encode(const Report& report);
 Report decode(const Bytes& data);
 std::vector<Bytes> assemble(const Report& report, size_t budget);
+
+// Only exact, non-future measurements advance the per-sender track clock.
+// A sibling segment can carry another object at the same reference time.
+class ObservationHistory {
+    std::map<std::pair<uint32_t, uint16_t>, int64_t> latest;
+
+  public:
+    bool filter(Report& report, int64_t nowMs);
+};
 
 // Inclusion history advances only after successful assembly.
 struct Track {

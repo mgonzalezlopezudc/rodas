@@ -3,6 +3,28 @@
 
 namespace inet::its::priority {
 
+std::optional<Decision> matchStatus(const Message& status, const Message& request,
+                                    uint32_t controller, int previousRevision, int64_t nowMs)
+{
+    if (request.entries.size() != 1 || request.action == Action::CANCEL ||
+        status.intersection != request.intersection || status.sender != controller ||
+        status.timeMs < request.timeMs || status.timeMs > nowMs || nowMs - status.timeMs >= 10000 ||
+        (previousRevision >= 0 && !newer(status.revision, previousRevision)))
+        return {};
+    const auto& wanted = request.entries.front();
+    for (const auto& e : status.entries)
+        if (e.requester == wanted.requester && e.id == wanted.id && e.version == wanted.version &&
+            e.inbound == wanted.inbound && e.outbound == wanted.outbound && nowMs < wanted.expiry())
+            return e.decision;
+    return {};
+}
+
+bool canReplace(const Message& m, const Movement& old, bool cancelled, int64_t nowMs)
+{
+    // Do not reopen an expired movement with a delayed update.
+    return !cancelled && nowMs < old.expiry() && newer(m.sequence, old.version);
+}
+
 // TS 103 301 V2.3.1. One intersection, station IDs, explicit lane
 // references, minute and millisecond of minute. No regional extensions.
 Bytes encode(const Message& m, int port)
@@ -28,6 +50,8 @@ Bytes encode(const Message& m, int port)
         w.bits(m.entries.size() - 1, 5);
     }
     for (const auto& entry : m.entries) {
+        if (entry.durationMs <= 0 || entry.durationMs >= 60000)
+            throw cRuntimeError("Invalid service duration");
         if (status) {
             w.bits(62, 7);
             w.bits(1, 4);

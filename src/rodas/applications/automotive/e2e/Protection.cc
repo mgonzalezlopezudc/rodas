@@ -6,7 +6,8 @@ namespace inet::automotive::e2e {
 
 void Stream::validate() const
 {
-    if (!maxDelta || maxDelta >= modulus() || size > 4096 ||
+    if ((profile != Profile::P01 && profile != Profile::P04 && profile != Profile::P05) ||
+        !maxDelta || maxDelta >= modulus() || size > 4096 ||
         (profile == Profile::P01 && (size != 8 || dataId > 65535 || offset)) ||
         (profile == Profile::P05 && (size < 3 || dataId > 65535 || offset)) ||
         (profile == Profile::P04 && ((offset != 0 && offset != 8) || size < offset + 12)))

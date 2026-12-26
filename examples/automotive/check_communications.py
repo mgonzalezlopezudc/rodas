@@ -107,6 +107,13 @@ def protection(base):
         applied = re.findall(r"BrakeActuation .*serial=4 .*deceleration=([0-9.]+) disposition=apply", run.log)
         expected = ["4.5"] if name == "Protected" else ["4.4"] if name == "Bypass" else []
         require(applied == expected, run.name)
+        if index == 0:
+            payloads = re.findall(r"Gateway event=(ingress|forward) .* serial=4 payload=([0-9a-f]+)", run.log)
+            intact = "61bc03040000007d03e82d00"
+            forwarded = intact if name == "Protected" else "61bc03040000007d03e82c00"
+            require(payloads == [("ingress", intact), ("forward", forwarded)], run.name)
+            require(re.findall(r"Profile5 counter=3 serial=4 result=(\d+) state=2", run.log)
+                    == [str(result)], run.name)
         require(re.search(r"BrakeActuation .*serial=8 .*disposition=(?:apply|update)", run.log), run.name)
         print(run.name, checks, applied)
 
@@ -162,15 +169,22 @@ def priority(base):
 def ethernet(base):
     for name, expected in [("Events", 248), ("Stream", 248), ("MulticastEvents", 248),
                            ("Telemetry", 248), ("CorruptTelemetry", 0), ("NoAck", 0),
-                           ("Retry", 248), ("Reboot", 248), ("StopEvents", 58)]:
+                           ("Retry", 248), ("RetryLimit", 0), ("Reboot", 248), ("StopEvents", 58)]:
         run = Run(base, AUTO / "someip", name, ini="events.ini")
         run.count("client.app[0]", "sampleAccepted", expected)
         if name == "Retry":
             run.count("client.app[0]", "subscribeSent", 8)
+        if name == "RetryLimit":
+            # The next cyclic Offer is outside this 2.5 s run.
+            sends = run.samples["client.app[0]", "subscribeSent"]
+            require(len(sends) == 3 and all(ttl == 1 for _, ttl in sends), name)
+            require(all(round((t - sends[0][0]) * 1e12) == i * 50_000_000_000
+                        for i, (t, _) in enumerate(sends)), name)
+            require(run.values("server.app[0]", "subscriptionCount") == [1] * 109 + [0] * 139, name)
         if name == "Reboot":
             run.count("client.app[0]", "rebootDetected", 1)
         print(name, expected)
-    for name in ["Zonal", "Scheduled", "Synchronized", "OffsetClock", "Replication", "Control",
+    for name in ["Zonal", "Scheduled", "LateWindow", "Synchronized", "OffsetClock", "Replication", "Control",
                  "Edge", "EdgeLin", "SharedShort", "SharedLong", "SharedZeroGap", "SharedUnlimited",
                  "SharedLowPriority"]:
         run = Run(base, AUTO / "diagnostics", name, ini="zonal.ini")
@@ -181,7 +195,17 @@ def ethernet(base):
         require(run.values("client.app[0]", "sampleAccepted") == ids, name)
         require(run.values(host, "actuated") == ids, name)
         delays = run.values(host, "delay")
-        require(len(delays) == len(ids) and all(0 < x <= 0.002 for x in delays), name)
+        created = run.samples["server.app[0]", "sampleCreated"]
+        accepted = run.samples["client.app[0]", "sampleAccepted"]
+        delivered = run.samples[host, "actuated"]
+        require(len(delays) == len(ids), name)
+        late = []
+        for (start, sample), (receipt, _), (end, _), delay in zip(created, accepted, delivered, delays):
+            require(start < receipt < end and round((end - start) * 1e12) == round(delay * 1e12), name)
+            if round(delay * 1e12) > 2_000_000_000:
+                late.append(sample)
+        require(late == (ids if name == "LateWindow" else []), name)
+        require(run.values(host, "late") == late, name)
         if name.startswith("Edge"):
             cpu = "control.app[0].cpu"
             run.count(cpu, "ecuReleased", 28 if name == "EdgeLin" else 13)
@@ -199,13 +223,15 @@ def ethernet(base):
                             f"{direction} copies for sample {sample}")
         if name.startswith("Shared"):
             require(run.counts["tester.app[0]", "responseDelay"] > 0, name)
-        print(name, "max actuator delay (s)", max(delays))
+        print(name, "max subscriber delay (s)", max(t - s for (s, _), (t, _) in zip(created, accepted)),
+              "max actuator delay (s)", max(delays), "late", len(late))
 
     for name in ["TwoClients", "TwoMulticast"]:
         run = Run(base, AUTO / "diagnostics", name, ini="zonal.ini")
         require(run.values("client.app[0]", "sampleAccepted") == list(range(1, 249)), name)
         expected = list(range(1, 100)) + list(range(160, 249))
         require(run.values("standby.app[0]", "sampleAccepted") == expected, name)
+        require(run.values("server.app[0]", "subscriptionCount") == [2] * 99 + [1] * 60 + [2] * 89, name)
         print(name, "second subscriber resumes at sample 160")
 
     # Work in integer simulation ticks. A tolerance of 1 ps would

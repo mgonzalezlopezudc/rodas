@@ -146,25 +146,19 @@ class SignalPriorityService : public SimpleModule, public BtpSocket::ICallback, 
     void receiveStatus(const Message& m)
     {
         auto it = clients.find(m.intersection);
-        if (it == clients.end() || m.sender != unsigned(m.intersection + 58))
+        if (it == clients.end())
             return;
         auto& client = it->second;
-        auto& request = client.request.entries.front();
-        if (client.lastRevision >= 0 && !newer(m.revision, client.lastRevision))
+        auto decision = matchStatus(m, client.request, m.intersection + 58, client.lastRevision, now());
+        if (!decision)
             return;
-        for (auto& e : m.entries) {
-            if (e.requester != station || e.version != request.version || e.id != request.id ||
-                e.inbound != request.inbound || e.outbound != request.outbound || now() >= request.expiry() ||
-                client.request.action == Action::CANCEL)
-                continue;
-            client.lastRevision = m.revision;
-            if (!client.answered)
-                emit(registerSignal("responseDelay"), simTime() - client.sent);
-            client.answered = true;
-            emit(registerSignal("decision"), long(e.decision));
-            EV_INFO << "Priority reply intersection=" << m.intersection << " station=" << station
-                    << " decision=" << int(e.decision) << " delay=" << simTime() - client.sent << endl;
-        }
+        client.lastRevision = m.revision;
+        if (!client.answered)
+            emit(registerSignal("responseDelay"), simTime() - client.sent);
+        client.answered = true;
+        emit(registerSignal("decision"), long(*decision));
+        EV_INFO << "Priority reply intersection=" << m.intersection << " station=" << station
+                << " decision=" << int(*decision) << " delay=" << simTime() - client.sent << endl;
     }
 
     void receiveRequest(const Message& m)
@@ -181,7 +175,7 @@ class SignalPriorityService : public SimpleModule, public BtpSocket::ICallback, 
             return;
         if (it != candidates.end()) {
             auto& old = it->second;
-            if (old.cancelled || !newer(e.version, old.movement.version))
+            if (!canReplace(m, old.movement, old.cancelled, now()))
                 return;
             old.withdraw();
         }
@@ -197,6 +191,16 @@ class SignalPriorityService : public SimpleModule, public BtpSocket::ICallback, 
 
     void control()
     {
+        // Keep the key through the 10 s reordering window, including
+        // cancellations. Expired entries no longer belong in a status.
+        for (auto it = candidates.begin(); it != candidates.end(); ) {
+            if (now() >= it->second.movement.expiry() + 10000) {
+                it->second.withdraw();
+                it = candidates.erase(it);
+            }
+            else
+                ++it;
+        }
         const auto& snapshot = manager->getSnapshot();
         auto it = snapshot.trafficLightTiming.find(light);
         if (it == snapshot.trafficLightTiming.end() || it->second.programId != "0")
@@ -263,6 +267,11 @@ class SignalPriorityService : public SimpleModule, public BtpSocket::ICallback, 
             }
         }
         bool changed = false;
+        // A repeated broadcast can include more than one requester. Rebuild
+        // it if one entry expires while another still needs its replies.
+        if (now() - lastStatus.timeMs < 1000)
+            for (const auto& entry : lastStatus.entries)
+                changed |= now() >= entry.expiry();
         for (auto& [key, c] : candidates)
             changed |= c.received < simTime() && c.changed;
         if (changed) {
@@ -276,7 +285,8 @@ class SignalPriorityService : public SimpleModule, public BtpSocket::ICallback, 
                 if (c.received >= simTime())
                     continue;
                 c.changed = false;
-                if (!par("suppressFinal").boolValue() || c.movement.decision == Decision::PROCESSING)
+                if (now() < c.movement.expiry() &&
+                    (!par("suppressFinal").boolValue() || c.movement.decision == Decision::PROCESSING))
                     lastStatus.entries.push_back(c.movement);
             }
             repeatAt = simTime();

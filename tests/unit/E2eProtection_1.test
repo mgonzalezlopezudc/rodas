@@ -34,6 +34,8 @@ for (auto stream : {p1, p4, p5}) {
 }
 Stream route{Profile::P05, 0x1234, 12};
 Receiver r(route), independent(route);
+auto initial = r.check(nullptr);
+require(initial == Status::NONEWDATA && r.getState() == State::NODATA, "silent startup");
 auto check = [&](unsigned count, Status status, State state, bool accepted) {
     auto unit = route.protect(Bytes(9), count);
     auto result = r.check(&unit);
@@ -49,6 +51,23 @@ check(3, Status::OK, State::INVALID, false);
 check(4, Status::OK, State::VALID, true);
 auto result = r.check(nullptr);
 require(result == Status::NONEWDATA && !r.accepts(result), "no data");
+require(r.getState() == State::VALID, "single silent check");
+result = r.check(nullptr);
+require(result == Status::NONEWDATA && r.getState() == State::INVALID, "two silent checks");
+check(5, Status::OK, State::INVALID, false);
+check(6, Status::OK, State::VALID, true);
+auto damaged = route.protect(Bytes(9), 7);
+damaged.back() ^= 1;
+result = r.check(&damaged);
+require(result == Status::ERROR && !r.accepts(result), "bad CRC");
+check(7, Status::OK, State::VALID, true);
+for (auto config : {Stream{static_cast<Profile>(42), 1, 12}, Stream{Profile::P04, 1, 19, 8},
+                    Stream{Profile::P05, 65536, 12}, Stream{Profile::P05, 1, 4097},
+                    Stream{Profile::P01, 1, 8, 0, 15}}) {
+    bool rejected = false;
+    try { config.validate(); } catch (const std::invalid_argument&) { rejected = true; }
+    require(rejected, "invalid stream configuration");
+}
 auto first = route.protect(Bytes(9), 0);
 result = independent.check(&first);
 require(result == Status::OK && independent.getState() == State::INIT, "independent receiver");

@@ -274,6 +274,29 @@ std::vector<Bytes> assemble(const Report& report, size_t budget)
     return result;
 }
 
+bool ObservationHistory::filter(Report& report, int64_t nowMs)
+{
+    if (report.timeMs > nowMs || nowMs - report.timeMs >= 1000)
+        return false;
+    for (auto it = latest.begin(); it != latest.end(); )
+        if (nowMs - it->second >= 60000)
+            it = latest.erase(it);
+        else
+            ++it;
+    auto stale = [&](const Object& o) {
+        auto time = report.timeMs + o.deltaMs;
+        if (o.deltaMs == -2048 || o.deltaMs == 2047 || time > nowMs || time < 0)
+            return true;
+        auto [it, inserted] = latest.try_emplace(std::make_pair(report.station, o.id), time);
+        if (!inserted && it->second >= time)
+            return true;
+        it->second = time;
+        return false;
+    };
+    report.objects.erase(std::remove_if(report.objects.begin(), report.objects.end(), stale), report.objects.end());
+    return true;
+}
+
 void Track::observe(Object object, int64_t now, double certainty, bool detected)
 {
     if (!last && current.quality < 0) {

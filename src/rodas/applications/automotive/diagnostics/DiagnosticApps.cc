@@ -155,6 +155,7 @@ class DiagnosticCan : public ApplicationBase
                 rescheduleAfter(par("p2Star"), deadline);
             else {
                 // A complete unrelated payload cannot extend the original wait.
+                cancelEvent(deadline);
                 tester.active = false;
                 emit(registerSignal("transportFailure"), -1L);
             }

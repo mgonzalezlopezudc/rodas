@@ -308,6 +308,21 @@ jobs:
           python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log" || status=$?
           if [[ -n $smoke_pid ]]; then wait "$smoke_pid" || status=$?; fi
           exit "$status"
+      - name: Compare automotive communications
+        if: matrix.mode == 'release'
+        working-directory: rodas
+        shell: bash
+        run: |
+          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
+          source ./setenv
+          export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
+          phases=(4 5)
+          if [[ "$EXTENDED" == true ]]; then phases=(1 2 3 4 5); fi
+          for phase in "${phases[@]}"; do
+            echo "Phase $phase" | tee -a "$RUNNER_TEMP/communications.log"
+            python3 -u examples/automotive/check_communications.py --phase "$phase" 2>&1 | tee -a "$RUNNER_TEMP/communications.log"
+          done
+          python3 -u examples/automotive/check_timing_transport.py 2>&1 | tee -a "$RUNNER_TEMP/communications.log"
       - name: Collect native compiler records
         if: always()
         run: |
@@ -363,12 +378,19 @@ jobs:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v7
+        if: failure() && matrix.mode == 'release'
+        with:
+          name: communication-run-logs
+          path: rodas/out/communications-*/**/run.log
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: verification-${{ matrix.mode }}
           path: |
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log
+            ${{ runner.temp }}/communications.log
             ${{ runner.temp }}/durations.jsonl
             ${{ runner.temp }}/setup.json
             ${{ runner.temp }}/build.json

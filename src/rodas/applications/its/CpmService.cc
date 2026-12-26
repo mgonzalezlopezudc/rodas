@@ -26,7 +26,7 @@ class CpmService : public SimpleModule, public BtpSocket::ICallback, public cLis
     std::deque<Sample> samples;
     std::map<std::string, Track> tracks;
     std::map<uint16_t, int64_t> reserved;
-    std::map<std::pair<uint32_t, uint16_t>, int64_t> latest;
+    ObservationHistory history;
     cMessage *timer = nullptr;
     simtime_t interval, delay;
     int64_t refresh = 0;
@@ -199,23 +199,10 @@ class CpmService : public SimpleModule, public BtpSocket::ICallback, public cLis
         }
         auto& m = details.message;
         auto now = position->getTimestamp();
-        if (m.timeMs > now || now - m.timeMs >= 1000)
+        if (!history.filter(m, now))
             return;
-        for (auto it = latest.begin(); it != latest.end(); )
-            if (now - it->second >= 59000)
-                it = latest.erase(it);
-            else
-                ++it;
-        m.objects.erase(std::remove_if(m.objects.begin(), m.objects.end(), [&](const Object& o) {
-            auto time = m.timeMs + o.deltaMs;
-            auto key = std::make_pair(m.station, o.id);
-            if (o.deltaMs == -2048 || o.deltaMs == 2047 || time > now || time < 0 ||
-                (latest.count(key) && latest.at(key) >= time))
-                return true;
-            latest[key] = time;
-            emit(registerSignal("objectAge"), simTime() - position->toSimulationTime(time));
-            return false;
-        }), m.objects.end());
+        for (const auto& o : m.objects)
+            emit(registerSignal("objectAge"), simTime() - position->toSimulationTime(m.timeMs + o.deltaMs));
         emit(registerSignal("reportReceived"), packet, &details);
     }
 

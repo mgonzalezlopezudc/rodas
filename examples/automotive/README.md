@@ -14,6 +14,10 @@ observation, a protected brake command, two priority requests, a wheel
 sample and a diagnostic read. Each includes the run configuration and
 a trace showing how the outcome was measured.
 
+[Synchronization and J1939 transport](timing-transport.md) follow two
+timing effects. A clock falling behind can let a wheel sample through
+earlier. A faster record transfer can delay more brake frames.
+
 ## Choose an experiment
 
 | Question | Example | What to compare |

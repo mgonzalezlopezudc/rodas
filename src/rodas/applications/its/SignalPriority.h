@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 #pragma once
+#include <optional>
 #include "rodas/applications/its/ItsFacilitiesCodec.h"
 
 namespace inet::its::priority {
@@ -24,6 +25,9 @@ struct Message {
 };
 
 using Bytes = std::vector<uint8_t>;
+std::optional<Decision> matchStatus(const Message& status, const Message& request,
+                                    uint32_t controller, int previousRevision, int64_t nowMs);
+bool canReplace(const Message& m, const Movement& old, bool cancelled, int64_t nowMs);
 Bytes encode(const Message& m, int port);
 Message decode(const Bytes& data, int port);
 inline bool newer(int a, int b) { return a != b && (a - b + 128) % 128 < 64; }

@@ -86,6 +86,53 @@ expiring.accept(5, 30502, parts[0], 0);
 expiring.accept(5, 30502, parts[1], 1);
 result = expiring.accept(5, 30502, parts[2], 100);
 require(!result, "timeout at 100 ms");
+Assembler parallel(f.service, f.method);
+auto sendPiece = [&](unsigned peer, Frame piece, int ms) {
+    return parallel.accept(peer, 30502, piece, ms);
+};
+for (unsigned peer : {1, 2, 3})
+    require(!sendPiece(peer, parts[0], 0), "parallel starts");
+auto shortPart = parts[1];
+shortPart.payload.pop_back();
+require(!sendPiece(1, shortPart, 1), "unaligned nonfinal");
+auto replacement = parts[0];
+replacement.payload.back() ^= 1;
+require(!sendPiece(2, replacement, 1), "duplicate with changed byte");
+auto newSession = parts[1];
+++newSession.session;
+require(!sendPiece(3, newSession, 1), "session change");
+for (unsigned peer : {1, 2, 3})
+    require(!sendPiece(peer, parts[1], 2), "middle");
+require(!sendPiece(1, parts[2], 3), "malformed segment cancelled first assembly");
+require(!sendPiece(3, parts[2], 3), "old session lost its prefix");
+result = sendPiece(2, parts[2], 3);
+auto overwritten = f;
+overwritten.payload[1391] ^= 1;
+require(result && result->encode() == overwritten.encode(), "independent peer and last write");
+// A new session with a partial overlap. The second piece starts 16 bytes
+// before the end of the first, at offset 1376 (0x560).
+auto overlap = parts[0];
+overlap.session++;
+overlap.payload[3] |= 0x0e;
+require(!sendPiece(3, overlap, 4), "new prefix with reserved flags");
+overlap.payload[2] = 5;
+overlap.payload[3] = 0x61;
+overlap.payload.resize(4);
+overlap.payload.insert(overlap.payload.end(), f.payload.begin() + 1376, f.payload.begin() + 1408);
+overlap.payload[19] ^= 1;
+require(!sendPiece(3, overlap, 5), "partial overlap");
+auto middle = parts[1];
+middle.session++;
+middle.payload[2] = 5;
+middle.payload[3] = 0x81;
+middle.payload.erase(middle.payload.begin() + 4, middle.payload.begin() + 20);
+require(!sendPiece(3, middle, 6), "next aligned offset");
+auto tail = parts[2];
+tail.session++;
+tail.payload[3] |= 0x0e;
+result = sendPiece(3, tail, 7);
+overwritten.session++;
+require(result && result->encode() == overwritten.encode(), "new session with overlap and reserved bits");
 StreamReader reader;
 int count = 0;
 auto feed = [&](Bytes data) {
