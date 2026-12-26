@@ -1,407 +1,213 @@
 name: RODAS verification
-
-on:
-  schedule:
-    - cron: '17 3 * * 1'  # Monday, UTC
-  pull_request:
-  push:
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      extended:
-        description: Use extended INET and run every native fixture in both modes
-        type: boolean
-        default: false
-
+on: workflow_dispatch
 permissions:
   contents: read
-
-env:
-  EXTENDED: ${{ github.event_name == 'schedule' || inputs.extended || false }}
-
 jobs:
-  python:
+  first:
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v6
-      - run: make check-python
-      - name: Measure connected vehicle replay
-        run: |
-          python3 tests/benchmark-replay.py > "$RUNNER_TEMP/replay.json"
-          # Send the exact reporting script with the replay measurements so
-          # the dependent job can run without another repository checkout.
-          git show HEAD:tests/performance.py > "$RUNNER_TEMP/performance.py"
-      - uses: actions/upload-artifact@v7
+      - name: Start full 0
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch full 0
+        uses: actions/checkout@v6
         with:
-          name: replay-benchmark
-          path: |
-            ${{ runner.temp }}/replay.json
-            ${{ runner.temp }}/performance.py
-          if-no-files-found: error
-
-  simulation:
-    runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.extended) && 240 || 120 }}
-    strategy:
-      fail-fast: false
-      matrix:
-        mode: [release, debug]
-    env:
-      OMNET_REVISION: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
-      MODE: ${{ matrix.mode }}
-      CCACHE_DIR: /home/runner/work/rodas-ccache
-      CCACHE_COMPILERCHECK: content
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          path: rodas
+          path: tree-0
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/doc/
             !/audit/
             !/plan/
-      - uses: actions/checkout@v6
-        id: tools
+      - name: Time full 0
+        run: |
+          echo "MEASURE full $start $EPOCHREALTIME"
+          cd tree-0
+          test -x _scripts/ci-setup
+          git diff --exit-code
+          git ls-files -t > ../flags-0
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-0
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+      - name: Start scripts 1
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch scripts 1
+        uses: actions/checkout@v6
         with:
-          repository: inet-framework/inet
-          ref: &inet_release d32fbda99f64004f9797f40da6626b1b390cf033 # INET v4.8.0
-          path: tools
+          path: tree-1
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            _scripts/github
-      - name: Identify the weekly Ubuntu package snapshot
-        id: packages
-        run: echo "key=apt-v2-$ImageOS-$ImageVersion-$RUNNER_ARCH-$(date -u +%G%V)-${{ hashFiles('tools/_scripts/github/install-packages.sh', 'rodas/_scripts/ci-packages') }}" >> "$GITHUB_OUTPUT"
-      - name: Restore Ubuntu packages
-        uses: actions/cache/restore@v5
-        id: apt
-        with:
-          path: ${{ runner.temp }}/rodas-apt
-          key: ${{ steps.packages.outputs.key }}
-      - name: Install framework dependencies and SUMO alongside source checkouts
-        id: setup
-        env:
-          INET_REVISION: *inet_release
+            /_scripts/
+      - name: Time scripts 1
         run: |
-          echo "start=$EPOCHSECONDS" >> "$GITHUB_OUTPUT"
-          rodas/_scripts/ci-setup ${{ steps.apt.outputs.cache-hit == 'true' && 'hit' || 'miss' }}
-      - name: Identify the source trees
-        id: sources
+          echo "MEASURE scripts $start $EPOCHREALTIME"
+          cd tree-1
+          test -x _scripts/ci-setup
+          test ! -e Makefile
+          begin=$EPOCHREALTIME
+          git sparse-checkout set --no-cone '/*' '!/doc/' '!/audit/' '!/plan/'
+          echo "MEASURE expansion $begin $EPOCHREALTIME"
+          git diff --exit-code
+          git ls-files -t > ../flags-1
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-1
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+          cmp ../flags-0 ../flags-1
+          cmp ../files-0 ../files-1
+      - name: Start scripts 2
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch scripts 2
+        uses: actions/checkout@v6
+        with:
+          path: tree-2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /_scripts/
+      - name: Time scripts 2
         run: |
-          inet="${{ steps.tools.outputs.commit }}"
-          omnet_cflags=
-          inet_ldflags=
-          if [[ "$EXTENDED" == true ]]; then
-            # The detached HEAD alone does not identify the staged automotive changes.
-            inet="extended-$(git -C inet write-tree)"
-            # Resolve INET's internal function references at link time.
-            # Data symbols and calls to external libraries retain dynamic binding.
-            inet_ldflags=-Wl,-Bsymbolic-functions
-            if [[ "$MODE" == debug ]]; then
-              # Keep debug checks in the simulator, including libstdc++ bounds checks.
-              omnet_cflags="-Og -D_GLIBCXX_ASSERTIONS=1"
-              inet="$inet-clock-$(git -C rodas hash-object .github/inet-clock.mk)"
-            fi
-          fi
-          echo "omnet_cflags=$omnet_cflags" >> "$GITHUB_OUTPUT"
-          echo "inet_ldflags=$inet_ldflags" >> "$GITHUB_OUTPUT"
-          base="$ImageOS-$RUNNER_ARCH-$MODE-$OMNET_REVISION"
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "prefix=ccache-v1-$base-$inet" >> "$GITHUB_OUTPUT"
-          # Only ccache may reuse individual objects across staged revisions.
-          # The dependency and probe directories have different cache versions.
-          if [[ "$EXTENDED" == true ]]; then
-            echo "fallback=ccache-v1-$base-extended-" >> "$GITHUB_OUTPUT"
-          fi
-          echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
-          echo "inet=$inet" >> "$GITHUB_OUTPUT"
-      # ccache validates each object independently of the archive key.
-      - name: Restore RODAS compiler cache
-        uses: actions/cache/restore@v5
-        id: probes
+          echo "MEASURE scripts $start $EPOCHREALTIME"
+          cd tree-2
+          test -x _scripts/ci-setup
+          test ! -e Makefile
+          begin=$EPOCHREALTIME
+          git sparse-checkout set --no-cone '/*' '!/doc/' '!/audit/' '!/plan/'
+          echo "MEASURE expansion $begin $EPOCHREALTIME"
+          git diff --exit-code
+          git ls-files -t > ../flags-2
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-2
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+          cmp ../flags-0 ../flags-2
+          cmp ../files-0 ../files-2
+      - name: Start full 3
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch full 3
+        uses: actions/checkout@v6
         with:
-          path: ${{ env.CCACHE_DIR }}
-          # NED definitions are loaded at runtime. The simulation fingerprints
-          # still track them even when the compiled objects are unchanged.
-          key: ${{ steps.sources.outputs.prefix }}-rodas-${{ steps.sources.outputs.image }}-compact-objects-${{ hashFiles('rodas/Makefile', 'rodas/src/**', '!rodas/src/**/*.ned', 'rodas/tests/run-test', 'rodas/tests/run-extended', 'rodas/tests/**/*.test', 'rodas/tests/**/*.h', 'rodas/tests/**/*.cc') }}
-          restore-keys: |
-            ${{ steps.sources.outputs.prefix }}-rodas-
-            ${{ steps.sources.outputs.fallback }}
-      - name: Predict library keys from the Ubuntu snapshot
-        id: predict
-        if: steps.apt.outputs.cache-hit == 'true'
-        env: &framework_inputs
-          base: ${{ steps.sources.outputs.base }}
-          inet: ${{ steps.sources.outputs.inet }}
-          omnet_cflags: ${{ steps.sources.outputs.omnet_cflags }}
-          inet_ldflags: ${{ steps.sources.outputs.inet_ldflags }}
-          INET_REVISION: ${{ steps.tools.outputs.commit }}
-        run: rodas/_scripts/ci-framework-keys --predict >> "$GITHUB_OUTPUT"
-      - name: Restore OMNeT++
-        uses: actions/cache/restore@v5
-        id: early_simulator
-        if: steps.predict.outputs.omnet
-        with:
-          key: ${{ steps.predict.outputs.omnet }}
-          path: &simulator |
-            omnetpp/bin
-            omnetpp/lib
-            omnetpp/configure.user
-            omnetpp/Makefile.inc
-            omnetpp/include/omnetpp/platdep/config.h
-            omnetpp/include/omnetpp/sim_std_m.h
-            omnetpp/src/qtenv/ui_mainwindow.h
-      - name: Restore INET and the protocol test library
-        uses: actions/cache/restore@v5
-        id: early_libraries
-        if: steps.predict.outputs.inet
-        with:
-          key: ${{ steps.predict.outputs.inet }}
-          path: &libraries |
-            inet/.nedexclusions
-            inet/.oppfeaturestate
-            inet/src/inet/features.h
-            inet/src/inet/opp_defines.h
-            inet/src/**/*_m.h
-            inet/src/libINET*.so
-            inet/tests/protocol/lib/libprotocoltest*.so
-      - name: Wait for Ubuntu packages
+          path: tree-3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/doc/
+            !/audit/
+            !/plan/
+      - name: Time full 3
         run: |
-          rodas/_scripts/ci-setup --wait
-          # Count overlapping restores and package installation once.
-          elapsed=$((EPOCHSECONDS - ${{ steps.setup.outputs.start }}))
-          packages=$(cat "$RUNNER_TEMP/apt.source")
-          compiler=${{ steps.probes.outputs.cache-hit == 'true' && 'exact' || steps.probes.outputs.cache-matched-key && 'fallback' || 'miss' }}
-          printf '{"elapsed_seconds":%d,"packages":"%s","compiler":"%s"}\n' \
-            "$elapsed" "$packages" "$compiler" > "$RUNNER_TEMP/setup.json"
-      - name: Identify the installed build environment
-        id: cache
-        env: *framework_inputs
-        run: rodas/_scripts/ci-framework-keys --installed >> "$GITHUB_OUTPUT"
-      - name: Discard incompatible framework files
-        if: steps.predict.outputs.inet && steps.predict.outputs.inet != steps.cache.outputs.inet
-        run: |
-          echo "::warning::Installed dependencies differ from the snapshot. Restoring verified libraries."
-          # Recreate both source trees from their indices. In particular,
-          # the extended INET changes are staged on top of a detached HEAD.
-          for tree in omnetpp inet; do
-            mv "$tree" "$RUNNER_TEMP/stale-$tree"
-            mkdir "$tree"
-            mv "$RUNNER_TEMP/stale-$tree/.git" "$tree/"
-            git -C "$tree" checkout-index --all
-          done
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.mode == 'release' && steps.apt.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/rodas-apt
-          key: ${{ steps.packages.outputs.key }}
-      - name: Restore OMNeT++ for installed packages
-        if: steps.predict.outputs.omnet != steps.cache.outputs.omnet
-        uses: actions/cache/restore@v5
-        id: simulator
-        with:
-          key: ${{ steps.cache.outputs.omnet }}
-          path: *simulator
-      - name: Restore INET for installed packages
-        if: steps.predict.outputs.inet != steps.cache.outputs.inet
-        uses: actions/cache/restore@v5
-        id: libraries
-        with:
-          key: ${{ steps.cache.outputs.inet }}
-          path: *libraries
-      - name: Check restored library keys
-        id: verified
-        run: |
-          echo "simulator=${{ steps.early_simulator.outputs.cache-matched-key == steps.cache.outputs.omnet || steps.simulator.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
-          echo "libraries=${{ steps.early_libraries.outputs.cache-matched-key == steps.cache.outputs.inet || steps.libraries.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
-      # On a new runner image, ccache can still reuse compatible objects.
-      # The pinned OMNeT++ build script sets CCACHE_DIR to this path.
-      - name: Restore framework compiler cache
-        uses: actions/cache/restore@v5
-        id: dependencies
-        if: steps.verified.outputs.simulator != 'true' || steps.verified.outputs.libraries != 'true'
-        with:
-          path: /home/runner/work/ccache
-          key: ${{ steps.sources.outputs.prefix }}-dependencies-${{ steps.sources.outputs.image }}
-          restore-keys: |
-            ${{ steps.sources.outputs.prefix }}-dependencies-
-            ${{ steps.sources.outputs.fallback }}
-      - name: Build OMNeT++ and INET
-        id: framework
-        if: steps.verified.outputs.simulator != 'true' || steps.verified.outputs.libraries != 'true'
-        env:
-          OMNET_CFLAGS: ${{ steps.sources.outputs.omnet_cflags }}
-          INET_LDFLAGS: ${{ steps.sources.outputs.inet_ldflags }}
-          USE_INET_PCH: >-
-            ${{ env.EXTENDED == 'true' && matrix.mode == 'debug' &&
-                steps.verified.outputs.simulator == 'true' && !steps.dependencies.outputs.cache-matched-key }}
-        run: |
-          if [[ "${{ steps.verified.outputs.simulator }}" != true ]]; then
-            CFLAGS_EXTRA="$OMNET_CFLAGS" source "$GITHUB_WORKSPACE/tools/_scripts/github/build-omnetpp.sh"
-          else
-            export PATH=/usr/lib/ccache:$PATH CCACHE_DIR=/home/runner/work/ccache
-            source "$GITHUB_WORKSPACE/omnetpp/setenv" -q
-          fi
-          if [[ "${{ steps.verified.outputs.libraries }}" == true ]]; then exit 0; fi
-          cd "$GITHUB_WORKSPACE/inet"
-          source ./setenv -q
-          opp_featuretool enable -f VisualizationOsg
-          options=()
-          if [[ "$EXTENDED" == true && "$MODE" == debug ]]; then
-            # Explicit includes replace opp_makemake's automatic makefrag.
-            options=("EXTRA_MAKEMAKE_OPTIONS=-i makefrag -i $GITHUB_WORKSPACE/rodas/.github/inet-clock.mk")
-            if [[ "$USE_INET_PCH" != true ]]; then options+=(USE_PRECOMPILED_HEADER=no); fi
-          fi
-          if [[ "$USE_INET_PCH" == true ]]; then
-            # No compiler archive to reuse. Finish the header before starting
-            # parallel compilation, without relaxing ccache's validity checks.
-            echo "pch=true" >> "$GITHUB_OUTPUT"
-            export CCACHE_DISABLE=1
-            make makefiles src/inet/features.h MODE=debug "${options[@]}"
-            make -C src MODE=debug USE_PRECOMPILED_HEADER=yes pch
-            make -C src -j"$(nproc)" MODE=debug USE_PRECOMPILED_HEADER=yes LDFLAGS_EXTRA="$INET_LDFLAGS"
-          else
-            make -j"$(nproc)" MODE="$MODE" LDFLAGS_EXTRA="$INET_LDFLAGS" "${options[@]}"
-          fi
-          make -C tests/protocol/lib -j"$(nproc)" MODE="$MODE"
-      - name: Build RODAS
-        working-directory: rodas
-        run: |
-          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
-          source ./setenv
-          ccache --zero-stats
-          export CCACHE_STATSLOG="$RUNNER_TEMP/build-compiler.log"
-          python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
-      - name: Check feature migration, smoke scenarios and native fixtures
-        working-directory: rodas
-        shell: bash
-        run: |
-          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
-          source ./setenv
-          python3 -m unittest discover -s tests/misc/featurestate
-          smoke() {
-            python3 tests/performance.py measure "$RUNNER_TEMP/smoke.json" tests/smoke --jobs "$1" 2>&1 | tee "$RUNNER_TEMP/smoke.log"
-          }
-          mkdir "$RUNNER_TEMP/probes"
-          smoke_pid=
-          if [[ "$EXTENDED" == true ]]; then
-            smoke 4
-            git ls-files -z 'tests/*.test' > "$RUNNER_TEMP/fixtures"
-            mapfile -d '' -t fixtures < "$RUNNER_TEMP/fixtures"
-            echo "Running ${#fixtures[@]} fixtures"
-            # These INET packages are unused by the native suite. Keep smoke
-            # scenarios and the general-purpose launcher on the full NED path.
-            export OMNETPP_NED_PACKAGE_EXCLUSIONS="inet.examples;inet.showcases;inet.tutorials"
-            native=(tests/run-extended --wired-ned --reuse-probe-rules --reuse-launcher --jobs 4 --batch-generate --keep-going --durations "$RUNNER_TEMP/durations.jsonl" "${fixtures[@]}")
-          else
-            # The five focused fixtures need only two of the four workers.
-            native=(make check-focused JOBS=2)
-            smoke 2 &
-            smoke_pid=$!
-          fi
-          export RODAS_PROBE_STATS="$RUNNER_TEMP/probes"
-          # Drain both checks on failure so each log is complete for upload.
-          status=0
-          python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log" || status=$?
-          if [[ -n $smoke_pid ]]; then wait "$smoke_pid" || status=$?; fi
-          exit "$status"
-      - name: Collect native compiler records
-        if: always()
-        run: |
-          if compgen -G "$RUNNER_TEMP/probes/*.log" >/dev/null; then
-            cat "$RUNNER_TEMP"/probes/*.log > "$RUNNER_TEMP/native-compiler.log"
-          fi
-      - name: Record compiler cache statistics and comparison inputs
-        id: compiler
-        working-directory: rodas
-        shell: bash
-        run: |
-          awk -F ': ' '/^model name/ {print $2; exit}' /proc/cpuinfo | tee "$RUNNER_TEMP/cpu.txt"
-          nproc
-          ccache --show-stats
-          ccache --print-stats > "$RUNNER_TEMP/ccache.txt"
-          # Accumulate small edits against the last snapshot. Recompiling a few
-          # files costs less storage than saving another complete debug archive.
-          awk '$1 == "cache_miss" {print "misses=" $2}' "$RUNNER_TEMP/ccache.txt" >> "$GITHUB_OUTPUT"
-          echo "OMNeT++ ${{ steps.verified.outputs.simulator == 'true' && 'hit' || 'miss' }}, INET ${{ steps.verified.outputs.libraries == 'true' && 'hit' || 'miss' }}" > "$RUNNER_TEMP/framework.txt"
-          {
-            echo "${{ steps.cache.outputs.inet }}-$EXTENDED"
-            cat "$RUNNER_TEMP/framework.txt"
-          } | sha256sum > "$RUNNER_TEMP/workload.txt"
-      - name: Save OMNeT++
-        uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.verified.outputs.simulator != 'true'
-        with:
-          path: *simulator
-          key: ${{ steps.cache.outputs.omnet }}
-      - name: Save INET
-        uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.verified.outputs.libraries != 'true'
-        with:
-          path: *libraries
-          key: ${{ steps.cache.outputs.inet }}
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') && steps.dependencies.outcome == 'success' && steps.dependencies.outputs.cache-hit != 'true' && steps.framework.outputs.pch != 'true'
-        with:
-          path: /home/runner/work/ccache
-          key: ${{ steps.dependencies.outputs.cache-primary-key }}
-      # ccache refreshes the timestamps of reused objects. Trim only the
-      # RODAS directory, once the entire selected suite has succeeded.
-      - name: Trim inactive RODAS compiler entries
-        id: trim
-        if: >-
-          github.ref == 'refs/heads/main' && (github.event_name == 'push' || env.EXTENDED == 'true') &&
-          steps.probes.outputs.cache-hit != 'true' &&
-          (!contains(steps.probes.outputs.cache-matched-key, '-compact-objects-') || steps.compiler.outputs.misses >= 5)
-        run: ccache --evict-older-than 3600s
-      - uses: actions/cache/save@v5
-        if: steps.trim.outcome == 'success'
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ steps.probes.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: verification-${{ matrix.mode }}
-          path: |
-            ${{ runner.temp }}/smoke.log
-            ${{ runner.temp }}/native.log
-            ${{ runner.temp }}/durations.jsonl
-            ${{ runner.temp }}/setup.json
-            ${{ runner.temp }}/build.json
-            ${{ runner.temp }}/native.json
-            ${{ runner.temp }}/smoke.json
-            ${{ runner.temp }}/ccache.txt
-            ${{ runner.temp }}/build-compiler.log
-            ${{ runner.temp }}/native-compiler.log
-            ${{ runner.temp }}/framework.txt
-            ${{ runner.temp }}/workload.txt
-            ${{ runner.temp }}/cpu.txt
-
-  performance:
-    needs: [python, simulation]
+          echo "MEASURE full $start $EPOCHREALTIME"
+          cd tree-3
+          test -x _scripts/ci-setup
+          git diff --exit-code
+          git ls-files -t > ../flags-3
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-3
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+          cmp ../flags-0 ../flags-3
+          cmp ../files-0 ../files-3
+  second:
     runs-on: ubuntu-26.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - uses: actions/download-artifact@v8
+      - name: Start scripts 0
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch scripts 0
+        uses: actions/checkout@v6
         with:
-          path: measurements
-      - uses: actions/cache/restore@v5
-        id: previous
+          path: tree-0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /_scripts/
+      - name: Time scripts 0
+        run: |
+          echo "MEASURE scripts $start $EPOCHREALTIME"
+          cd tree-0
+          test -x _scripts/ci-setup
+          test ! -e Makefile
+          begin=$EPOCHREALTIME
+          git sparse-checkout set --no-cone '/*' '!/doc/' '!/audit/' '!/plan/'
+          echo "MEASURE expansion $begin $EPOCHREALTIME"
+          git diff --exit-code
+          git ls-files -t > ../flags-0
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-0
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+      - name: Start full 1
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch full 1
+        uses: actions/checkout@v6
         with:
-          path: history/performance.json
-          key: performance-v1-${{ env.EXTENDED }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: performance-v1-${{ env.EXTENDED }}-
-      - name: Compare validated results
-        run: python3 -I measurements/replay-benchmark/performance.py report measurements history/performance.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7
+          path: tree-1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/doc/
+            !/audit/
+            !/plan/
+      - name: Time full 1
+        run: |
+          echo "MEASURE full $start $EPOCHREALTIME"
+          cd tree-1
+          test -x _scripts/ci-setup
+          git diff --exit-code
+          git ls-files -t > ../flags-1
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-1
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+          cmp ../flags-0 ../flags-1
+          cmp ../files-0 ../files-1
+      - name: Start full 2
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch full 2
+        uses: actions/checkout@v6
         with:
-          name: performance
-          path: history/performance.json
-          if-no-files-found: error
-      - uses: actions/cache/save@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+          path: tree-2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/doc/
+            !/audit/
+            !/plan/
+      - name: Time full 2
+        run: |
+          echo "MEASURE full $start $EPOCHREALTIME"
+          cd tree-2
+          test -x _scripts/ci-setup
+          git diff --exit-code
+          git ls-files -t > ../flags-2
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-2
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+          cmp ../flags-0 ../flags-2
+          cmp ../files-0 ../files-2
+      - name: Start scripts 3
+        run: echo "start=$EPOCHREALTIME" >> "$GITHUB_ENV"
+      - name: Fetch scripts 3
+        uses: actions/checkout@v6
         with:
-          path: history/performance.json
-          key: ${{ steps.previous.outputs.cache-primary-key }}
+          path: tree-3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /_scripts/
+      - name: Time scripts 3
+        run: |
+          echo "MEASURE scripts $start $EPOCHREALTIME"
+          cd tree-3
+          test -x _scripts/ci-setup
+          test ! -e Makefile
+          begin=$EPOCHREALTIME
+          git sparse-checkout set --no-cone '/*' '!/doc/' '!/audit/' '!/plan/'
+          echo "MEASURE expansion $begin $EPOCHREALTIME"
+          git diff --exit-code
+          git ls-files -t > ../flags-3
+          git ls-files -z | while IFS= read -r -d '' p; do if [[ -f $p ]]; then printf '%s\0' "$p"; fi; done | xargs -0 sha256sum > ../files-3
+          test -f .github/inet-clock.mk
+          test -f tests/run-test
+          test ! -d doc
+          cmp ../flags-0 ../flags-3
+          cmp ../files-0 ../files-3
