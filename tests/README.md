@@ -1,6 +1,6 @@
 # Running RODAS checks
 
-See [test status and quality](STATUS.md) for the latest recorded results, the classification of every test file and the open standards questions. The [independent review reports](reports/README.md) trace findings, corrections and verification across successive reviews.
+Read [How RODAS verifies its models](../doc/project/guide/test-management.md) to understand what a passing test establishes. See [test status and quality](STATUS.md) for the latest recorded results, file classifications and open standards questions. The [independent review reports](reports/README.md) trace findings and corrections across successive reviews.
 
 For every new or changed test, [classify its claims and record one independent review](quality/README.md#review-a-change). Use Terra 6.1 High for routine checks and Sol 6.2 Medium for complex ones. [Enable the pre-push hook](quality/README.md#before-pushing) once per clone and run `make check-python` before pushing. GitHub Actions checks the same records on pull requests and pushes to main.
 

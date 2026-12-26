@@ -76,6 +76,7 @@ Choose a first experiment
    developers-guide/ch-flexray
    developers-guide/ch-sumo
    developers-guide/ch-its-g5
+   developers-guide/ch-test-management
 
 API reference
 -------------

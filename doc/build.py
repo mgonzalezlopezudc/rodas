@@ -30,6 +30,21 @@ def stage(src):
         for figure in (DOC / "src" / guide / "figures").rglob("*.svg"):
             staged = src / figure.relative_to(DOC / "src")
             staged.write_text(inline_relative_images(figure.read_text(), figure.parent))
+
+    # Keep one Markdown source for repository readers and the developer guide.
+    # The test register and audit reports live outside the published manual.
+    guide = DOC / "project/guide"
+    chapter = src / "developers-guide"
+
+    def repository_link(match):
+        target = (guide / match[1]).resolve().relative_to(ROOT)
+        return "](" + REPO + target.as_posix()
+
+    text = (guide / "test-management.md").read_text()
+    text = re.sub(r"\]\((\.\./[^)#]+)", repository_link, text)
+    (chapter / "ch-test-management.md").write_text(text)
+    shutil.copy(guide / "test-lifecycle.svg", chapter)
+
     shutil.copytree(ROOT / "showcases", src / "showcases", symlinks=True, ignore=shutil.ignore_patterns("results"))
     for name in ("README.md", "COMPATIBILITY.md"):
         text = (ROOT / name).read_text()
