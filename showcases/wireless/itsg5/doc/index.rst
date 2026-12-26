@@ -17,6 +17,8 @@ can change a trip.
   happens to its trip when it slows down early?
 * **A Coruña** — Which position reports can a second receiver hear
   around the corner in Praza de Pontevedra?
+* **A Coruña in 3D** — Can a receiver hear a car hidden from the camera?
+  Do two visible arcs mean both stops heard the latest report?
 
 .. toctree::
    :maxdepth: 1
@@ -27,6 +29,7 @@ can change a trip.
    congestion
    road-studies
    ../acoruna/doc/index
+   ../acoruna3d/doc/index
 
 Use the :doc:`extended INET build </COMPATIBILITY>` for these comparisons.
 Run the commands from ``showcases/wireless/itsg5``. They use release
