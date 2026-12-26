@@ -214,6 +214,7 @@ var annotated_dup =
         [ "SumoRoadNetworkCanvasVisualizer", "classinet_1_1visualizer_1_1SumoRoadNetworkCanvasVisualizer.html", "classinet_1_1visualizer_1_1SumoRoadNetworkCanvasVisualizer" ],
         [ "SumoTrafficCanvasVisualizer", "classinet_1_1visualizer_1_1SumoTrafficCanvasVisualizer.html", "classinet_1_1visualizer_1_1SumoTrafficCanvasVisualizer" ],
         [ "SumoTrafficLightCanvasVisualizer", "classinet_1_1visualizer_1_1SumoTrafficLightCanvasVisualizer.html", "classinet_1_1visualizer_1_1SumoTrafficLightCanvasVisualizer" ],
+        [ "PacketExchangeOsgVisualizer", "classinet_1_1visualizer_1_1PacketExchangeOsgVisualizer.html", "classinet_1_1visualizer_1_1PacketExchangeOsgVisualizer" ],
         [ "SumoRoadNetworkOsgVisualizer", "classinet_1_1visualizer_1_1SumoRoadNetworkOsgVisualizer.html", "classinet_1_1visualizer_1_1SumoRoadNetworkOsgVisualizer" ],
         [ "SumoTrafficLightOsgVisualizer", "classinet_1_1visualizer_1_1SumoTrafficLightOsgVisualizer.html", "classinet_1_1visualizer_1_1SumoTrafficLightOsgVisualizer" ],
         [ "SumoTrafficOsgVisualizer", "classinet_1_1visualizer_1_1SumoTrafficOsgVisualizer.html", "classinet_1_1visualizer_1_1SumoTrafficOsgVisualizer" ]

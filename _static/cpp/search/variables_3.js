@@ -23,7 +23,7 @@ var searchData=
   ['deferred_20',['deferred',['../classinet_1_1ItsG5ReplayEndpoint.html#ac49bbbe179b4241e6ced4b41598f36ce',1,'inet::ItsG5ReplayEndpoint']]],
   ['delay_21',['delay',['../classinet_1_1ItsG5ReplayEndpoint.html#afb6847c0d2e171927f680cbd45bbf20d',1,'inet::ItsG5ReplayEndpoint']]],
   ['delaycompensation_22',['delayCompensation',['../structinet_1_1flexray_1_1FlexRayNodeConfiguration.html#af58c5b121aeea0e5d4bcd30dc7957dae',1,'inet::flexray::FlexRayNodeConfiguration']]],
-  ['deliveries_23',['deliveries',['../classinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer.html#aca26de7fd97f20ed3d3e2167092ca357',1,'inet::visualizer::PacketExchangeCanvasVisualizer']]],
+  ['deliveries_23',['deliveries',['../classinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer.html#aca26de7fd97f20ed3d3e2167092ca357',1,'inet::visualizer::PacketExchangeCanvasVisualizer::deliveries'],['../classinet_1_1visualizer_1_1PacketExchangeOsgVisualizer.html#ab205d0214bd725655d9e10bca89f7aaa',1,'inet::visualizer::PacketExchangeOsgVisualizer::deliveries']]],
   ['delivery_24',['delivery',['../structinet_1_1physicallayer_1_1CanBus_1_1ReceiverTrailerEvent.html#ac81f39eca3663476984dcb539771e1ca',1,'inet::physicallayer::CanBus::ReceiverTrailerEvent']]],
   ['deltaaltitude_25',['DeltaAltitude',['../namespaceinet_1_1its_1_1constraints.html#a0c3635bcf1dc52d92ca97d1249297d51',1,'inet::its::constraints']]],
   ['deltaaltitude_26',['deltaAltitude',['../structinet_1_1its_1_1vam_1_1DeltaReferencePosition.html#ab47462234b78cd0319d2cc5297a69596',1,'inet::its::vam::DeltaReferencePosition::deltaAltitude'],['../structinet_1_1its_1_1vam_1_1PathPointPredicted.html#af27a4b88800b4e0903a5e422e21c70d3',1,'inet::its::vam::PathPointPredicted::deltaAltitude']]],

@@ -2,7 +2,7 @@ var searchData=
 [
   ['datatransmissionexchange_0',['DataTransmissionExchange',['../structinet_1_1ieee80211_1_1DataTransmissionExchange.html',1,'inet::ieee80211']]],
   ['datatransmissioninterval_1',['DataTransmissionInterval',['../structinet_1_1ieee80211_1_1DataTransmissionInterval.html',1,'inet::ieee80211']]],
-  ['delivery_2',['Delivery',['../structinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer_1_1Delivery.html',1,'inet::visualizer::PacketExchangeCanvasVisualizer']]],
+  ['delivery_2',['Delivery',['../structinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer_1_1Delivery.html',1,'inet::visualizer::PacketExchangeCanvasVisualizer::Delivery'],['../structinet_1_1visualizer_1_1PacketExchangeOsgVisualizer_1_1Delivery.html',1,'inet::visualizer::PacketExchangeOsgVisualizer::Delivery']]],
   ['deltareferenceposition_3',['DeltaReferencePosition',['../structinet_1_1its_1_1vam_1_1DeltaReferencePosition.html',1,'inet::its::vam']]],
   ['denm_4',['Denm',['../classinet_1_1its_1_1Denm.html',1,'inet::its']]],
   ['denmactionid_5',['DenmActionId',['../structinet_1_1its_1_1DenmActionId.html',1,'inet::its']]],

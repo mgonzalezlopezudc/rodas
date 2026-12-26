@@ -1,5 +1,8 @@
 var NAVTREEINDEX6 =
 {
+"classinet_1_1automotive_1_1BrakeControl.html#aeda00ff74d42b1f0a74c028e8a1af78d":[0,0,0,0,4,4],
+"classinet_1_1automotive_1_1BrakeControl.html#aeda00ff74d42b1f0a74c028e8a1af78d":[1,0,0,0,4,4],
+"classinet_1_1automotive_1_1CanGateway.html":[0,0,0,0,1],
 "classinet_1_1automotive_1_1CanGateway.html":[1,0,0,0,1],
 "classinet_1_1automotive_1_1CanGateway.html#a05107ab980bc6202839e2f034c509c37":[0,0,0,0,1,8],
 "classinet_1_1automotive_1_1CanGateway.html#a05107ab980bc6202839e2f034c509c37":[1,0,0,0,1,8],
@@ -246,8 +249,5 @@ var NAVTREEINDEX6 =
 "classinet_1_1can_1_1CanMac.html#a112d5db7fa30b5db3474c0b469654fe9":[0,0,0,1,21,37],
 "classinet_1_1can_1_1CanMac.html#a112d5db7fa30b5db3474c0b469654fe9":[1,0,0,1,19,37],
 "classinet_1_1can_1_1CanMac.html#a16fed77e318bf9379897caa6544f403a":[0,0,0,1,21,15],
-"classinet_1_1can_1_1CanMac.html#a16fed77e318bf9379897caa6544f403a":[1,0,0,1,19,15],
-"classinet_1_1can_1_1CanMac.html#a18889b4dc41599fccf7c1f746d4df6a6":[0,0,0,1,21,40],
-"classinet_1_1can_1_1CanMac.html#a18889b4dc41599fccf7c1f746d4df6a6":[1,0,0,1,19,40],
-"classinet_1_1can_1_1CanMac.html#a1a0f084e9a2314cbfd5a9002c025d322":[0,0,0,1,21,53]
+"classinet_1_1can_1_1CanMac.html#a16fed77e318bf9379897caa6544f403a":[1,0,0,1,19,15]
 };

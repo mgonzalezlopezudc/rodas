@@ -12,6 +12,9 @@ listen independently, one at bus stop **186** on the square and one
 at **526** on Juana de Vega, about 60 m apart. The streets and stop
 locations come from A Coruña. The radios and the trip are hypothetical.
 
+To see the same trip from the street and above the gardens, watch
+:doc:`A Coruña in 3D <../../acoruna3d/doc/index>`.
+
 Watch the counters
 ------------------
 

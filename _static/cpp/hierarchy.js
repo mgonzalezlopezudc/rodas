@@ -61,7 +61,8 @@ var hierarchy =
       [ "inet::visualizer::AutomotiveBusCanvasVisualizer", "classinet_1_1visualizer_1_1AutomotiveBusCanvasVisualizer.html", null ],
       [ "inet::visualizer::AutomotiveEventChainCanvasVisualizer", "classinet_1_1visualizer_1_1AutomotiveEventChainCanvasVisualizer.html", null ],
       [ "inet::visualizer::PacketExchangeVisualizerBase", "classinet_1_1visualizer_1_1PacketExchangeVisualizerBase.html", [
-        [ "inet::visualizer::PacketExchangeCanvasVisualizer", "classinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer.html", null ]
+        [ "inet::visualizer::PacketExchangeCanvasVisualizer", "classinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer.html", null ],
+        [ "inet::visualizer::PacketExchangeOsgVisualizer", "classinet_1_1visualizer_1_1PacketExchangeOsgVisualizer.html", null ]
       ] ]
     ] ],
     [ "inet::SumoSession::Clock", "structinet_1_1SumoSession_1_1Clock.html", null ],
@@ -102,6 +103,7 @@ var hierarchy =
     [ "inet::ieee80211::DataTransmissionExchange", "structinet_1_1ieee80211_1_1DataTransmissionExchange.html", null ],
     [ "inet::ieee80211::DataTransmissionInterval", "structinet_1_1ieee80211_1_1DataTransmissionInterval.html", null ],
     [ "inet::visualizer::PacketExchangeCanvasVisualizer::Delivery", "structinet_1_1visualizer_1_1PacketExchangeCanvasVisualizer_1_1Delivery.html", null ],
+    [ "inet::visualizer::PacketExchangeOsgVisualizer::Delivery", "structinet_1_1visualizer_1_1PacketExchangeOsgVisualizer_1_1Delivery.html", null ],
     [ "inet::its::vam::DeltaReferencePosition", "structinet_1_1its_1_1vam_1_1DeltaReferencePosition.html", null ],
     [ "inet::its::Denm", "classinet_1_1its_1_1Denm.html", null ],
     [ "inet::its::DenmActionId", "structinet_1_1its_1_1DenmActionId.html", null ],

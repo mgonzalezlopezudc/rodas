@@ -77,13 +77,14 @@ layer the display observes.</p>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.visualizer.contract.IPacketExchangeVisualizer-inheritance.png" width="743" height="190" usemap="#rodas.visualizer.contract.IPacketExchangeVisualizer-inheritance"/>
+<img src="../_static/ned/rodas.visualizer.contract.IPacketExchangeVisualizer-inheritance.png" width="981" height="190" usemap="#rodas.visualizer.contract.IPacketExchangeVisualizer-inheritance"/>
 <map id="rodas.visualizer.contract.IPacketExchangeVisualizer-inheritance" name="rodas.visualizer.contract.IPacketExchangeVisualizer-inheritance">
-<area shape="rect" id="node1" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="306,81,501,109"/>
+<area shape="rect" id="node1" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="432,81,626,109"/>
 <area shape="rect" id="node3" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="6,157,260,185"/>
 <area shape="rect" id="node4" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html" target="_parent" title="Simple Module PacketExchangeCanvasVisualizer" alt="" coords="284,157,523,185"/>
-<area shape="rect" id="node5" href="rodas.visualizer.common.PacketExchangeVisualizer.html" target="_parent" title="Compound Module PacketExchangeVisualizer" alt="" coords="547,157,737,185"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IVisualizer.html" target="_parent" title="Module Interface IVisualizer [from inet] ↗" alt="" coords="359,6,448,33"/>
+<area shape="rect" id="node5" href="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer.html" target="_parent" title="Simple Module PacketExchangeOsgVisualizer" alt="" coords="546,157,762,185"/>
+<area shape="rect" id="node6" href="rodas.visualizer.common.PacketExchangeVisualizer.html" target="_parent" title="Compound Module PacketExchangeVisualizer" alt="" coords="786,157,976,185"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IVisualizer.html" target="_parent" title="Module Interface IVisualizer [from inet] ↗" alt="" coords="484,6,573,33"/>
 </map>
 <h3 class="subtitle">Implemented by</h3>
 <table class="implementorstable">
@@ -107,6 +108,16 @@ that frequent awareness messages never displace a warning.</p>
 <p>A ring marks the latest start. Each arrow connects the originating node
 to one matching receiver, using current positions. Only the latest delivery
 per directed pair is drawn. Counters include all matched deliveries.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer" href="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer.html">PacketExchangeOsgVisualizer</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Draws a fading arc for the latest matched delivery per directed node pair.
+Each arc follows its endpoints. Offsets attach it to the displayed models
+without changing the radio geometry. The arc is a delivery annotation.
+For a sender pulse without a corresponding reception, use the canvas view.</p>
 </td>
    </tr>
    <tr>

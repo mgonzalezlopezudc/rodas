@@ -1,0 +1,363 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
+
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
+<title>PacketExchangeOsgVisualizer</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">PacketExchangeOsgVisualizer</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_visualizer_osg_common">rodas.visualizer.osg.common</a></p>
+<h2 class="comptitle" style="float: left;">PacketExchangeOsgVisualizer</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #ff000040;">
+    <span class="mdl-chip__text">simple module</span>
+</span><div style="clear: both;"/>
+
+<p>Draws a fading arc for the latest matched delivery per directed node pair.
+Each arc follows its endpoints. Offsets attach it to the displayed models
+without changing the radio geometry. The arc is a delivery annotation.
+For a sender pulse without a corresponding reception, use the canvas view.</p>
+<p><b>See also:</b> <a title="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer" href="rodas.visualizer.canvas.common.PacketExchangeCanvasVisualizer.html">PacketExchangeCanvasVisualizer</a>, <a title="rodas.visualizer.base.PacketExchangeVisualizerBase" href="rodas.visualizer.base.PacketExchangeVisualizerBase.html">PacketExchangeVisualizerBase</a></p>
+<img src="../_static/ned/rodas.visualizer.osg.common.PacketExchangeOsgVisualizer-type.png" width="247" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" href="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer.html" title="" alt="" coords="0,35,247,75">
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="../_static/ned/rodas.visualizer.osg.common.PacketExchangeOsgVisualizer-inheritance.png" width="451" height="114" usemap="#rodas.visualizer.osg.common.PacketExchangeOsgVisualizer-inheritance"/>
+<map id="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer-inheritance" name="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer-inheritance">
+<area shape="rect" id="node1" href="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer.html" target="_parent" title="Simple Module PacketExchangeOsgVisualizer" alt="" coords="125,81,340,109"/>
+<area shape="rect" id="node2" href="rodas.visualizer.base.PacketExchangeVisualizerBase.html" target="_parent" title="Simple Module PacketExchangeVisualizerBase" alt="" coords="6,6,228,33"/>
+<area shape="rect" id="node3" href="rodas.visualizer.contract.IPacketExchangeVisualizer.html" target="_parent" title="Module Interface IPacketExchangeVisualizer" alt="" coords="252,6,446,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg" href="rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg.html">ItsG5CorunaOsg</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>The car, stops and radio obstacles belong to ItsG5Coruna. Switch between
+the canvas counters and the 3D scene in the same running simulation.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.visualizer.base.PacketExchangeVisualizerBase" href="rodas.visualizer.base.PacketExchangeVisualizerBase.html">PacketExchangeVisualizerBase</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Observes a pair of packet signals under visualizationSubjectModule.
+Matches copies of a submitted packet by message tree ID. Use a separate
+instance per service. The start signal must identify a single origin for
+each tree. A newly constructed packet at a gateway starts a different tree.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>visualizationTargetModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines where the visualization should appear in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>visualizationSubjectModule</td>
+      <td>string</td>
+      <td>"^"</td>
+      <td>
+<p>Module path relative to the visualizer which determines what part of the simulation model the visualizer displays in the user interface, parent module by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>tags</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tag added to each visualization for disambiguation in the runtime environment</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>displayExchanges</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>startSignal</td>
+      <td>string</td>
+      <td>"packetSent"</td>
+      <td>
+<p>Emitted with an inet::Packet at the sender</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>endSignal</td>
+      <td>string</td>
+      <td>"packetReceived"</td>
+      <td>
+<p>Empty for a sender pulse only</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>moduleFilter</td>
+      <td>string</td>
+      <td>"**"</td>
+      <td>
+<p>Full path pattern for both emitting modules</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>senderFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Sending network node name</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>receiverFilter</td>
+      <td>string</td>
+      <td>"*"</td>
+      <td>
+<p>Receiving network node name</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Applied at the start of the exchange</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>maxSubmissions</td>
+      <td>int</td>
+      <td>512</td>
+      <td>
+<p>Bounded history for matching copies, independent of fading</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>maxExchanges</td>
+      <td>int</td>
+      <td>8</td>
+      <td>
+<p>Recent distinct directed pairs</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>fadeOutTime</td>
+      <td>double</td>
+      <td>450ms</td>
+      <td>
+<p>Persistence in simulation time</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>lineColor</td>
+      <td>string</td>
+      <td>"#00c7b1"</td>
+      <td>
+<p>Arc color</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>lineWidth</td>
+      <td>double</td>
+      <td>3</td>
+      <td>
+<p>Arc width in pixels</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>senderOffsetX</td>
+      <td>double</td>
+      <td>0m</td>
+      <td>
+<p>Forward distance from the sender's mobility reference</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>senderOffsetZ</td>
+      <td>double</td>
+      <td>0m</td>
+      <td>
+<p>Height above the sender's mobility reference</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>receiverOffsetZ</td>
+      <td>double</td>
+      <td>0m</td>
+      <td>
+<p>Height above the receiving node</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>PacketExchangeOsgVisualizer</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=block/app</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #a9a9a9; font-style: italic; ">//
+// Draws a fading arc for the latest matched delivery per directed node pair.
+// Each arc follows its endpoints. Offsets attach it to the displayed models
+// without changing the radio geometry. The arc is a delivery annotation.
+// For a sender pulse without a corresponding reception, use the canvas view.
+//
+// </span><span style="color: #00008b; ">@see</span><span style="color: #a9a9a9; font-style: italic; "> ~PacketExchangeCanvasVisualizer, ~PacketExchangeVisualizerBase
+//
+</span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">PacketExchangeOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">PacketExchangeVisualizerBase</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">lineColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;#00c7b1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Arc color
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">lineWidth</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">3</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Arc width in pixels
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">senderOffsetX</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Forward distance from the sender's mobility reference
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">senderOffsetZ</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Height above the sender's mobility reference
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">receiverOffsetZ</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">m</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Height above the receiving node
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">PacketExchangeOsgVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">);
+}
+</span></pre>
+File: <a href="src-rodas-visualizer-osg-common-PacketExchangeOsgVisualizer.ned.html">src/rodas/visualizer/osg/common/PacketExchangeOsgVisualizer.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

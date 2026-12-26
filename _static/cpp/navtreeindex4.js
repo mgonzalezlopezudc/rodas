@@ -1,5 +1,8 @@
 var NAVTREEINDEX4 =
 {
+"classinet_1_1SumoEmbeddedSession.html#a69cade1a7fbdcdff59bcde8849b60515":[0,0,0,38,0],
+"classinet_1_1SumoEmbeddedSession.html#a69cade1a7fbdcdff59bcde8849b60515":[1,0,0,34,0],
+"classinet_1_1SumoEmbeddedSession.html#a8a94b403615518c80e1d384d2c94aecd":[0,0,0,38,1],
 "classinet_1_1SumoEmbeddedSession.html#a8a94b403615518c80e1d384d2c94aecd":[1,0,0,34,1],
 "classinet_1_1SumoEmbeddedSession.html#ac549ab5577d327d127a3e6583c409f6d":[0,0,0,38,2],
 "classinet_1_1SumoEmbeddedSession.html#ac549ab5577d327d127a3e6583c409f6d":[1,0,0,34,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "classinet_1_1SumoScenarioManager.html#aeec16c45700f4e81cdaa40c16a21b33c":[0,0,0,42,23],
 "classinet_1_1SumoScenarioManager.html#aeec16c45700f4e81cdaa40c16a21b33c":[1,0,0,38,23],
 "classinet_1_1SumoScenarioManager.html#af9df640674b63209e8b700d1ca8789f3":[0,0,0,42,32],
-"classinet_1_1SumoScenarioManager.html#af9df640674b63209e8b700d1ca8789f3":[1,0,0,38,32],
-"classinet_1_1SumoSession.html":[0,0,0,51],
-"classinet_1_1SumoSession.html":[1,0,0,47],
-"classinet_1_1SumoSession.html#a256182eeda89ef0e2526fd58d1f309cf":[0,0,0,51,2]
+"classinet_1_1SumoScenarioManager.html#af9df640674b63209e8b700d1ca8789f3":[1,0,0,38,32]
 };
