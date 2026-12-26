@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5LoadStation-type.png" width="392" height="294" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5LoadStation-type.png" width="502" height="304" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.static.StationaryMobility.html" title="mobility : StationaryMobility
 [from inet] ↗
 
@@ -75,7 +75,7 @@ Mobility module for stationary nodes.
 
 Source:
 mobility: StationaryMobility {
-    @display(&quot;p=95,60&quot;);
+    @display(&quot;p=410,70&quot;);
 }" alt="mobility : StationaryMobility
 [from inet] ↗
 
@@ -83,8 +83,8 @@ Mobility module for stationary nodes.
 
 Source:
 mobility: StationaryMobility {
-    @display(&quot;p=95,60&quot;);
-}" coords="68,79,124,144">
+    @display(&quot;p=410,70&quot;);
+}" coords="383,89,439,154">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -92,7 +92,7 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=295,60&quot;);
+    @display(&quot;p=410,170&quot;);
 }" alt="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -100,8 +100,8 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=295,60&quot;);
-}" coords="248,79,344,144">
+    @display(&quot;p=410,170&quot;);
+}" coords="363,189,459,254">
 <area shape="rect" href="rodas.applications.its.ItsG5ReplayEndpoint.html" title="endpoint : ItsG5ReplayEndpoint
 
 Replays a fixed stream of broadcasts directly above ~ItsG5Interface.
@@ -110,7 +110,7 @@ Source:
 endpoint: ItsG5ReplayEndpoint {
     radioModule = &quot;^.wlan.radio&quot;;
     channelAccessModule = &quot;^.wlan.mac.hcf&quot;;
-    @display(&quot;p=95,170&quot;);
+    @display(&quot;p=90,70&quot;);
 }" alt="endpoint : ItsG5ReplayEndpoint
 
 Replays a fixed stream of broadcasts directly above ~ItsG5Interface.
@@ -119,8 +119,8 @@ Source:
 endpoint: ItsG5ReplayEndpoint {
     radioModule = &quot;^.wlan.radio&quot;;
     channelAccessModule = &quot;^.wlan.mac.hcf&quot;;
-    @display(&quot;p=95,170&quot;);
-}" coords="65,189,127,254">
+    @display(&quot;p=90,70&quot;);
+}" coords="60,87,122,156">
 <area shape="rect" href="rodas.linklayer.ieee80211.ItsG5Interface.html" title="wlan : ItsG5Interface
 
 Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band (ETSI EN 303 797...
@@ -129,7 +129,7 @@ Source:
 wlan: ItsG5Interface {
     interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
     radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
-    @display(&quot;p=295,170&quot;);
+    @display(&quot;p=260,170&quot;);
 }" alt="wlan : ItsG5Interface
 
 Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band (ETSI EN 303 797...
@@ -138,24 +138,24 @@ Source:
 wlan: ItsG5Interface {
     interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
     radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
-    @display(&quot;p=295,170&quot;);
-}" coords="276,189,320,254">
+    @display(&quot;p=260,170&quot;);
+}" coords="239,187,287,256">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5LoadStation-usage.png" width="739" height="190" usemap="#rodas.showcases.wireless.itsg5.ItsG5LoadStation-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.ItsG5LoadStation-usage.png" width="740" height="190" usemap="#rodas.showcases.wireless.itsg5.ItsG5LoadStation-usage"/>
 <map id="rodas.showcases.wireless.itsg5.ItsG5LoadStation-usage" name="rodas.showcases.wireless.itsg5.ItsG5LoadStation-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="314,81,446,109"/>
-<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,157,112,185"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.static.StationaryMobility.html" target="_parent" title="Simple Module StationaryMobility [from inet] ↗" alt="" coords="136,157,277,185"/>
-<area shape="rect" id="node4" href="rodas.applications.its.ItsG5ReplayEndpoint.html" target="_parent" title="Simple Module ItsG5ReplayEndpoint" alt="" coords="301,157,459,185"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="483,157,597,185"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.ItsG5LoadStation.html" target="_parent" title="Compound Module ItsG5LoadStation" alt="" coords="295,81,428,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.static.StationaryMobility.html" target="_parent" title="Simple Module StationaryMobility [from inet] ↗" alt="" coords="6,157,147,185"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="172,157,285,185"/>
+<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="308,157,415,185"/>
+<area shape="rect" id="node5" href="rodas.applications.its.ItsG5ReplayEndpoint.html" target="_parent" title="Simple Module ItsG5ReplayEndpoint" alt="" coords="439,157,596,185"/>
 <area shape="rect" id="node6" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="621,157,734,185"/>
-<area shape="rect" id="node7" href="rodas.examples.automotive.platform.AdaptiveBraking.html" target="_parent" title="Network AdaptiveBraking" alt="" coords="99,6,229,33"/>
-<area shape="rect" id="node8" href="rodas.showcases.wireless.itsg5.ItsG5CamLoad.html" target="_parent" title="Network ItsG5CamLoad" alt="" coords="253,6,369,33"/>
-<area shape="rect" id="node9" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="393,6,506,33"/>
-<area shape="rect" id="node10" href="rodas.showcases.wireless.itsg5.ItsG5Load.html" target="_parent" title="Network ItsG5Load" alt="" coords="530,6,617,33"/>
+<area shape="rect" id="node7" href="rodas.examples.automotive.platform.AdaptiveBraking.html" target="_parent" title="Network AdaptiveBraking" alt="" coords="81,6,210,33"/>
+<area shape="rect" id="node8" href="rodas.showcases.wireless.itsg5.ItsG5CamLoad.html" target="_parent" title="Network ItsG5CamLoad" alt="" coords="234,6,350,33"/>
+<area shape="rect" id="node9" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="375,6,487,33"/>
+<area shape="rect" id="node10" href="rodas.showcases.wireless.itsg5.ItsG5Load.html" target="_parent" title="Network ItsG5Load" alt="" coords="512,6,598,33"/>
 </map>
 <h3 class="subtitle">Used in</h3>
 <table class="typestable">
@@ -227,7 +227,7 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=390,250,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=s</td>
+      <td>bgb=500,260,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=s</td>
       <td></td>
    </tr>
 </table>
@@ -654,23 +654,23 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">osgModel</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">osgModelColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@networkNode</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=390,250,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=500,260,#f4f7fa,#b8c5d0,1;i=automotive/realistic/vehicle;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">StationaryMobility</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=95,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=410,70&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=295,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=410,170&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">endpoint</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5ReplayEndpoint</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.wlan.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">channelAccessModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.wlan.mac.hcf&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=95,170&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=90,70&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">wlan</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5Interface</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">radio</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">antenna</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mobilityModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.^.^.mobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=295,170&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=260,170&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">endpoint</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">wlan</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;

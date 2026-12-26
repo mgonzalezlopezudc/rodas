@@ -3,13 +3,11 @@
 Cooperative Driving Applications and Connected Vehicle Studies
 ==============================================================
 
-.. figure:: figures/openings/matched-runs.svg
-   :alt: Two runs start with the same warning. The gap between cars is larger in the illustrated run with the response enabled.
+.. figure:: figures/landscapes/cooperative-driving.webp
+   :alt: An ambulance sends its position to a roadside controller as it
+         approaches a green light. A car waits on the side street.
    :align: center
    :width: 100%
-
-   The two gaps illustrate one possible outcome. Compare them at the
-   same time after the warning.
 
 A following car slows down shortly after receiving a warning. Would
 it have slowed down anyway? SUMO already models following distance,

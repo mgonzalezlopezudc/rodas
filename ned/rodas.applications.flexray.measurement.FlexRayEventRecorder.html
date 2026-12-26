@@ -214,7 +214,7 @@ buffering mode, and channel-redundancy workload studies.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=block/sink</td>
+      <td>i=rodas/probe_recorder</td>
       <td></td>
    </tr>
 </table>
@@ -247,7 +247,7 @@ buffering mode, and channel-redundancy workload studies.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">wireSources</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Space-separated ~FlexRayPhy module paths emitting wire reception signals (each containing node requires `hasStatus = true`).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">rejectionSources</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Space-separated module paths emitting `frameRejected` signals (typically ~FlexRayController).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(::</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">FlexRayEventRecorder</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/sink&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=rodas/probe_recorder&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
 }
 </span></pre>
 File: <a href="src-rodas-applications-flexray-measurement-FlexRayEventRecorder.ned.html">src/rodas/applications/flexray/measurement/FlexRayEventRecorder.ned</a>

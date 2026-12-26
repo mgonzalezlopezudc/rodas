@@ -159,7 +159,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=block/transport</td>
+      <td>i=rodas/btp</td>
       <td></td>
    </tr>
 </table>
@@ -243,7 +243,7 @@ Unresolved types are missing from the diagram.</p>
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">object</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">localPorts</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">([]); </span><span style="color: #a9a9a9; font-style: italic; ">// Array of distinct 16-bit BTP port numbers (1..65535), one for each `upperLayerIn`/`upperLayerOut` gate pair.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">Btp</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=block/transport&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=rodas/btp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">packetDropped</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">inet</span><span style="color: #1a1a1a; font-style: italic; ">::</span><span style="color: #1a1a1a; ">Packet</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Emitted when a packet has a missing/invalid BTP tag, unbound port, or malformed BTP header.
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">[]; </span><span style="color: #a9a9a9; font-style: italic; ">// Incoming packets from upper-layer facilities services tagged with ~BtpReq.

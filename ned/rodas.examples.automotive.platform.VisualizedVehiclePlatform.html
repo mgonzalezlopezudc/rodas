@@ -124,7 +124,7 @@ Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 Source:
 sumoManager: SumoScenarioManager {
     @display(&quot;p=440,245;is=s&quot;);
-}" coords="259,198,359,247">
+}" coords="259,196,359,249">
 <area shape="rect" href="rodas.examples.automotive.connected.BrakeVehicle.html" title="front : BrakeVehicle
 
 Source:
@@ -214,7 +214,7 @@ Arbitrates simultaneous transmissions and delivers frames to the CAN transceiver
 Source:
 bus: CanBus if !detailed {
     @display(&quot;p=205,340;is=s&quot;);
-}" coords="132,265,160,314">
+}" coords="130,263,162,316">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -229,7 +229,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 source: CanNode if !detailed {
     @display(&quot;p=75,340;is=s&quot;);
-}" coords="30,266,76,313">
+}" coords="30,263,76,316">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -244,7 +244,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 background: CanNode if !detailed && hasBackgroundTraffic {
     @display(&quot;p=75,440;is=s&quot;);
-}" coords="12,336,95,383">
+}" coords="12,333,95,386">
 <area shape="rect" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" title="receiver : BrakeCanReceiver
 
 Source:
@@ -270,7 +270,7 @@ Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgo
 Source:
 inputStage: VehicleCommandAdapter if !detailed {
     @display(&quot;p=460,340;is=s&quot;);
-}" coords="286,265,360,314">
+}" coords="286,263,360,316">
 <area shape="rect" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" title="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
@@ -285,7 +285,7 @@ One fixed-priority processor in an electronic control unit (ECU).
 Source:
 ecu: AutomotiveEcu if !detailed {
     @display(&quot;p=280,430;is=s&quot;);
-}" coords="185,328,213,377">
+}" coords="183,326,215,379">
 <area shape="rect" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" title="sink : BrakeCommandSink
 
 Apply the same numbered brake snapshots as ~BrakeActuator after a transport adapter has removed the...
@@ -304,7 +304,7 @@ sink: BrakeCommandSink if !detailed {
     transport = parent.zonal ? &quot;Ethernet&quot; : &quot;CAN&quot;;
     mobilityModule = &quot;^.rear.mobility&quot;;
     @display(&quot;p=210,430;is=s&quot;);
-}" coords="134,328,164,377">
+}" coords="134,326,166,379">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="uplink : ZoneLink
 
 Source:
@@ -332,7 +332,7 @@ Source:
 outputStage: VehicleCommandAdapter if zonal {
     canInput = false;
     @display(&quot;p=510,525;is=s&quot;);
-}" coords="316,394,400,443">
+}" coords="316,392,400,445">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="downlink[numPaths] : ZoneLink
 
 Source:
@@ -388,7 +388,7 @@ Source:
 telemetry[2]: LinTelemetry if bodyTraffic && zonal {
     sourceModule = &quot;^.body.cluster[&quot; + string(index) + &quot;].master&quot;;
     @display(&quot;p=95,640,column,75;is=s&quot;);
-}" coords="26,475,109,524">
+}" coords="26,473,109,526">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="bodyLink[2] : ZoneLink
 
 Source:
@@ -435,7 +435,7 @@ IAutomotiveEventChainVisualizer: Visualizes observations from an automotive warn
 Source:
 eventChainVisualizer: &lt;default(&quot;rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer&quot;)&gt; like IAutomotiveEventChainVisualizer {
     @display(&quot;p=719,550;is=vs&quot;);
-}" coords="433,416,575,457">
+}" coords="433,415,575,458">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" title="sceneVisualizer : SceneCanvasVisualizer
 [from inet] ↗
 
@@ -477,17 +477,17 @@ exchangeVisualizer: ItsPacketExchangeCanvasVisualizer {
     panelPosition = &quot;20 612&quot;;
     displayDelays = default(true);
     @display(&quot;p=719,350;is=vs&quot;);
-}" coords="439,276,570,317">
+}" coords="439,275,570,318">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.platform.VisualizedVehiclePlatform-usage.png" width="724" height="114" usemap="#rodas.examples.automotive.platform.VisualizedVehiclePlatform-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.VisualizedVehiclePlatform-usage.png" width="725" height="114" usemap="#rodas.examples.automotive.platform.VisualizedVehiclePlatform-usage"/>
 <map id="rodas.examples.automotive.platform.VisualizedVehiclePlatform-usage" name="rodas.examples.automotive.platform.VisualizedVehiclePlatform-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.platform.VisualizedVehiclePlatform.html" target="_parent" title="Network VisualizedVehiclePlatform" alt="" coords="259,6,450,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.VisualizedVehiclePlatform.html" target="_parent" title="Network VisualizedVehiclePlatform" alt="" coords="300,6,492,33"/>
 <area shape="rect" id="node2" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html" target="_parent" title="Module Interface IAutomotiveEventChainVisualizer" alt="" coords="6,81,245,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="268,81,441,109"/>
-<area shape="rect" id="node4" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="465,81,719,109"/>
+<area shape="rect" id="node3" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="269,81,523,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="547,81,719,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.

@@ -124,7 +124,7 @@ Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 Source:
 sumoManager: SumoScenarioManager {
     @display(&quot;p=515,96;is=vs&quot;);
-}" coords="312,99,412,140">
+}" coords="312,98,412,141">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
 Adds and removes network hosts as road users enter and leave SUMO.
@@ -141,7 +141,7 @@ Source:
 nodeManager: SumoNodeManager {
     hostType = default(&quot;rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle&quot;);
     @display(&quot;p=715,96;is=vs&quot;);
-}" coords="454,99,550,140">
+}" coords="454,98,550,141">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="roadside : ItsStation
 
 Models an ITS-G5 station on one radio channel.
@@ -196,7 +196,7 @@ Source:
 exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualizer {
     panelPosition = default(&quot;220 380&quot;);
     @display(&quot;p=415,170;is=vs&quot;);
-}" coords="227,151,358,192">
+}" coords="227,150,358,193">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
@@ -213,7 +213,7 @@ Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
     displayRoadSurfaces = default(true);
     @display(&quot;p=620,170;is=vs&quot;);
-}" coords="387,151,485,192">
+}" coords="387,150,485,193">
 <area shape="rect" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" title="provider : SumoIntersectionStateProvider
 
 Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publications.
@@ -228,7 +228,7 @@ Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publication
 Source:
 provider: SumoIntersectionStateProvider if intersectionProviderEnabled {
     @display(&quot;p=65,170;is=vs&quot;);
-}" coords="18,151,76,192">
+}" coords="18,150,76,193">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" title="lightVisualizer : SumoTrafficLightCanvasVisualizer
 
 Shows which movements a traffic signal permits in the current SUMO step.
@@ -243,16 +243,16 @@ Shows which movements a traffic signal permits in the current SUMO step.
 Source:
 lightVisualizer: SumoTrafficLightCanvasVisualizer {
     @display(&quot;p=745,245;is=vs&quot;);
-}" coords="475,203,572,244">
+}" coords="475,202,572,245">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
 <img src="../_static/ned/rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection-usage.png" width="499" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection-usage"/>
 <map id="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection-usage" name="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection.html" target="_parent" title="Network ItsG5Intersection" alt="" coords="188,6,320,33"/>
-<area shape="rect" id="node2" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightCanvasVisualizer" alt="" coords="6,81,247,109"/>
-<area shape="rect" id="node3" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" target="_parent" title="Simple Module SumoIntersectionStateProvider" alt="" coords="271,81,494,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Intersection.html" target="_parent" title="Network ItsG5Intersection" alt="" coords="179,6,311,33"/>
+<area shape="rect" id="node2" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html" target="_parent" title="Simple Module SumoIntersectionStateProvider" alt="" coords="6,81,229,109"/>
+<area shape="rect" id="node3" href="rodas.visualizer.canvas.sumo.traffic.SumoTrafficLightCanvasVisualizer.html" target="_parent" title="Simple Module SumoTrafficLightCanvasVisualizer" alt="" coords="253,81,494,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.

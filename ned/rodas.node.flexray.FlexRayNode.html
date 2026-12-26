@@ -75,7 +75,7 @@ The interface appears in the node's <a class="externaltype" title="inet.networkl
 a nominal 25 ns tick. Give the nodes different oscillator drifts to see how
 their controllers keep the same schedule.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.flexray.FlexRayInterface" href="rodas.linklayer.flexray.FlexRayInterface.html">FlexRayInterface</a>, <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.linklayer.flexray.FlexRayClusterConfiguration" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html">FlexRayClusterConfiguration</a>, <a title="rodas.linklayer.flexray.contract.IFlexRayHost" href="rodas.linklayer.flexray.contract.IFlexRayHost.html">IFlexRayHost</a>, <a title="rodas.applications.flexray.FlexRayDemoApp" href="rodas.applications.flexray.FlexRayDemoApp.html">FlexRayDemoApp</a>, <a class="externaltype" title="inet.clock.model.OscillatorBasedClock [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.model.OscillatorBasedClock.html">OscillatorBasedClock</a>, <a class="externaltype" title="inet.clock.oscillator.ConstantDriftOscillator [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.oscillator.ConstantDriftOscillator.html">ConstantDriftOscillator</a></p>
-<img src="../_static/ned/rodas.node.flexray.FlexRayNode-type.png" width="662" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.node.flexray.FlexRayNode-type.png" width="679" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
 [from inet] ↗
 
@@ -206,15 +206,15 @@ IFlexRayHost: Module interface for a host application endpoint attached to a Fle
 
 Source:
 host: &lt;default(&quot;&quot;)&gt; like IFlexRayHost if typename != &quot;&quot; {
-    @display(&quot;p=280,320&quot;);
+    @display(&quot;p=290,150&quot;);
 }" alt="host : like IFlexRayHost
 
 IFlexRayHost: Module interface for a host application endpoint attached to a FlexRay interface.
 
 Source:
 host: &lt;default(&quot;&quot;)&gt; like IFlexRayHost if typename != &quot;&quot; {
-    @display(&quot;p=280,320&quot;);
-}" coords="261,339,305,404">
+    @display(&quot;p=290,150&quot;);
+}" coords="269,167,317,236">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -240,7 +240,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 dispatcher: MessageDispatcher {
     interfaceTableModule = &quot;^.interfaceTable&quot;;
-    @display(&quot;p=430,320;b=8,65&quot;);
+    @display(&quot;p=530,245;b=170,10&quot;);
 }" alt="dispatcher : MessageDispatcher
 [from inet] ↗
 
@@ -249,8 +249,8 @@ Facilitates the interconnection of applications, protocols, and network interfac
 Source:
 dispatcher: MessageDispatcher {
     interfaceTableModule = &quot;^.interfaceTable&quot;;
-    @display(&quot;p=430,320;b=8,65&quot;);
-}" coords="395,327,467,417">
+    @display(&quot;p=530,245;b=170,10&quot;);
+}" coords="446,279,620,314">
 <area shape="rect" href="rodas.linklayer.flexray.FlexRayInterface.html" title="flexray : FlexRayInterface
 
 Compound FlexRay network interface combining one ~FlexRayController with an independent ~FlexRayPhy...
@@ -263,7 +263,7 @@ flexray: FlexRayInterface {
     hasChannelA = parent.hasChannelA;
     hasChannelB = parent.hasChannelB;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=580,320&quot;..." alt="flexray : FlexRayInterface
+    @display(&quot;p=595,420&quot;..." alt="flexray : FlexRayInterface
 
 Compound FlexRay network interface combining one ~FlexRayController with an independent ~FlexRayPhy...
 
@@ -275,19 +275,19 @@ flexray: FlexRayInterface {
     hasChannelA = parent.hasChannelA;
     hasChannelB = parent.hasChannelB;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=580,320&quot;..." coords="558,339,605,404">
+    @display(&quot;p=595,420&quot;..." coords="573,437,622,506">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.node.flexray.FlexRayNode-usage.png" width="771" height="190" usemap="#rodas.node.flexray.FlexRayNode-usage"/>
+<img src="../_static/ned/rodas.node.flexray.FlexRayNode-usage.png" width="776" height="190" usemap="#rodas.node.flexray.FlexRayNode-usage"/>
 <map id="rodas.node.flexray.FlexRayNode-usage" name="rodas.node.flexray.FlexRayNode-usage">
 <area shape="rect" id="node1" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="332,81,440,109"/>
-<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="15,157,122,185"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="146,157,295,185"/>
-<area shape="rect" id="node4" href="rodas.linklayer.flexray.FlexRayInterface.html" target="_parent" title="Compound Module FlexRayInterface" alt="" coords="320,157,452,185"/>
-<area shape="rect" id="node5" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" target="_parent" title="Module Interface IFlexRayHost" alt="" coords="476,157,584,185"/>
-<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="608,157,721,185"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="64,157,177,185"/>
+<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="201,157,307,185"/>
+<area shape="rect" id="node4" href="rodas.linklayer.flexray.contract.IFlexRayHost.html" target="_parent" title="Module Interface IFlexRayHost" alt="" coords="332,157,440,185"/>
+<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="464,157,614,185"/>
+<area shape="rect" id="node6" href="rodas.linklayer.flexray.FlexRayInterface.html" target="_parent" title="Compound Module FlexRayInterface" alt="" coords="638,157,771,185"/>
 <area shape="rect" id="node7" href="rodas.examples.flexray.FlexRayCluster.html" target="_parent" title="Network FlexRayCluster" alt="" coords="6,6,126,33"/>
 <area shape="rect" id="node8" href="rodas.showcases.flexray.dependability.FlexRayDependabilityShowcase.html" target="_parent" title="Network FlexRayDependabilityShowcase" alt="" coords="151,6,381,33"/>
 <area shape="rect" id="node9" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html" target="_parent" title="Network FlexRayWorkloadShowcase" alt="" coords="406,6,606,33"/>
@@ -499,7 +499,7 @@ aspects of network nodes.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=-,-,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/flexray_node</td>
       <td></td>
    </tr>
 </table>
@@ -713,20 +713,20 @@ aspects of network nodes.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">clock</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;OscillatorBasedClock&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Clock module type used for FlexRay microtick and cycle timing.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">clock</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">oscillator</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;ConstantDriftOscillator&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Oscillator type driving the local clock.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">clock</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">oscillator</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nominalTickLength</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">25</span><span style="color: #1a1a1a; ">ns</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Nominal oscillator microtick duration required by the FlexRay controller and PHY.
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/flexray_node&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">channelA</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Bidirectional physical wire interface for FlexRay Channel A (active when `hasChannelA` is `true`).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">channelB</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Bidirectional physical wire interface for FlexRay Channel B (active when `hasChannelB` is `true`).
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IFlexRayHost</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=280,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=290,150&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=125,240;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=430,320;b=8,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=530,245;b=170,10&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">flexray</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">configurationModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">configurationPath</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -735,7 +735,7 @@ aspects of network nodes.</p>
             </span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=580,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=595,420&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">flexrayOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">host</span><span style="color: #1a1a1a; font-style: italic; ">);

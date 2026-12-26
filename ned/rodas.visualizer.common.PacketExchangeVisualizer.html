@@ -86,7 +86,7 @@ IPacketExchangeVisualizer: Interface for displays that connect a sending module 
 Source:
 canvasVisualizer: &lt;default(firstAvailableOrEmpty(&quot;PacketExchangeCanvasVisualizer&quot;))&gt; like IPacketExchangeVisualizer if typename != &quot;&quot; {
     visualizationTargetModule = default(absPath(parent.visualizationTargetModule));
-    visualizationSubjectModule = default(absPath(parent.visualizationSubjectM..." coords="95,104,207,169">
+    visualizationSubjectModule = default(absPath(parent.visualizationSubjectM..." coords="95,102,207,171">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
@@ -134,7 +134,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=300,200,#f4f7fa,#b8c5d0,1;i=block/app</td>
+      <td>bgb=300,200,#f4f7fa,#b8c5d0,1;i=rodas/vis_exchange</td>
       <td></td>
    </tr>
 </table>
@@ -173,7 +173,7 @@ Unresolved types are missing from the diagram.</p>
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">visualizationSubjectModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=300,200,#f4f7fa,#b8c5d0,1;i=block/app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=300,200,#f4f7fa,#b8c5d0,1;i=rodas/vis_exchange&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">canvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">firstAvailableOrEmpty</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;PacketExchangeCanvasVisualizer&quot;</span><span style="color: #1a1a1a; font-style: italic; ">))&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">visualizationTargetModule</span><span style="color: #1a1a1a; font-style: italic; ">));

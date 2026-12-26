@@ -1,8 +1,9 @@
 Reading a simulation result
 ===========================
 
-.. figure:: figures/openings/reading-results.svg
-   :alt: The diagnostic controller loses 20 bids across the run. Its first frame takes 718 microseconds from release to confirmation.
+.. figure:: figures/landscapes/reading-results.webp
+   :alt: At a roadside lookout, an engineer compares the timing of three signals
+         on a laptop.
    :align: center
    :width: 100%
 

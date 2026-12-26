@@ -395,7 +395,7 @@ schedule individual frames for a specific event.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>i=block/app</td>
+      <td>i=rodas/can_app</td>
       <td></td>
    </tr>
 </table>
@@ -534,6 +534,7 @@ schedule individual frames for a specific event.</p>
         </span><span style="color: #1a1a1a; ">payloadPattern</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;constant&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">dlc</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; font-weight: bold; ">@class</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">CanSignalApp</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=rodas/can_app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">signalReceived</span><span style="color: #1a1a1a; font-style: italic; ">*](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// One signal per field, named signalReceived followed by the field name.
 </span><span style="color: #1a1a1a; font-style: italic; ">}
 </span></pre>

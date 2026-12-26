@@ -74,7 +74,7 @@ conditionally creates <tt>phyA</tt> (for Channel A when <tt>hasChannelA</tt> is 
 configuration, node identity, local clock reference, and initial driver state
 to its submodules.</p>
 <p><b>See also:</b> <a title="rodas.node.flexray.FlexRayNode" href="rodas.node.flexray.FlexRayNode.html">FlexRayNode</a>, <a title="rodas.linklayer.flexray.FlexRayController" href="rodas.linklayer.flexray.FlexRayController.html">FlexRayController</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayPhy" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html">FlexRayPhy</a>, <a title="rodas.physicallayer.wired.flexray.FlexRayWire" href="rodas.physicallayer.wired.flexray.FlexRayWire.html">FlexRayWire</a></p>
-<img src="../_static/ned/rodas.linklayer.flexray.FlexRayInterface-type.png" width="402" height="324" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.flexray.FlexRayInterface-type.png" width="462" height="279" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.linklayer.flexray.FlexRayController.html" title="controller : FlexRayController
 
 Runs the FlexRay schedule for one node and controls one or two ~FlexRayPhy modules.
@@ -85,7 +85,7 @@ controller: FlexRayController {
     nodeName = parent.nodeName;
     clockModule = parent.clockModule;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=85,130&quot;);
+    @display(&quot;p=230,65&quot;);
 }" alt="controller : FlexRayController
 
 Runs the FlexRay schedule for one node and controls one or two ~FlexRayPhy modules.
@@ -96,8 +96,8 @@ controller: FlexRayController {
     nodeName = parent.nodeName;
     clockModule = parent.clockModule;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=85,130&quot;);
-}" coords="53,149,120,214">
+    @display(&quot;p=230,65&quot;);
+}" coords="198,82,265,151">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html" title="phyA : FlexRayPhy
 
 Sends and receives digital signals on one 10 Mbit/s FlexRay channel.
@@ -106,7 +106,7 @@ Source:
 phyA: FlexRayPhy if hasChannelA {
     clockModule = parent.clockModule;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=345,70&quot;);
+    @display(&quot;p=60,145&quot;);
 }" alt="phyA : FlexRayPhy
 
 Sends and receives digital signals on one 10 Mbit/s FlexRay channel.
@@ -115,8 +115,8 @@ Source:
 phyA: FlexRayPhy if hasChannelA {
     clockModule = parent.clockModule;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=345,70&quot;);
-}" coords="326,89,370,154">
+    @display(&quot;p=60,145&quot;);
+}" coords="39,162,87,231">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayPhy.html" title="phyB : FlexRayPhy
 
 Sends and receives digital signals on one 10 Mbit/s FlexRay channel.
@@ -125,7 +125,7 @@ Source:
 phyB: FlexRayPhy if hasChannelB {
     clockModule = parent.clockModule;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=345,190&quot;);
+    @display(&quot;p=400,145&quot;);
 }" alt="phyB : FlexRayPhy
 
 Sends and receives digital signals on one 10 Mbit/s FlexRay channel.
@@ -134,8 +134,8 @@ Source:
 phyB: FlexRayPhy if hasChannelB {
     clockModule = parent.clockModule;
     initiallyAwake = parent.initiallyAwake;
-    @display(&quot;p=345,190&quot;);
-}" coords="326,209,370,274">
+    @display(&quot;p=400,145&quot;);
+}" coords="379,162,427,231">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
@@ -271,7 +271,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=400,280,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=460,235,#f4f7fa,#b8c5d0,1;i=rodas/flexray_interface</td>
       <td></td>
    </tr>
 </table>
@@ -371,7 +371,7 @@ Unresolved types are missing from the diagram.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Enables instantiation and wiring of the Channel A ~FlexRayPhy (`phyA`).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Enables instantiation and wiring of the Channel B ~FlexRayPhy (`phyB`).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Whether attached channel bus drivers start awake (`true`) or asleep (`false`).
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=400,280,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=460,235,#f4f7fa,#b8c5d0,1;i=rodas/flexray_interface&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hostIn</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Host-side input connected to `controller.hostIn`.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hostOut</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Host-side output connected from `controller.hostOut`.
@@ -383,17 +383,17 @@ Unresolved types are missing from the diagram.</p>
             </span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nodeName</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=85,130&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=230,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">phyA</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayPhy</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelA</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=345,70&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=60,145&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">phyB</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">FlexRayPhy</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">hasChannelB</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">clockModule</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">initiallyAwake</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=345,190&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=400,145&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">hostIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">controller</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">hostIn</span><span style="color: #1a1a1a; font-style: italic; ">;

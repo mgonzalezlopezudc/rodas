@@ -125,7 +125,7 @@ Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 Source:
 sumoManager: SumoScenarioManager {
     @display(&quot;p=440,245;is=s&quot;);
-}" coords="243,189,343,238">
+}" coords="243,187,343,240">
 <area shape="rect" href="rodas.examples.automotive.connected.BrakeVehicle.html" title="front : BrakeVehicle
 
 Source:
@@ -215,7 +215,7 @@ Arbitrates simultaneous transmissions and delivers frames to the CAN transceiver
 Source:
 bus: CanBus if !detailed {
     @display(&quot;p=205,340;is=s&quot;);
-}" coords="125,253,153,302">
+}" coords="123,251,155,304">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -230,7 +230,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 source: CanNode if !detailed {
     @display(&quot;p=75,340;is=s&quot;);
-}" coords="27,254,73,301">
+}" coords="27,251,73,304">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -245,7 +245,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 background: CanNode if !detailed && hasBackgroundTraffic {
     @display(&quot;p=75,440;is=s&quot;);
-}" coords="9,320,92,367">
+}" coords="9,317,92,370">
 <area shape="rect" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" title="receiver : BrakeCanReceiver
 
 Source:
@@ -271,7 +271,7 @@ Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgo
 Source:
 inputStage: VehicleCommandAdapter if !detailed {
     @display(&quot;p=460,340;is=s&quot;);
-}" coords="269,253,343,302">
+}" coords="269,251,343,304">
 <area shape="rect" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" title="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
@@ -286,7 +286,7 @@ One fixed-priority processor in an electronic control unit (ECU).
 Source:
 ecu: AutomotiveEcu if !detailed {
     @display(&quot;p=280,430;is=s&quot;);
-}" coords="175,312,203,361">
+}" coords="173,310,205,363">
 <area shape="rect" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" title="sink : BrakeCommandSink
 
 Apply the same numbered brake snapshots as ~BrakeActuator after a transport adapter has removed the...
@@ -305,7 +305,7 @@ sink: BrakeCommandSink if !detailed {
     transport = parent.zonal ? &quot;Ethernet&quot; : &quot;CAN&quot;;
     mobilityModule = &quot;^.rear.mobility&quot;;
     @display(&quot;p=210,430;is=s&quot;);
-}" coords="126,312,156,361">
+}" coords="126,310,158,363">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="uplink : ZoneLink
 
 Source:
@@ -333,7 +333,7 @@ Source:
 outputStage: VehicleCommandAdapter if zonal {
     canInput = false;
     @display(&quot;p=510,525;is=s&quot;);
-}" coords="298,376,382,425">
+}" coords="298,374,382,427">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="downlink[numPaths] : ZoneLink
 
 Source:
@@ -389,7 +389,7 @@ Source:
 telemetry[2]: LinTelemetry if bodyTraffic && zonal {
     sourceModule = &quot;^.body.cluster[&quot; + string(index) + &quot;].master&quot;;
     @display(&quot;p=95,640,column,75;is=s&quot;);
-}" coords="23,452,106,501">
+}" coords="23,450,106,503">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="bodyLink[2] : ZoneLink
 
 Source:

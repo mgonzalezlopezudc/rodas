@@ -82,7 +82,7 @@ Reads the XML schedule shared by a group of FlexRay nodes.
 Source:
 configuration: FlexRayClusterConfiguration {
     @display(&quot;p=100,60&quot;);
-}" coords="55,79,148,144">
+}" coords="55,77,148,146">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanBus.html" title="bus : CanBus
 
 Arbitrates simultaneous transmissions and delivers frames to the CAN transceivers on a shared bus.
@@ -97,7 +97,7 @@ Arbitrates simultaneous transmissions and delivers frames to the CAN transceiver
 Source:
 bus: CanBus {
     @display(&quot;p=245,220&quot;);
-}" coords="234,251,259,292">
+}" coords="224,237,272,306">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -112,7 +112,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 source: CanNode {
     @display(&quot;p=90,165&quot;);
-}" coords="68,186,115,247">
+}" coords="68,182,117,251">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -127,7 +127,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 background: CanNode if hasBackgroundTraffic {
     @display(&quot;p=90,275&quot;);
-}" coords="50,296,133,357">
+}" coords="50,292,133,361">
 <area shape="rect" href="rodas.examples.automotive.gateway.GatewayNode.html" title="gateway : GatewayNode
 
 Source:
@@ -163,7 +163,7 @@ peer[2]: FlexRayNode {
     hasChannelB = parent.dualChannel;
     host.typename = default(&quot;rodas.applications.flexray.FlexRayDemoApp&quot;);
     @display(&quot;p=720,220,column,105&quot;);
-}" coords="697,239,746,304">
+}" coords="697,237,747,306">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wired.common.WireJunction.html" title="tap[3] : WireJunction
 [from inet] ↗
 
@@ -195,7 +195,7 @@ Connects the branches of one FlexRay channel.
 Source:
 starA: FlexRayActiveStar if dualChannel {
     @display(&quot;p=550,80&quot;);
-}" coords="531,99,575,164">
+}" coords="529,97,577,166">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starB : FlexRayActiveStar
 
 Connects the branches of one FlexRay channel.
@@ -210,7 +210,7 @@ Connects the branches of one FlexRay channel.
 Source:
 starB: FlexRayActiveStar if dualChannel {
     @display(&quot;p=550,360&quot;);
-}" coords="531,379,575,444">
+}" coords="529,377,577,446">
 <area shape="rect" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" title="receiver : GatewayEthernetReceiver
 
 Source:

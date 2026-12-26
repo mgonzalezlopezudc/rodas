@@ -68,7 +68,7 @@
 </span><div style="clear: both;"/>
 
 <p>Keep the first two inherited BTP gate pairs for CAM and DENM.</p>
-<img src="../_static/ned/rodas.examples.automotive.awareness.PerceptionStation-type.png" width="514" height="542" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.awareness.PerceptionStation-type.png" width="866" height="611" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.static.StationaryMobility.html" title="mobility : like IMobility
 
 StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
@@ -77,7 +77,7 @@ IMobility [from inet] ↗: The module interface for mobility models.
 
 Source:
 mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility {
-    @display(&quot;p=610,65&quot;);
+    @display(&quot;p=100,505&quot;);
 }" alt="mobility : like IMobility
 
 StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
@@ -86,8 +86,8 @@ IMobility [from inet] ↗: The module interface for mobility models.
 
 Source:
 mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility {
-    @display(&quot;p=610,65&quot;);
-}" coords="407,65,463,130">
+    @display(&quot;p=100,505&quot;);
+}" coords="73,524,129,589">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -95,7 +95,7 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=610,395&quot;);
+    @display(&quot;p=760,405&quot;);
 }" alt="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -103,8 +103,8 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=610,395&quot;);
-}" coords="387,300,483,365">
+    @display(&quot;p=760,405&quot;);
+}" coords="713,424,809,489">
 <area shape="rect" href="rodas.networklayer.geonetworking.ItsPosition.html" title="position : ItsPosition
 
 Gives the router and message services a common position and time reference.
@@ -113,7 +113,7 @@ Source:
 position: ItsPosition {
     mobilityModule = &quot;^.mobility&quot;;
     coordinateSystemModule = parent.coordinateSystemModule;
-    @display(&quot;p=450,65&quot;);
+    @display(&quot;p=100,405&quot;);
 }" alt="position : ItsPosition
 
 Gives the router and message services a common position and time reference.
@@ -122,8 +122,8 @@ Source:
 position: ItsPosition {
     mobilityModule = &quot;^.mobility&quot;;
     coordinateSystemModule = parent.coordinateSystemModule;
-    @display(&quot;p=450,65&quot;);
-}" coords="293,66,349,129">
+    @display(&quot;p=100,405&quot;);
+}" coords="73,422,129,491">
 <area shape="rect" href="rodas.linklayer.ieee80211.ItsG5Interface.html" title="wlan : ItsG5Interface
 
 Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band (ETSI EN 303 797...
@@ -142,7 +142,7 @@ wlan: ItsG5Interface {
     interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
     radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
     llc.legacyEtherType = parent.legacyGeoNetworking && this.profile == 2 ? 0x8947 : -1;
-    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="411,182,459,247">
+    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="450,522,502,591">
 <area shape="rect" href="rodas.networklayer.geonetworking.GeoNetworking.html" title="router : GeoNetworking
 
 Routes unsigned packets by geographic position on a single ITS-G5 interface (ETSI TS 103 836-4-1).
@@ -165,7 +165,7 @@ router: GeoNetworking {
     mobile = !parent.roadsideUnit;
     stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="300,182,345,247">
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="314,422,362,491">
 <area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -174,7 +174,7 @@ Source:
 btp: Btp {
     localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
-    @display(&quot;p=315,230&quot;);
+    @display(&quot;p=430,300;is=l&quot;);
 }" alt="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -183,8 +183,8 @@ Source:
 btp: Btp {
     localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
-    @display(&quot;p=315,230&quot;);
-}" coords="205,182,249,247">
+    @display(&quot;p=430,300;is=l&quot;);
+}" coords="398,306,468,397">
 <area shape="rect" href="rodas.applications.its.CamService.html" title="cam : CamService
 
 Shares a station's position and motion in Cooperative Awareness Messages (CAMs) under ETSI TS 103...
@@ -196,8 +196,7 @@ cam: CamService {
     positionModule = &quot;^.position&quot;;
     radioModule = &quot;^.wlan.radio&quot;;
     congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
-    @display(&quot;p=75,175&quot;);
-}" alt="cam : CamService
+    @display(&quot;p=235,135&quot;..." alt="cam : CamService
 
 Shares a station's position and motion in Cooperative Awareness Messages (CAMs) under ETSI TS 103...
 
@@ -208,8 +207,7 @@ cam: CamService {
     positionModule = &quot;^.position&quot;;
     radioModule = &quot;^.wlan.radio&quot;;
     congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
-    @display(&quot;p=75,175&quot;);
-}" coords="34,143,78,208">
+    @display(&quot;p=235,135&quot;..." coords="214,152,262,221">
 <area shape="rect" href="rodas.applications.its.DenmService.html" title="denm : DenmService
 
 Distributes warnings using Decentralized Environmental Notification Messages (DENMs) under ETSI TS...
@@ -219,7 +217,7 @@ denm: DenmService {
     stationId = parent.stationId;
     roadsideUnit = parent.roadsideUnit;
     positionModule = &quot;^.position&quot;;
-    @display(&quot;p=75,285&quot;);
+    @display(&quot;p=625,135&quot;);
 }" alt="denm : DenmService
 
 Distributes warnings using Decentralized Environmental Notification Messages (DENMs) under ETSI TS...
@@ -229,8 +227,8 @@ denm: DenmService {
     stationId = parent.stationId;
     roadsideUnit = parent.roadsideUnit;
     positionModule = &quot;^.position&quot;;
-    @display(&quot;p=75,285&quot;);
-}" coords="34,221,78,286">
+    @display(&quot;p=625,135&quot;);
+}" coords="604,152,652,221">
 <area shape="rect" href="rodas.applications.its.MapemService.html" title="mapem : MapemService
 
 Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
@@ -238,7 +236,7 @@ Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
 Source:
 mapem: MapemService if mapemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,65&quot;);
+    @display(&quot;p=100,135&quot;);
 }" alt="mapem : MapemService
 
 Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
@@ -246,8 +244,8 @@ Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
 Source:
 mapem: MapemService if mapemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,65&quot;);
-}" coords="28,65,81,130">
+    @display(&quot;p=100,135&quot;);
+}" coords="75,152,128,221">
 <area shape="rect" href="rodas.applications.its.SpatemService.html" title="spatem : SpatemService
 
 Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended...
@@ -255,7 +253,7 @@ Reports the signal phase and timing at an intersection in a Signal Phase and Tim
 Source:
 spatem: SpatemService if spatemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,395&quot;);
+    @display(&quot;p=760,135&quot;);
 }" alt="spatem : SpatemService
 
 Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended...
@@ -263,8 +261,8 @@ Reports the signal phase and timing at an intersection in a Signal Phase and Tim
 Source:
 spatem: SpatemService if spatemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,395&quot;);
-}" coords="29,300,80,365">
+    @display(&quot;p=760,135&quot;);
+}" coords="736,152,787,221">
 <area shape="rect" href="rodas.applications.its.DenmEventSource.html" title="eventSource : DenmEventSource
 
 Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
@@ -272,7 +270,7 @@ Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
 Source:
 eventSource: DenmEventSource if roadsideUnit {
     denmModule = &quot;^.denm&quot;;
-    @display(&quot;p=315,65&quot;);
+    @display(&quot;p=625,45&quot;);
 }" alt="eventSource : DenmEventSource
 
 Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
@@ -280,8 +278,8 @@ Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
 Source:
 eventSource: DenmEventSource if roadsideUnit {
     denmModule = &quot;^.denm&quot;;
-    @display(&quot;p=315,65&quot;);
-}" coords="183,65,267,130">
+    @display(&quot;p=625,45&quot;);
+}" coords="584,62,668,131">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder : PcapRecorder
 [from inet] ↗
 
@@ -293,7 +291,7 @@ pcapRecorder: PcapRecorder if captureEnabled {
     receivingSignalNames = &quot;&quot;;
     dumpProtocols = &quot;ieee80211mac&quot;;
     verbose = false;
-    @display(&quot;p=450,395&quot;);
+    @display(&quot;p=760,505&quot;);
 }" alt="pcapRecorder : PcapRecorder
 [from inet] ↗
 
@@ -305,8 +303,8 @@ pcapRecorder: PcapRecorder if captureEnabled {
     receivingSignalNames = &quot;&quot;;
     dumpProtocols = &quot;ieee80211mac&quot;;
     verbose = false;
-    @display(&quot;p=450,395&quot;);
-}" coords="274,300,369,365">
+    @display(&quot;p=760,505&quot;);
+}" coords="714,524,809,589">
 <area shape="rect" href="rodas.applications.its.VamService.html" title="vam : VamService
 
 Periodic individual VRU Awareness Messages (ETSI TS 103 300-3 V2.4.1).
@@ -315,7 +313,7 @@ Source:
 vam: VamService {
     stationType = parent.stationType;
     stationId = parent.stationId;
-    @display(&quot;p=75,505&quot;);
+    @display(&quot;p=55,210&quot;);
 }" alt="vam : VamService
 
 Periodic individual VRU Awareness Messages (ETSI TS 103 300-3 V2.4.1).
@@ -324,8 +322,8 @@ Source:
 vam: VamService {
     stationType = parent.stationType;
     stationId = parent.stationId;
-    @display(&quot;p=75,505&quot;);
-}" coords="34,378,78,443">
+    @display(&quot;p=55,210&quot;);
+}" coords="34,227,82,296">
 <area shape="rect" href="rodas.applications.its.PerceptionService.html" title="cpm : PerceptionService
 
 Experimental VAM (vulnerable road user awareness) and CPM (collective perception) traffic for a...
@@ -334,7 +332,7 @@ Source:
 cpm: PerceptionService {
     service = &quot;cpm&quot;;
     stationId = parent.stationId;
-    @display(&quot;p=75,615&quot;);
+    @display(&quot;p=805,210&quot;);
 }" alt="cpm : PerceptionService
 
 Experimental VAM (vulnerable road user awareness) and CPM (collective perception) traffic for a...
@@ -343,35 +341,35 @@ Source:
 cpm: PerceptionService {
     service = &quot;cpm&quot;;
     stationId = parent.stationId;
-    @display(&quot;p=75,615&quot;);
-}" coords="34,457,78,522">
+    @display(&quot;p=805,210&quot;);
+}" coords="784,227,832,296">
 <area shape="rect" href="rodas.applications.its.CamStoppedVehicleDetector.html" title="detector : CamStoppedVehicleDetector
 
 A CAM-based heuristic for stationary vehicles.
 
 Source:
 detector: CamStoppedVehicleDetector if roadsideUnit {
-    @display(&quot;p=450,505&quot;);
+    @display(&quot;p=235,45&quot;);
 }" alt="detector : CamStoppedVehicleDetector
 
 A CAM-based heuristic for stationary vehicles.
 
 Source:
 detector: CamStoppedVehicleDetector if roadsideUnit {
-    @display(&quot;p=450,505&quot;);
-}" coords="293,378,350,443">
+    @display(&quot;p=235,45&quot;);
+}" coords="208,62,265,131">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.awareness.PerceptionStation-usage.png" width="635" height="190" usemap="#rodas.examples.automotive.awareness.PerceptionStation-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.awareness.PerceptionStation-usage.png" width="634" height="190" usemap="#rodas.examples.automotive.awareness.PerceptionStation-usage"/>
 <map id="rodas.examples.automotive.awareness.PerceptionStation-usage" name="rodas.examples.automotive.awareness.PerceptionStation-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="204,81,340,109"/>
-<area shape="rect" id="node2" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="6,157,104,185"/>
-<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="128,157,235,185"/>
-<area shape="rect" id="node4" href="rodas.applications.its.CamStoppedVehicleDetector.html" target="_parent" title="Simple Module CamStoppedVehicleDetector" alt="" coords="259,157,466,185"/>
-<area shape="rect" id="node5" href="rodas.applications.its.PerceptionService.html" target="_parent" title="Simple Module PerceptionService" alt="" coords="491,157,629,185"/>
-<area shape="rect" id="node6" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="206,6,338,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="188,81,324,109"/>
+<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,157,112,185"/>
+<area shape="rect" id="node3" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="136,157,235,185"/>
+<area shape="rect" id="node4" href="rodas.applications.its.PerceptionService.html" target="_parent" title="Simple Module PerceptionService" alt="" coords="259,157,397,185"/>
+<area shape="rect" id="node5" href="rodas.applications.its.CamStoppedVehicleDetector.html" target="_parent" title="Simple Module CamStoppedVehicleDetector" alt="" coords="422,157,629,185"/>
+<area shape="rect" id="node6" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="190,6,322,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -533,7 +531,7 @@ samples both the pedestrian and the vehicle advertising via CAM.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=720,700,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1</td>
       <td></td>
    </tr>
 </table>
@@ -1334,20 +1332,20 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #1a1a1a; ">mapemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">spatemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">localPorts</span><span style="color: #1a1a1a; font-style: italic; "> = [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2018</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">60002</span><span style="color: #1a1a1a; font-style: italic; ">];
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=720,700,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">vam</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">VamService</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,505&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=55,210&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">cpm</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PerceptionService</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">service</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;cpm&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,615&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=805,210&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">detector</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CamStoppedVehicleDetector</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,505&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=235,45&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">vam</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">++;

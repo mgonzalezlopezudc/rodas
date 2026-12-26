@@ -78,7 +78,7 @@ for the bus.</p>
 <p>Optional <a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">PcapRecorder</a> modules use <tt>CanSocketCanPcapRecorderHelper</tt> to record
 frames as SocketCAN captures (link type 227).</p>
 <p><b>See also:</b> <a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">CanInterface</a>, <a title="rodas.applications.canapp.CanApp" href="rodas.applications.canapp.CanApp.html">CanApp</a>, <a title="rodas.transportlayer.isotp.IsoTp" href="rodas.transportlayer.isotp.IsoTp.html">IsoTp</a>, <a title="rodas.physicallayer.wired.can.CanBus" href="rodas.physicallayer.wired.can.CanBus.html">CanBus</a></p>
-<img src="../_static/ned/rodas.node.can.CanNode-type.png" width="826" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.node.can.CanNode-type.png" width="727" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
 [from inet] ↗
 
@@ -245,7 +245,7 @@ IApp [from inet] ↗: Generic application interface.
 
 Source:
 app[numApps]: &lt;default(&quot;CanApp&quot;)&gt; like IApp {
-    @display(&quot;p=290,230,column,100&quot;);
+    @display(&quot;p=270,140,row,250&quot;);
 }" alt="app[numApps] : like IApp
 
 CanApp: Generates and receives CAN traffic.
@@ -254,8 +254,8 @@ IApp [from inet] ↗: Generic application interface.
 
 Source:
 app[numApps]: &lt;default(&quot;CanApp&quot;)&gt; like IApp {
-    @display(&quot;p=290,230,column,100&quot;);
-}" coords="240,249,342,314">
+    @display(&quot;p=270,140,row,250&quot;);
+}" coords="220,159,322,224">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="at : MessageDispatcher
 [from inet] ↗
 
@@ -263,7 +263,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 at: MessageDispatcher {
-    @display(&quot;p=405,330;b=6,300&quot;);
+    @display(&quot;p=645,205;b=120,12&quot;);
 }" alt="at : MessageDispatcher
 [from inet] ↗
 
@@ -271,23 +271,23 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 at: MessageDispatcher {
-    @display(&quot;p=405,330;b=6,300&quot;);
-}" coords="400,219,413,544">
+    @display(&quot;p=645,205;b=120,12&quot;);
+}" coords="586,238,710,275">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" title="isotp : like IProtocolLayer
 
 IProtocolLayer [from inet] ↗: Interface for all protocol layer modules that connect to a higher and to a lower protocol layer,...
 
 Source:
 isotp: &lt;default(&quot;&quot;)&gt; like IProtocolLayer if typename != &quot;&quot; {
-    @display(&quot;p=520,230&quot;);
+    @display(&quot;p=385,320&quot;);
 }" alt="isotp : like IProtocolLayer
 
 IProtocolLayer [from inet] ↗: Interface for all protocol layer modules that connect to a higher and to a lower protocol layer,...
 
 Source:
 isotp: &lt;default(&quot;&quot;)&gt; like IProtocolLayer if typename != &quot;&quot; {
-    @display(&quot;p=520,230&quot;);
-}" coords="501,249,545,314">
+    @display(&quot;p=385,320&quot;);
+}" coords="366,339,410,404">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="li : MessageDispatcher
 [from inet] ↗
 
@@ -295,7 +295,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 li: MessageDispatcher {
-    @display(&quot;p=635,330;b=6,300&quot;);
+    @display(&quot;p=645,425;b=120,12&quot;);
 }" alt="li : MessageDispatcher
 [from inet] ↗
 
@@ -303,8 +303,8 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 li: MessageDispatcher {
-    @display(&quot;p=635,330;b=6,300&quot;);
-}" coords="632,219,643,544">
+    @display(&quot;p=645,425;b=120,12&quot;);
+}" coords="586,458,710,495">
 <area shape="rect" href="rodas.linklayer.can.CanInterface.html" title="can[sizeof(cang)] : like ICanInterface
 
 CanInterface: Connects a node's applications to one CAN bus.
@@ -313,7 +313,7 @@ ICanInterface: Module interface for Controller Area Network (CAN) network interf
 
 Source:
 can[sizeof(cang)]: &lt;default(&quot;CanInterface&quot;)&gt; like ICanInterface {
-    @display(&quot;p=750,230,column,100&quot;);
+    @display(&quot;p=610,560,row,165&quot;);
 }" alt="can[sizeof(cang)] : like ICanInterface
 
 CanInterface: Connects a node's applications to one CAN bus.
@@ -322,8 +322,8 @@ ICanInterface: Module interface for Controller Area Network (CAN) network interf
 
 Source:
 can[sizeof(cang)]: &lt;default(&quot;CanInterface&quot;)&gt; like ICanInterface {
-    @display(&quot;p=750,230,column,100&quot;);
-}" coords="694,249,809,314">
+    @display(&quot;p=610,560,row,165&quot;);
+}" coords="554,577,669,646">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
@@ -331,13 +331,13 @@ Unresolved types are missing from the diagram.</p>
 <img src="../_static/ned/rodas.node.can.CanNode-usage.png" width="1886" height="190" usemap="#rodas.node.can.CanNode-usage"/>
 <map id="rodas.node.can.CanNode-usage" name="rodas.node.can.CanNode-usage">
 <area shape="rect" id="node1" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="962,81,1043,109"/>
-<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="568,157,674,185"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="698,157,808,185"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="832,157,904,185"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="928,157,1077,185"/>
-<area shape="rect" id="node6" href="rodas.linklayer.can.contract.ICanInterface.html" target="_parent" title="Module Interface ICanInterface" alt="" coords="1102,157,1210,185"/>
-<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" target="_parent" title="Module Interface IProtocolLayer [from inet] ↗" alt="" coords="1235,157,1349,185"/>
-<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="1372,157,1486,185"/>
+<area shape="rect" id="node2" href="rodas.linklayer.can.contract.ICanInterface.html" target="_parent" title="Module Interface ICanInterface" alt="" coords="583,157,691,185"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="715,157,828,185"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="853,157,925,185"/>
+<area shape="rect" id="node5" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="949,157,1056,185"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.protocolelement.contract.IProtocolLayer.html" target="_parent" title="Module Interface IProtocolLayer [from inet] ↗" alt="" coords="1080,157,1194,185"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="1218,157,1368,185"/>
+<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="1391,157,1502,185"/>
 <area shape="rect" id="node9" href="rodas.showcases.can.arbitration.CanArbitrationShowcase.html" target="_parent" title="Network CanArbitrationShowcase" alt="" coords="6,6,186,33"/>
 <area shape="rect" id="node10" href="rodas.showcases.can.bitstuffing.CanBitStuffingShowcase.html" target="_parent" title="Network CanBitStuffingShowcase" alt="" coords="210,6,389,33"/>
 <area shape="rect" id="node11" href="rodas.examples.can.CanBusExample.html" target="_parent" title="Network CanBusExample" alt="" coords="413,6,541,33"/>
@@ -559,7 +559,7 @@ aspects of network nodes.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=-,-,#f4f7fa,#b8c5d0,1;i=device/card</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/can_node</td>
       <td></td>
    </tr>
 </table>
@@ -935,7 +935,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         </span><span style="color: #1a1a1a; ">pcapRecorder</span><span style="color: #1a1a1a; font-style: italic; ">[*].</span><span style="color: #1a1a1a; ">dumpProtocols</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;can&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; ">pcapRecorder</span><span style="color: #1a1a1a; font-style: italic; ">[*].</span><span style="color: #1a1a1a; ">helpers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;inet::can::CanSocketCanPcapRecorderHelper&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         *.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">));
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1;i=device/card&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/can_node&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numCanInterfaces</span><span style="color: #1a1a1a; font-style: italic; ">] </span><span style="color: #1a1a1a; font-weight: bold; ">@allowUnconnected</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// bidirectional physical CAN bus gates wired to each can[] interface
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
@@ -946,19 +946,19 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=135,720;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">app</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numApps</span><span style="color: #1a1a1a; font-style: italic; ">]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanApp&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IApp</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=290,230,column,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=270,140,row,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">at</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=405,330;b=6,300&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=645,205;b=120,12&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">isotp</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IProtocolLayer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=520,230&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=385,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">li</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=635,330;b=6,300&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=645,425;b=120,12&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #8b0000; font-weight: bold; ">sizeof</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">cang</span><span style="color: #1a1a1a; font-style: italic; ">)]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanInterface&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=750,230,column,100&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=610,560,row,165&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #8b0000; font-weight: bold; ">for</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">i</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">..</span><span style="color: #1a1a1a; ">numApps</span><span style="color: #1a1a1a; font-style: italic; ">-</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; "> {

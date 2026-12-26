@@ -3,8 +3,9 @@
 Automotive and Vehicular Communications
 =======================================
 
-.. figure:: figures/openings/warning-to-wheel.svg
-   :alt: A brake warning crosses the radio link between cars. Inside the following car a controller sends a command to the wheel brake.
+.. figure:: figures/landscapes/automotive-overview.webp
+   :alt: A braking car sends a wireless warning to the car behind it. A cutaway
+         shows the link from a controller to a wheel.
    :align: center
    :width: 100%
 

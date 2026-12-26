@@ -124,7 +124,7 @@ Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 Source:
 sumoManager: SumoScenarioManager {
     @display(&quot;p=440,245;is=s&quot;);
-}" coords="243,189,343,238">
+}" coords="243,187,343,240">
 <area shape="rect" href="rodas.examples.automotive.connected.BrakeVehicle.html" title="front : BrakeVehicle
 
 Source:
@@ -214,7 +214,7 @@ Arbitrates simultaneous transmissions and delivers frames to the CAN transceiver
 Source:
 bus: CanBus if !detailed {
     @display(&quot;p=205,340;is=s&quot;);
-}" coords="125,253,153,302">
+}" coords="123,251,155,304">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="source : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -229,7 +229,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 source: CanNode if !detailed {
     @display(&quot;p=75,340;is=s&quot;);
-}" coords="27,254,73,301">
+}" coords="27,251,73,304">
 <area shape="rect" href="rodas.node.can.CanNode.html" title="background : CanNode
 
 Models an electronic control unit (ECU) with one or more CAN interfaces.
@@ -244,7 +244,7 @@ Models an electronic control unit (ECU) with one or more CAN interfaces.
 Source:
 background: CanNode if !detailed && hasBackgroundTraffic {
     @display(&quot;p=75,440;is=s&quot;);
-}" coords="9,320,92,367">
+}" coords="9,317,92,370">
 <area shape="rect" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" title="receiver : BrakeCanReceiver
 
 Source:
@@ -270,7 +270,7 @@ Forward CAN ID 0x100 or a decapsulated eight-byte Ethernet command to each outgo
 Source:
 inputStage: VehicleCommandAdapter if !detailed {
     @display(&quot;p=460,340;is=s&quot;);
-}" coords="269,253,343,302">
+}" coords="269,251,343,304">
 <area shape="rect" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" title="ecu : AutomotiveEcu
 
 One fixed-priority processor in an electronic control unit (ECU).
@@ -285,7 +285,7 @@ One fixed-priority processor in an electronic control unit (ECU).
 Source:
 ecu: AutomotiveEcu if !detailed {
     @display(&quot;p=280,430;is=s&quot;);
-}" coords="175,312,203,361">
+}" coords="173,310,205,363">
 <area shape="rect" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" title="sink : BrakeCommandSink
 
 Apply the same numbered brake snapshots as ~BrakeActuator after a transport adapter has removed the...
@@ -304,7 +304,7 @@ sink: BrakeCommandSink if !detailed {
     transport = parent.zonal ? &quot;Ethernet&quot; : &quot;CAN&quot;;
     mobilityModule = &quot;^.rear.mobility&quot;;
     @display(&quot;p=210,430;is=s&quot;);
-}" coords="126,312,156,361">
+}" coords="126,310,158,363">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="uplink : ZoneLink
 
 Source:
@@ -332,7 +332,7 @@ Source:
 outputStage: VehicleCommandAdapter if zonal {
     canInput = false;
     @display(&quot;p=510,525;is=s&quot;);
-}" coords="298,376,382,425">
+}" coords="298,374,382,427">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="downlink[numPaths] : ZoneLink
 
 Source:
@@ -388,7 +388,7 @@ Source:
 telemetry[2]: LinTelemetry if bodyTraffic && zonal {
     sourceModule = &quot;^.body.cluster[&quot; + string(index) + &quot;].master&quot;;
     @display(&quot;p=95,640,column,75;is=s&quot;);
-}" coords="23,452,106,501">
+}" coords="23,450,106,503">
 <area shape="rect" href="rodas.examples.automotive.platform.ZoneLink.html" title="bodyLink[2] : ZoneLink
 
 Source:
@@ -421,20 +421,20 @@ bodyInputs: PacketMultiplexer if bodyTraffic && zonal {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.platform.VehiclePlatform-usage.png" width="1542" height="114" usemap="#rodas.examples.automotive.platform.VehiclePlatform-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.VehiclePlatform-usage.png" width="1541" height="114" usemap="#rodas.examples.automotive.platform.VehiclePlatform-usage"/>
 <map id="rodas.examples.automotive.platform.VehiclePlatform-usage" name="rodas.examples.automotive.platform.VehiclePlatform-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="721,6,845,33"/>
-<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,81,112,109"/>
-<area shape="rect" id="node3" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html" target="_parent" title="Simple Module VehicleCommandAdapter" alt="" coords="136,81,323,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.common.PacketMultiplexer.html" target="_parent" title="Simple Module PacketMultiplexer [from inet] ↗" alt="" coords="347,81,483,109"/>
-<area shape="rect" id="node5" href="rodas.applications.automotive.vehicle.LinTelemetry.html" target="_parent" title="Simple Module LinTelemetry" alt="" coords="507,81,613,109"/>
-<area shape="rect" id="node6" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="637,81,718,109"/>
-<area shape="rect" id="node7" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="743,81,823,109"/>
-<area shape="rect" id="node8" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" target="_parent" title="Simple Module AutomotiveEcu" alt="" coords="847,81,967,109"/>
-<area shape="rect" id="node9" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="991,81,1132,109"/>
-<area shape="rect" id="node10" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" target="_parent" title="Simple Module BrakeCommandSink" alt="" coords="1155,81,1309,109"/>
-<area shape="rect" id="node11" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="1333,81,1405,109"/>
-<area shape="rect" id="node12" href="rodas.examples.automotive.platform.BodyClusters.html" target="_parent" title="Compound Module BodyClusters" alt="" coords="1429,81,1536,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="634,6,759,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.common.PacketMultiplexer.html" target="_parent" title="Simple Module PacketMultiplexer [from inet] ↗" alt="" coords="6,81,142,109"/>
+<area shape="rect" id="node3" href="rodas.examples.automotive.platform.BodyClusters.html" target="_parent" title="Compound Module BodyClusters" alt="" coords="165,81,273,109"/>
+<area shape="rect" id="node4" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="296,81,368,109"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="393,81,474,109"/>
+<area shape="rect" id="node6" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" target="_parent" title="Simple Module AutomotiveEcu" alt="" coords="499,81,619,109"/>
+<area shape="rect" id="node7" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="643,81,750,109"/>
+<area shape="rect" id="node8" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="774,81,854,109"/>
+<area shape="rect" id="node9" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="878,81,1019,109"/>
+<area shape="rect" id="node10" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html" target="_parent" title="Simple Module VehicleCommandAdapter" alt="" coords="1043,81,1230,109"/>
+<area shape="rect" id="node11" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" target="_parent" title="Simple Module BrakeCommandSink" alt="" coords="1253,81,1406,109"/>
+<area shape="rect" id="node12" href="rodas.applications.automotive.vehicle.LinTelemetry.html" target="_parent" title="Simple Module LinTelemetry" alt="" coords="1430,81,1536,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.

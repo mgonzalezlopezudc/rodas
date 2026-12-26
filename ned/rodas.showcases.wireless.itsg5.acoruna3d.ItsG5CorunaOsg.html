@@ -126,7 +126,7 @@ Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 Source:
 sumoManager: SumoScenarioManager {
     @display(&quot;p=303,690;is=vs&quot;);
-}" coords="133,444,233,485">
+}" coords="133,443,233,486">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
 Adds and removes network hosts as road users enter and leave SUMO.
@@ -143,7 +143,7 @@ Source:
 nodeManager: SumoNodeManager {
     hostType = &quot;rodas.showcases.wireless.itsg5.acoruna.CorunaCar&quot;;
     @display(&quot;p=414,690;is=vs&quot;);
-}" coords="201,444,297,485">
+}" coords="201,443,297,486">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.environment.common.PhysicalEnvironment.html" title="physicalEnvironment : PhysicalEnvironment
 [from inet] ↗
 
@@ -192,7 +192,7 @@ Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
 Source:
 roads: SumoRoadNetworkCanvasVisualizer {
     @display(&quot;p=730,690;is=vs&quot;);
-}" coords="419,444,458,485">
+}" coords="419,443,458,486">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.environment.PhysicalEnvironmentCanvasVisualizer.html" title="buildings : PhysicalEnvironmentCanvasVisualizer
 [from inet] ↗
 
@@ -232,7 +232,7 @@ camLinks[2]: PacketExchangeCanvasVisualizer {
     lineColor = index == 0 ? &quot;#00766e&quot; : &quot;#b84416&quot;;
     bend = index == 0 ? 0.13 : -0.13;
     panelIndex = index;
-    @..." coords="499,444,582,485">
+    @..." coords="499,443,582,486">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="stop186 : ItsStation
 
 Models an ITS-G5 station on one radio channel.
@@ -287,7 +287,7 @@ Source:
 streets3d: SumoRoadNetworkOsgVisualizer {
     roadNetwork = parent.roads.roadNetwork;
     @display(&quot;p=120,778;is=vs&quot;);
-}" coords="42,497,105,538">
+}" coords="42,496,105,539">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" title="car3d : NetworkNodeOsgVisualizer
 [from inet] ↗
 
@@ -325,17 +325,17 @@ deliveries3d[2]: PacketExchangeOsgVisualizer {
     startSignal = parent.camLinks[index].startSignal;
     endSignal = parent.camLinks[index].endSignal;
     receiverFilter = parent.camLinks[index].receiverFilter;
-    fadeOutTime = default(parent.camLinks[index]..." coords="304,497,404,538">
+    fadeOutTime = default(parent.camLinks[index]..." coords="304,496,404,539">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg-usage.png" width="709" height="114" usemap="#rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg-usage.png" width="710" height="114" usemap="#rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg-usage"/>
 <map id="rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg-usage" name="rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg.html" target="_parent" title="Network ItsG5CorunaOsg" alt="" coords="299,6,426,33"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.acoruna3d.ItsG5CorunaOsg.html" target="_parent" title="Network ItsG5CorunaOsg" alt="" coords="282,6,408,33"/>
 <area shape="rect" id="node2" href="rodas.visualizer.osg.common.PacketExchangeOsgVisualizer.html" target="_parent" title="Simple Module PacketExchangeOsgVisualizer" alt="" coords="6,81,221,109"/>
-<area shape="rect" id="node3" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="245,81,480,109"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="504,81,704,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.osg.scene.NetworkNodeOsgVisualizer.html" target="_parent" title="Simple Module NetworkNodeOsgVisualizer [from inet] ↗" alt="" coords="246,81,445,109"/>
+<area shape="rect" id="node4" href="rodas.visualizer.osg.sumo.SumoRoadNetworkOsgVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkOsgVisualizer" alt="" coords="469,81,704,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.

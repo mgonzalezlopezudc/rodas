@@ -84,7 +84,7 @@ Reads the XML schedule shared by a group of FlexRay nodes.
 Source:
 configuration: FlexRayClusterConfiguration {
     @display(&quot;p=100,55&quot;);
-}" coords="54,73,147,138">
+}" coords="54,71,147,140">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" title="scenarioManager : ScenarioManager
 [from inet] ↗
 
@@ -116,7 +116,7 @@ Records the events needed to follow a FlexRay update from its application buffer
 Source:
 recorder: FlexRayEventRecorder {
     @display(&quot;p=620,55&quot;);
-}" coords="589,73,648,138">
+}" coords="589,71,648,140">
 <area shape="rect" href="rodas.node.flexray.FlexRayNode.html" title="node[3] : FlexRayNode
 
 Models one electronic control unit (ECU) on a FlexRay network.
@@ -141,7 +141,7 @@ node[3]: FlexRayNode {
     hasStatus = true;
     initiallyAwake = true;
     @display(&quot;p=105,250,column,85&quot;);
-}" coords="79,268,132,333">
+}" coords="79,266,132,335">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starA : FlexRayActiveStar
 
 Connects the branches of one FlexRay channel.
@@ -160,7 +160,7 @@ starA: FlexRayActiveStar {
     initiallyAsleep = false;
     forwardingDelay = 100ns;
     @display(&quot;p=350,150&quot;);
-}" coords="329,168,373,233">
+}" coords="327,166,375,235">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" title="starB : FlexRayActiveStar
 
 Connects the branches of one FlexRay channel.
@@ -179,7 +179,7 @@ starB: FlexRayActiveStar {
     initiallyAsleep = false;
     forwardingDelay = 100ns;
     @display(&quot;p=350,390&quot;);
-}" coords="329,407,373,472">
+}" coords="327,405,375,474">
 <area shape="rect" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html" title="faultLinkA : FlexRayFaultLink
 
 Injects an outage or a single corrupted bit on a FlexRay path.
@@ -196,21 +196,21 @@ Source:
 faultLinkA: FlexRayFaultLink {
     initiallyEnabled = true;
     @display(&quot;p=600,245&quot;);
-}" coords="564,275,633,316">
+}" coords="564,261,633,330">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase-usage.png" width="1152" height="114" usemap="#rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase-usage"/>
+<img src="../_static/ned/rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase-usage.png" width="1153" height="114" usemap="#rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase-usage"/>
 <map id="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase-usage" name="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase-usage">
-<area shape="rect" id="node1" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html" target="_parent" title="Network FlexRayWorkloadShowcase" alt="" coords="542,6,742,33"/>
-<area shape="rect" id="node2" href="rodas.applications.flexray.measurement.FlexRayEventRecorder.html" target="_parent" title="Simple Module FlexRayEventRecorder" alt="" coords="6,81,175,109"/>
-<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="199,81,333,109"/>
-<area shape="rect" id="node4" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" target="_parent" title="Simple Module FlexRayClusterConfiguration" alt="" coords="357,81,565,109"/>
-<area shape="rect" id="node5" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="588,81,696,109"/>
-<area shape="rect" id="node6" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html" target="_parent" title="Simple Module FlexRayFaultLink" alt="" coords="720,81,852,109"/>
-<area shape="rect" id="node7" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="877,81,1018,109"/>
-<area shape="rect" id="node8" href="rodas.physicallayer.wired.flexray.FlexRayWire.html" target="_parent" title="Channel FlexRayWire" alt="" coords="1042,81,1146,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.flexray.workloads.FlexRayWorkloadShowcase.html" target="_parent" title="Network FlexRayWorkloadShowcase" alt="" coords="511,6,711,33"/>
+<area shape="rect" id="node2" href="rodas.physicallayer.wired.flexray.FlexRayActiveStar.html" target="_parent" title="Simple Module FlexRayActiveStar" alt="" coords="6,81,147,109"/>
+<area shape="rect" id="node3" href="rodas.physicallayer.wired.flexray.FlexRayFaultLink.html" target="_parent" title="Simple Module FlexRayFaultLink" alt="" coords="171,81,304,109"/>
+<area shape="rect" id="node4" href="rodas.linklayer.flexray.FlexRayClusterConfiguration.html" target="_parent" title="Simple Module FlexRayClusterConfiguration" alt="" coords="327,81,535,109"/>
+<area shape="rect" id="node5" href="rodas.physicallayer.wired.flexray.FlexRayWire.html" target="_parent" title="Channel FlexRayWire" alt="" coords="559,81,663,109"/>
+<area shape="rect" id="node6" href="rodas.node.flexray.FlexRayNode.html" target="_parent" title="Compound Module FlexRayNode" alt="" coords="687,81,796,109"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.scenario.ScenarioManager.html" target="_parent" title="Simple Module ScenarioManager [from inet] ↗" alt="" coords="820,81,954,109"/>
+<area shape="rect" id="node8" href="rodas.applications.flexray.measurement.FlexRayEventRecorder.html" target="_parent" title="Simple Module FlexRayEventRecorder" alt="" coords="978,81,1148,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">

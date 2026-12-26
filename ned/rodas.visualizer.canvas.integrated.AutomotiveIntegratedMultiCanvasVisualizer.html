@@ -701,7 +701,7 @@ Source:
 packetExchangeVisualizer[numPacketExchangeVisualizers]: &lt;default(&quot;PacketExchangeCanvasVisualizer&quot;)&gt; like IPacketExchangeVisualizer {
     parameters:
         @display(&quot;p=1330,700,row,260&quot;);
-}" coords="1131,719,1532,784">
+}" coords="1131,717,1532,786">
 <area shape="rect" href="rodas.visualizer.canvas.automotive.AutomotiveBusCanvasVisualizer.html" title="automotiveBusVisualizer[numAutomotiveBusVisualizers] : like IAutomotiveBusVisualizer
 
 AutomotiveBusCanvasVisualizer: Displays activity on a CAN, LIN or FlexRay bus in Qtenv.
@@ -722,7 +722,7 @@ Source:
 automotiveBusVisualizer[numAutomotiveBusVisualizers]: &lt;default(&quot;AutomotiveBusCanvasVisualizer&quot;)&gt; like IAutomotiveBusVisualizer {
     parameters:
         @display(&quot;p=1330,800,row,260&quot;);
-}" coords="1136,819,1526,884">
+}" coords="1136,817,1526,886">
 <area shape="rect" href="rodas.visualizer.canvas.automotive.AutomotiveEventChainCanvasVisualizer.html" title="automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers] : like IAutomotiveEventChainVisualizer
 
 AutomotiveEventChainCanvasVisualizer: Tracks the latest multi-event brake command on a domain-controller path.
@@ -743,7 +743,7 @@ Source:
 automotiveEventChainVisualizer[numAutomotiveEventChainVisualizers]: &lt;default(&quot;AutomotiveEventChainCanvasVisualizer&quot;)&gt; like IAutomotiveEventChainVisualizer {
     parameters:
         @display(&quot;p=1330,900,row,260&quot;);
-}" coords="1086,919,1576,984">
+}" coords="1086,917,1576,986">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
@@ -993,7 +993,7 @@ shared canvas projection, and GeoSkyView/GeoHorizon require a coordinate system 
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=,,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=,,#f4f7fa,#b8c5d0,1;i=rodas/vis_integrated</td>
       <td></td>
    </tr>
 </table>
@@ -1330,6 +1330,12 @@ shared canvas projection, and GeoSkyView/GeoHorizon require a coordinate system 
       <td></td>
    </tr>
    <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.mapVisualizer</td>
+      <td>string</td>
+      <td>"^.geoMapVisualizer[" + string(index) + "]"</td>
+      <td></td>
+   </tr>
+   <tr>
       <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationTargetModule</td>
       <td>string</td>
       <td></td>
@@ -1339,12 +1345,6 @@ shared canvas projection, and GeoSkyView/GeoHorizon require a coordinate system 
       <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationSubjectModule</td>
       <td>string</td>
       <td></td>
-      <td></td>
-   </tr>
-   <tr>
-      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.mapVisualizer</td>
-      <td>string</td>
-      <td>"^.geoMapVisualizer[" + string(index) + "]"</td>
       <td></td>
    </tr>
    <tr>
@@ -1399,7 +1399,7 @@ shared canvas projection, and GeoSkyView/GeoHorizon require a coordinate system 
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">numPacketExchangeVisualizers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">numAutomotiveBusVisualizers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">numAutomotiveEventChainVisualizers</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=,,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=,,#f4f7fa,#b8c5d0,1;i=rodas/vis_integrated&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">packetExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">numPacketExchangeVisualizers</span><span style="color: #1a1a1a; font-style: italic; ">]: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;PacketExchangeCanvasVisualizer&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:

@@ -76,7 +76,7 @@ IMobility [from inet] ↗: The module interface for mobility models.
 
 Source:
 mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility {
-    @display(&quot;p=610,65&quot;);
+    @display(&quot;p=100,505&quot;);
 }" alt="mobility : like IMobility
 
 StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
@@ -85,8 +85,8 @@ IMobility [from inet] ↗: The module interface for mobility models.
 
 Source:
 mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility {
-    @display(&quot;p=610,65&quot;);
-}" coords="433,68,489,133">
+    @display(&quot;p=100,505&quot;);
+}" coords="48,400,104,465">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -94,7 +94,7 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=610,395&quot;);
+    @display(&quot;p=760,405&quot;);
 }" alt="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -102,8 +102,8 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=610,395&quot;);
-}" coords="413,317,509,382">
+    @display(&quot;p=760,405&quot;);
+}" coords="527,324,623,389">
 <area shape="rect" href="rodas.networklayer.geonetworking.ItsPosition.html" title="position : ItsPosition
 
 Gives the router and message services a common position and time reference.
@@ -112,7 +112,7 @@ Source:
 position: ItsPosition {
     mobilityModule = &quot;^.mobility&quot;;
     coordinateSystemModule = parent.coordinateSystemModule;
-    @display(&quot;p=450,65&quot;);
+    @display(&quot;p=100,405&quot;);
 }" alt="position : ItsPosition
 
 Gives the router and message services a common position and time reference.
@@ -121,8 +121,8 @@ Source:
 position: ItsPosition {
     mobilityModule = &quot;^.mobility&quot;;
     coordinateSystemModule = parent.coordinateSystemModule;
-    @display(&quot;p=450,65&quot;);
-}" coords="312,69,368,132">
+    @display(&quot;p=100,405&quot;);
+}" coords="48,322,104,391">
 <area shape="rect" href="rodas.linklayer.ieee80211.ItsG5Interface.html" title="wlan : ItsG5Interface
 
 Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band (ETSI EN 303 797...
@@ -141,7 +141,7 @@ wlan: ItsG5Interface {
     interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
     radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
     llc.legacyEtherType = parent.legacyGeoNetworking && this.profile == 2 ? 0x8947 : -1;
-    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="437,192,485,257">
+    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="333,398,385,467">
 <area shape="rect" href="rodas.networklayer.geonetworking.GeoNetworking.html" title="router : GeoNetworking
 
 Routes unsigned packets by geographic position on a single ITS-G5 interface (ETSI TS 103 836-4-1).
@@ -164,7 +164,7 @@ router: GeoNetworking {
     mobile = !parent.roadsideUnit;
     stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="319,192,364,257">
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="232,322,280,391">
 <area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -173,7 +173,7 @@ Source:
 btp: Btp {
     localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
-    @display(&quot;p=315,230&quot;);
+    @display(&quot;p=430,300;is=l&quot;);
 }" alt="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -182,8 +182,8 @@ Source:
 btp: Btp {
     localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
-    @display(&quot;p=315,230&quot;);
-}" coords="218,192,262,257">
+    @display(&quot;p=430,300;is=l&quot;);
+}" coords="292,232,362,323">
 <area shape="rect" href="rodas.applications.its.CamService.html" title="cam : CamService
 
 Shares a station's position and motion in Cooperative Awareness Messages (CAMs) under ETSI TS 103...
@@ -195,8 +195,7 @@ cam: CamService {
     positionModule = &quot;^.position&quot;;
     radioModule = &quot;^.wlan.radio&quot;;
     congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
-    @display(&quot;p=75,175&quot;);
-}" alt="cam : CamService
+    @display(&quot;p=235,135&quot;..." alt="cam : CamService
 
 Shares a station's position and motion in Cooperative Awareness Messages (CAMs) under ETSI TS 103...
 
@@ -207,8 +206,7 @@ cam: CamService {
     positionModule = &quot;^.position&quot;;
     radioModule = &quot;^.wlan.radio&quot;;
     congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
-    @display(&quot;p=75,175&quot;);
-}" coords="37,151,81,216">
+    @display(&quot;p=235,135&quot;..." coords="156,118,204,187">
 <area shape="rect" href="rodas.applications.its.DenmService.html" title="denm : DenmService
 
 Distributes warnings using Decentralized Environmental Notification Messages (DENMs) under ETSI TS...
@@ -218,7 +216,7 @@ denm: DenmService {
     stationId = parent.stationId;
     roadsideUnit = parent.roadsideUnit;
     positionModule = &quot;^.position&quot;;
-    @display(&quot;p=75,285&quot;);
+    @display(&quot;p=625,135&quot;);
 }" alt="denm : DenmService
 
 Distributes warnings using Decentralized Environmental Notification Messages (DENMs) under ETSI TS...
@@ -228,8 +226,8 @@ denm: DenmService {
     stationId = parent.stationId;
     roadsideUnit = parent.roadsideUnit;
     positionModule = &quot;^.position&quot;;
-    @display(&quot;p=75,285&quot;);
-}" coords="37,234,81,299">
+    @display(&quot;p=625,135&quot;);
+}" coords="451,118,499,187">
 <area shape="rect" href="rodas.applications.its.MapemService.html" title="mapem : MapemService
 
 Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
@@ -237,7 +235,7 @@ Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
 Source:
 mapem: MapemService if mapemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,65&quot;);
+    @display(&quot;p=100,135&quot;);
 }" alt="mapem : MapemService
 
 Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
@@ -245,8 +243,8 @@ Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
 Source:
 mapem: MapemService if mapemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,65&quot;);
-}" coords="31,68,84,133">
+    @display(&quot;p=100,135&quot;);
+}" coords="50,118,103,187">
 <area shape="rect" href="rodas.applications.its.SpatemService.html" title="spatem : SpatemService
 
 Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended...
@@ -254,7 +252,7 @@ Reports the signal phase and timing at an intersection in a Signal Phase and Tim
 Source:
 spatem: SpatemService if spatemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,395&quot;);
+    @display(&quot;p=760,135&quot;);
 }" alt="spatem : SpatemService
 
 Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended...
@@ -262,8 +260,8 @@ Reports the signal phase and timing at an intersection in a Signal Phase and Tim
 Source:
 spatem: SpatemService if spatemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,395&quot;);
-}" coords="32,317,83,382">
+    @display(&quot;p=760,135&quot;);
+}" coords="550,118,601,187">
 <area shape="rect" href="rodas.applications.its.DenmEventSource.html" title="eventSource : DenmEventSource
 
 Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
@@ -271,7 +269,7 @@ Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
 Source:
 eventSource: DenmEventSource if roadsideUnit {
     denmModule = &quot;^.denm&quot;;
-    @display(&quot;p=315,65&quot;);
+    @display(&quot;p=625,45&quot;);
 }" alt="eventSource : DenmEventSource
 
 Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
@@ -279,8 +277,8 @@ Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
 Source:
 eventSource: DenmEventSource if roadsideUnit {
     denmModule = &quot;^.denm&quot;;
-    @display(&quot;p=315,65&quot;);
-}" coords="196,68,280,133">
+    @display(&quot;p=625,45&quot;);
+}" coords="431,50,515,119">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder : PcapRecorder
 [from inet] ↗
 
@@ -292,7 +290,7 @@ pcapRecorder: PcapRecorder if captureEnabled {
     receivingSignalNames = &quot;&quot;;
     dumpProtocols = &quot;ieee80211mac&quot;;
     verbose = false;
-    @display(&quot;p=450,395&quot;);
+    @display(&quot;p=760,505&quot;);
 }" alt="pcapRecorder : PcapRecorder
 [from inet] ↗
 
@@ -304,8 +302,8 @@ pcapRecorder: PcapRecorder if captureEnabled {
     receivingSignalNames = &quot;&quot;;
     dumpProtocols = &quot;ieee80211mac&quot;;
     verbose = false;
-    @display(&quot;p=450,395&quot;);
-}" coords="293,317,388,382">
+    @display(&quot;p=760,505&quot;);
+}" coords="528,400,623,465">
 <area shape="rect" href="rodas.applications.its.VamService.html" title="vam : VamService
 
 Periodic individual VRU Awareness Messages (ETSI TS 103 300-3 V2.4.1).
@@ -324,17 +322,17 @@ vam: VamService if vamEnabled {
     stationId = parent.stationId;
     stationType = parent.stationType;
     @display(&quot;p=75,585&quot;);
-}" coords="37,460,81,525">
+}" coords="35,458,83,527">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
 <img src="../_static/ned/rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage.png" width="240" height="190" usemap="#rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage"/>
 <map id="rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage" name="rodas.showcases.wireless.itsg5.salzburg.VamVehicle-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html" target="_parent" title="Compound Module VamVehicle" alt="" coords="69,81,166,109"/>
-<area shape="rect" id="node2" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="6,157,104,185"/>
-<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="128,157,235,185"/>
-<area shape="rect" id="node4" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="79,6,156,33"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html" target="_parent" title="Compound Module VamVehicle" alt="" coords="73,81,170,109"/>
+<area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,157,112,185"/>
+<area shape="rect" id="node3" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="136,157,235,185"/>
+<area shape="rect" id="node4" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="83,6,160,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.

@@ -81,7 +81,7 @@ also change how often the station generates position reports, enable
 lane connections and <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a> for traffic signals. To record frames,
 enable <tt>captureEnabled</tt>.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>, <a title="rodas.networklayer.geonetworking.GeoNetworking" href="rodas.networklayer.geonetworking.GeoNetworking.html">GeoNetworking</a>, <a title="rodas.networklayer.geonetworking.ItsPosition" href="rodas.networklayer.geonetworking.ItsPosition.html">ItsPosition</a>, <a title="rodas.transportlayer.btp.Btp" href="rodas.transportlayer.btp.Btp.html">Btp</a>, <a title="rodas.applications.its.CamService" href="rodas.applications.its.CamService.html">CamService</a>, <a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">DenmService</a>, <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a>, <a title="rodas.applications.its.SpatemService" href="rodas.applications.its.SpatemService.html">SpatemService</a></p>
-<img src="../_static/ned/rodas.node.its.ItsStation-type.png" width="722" height="524" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.node.its.ItsStation-type.png" width="882" height="611" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.static.StationaryMobility.html" title="mobility : like IMobility
 
 StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
@@ -90,7 +90,7 @@ IMobility [from inet] ↗: The module interface for mobility models.
 
 Source:
 mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility {
-    @display(&quot;p=610,65&quot;);
+    @display(&quot;p=100,505&quot;);
 }" alt="mobility : like IMobility
 
 StationaryMobility [from inet] ↗: Mobility module for stationary nodes.
@@ -99,8 +99,8 @@ IMobility [from inet] ↗: The module interface for mobility models.
 
 Source:
 mobility: &lt;default(&quot;StationaryMobility&quot;)&gt; like IMobility {
-    @display(&quot;p=610,65&quot;);
-}" coords="583,84,639,149">
+    @display(&quot;p=100,505&quot;);
+}" coords="73,524,129,589">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -108,7 +108,7 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=610,395&quot;);
+    @display(&quot;p=760,405&quot;);
 }" alt="interfaceTable : InterfaceTable
 [from inet] ↗
 
@@ -116,8 +116,8 @@ Keeps the table of network interfaces.
 
 Source:
 interfaceTable: InterfaceTable {
-    @display(&quot;p=610,395&quot;);
-}" coords="563,414,659,479">
+    @display(&quot;p=760,405&quot;);
+}" coords="713,424,809,489">
 <area shape="rect" href="rodas.networklayer.geonetworking.ItsPosition.html" title="position : ItsPosition
 
 Gives the router and message services a common position and time reference.
@@ -126,7 +126,7 @@ Source:
 position: ItsPosition {
     mobilityModule = &quot;^.mobility&quot;;
     coordinateSystemModule = parent.coordinateSystemModule;
-    @display(&quot;p=450,65&quot;);
+    @display(&quot;p=100,405&quot;);
 }" alt="position : ItsPosition
 
 Gives the router and message services a common position and time reference.
@@ -135,8 +135,8 @@ Source:
 position: ItsPosition {
     mobilityModule = &quot;^.mobility&quot;;
     coordinateSystemModule = parent.coordinateSystemModule;
-    @display(&quot;p=450,65&quot;);
-}" coords="423,85,479,148">
+    @display(&quot;p=100,405&quot;);
+}" coords="73,422,129,491">
 <area shape="rect" href="rodas.linklayer.ieee80211.ItsG5Interface.html" title="wlan : ItsG5Interface
 
 Connects an ITS station to a fixed 10 MHz radio channel in the 5.9 GHz band (ETSI EN 303 797...
@@ -155,7 +155,7 @@ wlan: ItsG5Interface {
     interfaceTableModule = absPath(&quot;^.interfaceTable&quot;);
     radio.antenna.mobilityModule = &quot;^.^.^.mobility&quot;;
     llc.legacyEtherType = parent.legacyGeoNetworking && this.profile == 2 ? 0x8947 : -1;
-    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="587,249,635,314">
+    dcc.globalBusyRatioModule = parent.globalCongestionEnabled ? &quot;^.^.router..." coords="450,522,502,591">
 <area shape="rect" href="rodas.networklayer.geonetworking.GeoNetworking.html" title="router : GeoNetworking
 
 Routes unsigned packets by geographic position on a single ITS-G5 interface (ETSI TS 103 836-4-1).
@@ -178,7 +178,7 @@ router: GeoNetworking {
     mobile = !parent.roadsideUnit;
     stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="430,249,475,314">
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="314,422,362,491">
 <area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -187,7 +187,7 @@ Source:
 btp: Btp {
     localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
-    @display(&quot;p=315,230&quot;);
+    @display(&quot;p=430,300;is=l&quot;);
 }" alt="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -196,8 +196,8 @@ Source:
 btp: Btp {
     localPorts = default(parent.mapemEnabled ? (parent.spatemEnabled ? [2001, 2002, 2003, 2004] : [2001, 2002, 2003]) :
                 (parent.spatemEnabled ? [2001, 2002, 2004] : [2001, 2002]));
-    @display(&quot;p=315,230&quot;);
-}" coords="296,249,340,314">
+    @display(&quot;p=430,300;is=l&quot;);
+}" coords="398,306,468,397">
 <area shape="rect" href="rodas.applications.its.CamService.html" title="cam : CamService
 
 Shares a station's position and motion in Cooperative Awareness Messages (CAMs) under ETSI TS 103...
@@ -209,8 +209,7 @@ cam: CamService {
     positionModule = &quot;^.position&quot;;
     radioModule = &quot;^.wlan.radio&quot;;
     congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
-    @display(&quot;p=75,175&quot;);
-}" alt="cam : CamService
+    @display(&quot;p=235,135&quot;..." alt="cam : CamService
 
 Shares a station's position and motion in Cooperative Awareness Messages (CAMs) under ETSI TS 103...
 
@@ -221,8 +220,7 @@ cam: CamService {
     positionModule = &quot;^.position&quot;;
     radioModule = &quot;^.wlan.radio&quot;;
     congestionSourceModule = parent.camCongestionFeedbackEnabled && parent.wlan.dccEnabled ? &quot;^.wlan.dcc&quot; : &quot;&quot;;
-    @display(&quot;p=75,175&quot;);
-}" coords="56,194,100,259">
+    @display(&quot;p=235,135&quot;..." coords="214,152,262,221">
 <area shape="rect" href="rodas.applications.its.DenmService.html" title="denm : DenmService
 
 Distributes warnings using Decentralized Environmental Notification Messages (DENMs) under ETSI TS...
@@ -232,7 +230,7 @@ denm: DenmService {
     stationId = parent.stationId;
     roadsideUnit = parent.roadsideUnit;
     positionModule = &quot;^.position&quot;;
-    @display(&quot;p=75,285&quot;);
+    @display(&quot;p=625,135&quot;);
 }" alt="denm : DenmService
 
 Distributes warnings using Decentralized Environmental Notification Messages (DENMs) under ETSI TS...
@@ -242,8 +240,8 @@ denm: DenmService {
     stationId = parent.stationId;
     roadsideUnit = parent.roadsideUnit;
     positionModule = &quot;^.position&quot;;
-    @display(&quot;p=75,285&quot;);
-}" coords="56,304,100,369">
+    @display(&quot;p=625,135&quot;);
+}" coords="604,152,652,221">
 <area shape="rect" href="rodas.applications.its.MapemService.html" title="mapem : MapemService
 
 Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
@@ -251,7 +249,7 @@ Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
 Source:
 mapem: MapemService if mapemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,65&quot;);
+    @display(&quot;p=100,135&quot;);
 }" alt="mapem : MapemService
 
 Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
@@ -259,8 +257,8 @@ Publishes the layout of an intersection in a Map Data Extended Message (MAPEM).
 Source:
 mapem: MapemService if mapemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,65&quot;);
-}" coords="50,84,103,149">
+    @display(&quot;p=100,135&quot;);
+}" coords="75,152,128,221">
 <area shape="rect" href="rodas.applications.its.SpatemService.html" title="spatem : SpatemService
 
 Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended...
@@ -268,7 +266,7 @@ Reports the signal phase and timing at an intersection in a Signal Phase and Tim
 Source:
 spatem: SpatemService if spatemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,395&quot;);
+    @display(&quot;p=760,135&quot;);
 }" alt="spatem : SpatemService
 
 Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended...
@@ -276,8 +274,8 @@ Reports the signal phase and timing at an intersection in a Signal Phase and Tim
 Source:
 spatem: SpatemService if spatemEnabled {
     stationId = parent.stationId;
-    @display(&quot;p=75,395&quot;);
-}" coords="51,414,102,479">
+    @display(&quot;p=760,135&quot;);
+}" coords="736,152,787,221">
 <area shape="rect" href="rodas.applications.its.DenmEventSource.html" title="eventSource : DenmEventSource
 
 Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
@@ -285,7 +283,7 @@ Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
 Source:
 eventSource: DenmEventSource if roadsideUnit {
     denmModule = &quot;^.denm&quot;;
-    @display(&quot;p=315,65&quot;);
+    @display(&quot;p=625,45&quot;);
 }" alt="eventSource : DenmEventSource
 
 Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
@@ -293,8 +291,8 @@ Scheduled traffic-event generator that triggers a stationary-vehicle DENM.
 Source:
 eventSource: DenmEventSource if roadsideUnit {
     denmModule = &quot;^.denm&quot;;
-    @display(&quot;p=315,65&quot;);
-}" coords="274,84,358,149">
+    @display(&quot;p=625,45&quot;);
+}" coords="584,62,668,131">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder : PcapRecorder
 [from inet] ↗
 
@@ -306,7 +304,7 @@ pcapRecorder: PcapRecorder if captureEnabled {
     receivingSignalNames = &quot;&quot;;
     dumpProtocols = &quot;ieee80211mac&quot;;
     verbose = false;
-    @display(&quot;p=450,395&quot;);
+    @display(&quot;p=760,505&quot;);
 }" alt="pcapRecorder : PcapRecorder
 [from inet] ↗
 
@@ -318,34 +316,34 @@ pcapRecorder: PcapRecorder if captureEnabled {
     receivingSignalNames = &quot;&quot;;
     dumpProtocols = &quot;ieee80211mac&quot;;
     verbose = false;
-    @display(&quot;p=450,395&quot;);
-}" coords="404,414,499,479">
+    @display(&quot;p=760,505&quot;);
+}" coords="714,524,809,589">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.node.its.ItsStation-usage.png" width="1691" height="190" usemap="#rodas.node.its.ItsStation-usage"/>
+<img src="../_static/ned/rodas.node.its.ItsStation-usage.png" width="1693" height="190" usemap="#rodas.node.its.ItsStation-usage"/>
 <map id="rodas.node.its.ItsStation-usage" name="rodas.node.its.ItsStation-usage">
-<area shape="rect" id="node1" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="818,81,901,109"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="6,157,116,185"/>
-<area shape="rect" id="node3" href="rodas.applications.its.CamService.html" target="_parent" title="Simple Module CamService" alt="" coords="140,157,240,185"/>
-<area shape="rect" id="node4" href="rodas.applications.its.DenmEventSource.html" target="_parent" title="Simple Module DenmEventSource" alt="" coords="263,157,405,185"/>
-<area shape="rect" id="node5" href="rodas.applications.its.SpatemService.html" target="_parent" title="Simple Module SpatemService" alt="" coords="429,157,548,185"/>
-<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="572,157,685,185"/>
-<area shape="rect" id="node7" href="rodas.networklayer.geonetworking.ItsPosition.html" target="_parent" title="Simple Module ItsPosition" alt="" coords="709,157,799,185"/>
-<area shape="rect" id="node8" href="rodas.transportlayer.btp.Btp.html" target="_parent" title="Simple Module Btp" alt="" coords="823,157,895,185"/>
-<area shape="rect" id="node9" href="rodas.applications.its.DenmService.html" target="_parent" title="Simple Module DenmService" alt="" coords="920,157,1028,185"/>
-<area shape="rect" id="node10" href="rodas.applications.its.MapemService.html" target="_parent" title="Simple Module MapemService" alt="" coords="1052,157,1171,185"/>
-<area shape="rect" id="node11" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="1194,157,1301,185"/>
-<area shape="rect" id="node12" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" target="_parent" title="Module Interface IMobility [from inet] ↗" alt="" coords="1324,157,1403,185"/>
-<area shape="rect" id="node13" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="1427,157,1540,185"/>
-<area shape="rect" id="node14" href="rodas.networklayer.geonetworking.GeoNetworking.html" target="_parent" title="Simple Module GeoNetworking" alt="" coords="1564,157,1686,185"/>
-<area shape="rect" id="node15" href="rodas.showcases.wireless.itsg5.acoruna.ItsG5Coruna.html" target="_parent" title="Network ItsG5Coruna" alt="" coords="497,6,598,33"/>
-<area shape="rect" id="node16" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="622,6,734,33"/>
-<area shape="rect" id="node17" href="rodas.showcases.wireless.itsg5.ItsG5Road.html" target="_parent" title="Network ItsG5Road" alt="" coords="758,6,846,33"/>
-<area shape="rect" id="node18" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="871,6,963,33"/>
-<area shape="rect" id="node19" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="987,6,1065,33"/>
-<area shape="rect" id="node20" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="1088,6,1220,33"/>
+<area shape="rect" id="node1" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="872,81,955,109"/>
+<area shape="rect" id="node2" href="rodas.networklayer.geonetworking.GeoNetworking.html" target="_parent" title="Simple Module GeoNetworking" alt="" coords="6,157,128,185"/>
+<area shape="rect" id="node3" href="rodas.applications.its.DenmService.html" target="_parent" title="Simple Module DenmService" alt="" coords="153,157,261,185"/>
+<area shape="rect" id="node4" href="rodas.applications.its.SpatemService.html" target="_parent" title="Simple Module SpatemService" alt="" coords="284,157,404,185"/>
+<area shape="rect" id="node5" href="rodas.applications.its.MapemService.html" target="_parent" title="Simple Module MapemService" alt="" coords="428,157,546,185"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="570,157,681,185"/>
+<area shape="rect" id="node7" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="705,157,818,185"/>
+<area shape="rect" id="node8" href="rodas.applications.its.DenmEventSource.html" target="_parent" title="Simple Module DenmEventSource" alt="" coords="843,157,984,185"/>
+<area shape="rect" id="node9" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="1009,157,1122,185"/>
+<area shape="rect" id="node10" href="rodas.networklayer.geonetworking.ItsPosition.html" target="_parent" title="Simple Module ItsPosition" alt="" coords="1146,157,1235,185"/>
+<area shape="rect" id="node11" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="1259,157,1365,185"/>
+<area shape="rect" id="node12" href="rodas.transportlayer.btp.Btp.html" target="_parent" title="Simple Module Btp" alt="" coords="1389,157,1461,185"/>
+<area shape="rect" id="node13" href="rodas.applications.its.CamService.html" target="_parent" title="Simple Module CamService" alt="" coords="1485,157,1584,185"/>
+<area shape="rect" id="node14" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" target="_parent" title="Module Interface IMobility [from inet] ↗" alt="" coords="1609,157,1687,185"/>
+<area shape="rect" id="node15" href="rodas.showcases.wireless.itsg5.acoruna.ItsG5Coruna.html" target="_parent" title="Network ItsG5Coruna" alt="" coords="551,6,652,33"/>
+<area shape="rect" id="node16" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="676,6,788,33"/>
+<area shape="rect" id="node17" href="rodas.showcases.wireless.itsg5.ItsG5Road.html" target="_parent" title="Network ItsG5Road" alt="" coords="812,6,900,33"/>
+<area shape="rect" id="node18" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="925,6,1017,33"/>
+<area shape="rect" id="node19" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="1041,6,1119,33"/>
+<area shape="rect" id="node20" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="1142,6,1274,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -552,7 +550,7 @@ and optional MAPEM/SPATEM ramp-meter signal observation.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=720,480,#f4f7fa,#b8c5d0,1;i=device/car</td>
+      <td>bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/its_station</td>
       <td></td>
    </tr>
 </table>
@@ -1203,25 +1201,25 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">osgModel</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Optional 3D OSG model file path for visualization.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">osgModelColor</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Optional color tint applied to the 3D OSG model.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@networkNode</span><span style="color: #1a1a1a; font-style: italic; ">;
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=720,480,#f4f7fa,#b8c5d0,1;i=device/car&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=-,-,#f4f7fa,#b8c5d0,1;i=rodas/its_station&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">mobility</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;StationaryMobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IMobility</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=610,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,505&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=610,395&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=760,405&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">position</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsPosition</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">mobilityModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.mobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">coordinateSystemModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">coordinateSystemModule</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,405&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">wlan</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">ItsG5Interface</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">radio</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">antenna</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mobilityModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.^.^.mobility&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">llc</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">legacyEtherType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">legacyGeoNetworking</span><span style="color: #1a1a1a; font-style: italic; "> &amp;&amp; </span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">profile</span><span style="color: #1a1a1a; font-style: italic; "> == </span><span style="color: #006400; ">2</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">0</span><span style="color: #1a1a1a; ">x8947</span><span style="color: #1a1a1a; font-style: italic; "> : -</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">dcc</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalBusyRatioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.^.router&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=610,230&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=475,505&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">router</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">GeoNetworking</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">positionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.position&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -1232,12 +1230,12 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.wlan.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">localBusyRatioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ?
                 (</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">wlan</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">profile</span><span style="color: #1a1a1a; font-style: italic; "> == </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.wlan.localBusyRatio&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;^.wlan.radioEnvironmentMeasurement&quot;</span><span style="color: #1a1a1a; font-style: italic; ">) : </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,230&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=335,405&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">Btp</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">localPorts</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mapemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? (</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">spatemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2003</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2004</span><span style="color: #1a1a1a; font-style: italic; ">] : [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2003</span><span style="color: #1a1a1a; font-style: italic; ">]) :
                 (</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">spatemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2004</span><span style="color: #1a1a1a; font-style: italic; ">] : [</span><span style="color: #006400; ">2001</span><span style="color: #1a1a1a; font-style: italic; ">, </span><span style="color: #006400; ">2002</span><span style="color: #1a1a1a; font-style: italic; ">]));
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,230&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=430,300;is=l&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">cam</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CamService</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
@@ -1245,32 +1243,32 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; ">positionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.position&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.wlan.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">congestionSourceModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">camCongestionFeedbackEnabled</span><span style="color: #1a1a1a; font-style: italic; "> &amp;&amp; </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">wlan</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">dccEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.wlan.dcc&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,175&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=235,135&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">denm</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">DenmService</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">positionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.position&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,285&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=625,135&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">mapem</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MapemService</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mapemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,135&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">spatem</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">SpatemService</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">spatemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=75,395&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=760,135&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">eventSource</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">DenmEventSource</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">denmModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.denm&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=625,45&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">pcapRecorder</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PcapRecorder</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">captureEnabled</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">moduleNamePatterns</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;wlan&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">receivingSignalNames</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">dumpProtocols</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;ieee80211mac&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">verbose</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,395&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=760,505&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">cam</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">btp</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">++;

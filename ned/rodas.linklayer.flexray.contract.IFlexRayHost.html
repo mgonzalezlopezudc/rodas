@@ -144,6 +144,19 @@ in a configured FlexRay static slot, retaining repeated samples.</p>
 </td>
    </tr>
 </table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=rodas/flexray_app</td>
+      <td></td>
+   </tr>
+</table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
 <span style="color: #a9a9a9; font-style: italic; ">//
@@ -158,6 +171,8 @@ in a configured FlexRay static slot, retaining repeated samples.</p>
 //
 </span><span style="color: #8b0000; font-weight: bold; ">moduleinterface</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IFlexRayHost</span><span style="color: #1a1a1a; font-style: italic; ">
 {
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=rodas/flexray_app&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexrayIn</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Receives FlexRay frame indications (~FlexRayInd) and controller status indications (~FlexRayStatusInd).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">flexrayOut</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// Sends FlexRay buffer writes (~FlexRayReq) and controller commands (~FlexRayCommandReq).

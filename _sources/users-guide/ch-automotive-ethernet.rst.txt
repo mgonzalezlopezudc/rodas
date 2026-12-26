@@ -3,8 +3,9 @@
 Automotive Ethernet Backbones and Time-Sensitive Networking
 ===========================================================
 
-.. figure:: figures/openings/busy-port.svg
-   :alt: A camera frame occupies the switch output. A higher-priority brake command waits for that port.
+.. figure:: figures/landscapes/automotive-ethernet.webp
+   :alt: A stream of camera frames and a short brake command reach the same
+         Ethernet switch as the car approaches a crossing.
    :align: center
    :width: 100%
 

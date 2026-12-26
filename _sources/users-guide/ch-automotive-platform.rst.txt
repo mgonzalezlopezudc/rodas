@@ -3,8 +3,9 @@
 Gateways, ECU scheduling and brake commands
 ===========================================
 
-.. figure:: figures/openings/two-copies.svg
-   :alt: After processing, the gateway sends command 42 to the monitor. The copy for the brake actuator still awaits its slot.
+.. figure:: figures/landscapes/automotive-platform.webp
+   :alt: A gateway above the front wheel routes a brake command along two paths.
+         The highlighted gold path leads to the brake actuator.
    :align: center
    :width: 100%
 

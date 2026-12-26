@@ -67,7 +67,7 @@
     <span class="mdl-chip__text">compound module</span>
 </span><div style="clear: both;"/>
 <p>(no description)</p>
-<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayEthernetReceiver-type.png" width="902" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayEthernetReceiver-type.png" width="721" height="941" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
 [from inet] ↗
 
@@ -216,7 +216,7 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 dispatcher: MessageDispatcher {
-    @display(&quot;p=540,320;b=8,65&quot;);
+    @display(&quot;p=560,280;b=150,10&quot;);
 }" alt="dispatcher : MessageDispatcher
 [from inet] ↗
 
@@ -224,8 +224,8 @@ Facilitates the interconnection of applications, protocols, and network interfac
 
 Source:
 dispatcher: MessageDispatcher {
-    @display(&quot;p=540,320;b=8,65&quot;);
-}" coords="505,327,577,417">
+    @display(&quot;p=560,280;b=150,10&quot;);
+}" coords="486,314,640,349">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html" title="socket : EthernetSocketIo
 [from inet] ↗
 
@@ -237,7 +237,7 @@ socket: EthernetSocketIo {
     localAddress = &quot;FF:FF:FF:FF:FF:FF&quot;;
     protocol = &quot;automotiveGatewayPayload&quot;;
     steal = true;
-    @display(&quot;p=400,320&quot;);
+    @display(&quot;p=285,205&quot;);
 }" alt="socket : EthernetSocketIo
 [from inet] ↗
 
@@ -249,23 +249,23 @@ socket: EthernetSocketIo {
     localAddress = &quot;FF:FF:FF:FF:FF:FF&quot;;
     protocol = &quot;automotiveGatewayPayload&quot;;
     steal = true;
-    @display(&quot;p=400,320&quot;);
-}" coords="379,339,425,404">
+    @display(&quot;p=285,205&quot;);
+}" coords="264,224,310,289">
 <area shape="rect" href="rodas.applications.automotive.gateway.GatewayPayloadVerifier.html" title="sink : GatewayPayloadVerifier
 
 Checks the Ethernet payload length, zero padding and optional constant data bytes.
 
 Source:
 sink: GatewayPayloadVerifier {
-    @display(&quot;p=260,320&quot;);
+    @display(&quot;p=435,110&quot;);
 }" alt="sink : GatewayPayloadVerifier
 
 Checks the Ethernet payload length, zero padding and optional constant data bytes.
 
 Source:
 sink: GatewayPayloadVerifier {
-    @display(&quot;p=260,320&quot;);
-}" coords="241,339,285,404">
+    @display(&quot;p=435,110&quot;);
+}" coords="414,127,462,196">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html" title="encapsulation : EthernetEncapsulation
 [from inet] ↗
 
@@ -274,7 +274,7 @@ Performs Ethernet II or Ethernet with LLC/SNAP encapsulation/decapsulation.
 Source:
 encapsulation: EthernetEncapsulation {
     registerProtocol = true;
-    @display(&quot;p=680,320&quot;);
+    @display(&quot;p=615,440&quot;);
 }" alt="encapsulation : EthernetEncapsulation
 [from inet] ↗
 
@@ -283,8 +283,8 @@ Performs Ethernet II or Ethernet with LLC/SNAP encapsulation/decapsulation.
 Source:
 encapsulation: EthernetEncapsulation {
     registerProtocol = true;
-    @display(&quot;p=680,320&quot;);
-}" coords="633,339,729,404">
+    @display(&quot;p=615,440&quot;);
+}" coords="568,459,664,524">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html" title="eth : EthernetInterface
 [from inet] ↗
 
@@ -292,7 +292,7 @@ Represents an Ethernet network interface.
 
 Source:
 eth: EthernetInterface {
-    @display(&quot;p=820,320&quot;);
+    @display(&quot;p=335,525&quot;);
 }" alt="eth : EthernetInterface
 [from inet] ↗
 
@@ -300,23 +300,23 @@ Represents an Ethernet network interface.
 
 Source:
 eth: EthernetInterface {
-    @display(&quot;p=820,320&quot;);
-}" coords="801,339,845,404">
+    @display(&quot;p=335,525&quot;);
+}" coords="316,544,360,609">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayEthernetReceiver-usage.png" width="1134" height="190" usemap="#rodas.examples.automotive.gateway.GatewayEthernetReceiver-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.gateway.GatewayEthernetReceiver-usage.png" width="1135" height="190" usemap="#rodas.examples.automotive.gateway.GatewayEthernetReceiver-usage"/>
 <map id="rodas.examples.automotive.gateway.GatewayEthernetReceiver-usage" name="rodas.examples.automotive.gateway.GatewayEthernetReceiver-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" target="_parent" title="Compound Module GatewayEthernetReceiver" alt="" coords="453,81,644,109"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html" target="_parent" title="Simple Module EthernetSocketIo [from inet] ↗" alt="" coords="6,157,137,185"/>
-<area shape="rect" id="node3" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="161,157,267,185"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="291,157,441,185"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html" target="_parent" title="Simple Module EthernetEncapsulation [from inet] ↗" alt="" coords="465,157,632,185"/>
-<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html" target="_parent" title="Compound Module EthernetInterface [from inet] ↗" alt="" coords="656,157,790,185"/>
-<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="815,157,928,185"/>
-<area shape="rect" id="node8" href="rodas.applications.automotive.gateway.GatewayPayloadVerifier.html" target="_parent" title="Simple Module GatewayPayloadVerifier" alt="" coords="952,157,1129,185"/>
-<area shape="rect" id="node9" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="481,6,616,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.gateway.GatewayEthernetReceiver.html" target="_parent" title="Compound Module GatewayEthernetReceiver" alt="" coords="493,81,685,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="6,157,119,185"/>
+<area shape="rect" id="node3" href="rodas.applications.automotive.gateway.GatewayPayloadVerifier.html" target="_parent" title="Simple Module GatewayPayloadVerifier" alt="" coords="143,157,320,185"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html" target="_parent" title="Simple Module EthernetEncapsulation [from inet] ↗" alt="" coords="344,157,511,185"/>
+<area shape="rect" id="node5" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="536,157,642,185"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="666,157,816,185"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html" target="_parent" title="Compound Module EthernetInterface [from inet] ↗" alt="" coords="839,157,973,185"/>
+<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html" target="_parent" title="Simple Module EthernetSocketIo [from inet] ↗" alt="" coords="998,157,1129,185"/>
+<area shape="rect" id="node9" href="rodas.examples.automotive.gateway.GatewayScenario.html" target="_parent" title="Compound Module GatewayScenario" alt="" coords="521,6,657,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -851,24 +851,24 @@ ones with matching destination MAC address</p>
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=125,240;is=s&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=540,320;b=8,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=560,280;b=150,10&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">EthernetSocketIo</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">interface</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;eth&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">localAddress</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;FF:FF:FF:FF:FF:FF&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">protocol</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;automotiveGatewayPayload&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">steal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=400,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=285,205&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">sink</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">GatewayPayloadVerifier</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=260,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=435,110&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">encapsulation</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">EthernetEncapsulation</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">registerProtocol</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=680,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=615,440&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">eth</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">EthernetInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=820,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=335,525&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">allowunconnected</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">trafficOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">sink</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">;

@@ -124,7 +124,7 @@ Keeps the OMNeT++ network and SUMO traffic simulation on the same timeline.
 Source:
 sumoManager: SumoScenarioManager {
     @display(&quot;p=515,96;is=vs&quot;);
-}" coords="446,124,546,165">
+}" coords="446,123,546,166">
 <area shape="rect" href="rodas.node.sumo.SumoNodeManager.html" title="nodeManager : SumoNodeManager
 
 Adds and removes network hosts as road users enter and leave SUMO.
@@ -141,7 +141,7 @@ Source:
 nodeManager: SumoNodeManager {
     hostType = default(&quot;rodas.showcases.wireless.itsg5.sumo.SumoItsVehicle&quot;);
     @display(&quot;p=715,96;is=vs&quot;);
-}" coords="639,124,735,165">
+}" coords="639,123,735,166">
 <area shape="rect" href="rodas.node.its.ItsStation.html" title="roadside : ItsStation
 
 Models an ITS-G5 station on one radio channel.
@@ -196,7 +196,7 @@ Source:
 exchangeVisualizer: ItsPacketExchangeCanvasVisualizer if includeExchangeVisualizer {
     panelPosition = default(&quot;220 380&quot;);
     @display(&quot;p=415,170;is=vs&quot;);
-}" coords="335,195,466,236">
+}" coords="335,194,466,237">
 <area shape="rect" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" title="roadVisualizer : SumoRoadNetworkCanvasVisualizer
 
 Draws SUMO road geometry on the 2D Qtenv canvas in network coordinates.
@@ -213,22 +213,22 @@ Source:
 roadVisualizer: SumoRoadNetworkCanvasVisualizer {
     displayRoadSurfaces = default(true);
     @display(&quot;p=620,170;is=vs&quot;);
-}" coords="547,195,645,236">
+}" coords="547,194,645,237">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo-usage.png" width="1808" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo-usage"/>
+<img src="../_static/ned/rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo-usage.png" width="1811" height="114" usemap="#rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo-usage"/>
 <map id="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo-usage" name="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo-usage">
-<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="815,6,908,33"/>
-<area shape="rect" id="node2" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="6,81,264,109"/>
-<area shape="rect" id="node3" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="288,81,459,109"/>
-<area shape="rect" id="node4" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="483,81,632,109"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="657,81,829,109"/>
-<area shape="rect" id="node6" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="853,81,1107,109"/>
-<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="1132,81,1351,109"/>
-<area shape="rect" id="node8" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="1376,81,1459,109"/>
-<area shape="rect" id="node9" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="1483,81,1803,109"/>
+<area shape="rect" id="node1" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="710,6,802,33"/>
+<area shape="rect" id="node2" href="rodas.node.sumo.SumoNodeManager.html" target="_parent" title="Simple Module SumoNodeManager" alt="" coords="6,81,155,109"/>
+<area shape="rect" id="node3" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="179,81,398,109"/>
+<area shape="rect" id="node4" href="rodas.mobility.sumo.SumoScenarioManager.html" target="_parent" title="Simple Module SumoScenarioManager" alt="" coords="423,81,594,109"/>
+<area shape="rect" id="node5" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="619,81,702,109"/>
+<area shape="rect" id="node6" href="rodas.visualizer.canvas.automotive.ItsPacketExchangeCanvasVisualizer.html" target="_parent" title="Compound Module ItsPacketExchangeCanvasVisualizer" alt="" coords="726,81,981,109"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem.html" target="_parent" title="Simple Module Wgs84AnchoredGeographicCoordinateSystem [from inet] ↗" alt="" coords="1005,81,1326,109"/>
+<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.canvas.scene.SceneCanvasVisualizer.html" target="_parent" title="Simple Module SceneCanvasVisualizer [from inet] ↗" alt="" coords="1350,81,1522,109"/>
+<area shape="rect" id="node9" href="rodas.visualizer.canvas.sumo.SumoRoadNetworkCanvasVisualizer.html" target="_parent" title="Simple Module SumoRoadNetworkCanvasVisualizer" alt="" coords="1547,81,1805,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.

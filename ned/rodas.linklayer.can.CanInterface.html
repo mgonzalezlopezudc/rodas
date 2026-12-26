@@ -78,7 +78,7 @@ waiting sample with its newest value.</p>
 the reverse direction, accepted frames pass through the optional <tt>ingressTC</tt>
 conditioner to <tt>upperLayerOut</tt>.</p>
 <p><b>See also:</b> <a title="rodas.linklayer.can.contract.ICanInterface" href="rodas.linklayer.can.contract.ICanInterface.html">ICanInterface</a>, <a title="rodas.linklayer.can.mac.CanMac" href="rodas.linklayer.can.mac.CanMac.html">CanMac</a>, <a title="rodas.physicallayer.wired.can.CanPhy" href="rodas.physicallayer.wired.can.CanPhy.html">CanPhy</a>, <a title="rodas.linklayer.can.common.CanLatestValueQueue" href="rodas.linklayer.can.common.CanLatestValueQueue.html">CanLatestValueQueue</a>, <a title="rodas.node.can.CanNode" href="rodas.node.can.CanNode.html">CanNode</a></p>
-<img src="../_static/ned/rodas.linklayer.can.CanInterface-type.png" width="792" height="384" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<img src="../_static/ned/rodas.linklayer.can.CanInterface-type.png" width="747" height="469" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="pcapRecorder[numPcapRecorders] : PcapRecorder
 [from inet] ↗
 
@@ -123,30 +123,30 @@ ITrafficConditioner [from inet] ↗: Interface for traffic conditioner modules.
 
 Source:
 egressTC: &lt;default(&quot;&quot;)&gt; like ITrafficConditioner if typename != &quot;&quot; {
-    @display(&quot;p=315,90&quot;);
+    @display(&quot;p=465,65&quot;);
 }" alt="egressTC : like ITrafficConditioner
 
 ITrafficConditioner [from inet] ↗: Interface for traffic conditioner modules.
 
 Source:
 egressTC: &lt;default(&quot;&quot;)&gt; like ITrafficConditioner if typename != &quot;&quot; {
-    @display(&quot;p=315,90&quot;);
-}" coords="285,109,347,174">
+    @display(&quot;p=465,65&quot;);
+}" coords="435,84,497,149">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.contract.ITrafficConditioner.html" title="ingressTC : like ITrafficConditioner
 
 ITrafficConditioner [from inet] ↗: Interface for traffic conditioner modules.
 
 Source:
 ingressTC: &lt;default(&quot;&quot;)&gt; like ITrafficConditioner if typename != &quot;&quot; {
-    @display(&quot;p=730,160&quot;);
+    @display(&quot;p=675,150&quot;);
 }" alt="ingressTC : like ITrafficConditioner
 
 ITrafficConditioner [from inet] ↗: Interface for traffic conditioner modules.
 
 Source:
 ingressTC: &lt;default(&quot;&quot;)&gt; like ITrafficConditioner if typename != &quot;&quot; {
-    @display(&quot;p=730,160&quot;);
-}" coords="698,179,765,244">
+    @display(&quot;p=675,150&quot;);
+}" coords="643,169,710,234">
 <area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.queue.PacketQueue.html" title="queue : like IPacketQueue
 
 PacketQueue [from inet] ↗: Implements a configurable packet queue, which is suitable for use in MAC protocols, traffic...
@@ -158,7 +158,7 @@ queue: &lt;default(&quot;PacketQueue&quot;)&gt; like IPacketQueue {
     parameters:
         comparatorClass = default(&quot;inet::can::CanIdPacketComparator&quot;);
         packetCapacity = default(1000);
-        @display(&quot;p=450,175&quot;);
+        @display(&quot;p=315,150&quot;);
 }" alt="queue : like IPacketQueue
 
 PacketQueue [from inet] ↗: Implements a configurable packet queue, which is suitable for use in MAC protocols, traffic...
@@ -170,8 +170,8 @@ queue: &lt;default(&quot;PacketQueue&quot;)&gt; like IPacketQueue {
     parameters:
         comparatorClass = default(&quot;inet::can::CanIdPacketComparator&quot;);
         packetCapacity = default(1000);
-        @display(&quot;p=450,175&quot;);
-}" coords="430,194,475,259">
+        @display(&quot;p=315,150&quot;);
+}" coords="295,169,340,234">
 <area shape="rect" href="rodas.linklayer.can.mac.CanMac.html" title="mac : like ICanMac
 
 CanMac: Controls when one CAN interface can transmit and which frames reach its applications.
@@ -180,7 +180,7 @@ ICanMac: Module interface for Controller Area Network (CAN) MAC protocol control
 
 Source:
 mac: &lt;default(&quot;CanMac&quot;)&gt; like ICanMac {
-    @display(&quot;p=570,250&quot;);
+    @display(&quot;p=525,250&quot;);
 }" alt="mac : like ICanMac
 
 CanMac: Controls when one CAN interface can transmit and which frames reach its applications.
@@ -189,8 +189,8 @@ ICanMac: Module interface for Controller Area Network (CAN) MAC protocol control
 
 Source:
 mac: &lt;default(&quot;CanMac&quot;)&gt; like ICanMac {
-    @display(&quot;p=570,250&quot;);
-}" coords="551,269,595,334">
+    @display(&quot;p=525,250&quot;);
+}" coords="504,267,552,336">
 <area shape="rect" href="rodas.physicallayer.wired.can.CanPhy.html" title="phy : like ICanPhy
 
 CanPhy: Converts between ~CanMac requests and signals on the shared ~CanBus.
@@ -199,7 +199,7 @@ ICanPhy: Module interface for Controller Area Network (CAN) physical-layer trans
 
 Source:
 phy: &lt;default(&quot;CanPhy&quot;)&gt; like ICanPhy {
-    @display(&quot;p=730,250&quot;);
+    @display(&quot;p=395,350&quot;);
 }" alt="phy : like ICanPhy
 
 CanPhy: Converts between ~CanMac requests and signals on the shared ~CanBus.
@@ -208,22 +208,22 @@ ICanPhy: Module interface for Controller Area Network (CAN) physical-layer trans
 
 Source:
 phy: &lt;default(&quot;CanPhy&quot;)&gt; like ICanPhy {
-    @display(&quot;p=730,250&quot;);
-}" coords="711,269,755,334">
+    @display(&quot;p=395,350&quot;);
+}" coords="374,367,422,436">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
 <img src="../_static/ned/rodas.linklayer.can.CanInterface-usage.png" width="613" height="190" usemap="#rodas.linklayer.can.CanInterface-usage"/>
 <map id="rodas.linklayer.can.CanInterface-usage" name="rodas.linklayer.can.CanInterface-usage">
-<area shape="rect" id="node1" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="252,81,356,109"/>
+<area shape="rect" id="node1" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="223,81,327,109"/>
 <area shape="rect" id="node2" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="6,157,112,185"/>
-<area shape="rect" id="node3" href="rodas.physicallayer.wired.can.ICanPhy.html" target="_parent" title="Module Interface ICanPhy" alt="" coords="136,157,211,185"/>
-<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.contract.ITrafficConditioner.html" target="_parent" title="Module Interface ITrafficConditioner [from inet] ↗" alt="" coords="234,157,374,185"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.contract.IPacketQueue.html" target="_parent" title="Module Interface IPacketQueue [from inet] ↗" alt="" coords="397,157,507,185"/>
-<area shape="rect" id="node6" href="rodas.linklayer.can.contract.ICanMac.html" target="_parent" title="Module Interface ICanMac" alt="" coords="531,157,608,185"/>
-<area shape="rect" id="node7" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="159,6,300,33"/>
-<area shape="rect" id="node8" href="rodas.examples.automotive.gateway.GatewayNode.html" target="_parent" title="Compound Module GatewayNode" alt="" coords="323,6,437,33"/>
+<area shape="rect" id="node3" href="rodas.linklayer.can.contract.ICanMac.html" target="_parent" title="Module Interface ICanMac" alt="" coords="136,157,213,185"/>
+<area shape="rect" id="node4" href="rodas.physicallayer.wired.can.ICanPhy.html" target="_parent" title="Module Interface ICanPhy" alt="" coords="238,157,312,185"/>
+<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.contract.ITrafficConditioner.html" target="_parent" title="Module Interface ITrafficConditioner [from inet] ↗" alt="" coords="336,157,475,185"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.contract.IPacketQueue.html" target="_parent" title="Module Interface IPacketQueue [from inet] ↗" alt="" coords="499,157,608,185"/>
+<area shape="rect" id="node7" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="130,6,270,33"/>
+<area shape="rect" id="node8" href="rodas.examples.automotive.gateway.GatewayNode.html" target="_parent" title="Compound Module GatewayNode" alt="" coords="294,6,407,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -344,7 +344,7 @@ Unresolved types are missing from the diagram.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=790,340,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=745,425,#f4f7fa,#b8c5d0,1;i=rodas/can_interface</td>
       <td></td>
    </tr>
 </table>
@@ -582,29 +582,29 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </span><span style="color: #1a1a1a; font-style: italic; ">        *.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; ">));
         </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; ">);
         </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">nominalBitrate</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">this</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">bitrate</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=790,340,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=745,425,#f4f7fa,#b8c5d0,1;i=rodas/can_interface&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">input</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// input gate for outgoing packets from upper layers or dispatchers
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">output</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// output gate delivering accepted incoming CAN frames to upper layers
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #a9a9a9; font-style: italic; ">// bidirectional physical connection to the shared CAN bus (ICanBus)
 </span><span style="color: #1a1a1a; font-style: italic; ">    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">egressTC</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ITrafficConditioner</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,90&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=465,65&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">ingressTC</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ITrafficConditioner</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=730,160&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=675,150&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">queue</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;PacketQueue&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketQueue</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
                 </span><span style="color: #1a1a1a; ">comparatorClass</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;inet::can::CanIdPacketComparator&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
                 </span><span style="color: #1a1a1a; ">packetCapacity</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">1000</span><span style="color: #1a1a1a; font-style: italic; ">);
-                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,175&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+                </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=315,150&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanMac&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanMac</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=570,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=525,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">phy</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;CanPhy&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ICanPhy</span><span style="color: #1a1a1a; font-style: italic; "> {
-            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=730,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=395,350&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
     </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> { </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;m=n&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); } </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">egressTC</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">exists</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">egressTC</span><span style="color: #1a1a1a; font-style: italic; ">);

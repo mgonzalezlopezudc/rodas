@@ -706,7 +706,7 @@ Source:
 packetExchangeVisualizer: &lt;default(&quot;&quot;)&gt; like IPacketExchangeVisualizer if typename != &quot;&quot; {
     parameters:
         @display(&quot;p=750,700&quot;);
-}" coords="663,719,839,784">
+}" coords="663,717,839,786">
 <area shape="rect" href="rodas.visualizer.contract.IAutomotiveBusVisualizer.html" title="automotiveBusVisualizer : like IAutomotiveBusVisualizer
 
 IAutomotiveBusVisualizer: Displays observations from an automotive bus model.
@@ -723,7 +723,7 @@ Source:
 automotiveBusVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveBusVisualizer if typename != &quot;&quot; {
     parameters:
         @display(&quot;p=750,800&quot;);
-}" coords="666,819,836,884">
+}" coords="666,817,836,886">
 <area shape="rect" href="rodas.visualizer.contract.IAutomotiveEventChainVisualizer.html" title="automotiveEventChainVisualizer : like IAutomotiveEventChainVisualizer
 
 IAutomotiveEventChainVisualizer: Visualizes observations from an automotive warning and actuator scenario.
@@ -740,7 +740,7 @@ Source:
 automotiveEventChainVisualizer: &lt;default(&quot;&quot;)&gt; like IAutomotiveEventChainVisualizer if typename != &quot;&quot; {
     parameters:
         @display(&quot;p=750,900&quot;);
-}" coords="641,919,861,984">
+}" coords="641,917,861,986">
 </map>
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
@@ -800,7 +800,7 @@ its type.</p>
    </tr>
    <tr>
       <td>display</td>
-      <td>bgb=,,#f4f7fa,#b8c5d0,1</td>
+      <td>bgb=,,#f4f7fa,#b8c5d0,1;i=rodas/vis_integrated</td>
       <td></td>
    </tr>
 </table>
@@ -1149,6 +1149,12 @@ its type.</p>
       <td></td>
    </tr>
    <tr>
+      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.mapVisualizer</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
       <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationTargetModule</td>
       <td>string</td>
       <td></td>
@@ -1156,12 +1162,6 @@ its type.</p>
    </tr>
    <tr>
       <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.visualizationSubjectModule</td>
-      <td>string</td>
-      <td></td>
-      <td></td>
-   </tr>
-   <tr>
-      <td><a class="externaltype" title="inet.visualizer.contract.IGeoHorizonVisualizer [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.visualizer.contract.IGeoHorizonVisualizer.html">geoHorizonVisualizer</a>.mapVisualizer</td>
       <td>string</td>
       <td></td>
       <td></td>
@@ -1215,7 +1215,7 @@ its type.</p>
 </span><span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">AutomotiveIntegratedCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IntegratedCanvasVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
-        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=,,#f4f7fa,#b8c5d0,1&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;bgb=,,#f4f7fa,#b8c5d0,1;i=rodas/vis_integrated&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
     </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #1a1a1a; ">packetExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; ">: &lt;</span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">)&gt; </span><span style="color: #8b0000; font-weight: bold; ">like</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">IPacketExchangeVisualizer</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">if</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">typename</span><span style="color: #1a1a1a; font-style: italic; "> != </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:

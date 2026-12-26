@@ -3,8 +3,9 @@
 SOME/IP Service-Oriented Middleware
 ===================================
 
-.. figure:: figures/openings/find-and-call.svg
-   :alt: The display first discovers the camera service and its address. It then sends a request and receives a reply.
+.. figure:: figures/landscapes/someip.webp
+   :alt: A car faces the marina while its dashboard display shows the bollards
+         and bicycle behind it through the reversing camera.
    :align: center
    :width: 100%
 
