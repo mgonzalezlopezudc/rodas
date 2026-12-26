@@ -117,7 +117,26 @@ Extended CI saves `durations.jsonl` in each verification artifact. To record the
 
 For a phase breakdown, run `tests/run-test --jobs 2 --profile timings.jsonl FILE.test ...` with Bash 5 and a new output path. Each line identifies one fixture, its exit status and elapsed seconds. The profiler measures generation, probe build, time from launch to the first simulation loop, and time inside completed loops. Missing markers leave phases unknown. Process startup, teardown and verdict checks mean the phases need not sum to elapsed time. The wrapper adds overhead, so compare worker counts with profiling disabled. See the [native fixture study](native-performance.md).
 
-Run the CI selection with `make check-focused MODE=debug JOBS=2` after building the libraries. For a custom selection use `tests/run-test --jobs 2 FILE.test ...`. The runner defaults to one worker. Use `--jobs 2 --keep-going` to finish the full selection. By default, after a failure it stops scheduling fixtures, waits for active tests and prints each fixture’s output together. Each probe builds in a disposable directory with a stable path so ccache can reuse debug objects. If the directory exists, the runner uses a fresh temporary path and leaves the existing one untouched.
+Run the CI selection with `make check-focused MODE=debug JOBS=2` after building the libraries.
+For repeated edits to the same five fixtures, try the faster startup option.
+
+```bash
+make check-focused MODE=debug JOBS=2 FAST=1
+```
+
+This reuses the extended runner’s batch generation, shared tester, launcher
+arguments and build rules. It skips INET examples, showcases and tutorials
+and loads fewer network definitions for wired fixtures. Each fixture still
+runs in a separate simulator. Use the ordinary command after changing
+network dependencies or when investigating a missing type.
+
+In a [paired stock INET trial](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51979908576),
+the median of six warm runs per setting fell from 3.92 to 2.68 seconds
+in debug and from 2.13 to 1.63 seconds in release. The first run with
+`FAST=1` compiled the shared tester and took 5.84 and 5.39 seconds
+respectively. The savings depend on reusing compiled objects with ccache.
+
+For a custom selection use `tests/run-test --jobs 2 FILE.test ...`. The runner defaults to one worker. Use `--jobs 2 --keep-going` to finish the full selection. By default, after a failure it stops scheduling fixtures, waits for active tests and prints each fixture’s output together. Each probe builds in a disposable directory with a stable path so ccache can reuse debug objects. If the directory exists, the runner uses a fresh temporary path and leaves the existing one untouched.
 
 For a fixture with several runs, use `--runs` to select one run or a contiguous range. Otherwise the runner uses the fixture's selection. Declare at most one `-r` in `%extraargs`. For a numeric run or contiguous range the runner checks the number and order of all run headers. All `opp_test` output expectations still apply. A subset can fail if the fixture requires messages from omitted runs.
 
