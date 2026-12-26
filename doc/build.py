@@ -23,7 +23,8 @@ ORIGINAL = "https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff32
 
 def stage(src):
     shutil.copy(DOC / "index.rst", src)
-    shutil.copy(DOC / "src" / "rodas-connected-traffic.svg", src)
+    for variant in ("day", "night"):
+        shutil.copy(DOC / "src" / f"rodas-coast-{variant}.webp", src)
     for guide in ("users-guide", "developers-guide"):
         shutil.copytree(DOC / "src" / guide, src / guide)
         # Browsers cannot load external icons inside an SVG shown as an image.
