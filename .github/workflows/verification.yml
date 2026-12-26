@@ -379,6 +379,28 @@ jobs:
             ${{ runner.temp }}/workload.txt
             ${{ runner.temp }}/cpu.txt
 
+      - name: Time focused fixtures on the same host
+        working-directory: rodas
+        run: |
+          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
+          source ./setenv
+          trial() {
+            local log="$RUNNER_TEMP/$1"
+            CCACHE_STATSLOG="$log.stats" /usr/bin/time -f "%e %U %S" -o "$log.time" make check-focused MODE="$MODE" JOBS=2 FAST="$2" > "$log.txt" 2>&1 || { cat "$log.txt"; exit 1; }
+            grep -E '^--- |^Verified |^Aggregate result|SKIPPED:' "$log.txt" | sort > "$log.verdict"
+            cmp "$RUNNER_TEMP/ordinary.verdict" "$log.verdict"
+            echo "TIMING $MODE $1 $(cat "$log.time") misses $(grep -cx cache_miss "$log.stats" || :)"
+          }
+          trial ordinary 0
+          cat "$RUNNER_TEMP/ordinary.verdict"
+          trial reduced 1
+          for i in 1 2 3; do
+            trial "ordinary-$i-a" 0
+            trial "reduced-$i-a" 1
+            trial "reduced-$i-b" 1
+            trial "ordinary-$i-b" 0
+          done
+
   performance:
     needs: [python, simulation]
     runs-on: ubuntu-26.04

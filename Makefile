@@ -43,8 +43,15 @@ check-python:
 	python3 -m unittest discover -s tests/runner
 
 JOBS ?= 1
+# Keep the normal NED path unless the caller requests the CI shortcuts.
+ifeq ($(FAST),1)
+FOCUSED_RUNNER = OMNETPP_NED_PACKAGE_EXCLUSIONS="$${OMNETPP_NED_PACKAGE_EXCLUSIONS:+$$OMNETPP_NED_PACKAGE_EXCLUSIONS;}inet.examples;inet.showcases;inet.tutorials" \
+                 tests/run-extended --wired-ned --reuse-probe-rules --reuse-launcher --jobs $(JOBS) --batch-generate
+else
+FOCUSED_RUNNER = tests/run-test --jobs $(JOBS)
+endif
 check-focused:
-	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" tests/run-test --jobs $(JOBS) \
+	INET_ROOT="$(INET_ROOT)" MODE="$(MODE)" $(FOCUSED_RUNNER) \
 	    tests/unit/BrakeCommand_1.test tests/module/FlexRayBufferRecording_1.test \
 	    tests/protocol/can/Iso11898AcceptanceFilter.test tests/protocol/lin/LinUnconditional.test \
 	    tests/protocol/wifi/itsg5/ItsG5Profile1.test
