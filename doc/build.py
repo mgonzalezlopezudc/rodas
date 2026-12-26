@@ -1,5 +1,6 @@
 """Build the standalone RODAS manual with the original INET chapter paths."""
 import argparse
+import filecmp
 import os
 import re
 import subprocess
@@ -151,10 +152,52 @@ def build_api(work, output, inet):
         print(f"Doxygen warnings: {warnings}", flush=True)
 
 
+def preview(work):
+    # Sphinx uses source mtimes to select pages. Staging rewrites even unchanged
+    # chapters, so retain the original timestamp only for identical input.
+    source = work / "source"
+    output = work / "html"
+    doctrees = work / "doctrees"
+    work.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=work) as tmp:
+        staged = Path(tmp) / "source"
+        staged.mkdir()
+        stage(staged)
+        if source.exists():
+            for page in staged.rglob("*"):
+                if page.is_symlink() or not page.is_file():
+                    continue
+                old = source / page.relative_to(staged)
+                if old.is_file() and not old.is_symlink() and filecmp.cmp(old, page, shallow=False):
+                    shutil.copystat(old, page)
+                else:
+                    # copytree can preserve an older mtime on a replaced figure.
+                    page.touch()
+            # Sphinx leaves obsolete pages in the output after a rename.
+            if any(not (staged / p.relative_to(source)).exists() for p in source.rglob("*") if p.is_file()):
+                if output.exists():
+                    shutil.rmtree(output)
+                if doctrees.exists():
+                    shutil.rmtree(doctrees)
+            shutil.rmtree(source)
+        staged.rename(source)
+    status = main_sphinx_build(source, output, doctrees)
+    if status:
+        # A warning may only appear while reading a changed page.
+        shutil.rmtree(doctrees, ignore_errors=True)
+        return status
+    print(f"Open {output / 'index.html'}")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the RODAS manual and API references")
-    parser.add_argument("--manual-only", action="store_true", help="skip NED and C++ API generation")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true", help="update a separate incremental manual preview")
+    mode.add_argument("--manual-only", action="store_true", help="skip NED and C++ API generation")
     args = parser.parse_args()
+    if args.preview:
+        return preview(DOC / "_build/preview")
     output = DOC / "_build/html"
     output.parent.mkdir(parents=True, exist_ok=True)
     inet = Path(os.environ.get("INET_ROOT", ROOT.parent / "inet")).resolve()

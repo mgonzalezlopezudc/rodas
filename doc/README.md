@@ -36,9 +36,20 @@ deadlock detector from opening the display before the NED generator starts.
 
 ## Previewing changes
 
-For a quick preview, run `python doc/build.py --manual-only` with the virtual
-environment active. This replaces the output directory with just the manual.
-Run `make docs` again to restore the API links before publishing.
+For repeated chapter edits, activate the documentation environment and
+run `python doc/build.py --preview` after each edit. Open
+`doc/_build/preview/html/index.html`. The first run builds the manual.
+Later runs let Sphinx reuse unchanged pages and figures. The preview
+has no API references and leaves `doc/_build/html` untouched.
+
+Use the preview for local edits only. Sphinx updates it in place, so a
+failed build can leave partial output. After changing shared navigation,
+templates or configuration, remove `doc/_build/preview` for a fresh preview.
+Run one preview build at a time in each checkout.
+
+For a clean manual build, run `python doc/build.py --manual-only`. This
+replaces `doc/_build/html` with just the manual. Run `make docs` again
+to restore the API references before publishing.
 
 The full build looks for `opp_neddoc` on `PATH` unless you set `OPP_NEDDOC`.
 It treats Sphinx warnings as errors and checks that both API indexes were
