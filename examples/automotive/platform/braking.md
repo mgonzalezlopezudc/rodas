@@ -1,9 +1,12 @@
 # Does contention change stopping distance?
 
-**At 15 m/s, missing one 10 ms traffic update added 15 cm to
-stopping distance.** Losing the warning had a larger effect. By 5 s
-the rear car had travelled 28.67–28.82 m farther in each matched outage
-case and was still moving. SUMO recorded no collisions in the 288 trials.
+A delay of 220 µs added 15 cm to the rear car's stopping distance in one
+comparison. In another, a delay of 5 ms made no difference. At 15 m/s, the
+extra 15 cm came from missing one 10 ms traffic update.
+
+Losing the warning had a larger effect. By 5 s the rear car had travelled
+28.67–28.82 m farther in each matched outage case and was still moving. SUMO
+recorded no collisions in the 288 trials.
 
 Two kinds of work can delay the same [brake command](README.md#how-the-rodas-modules-work-together).
 A lower-priority frame already on the Controller Area Network (CAN)

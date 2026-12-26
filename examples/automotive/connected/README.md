@@ -1,11 +1,12 @@
 # From a brake warning to a speed change
 
-Why can a slower communication path produce the same braking curve?
-The lead car brakes at 810 ms. The rear car receives a warning 0.248 ms
-later. It can act directly or relay a command through its internal
-networks. The second path takes an additional **1.898 ms**. Both commands
-are ready before SUMO, the traffic simulator, accepts the next batch
-at 900 ms. In both runs the first lower speed appears at 1,000 ms.
+At 810 ms the lead car brakes. Just 0.248 ms later the rear car gets the
+warning. Sending a command through the rear car's internal networks adds
+**1.898 ms** compared with acting directly. Plot the speed traces and the two
+curves lie on top of each other.
+
+Both commands reach SUMO, the traffic simulator, before it takes the next
+batch at 900 ms. In both runs the first lower speed appears at 1,000 ms.
 
 Read panels **A** and **B** together. A measures elapsed time from brake
 engagement to each stage of the command path. B shows the rear car's

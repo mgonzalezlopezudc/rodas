@@ -1,10 +1,10 @@
 Saved ITS-G5 feature selections
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This note applies to projects saved with the original INET automotive
-branch. Standalone RODAS uses a separate library. Select the INET
-checkout with ``INET_ROOT`` and rebuild RODAS. Its ``setenv`` and
-``make`` commands leave saved project features alone.
+If you use standalone RODAS, select the INET checkout with ``INET_ROOT`` and
+rebuild the separate RODAS library. The ``setenv`` and ``make`` commands leave
+saved project features alone. The migration steps here apply to projects saved
+with the original INET automotive branch.
 
 In an older integrated project, the IDE may enable a new ITS-G5 feature
 even though the saved profile disables one of its dependencies, such as

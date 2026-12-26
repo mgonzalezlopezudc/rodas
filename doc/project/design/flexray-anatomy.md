@@ -1,13 +1,13 @@
 # FlexRay anatomy
 
-A FlexRay cluster is a group of electronic control units (ECUs) that share
-a transmission schedule. The host application writes data into a buffer.
-Its controller chooses the buffer when the assigned slot opens. The
-physical layer (PHY) then sends the frame on the selected channel.
+Two electronic control units (ECUs) can read the same schedule and disagree
+about when a slot starts. Each runs on its own oscillator. During startup the
+ECUs learn where their peers place cycle boundaries by observing their frames.
 
-Every ECU runs the schedule on its own oscillator. It learns where other
-ECUs place their cycle boundaries by observing their frames. This is
-why a cluster needs both a common configuration and a startup procedure.
+The ECUs that share a FlexRay schedule form a **cluster**. To follow a value
+through the cluster, start where the host application writes it into a buffer.
+The controller selects the buffer when the assigned slot opens. The physical
+layer (PHY) then sends the frame on the selected channel.
 
 For a first run see the [user guide](../../src/users-guide/ch-flexray.rst).
 To trace the timing in code, see the

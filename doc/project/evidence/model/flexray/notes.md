@@ -1,10 +1,11 @@
 # FlexRay model timing
 
-A FlexRay controller measures time in **microticks** from its local
-oscillator. It groups them into **macroticks** to run the shared schedule.
-Clock corrections can change the number of microticks in a macrotick.
-The [model architecture](../../../design/flexray-model-architecture.md)
-shows how the controller adjusts its clock.
+A FlexRay controller keeps time with **microticks** from its own oscillator.
+It groups them into **macroticks** to run the shared schedule. When the
+controller corrects its clock, the number of microticks in a macrotick can
+change. The [model
+architecture](../../../design/flexray-model-architecture.md) shows how the
+controller makes that adjustment.
 
 ## What fits in one cycle?
 

@@ -1,9 +1,13 @@
 # How a CAN frame travels through RODAS
 
-A Controller Area Network (CAN) connects electronic control units (ECUs)
-on a shared bus. To trace a missing frame, check three events separately.
-Did the application submit it? Did the controller win access to the bus?
-Did the receiving controller pass the frame to its application?
+A sender can report success even when the receiving application never sees the
+frame. On a Controller Area Network (CAN), the electronic control units (ECUs)
+share a bus. A receiving controller can acknowledge a frame and still filter
+it out.
+
+To trace a missing frame, check where it last appeared. Did the application
+submit it? Did the controller win access to the bus? Did the receiving
+controller pass it to its application?
 
 Use the [user guide](../../src/users-guide/ch-can.rst) to configure a
 network and the [developer guide](../../src/developers-guide/ch-can.rst) to

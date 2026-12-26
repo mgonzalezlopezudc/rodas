@@ -8,14 +8,15 @@ LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers
    :align: center
    :width: 100%
 
-When a brake command arrives late, first find where it waited. The
-electronic control unit (ECU) schedules CPU work, the gateway translates
-between buses and the destination bus determines when the command can
-travel. Each records a different part of the delay.
+The electronic control unit (ECU) finishes on time, yet the brake command
+arrives late. If the FlexRay controller has already chosen the payload for its
+slot when the gateway writes the command, the new value may wait nearly a full
+cycle.
 
-Use :doc:`/users-guide/ch-automotive-platform` to build the network and
-:doc:`/users-guide/ch-cooperative-driving` for the radio and traffic
-response. This chapter follows the interfaces between modules.
+Compare the ECU's completion time with the gateway's output and the
+actuator's arrival time. For the network setup, see
+:doc:`/users-guide/ch-automotive-platform`. For the radio and traffic
+response, see :doc:`/users-guide/ch-cooperative-driving`.
 
 .. _dg:sec:autoext:lin:
 
@@ -75,7 +76,9 @@ See :doc:`/users-guide/ch-someip` for the client and provider settings.
 Trace a command through the ECU and gateway
 -------------------------------------------
 
-The following classes live in ``src/rodas/applications/automotive/``.
+In ``src/rodas/applications/automotive/``, start with the command's
+serial number. Use it to match the job the ECU ran to the value the
+gateway wrote.
 
 * In ``vehicle/BrakeCommand.h``, an eight-byte snapshot carries a serial
   number, generation time in milliseconds, validity in milliseconds and

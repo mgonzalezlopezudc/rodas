@@ -1,10 +1,10 @@
 # CAN application profiles
 
-Two vehicle protocols illustrate different uses of a Controller Area
-Network (CAN) identifier. In J1939, the identifier itself describes the
-message group and sender. In Unified Diagnostic Services (UDS), a pair of
-CAN identifiers carries requests and replies. The data being requested is
-identified **inside** the application message.
+Where in a Controller Area Network (CAN) capture would you look for the value
+a client requested? In J1939, the frame identifier tells you the message group
+and sender. In Unified Diagnostic Services (UDS), a pair of CAN identifiers
+carries requests and replies. Look **inside** the application message for the
+data identifier.
 
 ## Addressing single-frame J1939 traffic
 

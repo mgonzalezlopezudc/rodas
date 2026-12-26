@@ -1,10 +1,13 @@
 Waking a FlexRay Cluster
 ========================
 
-How long does it take a wakeup pattern to reach sleeping bus drivers, and
-how does the choice of channel affect who wakes? This showcase keeps all
-controllers out of startup for the entire 24 ms run, so the wakeup events
-can be read independently of the communication schedule.
+ECU 0 finishes sending its wakeup pattern at exactly the same time in
+two runs. Yet its neighbors wake about 120 µs later in one of them. The
+difference is a sleeping star between the sender and its peers.
+
+Keep all controllers out of startup for the full 24 ms run. That lets
+you time the wakeup on each channel before anyone starts the
+communication schedule.
 
 Setup
 -----

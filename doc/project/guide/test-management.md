@@ -1,6 +1,8 @@
 # How RODAS verifies its models
 
-A controller on a Controller Area Network (CAN) should acknowledge a valid frame even when its acceptance filter prevents delivery to the application. Watching the application alone leaves a question unanswered. Did the controller filter the frame, or did the frame never arrive?
+A sender puts two valid frames on a Controller Area Network (CAN). The receiver’s application sees only the first. Did the second frame get lost on the bus, or did the receiver filter it out?
+
+The distinction matters because a controller should acknowledge a valid frame even when its filter blocks delivery to the application. To tell what happened, you need to watch the controller as well as the application.
 
 A **claim** states one behavior a test is intended to distinguish. To assess a result, find the test in [test status and quality](../../../tests/STATUS.md), then look up its path in the [claim register](../../../tests/quality/claims.csv). Read the observation and its limits alongside the verdict.
 
@@ -22,7 +24,7 @@ The same fixture therefore supports two different conclusions. Claim `can-012` p
 
 ## Choose where to observe the behavior
 
-Start with a failure you want to detect. Choose an observation point where the correct and incorrect behaviors produce different results.
+Pick a mistake the model could make. Where would you see a different result if it made that mistake?
 
 - **Unit tests** isolate a calculation or encoding. For example, compare the [encoded message for a cyclist](../../../tests/unit/VamCodec_1.test) with independently supplied bytes. A round trip through two routines that share the same mistake can succeed.
 - **Module and protocol tests** observe component outputs and exchanges between participants. Check identities and event order when a later event must belong to a particular request.
@@ -82,7 +84,7 @@ The [follow-up report](../../../tests/reports/black-box/12/followup/README.md) r
    make check-python
    ```
 
-The [pre-push hook](../../../tests/quality/README.md#before-pushing) checks the outgoing commit. An uncommitted review cannot satisfy it. Automated checks detect stale records and missing files. The independent reviewer judges whether the evidence supports the claim.
+The [pre-push hook](../../../tests/quality/README.md#before-pushing) reads the outgoing commit, so a review that exists only in your working tree won’t count. The hook can find stale records and missing files. The independent reviewer decides whether the evidence supports the claim.
 
 ### Read a continuous integration result
 

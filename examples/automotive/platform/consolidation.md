@@ -1,9 +1,13 @@
 # Run, compare and resume the vehicle studies
 
-Start with the 50-case [platform benchmark](README.md). Each study uses
-the same [launcher](experiments.py). It keeps the inputs, raw simulation
-results and derived tables together so you can check a result, repeat an
-analysis or recover an interrupted run.
+When the deadline study stopped with 281 of 512 runs complete, recovery kept
+all 281. If your study stops partway through, keep the whole results
+directory, including its hidden files. Resume in that directory so the runner
+can verify what finished.
+
+Start with the 50-case [platform benchmark](README.md). All twelve studies use
+the same [launcher](experiments.py) to keep simulation inputs, raw results and
+derived tables together.
 
 ## How much space will I need?
 

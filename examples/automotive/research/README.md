@@ -2,11 +2,9 @@
 
 **State of the art reviewed on 19 December 2026** · [Methods and review log](review-log.md) · [Local experiments](../README.md)
 
-Two observations from RODAS motivate this review. A braking command
-took an extra 1.898 ms inside a car, yet the traffic simulator recorded
-the same speed curve. In a separate merge, a car slowed down to let
-another enter first and **both cars arrived later**. Which part of the
-model explains each result, and would it persist on another road?
+Adding 1.898 ms inside a car left its braking curve unchanged. On another
+road, a car slowed to make room at a merge and both cars arrived later. Which
+part of the model explains each result? Would it happen on another road?
 
 Start with the [connected braking comparison](../connected/) and the
 [two-car merge](../merge/) to reproduce the measurements. The 16 topics

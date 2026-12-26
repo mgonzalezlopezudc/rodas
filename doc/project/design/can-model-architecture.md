@@ -1,9 +1,10 @@
 # RODAS CAN model architecture
 
-A Controller Area Network (CAN) is a shared vehicle bus. A controller
-decides which of its own messages to send. The bus then decides which
-of the competing controllers can transmit. This distinction matters when
-changing a queue, injecting a fault or measuring a delay.
+On a Controller Area Network (CAN), a high-priority message can be waiting in
+a queue while a lower-priority frame occupies the bus. Each controller first
+chooses which of its own messages to offer. The shared bus then arbitrates
+among those offers. Before changing the queue or injecting a fault, check
+which decision accounts for the delay.
 
 The [user guide](../../src/users-guide/ch-can.rst) explains the frame
 formats. The [developer guide](../../src/developers-guide/ch-can.rst)

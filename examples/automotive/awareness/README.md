@@ -1,11 +1,13 @@
 # Pedestrian, roadside sensor and stopped traffic reports
 
-How can a receiver learn about a pedestrian before a roadside sensor
-can see them? A pedestrian station broadcasts its own position and speed
-in a vulnerable road user awareness message (VAM). A roadside station
-sends collective perception messages
-(CPMs) listing the objects within its sensor radius. The pedestrian's
-`VamService` and the roadside `PerceptionService` sample motion independently.
+The pedestrian starts sending position reports at 0.1 s. The roadside sensor
+first sees the same person at 3.8 s. For most of that gap the pedestrian is
+still walking toward the edge of the sensor's range.
+
+The pedestrian's `VamService` broadcasts position and speed in a vulnerable
+road user awareness message (VAM). The roadside `PerceptionService` samples
+motion independently. Its collective perception messages (CPMs) list the
+objects inside the sensor radius.
 
 There is also a third path. The roadside `CamStoppedVehicleDetector`
 listens to Cooperative Awareness Messages (CAMs) from vehicles. A sustained

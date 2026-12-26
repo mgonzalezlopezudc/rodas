@@ -1,8 +1,12 @@
 # Time-varying signals across CAN, LIN, FlexRay and Ethernet
 
-A receiver can see the same value several times, and two buses can encode
-that value differently. The [dynamic check](check_dynamic.py) follows three
-sets of measurements through three separate simulations.
+One temperature reading, −42 °C, arrives as `fe` on CAN and `7e` on LIN. Both
+are correct. To check the reading, decode each byte with the scale and offset
+for its bus. To check a gateway that copies the payload, compare the bytes
+themselves.
+
+The [dynamic check](check_dynamic.py) follows three sets of measurements
+through three separate simulations.
 
 * On the Controller Area Network (CAN), a single eight-byte frame contains
   all four fields.

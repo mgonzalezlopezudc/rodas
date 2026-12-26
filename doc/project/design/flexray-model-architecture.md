@@ -1,11 +1,13 @@
 # FlexRay model architecture
 
-A vehicle's electronic control unit (ECU) has one local FlexRay controller,
-even when it uses two channels. Both channels follow the same cycle clock.
-Each has its own physical layer (PHY), so activity on one channel can
-delay its dynamic slots while the other channel proceeds independently.
-The controller uses eligible synchronization frames from both channels
-to correct the shared local clock schedule.
+How can slot 87 start earlier on channel B than on A if both use the same
+clock? In the mixed example, slot 86 carries a frame on A. The extra time it
+takes delays the next dynamic slot on A alone.
+
+Each electronic control unit (ECU) has one local FlexRay controller and a
+separate physical layer (PHY) for each enabled channel. The controller uses
+eligible synchronization frames from both channels to correct the shared local
+clock schedule.
 
 The [user guide](../../src/users-guide/ch-flexray.rst) introduces the
 cycle and cluster configuration. The [module reference](flexray-anatomy.md)

@@ -1,17 +1,17 @@
 # How SUMO traffic becomes a wireless network
 
-A car can appear on the map without transmitting a single packet.
-Eclipse SUMO determines where each road user moves. RODAS reads the road
-state at regular intervals and can connect selected vehicles and people
-to simulated network hosts in INET. A **snapshot** contains the observations
-from one traffic step. A **binding** connects a SUMO identifier to a
-mobility module that supplies the host's position and orientation.
+Watch `walker` cross the road in the [crossing
+showcase](../../../showcases/mobility/sumo/doc/index.rst). In
+`PedestrianMarkers` you see a moving symbol. In `PedestrianBeacon` the same
+pedestrian has a Wi-Fi host that sends one UDP broadcast. Eclipse SUMO decides
+when the pedestrian stops, crosses and arrives in both runs. Only equipped
+road users have radios.
 
-In the [crossing showcase](../../../showcases/mobility/sumo/doc/index.rst),
-`PedestrianMarkers` displays `walker` as a moving symbol.
-`PedestrianBeacon` gives the same pedestrian a Wi-Fi host that sends
-one UDP broadcast. In both cases SUMO decides when the pedestrian stops,
-crosses and arrives. The radio model only runs for equipped road users.
+RODAS reads the road state at regular intervals. A **snapshot** contains the
+observations from one traffic step. To give a vehicle or person an INET
+network host, RODAS connects the SUMO identifier to a mobility module that
+supplies the host's position and orientation. That connection is a
+**binding**.
 
 See the [SUMO user guide](../../src/users-guide/ch-sumo.rst) for setup,
 the [developer guide](../../src/developers-guide/ch-sumo.rst) for the code

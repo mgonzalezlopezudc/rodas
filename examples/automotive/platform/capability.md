@@ -1,11 +1,12 @@
 # How much does knowledge of braking capability help?
 
-**Knowing the exact braking limits improved urgency classification
-but gave the most contacts of the three new policies.** On the same
-128 [stopping-margin episodes](risk.md), using a conservative estimate
-instead of taking each estimate at face value prevented three contacts
-and added one. The net reduction of 1.56 percentage points fell short of the
-five-point target and cost 25.7% more sender airtime.
+Give the sender the exact braking limits and it gets better at spotting urgent
+cases. Yet that policy recorded the most contacts of the three new policies.
+
+On the same 128 [stopping-margin episodes](risk.md), using a conservative
+estimate in place of the point estimate prevented three contacts and added
+one. The net reduction of 1.56 percentage points fell short of the five-point
+target and cost 25.7% more sender airtime.
 
 The front car receives position and speed reports called Cooperative
 Awareness Messages (CAMs) from the two cars behind it. To estimate

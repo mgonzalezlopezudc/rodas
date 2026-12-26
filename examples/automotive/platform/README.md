@@ -1,16 +1,15 @@
 # From a wireless warning to a slower car
 
-Three cars travel at 15 m/s. The front car brakes and sends a radio
-warning to both followers. This example follows the **rear** car. How
-much of its reaction time comes from communication inside the car, and
-how much comes from the way the traffic simulator updates speed?
+Three cars travel at 15 m/s. At 898 ms the front car brakes and sends a radio
+warning to both followers. Watch the rear car at 1 s. With two of the three
+controller layouts it’s already slowing down. With the third it’s still doing
+15 m/s.
 
-**At 898 ms, a 2.66 ms difference in delivery time delayed the first
-visible speed change by 100 ms.** The distributed and zonal layouts
-delivered the brake command just before the 900 ms traffic update.
-The domain controller delivered it just after. Move the warning to
-810 ms and all three layouts meet the same update. Compare
-[the six runs](#when-does-the-communication-delay-matter) before
+The distributed and zonal layouts delivered the brake command just before the
+900 ms traffic update. The domain controller delivered it just after. **A 2.66
+ms difference in delivery delayed the first visible speed change by 100 ms.**
+Move the warning to 810 ms and all three layouts catch the same update.
+Compare [the six runs](#when-does-the-communication-delay-matter) before
 interpreting the other [measurements](measurements.csv).
 
 ## Follow one command

@@ -1,11 +1,13 @@
 # How RODAS synchronizes SUMO and network events
 
-When a packet send and a traffic update share a timestamp, which position
-does the radio use? `SumoScenarioManager` runs the update before an ordinary
-priority-zero send. Between traffic updates the radio uses the most recent
-sample of position and orientation (the **pose**). The reverse path also
-has a timing rule. A speed request must arrive strictly before a traffic
-update to be submitted at that update.
+At 200 ms, a car sends a packet just as SUMO updates its position. Which
+position does the radio use? `SumoScenarioManager` runs the update before an
+ordinary priority-zero send, so the radio sees the new position. Between
+updates it uses the most recent sample of position and orientation (the
+**pose**).
+
+A speed request made at that same instant has to wait. The manager submits
+only requests that arrived strictly before the traffic update.
 
 See [which modules participate](sumo-anatomy.md), [how to configure the
 models](../../src/users-guide/ch-sumo.rst) and [where to trace the step

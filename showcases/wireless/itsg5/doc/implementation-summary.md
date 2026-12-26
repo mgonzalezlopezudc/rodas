@@ -1,6 +1,19 @@
 # RODAS ITS-G5 implementation
 
-A car can announce where it is, a roadside unit can send a warning to cars beyond its own radio range, and an equipped car can learn the signal phase for its intended turn. These showcases use one 10 MHz channel centered at 5.900 GHz. Use the [extended INET build](../../../../COMPATIBILITY.md) for the comparisons below. Stock INET 4.8.0 supports a limited profile 1 path. The synthetic road gives precise control over the radio topology. The SUMO road and intersection add sampled vehicle motion, station creation and removal, and live traffic-light state.
+The car at 60 m forwards a roadside warning to cars farther down the road.
+It's outside the warning's destination area. The cars at 120 and 180 m are
+inside it. Follow the packet through the relay to see how a warning can travel
+beyond the sender's radio range.
+
+The synthetic road lets you control which stations can hear each other as cars
+announce their positions and relay warnings. The SUMO road and intersection
+add sampled vehicle motion, station creation and removal, and live
+traffic-light state. An equipped car can then learn the signal phase for its
+intended turn.
+
+These showcases use one 10 MHz channel centered at 5.900 GHz. Use the
+[extended INET build](../../../../COMPATIBILITY.md) for the comparisons below.
+Stock INET 4.8.0 supports a limited profile 1 path.
 
 ## Architecture
 

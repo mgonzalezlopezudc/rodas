@@ -1,15 +1,14 @@
 # How a car uses motion reports to make room at a merge
 
-Two cars approach a shared lane. The car already on the main road
-(the mainline) has priority. It can slow down to let the car on the
-entrance ramp enter first. A Cooperative Awareness Message (CAM) carries
-the ramp car's position and speed. It makes no promise that the car
-will take the offered gap.
+The ramp car goes first and gets to the merge at exactly the same time as
+before. What changed? The car on the main road arrived 6.4 s later. With an 8
+s target gap, the cars swapped **crossing order**. With a 4 s target, both
+took longer to cross and the ramp car came to a stop.
 
-Compare **crossing order** with **time to cross**. In this experiment an 8 s target gap reversed
-the crossing order and delayed the mainline vehicle by 6.4 s. The ramp
-vehicle crossed at the same time as in the control. A smaller 4 s target
-delayed both vehicles and the ramp vehicle came to a stop.
+The car on the main road (the mainline) has priority. It can slow down to make
+room for the ramp car. A Cooperative Awareness Message (CAM) tells it the ramp
+car's position and speed. It makes no promise that the ramp car will take the
+gap.
 
 ![Measured approach speeds for the control, 4 s target and 8 s target](merge.png)
 

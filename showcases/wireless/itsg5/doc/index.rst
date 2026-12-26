@@ -1,10 +1,15 @@
 ITS-G5 vehicle and roadside communication
 =========================================
 
-ITS-G5 lets a vehicle send a message directly to nearby vehicles or a
-roadside unit (RSU). Start with four studies on a 10 MHz radio
-channel at 5.900 GHz. Then add moving traffic to see how a message
-can change a trip.
+Pause the roadside warning at 0.8 s. Two orange arrows leave the
+roadside unit (RSU). Neither points to the relay that carried the
+warning to both cars. Each arrow tells you where an application accepted
+the message. To see the radio hops, you need the packet captures.
+
+ITS-G5 lets a vehicle exchange messages directly with nearby vehicles
+and roadside units. Try the first four studies on a 10 MHz channel at
+5.900 GHz, then add moving traffic to see how a message can change a
+trip.
 
 * **Awareness** — How often does a moving car announce its position?
 * **Road warning** — Why does a relay forward a warning its own
@@ -92,16 +97,19 @@ in the same INI file or ``Profile1Visualized`` in ``omnetpp.ini``. In
 2D module view. These opt-in configurations leave module numbering in
 the original SUMO experiments unchanged.
 
-For each service, the display matches against the last 512 submissions and
-shows up to eight recent origin–receiver pairs. Arrows fade over 450 ms
-of simulation time (200 ms on the motorway). A loop marks endpoints whose
-icons overlap. A reception requires a matching submission in the history
-and an origin still present in the simulation. Removing a faded arrow
-does not reduce the count. Use ``*.exchangeVisualizer.displayDelays``,
-``*.exchangeVisualizer.fadeOutTime`` and ``*.exchangeVisualizer.displayExchanges``
-to adjust labels, persistence and visibility. To limit one service, set
-for example ``*.exchangeVisualizer.cam.maxExchanges = 4``.
-The separate ``Load`` benchmark bypasses the facilities services.
+Each service keeps the last 512 submissions and displays up to eight
+recent origin–receiver pairs. To count a reception, the display needs a
+matching submission in that history and an origin still present in the
+simulation.
+
+Arrows fade after 450 ms of simulation time (200 ms on the motorway).
+The count stays put. A loop means the endpoint icons overlap. Adjust
+labels, persistence and visibility with
+``*.exchangeVisualizer.displayDelays``,
+``*.exchangeVisualizer.fadeOutTime`` and
+``*.exchangeVisualizer.displayExchanges``. To limit one service, set for
+example ``*.exchangeVisualizer.cam.maxExchanges = 4``. The separate
+``Load`` benchmark bypasses the facilities services.
 
 3D views in Qtenv
 -----------------

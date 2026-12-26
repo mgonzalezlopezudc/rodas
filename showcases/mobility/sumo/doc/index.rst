@@ -1,10 +1,14 @@
 Road Traffic and Wireless Communication with SUMO
 =================================================
 
-A car may receive a message in microseconds, yet change speed only
-hundreds of milliseconds later. Follow the same event in two simulators.
+A roadside unit broadcasts the state of a traffic light at 135 ms. The
+car gets the message about 82 µs later. At the 200 ms traffic update
+it’s still doing exactly what it would have done without the message.
+Check again at 300 ms.
+
 Eclipse SUMO moves the road users in steps. Between steps, OMNeT++ and
-INET simulate the packets. RODAS connects the two.
+INET simulate the packets. Follow the request through RODAS to see which
+step can first change the car's speed.
 
 Start with **roadside telemetry** to measure radio coverage. Use the
 **signal advisory** to distinguish receiving a message, acting on it and
@@ -149,19 +153,23 @@ request after a later traffic step.
    Follow the top row from left to right, then the lower row back to
    the left. The two events at 200 ms occur in order at the same time.
 
-The equipment
-selection gives ``northCar`` a radio and leaves ``eastCar`` in background
-traffic. ``northCar`` uses its upcoming movement to interpret the received
-signal state. If the advisory is fresh and the movement is green with time
-left to reach the junction, the car requests 8.0 m/s for one second.
+Only ``northCar`` has a radio. ``eastCar`` stays in the simulation as
+background traffic. To interpret the signal, ``northCar`` checks which
+way it will cross the junction. If the advisory is fresh, the movement
+has a green light and the car can reach the junction in time, it
+requests 8.0 m/s for one second.
 
-In both SUMO backends, the message takes about 82 µs to reach ``northCar``
-in the response and no-response runs at seed set 0, SUMO seed 42, and
-equipment seed 42. The first sample affected is at 300 ms, when the car
-is at 8.0 m/s with the response and 8.52 m/s in both controls. In the
-no-delivery run a different Wi-Fi channel prevents the reception.
-``northCar`` takes 10.10 s with the response and 9.90 s in both controls,
-with no stops in these runs. ``eastCar`` takes 21.90 s in all three.
+Compare the two controls first. In the no-delivery run a different Wi-Fi
+channel prevents reception. In the no-response run ``northCar`` receives
+the message but leaves the driving to SUMO. At 300 ms the car is doing
+8.52 m/s in both controls and 8.0 m/s with the response enabled.
+
+The message takes about 82 µs to reach ``northCar`` in both runs with
+reception. These results hold for both SUMO backends at seed set 0, SUMO
+seed 42 and equipment seed 42. The speed change costs ``northCar`` 0.20
+s over the trip, from 9.90 s in both controls to 10.10 s with the
+response. It makes no stops. ``eastCar`` takes 21.90 s in all three
+runs.
 
 .. _sumo-qtenv-3d:
 

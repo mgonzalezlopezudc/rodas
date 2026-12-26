@@ -48,10 +48,10 @@ part of the road that both passed through.
    The car left at 4.899 s. The rider entered at 5.298 s. Their
    **post-encroachment time** was 5.298 − 4.899 = 0.399 s.
 
-The scanner sampled at about 10 Hz, so read that gap as roughly four
-tenths of a second. It describes two passages that already happened.
-It tells us neither when the driver saw the rider nor how much time a
-warning had to arrive.
+At about 10 samples per second, the scanner puts that gap at roughly
+four tenths of a second. It measures the time between the car leaving
+and the rider entering. We still don’t know when the driver saw the
+rider or how much time a warning had to arrive.
 
 .. _salzburg-player:
 
@@ -71,13 +71,14 @@ offline in a browser. The player interpolates positions between samples.
 The recorded clock starts at the first observation. In the live views
 the clock shows simulation time, with the first observation at 0.050 s.
 
-Press **Rider clears** and switch between **No warning** and
-**Rider VAM · 100 ms** and **Roadside · CAN and FlexRay**. Look at
-the front of the blue car relative to the dashed circle.
+Press **Rider clears** and switch among **No warning**, **Rider VAM ·
+100 ms** and **Roadside · CAN and FlexRay**. Watch the front of the blue
+car relative to the dashed circle.
+
 At 2.95 s, the first traffic sample with the rider's rear beyond the
-crossing point, the unwarned car is already 0.34 m past it. The car
-stops **6.51 m short** using the rider's reports alone and **6.75 m
-short** with the roadside warning.
+crossing point, the unwarned car is already 0.34 m past it. With the
+rider's reports alone the car stops **6.51 m short**. With the roadside
+warning it stops **6.75 m short**.
 
 The simulations measure distance along a lane to a **point**. The
 recording measures time between visits to an **area**. The point
@@ -241,10 +242,10 @@ remains valid for three seconds.
 Where does the warning spend its time?
 --------------------------------------
 
-The car accepts the DENM and generates an eight-byte CAN brake command.
-A gateway passes the command to the
-FlexRay controller. FlexRay gives that controller a scheduled time to
-transmit, so a command can be ready before it can go onto the wire.
+Once the car accepts the DENM, it sends an eight-byte brake command over
+CAN. The gateway hands the command to the FlexRay controller. Watch the
+clock between that handoff and the start of transmission in slot 3. That
+wait takes longer than the radio and CAN deliveries combined.
 
 .. figure:: media/salzburg-warning.mp4
    :class: controls no-scaled-link

@@ -1,9 +1,10 @@
 Which CAN frames reach each application?
 ========================================
 
-A radar application and an entertainment system share the same cable.
-Each sees the same traffic at its controller. How much data reaches the
-software if the controller selects just the frames it needs?
+The radar controller receives 190 frames. Its application sees 50. The
+entertainment system, on the same cable, gets 80. To account for the
+difference, inspect each controller just before and just after it
+filters incoming traffic.
 
 ``CanMac`` counts incoming frames before applying ``CanAcceptanceFilter``.
 For CAN XL, the filter can inspect a virtual channel identifier (VCID)

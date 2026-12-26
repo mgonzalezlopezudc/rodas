@@ -1,12 +1,15 @@
 # When does warning latency change rear-end contact?
 
-**A single 10 ms traffic update changed the outcome in six of 12
-matched layout comparisons.** In those six, the domain layout made
-contact while the distributed and zonal layouts stopped short.
-Each comparison uses the [same three command paths](README.md#starting-point-and-scope)
-with identical road conditions. The study deliberately puts the cars
-close to the point of contact. The counts apply to these narrow gaps
-and this warning time.
+At 12 m/s the rear car travels 12 cm in one 10 ms traffic step. In one
+comparison it had just 5 cm to spare. Missing that update meant contact with
+the car ahead.
+
+One update changed the outcome in six of 12 matched layout comparisons. In all
+six, the domain layout made contact while the distributed and zonal layouts
+stopped short. Each comparison uses the [same three command
+paths](README.md#starting-point-and-scope) under identical road conditions.
+The study deliberately puts the cars close to contact. These counts apply to
+those narrow gaps and this warning time.
 
 Watch the gap between the rear car's front bumper and the middle car's
 back bumper. SUMO reports contact if the two vehicles overlap. Compare

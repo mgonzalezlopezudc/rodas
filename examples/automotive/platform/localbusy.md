@@ -1,11 +1,14 @@
 # Can local radio measurements replace advance notice?
 
-**The local radio detected an early burst in 56 of 64 episodes
-where the congestion controller still reported less than 20% busy
-time.** The extra measurement changed 31 decisions but prevented
-only one contact and added none. The reduction of 1.56 percentage
-points fell short of the five-point target (two-sided exact McNemar
-*p* = 1).
+In episode 6063 the sender's radio measured 20.352% busy time on the channel.
+The congestion controller still reported zero. Acting on the local reading let
+the rear car stop with 12 cm to spare.
+
+The radio detected an early burst in 56 of 64 episodes where the controller
+still reported less than 20% busy time. The extra measurement changed 31
+decisions. Episode 6063 was the only one where it prevented contact, and it
+added none. The reduction of 1.56 percentage points fell short of the
+five-point target (two-sided exact McNemar *p* = 1).
 
 Read each row across the three policies. **Measured** uses the busy
 ratio from the sender's congestion controller. **Local** also checks
@@ -37,11 +40,9 @@ warning a head start, so this comparison describes sensitivity to
 relative timing. It cannot establish how often synchronized starts
 occur on real roads.
 
-In episode 6063 the local radio measured 20.352% and the effective
-ratio was zero. Selecting 15 ms instead of 30 ms moved receipt from
-30.25 to 26.31 ms after onset. The rear car first slowed one 10 ms
-SUMO update earlier and stopped with 0.12 m clearance. This was the
-only early-burst episode in which the choice changed contact.
+Why did the local reading matter in episode 6063? Selecting 15 ms instead of
+30 ms moved receipt from 30.25 to 26.31 ms after onset. The rear car first
+slowed one 10 ms SUMO update earlier and stopped with 0.12 m clearance.
 
 False notice changed 36 intervals. It helped once, in episode 6035,
 where the rear car missed all three warnings under 30 ms spacing

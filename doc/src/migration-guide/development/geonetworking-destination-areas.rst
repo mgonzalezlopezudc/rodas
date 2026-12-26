@@ -1,9 +1,10 @@
 GeoNetworking destination areas
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A hazard warning can target a section of road. The destination area tells
-GeoNetworking which stations are inside that section. The radio range
-determines which neighbors can hear a particular transmission.
+A car beside the transmitter can hear a hazard warning meant for traffic
+farther up the road. Use the destination area to tell GeoNetworking which
+stations are inside that stretch of road. Radio range determines which
+neighbors can hear each transmission.
 
 In C++, pass a ``GeoNetworkingArea`` in the request or the event for a
 Decentralized Environmental Notification Message (DENM). Enter latitude

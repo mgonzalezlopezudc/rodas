@@ -1,13 +1,14 @@
 # Choosing an INET build for RODAS
 
-Choose the INET build that supports the behavior you want to measure. Keep
-that same checkout for compiling and running RODAS. Each build has its own
-RODAS library. The launcher loads it through INET's runner and adds the
-RODAS images and NED folders.
+A car can receive an ITS-G5 warning with either build of INET. To
+measure whether a sender stays within its airtime budget, you need the
+extended build. Stock INET 4.8.0 works for the first CAN example.
 
-The [build instructions](README.md#build-on-linux) use Linux, OMNeT++ 6.5.0
-and INET 4.8.0. Install both SUMO C++ client libraries even if your first
-simulation uses no live traffic.
+Follow the [build instructions](README.md#build-on-linux) for Linux,
+OMNeT++ 6.5.0 and INET 4.8.0. Install both SUMO C++ client libraries
+even for a run without live traffic. Compile and run RODAS with the same
+INET checkout. Each build has its own RODAS library. The launcher loads
+it through INET's runner and adds the RODAS images and NED folders.
 
 ## Which build do I need?
 

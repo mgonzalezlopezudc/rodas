@@ -1,11 +1,13 @@
 # Do repeated ITS-G5 warnings prevent rear-end contact?
 
-**Two extra submissions recovered six missed warnings. Three reached the
-rear car in time to prevent contact.** With distributed control, the
-number of scenarios with contact fell from 12 to 9 out of 48. Only
-three paired outcomes changed. This leaves substantial uncertainty
-about the size and even the direction of the effect in new scenarios
-(two-sided exact paired test, *p* = 0.25).
+In episodes 14 and 26, a repeated warning got the rear car to slow down at 850
+ms. One car stopped with 1.64 m to spare. The other made contact.
+
+Two extra submissions recovered six missed warnings. Three reached the rear
+car in time to prevent contact. With distributed control, contacts fell from
+12 to 9 in 48 scenarios. Only three paired outcomes changed. That leaves
+substantial uncertainty about the size and even the direction of the effect in
+new scenarios (two-sided exact paired test, *p* = 0.25).
 
 The front car's `EmergencyBrakeApp` asks the ITS-G5 radio service to
 send one warning or to repeat it twice. The service uses the same

@@ -24,9 +24,10 @@
 
 ## Running the checks
 
-The reference release is Eclipse SUMO 1.25.0, packaged in Ubuntu 26.04 as
-`sumo=1.25.0+dfsg1-1build2`. The user guide describes the optional features
-and process requirements. [SUMO traffic](../../../doc/src/users-guide/ch-sumo.rst)
+Use Eclipse SUMO 1.25.0 for the reference run. Ubuntu 26.04 packages it as
+`sumo=1.25.0+dfsg1-1build2`. The [SUMO
+traffic](../../../doc/src/users-guide/ch-sumo.rst) chapter explains which
+optional features and external processes you need.
 
 From the RODAS root, [load the environments and build the libraries](../../../README.md#build-on-linux).
 Run the focused checks in the matching mode. The event-chain tests use
@@ -90,11 +91,11 @@ rodas -u Cmdenv -c General -r 0 --record-eventlog=true \
 python3 "$RODAS_ROOT/tests/misc/sumo/check-showcase.py" cars.fcd.xml basic.elog
 ```
 
-Supply additional event logs to compare ordered traffic and packet records.
-For Qtenv, run the `General` and `NoRoadOverlay` configurations with event
-logging, then include both logs in the same checker invocation. To compare
-the two backends, make a second recording with
-`'--*.sumoManager.backend="embedded"'` and pass both logs to the checker.
+To compare runs, pass the checker both event logs. It compares traffic and
+packet records in order. For a Qtenv comparison, record `General` and
+`NoRoadOverlay` with event logging enabled. To compare backends, make a second
+recording with `'--*.sumoManager.backend="embedded"'` and pass both logs to
+the checker.
 
 ## Visual inspection
 

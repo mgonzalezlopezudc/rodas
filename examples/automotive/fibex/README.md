@@ -1,11 +1,13 @@
 # Import a FlexRay transmit schedule
 
-A FlexRay schedule tells each electronic control unit (ECU) when it may
-send. A Field Bus Exchange Format (FIBEX) file can describe that schedule
-as a series of references. This example shows how the
-[RODAS importer](../../../python/rodas/automotive/fibex.py) turns those
-references into transmit buffers, then checks whether the listener sees
-the same frames as in the [passive bus example](../../flexray/README.md).
+Replace all four transmit buffers in the [passive bus
+example](../../flexray/README.md). Can the listener tell? Compare the slot
+numbers and reception times before and after the change.
+
+A Field Bus Exchange Format (FIBEX) file uses references to describe when each
+electronic control unit (ECU) may send. The [RODAS
+importer](../../../python/rodas/automotive/fibex.py) follows those references
+to rebuild the FlexRay transmit buffers.
 
 In [passive.fibex.xml](passive.fibex.xml), the sender and responder own
 key slots 1 and 2. These slots carry startup and synchronization frames

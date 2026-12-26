@@ -4,13 +4,15 @@
 
 ## 4. Payload-dependent CAN bit stuffing and DBC signal timing
 
-**Two CAN messages with the same payload size can fall on opposite sides
-of a deadline.** Classical Controller Area Network (CAN) inserts a complementary
-bit after five identical bits from the start of the frame through the
-cyclic redundancy check (CRC). A signal change can alter both the payload
-and its CRC. A CAN database (DBC) file specifies how to pack those signals into bytes.
-Realistic timing also requires their values over time and the instants
-when the sender makes each message ready.
+Change a sensor reading and a frame can miss a deadline even though it carries
+exactly the same number of bytes. Classical Controller Area Network (CAN)
+inserts the opposite bit after five identical bits from the start of the frame
+through the cyclic redundancy check (CRC). A new reading can change both the
+payload and its CRC.
+
+A CAN database (DBC) file tells you how to pack those signals into bytes. To
+reconstruct timing, you also need the signal values over time and the instants
+when the sender made each message ready.
 
 [Nolte, Hansson and Norström, 2002, §6](https://www.es.mdh.se/pdf_publications/352.pdf)
 already compared real and random data. In roughly 25,000 extended-format
@@ -101,14 +103,15 @@ decisions, the trip to the central processor cannot fully explain it.
 
 ## 6. Joint scheduling of ECU tasks and network transmissions
 
-**A small change in task completion time can cost an entire bus cycle.**
-For example, a gateway is a device that receives a message on one network
-and prepares it for another. Finishing that work just after the assigned
-transmission slot starts can leave a new command waiting for the next cycle.
-The [gateway](../gateway/) sends the latest buffered value in slot 3 every
-5 ms. Its [FlexRay controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc)
-selects the buffer version at slot start. The diagram assumes an existing
-valid value, one update and no later overwrite.
+A gateway finishes preparing a command just after its slot starts. The first
+bit has yet to go out, but the controller has already chosen the old value. A
+small change in completion time can cost an entire cycle.
+
+The [gateway](../gateway/) receives a message on one network and prepares it
+for another. Every 5 ms, its [FlexRay
+controller](../../../src/rodas/linklayer/flexray/FlexRayController.cc) selects
+the latest buffered value at the start of slot 3. The diagram assumes a valid
+value in the buffer, one update and no later overwrite.
 
 ```mermaid
 flowchart LR

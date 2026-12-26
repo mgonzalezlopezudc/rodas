@@ -1,8 +1,16 @@
 # Native fixture compilation
 
-**Build the tester once per extended CI job.** This reduces recompilation when the tester changes and keeps warm suite time similar.
+The [first extended
+run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51606079937)
+after the guard and model changes at `cbcc564` took 8 min 29 s. In each mode
+the logs showed 137 builds of `RodasProtocolTester.cc`, up from 34 in the
+[earlier study](runner-scaling.md). The compiler cache served 208 of 470
+eligible calls. Both the tester and 43 fixtures had changed since `97af954`,
+so those totals alone cannot explain individual misses.
 
-The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51606079937) after the guard and model changes at `cbcc564` took 8 min 29 s. In each mode 208 of 470 cacheable compilations hit. The native logs show 137 builds of `RodasProtocolTester.cc`, up from 34 in the [earlier study](runner-scaling.md). The tester implementation and 43 fixtures changed since `97af954`. Aggregate statistics alone cannot attribute individual misses.
+Build the tester once per extended CI job. The payoff comes when the tester
+changes. With a warm cache, the two strategies finished within about 1% of
+each other.
 
 ## Measurement plan
 

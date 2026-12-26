@@ -1,10 +1,14 @@
 # Three controllers on a CAN bus
 
-Run the same [network](CanBusExample.ned) five ways. Its three electronic
-control units (ECUs) represent the powertrain, body electronics and a
-diagnostic tester. Each `CanNode` has a `CanApp` that submits messages, a
-queue, a `CanMac` controller that competes for access and a `CanPhy`
-transceiver that calculates frame timing. One `CanBus` connects them all.
+At 1 ms the powertrain, body electronics and diagnostic tester all try to
+send. The tester waits through two transmissions before it gets a turn. In
+another run the tester sends a single message and the body controller counts
+eleven frames.
+
+Run the same [network](CanBusExample.ned) five ways. Each electronic control
+unit (ECU) is a `CanNode`. Its `CanApp` submits messages to a queue, `CanMac`
+competes for access and `CanPhy` calculates frame timing. One `CanBus`
+connects the three ECUs.
 
 After [building and activating RODAS](../../README.md#build-on-linux), run
 these commands from `examples/can`. Each [configuration](omnetpp.ini)

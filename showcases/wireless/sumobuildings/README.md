@@ -1,9 +1,10 @@
 # How a building footprint blocks a radio path
 
-Can a rectangle on a SUMO road map change packet delivery? The RODAS
-[conversion script](convert-buildings.py) turns a warehouse footprint
-into a three-dimensional object for INET. The simulation then uses
-two stationary radios and the saved geometry. It needs no moving traffic.
+Leave both radios in place and put a warehouse between them. The next
+broadcast never reaches the receiver. The RODAS [conversion
+script](convert-buildings.py) turns a rectangle on a SUMO map into a solid
+obstacle for INET. Once you have the geometry, you can run this comparison
+without moving traffic.
 
 In [SumoBuildings](SumoBuildings.ned), the antennas are 80 m apart at
 the same height (2 m) and the same northing (y = 80 m). The warehouse

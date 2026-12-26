@@ -9,16 +9,16 @@ Gateways, ECU scheduling and brake commands
    :align: center
    :width: 100%
 
-A following car receives a wireless brake warning. When does its brake
-actuator get the command? Start with ``Domain`` in
-``examples/automotive/platform``. Follow the numbered command through
-the Controller Area Network (CAN), a processor and a gateway. The
-gateway sends one copy over Ethernet to a monitor and writes another
-to a scheduled FlexRay slot. The FlexRay copy drives the actuator.
+Pause the simulation at 813 ms. The Ethernet monitor has a copy of the
+brake command. In one run the actuator has it too. In another, a cut
+wire has left it waiting. Both runs look the same from the monitor.
 
-Compare the two arrival times before looking at speed. An early Ethernet
-arrival confirms that the gateway processed the command. The actuator
-may still be waiting for its slot.
+Start with ``Domain`` in ``examples/automotive/platform``. The following
+car receives a wireless warning. Trace its numbered command through the
+Controller Area Network (CAN), a processor and a gateway. The gateway
+sends a copy over Ethernet to the monitor and writes another to a
+scheduled FlexRay slot. **Only the FlexRay copy drives the actuator.**
+Even on a healthy link, that copy may have to wait for its slot.
 
 .. _ug:sec:platform:gateway:
 
@@ -215,9 +215,9 @@ history of the missing updates.
 When do a few milliseconds matter?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the recorded platform comparison the traffic simulation uses 100 ms
-steps. The two actuator columns show **elapsed** times from the warning. The last column gives **simulation times** for the first
-observed speed decrease.
+The traffic simulator updates the cars every 100 ms in these runs. Read
+the two actuator columns as **elapsed time** since the warning. The last
+column gives the **simulation time** when the car first slowed down.
 
 .. list-table:: Two warning times on the same road
    :header-rows: 1
@@ -239,10 +239,11 @@ observed speed decrease.
      - 1.507 ms
      - 1.000 / 1.000 s
 
-The RODAS manager samples motion from the traffic simulator (SUMO)
-before it submits the queued speed requests at each step. A request submitted at 900 ms can
-first affect the sample at 1,000 ms. All three layouts make that
-submission for the 810 ms warning.
+At each step the RODAS manager reads the cars' motion from the traffic
+simulator (SUMO) before submitting queued speed requests. All three
+layouts get the 810 ms warning to the actuator in time for submission at
+900 ms. By then the manager has already read the speed at 900 ms. The
+first sample that can change is the one at 1,000 ms.
 
 Now run ``DistributedLate``, ``ZonalLate`` and ``DomainLate``. Follow
 the 898 ms warning across the 900 ms boundary. Times below are absolute.

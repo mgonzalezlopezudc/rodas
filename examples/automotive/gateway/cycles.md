@@ -1,16 +1,16 @@
 # FlexRay cycle sensitivity
 
-How does the FlexRay cycle length affect the first update a receiver
-can use? In the [gateway example](README.md), the source publishes one
-Controller Area Network (CAN) frame every 10 ms. The `CanGateway` host
-writes the bytes to a buffer. The FlexRay controller can send that buffer
-once per cycle in slot 3. A peer can use the frame only after it joins the
-cluster.
+The first update comes at 50 ms. With a 2.5 ms FlexRay cycle the last peer has
+already joined at about 42 ms. Stretch the cycle to 5 or 10 ms and the last
+peer joins at about 62 or 102 ms. What happens to the values sent while that
+peer is still starting up?
 
-The last peer joined at about 42, 62 and 102 ms for cycles of 2.5, 5 and
-10 ms respectively. The first update came at 50 ms. Only the shortest
-cycle had all receivers ready by then. The CAN traffic, Ethernet link,
-FlexRay bit rate, payload size and individual slot duration stayed the same.
+In the [gateway example](README.md), the source publishes one Controller Area
+Network (CAN) frame every 10 ms. The `CanGateway` host writes the bytes to a
+buffer. The FlexRay controller can send the buffer once per cycle in slot 3.
+Only peers that have joined the cluster can use the frame. The CAN traffic,
+Ethernet link, FlexRay bit rate, payload size and individual slot duration
+stay the same across runs.
 
 ## Step 1. Fit each cycle to the supported schedule
 

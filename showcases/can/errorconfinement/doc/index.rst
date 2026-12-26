@@ -1,10 +1,14 @@
 How a CAN controller isolates a faulty transmitter
 ==================================================
 
-Can the healthy controller still send while its neighbor repeatedly
-fails? Follow ``faultyEcu`` through two runs. Its physical layer (``CanPhy``)
-injects errors on selected attempts. Its controller (``CanMac``) counts
-transmit errors (TEC) and each receiver counts receive errors (REC).
+The faulty controller fails to send 32 times in a row. The observer
+still gets all 15 frames from the healthy controller. To find out how
+the two share the bus during the fault, follow ``faultyEcu`` through two
+runs.
+
+Its physical layer (``CanPhy``) injects errors on selected attempts. Its
+controller (``CanMac``) counts transmit errors (TEC) and each receiver
+counts receive errors (REC).
 
 The first 16 injected errors move the sender from **error active** to
 **error passive**. It can still send, but its error flag no longer drives

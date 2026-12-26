@@ -2,7 +2,11 @@
 
 [Research review](README.md) · Topics 9 and 15
 
-**A receiver can lose track of a vehicle or pedestrian even when every transmitted packet arrives promptly.** Congestion control can postpone the next report. An object selector can also leave a particular pedestrian out of a succession of reports. To distinguish them, record when each object was last reported and when the receiver stopped using that information.
+Every packet can arrive on time and a receiver can still lose track of a
+pedestrian. A roadside station might keep sending reports that leave the
+pedestrian out. Congestion control might delay the entire next report. Record
+when the sender last included each object and when the receiver stopped using
+that information.
 
 ## 9. When congestion control interrupts vehicle following
 
@@ -39,7 +43,10 @@ In the [connected driving example](../connected/), shortening the age limit to 8
 
 ## 15. Which objects to report under congestion
 
-**A useful object report depends on what the receiver already knows.** A nearly stationary pedestrian looks predictable to a roadside sensor. A driver whose receiver missed the first report may have no track at all. The value of information (VoI) is the expected benefit of sending that observation.
+A pedestrian waiting at the curb looks predictable to a roadside sensor. A
+driver whose receiver missed the first report may have no track at all. The
+**value of information** (VoI) is the expected benefit of sending that
+observation. It depends on what the receiver already knows.
 
 [ETSI TS 103 324 V2.1.1, §6.1.2.3 and Annex E](https://www.etsi.org/deliver/etsi_ts/103300_103399/103324/02.01.01_60/ts_103324v020101p.pdf#page=16) already distinguishes pedestrian and vehicle inclusion rules in configuration 1. It recommends refreshing pedestrian reports as a group when one is overdue. For stations supporting multichannel operation, it recommends omitting low-value objects when needed to respect resource limits. Ranking objects in Collective Perception Messages (CPMs) has substantial precedent.
 

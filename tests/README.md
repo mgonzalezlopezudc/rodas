@@ -1,6 +1,12 @@
 # Running RODAS checks
 
-Read [How RODAS verifies its models](../doc/project/guide/test-management.md) to understand what a passing test establishes. See [test status and quality](STATUS.md) for the latest recorded results, file classifications and open standards questions. The [independent review reports](reports/README.md) trace findings and corrections across successive reviews.
+A simulation can finish successfully even if a packet misses its deadline.
+Check the test verdict as well as the exit status. [How RODAS verifies its
+models](../doc/project/guide/test-management.md) explains how to tell what a
+pass establishes. Use [test status and quality](STATUS.md) to find the latest
+recorded results, file classifications and open standards questions. The
+[independent review reports](reports/README.md) trace findings and corrections
+across reviews.
 
 For every new or changed test, [classify its claims and record one independent review](quality/README.md#review-a-change). Use Terra 6.1 High for routine checks and Sol 6.2 Medium for complex ones. [Enable the pre-push hook](quality/README.md#before-pushing) once per clone and run `make check-python` before pushing. GitHub Actions checks the same records on pull requests and pushes to main.
 
@@ -55,7 +61,10 @@ The default interval is two seconds **between requests**. Two active runs are ea
 
 ### Reading the performance summary
 
-Start with the phase that grew on a comparable run. The studies below used different revisions and fixture counts, so their percentage improvements cannot be added.
+If a run took longer, first find the phase that grew on a comparable run. Use
+the measurements below to investigate that phase. The studies used different
+revisions and fixture counts, so adding their percentage improvements would
+give a misleading total.
 
 | Slow phase | What to check first | Measurements |
 | --- | --- | --- |
@@ -76,7 +85,12 @@ A package `hit` means the cached installation succeeded. A `miss` means the runn
 
 The artifact keeps up to 12 earlier distinct commits, newest first. Reruns replace the sample for that commit. The summary flags a sustained slowdown when the last two matching commits each take at least 20% longer than the median of at least three earlier matching commits. For setup, the package and compiler cache states must also match. Older records without setup data are skipped for that comparison. This threshold is a review aid. Check the compiler hit rates and rerun before attributing a change to the code.
 
-Extended summaries group complete fixture times by directory, using the protocol name under `tests/protocol`. Compare worker seconds to find where the suite spends time. Four workers can each spend one second in a single second of wall time. The table shows the median and 90th percentile (P90) across fixtures in each family. P90 uses the nearest rank, so it equals the maximum for fewer than ten observations.
+Four workers can each spend one second running a fixture in the same second of
+wall time. Compare worker seconds to see where the suite spends time. Extended
+summaries group fixture times by directory, using the protocol name under
+`tests/protocol`. They show the median and 90th percentile (P90) across
+fixtures in each family. P90 uses the nearest rank, so it equals the maximum
+for fewer than ten observations.
 
 With three or more matching warm commits, the summary also shows the median and P90 of native wall time and the fraction of native compiler calls served from cache across those commits. Small samples are sensitive to a single slow runner.
 

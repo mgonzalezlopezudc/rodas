@@ -1,8 +1,9 @@
 # Following packets on the Qtenv canvas
 
-Why does a relay forward a warning without getting an orange arrow?
-The canvas shows activity at three different layers. The orange arrows
-end only where a receiving application accepts the warning.
+At 0.8 s the relay has already forwarded the warning. You can see radio
+traffic around it, yet neither orange arrow ends there. The canvas shows
+activity at three layers. Only an application that accepts the warning gets an
+orange arrow.
 
 With the [extended RODAS build](../../README.md#extended-framework) active,
 run the following from the repository root.

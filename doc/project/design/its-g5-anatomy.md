@@ -1,10 +1,20 @@
 # How an ITS-G5 station sends a position report or a warning
 
-Use the [ITS-G5 user guide](../../src/users-guide/ch-its-g5.rst) for configuration
-and the [developer guide](../../src/developers-guide/ch-its-g5.rst) to
-follow a warning through the code.
+A car announces its position to its neighbors. A roadside unit warns drivers
+beyond its own radio range. Both use
+[`ItsStation`](../../../src/rodas/node/its/ItsStation.ned), but the
+destination determines what the next station does with the packet.
 
-On a simulated road, a car can announce where it is, and a roadside unit can warn vehicles about an event beyond its own radio range. `ItsStation` provides both paths. A Cooperative Awareness Message (CAM) carries awareness data such as a vehicle's position and motion. A Decentralized Environmental Notification Message (DENM) carries an event whose recipients are in a geographic area. Both use the Basic Transport Protocol (BTP) over GeoNetworking and ITS-G5 radio access. [Station composition](../../../src/rodas/node/its/ItsStation.ned)
+A Cooperative Awareness Message (CAM) carries information such as a vehicle's
+position and motion to nearby stations. A Decentralized Environmental
+Notification Message (DENM) describes an event for recipients in a geographic
+area. Both use the Basic Transport Protocol (BTP) over GeoNetworking and
+ITS-G5 radio access.
+
+Use the [ITS-G5 user guide](../../src/users-guide/ch-its-g5.rst) for
+configuration and the [developer
+guide](../../src/developers-guide/ch-its-g5.rst) to follow a warning through
+the code.
 
 The model uses unsigned messages on one fixed 10 MHz channel per station. The simulation supplies the geographic coordinate system. For state ownership, timing and congestion feedback, see the [ITS-G5 model architecture](its-g5-model-architecture.md).
 
@@ -55,10 +65,11 @@ Two cars can communicate directly on the same channel without associating with a
 | **1** | `p`, legacy 10 MHz OFDM | `Ieee80211LlcLpd` adds LLC/SNAP. |
 | **2** | `bd`, with native 10 MHz next-generation vehicular (NGV) and legacy 10 MHz OFDM modes | `ItsG5Llc` uses EtherType Protocol Discrimination (EPD) for native NGV and LLC/SNAP for backward-compatible `NON_NGV_10`. |
 
-**Example with both profiles.** In the [mixed-profile showcase](../../../showcases/wireless/itsg5/doc/profiles.rst),
-the profile 1 receiver accepted three CAMs and one DENM when the profile
-2 sender used `NON_NGV_10`. It accepted none of either kind with native
-NGV. Both runs lasted four seconds on the same channel.
+In the [mixed-profile
+showcase](../../../showcases/wireless/itsg5/doc/profiles.rst), the profile 1
+receiver accepted three CAMs and one DENM when the profile 2 sender used
+`NON_NGV_10`. With native NGV it accepted no messages of either kind. Both
+runs lasted four seconds on the same channel.
 
 Setting `ItsStation.legacyGeoNetworking` enables that format for GeoNetworking on the profile 2 station, including on relay output. `ItsG5Llc` applies the fallback when the packet has no explicit `ItsG5TransmissionReq`. Otherwise, the request selects the format. With neither a request nor a matching legacy EtherType, the default is native NGV. A profile 2 receiver identifies the encapsulation from the PHY mode reported by the radio. [LLC selection](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5Llc.cc), [packet format request](../../../src/rodas/linklayer/ieee80211/itsg5/ItsG5TransmissionReq.msg)
 

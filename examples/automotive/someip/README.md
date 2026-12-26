@@ -1,10 +1,11 @@
 # SOME/IP discovery and echo
 
-Can a vehicle controller find a service and still fail to use it? Compare
-`Echo`, `WrongInstance` and `WrongMethod`. The client needs to find the
-right **instance** (a particular provider of a service) before it can call a
-**method** (an operation that provider implements). Only the last step tests
-whether the provider will actually answer the call.
+The client gets no reply in either `WrongInstance` or `WrongMethod`. Only one
+of those clients ever got as far as making a call.
+
+Compare both runs with `Echo`. The client must first find the right
+**instance** (a particular provider of a service). Then it can call a
+**method** (an operation that provider implements) and wait for an answer.
 
 SOME/IP is an automotive protocol for exchanging service messages over IP.
 In [this network](SomeIpNetwork.ned) two INET `StandardHost` nodes run the

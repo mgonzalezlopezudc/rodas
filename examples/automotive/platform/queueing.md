@@ -1,10 +1,13 @@
 # When radio congestion and processor queueing coincide
 
-**Letting the brake task interrupt background work prevented 20 contacts
-in light radio traffic and 19 in heavy radio traffic.** Each comparison
-covers the same 128 simulated episodes. Preemption added no contacts.
-The difference between traffic levels was small compared with the
-uncertainty in the estimate.
+In episode 4004 the warning arrived so late that the processor had finished
+its background work. The brake task started immediately. The cars still made
+contact.
+
+Across the same 128 simulated episodes, letting the brake task interrupt
+background work prevented 20 contacts in light radio traffic and 19 in heavy
+traffic. Preemption added none. The difference between the two loads was small
+compared with the uncertainty in the estimate.
 
 `AutomotiveEcu` spends 30 ms of each 40 ms period on a lower-priority
 job. A brake command can interrupt the job (**Preempt**) or wait for it

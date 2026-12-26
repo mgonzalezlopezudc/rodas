@@ -1,10 +1,12 @@
 # When does a scheduled brake command miss the traffic update?
 
-**The domain layout delayed the first slower speed sample by 3 ms on
-average at all six SUMO steps.** The distribution changed sharply. At
-1 ms resolution all 100 incident times showed a delay of 1–5 ms. At
-100 ms resolution 97 showed a tie and three showed a 100 ms delay.
-The [original benchmark](README.md) hit one of those three at 898 ms.
+At 100 ms resolution, the domain layout tied the distributed layout 97 times
+out of 100. At 1 ms resolution it was slower every time. The mean delay was
+**3 ms at all six SUMO step sizes**.
+
+The three delays at coarse resolution were each 100 ms. At fine resolution the
+delays ranged from 1 to 5 ms. The [original benchmark](README.md) caught one
+of those three 100 ms delays at 898 ms.
 
 The traffic step is the time between two updates of vehicle motion in
 SUMO. The incident phase is the time of the lead car's brake event

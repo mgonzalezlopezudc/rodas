@@ -1,10 +1,10 @@
 # FlexRay example results
 
-All three networks took about **50.046 ms** to bring every electronic
-control unit (ECU) into normal active operation. The two-channel network
-starts the procedure later because it first wakes up both channels. See
-the [three example networks](../../../../../examples/flexray/README.md)
-and [schedule](notes.md).
+The two-channel network wakes both channels before it starts the cluster.
+Start the stopwatch at the first controller's run command instead, and all
+[three example networks](../../../../../examples/flexray/README.md) take about
+**50.046 ms** to bring every electronic control unit (ECU) into normal active
+operation. See the [schedule](notes.md).
 
 The table uses run 0, seed set 0, a 240 ms time limit and 1 fs resolution.
 The standalone RODAS release runs on OMNeT++ 6.5.0 with INET 4.8.0

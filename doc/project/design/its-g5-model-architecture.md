@@ -1,12 +1,14 @@
 # ITS-G5 model architecture
 
-A car can move between measuring its position and sending that position
-over the radio. To explain the age of a Cooperative Awareness Message
-(CAM), follow three decisions. The **facilities service** decides when
-to generate the report. The GeoNetworking router chooses the destination.
-The medium access control (MAC) layer decides when transmission can start.
-A Decentralized Environmental Notification Message (DENM) follows the
-same layers but identifies an event that may outlive several packets.
+A car records its position at 1.000 s. Its radio starts sending the report at
+1.025 s. The position in this Cooperative Awareness Message (CAM) is already
+25 ms old when transmission begins.
+
+To account for that time, start at the **facilities service**, which decides
+when to generate the report. The GeoNetworking router chooses the destination.
+The medium access control (MAC) layer decides when transmission can start. A
+Decentralized Environmental Notification Message (DENM) follows the same path
+but identifies an event that can outlive several packets.
 
 Start with [station composition](its-g5-anatomy.md), the [user guide](../../src/users-guide/ch-its-g5.rst)
 or the [developer walkthrough](../../src/developers-guide/ch-its-g5.rst).

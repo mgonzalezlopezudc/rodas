@@ -1,10 +1,13 @@
 # Scheduled LIN body electronics
 
-In a Local Interconnect Network (LIN), a master controller decides when
-each device may send. A header asks for the data associated with one
-identifier. The device that supplies those data is the **publisher**. A
-header and its response together make a frame. A **slot** reserves time
-for this exchange, even when nobody responds.
+The master starts five headers. The monitor sees four complete frames. In the
+nominal run, the fifth header starts with only 1 ms left on the clock. The
+header alone needs 1.771 ms.
+
+On a Local Interconnect Network (LIN), the master decides when each device may
+send. Its header asks for data by identifier. The device that answers is the
+**publisher**. The header and response make up a frame. A **slot** reserves
+time for both, even if nobody answers.
 
 In [LinBodyNetwork](LinBodyNetwork.ned), RODAS `LinBus` models both the
 master and the time occupied on the wire. Three `LinNode` modules model

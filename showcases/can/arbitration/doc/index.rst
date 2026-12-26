@@ -1,8 +1,10 @@
 Which CAN frame goes first?
 ===========================
 
-At 1 ms, four electronic control units (ECUs) all have a frame ready.
-The brake controller wins. What happens to the other three frames?
+At 1 ms, four electronic control units (ECUs) have a frame ready. The
+brake controller wins. The powertrain controller loses, waits 226 µs and
+sends. It does this 100 times in 200 ms. Every lost bid costs time, yet
+it sends just as many frames as the winner.
 
 Each ``CanApp`` supplies a frame to its interface. ``CanMac`` offers a
 candidate through ``CanPhy``. The shared ``CanBus`` compares identifiers
@@ -116,9 +118,10 @@ the end of the run. For example, 6,368 × 8 / 0.199 gives 256,000 bit/s. Bit rat
 switching (BRS) lets CAN FD send the data portion faster while keeping
 arbitration at 500 kbit/s.
 
-Read the 31.8-fold gain as a comparison of these workloads. The payload
-size, data rate **and send interval** change across the four runs.
-These values describe achieved goodput under the configured loads.
+The CAN XL run delivers 31.8 times as many payload bits per second as
+the Classical run. The payload size, data rate **and send interval** all
+change. Use that ratio to compare the configured workloads. To isolate
+one setting, hold the others fixed.
 
 .. list-table:: Payload goodput across CAN protocol generations (0.199 s active window)
    :header-rows: 1

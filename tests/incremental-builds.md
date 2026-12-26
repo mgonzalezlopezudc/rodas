@@ -1,6 +1,16 @@
 # Incremental native builds
 
-The [first extended run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51641451208) of `c04c60f` took 6 min 35 s. Its native compiler logs recorded 69 FlexRay misses and 31 CAN misses in each mode. A [repeat on the same commit](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51644016174) took 3 min 14 s. The repeat hit all 195 native compiler calls per mode. Over the whole job debug hit 333 of 334 calls and release hit all 334. All 197 fixtures passed with the same 272 verified runs per mode.
+The [first extended
+run](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51641451208) of
+`c04c60f` took 6 min 35 s. A [repeat on the same
+commit](https://github.com/mgonzalezlopezudc/rodas/actions/runs/51644016174)
+took 3 min 14 s. Both passed all 197 fixtures with the same 272 verified runs
+per mode.
+
+Look at what the compiler rebuilt. In each mode the first run recorded 69
+FlexRay cache misses and 31 CAN misses. On the repeat, all 195 native compiler
+calls per mode hit the cache. Across the whole job debug hit 333 of 334 calls
+and release hit all 334.
 
 ## Reproducible message descriptors
 

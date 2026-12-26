@@ -1,11 +1,13 @@
 # Automotive experiments and implementation report
 
-A car brakes and sends a warning. A second car receives it within
-a millisecond. Why can another 100 ms pass before the second car
-slows down? Start with [connected braking](connected/) to follow the
-message through a radio link, a vehicle network and the road traffic
-simulator (SUMO). Then use the [vehicle platform](platform/) to change
-where the car processes the command.
+The rear car gets the warning in less than a millisecond. Its brakes get the
+command nearly two milliseconds later. Yet the first drop in speed appears
+**190 ms** after the car ahead started braking.
+
+Start with [connected braking](connected/) to follow the warning through the
+radio, the vehicle network and the road traffic simulator (SUMO). Then move
+the warning closer to a traffic update in the [vehicle platform](platform/)
+and change where the car processes it.
 
 ## Choose an experiment
 

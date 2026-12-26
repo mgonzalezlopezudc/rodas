@@ -1,9 +1,9 @@
 # Which paths through a junction share a traffic light?
 
-A **movement** is one route through a junction, from an incoming lane to
-an outgoing lane. This example has three movements but only two signal
-indices. Both routes from the west follow the same signal, so their lights
-change together.
+Watch the two routes from the west. Their lights always change together, even
+though the cars take different paths. Each path from an incoming lane to an
+outgoing lane is a **movement**. This junction has three movements and only
+two signal indices because the two western movements share an index.
 
 ```mermaid
 flowchart LR

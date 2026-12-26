@@ -115,11 +115,10 @@ The report received at 10.285 s took just 0.208 ms to arrive. At the
 11.6 s pause, **1.3 s** had passed since then. Only a new reception
 can change the delay display.
 
-Imagine tracking the car by leaving a marker at its last reported
-position. The marker would stay still for **three seconds**, until
-13.285 s. By then the car was **25 m** from the marker. To find out
-how long a tracker has to rely on an old position, measure the time
-between successive receptions.
+Leave a marker at the car's last reported position. It would sit there
+for **three seconds**, until 13.285 s. By then the car was **25 m**
+away. To measure how long a tracker has to rely on an old position,
+subtract successive reception times.
 
 Do two arrows mean both stops heard the same report?
 ----------------------------------------------------
@@ -178,7 +177,8 @@ reports. All **37** reports unique to stop 526 came after the turn.
 Of the 18 that neither site heard, three came at the start of the
 trip and 15 at the western bend.
 
-The choice of site depends on what you want to improve.
+Stop 526 fills one gap and leaves the other. Which stretch of road do
+you need to cover?
 
 * **Keep tracking the car after the turn.** Stop 526 supplies every
   remaining report on Juana de Vega.

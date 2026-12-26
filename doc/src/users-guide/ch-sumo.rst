@@ -9,23 +9,24 @@ Traffic Co-Simulation with Eclipse SUMO
    :align: center
    :width: 100%
 
-A warning reaches a car at 135 ms. The car asks to slow down.
-Why might the first speed change appear at 300 ms?
+A warning reaches a car at 135 ms. The car asks to slow down. At 200 ms
+you check the speed and find it unchanged. The request can be on time
+and still have no visible effect until 300 ms.
 
-Eclipse SUMO (Simulation of Urban MObility) advances vehicles,
-pedestrians and traffic lights. OMNeT++ schedules network events.
-**Co-simulation** means that the two simulations exchange information
-while they run. RODAS supplies SUMO positions to the radios and passes
-requests from network applications back to SUMO.
+Two clocks matter here. OMNeT++ schedules each network event at its own
+timestamp. Eclipse SUMO (Simulation of Urban MObility) advances
+vehicles, pedestrians and traffic lights in steps. In **co-simulation**
+the two exchange information as they run. RODAS gives the radios their
+positions from SUMO and sends the applications' requests back to SUMO.
 
 .. _ug:sec:sumo:theory:
 
 Follow a request across two traffic steps
 -----------------------------------------
 
-OMNeT++ handles each event at its own timestamp. SUMO advances traffic
-in fixed steps. With a 100 ms step, the network uses one set of positions
-and speeds, called a **snapshot**, from 100 ms until the 200 ms update.
+With a 100 ms traffic step, the network uses one set of positions and
+speeds, called a **snapshot**, from 100 ms until the 200 ms update.
+Follow the warning across the next two updates.
 
 1. At 135 ms the application receives the warning. It queues a speed
    request using the 100 ms snapshot.

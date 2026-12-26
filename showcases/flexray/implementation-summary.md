@@ -1,10 +1,17 @@
 # FlexRay in RODAS
 
+The sender writes 50 updates. The receiver gets ten. Each of those ten arrives
+in just 0.036 ms on average. Where did the other 40 go?
+
+In the workload study the sender writes every millisecond, but its FlexRay
+slot comes around once every 5 ms. A newer value can replace an older one in
+the buffer before it ever reaches the wire.
+
 FlexRay gives electronic control units (ECUs) a repeating schedule for
-exchanging data. Each ECU runs the schedule on its own oscillator and
-uses frames from other ECUs to keep time. A **static slot** reserves a
-fixed transmission opportunity every cycle. In the **dynamic segment**,
-an earlier transmission can delay later slots on the same channel.
+exchanging data. Each ECU runs the schedule on its own oscillator and uses
+frames from other ECUs to keep time. A **static slot** reserves a fixed
+transmission opportunity every cycle. In the **dynamic segment**, an earlier
+transmission can delay later slots on the same channel.
 
 The [example networks](../../examples/flexray/README.md) show how the
 controllers start and agree on the time. The [showcases](index.rst)

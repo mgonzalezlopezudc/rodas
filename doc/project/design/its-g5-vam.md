@@ -1,9 +1,9 @@
 # VRU Awareness Messages over ITS-G5
 
-A Vulnerable Road User Awareness Message (VAM) describes the sender. In
-[Salzburg](../../../showcases/wireless/itsg5/salzburg) the rider reports
-a position, heading and speed. The turning car decides whether to brake.
-A different receiver can use the same report to make its own decision.
+In [Salzburg](../../../showcases/wireless/itsg5/salzburg) a rider reports a
+position, heading and speed. The turning car decides whether to brake. The
+rider's Vulnerable Road User Awareness Message (VAM) describes the sender, so
+another receiver can use the same report to make its own decision.
 
 ## Wire format
 

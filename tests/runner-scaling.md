@@ -1,6 +1,16 @@
 # Scaling RODAS verification
 
-**Use four smoke workers when the runner is dedicated to smoke.** Stock CI now [shares those workers with the focused fixtures](ci-turnaround.md#scheduling-smoke-and-native-checks). Keep one runner per mode and isolated fixture probes. Extended CI now [builds the common tester once](compiler-performance.md). The smoke checks took roughly half as long in paired measurements. The full workflow also includes setup, compilation, native fixtures and reporting.
+Four workers roughly halved the time spent on smoke checks in paired runs.
+Splitting the native suite across more machines was less attractive. With two
+runners the estimated debug time fell by 10%, while total runner time rose by
+65%. Each machine had to set up its own environment.
+
+Keep one runner per mode and isolate each fixture's probe. Give smoke checks
+all four workers when they have the runner to themselves. Stock CI [shares
+those workers with the focused
+fixtures](ci-turnaround.md#scheduling-smoke-and-native-checks). Extended CI
+[builds the common tester once](compiler-performance.md). Include setup,
+compilation, native fixtures and reporting when comparing whole workflows.
 
 ## Study design
 

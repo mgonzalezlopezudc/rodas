@@ -4,11 +4,10 @@
 
 ## 11. Identify why yielding can delay both vehicles
 
-**Why might a car on an entrance ramp stop even when a car on the
-main road slows to make room?** In RODAS the car on the main road has
-priority. The ramp car can keep yielding while the other car waits. The useful question is whether
-a mainline vehicle can predict when its offer will go unused from the
-messages it actually receives.
+The car on the main road slows to make room. The ramp car stops. In RODAS the
+main road has priority, so the ramp car can keep yielding while the other car
+waits. Can the mainline car predict from the messages it receives when its
+offer will go unused?
 
 ### Prior results that change the experiment
 

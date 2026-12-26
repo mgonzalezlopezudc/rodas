@@ -9,16 +9,16 @@ Cooperative Driving Applications and Connected Vehicle Studies
    :align: center
    :width: 100%
 
-A following car slows down shortly after receiving a warning. Would
-it have slowed down anyway? SUMO already models following distance,
-signals and lane changes. A useful experiment separates the effect of
-the message from the response of the traffic model.
+A car receives a brake warning and slows down. Replay the trip with the
+application response switched off and it may slow down at the same spot.
+SUMO already accounts for the gap to the car ahead, traffic signals and
+lane changes.
 
-Start with a run in which the packet arrives and the application acts.
-Repeat it with the same traffic and the response disabled. A third run
-without delivery can help distinguish a radio failure from a decision
-to ignore a received message. A change in the gap between the cars
-also changes the radio path for later messages.
+To isolate the warning's effect, run the same traffic twice. Let the
+packet arrive in both runs and disable the application's response in
+one. A third run without delivery helps distinguish a lost packet from
+one the application ignored. Once a car reacts, the gap between vehicles
+can change the radio path for later messages.
 
 .. _ug:sec:coop:eebl:
 

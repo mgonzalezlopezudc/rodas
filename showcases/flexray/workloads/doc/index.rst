@@ -20,11 +20,14 @@ where the receiving application accepts a newer sequence and suppresses
 duplicates. ``FlexRayEventRecorder`` records the application, transmit
 buffer and incoming wire events separately.
 
-Look at cycles 20–29, from 100.138 ms up to 150.138 ms. **Latency** runs
-from a sample's generation to its first acceptance. **Age of information**
-measures how old the latest accepted sample is as time passes. When a
-sample goes missing, age continues to grow even if the remaining samples
-arrive quickly.
+Use cycles 20–29, from 100.138 ms up to 150.138 ms. For **latency**,
+start the clock when ECU 0 generates a sample and stop when ECU 2 first
+accepts it.
+
+For **age of information**, ask how old ECU 2's newest accepted sample
+is at each instant. If a sample goes missing, that age keeps growing. A
+short latency for the samples that do arrive can hide a long stretch
+without fresh data.
 
 Five comparisons
 ----------------

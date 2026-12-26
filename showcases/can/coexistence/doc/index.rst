@@ -1,10 +1,13 @@
 How background traffic delays a high-priority CAN frame
 =======================================================
 
-A controller releases a command every millisecond. Suppose a large
-background frame starts just before the command becomes ready. CAN lets
-the command win the next arbitration, but the current frame must finish
-first. This wait is called **non-preemptive blocking**.
+A controller releases a command every millisecond. In the CAN XL run,
+one command reaches the monitor 1,786 µs behind schedule. By then the
+controller has already released the next one.
+
+A large background frame can start just before a command becomes ready.
+The command can win the next arbitration, but the frame on the wire must
+finish first. This wait is called **non-preemptive blocking**.
 
 Compare a quiet bus with two diagnostic transfers and a stream of large
 CAN XL frames. ``CanMac`` gives the command priority at arbitration.

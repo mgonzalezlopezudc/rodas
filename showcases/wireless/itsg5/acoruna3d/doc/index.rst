@@ -64,9 +64,9 @@ camera position, replace the configuration after ``-c``.
 Why can the camera see a car the receiver misses?
 -------------------------------------------------
 
-At **10.3 s**, follow the teal arc to the right. Where does it
-disappear? Continue to **11.6 s**. Find the car, then imagine looking
-towards it from stop 186, off the left edge of the picture.
+At **10.3 s**, follow the teal arc to the right until it disappears
+behind the roof. Continue to **11.6 s**. Once you can see the car, trace
+a straight line back to stop 186, off the left edge of the picture.
 
 .. raw:: html
 
@@ -161,11 +161,11 @@ Try shortening the lifetime of the 3D arcs. Pause the new run at
       **200 ms.** Only the orange arc remains. Both reception counts
       are unchanged.
 
-A short fade can also leave a blank screen between successful
-deliveries. Check that the car issued a report before counting a miss.
-For the whole trip, compare the two rows of the :ref:`delivery map
-<acoruna-delivery>`. The 19 reports heard by both stops explain why
-104 plus 56 receptions represent **141 distinct CAMs** out of 159.
+With a short fade, even two successful deliveries can leave a blank
+screen between them. Check that the car issued a report before counting
+a miss. For the whole trip, compare the two rows of the :ref:`delivery
+map <acoruna-delivery>`. The stops heard 19 reports in common, so 104 +
+56 − 19 gives **141 distinct CAMs** out of 159.
 
 What does the 3D scene add to the model?
 ----------------------------------------

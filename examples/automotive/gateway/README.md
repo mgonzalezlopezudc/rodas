@@ -86,15 +86,18 @@ The `TimeAware` configuration replaces the Ethernet queue with INET's
 single traffic class. The gate closes for the first 500 µs of each
 millisecond and opens for the second half, using simulation time.
 
-In `General` and `TimeAware`, the source released its first frame at 50 ms.
-The frame reached the gateway at 50.218 ms in both runs. The
-`gatewayIngressDelay` vector measures this interval from the source's
-creation timestamp. The open link delivered the frame at 50.22476 ms in `General`. The time-aware gate opened at 50.5 ms, and the
-receiver observed the frame at 50.50676 ms. The same 282 µs queueing delay
-occurred for all ten frames because the CAN period is an integer multiple of
-the gate cycle. The check compares both queue residence time and socket
-delivery time. This example isolates scheduled transmission with a single
-sender. It does not evaluate competing classes or clock synchronization.
+In both `General` and `TimeAware`, the source releases its first frame at 50
+ms. It reaches the gateway at 50.218 ms. The `gatewayIngressDelay` vector
+measures that interval from the source's creation timestamp.
+
+In `General` the open link delivers the frame at 50.22476 ms. In `TimeAware`
+the gate opens at 50.5 ms and the receiver sees the frame at 50.50676 ms.
+Every one of the ten frames waits the same extra 282 µs because the CAN period
+is an integer multiple of the gate cycle.
+
+The check compares queue residence time and socket delivery time. With one
+sender, this example isolates scheduled transmission. It leaves competing
+traffic classes and clock synchronization out of the comparison.
 
 ![Measured Ethernet latency and gateway recovery](timing.png)
 

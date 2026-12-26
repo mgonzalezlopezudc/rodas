@@ -1,11 +1,14 @@
 # Can delivery forecasts improve brake warning timing?
 
-**With three warning submissions, fixed 15 ms spacing recorded 30
-contacts in 128 episodes. The deadline rule recorded 32 and the
-stopping threshold recorded 35.** In the paired comparison with the
-threshold, the deadline rule avoided three contacts and added none.
-The reduction of 2.34 percentage points fell short of the five-point
-target (two-sided exact McNemar *p* = 0.25).
+In episode 3081 the rear car had 50 ms to start braking. With warnings spaced
+30 ms apart, the first one arrived after 61.39 ms. At 15 ms spacing it arrived
+after 26.25 ms. Both senders had three chances.
+
+Across 128 episodes, fixed 15 ms spacing recorded 30 contacts, the deadline
+rule 32 and the stopping threshold 35. Compared with the threshold, the
+deadline rule avoided three contacts and added none. The reduction of 2.34
+percentage points fell short of the five-point target (two-sided exact McNemar
+*p* = 0.25).
 
 The sender's `EmergencyBrakeApp` estimates when braking must start and
 subtracts the time the rear car will need to process a warning. A
@@ -35,14 +38,13 @@ two rows replay the matched fixed runs. Neither replay adds episodes.*
 
 ## Which decisions mattered
 
-The deadline scheduler changed 41 decisions relative to the threshold.
-All three avoided contacts occurred in heavy traffic. For example, in
-episode 3081 the reference budget was 50 ms. The first receipt moved
-from 61.39 ms to 26.25 ms when the interval fell from 30 to 15 ms.
-In light traffic the deadline rule added two contacts relative to
-fixed 15 ms. In episode 3098 the 30 ms schedule delivered no warning,
-while 15 ms spacing delivered one after 50.74 ms against a reference
-budget of 166.67 ms.
+The deadline scheduler changed 41 decisions relative to the threshold. All
+three avoided contacts, including the one in episode 3081, occurred in heavy
+traffic.
+
+In light traffic the deadline rule added two contacts relative to fixed 15 ms.
+In episode 3098 the 30 ms schedule delivered no warning, while 15 ms spacing
+delivered one after 50.74 ms against a reference budget of 166.67 ms.
 
 Choosing an interval solely from channel load produced 35 contacts
 in the replay. Omitting the processing allowance from the deadline

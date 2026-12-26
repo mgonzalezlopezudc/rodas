@@ -1,8 +1,9 @@
 Choosing a request-to-send format
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This change affects custom IEEE 802.11 rate selection in the extended
-INET build. Stock INET 4.8.0 uses its own interface.
+If you maintain custom IEEE 802.11 rate selection in the extended INET build,
+check how it selects the request-to-send format. Stock INET 4.8.0 uses its own
+interface.
 
 A sender can reserve the channel using a request-to-send (RTS) frame
 before it sends data. A peer that only understands legacy frames must

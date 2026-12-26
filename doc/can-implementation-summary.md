@@ -1,10 +1,13 @@
 # RODAS CAN Implementation Summary
 
-A Controller Area Network (CAN) lets several computers in a vehicle share
-one bus. Each computer, or electronic control unit (ECU), can broadcast a
-frame. The frame identifier helps receivers decide which messages to
-accept. It also helps determine who gets the bus when several senders start
-together.
+In the arbitration showcase, the powertrain controller loses a contest for the
+bus every 2 ms. Each loss costs it 226 µs. Its error counter stays put.
+Yielding to a brake frame is part of normal operation.
+
+A Controller Area Network (CAN) lets several computers in a vehicle share one
+bus. Each computer, or electronic control unit (ECU), can broadcast a frame.
+The identifier helps decide which sender goes first and which messages
+receivers accept.
 
 Start with [the example network](../examples/can/CanBusExample.ned) to
 follow one packet. The [seven showcases](../showcases/can/index.rst)
@@ -112,7 +115,9 @@ flowchart TD
 
 ### 2.2 State Ownership Boundaries
 
-Use the following table to find the module responsible for a decision or a counter.
+If a frame waits in the queue, start with the controller. If several
+controllers bid at once, look at the bus. Each module records its own
+decisions and counters.
 
 | State Category | Purpose | Owner(s) |
 | :--- | :--- | :--- |

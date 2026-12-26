@@ -1,6 +1,13 @@
 # CAN occupancy and FlexRay dynamic scheduling
 
-The [CPU profiles](compiler-performance.md) identified CAN bus occupancy accounting and the FlexRay minislot clock as frequent callers. The changes target repeated work in those paths.
+Even with stuffing estimation disabled, a 64-byte CAN FD payload can put 64
+extra bits on the wire. The bus still needs the exact count to measure how
+long the fast data phase occupies the channel.
+
+The [CPU profiles](compiler-performance.md) showed frequent calls to the CAN
+bus occupancy code and the FlexRay minislot clock. The bus can reuse a count
+the transmitter already knows. Two idle FlexRay channels can share a timer
+until their schedules diverge.
 
 ## What changes
 

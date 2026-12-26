@@ -2,14 +2,27 @@
 
 ## Repeated analysis with checked CSV exports
 
-The platform and ITS-G5 replay scripts now reuse a CSV only after checking its digest and the source files, vector indexes, vector timestamps, filter and exporter build. They still parse the observations and run their checks. Each highway log is read once per analysis. A change to a log therefore reaches the checker even on an export cache hit.
+Running the analysis again on 50 saved platform cases took a median of 6.70 s
+with matching CSV exports, down from 17.02 s. The first export can take longer
+because the scripts also compute hashes and write receipts.
+
+Before reusing a CSV, the platform and ITS-G5 replay scripts check its digest,
+source files, vector indexes, vector timestamps, filter and exporter build.
+They still parse the observations and run their checks. Each analysis reads
+each highway log once, so the checker sees a changed log even when it reuses
+an export.
 
 | Saved input | Original median | With a matching export | Original CPU | With a matching export |
 | --- | ---: | ---: | ---: | ---: |
 | 50 platform cases | 17.02 s | 6.70 s | 7.01 s | 2.51 s |
 | Four replay cases | 1.40 s | 1.16 s | 0.65 s | 0.47 s |
 
-These are medians of three timed processes per version on the recordings below. The order was original, revised, revised, original, original, revised. The original scripts were from `654ffdb`. All eight output files matched byte for byte after every invocation. CPU time combines user and system time, including child processes. Other jobs shared the machine, so compare the paired results within this table. The first export also computes hashes and writes receipts and can take longer. These figures apply only to repeat analysis.
+Each median covers three timed processes per version on the recordings below.
+The order was original, revised, revised, original, original, revised. The
+original scripts were from `654ffdb`. All eight output files matched byte for
+byte after every invocation. CPU time combines user and system time, including
+child processes. Other jobs shared the machine, so compare the paired results
+within this table. These figures apply only to repeat analysis.
 
 A trial combining the two highway exports produced the same per-run rows. It took 0.39–0.50 s versus 0.43–0.69 s for separate invocations, with one of three pairs slower when combined. Keeping one CSV per configuration lets a single damaged export be rebuilt independently. Corrupting the gateway CSV regenerated just its nine vectors. Changing a platform vector caused the campaign to reject the evidence before export.
 

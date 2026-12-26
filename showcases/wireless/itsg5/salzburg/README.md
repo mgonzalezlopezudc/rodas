@@ -1,10 +1,12 @@
 # Both had green in Salzburg
 
+In the recording the car turns first. Let both road users keep their approach
+speeds and the rider gets there first.
+
 Open [the interactive replay](doc/replay.html) locally in a browser. Choose
-**Recorded encounter** to watch the car turn across the rider's path.
-Then compare **No warning**, **Rider VAM · 100 ms** and **Roadside and rider**.
-Press **Replay** to follow the warning in slow motion or **Rider clears**
-to compare the car's position.
+**Recorded encounter** to watch the turn. Compare **No warning**, **Rider VAM
+· 100 ms** and **Roadside and rider**. Press **Replay** to follow the warning
+in slow motion or **Rider clears** to compare the car's position.
 
 Only the recording follows the measured speed histories. The simulations
 ask what would happen if the rider maintained the initial speed. They use

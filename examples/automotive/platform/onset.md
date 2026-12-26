@@ -1,10 +1,14 @@
 # Does advance notice of congestion improve brake warnings?
 
-**When the competing transmissions overlapped the warning window,
-advance notice reduced contacts from 160 to 153 in 320 comparisons.**
-The estimated reduction of 2.19 percentage points fell short of the
-five-point target. The paired 95% bootstrap interval (−0.31 to +5.63
-points) includes both a small increase and a larger reduction.
+In episode 5017 advance notice of a burst prevented contact when the burst
+began 200 ms before braking. Move the start to 20 ms before braking and
+advance notice added a contact.
+
+Across 320 comparisons where competing transmissions overlapped the warning
+window, advance notice reduced contacts from 160 to 153. The estimated
+reduction of 2.19 percentage points fell short of the five-point target. The
+paired 95% bootstrap interval (−0.31 to +5.63 points) includes both a small
+increase and a larger reduction.
 
 The front car's `EmergencyBrakeApp` chooses the spacing of three
 warnings when braking starts. The measured policy uses the latest
@@ -30,10 +34,10 @@ competing traffic began before braking.
 The primary interval above uses matched outcomes across offsets.*
 
 Advance notice avoided 11 contacts and added four. Only six episodes
-contributed a nonzero net difference across the five overlapping
-offsets. In episode 5003, earlier repeats prevented contact at four
-offsets. In episode 5017 they prevented contact at −200 ms but added
-one at −20 ms, where first receipt shifted from 30.25 to 51.25 ms.
+contributed a nonzero net difference across the five overlapping offsets. In
+episode 5003 earlier repeats prevented contact at four offsets. In episode
+5017 the gain at −200 ms cancelled out the loss at −20 ms. At −20 ms the first
+warning arrived later, after 51.25 ms instead of 30.25 ms.
 
 The largest observed change came from **when traffic started**. With
 simultaneous starts, only seven rear vehicles received the first

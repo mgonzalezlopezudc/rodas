@@ -1,6 +1,16 @@
 # Native fixture performance
 
-**Use four workers, batch extraction, reduced NED loading and shared probe build rules for extended CI.** The [startup study](#where-startup-time-goes-at-bf48325) covers the current settings. Stock checks and ordinary local builds retain their original framework flags. See the [performance guide](README.md#reading-the-performance-summary) for the other studies.
+In the first worker study, median release startup took 259 ms with full NED
+loading. Median event execution took 2 ms. For short fixtures, check which
+network definitions the simulator loads before looking for a slow event
+handler.
+
+For extended CI, use four workers, extract fixtures in a batch, load fewer NED
+files and share probe build rules. The [startup
+study](#where-startup-time-goes-at-bf48325) covers the current settings. Stock
+checks and ordinary local builds retain their original framework flags. See
+the [performance guide](README.md#reading-the-performance-summary) for the
+other studies.
 
 To reproduce the extended native step, build RODAS and the extended dependencies, then run the following in Bash from the repository root. Choose a new durations file for each measurement.
 

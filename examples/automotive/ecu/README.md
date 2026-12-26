@@ -1,15 +1,13 @@
 # Scheduling work on one automotive ECU
 
-Which task should run first when a packet arrives while a controller is
-busy? An electronic control unit (ECU) is a computer in a vehicle. Here the
-RODAS `AutomotiveEcu` runs periodic background work and handles incoming
-packets on one CPU. **Preemption** lets a higher-priority job interrupt
-a running one.
+The CPU is busy for 8 of 12 ms (66.67%) in both runs. In one run a packet
+leaves at 8.5 ms. In the other it leaves at 4.5 ms, and a background job
+finishes 1 ms late.
 
-Compare the packet departure and the missed deadline together. Preemption
-moves the departure from 8.5 ms to 4.5 ms, but the periodic job finishes
-1 ms late. Both schedules keep the CPU busy for 8 of 12 ms (66.67%).
-Utilization alone cannot tell you which job met its deadline.
+The electronic control unit (ECU) is the vehicle computer doing both jobs. The
+RODAS `AutomotiveEcu` handles incoming packets and periodic background work on
+one CPU. Enable **preemption** to let a higher-priority job interrupt a
+running one, then check which job misses its deadline.
 
 The [network](EcuScheduling.ned) connects INET's `ActivePacketSource` to
 the ECU and its output to `PassivePacketSink`. There is no link delay or

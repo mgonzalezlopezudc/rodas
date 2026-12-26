@@ -1,10 +1,13 @@
 # ITS-G5 stations on a SUMO road
 
-Why can a car receive messages from nearby vehicles yet miss a warning?
-This showcase separates radio reception from the decision to deliver a
-warning to a particular area. The [intersection](#signalized-intersection)
-then uses received messages to identify the right traffic light, advise a
-driver on speed and give an emergency vehicle priority.
+One car hears six position reports and accepts no hazard warning. Another
+hears only three reports and accepts the warning. Check where each car was
+when the roadside unit sent the warning. Its destination covers only part of
+the road.
+
+At the [intersection](#signalized-intersection), use the received messages to
+identify the right traffic light, advise a driver on speed and give an
+emergency vehicle priority.
 
 Use the [extended RODAS build](../../../../README.md#extended-framework).
 After sourcing `setenv` in the repository root, run from this directory.

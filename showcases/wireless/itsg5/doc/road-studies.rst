@@ -1,9 +1,14 @@
 Junctions, moving obstacles and connected braking
 =================================================
 
-How does a received packet change a trip? Use the extended build from
-:doc:`/README`. Start each command block at the repository root. Unless
-stated otherwise these examples use OMNeT++ seed set 0 and SUMO seed 42.
+A car spends 2.7 fewer seconds waiting at a red light and still takes
+31.6 s to finish the trip. It spent the time approaching the junction
+more slowly. To tell who benefits from a message, follow the whole trip
+and check what happened to the cars on the other road.
+
+Use the extended build from :doc:`/README`. Start each command block at
+the repository root. Unless stated otherwise, these examples use OMNeT++
+seed set 0 and SUMO seed 42.
 
 Which moving car accepts the warning?
 --------------------------------------

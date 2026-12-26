@@ -1,11 +1,11 @@
 # Choosing an emergency warning interval from channel load
 
-**The adaptive sender delivered six more warnings within 50 ms than
-a sender repeating every 30 ms. Both recorded 32 contacts in 128
-episodes.** The adaptive policy also used 25.8% more sender airtime.
-The 50 ms cutoff makes the adaptive rule look more effective than
-several other cutoffs do. Keep fixed 30 ms spacing as a comparison
-when evaluating a new rule.
+Stop counting at 50 ms and the adaptive sender has reached six more cars than
+the sender repeating every 30 ms. Stop at 40 or 90 ms and the order reverses.
+
+Both policies recorded 32 contacts in 128 episodes. The adaptive sender used
+25.8% more airtime. Keep fixed 30 ms spacing as a comparison when evaluating a
+new rule.
 
 The front car's `EmergencyBrakeApp` reads the fraction of time the
 radio channel was busy. It asks for another warning every 15 ms in

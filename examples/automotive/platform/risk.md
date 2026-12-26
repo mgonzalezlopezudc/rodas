@@ -1,8 +1,12 @@
 # Can a sender use stopping margin to time a brake warning?
 
-**Adding a stopping estimate to the [channel-load policy](adaptive.md)
-reduced contacts from 36 to 27 in 128 matched episodes.** Fixed
-15 ms repetition recorded 26 contacts but used more radio time.
+In episode 2053 the rear car received a warning after 46.04 ms with repeats
+spaced 45 ms apart. With 15 ms spacing it received one after 26.03 ms. Both
+runs beat the 50 ms cutoff. Only the earlier delivery prevented contact.
+
+Adding a stopping estimate to the [channel-load policy](adaptive.md) reduced
+contacts from 36 to 27 in 128 matched episodes. Fixed 15 ms repetition
+recorded 26 contacts but used more radio time.
 
 The front car's `EmergencyBrakeApp` estimates how long the rear car
 can keep moving at its current speed before it must start braking to
@@ -32,13 +36,11 @@ urgency threshold in the sender and reference calculations.*
 | Load only | 36 | 113 | 1468 | 26.17 |
 | Risk + load | 27 | 119 | 1522 | 26.19 |
 
-The sender changed the interval in 63 episodes relative to load alone.
-Nine contacts disappeared and none appeared, a reduction of 7.03
-percentage points (two-sided exact McNemar p = 0.00391). Eight of those
-nine occurred with competing packets every 4 ms. In episode 2053,
-switching from 45 to 15 ms brought first receipt forward from 46.04 to
-26.03 ms. Both were within 50 ms, yet only the earlier delivery avoided
-contact. The common delivery cutoff cannot predict each outcome.
+The sender changed the interval in 63 episodes relative to load alone. Nine
+contacts disappeared and none appeared, a reduction of 7.03 percentage points
+(two-sided exact McNemar p = 0.00391). Eight of those nine occurred with
+competing packets every 4 ms. As episode 2053 illustrates, meeting the common
+delivery cutoff alone cannot predict whether the cars will touch.
 
 Compared with fixed 15 ms, the combined policy saved 22.5% of mean
 sender airtime across the observation window. It avoided two contacts

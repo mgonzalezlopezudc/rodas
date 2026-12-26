@@ -1,15 +1,14 @@
 # Configurable CAN gateway
 
-Which inputs did the gateway accept, and what happened to each one?
-The [baseline example](README.md) copies every accepted Controller Area
-Network (CAN) frame to both FlexRay and Ethernet. Here the RODAS
-`CanGateway` can select either output by CAN identifier. It can also spend
-time processing a frame before forwarding it.
+In `Routes` the gateway forwards four inputs. Ethernet receives only two
+packets. Before looking for a lost frame, check which outputs the route
+selected.
 
-Start with `Routes` to see why four forwarded inputs produce two Ethernet
-packets. Then compare `GatewayQueue` and `GatewayQueueOutage`. The two
-cases lose updates for different reasons. Check the drop counters before
-interpreting the received packets.
+The [baseline example](README.md) copies every accepted Controller Area
+Network (CAN) frame to both FlexRay and Ethernet. Here `CanGateway` can select
+either output by identifier and spend time processing each frame. Compare the
+drop counters in `GatewayQueue` and `GatewayQueueOutage` to see where each
+loses updates.
 
 ## Step 1. Select the destination by CAN ID
 

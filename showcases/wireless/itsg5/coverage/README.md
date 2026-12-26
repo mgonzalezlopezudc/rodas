@@ -1,9 +1,12 @@
 # Vehicle obstruction at 5.9 GHz
 
-The central vehicle passes between a fixed 10 mW source and 3,731 receiver
-positions. Replacing the default car with an illustrative truck changes the
-number of attenuated paths at 0.85 s from 354 to 1,298. In both runs SUMO
-provides the same trajectory. Only the geometry presented to INET changes.
+At 0.85 s a passing car weakens the signal at 354 receiver positions. Give
+that vehicle the shape and materials of the example truck and the count rises
+to 1,298. SUMO follows the same trajectory in both runs. Only the geometry
+INET sees changes.
+
+Trace the paths from the fixed 10 mW source to all 3,731 receiver positions as
+the vehicle passes.
 
 ![Twelve measured maps showing attenuation moving eastward across the grid for a car or truck, alone or with two other cars.](coverage.png)
 

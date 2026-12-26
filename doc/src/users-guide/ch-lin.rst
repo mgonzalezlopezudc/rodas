@@ -9,11 +9,13 @@ Local Interconnect Network (LIN)
    :align: center
    :width: 100%
 
-When you press a window switch, how long until the door controller
-can report it? On a Local Interconnect Network (LIN), one controller
-(the **master**) sends a sequence of questions called **headers**.
-Each device knows which questions to answer. A change just after a
-poll usually waits until the next one.
+Press the window switch just before the door controller's turn to speak
+and it can report the change almost at once. Press it just after that
+turn and the same report usually waits a whole round.
+
+On a Local Interconnect Network (LIN), one controller (the **master**)
+sets the pace by sending a series of **headers**. Each header asks for a
+particular response. Each device knows which requests to answer.
 
 The example uses a single signal wire at 19.2 kbit/s. A group of nodes
 on that wire is a **cluster**. RODAS models the schedule, frame timing
@@ -277,11 +279,12 @@ physical units. It fills unused bits with ones. See
 :doc:`ch-automotive-platform` for an example in which processing LIN
 traffic competes with other work at the gateway.
 
-Key statistics on :ned:`LinBus` include ``linHeader``, ``linFrame``,
-``linMissingResponse``, ``linInvalidResponse``, ``linCollision``, and
-``linSleeping``. Each :ned:`LinNode` records ``linFrameReceived``. In Qtenv,
-enabling :ned:`AutomotiveBusCanvasVisualizer` with ``busType = "LIN"`` displays
-live header/response status and highlights the active header source.
+Compare ``linHeader`` and ``linFrame`` on :ned:`LinBus` with
+``linFrameReceived`` on each :ned:`LinNode`. If the counts differ, check
+``linMissingResponse``, ``linInvalidResponse``, ``linCollision`` and
+``linSleeping``. In Qtenv, enable :ned:`AutomotiveBusCanvasVisualizer`
+with ``busType = "LIN"`` to see the header and response status and which
+node sent the header.
 
 .. _ug:sec:lin:next:
 

@@ -1,11 +1,14 @@
 # RODAS documentation
 
-Run the following commands from the repository root to build the manual, the
-OMNeT++ module and message reference (NED and MSG), and the C++ reference.
-Use Python 3.13 or newer, an INET checkout, and an OMNeT++ installation with
-its IDE (the IDE supplies `opp_neddoc`). Install Doxygen and Graphviz, and
-make an X display available to the NED generator. Select the same INET version
-used with RODAS. The example below uses INET 4.8.0.
+If you’re editing a chapter, use the [manual
+preview](#previewing-changes). For a site you can publish, build the
+manual, the OMNeT++ module and message reference (NED and MSG), and the
+C++ reference together.
+
+Run the commands from the repository root. You need Python 3.13 or
+newer, the INET checkout you use with RODAS and OMNeT++ with its IDE,
+which supplies `opp_neddoc`. Install Doxygen and Graphviz and make an X
+display available to the NED generator. This example uses INET 4.8.0.
 
 ```bash
 source ~/omnetpp-6.5.0/setenv

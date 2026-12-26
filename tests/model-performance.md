@@ -1,6 +1,13 @@
 # CAN and FlexRay simulation cost
 
-The [CPU profiles](runner-scaling.md) identified frame construction and scheduling as major costs in four simulations. These changes avoid repeated work within one frame or slot.
+A FlexRay controller has nothing to send in a slot. Can it skip the clock
+event at the slot's action point? In an early trial, doing so changed which
+host received a frame first. The answer depends on what the other controllers
+can send in that slot.
+
+The [CPU profiles](runner-scaling.md) identified frame construction and
+scheduling as major costs in four simulations. RODAS avoids repeated work
+within a frame or slot in two ways.
 
 - The CAN PHY requests the fully stuffed wire image when it computes frame duration. Exact timing shares that image with the PHY. Estimated durations still use the selected formula, and the PHY still receives exact bits for error handling. The encoder handles payload padding and truncation once.
 - FlexRay skips one clock event per controller in each static slot that no node can transmit in. The schedule marks a slot as assigned if any node has a transmit buffer on either channel in any cycle. All controllers retain the action point in assigned slots, including receivers and nodes transmitting null frames. Slot boundaries, reception and clock measurements remain active. Event numbers can change because empty action points no longer run.

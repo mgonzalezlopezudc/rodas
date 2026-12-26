@@ -1,10 +1,13 @@
 # FlexRay cluster
 
-A FlexRay cluster is a group of electronic control units (ECUs) that share
-a repeating transmission schedule. Before a receiver can use a scheduled
-frame, it must agree with the sender on where each cycle begins. This
-example shows how three ECUs reach that agreement and why the same frame
-can start at different times on two channels.
+Node 0 starts sending in slot 3 at 52.119037 ms on the passive bus. Node 2
+first receives slot 3 at 62.150900 ms. Subtract those times and you’d assign
+about 10 ms of delay to a wire whose sections take 125 ns each to cross.
+
+Node 2 missed the first transmission while it was joining the FlexRay cluster.
+The three electronic control units (ECUs) share a repeating schedule, but each
+must establish where the cycle starts. Once they agree, you can compare copies
+of the same frame on two channels.
 
 ## Follow one frame
 

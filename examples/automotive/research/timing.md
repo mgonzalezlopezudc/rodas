@@ -2,10 +2,10 @@
 
 [Research review](README.md) · Topics 1 and 2
 
-**Follow each command from its sender to the device that acts on it.**
-A transmission can succeed without updating the controller. An update can also
-reach the controller earlier without changing when the traffic simulator acts.
-These are different questions and require different controls.
+A gateway can send a frame on schedule and repeat an old command. It can also
+deliver a fresh command sooner and leave the car's speed unchanged. To
+distinguish these cases, record which value the controller used and when the
+traffic simulator could first act on it.
 
 ## 1. Separate scheduling delays from co-simulation timing
 

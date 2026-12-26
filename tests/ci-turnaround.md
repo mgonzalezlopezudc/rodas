@@ -1,6 +1,14 @@
 # CI turnaround on hosted Ubuntu runners
 
-**Cache the weekly Ubuntu downloads and keep the existing fixture order and simulation settings.** The package cache avoided mirror downloads on a hit. Runner performance varied enough to obscure small differences in total CI time. The [runner instructions](README.md) cover the timing artifacts and optional scheduling flags.
+In the package pilot, setup took 39 s in each mode on the first run and 27 s
+on the repeat with a cached Ubuntu snapshot. The whole workflow took eight
+seconds longer on the repeat. The smoke checks ran more slowly.
+
+Cache the weekly Ubuntu downloads so a cache hit saves a trip to the mirror.
+Keep the existing fixture order and simulation settings. Runner performance
+varied enough to obscure small differences in total CI time. The [runner
+instructions](README.md) explain where to find the timing artifacts and how to
+try other schedules.
 
 ## Workflow wall time
 
@@ -22,7 +30,14 @@ _scripts/ci-turnaround --offline out/extended.json 51770806816 51770565283
 
 Offline mode reads only the named file. It rejects missing IDs and applies the same first-attempt and success checks. A later rerun on GitHub will not appear in the snapshot. Omit both options to fetch current results.
 
-GitHub reports whole seconds. Start measures the delay from workflow creation to the job starting. Checkout covers separate source steps. Setup covers package installation, concurrent source fetches and all restores during installation, counting overlapping work once. Restores sum all cache restore steps, including those already counted in setup. Checks cover feature migration, smoke and native fixtures. Compare the columns separately.
+GitHub reports whole seconds. **Start** measures the delay from workflow
+creation to the job starting. **Checkout** covers separate source steps.
+**Setup** counts the time spent installing packages, fetching sources and
+restoring caches during installation. It counts overlapping work once.
+
+Read **Restores** separately. It adds up all cache restore steps, including
+those already counted in setup. **Checks** covers feature migration, smoke and
+native fixtures.
 
 Total measures elapsed time from workflow creation to its final update. Runner seconds sum the job durations, including work running in parallel. Use this sum to compare resource use. It excludes queue time and billing rounding.
 

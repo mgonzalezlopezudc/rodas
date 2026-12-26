@@ -8,10 +8,15 @@ ETSI ITS-G5 Architecture
    :align: center
    :width: 100%
 
-A radio transmission can succeed without an application acting on it.
-The receiving station might be a relay outside the target area, or its
-application might already know about the event. Follow one warning from
-the service that creates it to the service that accepts it.
+A packet capture shows two transmissions of a road warning. Did the
+radio repeat a frame, did a relay forward it, or did the originating
+service send another reminder? Counting packets alone can’t tell you how
+many events the application saw.
+
+Follow one warning from the service that creates it to the service that
+accepts it. A relay outside the target area can forward the packet
+without acting on it. A receiver inside the area may already know about
+the event.
 
 See :doc:`/users-guide/ch-its-g5` for radio settings and
 :doc:`/users-guide/ch-cooperative-driving` for the traffic response.
@@ -102,12 +107,13 @@ next-generation vehicular (NGV) format for each packet.
   :msg:`ItsG5RepetitionTag` to suppress duplicates. These copies belong
   to one MAC exchange. Repeated DENM submissions start higher up.
 
-**Decentralized congestion control (DCC)** regulates airtime. Follow
-:cpp:`IDataTransmissionAdmission` from :cpp:`Hcf` to :cpp:`ItsG5Dcc`.
-``isAvailable()`` checks for a usable measurement. ``canEverAdmit()``
-checks whether an exchange can fit. ``getEarliestStart()`` determines
-when it can start. The 4 ms limit for one exchange and the 30 ms
-allowance in a rolling second answer different questions.
+When a packet waits at the interface, follow **decentralized congestion
+control (DCC)** through :cpp:`IDataTransmissionAdmission` from
+:cpp:`Hcf` to :cpp:`ItsG5Dcc`. First check ``isAvailable()`` for a
+usable measurement. Then inspect ``canEverAdmit()``. An exchange that
+exceeds 4 ms can never fit. A shorter one may still have to wait for
+airtime under the 30 ms allowance in a rolling second. Check
+``getEarliestStart()`` for the earliest time it can start.
 
 Compare ``localChannelBusyRatio`` with ``effectiveChannelBusyRatio``
 when global feedback is enabled. With CAM feedback, :cpp:`CamService`

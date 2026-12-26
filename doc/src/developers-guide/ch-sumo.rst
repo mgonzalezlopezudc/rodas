@@ -8,11 +8,14 @@ Eclipse SUMO Integration Architecture
    :align: center
    :width: 100%
 
-A network event can occur between two SUMO traffic updates. To explain
-the delay between a packet and a change of speed, record when the
-application requested the change, when RODAS submitted it and when SUMO
-first reported a new speed. Those times can fall in three different
-traffic steps.
+A controller requests a lower speed while handling the notification that
+SUMO has finished a step. The manager still has to submit the queued
+requests. Will it pick up this one?
+
+The manager submits only requests made **before** the step boundary. A
+request from the listener waits until the next step. To explain a delay,
+record when the application made the request, when RODAS submitted it
+and when SUMO first reported a different speed.
 
 See :doc:`/users-guide/ch-sumo` for configuration and
 :doc:`/users-guide/ch-cooperative-driving` for a braking example.

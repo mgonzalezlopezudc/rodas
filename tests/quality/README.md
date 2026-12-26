@@ -1,6 +1,12 @@
 # Classifying a RODAS test
 
-Add the test and its [claim records](claims.csv) in the same change. The [status report](../STATUS.md) derives each file's classification from these records. A successful simulation is evidence about one execution. The review asks what a successful test actually establishes.
+Suppose a test passes as soon as the application receives one frame. Would it
+still pass if a second copy arrived a moment later? The answer determines
+whether you can claim that the application received the frame exactly once.
+
+Add the test and its [claim records](claims.csv) in the same change. The
+[status report](../STATUS.md) derives each file's classification from those
+records. The reviewer checks what the test can distinguish.
 
 ## Review a change
 
@@ -24,7 +30,15 @@ python3 tests/quality/report.py --write
 make check-python
 ```
 
-The [initial baseline](baseline.sha256) preserves existing classifications only while their source and claims match. Leave it unchanged. Both commands reject missing or stale records, including for previously baselined files. GitHub Actions runs the check on pull requests and after direct pushes to main. It validates recorded settings and distinct context IDs. It cannot launch or authenticate reviewers, judge difficulty or verify independence. Review changes in shared helpers against affected tests manually because their contents are outside the fingerprint.
+The [initial baseline](baseline.sha256) preserves existing classifications
+only while their source and claims match. Leave it unchanged. Both commands
+reject missing or stale records, including for previously baselined files.
+
+GitHub Actions runs the check on pull requests and after direct pushes to
+main. It validates recorded settings and distinct context IDs. It cannot
+launch or authenticate reviewers, judge difficulty or verify independence.
+Check how shared helper changes affect each test yourself. The fingerprint
+excludes helper contents.
 
 ## Before pushing
 

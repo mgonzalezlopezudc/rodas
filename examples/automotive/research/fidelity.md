@@ -2,12 +2,12 @@
 
 [Research review](README.md) · Topics 3 and 16
 
-**Choose a decision before simplifying the model.** A gateway forwards
-commands from one vehicle network to another. Would a designer pick the
-same buffering policy to meet a deadline if the model replaced the
-gateway with a fixed delay? A faster simulator that preserves mean
-latency can still change this answer. First isolate the effects of fixed
-approximations. Then ask what is lost at the instant a simulation changes models.
+A gateway takes two commands and delivers one. Replace it with a fixed delay
+and the simulated actuator may get both, even if the average latency looks
+right. Would you still choose the same buffering policy to meet a deadline?
+
+First test what the simpler model leaves out. Then check what happens to work
+already in progress when a simulation switches models.
 
 ## 3. What can a fixed abstraction leave out?
 

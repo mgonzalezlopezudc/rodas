@@ -4,13 +4,11 @@
 
 ## 12. How many vehicles need equipment, and where?
 
-**The share of cars equipped with radios (fleet penetration) tells only part of the story.** Consider six
-cars in one lane with three equipped to receive speed advice. Grouping
-the equipped cars leaves just one unequipped car immediately behind the
-group. Alternating the cars creates three such encounters.
-The arrows point from leader to follower. Each thick arrow marks a chance
-for an unequipped driver to react directly to an equipped car's speed
-change. Drivers farther back may also react, and passing can change the order.
+Line up six cars in one lane. Give three of them radios to receive speed
+advice. Put those three at the front and only one unequipped car follows an
+equipped car directly. Alternate the cars, starting with an equipped one, and
+three do. The share of cars with radios (**fleet penetration**) stays at 50%
+in both lines.
 
 ```mermaid
 flowchart TB

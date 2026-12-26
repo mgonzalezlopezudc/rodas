@@ -1,11 +1,12 @@
 # Send automotive signals
 
-How does a controller send a speed of 123.4 km/h in a packet of bytes?
-In a vehicle, a **signal** is a named value such as speed or temperature.
-A CAN database (DBC) file tells each electronic control unit (ECU) where
-the value sits in a Controller Area Network (CAN) frame and how to scale it.
-Here, a raw integer of 1234 means 123.4 km/h. The first two bytes are
-`d2 04` because the least significant byte goes first.
+The speedometer reads 123.4 km/h. The capture starts with `d2 04`. Read those
+bytes with the least significant byte first and you get 1234. Each count
+represents a tenth of a kilometre per hour.
+
+A **signal** is a named value such as speed or temperature. A CAN database
+(DBC) file tells each electronic control unit (ECU) where to find it in a
+Controller Area Network (CAN) frame and how to scale it.
 
 Start with the fixed sample below. Then follow the [time-varying signal
 example](dynamic.md) to compare the same measurements across CAN, LIN,

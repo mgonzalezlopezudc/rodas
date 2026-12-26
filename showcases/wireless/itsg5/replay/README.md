@@ -1,9 +1,10 @@
 # Replay a brake warning
 
-Use the [connected vehicle replay](#follow-one-warning-through-the-vehicle)
-to follow the radio, onboard network and traffic response in one run.
-Use the [motorway replay](#inspect-the-motorway-and-gateway-experiments)
-to inspect a larger road network and a separate gateway experiment.
+The rear car has received the warning. Its speed is still unchanged. Use the
+[connected vehicle replay](#follow-one-warning-through-the-vehicle) to find
+the last stage the command reached. The [motorway
+replay](#inspect-the-motorway-and-gateway-experiments) follows six vehicles
+and includes a separate gateway experiment.
 
 ## Follow one warning through the vehicle
 
@@ -133,12 +134,14 @@ report two unused PCAP filenames. The replay uses the logs and vectors.
 
 ## What the recording shows
 
-The image shows an earlier recording. The counts and speeds below
-come from a fresh run of the recording script with OMNeT++ 6.5.0 and
-SUMO 1.25.0. Both highway runs delivered the warning to six vehicles. The first acceptance was at 4.250663 s. SUMO applied the six
-requests at 4.3 s. By 10 s all six vehicles travelled at 16.67 m/s, while
-the same vehicles in the control travelled at 34.807 to 38.000 m/s. The
-counts below describe the full runs, including vehicles that later left.
+The image shows an earlier recording. The counts and speeds here come from a
+fresh run with OMNeT++ 6.5.0 and SUMO 1.25.0. They cover the full runs,
+including vehicles that later left.
+
+Six vehicles accepted the warning in both highway runs. The first acceptance
+came at 4.250663 s. With responses enabled, SUMO applied all six requests at
+4.3 s. By 10 s all six vehicles travelled at 16.67 m/s. In the control, those
+same vehicles travelled at 34.807 to 38.000 m/s.
 
 | Highway run | CAMs generated | CAM receiver events | DENM submissions | DENM acceptances | Speed reactions |
 |---|---:|---:|---:|---:|---:|

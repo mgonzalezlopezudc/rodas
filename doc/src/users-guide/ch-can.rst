@@ -10,14 +10,13 @@ Controller Area Network (CAN) and ISO-TP
    :width: 100%
 
 Three electronic control units (ECUs) share a pair of wires. The brake
-controller and the engine controller both want to send. How can one
-continue transmitting while the other stops, without corrupting the
-winner's frame?
+and powertrain controllers start transmitting together. Three identifier
+bits later, the powertrain controller has stopped and the brake
+controller is still sending its original frame.
 
-A **Controller Area Network** (CAN) uses a frame identifier to describe
-the data and resolve this competition. After looking at the bits on the
-bus, we will configure two nodes, follow one transfer and see how a
-diagnostic message can span many frames.
+On a **Controller Area Network** (CAN), the frame identifier tells
+listeners what the data means. Those same bits decide which controller
+gets to keep talking.
 
 .. _ug:sec:can:theory:
 
@@ -234,10 +233,11 @@ listener. For a ready-made three-node network, see :doc:`/README`.
 Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing
 ---------------------------------------------------------------
 
-There are two competitions. First, the interface chooses a frame from
-its own queue. Then the bus chooses among interfaces. A command may
-wait behind a frame that has already started, even if the command has
-the highest priority. This is **non-preemptive blocking**.
+A brake command can have the highest priority on the bus and still wait
+behind a diagnostic frame. First the interface chooses a frame from its
+own queue. Then the bus chooses among interfaces. Once a frame starts
+transmitting, a newly arrived command has to wait for it to finish. This
+is **non-preemptive blocking**.
 
 For a particular message, separate the remaining time on an occupied
 bus, time spent waiting for other contenders and the message's own
@@ -428,12 +428,13 @@ Choose an application
 Inspection, PCAP Recording, and Statistics
 ------------------------------------------
 
-In Qtenv, :ned:`CanMac` displays its live error state and counters
-(``ACTIVE|PASSIVE|BUS_OFF T:<tec> R:<rec>``) and :ned:`CanBus` displays its
-current bus phase (``IDLE|ARB|DATA|ERR|OVL|IFS``). You can also attach
-:ned:`AutomotiveBusCanvasVisualizer` (``busType = "CAN"``) to overlay live
-arbitration bids, wins, losses, and latest transmitted/received IDs directly on
-the 2D network canvas.
+In Qtenv, check :ned:`CanMac` for the controller's error state and
+counters (``ACTIVE|PASSIVE|BUS_OFF T:<tec> R:<rec>``). Read the current
+phase on :ned:`CanBus` (``IDLE|ARB|DATA|ERR|OVL|IFS``). To watch
+arbitration on the 2D canvas, attach
+:ned:`AutomotiveBusCanvasVisualizer` (``busType = "CAN"``). It shows who
+bids, wins and loses, along with the latest identifiers sent and
+received.
 
 To record a SocketCAN capture for Wireshark (DLT 227), set
 ``*.*Ecu.recordPcap = true`` for :ned:`CanNode` instances whose names

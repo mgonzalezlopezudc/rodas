@@ -1,10 +1,12 @@
 # Brake commands for overlapping warnings
 
-The rear vehicle must keep braking while any accepted emergency warning
-remains active. In `MultiEvent` two stations both use sequence zero. The
-front car cancels its own warning at 1.310 s. The rear actuator releases
-at **2.210 s**, when the middle car's warning expires. One continuous
-speed reduction takes the rear car from 15 to 8.745 m/s.
+The front car cancels its brake warning at 1.310 s. The rear car keeps braking
+until **2.210 s**. In `MultiEvent` the middle car also issued a warning, and
+that one is still active.
+
+Both senders used sequence zero. The rear car has to keep the warnings
+separate and brake while either remains active. Its speed falls from 15 to
+8.745 m/s in one continuous reduction.
 
 ## Follow one run
 
