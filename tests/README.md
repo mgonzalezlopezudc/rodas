@@ -41,6 +41,18 @@ After restoring a compact fallback RODAS compiler cache, a job eligible to save 
 
 Run `python3 tests/benchmark-replay.py` to reproduce the replay benchmark artifact on Linux. It times parsing a synthetic log with 4,000 commands, including serial wrap, and records process CPU time, elapsed time and peak resident memory through parsing. Compare timings only when the input and parsed output hashes match and the machines have comparable load. This measures the replay parser, excluding simulation and HTML generation. See the [script profiles](script-profiles.md) for measurements on saved simulation results.
 
+### Waiting for verification runs
+
+Use `gh run list -w verification.yml` to find the run IDs. When waiting for several experiments, run the following command from this checkout with an authenticated GitHub CLI.
+
+```bash
+_scripts/ci-wait 51770565283 51770692236
+```
+
+The command prints status changes and stops checking each completed run. It waits for all the listed runs and exits with 0 for all successes, 1 for any other conclusion or 2 for a lookup or usage error. An attempt started after a run was removed from the queue needs a new invocation. Use `gh run watch RUN_ID --compact` for individual step diagnostics.
+
+The default interval is two seconds **between requests**. Two active runs are each checked about every four seconds. This keeps the total to about 30 requests per minute per invocation. Use `--interval 15` for long builds or a shared API budget. This shortens the delay in noticing completion without changing the jobs.
+
 ### Reading the performance summary
 
 Start with the phase that grew on a comparable run. The studies below used different revisions and fixture counts, so their percentage improvements cannot be added.
