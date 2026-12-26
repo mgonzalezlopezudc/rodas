@@ -38,5 +38,6 @@ var searchData=
   ['cansocketcanpcaprecorderhelper_2eh_35',['CanSocketCanPcapRecorderHelper.h',['../CanSocketCanPcapRecorderHelper_8h.html',1,'']]],
   ['cooperativecruisecontrol_2ecc_36',['CooperativeCruiseControl.cc',['../CooperativeCruiseControl_8cc.html',1,'']]],
   ['cooperativemergeapp_2ecc_37',['CooperativeMergeApp.cc',['../CooperativeMergeApp_8cc.html',1,'']]],
-  ['corridorpriorityapp_2ecc_38',['CorridorPriorityApp.cc',['../CorridorPriorityApp_8cc.html',1,'']]]
+  ['corridorpriorityapp_2ecc_38',['CorridorPriorityApp.cc',['../CorridorPriorityApp_8cc.html',1,'']]],
+  ['crossingriskdetector_2ecc_39',['CrossingRiskDetector.cc',['../CrossingRiskDetector_8cc.html',1,'']]]
 ];

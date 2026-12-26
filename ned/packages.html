@@ -164,9 +164,9 @@ snapshot replaces the target and retains its original expiration time.</p>
       <td><a title="rodas.applications.automotive.vehicle.BrakeCanApp" href="rodas.applications.automotive.vehicle.BrakeCanApp.html">BrakeCanApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
-<p>Send an eight-byte CAN data frame when the DENM service accepts an
-electronic brake warning. By default the first warning triggers one fixed
-frame. Multi-event mode sends the combined state on each change.</p>
+<p>Send an eight-byte CAN data frame for an electronic brake warning or,
+when enabled, a crossing risk. By default the first accepted warning
+triggers one frame. Multi-event mode sends the combined state on each change.</p>
 </td>
    </tr>
    <tr>
@@ -343,7 +343,8 @@ incoming lane to an outgoing lane.</p>
 <p>Experimental VAM (vulnerable road user awareness) and CPM (collective
 perception) traffic for a common Cartesian simulation scene. Each instance
 binds one private BTP-B port. The application bytes use a RODAS-specific
-layout, incompatible with ETSI VAM and CPM encodings.</p>
+layout, incompatible with ETSI VAM and CPM encodings. For ETSI VAM
+on BTP-B port 2018 use <a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">VamService</a>.</p>
 </td>
    </tr>
    <tr>
@@ -353,6 +354,17 @@ layout, incompatible with ETSI VAM and CPM encodings.</p>
 <p>Reports the signal phase and timing at an intersection in a Signal Phase and Timing Extended
 Message (SPATEM). A vehicle uses the lane connections in a matching map from
 <a title="rodas.applications.its.MapemService" href="rodas.applications.its.MapemService.html">MapemService</a> to find the signal group for its turn.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">VamService</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Periodic individual VRU Awareness Messages (ETSI TS 103 300-3 V2.4.1).
+Bind BTP-B port 2018 for single-hop reports. The caller chooses a fixed
+interval for timing experiments. This service does not manage clusters or
+implement adaptive generation. The codec supports all VAM containers.
+reportReceived carries VamReport details with the decoded PDU and fix time.</p>
 </td>
    </tr>
 </table>
@@ -395,6 +407,18 @@ can be cut short. The existing program supplies all clearance times.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.its.sumo.CrossingRiskDetector" href="rodas.applications.its.sumo.CrossingRiskDetector.html">CrossingRiskDetector</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Ideal roadside observation of a single pair on known, intersecting SUMO lanes.
+Each step estimates when the two front bumpers will reach the crossing at
+their current speeds. When both are within the horizon and the arrival times
+differ by at most maxSeparation, raise one alarm for this encounter. Enable
+observeVehicleLanes on the manager. The two distances are measured along
+their respective lanes from the lane start, not from the detector.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.its.sumo.DenmHazardResponseApp" href="rodas.applications.its.sumo.DenmHazardResponseApp.html">DenmHazardResponseApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -426,6 +450,16 @@ CAMs. Missing or stale reports leave the ordinary congestion rule in place.</p>
       <td><i>simple&nbsp;module</i></td>
       <td>
 <p>Bridges SUMO traffic-light step snapshots into ETSI MAPEM and SPATEM publications.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.sumo.VamCrossingDetector" href="rodas.applications.its.sumo.VamCrossingDetector.html">VamCrossingDetector</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>One car, one equipped rider and a mapped crossing. At each VAM reception,
+compare the car's remaining lane travel time with a straight-line prediction
+from the rider's last reported position, heading and speed. Scene coordinates
+must be east/north in metres, with the origin at the crossing.</p>
 </td>
    </tr>
 </table>
@@ -1661,6 +1695,40 @@ and optional MAPEM/SPATEM ramp-meter signal observation.</p>
    <tr>
       <td><a title="rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg" href="rodas.showcases.wireless.itsg5.osg.ItsG5RoadOsg.html">ItsG5RoadOsg</a></td>
       <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_wireless_itsg5_salzburg"> </span>
+<h2 class="subtitle">rodas.showcases.wireless.itsg5.salzburg</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.RecordedUser" href="rodas.showcases.wireless.itsg5.salzburg.RecordedUser.html">RecordedUser</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.Salzburg" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html">Salzburg</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.ThroughRider" href="rodas.showcases.wireless.itsg5.salzburg.ThroughRider.html">ThroughRider</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.TurningCar" href="rodas.showcases.wireless.itsg5.salzburg.TurningCar.html">TurningCar</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.VamVehicle" href="rodas.showcases.wireless.itsg5.salzburg.VamVehicle.html">VamVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
       <td><i>(no description)</i></td>
    </tr>
 </table>

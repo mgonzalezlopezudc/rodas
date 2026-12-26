@@ -29,6 +29,8 @@ var searchData=
   ['uperrange_26',['UperRange',['../structinet_1_1its_1_1UperRange.html',1,'inet::its']]],
   ['uperreader_27',['UperReader',['../classinet_1_1its_1_1UperReader.html',1,'inet::its::UperReader'],['../classinet_1_1its_1_1UperReader.html#afde993a843c01dece70a3d971479b556',1,'inet::its::UperReader::UperReader()']]],
   ['uperwriter_28',['UperWriter',['../classinet_1_1its_1_1UperWriter.html',1,'inet::its']]],
-  ['usefulbytes_29',['usefulBytes',['../classinet_1_1flexray_1_1FlexRayApplicationEvent.html#a01fe31815a71fa4653f52a607914b884',1,'inet::flexray::FlexRayApplicationEvent']]],
-  ['useisotp_30',['useIsoTp',['../classinet_1_1can_1_1CanApp.html#a5f4637986deb1d6fa927031ec4e8eb95',1,'inet::can::CanApp']]]
+  ['useddetectioninformation_29',['usedDetectionInformation',['../structinet_1_1its_1_1vam_1_1MetaInformation.html#a5a3c4beb2fe49b76143217798b5434f8',1,'inet::its::vam::MetaInformation']]],
+  ['usedstoredinformation_30',['usedStoredInformation',['../structinet_1_1its_1_1vam_1_1MetaInformation.html#af2fdb240738827de0e00450df69940a2',1,'inet::its::vam::MetaInformation']]],
+  ['usefulbytes_31',['usefulBytes',['../classinet_1_1flexray_1_1FlexRayApplicationEvent.html#a01fe31815a71fa4653f52a607914b884',1,'inet::flexray::FlexRayApplicationEvent']]],
+  ['useisotp_32',['useIsoTp',['../classinet_1_1can_1_1CanApp.html#a5f4637986deb1d6fa927031ec4e8eb95',1,'inet::can::CanApp']]]
 ];

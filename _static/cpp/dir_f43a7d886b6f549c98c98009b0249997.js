@@ -25,5 +25,10 @@ var dir_f43a7d886b6f549c98c98009b0249997 =
     [ "SpatemMessage.h", "SpatemMessage_8h.html", "SpatemMessage_8h" ],
     [ "SpatemService.cc", "SpatemService_8cc.html", "SpatemService_8cc" ],
     [ "SpatemService.h", "SpatemService_8h.html", "SpatemService_8h" ],
-    [ "Uper.h", "Uper_8h.html", "Uper_8h" ]
+    [ "Uper.h", "Uper_8h.html", "Uper_8h" ],
+    [ "VamCodec.cc", "VamCodec_8cc.html", "VamCodec_8cc" ],
+    [ "VamCodec.h", "VamCodec_8h.html", "VamCodec_8h" ],
+    [ "VamReport.h", "VamReport_8h.html", "VamReport_8h" ],
+    [ "VamService.cc", "VamService_8cc.html", "VamService_8cc" ],
+    [ "VamTypes.h", "VamTypes_8h.html", "VamTypes_8h" ]
 ];

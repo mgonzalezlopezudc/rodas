@@ -1,25 +1,27 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="53,238,123,266"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="53,255,123,283"/>
 <area shape="rect" id="Node000001" href="$structinet_1_1DenmService_1_1Expiration.html" title="Full identity supplied as details with the existing sequence&#45;number signal." alt="" coords="260,75,410,119"/>
-<area shape="poly" id="edge94_Node000000_Node000001" title=" " alt="" coords="109,224,156,176,185,151,217,129,262,112,258,116,220,134,188,155,159,180,113,227"/>
+<area shape="poly" id="edge100_Node000000_Node000001" title=" " alt="" coords="105,241,152,184,183,155,217,129,262,111,258,115,220,134,186,159,156,188,110,244"/>
 <area shape="rect" id="Node000002" href="$classinet_1_1SumoSession.html" title=" " alt="" coords="264,143,406,171"/>
-<area shape="poly" id="edge95_Node000000_Node000002" title=" " alt="" coords="122,228,167,202,218,180,266,167,262,171,220,185,170,207,126,231"/>
-<area shape="rect" id="Node000005" href="$classinet_1_1can_1_1CanSocketCanPcapRecorderHelper.html" title=" " alt="" coords="230,5,440,50"/>
-<area shape="poly" id="edge98_Node000000_Node000005" title=" " alt="" coords="99,222,117,185,143,142,176,98,217,60,240,49,236,53,220,64,180,101,147,145,122,188,104,224"/>
-<area shape="rect" id="Node000007" href="$classinet_1_1flexray_1_1FlexRayApplicationEvent.html" title=" " alt="" coords="219,195,451,239"/>
-<area shape="poly" id="edge99_Node000000_Node000007" title=" " alt="" coords="138,242,220,232,216,235,140,247"/>
-<area shape="rect" id="Node000008" href="$classinet_1_1flexray_1_1FlexRayBufferEvent.html" title=" " alt="" coords="236,264,434,309"/>
-<area shape="poly" id="edge100_Node000000_Node000008" title=" " alt="" coords="138,256,238,271,233,274,139,261"/>
-<area shape="rect" id="Node000009" href="$classinet_1_1flexray_1_1FlexRaySyncMeasurement.html" title=" " alt="" coords="240,333,430,378"/>
-<area shape="poly" id="edge101_Node000000_Node000009" title=" " alt="" coords="125,271,171,295,220,319,253,332,248,333,218,323,168,300,126,276"/>
-<area shape="rect" id="Node000010" href="$classinet_1_1its_1_1InfrastructureMessageIndication.html" title=" " alt="" coords="219,403,450,447"/>
-<area shape="poly" id="edge102_Node000000_Node000010" title=" " alt="" coords="108,276,156,333,186,363,220,388,244,402,239,402,217,393,183,367,152,337,107,281"/>
-<area shape="rect" id="Node000011" href="$structinet_1_1physicallayer_1_1CanAckPulse.html" title=" " alt="" coords="264,472,406,517"/>
-<area shape="poly" id="edge103_Node000000_Node000011" title=" " alt="" coords="100,277,119,319,144,367,178,416,220,458,242,470,267,482,261,482,239,475,217,462,174,419,140,370,114,321,99,282"/>
+<area shape="poly" id="edge101_Node000000_Node000002" title=" " alt="" coords="116,244,163,211,218,181,266,167,262,171,220,186,166,216,120,247"/>
+<area shape="rect" id="Node000005" href="$structinet_1_1VamReport.html" title=" " alt="" coords="272,195,398,223"/>
+<area shape="poly" id="edge104_Node000000_Node000005" title=" " alt="" coords="137,253,218,232,273,221,269,224,219,237,140,258"/>
+<area shape="rect" id="Node000006" href="$classinet_1_1can_1_1CanSocketCanPcapRecorderHelper.html" title=" " alt="" coords="230,5,440,50"/>
+<area shape="poly" id="edge105_Node000000_Node000006" title=" " alt="" coords="97,240,114,200,140,152,174,102,217,60,240,48,236,52,220,64,178,106,144,154,119,202,102,242"/>
+<area shape="rect" id="Node000008" href="$classinet_1_1flexray_1_1FlexRayApplicationEvent.html" title=" " alt="" coords="219,247,451,291"/>
+<area shape="poly" id="edge106_Node000000_Node000008" title=" " alt="" coords="138,267,220,267,216,271,140,271"/>
+<area shape="rect" id="Node000009" href="$classinet_1_1flexray_1_1FlexRayBufferEvent.html" title=" " alt="" coords="236,316,434,361"/>
+<area shape="poly" id="edge107_Node000000_Node000009" title=" " alt="" coords="138,280,255,314,251,317,139,286"/>
+<area shape="rect" id="Node000010" href="$classinet_1_1flexray_1_1FlexRaySyncMeasurement.html" title=" " alt="" coords="240,385,430,430"/>
+<area shape="poly" id="edge108_Node000000_Node000010" title=" " alt="" coords="114,291,162,332,220,371,248,384,242,385,217,375,159,336,114,296"/>
+<area shape="rect" id="Node000011" href="$classinet_1_1its_1_1InfrastructureMessageIndication.html" title=" " alt="" coords="219,455,450,499"/>
+<area shape="poly" id="edge109_Node000000_Node000011" title=" " alt="" coords="103,294,150,368,182,407,220,440,242,454,236,454,217,445,178,411,145,371,102,299"/>
+<area shape="rect" id="Node000012" href="$structinet_1_1physicallayer_1_1CanAckPulse.html" title=" " alt="" coords="264,524,406,569"/>
+<area shape="poly" id="edge110_Node000000_Node000012" title=" " alt="" coords="97,295,114,343,139,401,174,459,196,486,220,510,241,523,266,535,261,535,239,528,217,514,192,490,170,462,134,403,109,345,96,300"/>
 <area shape="rect" id="Node000003" href="$classinet_1_1SumoEmbeddedSession.html" title=" " alt="" coords="499,118,709,146"/>
-<area shape="poly" id="edge96_Node000002_Node000003" title=" " alt="" coords="420,146,501,140,496,143,422,151"/>
+<area shape="poly" id="edge102_Node000002_Node000003" title=" " alt="" coords="420,146,501,140,496,143,422,151"/>
 <area shape="rect" id="Node000004" href="$classinet_1_1SumoTraCISession.html" title=" " alt="" coords="518,170,691,198"/>
-<area shape="poly" id="edge97_Node000002_Node000004" title=" " alt="" coords="420,163,519,174,514,176,422,168"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="5,14,171,42"/>
-<area shape="poly" id="edge104_Node000006_Node000005" title=" " alt="" coords="185,25,232,26,227,29,188,30"/>
+<area shape="poly" id="edge103_Node000002_Node000004" title=" " alt="" coords="420,163,519,174,514,176,422,168"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,14,171,42"/>
+<area shape="poly" id="edge111_Node000007_Node000006" title=" " alt="" coords="185,25,232,26,228,29,188,30"/>
 </map>

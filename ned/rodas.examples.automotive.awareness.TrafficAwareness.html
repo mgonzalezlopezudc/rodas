@@ -115,6 +115,7 @@ Keep the first two inherited BTP gate pairs for CAM and DENM.
 Source:
 pedestrian: PerceptionStation {
     stationId = 101;
+    stationType = 1;
     @display(&quot;p=100,180;i=automotive/realistic/pedestrian&quot;);
 }" alt="pedestrian : PerceptionStation
 
@@ -123,6 +124,7 @@ Keep the first two inherited BTP gate pairs for CAM and DENM.
 Source:
 pedestrian: PerceptionStation {
     stationId = 101;
+    stationType = 1;
     @display(&quot;p=100,180;i=automotive/realistic/pedestrian&quot;);
 }" coords="65,197,138,266">
 <area shape="rect" href="rodas.examples.automotive.awareness.PerceptionStation.html" title="roadside : PerceptionStation
@@ -182,13 +184,13 @@ receiver: PerceptionStation {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.awareness.TrafficAwareness-usage.png" width="781" height="114" usemap="#rodas.examples.automotive.awareness.TrafficAwareness-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.awareness.TrafficAwareness-usage.png" width="783" height="114" usemap="#rodas.examples.automotive.awareness.TrafficAwareness-usage"/>
 <map id="rodas.examples.automotive.awareness.TrafficAwareness-usage" name="rodas.examples.automotive.awareness.TrafficAwareness-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="318,6,449,33"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="6,81,225,109"/>
-<area shape="rect" id="node3" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="248,81,385,109"/>
-<area shape="rect" id="node4" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="408,81,492,109"/>
-<area shape="rect" id="node5" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.SimpleGeographicCoordinateSystem.html" target="_parent" title="Simple Module SimpleGeographicCoordinateSystem [from inet] ↗" alt="" coords="516,81,776,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="354,6,485,33"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.geometry.common.SimpleGeographicCoordinateSystem.html" target="_parent" title="Simple Module SimpleGeographicCoordinateSystem [from inet] ↗" alt="" coords="6,81,266,109"/>
+<area shape="rect" id="node3" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="290,81,373,109"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium.html" target="_parent" title="Compound Module Ieee80211ScalarRadioMedium [from inet] ↗" alt="" coords="398,81,617,109"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="641,81,777,109"/>
 </map>
 <h3 class="subtitle">Properties</h3>
 <table class="propertiestable">
@@ -840,7 +842,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.displayStringTextFormat</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -848,56 +850,36 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.port</td>
-      <td>int</td>
-      <td>service == "vam" ? 60001 : 60002</td>
-      <td>
-<p>Private simulation port, also listed in Btp.localPorts.</p>
-</td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.generationEnabled</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.generationEnabled</td>
       <td>bool</td>
       <td>false</td>
-      <td>
-<p>Receive only by default.</p>
-</td>
+      <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.startDelay</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.startDelay</td>
       <td>double</td>
-      <td>0s</td>
-      <td>
-<p>Time from initialization to first sample.</p>
-</td>
+      <td>100ms</td>
+      <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.interval</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.interval</td>
       <td>double</td>
       <td>500ms</td>
       <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.mobilityModule</td>
-      <td>string</td>
-      <td>"^.mobility"</td>
-      <td></td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.observedMobilityModules</td>
-      <td>string</td>
-      <td>""</td>
-      <td>
-<p>Space-separated paths, in stable local object ID order, for CPM.</p>
-</td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.sensorRange</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.lowFrequencyInterval</td>
       <td>double</td>
-      <td>60m</td>
+      <td>2s</td>
       <td>
-<p>Inclusive 3D range for CPM.</p>
+<p>Minimum elapsed time before including the profile again.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">pedestrian</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">cpm</a>.displayStringTextFormat</td>
@@ -1639,7 +1621,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.displayStringTextFormat</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -1647,56 +1629,36 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.port</td>
-      <td>int</td>
-      <td>service == "vam" ? 60001 : 60002</td>
-      <td>
-<p>Private simulation port, also listed in Btp.localPorts.</p>
-</td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.generationEnabled</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.generationEnabled</td>
       <td>bool</td>
       <td>false</td>
-      <td>
-<p>Receive only by default.</p>
-</td>
+      <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.startDelay</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.startDelay</td>
       <td>double</td>
-      <td>0s</td>
-      <td>
-<p>Time from initialization to first sample.</p>
-</td>
+      <td>100ms</td>
+      <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.interval</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.interval</td>
       <td>double</td>
       <td>500ms</td>
       <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.mobilityModule</td>
-      <td>string</td>
-      <td>"^.mobility"</td>
-      <td></td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.observedMobilityModules</td>
-      <td>string</td>
-      <td>""</td>
-      <td>
-<p>Space-separated paths, in stable local object ID order, for CPM.</p>
-</td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.sensorRange</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.lowFrequencyInterval</td>
       <td>double</td>
-      <td>60m</td>
+      <td>2s</td>
       <td>
-<p>Inclusive 3D range for CPM.</p>
+<p>Minimum elapsed time before including the profile again.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">roadside</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">cpm</a>.displayStringTextFormat</td>
@@ -3039,7 +3001,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.displayStringTextFormat</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.displayStringTextFormat</td>
       <td>string</td>
       <td>""</td>
       <td>
@@ -3047,56 +3009,36 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.port</td>
-      <td>int</td>
-      <td>service == "vam" ? 60001 : 60002</td>
-      <td>
-<p>Private simulation port, also listed in Btp.localPorts.</p>
-</td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.generationEnabled</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.generationEnabled</td>
       <td>bool</td>
       <td>false</td>
-      <td>
-<p>Receive only by default.</p>
-</td>
+      <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.startDelay</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.startDelay</td>
       <td>double</td>
-      <td>0s</td>
-      <td>
-<p>Time from initialization to first sample.</p>
-</td>
+      <td>100ms</td>
+      <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.interval</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.interval</td>
       <td>double</td>
       <td>500ms</td>
       <td></td>
    </tr>
    <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.mobilityModule</td>
-      <td>string</td>
-      <td>"^.mobility"</td>
-      <td></td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.observedMobilityModules</td>
-      <td>string</td>
-      <td>""</td>
-      <td>
-<p>Space-separated paths, in stable local object ID order, for CPM.</p>
-</td>
-   </tr>
-   <tr>
-      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">vam</a>.sensorRange</td>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.lowFrequencyInterval</td>
       <td>double</td>
-      <td>60m</td>
+      <td>2s</td>
       <td>
-<p>Inclusive 3D range for CPM.</p>
+<p>Minimum elapsed time before including the profile again.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">vam</a>.positionModule</td>
+      <td>string</td>
+      <td>"^.position"</td>
+      <td></td>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.awareness.PerceptionStation" href="rodas.examples.automotive.awareness.PerceptionStation.html">receiver</a>.<a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">cpm</a>.displayStringTextFormat</td>
@@ -3256,6 +3198,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
         }
         </span><span style="color: #1a1a1a; ">pedestrian</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PerceptionStation</span><span style="color: #1a1a1a; font-style: italic; "> {
             </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">101</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=100,180;i=automotive/realistic/pedestrian&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
         }
         </span><span style="color: #1a1a1a; ">roadside</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PerceptionStation</span><span style="color: #1a1a1a; font-style: italic; "> {

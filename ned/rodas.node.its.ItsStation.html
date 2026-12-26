@@ -165,9 +165,9 @@ router: GeoNetworking {
     positionModule = &quot;^.position&quot;;
     interfaceModule = &quot;^.wlan&quot;;
     mobile = !parent.roadsideUnit;
-    stationType = parent.roadsideUnit ? 15 : 5;
+    stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan..." alt="router : GeoNetworking
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." alt="router : GeoNetworking
 
 Routes unsigned packets by geographic position on a single ITS-G5 interface (ETSI TS 103 836-4-1).
 
@@ -176,9 +176,9 @@ router: GeoNetworking {
     positionModule = &quot;^.position&quot;;
     interfaceModule = &quot;^.wlan&quot;;
     mobile = !parent.roadsideUnit;
-    stationType = parent.roadsideUnit ? 15 : 5;
+    stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan..." coords="430,249,475,314">
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="430,249,475,314">
 <area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -324,27 +324,28 @@ pcapRecorder: PcapRecorder if captureEnabled {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.node.its.ItsStation-usage.png" width="1692" height="190" usemap="#rodas.node.its.ItsStation-usage"/>
+<img src="../_static/ned/rodas.node.its.ItsStation-usage.png" width="1691" height="190" usemap="#rodas.node.its.ItsStation-usage"/>
 <map id="rodas.node.its.ItsStation-usage" name="rodas.node.its.ItsStation-usage">
-<area shape="rect" id="node1" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="825,81,908,109"/>
+<area shape="rect" id="node1" href="rodas.node.its.ItsStation.html" target="_parent" title="Compound Module ItsStation" alt="" coords="750,81,833,109"/>
 <area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="6,157,119,185"/>
-<area shape="rect" id="node3" href="rodas.applications.its.SpatemService.html" target="_parent" title="Simple Module SpatemService" alt="" coords="143,157,262,185"/>
-<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="286,157,393,185"/>
-<area shape="rect" id="node5" href="rodas.applications.its.MapemService.html" target="_parent" title="Simple Module MapemService" alt="" coords="416,157,535,185"/>
-<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="559,157,669,185"/>
-<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" target="_parent" title="Module Interface IMobility [from inet] ↗" alt="" coords="694,157,772,185"/>
-<area shape="rect" id="node8" href="rodas.applications.its.DenmEventSource.html" target="_parent" title="Simple Module DenmEventSource" alt="" coords="796,157,937,185"/>
-<area shape="rect" id="node9" href="rodas.networklayer.geonetworking.GeoNetworking.html" target="_parent" title="Simple Module GeoNetworking" alt="" coords="961,157,1083,185"/>
-<area shape="rect" id="node10" href="rodas.networklayer.geonetworking.ItsPosition.html" target="_parent" title="Simple Module ItsPosition" alt="" coords="1107,157,1196,185"/>
-<area shape="rect" id="node11" href="rodas.applications.its.CamService.html" target="_parent" title="Simple Module CamService" alt="" coords="1221,157,1320,185"/>
-<area shape="rect" id="node12" href="rodas.applications.its.DenmService.html" target="_parent" title="Simple Module DenmService" alt="" coords="1344,157,1452,185"/>
-<area shape="rect" id="node13" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="1476,157,1590,185"/>
-<area shape="rect" id="node14" href="rodas.transportlayer.btp.Btp.html" target="_parent" title="Simple Module Btp" alt="" coords="1614,157,1686,185"/>
-<area shape="rect" id="node15" href="rodas.showcases.wireless.itsg5.acoruna.ItsG5Coruna.html" target="_parent" title="Network ItsG5Coruna" alt="" coords="561,6,662,33"/>
-<area shape="rect" id="node16" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="686,6,798,33"/>
-<area shape="rect" id="node17" href="rodas.showcases.wireless.itsg5.ItsG5Road.html" target="_parent" title="Network ItsG5Road" alt="" coords="822,6,910,33"/>
-<area shape="rect" id="node18" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="935,6,1027,33"/>
-<area shape="rect" id="node19" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="1051,6,1183,33"/>
+<area shape="rect" id="node3" href="rodas.applications.its.CamService.html" target="_parent" title="Simple Module CamService" alt="" coords="143,157,243,185"/>
+<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="266,157,373,185"/>
+<area shape="rect" id="node5" href="rodas.transportlayer.btp.Btp.html" target="_parent" title="Simple Module Btp" alt="" coords="397,157,469,185"/>
+<area shape="rect" id="node6" href="rodas.applications.its.MapemService.html" target="_parent" title="Simple Module MapemService" alt="" coords="492,157,611,185"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" target="_parent" title="Module Interface IMobility [from inet] ↗" alt="" coords="635,157,713,185"/>
+<area shape="rect" id="node8" href="rodas.applications.its.DenmService.html" target="_parent" title="Simple Module DenmService" alt="" coords="737,157,846,185"/>
+<area shape="rect" id="node9" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="870,157,980,185"/>
+<area shape="rect" id="node10" href="rodas.applications.its.DenmEventSource.html" target="_parent" title="Simple Module DenmEventSource" alt="" coords="1004,157,1145,185"/>
+<area shape="rect" id="node11" href="rodas.networklayer.geonetworking.ItsPosition.html" target="_parent" title="Simple Module ItsPosition" alt="" coords="1170,157,1259,185"/>
+<area shape="rect" id="node12" href="rodas.linklayer.ieee80211.ItsG5Interface.html" target="_parent" title="Compound Module ItsG5Interface" alt="" coords="1283,157,1396,185"/>
+<area shape="rect" id="node13" href="rodas.applications.its.SpatemService.html" target="_parent" title="Simple Module SpatemService" alt="" coords="1420,157,1539,185"/>
+<area shape="rect" id="node14" href="rodas.networklayer.geonetworking.GeoNetworking.html" target="_parent" title="Simple Module GeoNetworking" alt="" coords="1564,157,1686,185"/>
+<area shape="rect" id="node15" href="rodas.showcases.wireless.itsg5.acoruna.ItsG5Coruna.html" target="_parent" title="Network ItsG5Coruna" alt="" coords="429,6,530,33"/>
+<area shape="rect" id="node16" href="rodas.showcases.wireless.itsg5.highway.ItsG5Highway.html" target="_parent" title="Network ItsG5Highway" alt="" coords="554,6,666,33"/>
+<area shape="rect" id="node17" href="rodas.showcases.wireless.itsg5.ItsG5Road.html" target="_parent" title="Network ItsG5Road" alt="" coords="690,6,778,33"/>
+<area shape="rect" id="node18" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html" target="_parent" title="Network ItsG5Sumo" alt="" coords="803,6,895,33"/>
+<area shape="rect" id="node19" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html" target="_parent" title="Network Salzburg" alt="" coords="920,6,997,33"/>
+<area shape="rect" id="node20" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="1021,6,1152,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -387,6 +388,11 @@ MAPEM/SPATEM ramp metering, dielectric obstacle loss, and DCC congestion control
    </tr>
    <tr>
       <td><a title="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo" href="rodas.showcases.wireless.itsg5.sumo.ItsG5Sumo.html">ItsG5Sumo</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.wireless.itsg5.salzburg.Salzburg" href="rodas.showcases.wireless.itsg5.salzburg.Salzburg.html">Salzburg</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
    </tr>
@@ -449,6 +455,14 @@ and optional MAPEM/SPATEM ramp-meter signal observation.</p>
       <td>false</td>
       <td>
 <p>Configures RSU behavior (station type 15, non-mobile GN, and <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a>) when true, or vehicle behavior when false.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>stationType</td>
+      <td>int</td>
+      <td>roadsideUnit ? 15 : 5</td>
+      <td>
+<p>GeoNetworking station type. Override for a VRU using VAM instead of CAM.</p>
 </td>
    </tr>
    <tr class="local">
@@ -1178,6 +1192,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">stationId</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">componentId</span><span style="color: #1a1a1a; font-style: italic; ">()); </span><span style="color: #a9a9a9; font-style: italic; ">// Originating 32-bit ITS station ID; override to assign a fixed on-wire identifier.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Configures RSU behavior (station type 15, non-mobile GN, and ~DenmEventSource) when true, or vehicle behavior when false.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">int</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">15</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// GeoNetworking station type. Override for a VRU using VAM instead of CAM.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Enables ETSI TS 103 836-4-2 global CBR exchange between ~GeoNetworking and ~ItsG5Dcc.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">camCongestionFeedbackEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Feeds ~ItsG5Dcc effective CBR back to ~CamService to adapt the minimum CAM generation interval.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">mapemEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Instantiates ~MapemService and binds BTP port 2003 when true.
@@ -1212,7 +1227,7 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
             </span><span style="color: #1a1a1a; ">positionModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.position&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">interfaceModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;^.wlan&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">mobile</span><span style="color: #1a1a1a; font-style: italic; "> = !</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; ">;
-            </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">roadsideUnit</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">15</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">stationType</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">congestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; ">);
             </span><span style="color: #1a1a1a; ">radioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ? </span><span style="color: #006400; ">&quot;^.wlan.radio&quot;</span><span style="color: #1a1a1a; font-style: italic; "> : </span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
             </span><span style="color: #1a1a1a; ">localBusyRatioModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">globalCongestionEnabled</span><span style="color: #1a1a1a; font-style: italic; "> ?

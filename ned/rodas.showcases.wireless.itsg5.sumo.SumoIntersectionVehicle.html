@@ -151,9 +151,9 @@ router: GeoNetworking {
     positionModule = &quot;^.position&quot;;
     interfaceModule = &quot;^.wlan&quot;;
     mobile = !parent.roadsideUnit;
-    stationType = parent.roadsideUnit ? 15 : 5;
+    stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan..." alt="router : GeoNetworking
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." alt="router : GeoNetworking
 
 Routes unsigned packets by geographic position on a single ITS-G5 interface (ETSI TS 103 836-4-1).
 
@@ -162,9 +162,9 @@ router: GeoNetworking {
     positionModule = &quot;^.position&quot;;
     interfaceModule = &quot;^.wlan&quot;;
     mobile = !parent.roadsideUnit;
-    stationType = parent.roadsideUnit ? 15 : 5;
+    stationType = parent.stationType;
     congestionEnabled = default(parent.globalCongestionEnabled);
-    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan..." coords="430,249,475,314">
+    radioModule = parent.globalCongestionEnabled ? &quot;^.wlan.radio&quot; : ..." coords="430,249,475,314">
 <area shape="rect" href="rodas.transportlayer.btp.Btp.html" title="btp : Btp
 
 Routes messages between ITS services and ~GeoNetworking by destination port.
@@ -383,6 +383,14 @@ Unresolved types are missing from the diagram.</p>
       <td>false</td>
       <td>
 <p>Configures RSU behavior (station type 15, non-mobile GN, and <a title="rodas.applications.its.DenmEventSource" href="rodas.applications.its.DenmEventSource.html">DenmEventSource</a>) when true, or vehicle behavior when false.</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>stationType</td>
+      <td>int</td>
+      <td>roadsideUnit ? 15 : 5</td>
+      <td>
+<p>GeoNetworking station type. Override for a VRU using VAM instead of CAM.</p>
 </td>
    </tr>
    <tr class="inherited">

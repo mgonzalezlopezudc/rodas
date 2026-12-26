@@ -14,6 +14,7 @@ A car ahead brakes. How long does it take for a following vehicle to receive the
 | How do scheduling and routing affect delivery? | [ECU scheduling](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/ecu), [gateway](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/gateway) and [SOME/IP](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/someip) |
 | Which vehicles receive a warning? | [ITS-G5](https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/wireless/itsg5), [GeoNetworking](https://github.com/mgonzalezlopezudc/rodas/tree/main/src/rodas/networklayer/geonetworking) and [BTP](https://github.com/mgonzalezlopezudc/rodas/tree/main/src/rodas/transportlayer/btp) |
 | How does traffic affect communication? | [Live SUMO](https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/mobility/sumo/basic) and [connected braking](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/connected) |
+| Can a rider reach a turning car directly? | [Both had green](https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/wireless/itsg5/salzburg) replays a Salzburg encounter and compares rider VAMs with roadside warnings through the car's braking network. |
 
 ## Build on Linux
 

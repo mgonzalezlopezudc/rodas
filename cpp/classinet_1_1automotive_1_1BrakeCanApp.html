@@ -114,7 +114,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a9d9c621b1d8dbdd132d96fee34ec7557" id="r_a9d9c621b1d8dbdd132d96fee34ec7557"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d9c621b1d8dbdd132d96fee34ec7557">initialize</a> (int stage) override</td></tr>
 <tr class="memitem:a2e581373129766d98db63b41c4af7393" id="r_a2e581373129766d98db63b41c4af7393"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e581373129766d98db63b41c4af7393">buildPayloadBytes</a> (uint16_t len, can::CanFrameFormat fmt, uint16_t dlc) override</td></tr>
 <tr class="memitem:a3aefcbed0e8cedcc4107fbfbaf112237" id="r_a3aefcbed0e8cedcc4107fbfbaf112237"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aefcbed0e8cedcc4107fbfbaf112237">handleMessageWhenDown</a> (cMessage *message) override</td></tr>
-<tr class="memitem:a3fa3dfe215d98ec0e705c73b4f034720" id="r_a3fa3dfe215d98ec0e705c73b4f034720"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fa3dfe215d98ec0e705c73b4f034720">receiveSignal</a> (cComponent *, simsignal_t, intval_t, cObject *details) override</td></tr>
+<tr class="memitem:a16c0165eab7d564b4c891be5c163e5eb" id="r_a16c0165eab7d564b4c891be5c163e5eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16c0165eab7d564b4c891be5c163e5eb">submitCommand</a> ()</td></tr>
+<tr class="memitem:a82040f7b84aa5c66f171d915daf7baa8" id="r_a82040f7b84aa5c66f171d915daf7baa8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82040f7b84aa5c66f171d915daf7baa8">receiveSignal</a> (cComponent *source, simsignal_t, intval_t value, cObject *details) override</td></tr>
 <tr class="memitem:a4c8c2b1c0aa429ff0f33c219b8609b31" id="r_a4c8c2b1c0aa429ff0f33c219b8609b31"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c8c2b1c0aa429ff0f33c219b8609b31">receiveSignal</a> (cComponent *, simsignal_t, cObject *value, cObject *) override</td></tr>
 <tr class="inherit_header pro_methods_classinet_1_1can_1_1CanApp"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classinet_1_1can_1_1CanApp')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classinet_1_1can_1_1CanApp.html">inet::can::CanApp</a></td></tr>
 <tr class="memitem:a47cbf8d77978f3fcb36a61d6d45b0709 inherit pro_methods_classinet_1_1can_1_1CanApp" id="r_a47cbf8d77978f3fcb36a61d6d45b0709"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinet_1_1can_1_1CanApp.html#a47cbf8d77978f3fcb36a61d6d45b0709">numInitStages</a> () const override</td></tr>
@@ -130,6 +131,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:afeddd6c7595e8d735c7a6dd3991f9d50" id="r_afeddd6c7595e8d735c7a6dd3991f9d50"><td class="memItemLeft" align="right" valign="top">opp_component_ptr&lt; <a class="el" href="classinet_1_1DenmService.html">DenmService</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afeddd6c7595e8d735c7a6dd3991f9d50">denm</a></td></tr>
+<tr class="memitem:aa49b19ae55ba0f472afedcb1fa4d8543" id="r_aa49b19ae55ba0f472afedcb1fa4d8543"><td class="memItemLeft" align="right" valign="top">opp_component_ptr&lt; cModule &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa49b19ae55ba0f472afedcb1fa4d8543">crossingDetector</a></td></tr>
 <tr class="memitem:ae7c6c5f09341eb2614429b0ca2612c32" id="r_ae7c6c5f09341eb2614429b0ca2612c32"><td class="memItemLeft" align="right" valign="top">opp_component_ptr&lt; <a class="el" href="classinet_1_1ItsPosition.html">ItsPosition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7c6c5f09341eb2614429b0ca2612c32">position</a></td></tr>
 <tr class="memitem:a500bb440614b5bbbb8585cbd29590a44" id="r_a500bb440614b5bbbb8585cbd29590a44"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="structinet_1_1its_1_1DenmActionId.html">its::DenmActionId</a>, int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a500bb440614b5bbbb8585cbd29590a44">deadlinesMs</a></td></tr>
 <tr class="memitem:a188c21f059eba2a6f65f25b773b7af73" id="r_a188c21f059eba2a6f65f25b773b7af73"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a188c21f059eba2a6f65f25b773b7af73">multiEvent</a> = false</td></tr>
@@ -391,8 +393,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a3fa3dfe215d98ec0e705c73b4f034720" name="a3fa3dfe215d98ec0e705c73b4f034720"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3fa3dfe215d98ec0e705c73b4f034720">&#9670;&#160;</a></span>receiveSignal() <span class="overload">[2/2]</span></h2>
+<a id="a82040f7b84aa5c66f171d915daf7baa8" name="a82040f7b84aa5c66f171d915daf7baa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82040f7b84aa5c66f171d915daf7baa8">&#9670;&#160;</a></span>receiveSignal() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -403,7 +405,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="memname">void inet::automotive::BrakeCanApp::receiveSignal </td>
           <td>(</td>
-          <td class="paramtype">cComponent *</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">cComponent *</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -413,7 +415,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">intval_t</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">intval_t</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -424,6 +426,31 @@ Additional Inherited Members</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a16c0165eab7d564b4c891be5c163e5eb" name="a16c0165eab7d564b4c891be5c163e5eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16c0165eab7d564b4c891be5c163e5eb">&#9670;&#160;</a></span>submitCommand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inet::automotive::BrakeCanApp::submitCommand </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -442,6 +469,28 @@ Additional Inherited Members</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="structinet_1_1automotive_1_1BrakeCommand.html">BrakeCommand</a> inet::automotive::BrakeCanApp::command = {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa49b19ae55ba0f472afedcb1fa4d8543" name="aa49b19ae55ba0f472afedcb1fa4d8543"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa49b19ae55ba0f472afedcb1fa4d8543">&#9670;&#160;</a></span>crossingDetector</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">opp_component_ptr&lt;cModule&gt; inet::automotive::BrakeCanApp::crossingDetector</td>
         </tr>
       </table>
   </td>

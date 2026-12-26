@@ -67,9 +67,9 @@
     <span class="mdl-chip__text">simple module</span>
 </span><div style="clear: both;"/>
 
-<p>Send an eight-byte CAN data frame when the DENM service accepts an
-electronic brake warning. By default the first warning triggers one fixed
-frame. Multi-event mode sends the combined state on each change.</p>
+<p>Send an eight-byte CAN data frame for an electronic brake warning or,
+when enabled, a crossing risk. By default the first accepted warning
+triggers one frame. Multi-event mode sends the combined state on each change.</p>
 <img src="../_static/ned/rodas.applications.automotive.vehicle.BrakeCanApp-type.png" width="137" height="40" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
 <area shape="rect" href="rodas.applications.automotive.vehicle.BrakeCanApp.html" title="" alt="" coords="0,35,137,75">
 </map>
@@ -360,6 +360,22 @@ schedule individual frames for a specific event.</p>
       <td></td>
    </tr>
    <tr class="local">
+      <td>crossingDetectorModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional local crossingRisk source sharing the single-command latch with DENM.</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>acceptCrossingRisk</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.</p>
+</td>
+   </tr>
+   <tr class="local">
       <td>multiEvent</td>
       <td>bool</td>
       <td>false</td>
@@ -553,14 +569,16 @@ schedule individual frames for a specific event.</p>
 </table>
 <h3 class="subtitle">Source code</h3>
 <pre class="src">
-<span style="color: #a9a9a9; font-style: italic; ">// Send an eight-byte CAN data frame when the DENM service accepts an
-// electronic brake warning. By default the first warning triggers one fixed
-// frame. Multi-event mode sends the combined state on each change.
+<span style="color: #a9a9a9; font-style: italic; ">// Send an eight-byte CAN data frame for an electronic brake warning or,
+// when enabled, a crossing risk. By default the first accepted warning
+// triggers one frame. Multi-event mode sends the combined state on each change.
 </span><span style="color: #8b0000; font-weight: bold; ">simple</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">BrakeCanApp</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">CanApp</span><span style="color: #1a1a1a; font-style: italic; ">
 {
     </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
         </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">denmModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;^.^.rear.denm&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
-        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">multiEvent</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Encode active warnings and cancellations as numbered snapshots.
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">crossingDetectorModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;&quot;</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Optional local crossingRisk source sharing the single-command latch with DENM.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">acceptCrossingRisk</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">bool</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">multiEvent</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">false</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Encode active warnings and cancellations as numbered snapshots.
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #00008b; font-weight: bold; ">double</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">deceleration</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; font-weight: bold; ">@unit</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">mps2</span><span style="color: #1a1a1a; font-style: italic; ">) = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">4</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #006400; ">5</span><span style="color: #1a1a1a; ">mps2</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// Requested magnitude in 0.1 m/s&sup2; increments (0.1 to 12.7).
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; ">startTime</span><span style="color: #1a1a1a; font-style: italic; "> = -</span><span style="color: #006400; ">1</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">;
         </span><span style="color: #1a1a1a; ">frameFormat</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;cbff&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);

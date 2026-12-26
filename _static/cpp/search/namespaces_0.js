@@ -24,12 +24,14 @@ var searchData=
   ['inet_3a_3aits_3a_3aanonymous_5fnamespace_7bmapemcodec_2ecc_7d_21',['anonymous_namespace{MapemCodec.cc}',['../namespaceinet_1_1its_1_1anonymous__namespace_02MapemCodec_8cc_03.html',1,'inet::its']]],
   ['inet_3a_3aits_3a_3aanonymous_5fnamespace_7bspatemcodec_2ecc_7d_22',['anonymous_namespace{SpatemCodec.cc}',['../namespaceinet_1_1its_1_1anonymous__namespace_02SpatemCodec_8cc_03.html',1,'inet::its']]],
   ['inet_3a_3aits_3a_3aconstraints_23',['constraints',['../namespaceinet_1_1its_1_1constraints.html',1,'inet::its']]],
-  ['inet_3a_3alin_24',['lin',['../namespaceinet_1_1lin.html',1,'inet']]],
-  ['inet_3a_3alin_3a_3aanonymous_5fnamespace_7blinschedule_2ecc_7d_25',['anonymous_namespace{LinSchedule.cc}',['../namespaceinet_1_1lin_1_1anonymous__namespace_02LinSchedule_8cc_03.html',1,'inet::lin']]],
-  ['inet_3a_3aphysicalenvironment_26',['physicalenvironment',['../namespaceinet_1_1physicalenvironment.html',1,'inet']]],
-  ['inet_3a_3aphysicallayer_27',['physicallayer',['../namespaceinet_1_1physicallayer.html',1,'inet']]],
-  ['inet_3a_3aphysicallayer_3a_3aanonymous_5fnamespace_7bcanbus_2ecc_7d_28',['anonymous_namespace{CanBus.cc}',['../namespaceinet_1_1physicallayer_1_1anonymous__namespace_02CanBus_8cc_03.html',1,'inet::physicallayer']]],
-  ['inet_3a_3aphysicallayer_3a_3aanonymous_5fnamespace_7bieee80211ngvmode_2ecc_7d_29',['anonymous_namespace{Ieee80211NgvMode.cc}',['../namespaceinet_1_1physicallayer_1_1anonymous__namespace_02Ieee80211NgvMode_8cc_03.html',1,'inet::physicallayer']]],
-  ['inet_3a_3asomeip_30',['someip',['../namespaceinet_1_1someip.html',1,'inet']]],
-  ['inet_3a_3avisualizer_31',['visualizer',['../namespaceinet_1_1visualizer.html',1,'inet']]]
+  ['inet_3a_3aits_3a_3avam_24',['vam',['../namespaceinet_1_1its_1_1vam.html',1,'inet::its']]],
+  ['inet_3a_3aits_3a_3avam_3a_3aanonymous_5fnamespace_7bvamcodec_2ecc_7d_25',['anonymous_namespace{VamCodec.cc}',['../namespaceinet_1_1its_1_1vam_1_1anonymous__namespace_02VamCodec_8cc_03.html',1,'inet::its::vam']]],
+  ['inet_3a_3alin_26',['lin',['../namespaceinet_1_1lin.html',1,'inet']]],
+  ['inet_3a_3alin_3a_3aanonymous_5fnamespace_7blinschedule_2ecc_7d_27',['anonymous_namespace{LinSchedule.cc}',['../namespaceinet_1_1lin_1_1anonymous__namespace_02LinSchedule_8cc_03.html',1,'inet::lin']]],
+  ['inet_3a_3aphysicalenvironment_28',['physicalenvironment',['../namespaceinet_1_1physicalenvironment.html',1,'inet']]],
+  ['inet_3a_3aphysicallayer_29',['physicallayer',['../namespaceinet_1_1physicallayer.html',1,'inet']]],
+  ['inet_3a_3aphysicallayer_3a_3aanonymous_5fnamespace_7bcanbus_2ecc_7d_30',['anonymous_namespace{CanBus.cc}',['../namespaceinet_1_1physicallayer_1_1anonymous__namespace_02CanBus_8cc_03.html',1,'inet::physicallayer']]],
+  ['inet_3a_3aphysicallayer_3a_3aanonymous_5fnamespace_7bieee80211ngvmode_2ecc_7d_31',['anonymous_namespace{Ieee80211NgvMode.cc}',['../namespaceinet_1_1physicallayer_1_1anonymous__namespace_02Ieee80211NgvMode_8cc_03.html',1,'inet::physicallayer']]],
+  ['inet_3a_3asomeip_32',['someip',['../namespaceinet_1_1someip.html',1,'inet']]],
+  ['inet_3a_3avisualizer_33',['visualizer',['../namespaceinet_1_1visualizer.html',1,'inet']]]
 ];

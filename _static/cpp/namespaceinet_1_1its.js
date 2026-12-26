@@ -12,6 +12,7 @@ var namespaceinet_1_1its =
       [ "checkCause", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#a3bd6d8aea04014a93ad967b4c1126931", null ],
       [ "decodeSituationAndLocation", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#aa321ca1883634c60e7df364722aefd05", null ],
       [ "encodeSituationAndLocation", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#a890203e759452e85fa0abf643a63961d", null ],
+      [ "collisionRisk", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#aefe2a6ccc2b57f9c58eee5a41c35aa19", null ],
       [ "dangerousSituation", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#a4f32c334cc6373b0427d5153eba1810b", null ],
       [ "denmMessageId", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#aa4fbd3450df7371c874d393c149864e4", null ],
       [ "pathLength", "namespaceinet_1_1its_1_1anonymous__namespace_02DenmCodec_8cc_03.html#aae3df6c22be6e22b3fec041711399647", null ],
@@ -68,6 +69,7 @@ var namespaceinet_1_1its =
       [ "movementCount", "namespaceinet_1_1its_1_1anonymous__namespace_02SpatemCodec_8cc_03.html#a4f45dc9ec4d61dc1426019c98307086b", null ],
       [ "timeMarkRange", "namespaceinet_1_1its_1_1anonymous__namespace_02SpatemCodec_8cc_03.html#abec044a64e450885fdf61d15c6413c73", null ]
     ] ],
+    [ "vam", "namespaceinet_1_1its_1_1vam.html", "namespaceinet_1_1its_1_1vam" ],
     [ "ReferencePosition", "structinet_1_1its_1_1ReferencePosition.html", "structinet_1_1its_1_1ReferencePosition" ],
     [ "Cam", "structinet_1_1its_1_1Cam.html", "structinet_1_1its_1_1Cam" ],
     [ "DenmActionId", "structinet_1_1its_1_1DenmActionId.html", "structinet_1_1its_1_1DenmActionId" ],
