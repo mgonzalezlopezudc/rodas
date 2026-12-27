@@ -1,21 +1,30 @@
 Why equally long CAN payloads can take different times
 ======================================================
 
-Replace eight bytes of ``0xAA`` with eight bytes of ``0x00``. The first
-Classical CAN frame now reaches the receiver 26 µs later. The same
-change makes no difference to the CAN XL time in this run.
+The previous lesson selected frames by their fields. Here the payload
+contents affect a different quantity, the time a frame occupies the bus.
+Compare frames with the same payload length filled with ``0xAA`` or
+``0x00``. A brake command waiting behind a frame must account for its
+transmission time, including inserted bits.
 
-The bits of ``0xAA`` alternate. A byte of ``0x00`` gives the sender
-eight zeros in a row. In the dynamically stuffed part of a frame, the
-sender inserts the opposite bit after five identical bits to give the
-receiver a timing edge. The receiver removes those extra bits.
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
+
+Write the two payload patterns in binary. The bits of ``0xAA`` alternate,
+while ``0x00`` contributes eight zeros in a row. In the dynamically stuffed
+part of a frame, the sender inserts the opposite bit after five identical
+bits to give the receiver a timing edge. The receiver removes those extra
+bits, but they still occupy time on the bus.
 
 ``CanApp`` sets the payload with ``fillByte``. ``CanPhy`` uses the resulting
 bit pattern to calculate how long ``CanBus`` stays occupied. Compare the
 two ``exact`` columns first. The ``none`` and ``worst-case`` timing modes
 give reference values for the same format.
 
-See the `rodas/showcases/can/bitstuffing <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/bitstuffing>`__ directory for the complete setup.
+See the `rodas/showcases/can/bitstuffing
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/bitstuffing>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -37,8 +46,10 @@ Results
 -------
 
 Subtract the 1 ms release time from the first receive timestamp in each
-capture. This first frame has no earlier traffic to wait for. Later
-frames can queue. Percentages use the ``none`` value in the same row.
+capture. That first frame has no earlier traffic to wait for, while later
+frames can queue. Each percentage in the table uses the ``none`` time in
+the same row as its baseline. The complete encoded frame, including its
+header and checksum, contributes to the measured time.
 
 The receiver accepts a Classical CAN frame one bit before the end of
 the frame. The bus then needs that last bit and a three-bit intermission
@@ -81,8 +92,18 @@ arbitration header can still contribute extra time.
    :width: 95%
    :alt: Changing alternating data bits to zeros adds 26 microseconds to Classical CAN and 51 to CAN FD. Both XL payloads take the same time.
 
-   Relative bit-stuffing overhead across protocol generations (left) and
-   elapsed time from first release to reception (right).
+   Use the left panel to compare overhead as a percentage of each format's
+   unstuffed time. The right panel shows elapsed time, so its values also
+   reflect different payload sizes and data rates.
+
+.. admonition:: Exercise · Translate time into bits
+
+   The exact Classical CAN zero pattern takes 26 µs longer than the
+   alternating pattern. How many 500 kbit/s bit times is that?
+
+   **Divide by the bit time.** Each bit takes 2 µs, so the difference is
+   13 bit times. This comparison covers the complete encoded frame,
+   including any pattern-dependent changes outside the payload.
 
 Run the experiment
 ------------------
@@ -100,3 +121,6 @@ Run the experiment
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanBitStuffingShowcase.ned <../CanBitStuffingShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+Continue to :doc:`../../rtroneshot/doc/index` to compare requested and
+periodic sensor readings and to revisit lost arbitration bids.

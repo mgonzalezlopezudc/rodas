@@ -1,14 +1,19 @@
 When can a second FlexRay channel keep data flowing?
 ====================================================
 
-Reconnect both wires after a 20 ms outage and ECU 2 accepts data almost
-immediately. Reconnect them after 50 ms and it stays silent for the rest
-of the run. To explain the difference, watch what happens to the
-controller's clock while the wires are down.
+A second channel offers another path for a sample. How much does that
+help when a link fails? Every 5 ms in this experiment ECU 0 sends the
+same numbered 16-byte value in static slot 3 on both channels. ECU 2
+accepts a new value once, even when both copies arrive.
 
-ECU 0 sends the same numbered 16-byte sample on channels A and B in
-static slot 3 every 5 ms. Follow the sample to ECU 2, first with one
-path broken and then with both.
+Use the :doc:`stock INET release build </README>` and the
+:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
+uses recorded events. You can run it without Qtenv or live traffic.
+
+First interrupt one path, then both. Compare accepted samples and controller
+state. Restoring the wires after 20 ms lets ECU 2 accept data almost
+immediately. After a 50 ms outage it remains silent for the rest of the run.
+The synchronization history explains why the two outcomes differ.
 
 How the two paths work
 ----------------------
@@ -28,7 +33,9 @@ Start with ``Reference``. ECU 2 joins at 40.138 ms. Cycle 20 starts at
 100.138 ms. The analysis follows 27 samples generated from 100 ms up to
 235 ms, with a 5 ms deadline and observation through 240 ms. The mean
 **age of information**, the elapsed time since generation of the newest
-accepted sample, is 2.740 ms.
+accepted sample, is 2.740 ms. Between accepted samples that age grows.
+A new sample reduces it to the time already spent in delivery, so an
+outage can increase age even before a deadline count is examined.
 
 * **One interrupted path.** ``ChannelAFault`` disconnects A from 100.130
   to 120.130 ms. ``StarBranchIsolation`` disables branch 2 at star B
@@ -53,6 +60,16 @@ accepted sample, is 2.740 ms.
    Compare the two periods of isolation. Missing clock corrections can
    keep the controller out of service after the fault ends.
 
+.. admonition:: Exercise · Count missed deadlines
+
+   The recoverable isolation misses four of the 27 sample deadlines. How
+   many meet their deadlines? Would this result tell you how the 50 ms
+   isolation behaves?
+
+   **Twenty-three meet their deadlines in the 20 ms isolation run.**
+   Subtract four from 27. The longer isolation is a separate run and its
+   controller reaches ``HALT``, so inspect its own outcome in the list.
+
 These transition times depend on the clock correction limits in
 :download:`omnetpp.ini <../omnetpp.ini>`. The
 :download:`analysis settings <../experiment.json>` specify the observation
@@ -75,3 +92,6 @@ Start in ``showcases/flexray/dependability``.
 Analyze and plot with ``python3 ../analyze.py dependability``.
 
 :download:`Simulation configuration <../omnetpp.ini>`
+
+Continue to :doc:`../../workloads/doc/index` to compare path redundancy
+with the effects of buffer updates and sample release timing.

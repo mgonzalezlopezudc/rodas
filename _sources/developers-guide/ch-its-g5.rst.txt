@@ -204,3 +204,44 @@ A new geographic forwarding method also needs a network header, a
 serializer, a dissector and a printer. Follow outgoing requests in
 :fun:`processRequest()`, incoming packets in :fun:`processReceivedPacket()`
 and forwarding decisions in ``GeoNetworkingForwarding.cc``.
+
+
+Distinguish three kinds of repetition
+-------------------------------------
+
+The :doc:`DENM lab </showcases/wireless/itsg5/doc/denm>` can produce several
+transmissions for one event. The `DENM service declaration
+<../ned/rodas.applications.its.DenmService.html>`__ and `GeoNetworking
+declaration <../ned/rodas.networklayer.geonetworking.GeoNetworking.html>`__
+lead to the `service handler <../cpp/DenmService_8cc.html>`__ and routing
+implementation. The `stack record <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/its-g5-model-architecture.md>`__,
+`module anatomy <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/its-g5-anatomy.md>`__ and `road user message design
+<https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/its-g5-vam.md>`__ explain their separate responsibilities.
+
+.. code-block:: text
+
+   trigger          DENM service   create action ID, submit warning
+   network send     GeoNetworking  assign broadcast sequence to submission
+   radio exchange   MAC/PHY        transmit and possibly repeat local copies
+   later reception  relay          possibly forward same network packet
+   repeat interval  DENM service   submit same action as a new network packet
+
+The action ID identifies the warning across service repetitions. Originator
+and GeoBroadcast sequence identify a network packet. Radio copies and relay
+transmissions need their transmitter and time too. At the receiver, a known
+action may be updated without becoming a new event.
+
+**Exercise.** Set the event source's ``repetitionInterval`` to 0 s instead
+of 250 ms, keeping the event, topology and radio configuration fixed. What
+should change?
+
+**Answer.** The service no longer makes timed repeat submissions for that
+event. The initial submission and the event identity remain. Relaying or MAC
+copies can still yield multiple transmissions, and changing traffic can alter
+contention. Check service submission records and network sequence numbers as
+well as radio captures. Repeated service submissions after disabling them, or
+an originator changing its action ID on an ordinary repeat, would contradict
+this interpretation.
+
+Continue to :doc:`/verification-guide/ch-correctness` to turn a predicted
+observation into a check with an explicit failure condition.

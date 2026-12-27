@@ -1,17 +1,27 @@
 Cooperative awareness messages
 ==============================
 
-Leave a car parked for four seconds and the listener receives three position
-reports. Drive it toward the listener at 15 m/s and the listener receives ten.
-To see why, compare the generation count at ``CamService`` with the
-transmitting interface's capture and the listener's receive count.
+Over four seconds the listener receives three position reports from a
+parked car and ten from a car travelling toward it at 15 m/s. Work from
+the motion trigger to the receiver to explain the difference. Compare
+the generation count at ``CamService``, the transmitting interface
+capture and the listener’s receive count.
 
-Each Cooperative Awareness Message (CAM) carries position, heading and
-speed. Only ``vehicle`` originates CAMs here. It starts at x = 120 m and
-the listening ``receiver`` stays at x = 180 m. The nearby ``relay`` can
-hear the sender while in range, but ``GeoNetworking`` sends each CAM
-just one hop. The relay never retransmits it. At each listener, ``Btp``
-delivers the report to ``CamService`` on port 2001.
+To reproduce the radio timings, use the :doc:`extended INET release build
+</COMPATIBILITY>` and the :doc:`ITS-G5 lab setup <index>`. This network
+runs in Cmdenv without a live SUMO road.
+
+A following car needs an estimate of the motion of the vehicle ahead. A
+Cooperative Awareness Message (CAM) is a periodic or motion-triggered
+status report that can contribute to that estimate. Its heading describes
+the direction of travel. These reports do not themselves command a brake.
+
+Each CAM carries position, heading and speed. Only ``vehicle`` originates
+CAMs here. It starts at x = 120 m, and the listening ``receiver`` stays
+at x = 180 m. The nearby ``relay`` can hear the sender while in range.
+``GeoNetworking`` sends each CAM one hop, so the relay does not
+retransmit it. At a listener, ``Btp`` delivers the report to
+``CamService`` on port 2001.
 
 .. figure:: figures/road-topology.png
    :align: center
@@ -38,6 +48,11 @@ field is in cm/s.
 
    Each mark is one CAM in the transmitting vehicle's MAC capture.
 
+Compare the two rows at the same time origin. Both cars send their
+first CAM at about 1.055 s. After that, the car checks its movement
+every 100 ms and can generate a report when it crosses the configured
+distance threshold.
+
 .. list-table::
    :header-rows: 1
 
@@ -54,15 +69,21 @@ field is in cm/s.
      - 10
      - About 300 ms
 
-In both runs the first CAM goes out at about 1.055 s. The moving
-vehicle travels 1.5 m per 100 ms check. After two checks it has
-moved only 3 m. At the third it has moved 4.5 m, which exceeds the
-4 m trigger. This explains the 300 ms spacing in the moving run.
+.. admonition:: Exercise · Predict the next motion trigger
 
-A sender capture alone cannot tell you whether the listener decoded
-the packet. Compare ``camGenerated``, ``camTransmitted`` and
-``camReceived`` below. The roadside station, beyond the range of the
-originating vehicle in these runs, decodes zero CAMs.
+   At 15 m/s the car moves 4.5 m in three checks and crosses the
+   4 m threshold. If it traveled at 9 m/s on the same straight road,
+   would the fourth check be enough to trigger a report by distance?
+
+   **Count the checks.** At the fourth check it would have moved
+   3.6 m. The fifth check, at 500 ms, would be the first
+   to exceed 4 m. This prediction considers only the distance rule.
+   A change in heading or speed can trigger a report sooner.
+
+The sender capture establishes that a frame was transmitted. To see
+whether a listener decoded it, compare ``camGenerated``,
+``camTransmitted`` and ``camReceived`` below. The roadside station is
+beyond the originating vehicle’s range in these runs and decodes zero CAMs.
 
 .. code-block:: sh
 
@@ -73,12 +94,11 @@ originating vehicle in these runs, decodes zero CAMs.
 Why does Cmdenv report an unused speed?
 ---------------------------------------
 
-The common settings in ``omnetpp.ini`` specify 2 m/s.
-``CamStationary`` selects ``StationaryMobility``, which has no speed
-parameter, so Cmdenv reports that the speed and heading settings had
-no effect. ``CamMoving`` selects ``LinearMobility`` and sets its own
-speed. Query the parameters recorded in each run to see which values
-the model actually used.
+The common settings in ``omnetpp.ini`` specify 2 m/s. The stationary
+configuration selects ``StationaryMobility``, which has no speed
+parameter. Cmdenv therefore reports unused speed and heading settings.
+The moving configuration selects ``LinearMobility`` and sets its own
+speed. Query recorded parameters to identify the values actually used.
 
 .. code-block:: sh
 
@@ -88,4 +108,5 @@ the model actually used.
 
 Both runs start at ``120m``. Only the moving car has a ``speed`` row.
 Its value, ``15mps``, explains why the car crosses the 4 m threshold
-in three checks.
+in three checks. Next, :doc:`denm` follows a different message that
+describes a road hazard and can be forwarded toward a geographic area.

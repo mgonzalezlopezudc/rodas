@@ -1,0 +1,70 @@
+Follow a topic through the book
+================================
+
+Each route starts with a prediction. Follow the links in order to find
+a measurement, the code that produces it and a way to challenge the
+result. If you arrived from a search, start at the question closest
+to your observation.
+
+CAN · Where did the frame go?
+-----------------------------
+
+1. :doc:`Predict arbitration </users-guide/ch-can>` and :doc:`separate
+   queueing from service </users-guide/ch-reading-results>`.
+2. :doc:`Read the bus trace </showcases/can/index>` and
+   :doc:`compare receiver filters </showcases/can/filtering/doc/index>`.
+3. :doc:`Route a command </design-guide/ch-gateways>` and
+   :doc:`change the incident time </research-guide/ch-phase>`.
+4. :doc:`Locate the controller decision </developers-guide/ch-can>`.
+   :doc:`Predict the ACK </verification-guide/ch-requirements>`,
+   :doc:`inspect the test </developers-guide/ch-test-management>` and
+   :doc:`remove a probe on paper </verification-guide/ch-blind-spots>`.
+
+FlexRay · Which value caught the slot?
+--------------------------------------
+
+1. :doc:`Reserve transmission time </users-guide/ch-flexray>` and
+   :doc:`track the sample version </showcases/flexray/workloads/doc/index>`.
+2. :doc:`Import a schedule </design-guide/ch-descriptions>` and
+   :doc:`compare vehicle layouts </design-guide/ch-architecture>`.
+3. :doc:`Find the assembly event </developers-guide/ch-flexray>` and
+   :doc:`test the boundary </verification-guide/ch-boundaries>`.
+   :doc:`Calculate the nominal cycle </verification-guide/ch-fidelity>`.
+
+Ethernet and services · Can the client use the data?
+-----------------------------------------------------
+
+1. :doc:`Trace an Ethernet frame </users-guide/ch-automotive-ethernet>`
+   and :doc:`find the service </users-guide/ch-someip>`.
+2. :doc:`Measure late wheel samples </showcases/automotive/communications/doc/ethernet>`
+   and :doc:`interrupt clock recovery </showcases/automotive/communications/doc/timing>`.
+3. :doc:`Separate offers from replies </design-guide/ch-failures>`.
+   :doc:`Trace the gateway </developers-guide/ch-automotive-extensions>`
+   and :doc:`test a simpler delay model </verification-guide/ch-limits>`.
+
+SUMO · When could motion change?
+--------------------------------
+
+1. :doc:`Follow the actuator </users-guide/ch-automotive-platform>` and
+   :doc:`locate the next update </users-guide/ch-sumo>`.
+2. :doc:`Try a traffic advisory </showcases/mobility/sumo/doc/index>`
+   and :doc:`compare two ambulances </design-guide/ch-infrastructure>`.
+3. :doc:`Vary the step </research-guide/ch-phase>` and
+   :doc:`calculate clearance </research-guide/ch-distance>`.
+   :doc:`Check event order </developers-guide/ch-sumo>` and
+   :doc:`choose a control </verification-guide/ch-review>`.
+
+ITS-G5 · Who acted on the warning?
+-----------------------------------
+
+1. :doc:`Meet the radio services </users-guide/ch-its-g5>` and
+   :doc:`isolate the traffic effect </users-guide/ch-cooperative-driving>`.
+2. :doc:`Follow a relay </showcases/wireless/itsg5/doc/denm>` and
+   :doc:`cancel one of two events </design-guide/ch-cooperation>`.
+3. :doc:`Investigate losses </research-guide/ch-contention>` and
+   :doc:`change the spacing </research-guide/ch-adaptation>`.
+4. :doc:`Identify the service and packet </developers-guide/ch-its-g5>`
+   and :doc:`compare a peer implementation </verification-guide/ch-fidelity>`.
+
+For all five routes, use the :doc:`glossary`, :doc:`configurations`
+and :doc:`sources` to find the original inputs and evidence.

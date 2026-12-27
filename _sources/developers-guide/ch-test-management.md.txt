@@ -95,3 +95,14 @@ Check the [GitHub Actions selection](https://github.com/mgonzalezlopezudc/rodas/
 The [status page](https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/STATUS.md) combines dated execution records with generated classifications. Use the [review history](https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/reports/README.md) to trace a finding to the test version that exposed it and the follow-up that challenged the correction. A suite-wide audit can reveal a problem shared by many fixtures. Each changed file still needs its own review.
 
 For a new suite review, put the report, input hashes, assessment tables and small reproduction scripts under `tests/reports/black-box/NN/`. Record the revision and environment. Add corrections in a follow-up directory, link both reports from the index and update the dated evidence above the generated section of `tests/STATUS.md`. Keep local working notes in `audit/` and generated runs in `out/`. Explain lasting protocol decisions in `doc/project/evidence/`.
+
+## Try a second receiver
+
+Suppose a third controller joins the bus and the sender still reports two
+successful transmissions. Can you infer that the original receiver
+acknowledged both frames?
+
+No. Either receiver could have acknowledged the second frame. Keep the
+port identity in the observation and check the contribution from the
+original receiver in each transmission window. Next, consider what else
+a passing result could conceal if you kept only the sender's counters.

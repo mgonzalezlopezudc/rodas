@@ -1,10 +1,19 @@
 When is priority granted?
 =========================
 
-Two ambulances ask for incompatible movements at intersection 42.
-Both use request ID 7. The controller distinguishes them by requester
-and intersection. The echoed request version tells each ambulance
-whether a status applies to its current request.
+Two ambulances approach intersection 42 from conflicting directions.
+Each asks the traffic controller to favor its path through the
+junction. This is a **signal priority request**. Both drivers would
+like a green light, but the controller cannot serve the two paths at
+the same time.
+
+To rerun phase 3, use the :doc:`extended INET release build </COMPATIBILITY>`
+and SUMO. Follow the :doc:`lab setup <index>` to locate the two trip logs.
+
+Both requests carry ID 7. To tell them apart, read the requester
+and intersection as well as the request ID. The controller also
+echoes the version so each ambulance can recognize a reply to its
+current request.
 
 .. figure:: media/priority.svg
    :width: 100%
@@ -28,14 +37,26 @@ to find the signal request and status messages.
    501. The first matching grant arrives 904.224 ms after submission
    of the original request. The first observed eastbound green is at 3.3 s.
 
-In phase 3, compare ``Requests`` with ``RequestLost``. Suppressing
-the first controller's final status leaves the phase change visible.
-The vehicle still has no grant from that controller. Check intersection
-IDs when reading the log because the second controller can still grant
-the downstream request.
+.. admonition:: Exercise · A missing grant
 
-The earliest estimated arrival wins, with ties broken by station ID.
-This local rule has a cost. In the 45 s demand comparison the eastbound
-ambulance reaches its destination at 20.6 s with requests and at 35.6 s
-with fixed signals. The side-road ambulance arrives at 37.4 s and 22.1 s
-respectively. Both vehicles finish under both policies.
+   In ``RequestLost`` the lights still change. The ambulance log
+   also contains a grant. Is that enough to conclude that the first
+   controller reached the ambulance?
+
+   **Match the intersection.** Phase 3 suppresses the first
+   controller's final status in ``RequestLost``. The second controller
+   can still grant the downstream request. Compare the intersection
+   and requester in each status with ``Requests`` before attributing
+   a grant to the first controller.
+
+The controller serves the earliest estimated arrival and breaks ties
+by station ID. To evaluate the policy, follow both ambulances through
+the 45 s demand comparison. The eastbound ambulance arrives at 20.6 s
+with requests and 35.6 s with fixed signals, a saving of 15.0 s.
+The side-road ambulance arrives at 37.4 s and 22.1 s respectively,
+a cost of 15.3 s. Both finish under both policies. This pair of trips
+tells us who gained and who waited under this demand pattern.
+
+The next scheduling decision happens inside the car. A switch
+:doc:`reserves a window for a wheel sensor <ethernet>`. How early
+must that window open?

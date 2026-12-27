@@ -1,19 +1,26 @@
 Which CAN frame goes first?
 ===========================
 
-At 1 ms, four electronic control units (ECUs) have a frame ready. The
-brake controller wins. The powertrain controller loses, waits 226 µs and
-sends. It does this 100 times in 200 ms. Every lost bid costs time, yet
-it sends just as many frames as the winner.
+A brake command and a powertrain update become ready on the same wire at
+1 ms. Which can use it first, and how long does the other wait? In this
+experiment four electronic control units (ECUs) release frames together.
+The identifier attached to each frame determines the winner, and the other
+controllers continue to compete when the bus becomes available again.
 
-Each ``CanApp`` supplies a frame to its interface. ``CanMac`` offers a
-candidate through ``CanPhy``. The shared ``CanBus`` compares identifiers
-from the most significant bit. A dominant zero overrides a recessive one.
-For these equal-length identifiers the smallest number wins. The others
-wait and compete again. A second experiment uses one sender to measure
-how many payload bits reach the monitor per second.
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
 
-See the `rodas/showcases/can/arbitration <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/arbitration>`__ directory for the complete setup.
+Trace one simultaneous release through the model. Each ``CanApp`` supplies a
+frame, and ``CanMac`` offers it through ``CanPhy``. The shared ``CanBus``
+compares identifiers from the most significant bit. A dominant zero
+overrides a recessive one, so the smallest of these equal-length identifiers
+wins. Losing controllers wait and compete again. A separate single-sender
+experiment measures useful payload delivered per second.
+
+See the `rodas/showcases/can/arbitration
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/arbitration>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -57,10 +64,11 @@ Results
 Priority Arbitration under Contention
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Follow ``powertrainEcu`` first. It loses once to the brake frame every
-2 ms and waits 226 µs each time. The queue measurement ends when the
-controller takes the packet for transmission. Compare ``queueingTime``
-with ``canArbitrationLost``, which counts lost bids.
+Read the first two rows together. Every 2 ms the powertrain frame competes
+with a brake frame and waits 226 µs before transmission. Follow ``queueingTime`` until the controller takes the
+packet from the queue. Compare its 100 sends with the 100 lost bids
+recorded by ``canArbitrationLost``. Each release here leads to one
+lost contest and one transmission.
 
 .. list-table:: Access to the shared bus in 200 ms at 500 kbit/s
    :header-rows: 1
@@ -106,17 +114,19 @@ and its reception can fall on opposite sides of the cutoff.
    :width: 95%
    :alt: The brake controller wins every time it competes. The other senders record lost bids and queueing delays.
 
-   Transmitted frame counts, arbitration loss counts, and per-ECU MAC queueing
-   delays in ``PriorityArbitration``.
+   Read the panels together. The left compares frames sent with lost bids.
+   The right shows mean and maximum queueing delays. One frame can contribute
+   to both counts in the left panel.
 
 How much payload reaches the monitor?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Goodput counts useful payload only. Divide the payload bits received at
-``monitorEcu.app[0]`` by 0.199 s, the interval from the first release to
-the end of the run. For example, 6,368 × 8 / 0.199 gives 256,000 bit/s. Bit rate
-switching (BRS) lets CAN FD send the data portion faster while keeping
-arbitration at 500 kbit/s.
+The next four runs use one sender to compare useful payload delivery.
+**Goodput** counts payload bits received at ``monitorEcu.app[0]`` divided
+by the 0.199 s from first release to the end of the run. For Classical
+CAN, 6,368 × 8 / 0.199 gives 256,000 bit/s. Bit rate switching (BRS)
+allows CAN FD to send the data portion faster while arbitration remains
+at 500 kbit/s.
 
 The CAN XL run delivers 31.8 times as many payload bits per second as
 the Classical run. The payload size, data rate **and send interval** all
@@ -167,8 +177,18 @@ one setting, hold the others fixed.
    :width: 95%
    :alt: Measured payload rate rises from 256 kbit/s in the Classical run to 8.151 Mbit/s in the XL run with a larger payload.
 
-   Achieved application payload goodput and speedup relative to Classical CAN
-   across all four frame format configurations.
+   Compare the payload goodput in the left panel with the ratio to the
+   Classical workload in the right panel. The offered workloads differ in
+   payload size and interval as well as frame format.
+
+.. admonition:: Exercise · Two frames ahead
+
+   The body controller's maximum queueing delay is 452 µs. How does that
+   compare with two waits of 226 µs? What does the comparison suggest?
+
+   **Count the opportunities.** Two intervals of 226 µs total 452 µs.
+   This is consistent with the body frame waiting through two such frames.
+   The maximum alone does not identify which frames caused a particular wait.
 
 Run the experiment
 ------------------
@@ -187,3 +207,7 @@ Run all five configurations and regenerate the figures from the recorded
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanArbitrationShowcase.ned <../CanArbitrationShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+A frame can wait for its turn even on a healthy bus. Continue to
+:doc:`../../errorconfinement/doc/index` to see how controllers respond when
+transmission attempts fail repeatedly.

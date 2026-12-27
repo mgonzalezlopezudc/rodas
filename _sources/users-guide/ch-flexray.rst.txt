@@ -9,24 +9,33 @@ FlexRay
    :align: center
    :width: 100%
 
-A brake controller produces a sample every 5 ms. It has a slot of its
-own, and no other controller can take it. Even so, a fresh sample can
-sit in the buffer for nearly a full cycle.
+In the CAN trace we could count the bids a controller lost. Suppose
+we give the brake controller a turn of its own every 5 ms. No other
+controller can take it. Could a fresh sample still wait 4.9 ms?
 
-The controller chooses what to send at the start of the slot. A sample
-that arrives just after that decision has to wait. To work out how long,
-find the slot in the shared FlexRay schedule. Each electronic control
-unit in the group (the **cluster**) follows that schedule using its own
-clock.
+Imagine the controller checking its transmit buffer at 10 ms and
+again at 15 ms. The host, the part of the ECU running the application,
+writes a value at 10.1 ms. The transmission opportunity at 10 ms
+has already gone. If the value is still in the buffer, the controller
+will select it at 15 ms.
+
+FlexRay makes this arrangement possible by giving a group of ECUs,
+the **cluster**, a shared schedule. Each ECU follows it using its own
+clock. We have traded the problem of resolving simultaneous bids for
+two others. The host has to write in time, and the controllers have
+to agree on when each turn begins.
 
 .. _ug:sec:flexray:theory:
 
 Read one communication cycle
 ----------------------------
 
-The schedule repeats. The cycle counter lets a controller distinguish
-a slot used every cycle from one used, for example, every eighth cycle.
-Follow the two rows in the diagram from left to right.
+Begin with one horizontal row of the diagram. It shows a channel,
+a physical path that can carry frames. A **cycle** is one pass
+through the schedule. The same slot number recurs on the next pass,
+so a controller also keeps a cycle counter. It can use that counter
+to reserve a turn every eighth cycle, for example. Now compare the
+second channel with the first.
 
 .. figure:: figures/flexray_cycle_timing.png
    :align: center
@@ -52,7 +61,9 @@ Follow the two rows in the diagram from left to right.
 What is on the wire?
 ~~~~~~~~~~~~~~~~~~~~
 
-A five-byte header identifies the slot, payload length in 16-bit words,
+An oscilloscope shows activity in the brake controller's slot.
+Has the application supplied a sample? To answer that, decode the
+frame. A five-byte header identifies the slot, payload length in 16-bit words,
 cycle and frame flags. An 11-bit header checksum protects selected
 fields. A **null frame indicator of zero** means the frame carries no
 valid application data. A static null frame still uses time on the wire.
@@ -80,6 +91,11 @@ and wakeup delays matter when comparing arrival times.
 
 How do independent clocks agree?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A fast clock moves the start of every slot a little earlier.
+At 100 parts per million, a clock left uncorrected gains about
+0.5 µs per 5 ms cycle. An initial correction alone cannot keep the
+controllers aligned.
 
 A **microtick** is a local oscillator tick, nominally 25 ns in this
 model. Four ticks make a 100 ns bit at 10 Mbit/s. A **macrotick** is a
@@ -137,24 +153,24 @@ delaying the third node changes when it receives data.
 FlexRay Modeling in RODAS
 -------------------------
 
-Start with the three-node cluster in ``examples/flexray``. Trace the
-host's write through the controller to one or two physical channels.
+Open the three-node cluster in ``examples/flexray``. To trace one
+sample, find three decisions in the model.
 
-- :ned:`FlexRayNode`: a FlexRay ECU combining an :ned:`OscillatorBasedClock`
-  (25 ns nominal microtick), an optional host application implementing
-  :ned:`IFlexRayHost`, and a :ned:`FlexRayInterface`.
-- :ned:`FlexRayInterface`: contains one :ned:`FlexRayController` and up to two
-  channel-level :ned:`FlexRayPhy` modules (:gate:`channelA` and
-  :gate:`channelB`).
-- :ned:`FlexRayClusterConfiguration`: parses and validates the shared XML
-  cluster schedule and per-node transmit buffer assignments at initialization.
-- :ned:`FlexRayWire`: 10 Mbit/s wired channel supplying propagation delay.
-- :ned:`WireJunction` and :ned:`FlexRayActiveStar`: physical interconnects for
-  passive bus taps and active star couplers, respectively.
-- :ned:`FlexRayFaultLink`: scriptable 2-port link fault injector for omission
-  and single-bit frame corruption experiments.
-- :ned:`FlexRayDemoApp` and :ned:`FlexRayEventRecorder`: configurable host
-  traffic generator/sink and structured TSV/JSON event recorder.
+#. **Who may send?** At initialization :ned:`FlexRayClusterConfiguration`
+   reads the shared XML schedule and checks each node's transmit
+   buffers. A valid slot assignment gives permission to transmit.
+#. **What will it send?** Inside :ned:`FlexRayNode`, the optional host
+   implements :ned:`IFlexRayHost`. Here :ned:`FlexRayDemoApp` writes
+   samples to a buffer. The node's :ned:`OscillatorBasedClock` supplies
+   the local time at which the controller will select a sample.
+#. **Where will it go?** Inside :ned:`FlexRayInterface` one
+   :ned:`FlexRayController` drives up to two :ned:`FlexRayPhy` modules.
+   Follow :gate:`channelA` or :gate:`channelB` onto a 10 Mbit/s
+   :ned:`FlexRayWire`. Each wire adds propagation delay.
+
+To see the difference between a missed write and a lost frame, compare
+the host and wire events in :ned:`FlexRayEventRecorder`. Later we will
+use :ned:`FlexRayFaultLink` to break one of the two paths.
 
 .. _ug:sec:flexray:cycle:
 .. _ug:sec:flexray:topologies:
@@ -215,12 +231,24 @@ Read it from the outside in.
    <transmit slotId="87" channel="A" cycleRepetition="8"
              payloadWords="1" headerCrc="0x602" mode="continuous"/>
 
-The default ``cycleOffset`` is zero, so this assignment covers cycles
-0, 8, 16 and so on through 56 before the counter wraps. This schedule repeats every 64 cycles. The allowed
-repetitions are 1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 50 and 64.
-Choose an offset from zero through one less than the repetition.
-In ``continuous`` mode a buffer retains its value for the next turn.
-In ``singleShot`` mode it clears after transmission.
+Read this entry as permission to use slot 87 on A in cycles
+0, 8, 16 and so on through 56. The default ``cycleOffset`` is zero.
+The counter wraps after 64 cycles. To choose another pattern, set
+the repetition to 1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 50 or 64 and
+the offset to a value from zero through one less than the repetition.
+
+.. admonition:: Exercise · Which reading survives?
+
+   Suppose the host writes sample 41 in cycle 2 and sample 42 in
+   cycle 7 to this same buffer. It makes no other writes through
+   cycle 16. Assume the dynamic segment has room. What does the
+   receiver see in cycles 8 and 16?
+
+   **Follow the buffer.** Sample 42 replaces 41 before the next
+   opportunity. In ``continuous`` mode the buffer retains 42, so the
+   receiver can see it twice. In ``singleShot`` mode the controller
+   clears the buffer after the first transmission. Two receptions
+   need not mean two measurements.
 
 A node with ``channels="AB"`` can send on both channels. Give it two
 entries, one with ``channel="A"`` and one with ``channel="B"``.
@@ -307,7 +335,13 @@ application, buffer and wire events to TSV files and a JSON manifest.
 Follow one sample
 -----------------
 
-In the :doc:`workload study </showcases/flexray/workloads/doc/index>`,
-follow a sequence number through generation, buffer selection and
-acceptance. To see the same schedule at work in a gateway, continue
-to :doc:`ch-automotive-platform`.
+A host can write a new value before transmission and still miss the
+current slot. :doc:`Find the assembly event </developers-guide/ch-flexray>`
+and see what that means for a :doc:`gateway </design-guide/ch-gateways>`.
+
+Use the :doc:`workload study </showcases/flexray/workloads/doc/index>`
+to match a sample's sequence number at generation, buffer selection
+and acceptance. Later the :doc:`brake gateway <ch-automotive-platform>`
+will write one copy of a command to such a buffer and send another
+over Ethernet. First, what does a reserved opportunity mean on
+:doc:`a switched Ethernet link <ch-automotive-ethernet>`?

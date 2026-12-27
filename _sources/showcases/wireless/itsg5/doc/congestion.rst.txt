@@ -1,12 +1,22 @@
 Decentralized congestion control
 ================================
 
-The sender offers 40 packets. The receiver gets 23. Before changing the
-radio settings, look at the sender's queue. The other 17 packets never
-went on air.
+Of 40 packets offered by the sender, the receiver gets 23. Trace the
+remaining 17 through the sender’s queue before attributing the difference
+to radio loss.
 
-Replay the same burst at an ITS-G5 interface with local decentralized
-congestion control (DCC) enabled and disabled. The sender offers 40
+To reproduce the radio timings, use the :doc:`extended INET release build
+</COMPATIBILITY>` and the :doc:`ITS-G5 lab setup <index>`. This network
+runs in Cmdenv without a live SUMO road.
+
+Several cars may need the channel at once, including a car sending a
+brake warning. Decentralized congestion control (DCC) regulates each
+station’s channel use to reduce persistent load. Delaying a packet can
+also make it too old to send. This experiment separates that queueing
+effect from any change in the application’s offered traffic.
+
+Replay the same burst at an ITS-G5 interface with local DCC enabled
+and disabled. The sender offers 40
 broadcast packets of 1,200 bytes at 4 ms intervals starting at 120 ms.
 The receiver sits 60 m away. ``ItsG5ReplayEndpoint`` submits packets
 directly to the access layer.
@@ -34,6 +44,10 @@ The log lines beginning with ``ITS-G5 offered`` record the packet ID,
 submission time, destination, class, and length. Within each pair, the
 40 records match.
 
+Before examining the results, predict where a packet can disappear if
+the interface delays it beyond its lifetime. The table separates sender
+queue expiry from successful delivery.
+
 .. list-table:: Results per run, identical across the three seed pairs
    :header-rows: 1
 
@@ -59,15 +73,22 @@ submission time, destination, class, and length. Within each pair, the
      - 390.396
      - 1.696
 
-All 40 packets are accounted for. With DCC, **23 arrive and 17 expire
-at the sender**. One packet can be deferred more than once. The 39
-deferrals count decisions, and the mean delay covers only deliveries.
+.. admonition:: Exercise · Account for the burst
 
-DCC spaces out the transmissions to enforce the airtime budget and
-minimum off-time. Here that reduces channel occupancy and delays queued
-packets long enough for some to expire. The receiver's peak channel
-busy ratio is the maximum of the measurements over 100 ms windows. The
-sender's measured busy ratio stays at zero because profile 1 measures
+   With DCC enabled, 40 packets are offered and 23 are delivered. Where
+   are the other 17, and do 39 deferrals mean that 39 packets were lost?
+
+   The sender’s lifetime expiry counter accounts for the **17 packets**
+   before transmission. The 39 deferrals count decisions to wait.
+   A deferred packet can still arrive. The mean delay covers only
+   the 23 packets that reached the receiver.
+
+DCC enforces an airtime budget and a minimum interval off the channel.
+The resulting spacing lowers occupancy in this run. It also makes some
+packets wait beyond their configured lifetime and expire in the queue.
+The receiver’s peak channel busy ratio is the maximum of its measurements
+over 100 ms windows. The sender's measured busy ratio stays at zero
+because profile 1 measures
 received energy and the receiver sends no traffic.
 
 .. figure:: media/channel-busy-ratio.png
@@ -98,10 +119,11 @@ station's ``router`` to follow that estimate.
 What if the source can slow down?
 ---------------------------------
 
-``CamCongestionFeedback`` uses a moving source and a background transmitter.
-Here ``CamService`` can use the busy ratio reported by ``ItsG5Dcc`` to wait
-longer before generating another CAM. Compare the sender's generation
-and transmission counts for seed set 0 over 25 s.
+``CamCongestionFeedback`` adds a moving source and a background
+transmitter. Here ``CamService`` can use the busy ratio reported by
+``ItsG5Dcc`` to wait longer before generating another CAM. Compare the
+sender’s generation and transmission counts for seed set 0 over 25 s.
+The receiver’s counts then show how many updates arrived.
 
 .. code-block:: sh
 
@@ -111,6 +133,11 @@ and transmission counts for seed set 0 over 25 s.
    opp_scavetool query -l -T s -f 'module =~ "**.vehicle.cam" AND name =~ "cam*:count"' \
        results/CamCongestionFeedback-*profile=1-#0.sca
    python3 doc/plot_summary_feedback.py results results/cam-feedback.png
+
+Feedback changes the question. The fixed replay offers the same 40
+packets to both settings. Here the source itself can generate fewer
+reports, so compare both the generation count and the receiver’s updates.
+A smaller queue loss does not by itself prove that awareness improved.
 
 Profile 1 generates 240 CAMs and transmits 189 with feedback off. With
 feedback on, it generates and transmits 155. The smaller gap comes from
@@ -128,3 +155,6 @@ profile 2 without feedback, the sender transmitted 176 or 177 CAMs and
 the receiver decoded 173 to 177. With feedback, all five runs
 transmitted 153 and the receiver decoded 152 or 153. Check how often the
 receiver gets an update even when the sender clears its queue.
+
+The :doc:`road studies <road-studies>` put those messages into moving
+traffic and follow their consequences beyond the receiving application.

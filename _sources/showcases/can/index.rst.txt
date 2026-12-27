@@ -1,14 +1,16 @@
 CAN Bus Showcases
 =================
 
-Four electronic control units (ECUs) start sending at once. The brake
-controller wins every contest it enters. In a separate run, a command
-with the same priority arrives more than a millisecond late.
+Controller Area Network connects vehicle controllers on a shared bus. A
+controller is a computer responsible for a function such as braking or
+engine management. These labs trace what happens between an application
+preparing a frame and another application receiving it.
 
-Start with **arbitration** to see how the frame identifier decides who
-goes first on a shared Controller Area Network (CAN). Then try
-**background traffic** to see what happens when the command arrives
-after another frame has started.
+Imagine a following car preparing a brake command while other controllers
+share its bus. The chapters begin with arbitration between simultaneous
+frames and error handling. They then send a diagnostic record in pieces,
+measure its effect on a command, select frames at a receiver, examine
+bit-level timing and compare sensor polling with periodic updates.
 
 .. figure:: can-path.svg
    :alt: Each sender queues a frame. The bus selects one bid. A receiving controller checks the frame before deciding whether to give it to the application.
@@ -30,6 +32,12 @@ after another frame has started.
 Reading the results
 -------------------
 
+Follow a frame through the points in the diagram. A lost arbitration bid
+counts a contest for the bus. A capture records a completed frame at one
+interface. An application counter records a later delivery decision. The
+chapters use these distinct observations to explain waiting, filtering
+and incomplete transfers.
+
 After :doc:`building RODAS </README>`, start each command block at the
 repository root. These examples use run 0, seed set 0 and the release build.
 Use Qtenv to step through individual events. The plotting scripts use
@@ -47,3 +55,6 @@ for inspecting packet captures.
   competing transmissions.
 
 See :doc:`/users-guide/ch-can` for frame formats, priority and error handling.
+
+Begin with :doc:`arbitration/doc/index` and follow the lessons in the order
+above. Each builds on a different observation point along the frame's path.

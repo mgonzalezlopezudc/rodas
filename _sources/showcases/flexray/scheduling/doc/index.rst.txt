@@ -1,14 +1,19 @@
 Static Slots and Independent Dynamic Channels
 =============================================
 
-ECU 1 sends two copies of the same frame in slot 87. Fill slot 86 on
-channel A and the next copy on A arrives about 27 µs later. The copy on
-B arrives at exactly the same time as before.
+Once controllers share a cycle, when does a value get its turn? A static
+slot has a fixed place in the cycle. A dynamic segment provides additional
+opportunities whose timing depends on earlier activity.
 
-A static slot has a fixed place in the cycle. In the dynamic segment,
-``FlexRayController`` spends just one short interval (a **minislot**) on
-an empty slot. A transmission takes longer, and only the channel
-carrying it has to wait.
+Use the :doc:`stock INET release build </README>` and the
+:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
+uses recorded events. You can run it without Qtenv or live traffic.
+
+In that segment, ``FlexRayController`` advances past an empty slot in one
+short interval called a **minislot**. An occupied slot takes longer. This
+lab sends a copy of slot 87 on each of two channels and fills the preceding
+slot on A in one run. Compare the resulting times to see how each channel
+advances.
 
 Setup
 -----
@@ -31,7 +36,9 @@ Results
 -------
 
 Read across the table to follow a frame from ``FlexRayPhy`` at ECU 1
-to ``FlexRayDemoApp`` at ECU 2. Compare the two B rows as a control.
+to ``FlexRayDemoApp`` at ECU 2. The start and delivery columns observe
+different ends of the path, so their difference includes transmission and
+reception. Compare the two B rows as a control for the change made on A.
 
 Both copies of slot 87 start together when slot 86 is empty on A and B.
 When A carries slot 86, the earlier transmission occupies multiple
@@ -71,6 +78,15 @@ runs. Slot 3 starts at 74.007401 µs after ECU 0's cycle start in both runs.
      - 2988.141995
      - 3020.120405
 
+.. admonition:: Exercise · Calculate the shift
+
+   How much later does slot 87 reach ECU 2 on A when slot 86 is occupied?
+   Does the B copy shift too?
+
+   **A is 27 µs later and B does not shift in these runs.** Subtract
+   3020.120405 from 3047.120405 µs. The A transmission consumes extra
+   minislots, while the independent B timeline is unchanged.
+
 Plot the static and dynamic windows with ``python3 ../analyze.py scheduling``.
 The script selects the cycle from ECU 0's ``cycleStarted`` vector. It uses
 ``frameTransmissionStarted`` on the transmitting PHYs and ``receivedOnA``
@@ -87,3 +103,6 @@ Run from ``showcases/flexray/scheduling``.
    rodas --release -u Cmdenv -c EarlierSlotOccupied -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.
+
+Continue to :doc:`../../dependability/doc/index` to test what happens
+when a channel or both paths become unavailable.

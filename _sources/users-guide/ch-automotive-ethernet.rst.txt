@@ -9,18 +9,21 @@ Automotive Ethernet Backbones and Time-Sensitive Networking
    :align: center
    :width: 100%
 
-A camera frame has just started crossing a switch port when a brake
-command arrives. The command has the higher priority. How soon can it
-leave the switch?
+A camera streams images to a central computer. A controller near
+the same wheel sends a short, urgent update to that computer. These
+devices have separate Ethernet links. Where could the camera possibly
+delay the controller?
 
-At 100 Mbit/s, the camera can tie up the port for 120 µs just sending
-1,500 bytes of payload. Priority decides which waiting frame goes next.
-How much of the camera frame must finish first depends on whether the
-link permits preemption.
+Trace both routes through the switch. They meet at the **egress
+port**, the output leading to the central computer. At that port a
+queue may already hold a camera frame, or the switch may have started
+sending it. Priority can settle the first case. To understand the
+second we need to know how long a transmission occupies the link.
 
-Automotive Ethernet carries ordinary Ethernet frames over links designed
-for vehicle wiring. Time-Sensitive Networking (TSN) gives switches ways
-to coordinate access to those links.
+Automotive Ethernet carries ordinary Ethernet frames over links
+designed for vehicle wiring. The links that connect whole zones or
+domains form the car's **backbone**. Time-Sensitive Networking (TSN)
+gives us ways to schedule traffic as it crosses that backbone.
 
 .. _ug:sec:autoeth:phy:
 
@@ -88,20 +91,33 @@ link experiences a collision.
 How long can a small command wait?
 ----------------------------------
 
-Without preemption, the brake command waits for the rest of the camera
-frame. It can face the same wait again at the next switch. For each
-output port on the route, calculate how long the largest competing frame
-can occupy the link. Include frame overhead, then account for
-propagation and processing along the route.
+Suppose the switch has just started sending a camera frame when
+the brake command arrives. The payload alone takes
+
+.. math::
+
+   \frac{1{,}500 \times 8\ \mathrm{bits}}{100\ \mathrm{Mbit/s}}
+   = 120\ \mathrm{\mu s}.
+
+Without preemption, the command waits for the remaining bits. If
+it arrives halfway through the payload, that leaves 60 µs of payload
+plus the end of the frame and the required gap. The next switch can
+impose another wait. For a route budget, include the full frame
+overhead and the propagation and processing time at each hop.
+
+This is the same blocking we saw on CAN. Here we can decide separately
+at each output when to stop starting large frames so that the port will
+be free for an urgent one.
 
 .. _ug:sec:autoeth:tsn-pillars:
 
 How TSN controls the wait
 -------------------------
 
-A switch can reserve a window for the brake command and still send it
-too late for the next switch's window. Check whether the switches agree
-on the time and when each port allows the command through.
+Draw a time window beside each output port on the route. If a
+command leaves the first port just as the second window closes, it
+may wait a full cycle there. The clocks, the offset between windows
+and the frames already on the wire all matter.
 
 .. figure:: figures/automotive_ethernet_tsn.png
    :align: center
@@ -135,8 +151,9 @@ on the time and when each port allows the command through.
 Read the gate schedule on a switch
 ----------------------------------
 
-INET supplies :ned:`TsnDevice` for an endpoint and :ned:`TsnSwitch` for
-a switch. In the example below, traffic has already been classified into
+Begin with one switch, so clock disagreement cannot explain a
+delay. INET supplies :ned:`TsnDevice` for an endpoint and
+:ned:`TsnSwitch` for a switch. In the example below, traffic has already been classified into
 queues. Queue 1 carries urgent traffic and queue 0 carries background
 traffic. Each queue has a :ned:`PeriodicGate`. The gates repeat a 1 ms
 schedule on a single switch. For a route across multiple switches,
@@ -172,17 +189,35 @@ one means open. Gate 1 opens at 0, 1,000 and 2,000 µs and closes
 at 878 and 1,878 µs. A gate opening permits a transmission. It does
 not tell you whether a packet was waiting.
 
-Why does gate 0 have a closed duration of 322 µs? Its 122 µs guard
-continues into the next cycle's 200 µs reserved window. At time zero
-the gate is already 122 µs into that closed interval. That is the
-offset in the command. Size the guard for the largest complete frame
-and link overhead in your setup.
+.. admonition:: Exercise · Reconstruct the switch settings
+
+   The diagram shows a guard of 122 µs. Why does the command close
+   gate 0 for 322 µs? When can a new urgent frame that arrives at
+   201 µs next use gate 1?
+
+   **Read across the cycle boundary.** Gate 0 closes at 878 µs and
+   remains closed through the next 200 µs reserved for gate 1. That
+   makes 122 + 200 = 322 µs. The offset tells the gate that 122 µs
+   have already elapsed at time zero. Gate 1 next opens at 1,000 µs,
+   leaving our urgent frame waiting at least 799 µs.
+
+Size the guard for the largest complete frame and link overhead in
+your setup. This example measures the gates themselves. To see the
+effect on delivery, follow :doc:`thirteen wheel samples
+</showcases/automotive/communications/doc/ethernet>`. That experiment
+uses its own windows and follows each sample all the way to an actuator.
 
 .. _ug:sec:autoeth:next:
 
 Explore the next layer
 ----------------------
 
-The original INET branch provides additional chapters on
-`10BASE-T1S <https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-10base-t1s.rst>`__ and `Time-Sensitive Networking <https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-tsn.rst>`__. To see how an application
-discovers a service over Ethernet, continue to :doc:`ch-someip`.
+In the :doc:`scheduled Ethernet lab </showcases/automotive/communications/doc/ethernet>`,
+ask how every wheel sample can arrive and still miss its deadline. Then
+look for the same gate in :doc:`the zonal layout </design-guide/ch-architecture>`.
+
+The original INET branch gives more detail on `10BASE-T1S <https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-10base-t1s.rst>`__
+and `Time-Sensitive Networking <https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/ch-tsn.rst>`__. We now know how an Ethernet frame can get to the
+central computer. How does a program in the car find the right
+computer and ask it for data? That is the job of
+:doc:`service discovery <ch-someip>`.

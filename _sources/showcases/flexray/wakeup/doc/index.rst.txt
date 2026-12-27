@@ -1,25 +1,34 @@
 Waking a FlexRay Cluster
 ========================
 
-ECU 0 finishes sending its wakeup pattern at exactly the same time in
-two runs. Yet its neighbors wake about 120 µs later in one of them. The
-difference is a sleeping star between the sender and its peers.
+Before a controller can send a scheduled value, its communication hardware
+must be awake. Hardware may sleep to reduce power use. A wakeup pattern
+prepares it to participate, while a later startup procedure establishes
+the schedule.
 
-Keep all controllers out of startup for the full 24 ms run. That lets
-you time the wakeup on each channel before anyone starts the
-communication schedule.
+Use the :doc:`stock INET release build </README>` and the
+:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
+uses recorded events. You can run it without Qtenv or live traffic.
+
+This lab holds startup off for the full 24 ms run. ECU 0 sends the same
+pattern over different topologies, making it possible to measure how the
+path affects when its neighbors wake. In two runs the sender finishes at
+the same time, yet its neighbors wake about 120 µs later through a sleeping
+star.
 
 Setup
 -----
 
 A bus driver is the circuit that sends and receives signals on a channel.
 Only ECU 0 starts with its drivers awake. Its ``FlexRayDemoApp`` selects a
-channel and issues ``WAKEUP``. ``FlexRayController`` listens for activity
-and then instructs ``FlexRayPhy`` to transmit
-14 symbols, each with a nominal 6 µs active phase and 18 µs idle phase.
-The sleeping peers report remote wakeup after qualifying the pattern. Their
-hosts enable the corresponding drivers. In the mixed cluster, ECU 0 waits
-for completion on B, reconfigures its controller, then requests wakeup on A.
+channel and issues ``WAKEUP``. After listening for activity,
+``FlexRayController`` instructs ``FlexRayPhy`` to transmit 14 symbols. Each
+has a nominal 6 µs active phase and 18 µs idle phase. Sleeping peers qualify
+the pattern and report remote wakeup, after which their hosts enable the
+corresponding drivers. In the mixed cluster, ECU 0 completes B, reconfigures
+its controller and then requests wakeup on A. The pattern nominally lasts
+14 × (6 + 18) = 336 µs. A peer can recognize enough of it to wake before
+ECU 0 finishes sending all 14 symbols.
 
 .. figure:: figures/passive-bus.png
    :align: center
@@ -89,6 +98,16 @@ controller finishes sending at the same time in the two single-channel runs.
      - 20.384388
      - 20.686169
 
+.. admonition:: Exercise · Compare the paths
+
+   How much later does ECU 1 wake in ``StarWakeup`` than in
+   ``PassiveWakeup``? Subtract the two timestamps in the table.
+
+   **The star path is about 120.137 µs later.** The difference is
+   10.161316 − 10.041179 = 0.120137 ms. The star first qualifies the
+   pattern and reacts, then the downstream ECU qualifies what it receives.
+   This comparison does not imply that every star adds the same delay.
+
 Plot delays from each pattern start with ``python3 ../analyze.py wakeup``.
 The plot uses ECU 0's transition to wakeup send from ``controllerState``, the
 peers' ``remoteWakeupChannel`` events, and ECU 0's
@@ -106,3 +125,6 @@ Run from ``showcases/flexray/wakeup``.
    rodas --release -u Cmdenv -c SequentialWakeup -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.
+
+Continue to :doc:`../../startup/doc/index` to see how awake controllers
+establish a common communication cycle.

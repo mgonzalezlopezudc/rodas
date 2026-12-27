@@ -7,10 +7,15 @@ Reading a simulation result
    :align: center
    :width: 100%
 
-In the :doc:`first CAN example </README>` the diagnostic controller
-loses arbitration 20 times. Its first frame takes 718 µs from release to
-confirmation, yet the controller reports a delay of just 266 µs. Where
-did the other 452 µs go?
+You are investigating a late frame in the rear car. The controller
+reports 266 µs for transmission, yet 718 µs pass between the instant
+the application makes the frame ready and the instant the sender
+confirms success. Could both numbers describe the same frame?
+
+We can answer this with the :doc:`three-controller example </README>`.
+It replaces the braking application with three periodic sources so
+that we know exactly when each frame becomes ready. We will use the
+diagnostic controller, the one that waits longest, as a probe.
 
 Repeat one run
 --------------
@@ -25,10 +30,17 @@ directory to keep samples from earlier runs out of the results.
    rodas --release -u Cmdenv -c ClassicalCanArbitration -r 0 \
        --result-dir="$out"
 
-In ``omnetpp.ini``, ``[General]`` gives the common settings. The
-``-c`` option selects a named configuration and ``-r 0`` selects its
-first run. Here the network has three electronic control units (ECUs).
-Each generates a frame at 1 ms and every 10 ms after that.
+In ``omnetpp.ini``, ``[General]`` sets a 100 ms run length. Read
+the identifiers under ``[Config ClassicalCanArbitration]``, the
+configuration selected by ``-c``. We use its first run (``-r 0``).
+The powertrain and body controllers use base identifiers ``0x100`` and
+``0x200``. The diagnostic controller uses the extended identifier
+``0x10000001``. Its top 11 bits give ``0x400``. These prefixes already
+differ, so we can predict the order without examining the extension.
+
+At 1 ms all three frames become ready. Powertrain wins, then body,
+then diagnostics. The sources repeat every 10 ms, giving ten rounds
+in 100 ms. How many times does the last sender lose?
 
 Read the module name first
 --------------------------
@@ -42,11 +54,15 @@ The ``.sca`` file can contain many results with the same name.
        -f 'name =~ "canArbitrationLost:count" OR name =~ "packetReceived:count"' \
        "$out"/*.sca
 
-Find ``packetReceived:count``. The **bus** counts 30 frames, ten from
-each sender. Each **application** counts 20 receptions because it hears
-both peers. Adding the three application counts would count each frame
-twice. To find the 20 lost bids, look at ``diagEcu.can[0].mac``, the
-media access controller on the diagnostic ECU's first CAN interface.
+At ``diagEcu.can[0].mac`` look for **20 lost bids**. The controller
+loses to powertrain, then to body, in every round. All ten diagnostic
+frames still go through. A lost bid measures contention.
+
+Now find ``packetReceived:count``. At the bus you should see 30 frames,
+ten from each sender. Each application receives 20, ten from each of
+its two peers. Sum the three application counts and you get 60
+deliveries. We can reconcile the two totals because each successful
+transmission reaches two applications in this network.
 
 Follow a single message
 -----------------------
@@ -73,6 +89,10 @@ a 266 µs interval at 1.718 ms.
 
    The diagnostic frame waits through two other transmissions.
    The 6 µs gaps are the three bit times between frames at 500 kbit/s.
+
+Read the figure backwards from confirmation. Subtracting 266 µs
+from 1.718 ms puts the start of the reported interval at 1.452 ms.
+Which event occurred there?
 
 The missing 452 µs turn up in ``diagEcu.can[0].queue``. It records its
 first ``queueingTime`` sample at 1.452 ms, when the controller wins
@@ -103,6 +123,24 @@ Compare two configurations
   of a warning, submission of a speed request and the first change in
   measured speed are three separate events.
 
+.. admonition:: Exercise · Find the missing timestamp
+
+   A colleague wants to use 718 µs as the delivery delay at the
+   dashboard. Which extra observation would you ask for?
+
+   **Check the receiving ECU.** Match a reception at its application
+   to this release. The sender's confirmation closes the interval we
+   measured. It cannot tell us whether the dashboard's filter admitted
+   the frame.
+
 For more experiments, try :doc:`four competing senders
 </showcases/can/arbitration/doc/index>` or the
 `automotive examples <https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive>`_.
+
+If the frame has yet to reach the controller, look one stage earlier.
+:doc:`The processor timeline </design-guide/ch-scheduling>` separates
+the wait for a processor from the wait for the output link.
+
+Could we remove the competition by giving the diagnostic sender a
+regular turn? :doc:`ch-flexray` shows why a reserved turn can still
+leave a new sample waiting for almost an entire cycle.

@@ -1,13 +1,19 @@
 Coldstart and Late Integration
 ==============================
 
-ECU 2 can hear startup frames on the bus and still spend the entire 140
-ms run waiting to join. It needs evidence that two controllers agree on
-the schedule. Hearing one controller repeat itself won’t do.
+After wakeup, a controller can listen to the channel but still lacks a
+shared communication cycle. Startup frames help controllers establish that
+cycle. A controller joining later must first determine when it can participate.
 
-Keep the passive bus and the two distinct startup frame IDs fixed.
-Change when each host issues ``RUN`` and watch when ECU 2 first receives
-application data.
+Use the :doc:`stock INET release build </README>` and the
+:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
+uses recorded events. You can run it without Qtenv or live traffic.
+
+In this lab ECU 2 can hear startup frames and still wait for the full
+140 ms run. The experiment keeps the passive bus and two distinct startup
+frame IDs fixed, while changing when hosts issue ``RUN``, the command to
+begin participation. Follow ECU 2 through its first application delivery
+to distinguish reception of a startup frame from joining the schedule.
 
 Setup
 -----
@@ -23,6 +29,8 @@ ECU 1 starts listening at 13 ms and follows the leader. ECU 2 starts
 listening at 13.5 ms. The two coldstarters exchange key-slot frames. ECU 2
 uses the startup frames to align its local schedule, then checks two
 successive double cycles with qualifying startup frames from distinct IDs.
+The frame ID identifies the scheduled sender for this check, so a second
+frame from the same ID cannot supply the evidence of a distinct sender.
 
 ``LateIntegration`` moves only ECU 2's ``RUN`` command to 100 ms. Its bus
 driver is already awake, so the existing cluster can keep running while
@@ -88,6 +96,16 @@ Plot the timeline with ``python3 ../analyze.py startup``. It uses
 In the single-coldstarter run, the plot also shows each of ECU 0's four
 entries to coldstart collision resolution (state 9).
 
+.. admonition:: Exercise · Time from join to delivery
+
+   In ``LateIntegration``, how long after ECU 2 issues ``RUN`` does the
+   first slot 3 payload reach its application?
+
+   **The elapsed time is 32.157175 ms.** Subtract the 100 ms command
+   time from 132.157175 ms. ECU 2 first becomes active at 132.052150 ms,
+   so the application delivery follows about 0.105 ms later. This includes
+   the particular late-join timing in this run.
+
 Run the configurations
 ----------------------
 
@@ -100,3 +118,6 @@ Run from ``showcases/flexray/startup``.
    rodas --release -u Cmdenv -c SingleColdstarter -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.
+
+Continue to :doc:`../../synchronization/doc/index` to examine how the
+joined controllers keep their independently driven schedules aligned.

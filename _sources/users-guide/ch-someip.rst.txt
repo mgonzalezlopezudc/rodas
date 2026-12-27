@@ -9,26 +9,34 @@ SOME/IP Service-Oriented Middleware
    :align: center
    :width: 100%
 
-The dashboard display knows which parking camera service it needs. It
-still needs an address and a port. Even after it finds both, the camera
-may never answer the call.
+Before pulling out, the driver selects reverse. The dashboard needs
+the rear camera. From the Ethernet chapter we know how to schedule
+frames on their way to the display. But where should the display
+send its first request? What if the car has two cameras?
 
-SOME/IP (Scalable service-Oriented Middleware over IP) separates
-**finding a service** from **calling a method**. You can see discovery
-packets in a capture even when nobody calls a method. To make the two
-exchanges easy to spot, the RODAS example echoes a four-byte value. The
-camera illustrates why a client needs discovery. The simulation carries
-no video.
+**SOME/IP** (Scalable service-Oriented Middleware over IP) lets
+software ask for a named capability, a **service**. A particular
+provider of that capability offers an **instance**. Front and rear
+cameras could offer two instances of the same service. Once the
+display learns the endpoint for the rear instance, it can call an
+operation, or **method**, there.
+
+We will separate the exchange that finds the provider from the one
+that calls it. To make both easy to recognize in a packet capture,
+the RODAS example uses a service that echoes a four-byte value. The
+camera is an illustration. The packets below carry no video.
 
 .. _ug:sec:someip:theory:
 
 What does the client need to know?
 ----------------------------------
 
-On a CAN bus, a receiver might know that bits 0–11 of a certain frame
-carry speed. A SOME/IP client instead knows a service identifier,
-instance and version. Service discovery (SOME/IP-SD) tells it which
-IP address and port currently provide that instance.
+On CAN, a listener might decode wheel speed from bits 0–11 of a
+particular frame. Its configuration already tells it which identifier
+to watch. Here the client begins with a service identifier, instance
+and version. **Service discovery (SOME/IP-SD)** supplies the missing
+IP address and port. The client can then make several different calls
+to that endpoint.
 
 In the RODAS example a **remote procedure call** (RPC) has two parts.
 The ``REQUEST`` names the service and method and carries the argument.
@@ -51,8 +59,11 @@ write or monitor for changes. The example uses only request and response.
 How to read a capture
 ~~~~~~~~~~~~~~~~~~~~~
 
-Each SOME/IP message starts with a 16-byte header. Read it in four
-groups of four bytes, most significant byte first, as in panel C.
+Start with a call. You want to identify the operation, find the
+argument and match a later reply to this request even if several
+clients use the same service. Each SOME/IP message starts with a
+16-byte header. Read it in four groups of four bytes, most significant
+byte first, as in panel C.
 
 #. The **message ID** identifies the service and its method or event.
    Each ID occupies two bytes.
@@ -122,17 +133,18 @@ then switches to periodic offers.
 SOME/IP Modeling in RODAS
 -------------------------
 
-The client and provider in ``examples/automotive/someip`` both use
-``rodas.applications.someip.SomeIpApp``. They exchange IPv4 UDP packets.
-Try ``Echo`` with a configured server address, then ``Multicast`` with
-the group ``239.255.0.1``. The provider advertises one instance at
-version 1.0. Even with multicast discovery, the call itself goes to the
-provider's unicast endpoint.
+In ``examples/automotive/someip``, open :ned:`SomeIpApp` from
+``rodas.applications.someip`` on each IPv4 host. Each
+application uses two UDP sockets. Follow the first discovery packet
+to :par:`discoveryPort` (30490 by default). Read the method port in
+the reply. Now find a request from the client's :par:`localPort`
+(default 30500) to that advertised endpoint.
 
-Each :ned:`SomeIpApp` opens two UDP sockets. Discovery uses
-:par:`discoveryPort` (default 30490). Calls use :par:`localPort`
-(default 30500). The server advertises its method port in the offer.
-The client sends a call from its own method port to that endpoint.
+Try ``Echo``, where the server address is configured. Then switch to
+``Multicast``, where the client can use the group ``239.255.0.1``.
+The provider advertises one instance at version 1.0. In both runs
+the method request goes to a single provider. The multicast address
+lets a client find that provider.
 
 Configure a client and server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -174,13 +186,16 @@ port 30490 for discovery. The server advertises port 30501 for calls.
 Failure Modes, Lifecycle, and Statistics
 ----------------------------------------
 
-If the client gets an offer but no reply, check how far the call got.
-Compare ``serviceAvailable``, ``rpcRoundTripTime`` and ``rpcTimeout`` at
-the client.
+There are two clocks to watch at the client. The offer lifetime
+limits how long the client can rely on an endpoint. The call timeout
+limits how long it waits for an answer. In the configuration above
+they are 1 s and 50 ms respectively. There can be several changes of
+availability during one run.
 
-Run these configurations in ``examples/automotive/someip`` with
-``rodas --release -u Cmdenv -c Echo -r 0``, replacing ``Echo`` with
-the name of each comparison. Inspect the client over the full run.
+From ``examples/automotive/someip``, run
+``rodas --release -u Cmdenv -c Echo -r 0``. Repeat with each of the
+following names. Trace ``serviceAvailable`` first, then compare the
+samples of ``rpcRoundTripTime`` and ``rpcTimeout``.
 
 * **Echo** — The first offer expires after one second. The client
   discovers the service again. Both calls succeed in 11.94 µs each.
@@ -210,7 +225,21 @@ For the timer implementation see :doc:`/developers-guide/ch-automotive-extension
 Diagnose a missing reply
 ------------------------
 
-Run ``WrongInstance`` and ``WrongMethod``. Both produce zero replies.
-Only the second produces an offer and a method request. To investigate
-delays inside a provider or a forwarding device, see
-:doc:`ch-automotive-platform`.
+.. admonition:: Exercise · A silent client
+
+   A client records no round-trip times in either of two runs. In
+   one it records two timeouts, in the other none. Which trace comes
+   from ``WrongInstance`` and which from ``WrongMethod``?
+
+   **Find the first request.** With the wrong instance the client
+   finds no suitable offer and starts no call timer. With the wrong
+   method it discovers an endpoint and makes two unanswered calls.
+   Only the second trace contains method requests.
+
+Use :doc:`the failure exercise </design-guide/ch-failures>` to choose
+observations that distinguish an unavailable service from a lost reply.
+
+We can now distinguish finding a provider, reaching it and getting a
+reply. Return to the rear car. It faces a similar problem when a
+monitor receives a brake command. Does that prove the brakes got it
+too? :doc:`ch-automotive-platform` follows both copies.

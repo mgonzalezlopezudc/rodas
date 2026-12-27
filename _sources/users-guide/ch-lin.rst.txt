@@ -9,17 +9,27 @@ Local Interconnect Network (LIN)
    :align: center
    :width: 100%
 
-Press the window switch just before the door controller's turn to speak
-and it can report the change almost at once. Press it just after that
-turn and the same report usually waits a whole round.
+Before the journey starts, the passenger presses the window switch.
+Inside the door, a small controller has a change to report. What keeps
+it from sending straight away?
 
-On a Local Interconnect Network (LIN), one controller (the **master**)
-sets the pace by sending a series of **headers**. Each header asks for a
-particular response. Each device knows which requests to answer.
+On a **Local Interconnect Network (LIN)** the switch shares a signal
+wire with other devices. The group is called a **cluster**. One
+controller, the **master**, owns the timetable. It starts an exchange
+by sending a **header** that names the data it wants. A device assigned
+to supply those data, the **publisher**, answers. Other devices can
+listen to the same reply.
 
-The example uses a single signal wire at 19.2 kbit/s. A group of nodes
-on that wire is a **cluster**. RODAS models the schedule, frame timing
-and responses. The electrical details below explain the frame design.
+Suppose the master alternates between the door and the mirror, giving
+each 10 ms. Mark the door headers at 0, 20 and 40 ms. A change at
+19 ms has just 1 ms to wait for the next header. Move the change to
+21 ms and it waits 19 ms. We have accounted for almost a full round
+of delay before sending a single data bit.
+
+To finish the calculation we need the length of the exchange. We will
+use a 19.2 kbit/s cluster. RODAS models the schedule, frame timing and
+responses. The electrical description explains why the header takes
+the form it does.
 
 .. _ug:sec:lin:theory:
 
@@ -51,11 +61,13 @@ master sends a timing reference with each header.
 How long does a poll take?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The master sends the break with delimiter (14 nominal bits), sync byte
-(10 bits) and protected identifier (10 bits). A serial byte on this
-wire includes a start and a stop bit. The **publisher**, the node
-responsible for this identifier, sends one to eight data bytes and a
-checksum. The master can also be the publisher.
+Count from the start of the break to the end of the reply. A serial
+byte occupies ten bit times once you include its start and stop bits.
+The master sends the break and delimiter (14 nominal bit times), sync
+byte (10) and protected identifier (10). That makes **34 bit times
+before any data**. The publisher then supplies one to eight data bytes
+and one checksum byte. The master can itself publish data, in which
+case it sends both parts.
 
 .. figure:: figures/lin_topology_and_frame.png
    :align: center
@@ -121,17 +133,21 @@ identifiers 60 and 61 use the classic checksum.
 What happens when two doors change at once?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Each entry in the schedule reserves a **slot**, the interval until
-the next entry. The master can use it in different ways.
+We have so far spent a full **slot**, the interval until the next
+schedule entry, asking about one device. For a switch that seldom
+changes, most of those replies repeat old information. What if the
+master could ask both doors at once?
 
-* An **unconditional poll** expects a response from one named publisher.
-  Silence here means a missing response.
-* An **event-triggered poll** asks several publishers whether their data
-  changed. Silence is normal. One responder puts its own protected
-  identifier in byte zero. If two answer, their responses collide and
-  the master runs a short schedule polling them individually.
-* A **sporadic slot** lets the master send the first pending update in a
-  priority list. With no pending update the slot stays silent.
+* In an **unconditional poll**, the master names one publisher. It
+  expects a response even if the value has stayed the same.
+* An **event-triggered poll** invites several publishers to speak only
+  if their data changed. With no change the slot is quiet. With one
+  change, byte zero of the reply identifies the publisher by its
+  protected identifier. With two changes the replies collide. The
+  master switches to a short schedule that polls each door in turn.
+* For updates originating at the master, a **sporadic slot** serves
+  the first pending item in a priority list. The master can leave the
+  slot silent when its list is empty.
 
 A sleep command suspends the schedule. A node can wake the cluster with
 a dominant pulse. The timing settings below determine when polling resumes.
@@ -141,14 +157,13 @@ a dominant pulse. The timing settings below determine when polling resumes.
 LIN Modeling in RODAS
 ---------------------
 
-The two modules are in ``rodas.linklayer.lin``. Open
-``examples/automotive/lin`` for a runnable network.
-
-The :ned:`LinBus` module models the shared wire and the master.
-It sends each header to every :ned:`LinNode` and checks the response.
-If a publisher replies with a valid frame, the bus delivers it to the
-nodes and emits ``linFrame``. A missing reply, a bad checksum and
-simultaneous replies produce different counters.
+Open the network in ``examples/automotive/lin``. You will find one
+:ned:`LinBus` connected to several :ned:`LinNode` instances, all in
+``rodas.linklayer.lin``. The apparent star in the NED diagram represents
+one shared wire. The bus module also plays the master. It sends a
+header to every node, checks the response and distributes each valid
+frame to all nodes while emitting ``linFrame``. This central observation
+point lets us tell a missing reply from a collision or a corrupt reply.
 
 Use a :ned:`LinNode` for each slave. Give a publisher a :par:`frameId`
 or leave it at ``-1`` for a passive monitor. A publisher can replace
@@ -208,10 +223,13 @@ also enforce the 1.4 factor above.
 XML Schedule Tables, Event Collisions, and Sleep/Wake
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use ``*.master.schedule = xmldoc("body.xml")`` for slots of different
-lengths. The following table comes from the ``Scheduled`` example.
-Follow event ``0x20`` to the ``doors`` schedule when both members reply.
-Return to ``normal`` after the two individual polls.
+The equal slots above make the wait easy to predict. Now set
+``*.master.schedule = xmldoc("body.xml")`` and follow the first
+exchange in ``Scheduled``. Both doors have an update. In the XML,
+start at event ``0x20``, follow ``resolve="doors"`` to
+the two polls that settle the collision. The master then resumes
+``normal``. Notice that the two doors have different slot lengths even
+though their payloads are equally long.
 
 .. code-block:: xml
 
@@ -291,14 +309,28 @@ node sent the header.
 Compare valid silence with a fault
 ----------------------------------
 
-Run ``Nominal``, ``Missing``, ``Corrupt`` and ``Scheduled`` in
-``examples/automotive/lin``. In the 41 ms nominal run, the master
-starts five headers but only four frames finish. The final header
-starts at 40 ms. In both fault runs the monitor receives two frames.
-Only ``Missing`` counts two absent replies. Only ``Corrupt`` counts
-two invalid ones.
+.. admonition:: Exercise · Where did the fifth reply go?
 
-In the 100 ms scheduled run look for one ``linCollision`` followed by
-two individual polls. The monitor receives nine valid frames. An empty
-event slot can also mean that no publisher had an update. For a network
-where the senders themselves compete for access, continue to :doc:`ch-can`.
+   Run ``Nominal`` in ``examples/automotive/lin``. At 41 ms the master
+   has sent five headers. The monitor has seen only four valid frames.
+   Should you look for a failed publisher?
+
+   **Check the clock first.** The last header starts at 40 ms.
+   With 1 ms left, even the 1.771 ms header cannot finish. The run
+   ends partway through a healthy exchange.
+
+Now try ``Missing`` and ``Corrupt``. In each run the monitor receives
+two frames. The master separates the causes. In ``Missing`` the door
+stays silent twice. In ``Corrupt`` the mirror replies twice with an
+invalid checksum. In the 100 ms ``Scheduled`` run, find the collision
+and two individual polls. The monitor sees nine valid frames. An
+empty event slot can simply mean neither door has an update.
+
+To see where the poll order and the publisher are specified, inspect
+:doc:`the network description </design-guide/ch-descriptions>`. To
+decode the switch value itself, start with
+:doc:`the signal layout </design-guide/ch-signals>`.
+
+Would you want an urgent brake command to wait for a master to ask
+for it? In :doc:`ch-can` a controller can start on its own. The
+interesting case is when two controllers start together.

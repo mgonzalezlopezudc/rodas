@@ -1,17 +1,30 @@
 Access profiles on a shared channel
 ===================================
 
-In ``Mixed`` the last receiver gets three position reports (CAMs) and
-one road warning (DENM). In ``MixedNgv`` it gets neither. The receiver
-still uses the same older radio on the same channel. Only the format the
-other stations use for GeoNetworking packets has changed.
+A receiver can share a channel with a sender and still fail to decode
+its frames. In ``Mixed`` the final receiver gets three position reports
+(CAMs) and one road warning (DENM). In ``MixedNgv`` it gets neither.
+The receiver uses the same older radio in both runs. Compare the format
+selected by the other stations to explain the result.
 
-Profile 1 uses legacy 10 MHz OFDM. Profile 2 also supports next-generation
-vehicular (NGV) frames. On a profile 2 station, ``ItsG5Llc`` chooses how
-to identify the enclosed protocol and ``ItsG5RateSelection`` selects the
-radio mode. The compatibility setting ``legacyGeoNetworking`` pairs the
-older LLC/SNAP header with ``NON_NGV_10``. Native NGV uses an EtherType
-directly (EPD). The choice also applies to forwarded packets.
+To reproduce the radio timings, use the :doc:`extended INET release build
+</COMPATIBILITY>` and the :doc:`ITS-G5 lab setup <index>`. This network
+runs in Cmdenv without a live SUMO road.
+
+The previous warning reached its destination through several stations.
+For the following car to use it, each relevant hop must also use a format
+its receiver can decode. An access profile describes the radio and
+link-layer choices used on that hop. Here we compare configured profiles
+while keeping the road topology fixed.
+
+Profile 1 uses legacy 10 MHz OFDM. Profile 2 also supports
+next-generation vehicular (NGV) frames. At a profile 2 station,
+``ItsG5Llc`` selects how the frame identifies its enclosed protocol,
+and ``ItsG5RateSelection`` selects the radio mode. The compatibility
+setting ``legacyGeoNetworking`` combines the older LLC/SNAP header
+with ``NON_NGV_10``. Native NGV identifies the protocol directly by
+EtherType using EtherType Protocol Discrimination (EPD). Forwarded
+packets use the chosen format too.
 
 .. figure:: figures/road-topology.png
    :align: center
@@ -26,8 +39,10 @@ directly (EPD). The choice also applies to forwarded packets.
        rodas --release -u Cmdenv -c "$config" -r 0
    done
 
-The table counts application deliveries at the final ``receiver``
-for the four-second runs at seed set 0.
+Before reading the counts, predict which mixed configuration lets the
+profile 1 receiver decode the other stations’ frames. The table records
+application deliveries at that ``receiver`` during four-second runs at
+seed set 0. It also identifies the sender-side format.
 
 .. figure:: media/profile-delivery.png
    :align: center
@@ -70,13 +85,19 @@ for the four-second runs at seed set 0.
      - 0
      - 0
 
-Both uniform networks deliver three CAMs and one warning to the final
-station. In the mixed network, compatibility mode restores those counts.
-Sharing the channel alone is insufficient. Verify this at the receiver
-with the command below. The
-``datarateSelected:vector`` result under ``vehicle.wlan.mac.hcf`` also
-shows the selected data rates. Legacy and ``NON_NGV_10`` transmissions
-use 6 Mb/s here, while native NGV uses 6.5 Mb/s.
+.. admonition:: Exercise · A mixed radio fleet
+
+   Which mixed configuration lets the profile 1 receiver decode the
+   other stations, and what does it receive?
+
+   In ``Mixed``, the compatibility format lets it receive **three CAMs
+   and one warning**, matching the two uniform networks. It receives
+   neither service in ``MixedNgv``, where the others use native NGV.
+   This result applies to the devices and formats configured here.
+
+Verify the counts below. The ``datarateSelected:vector`` under
+``vehicle.wlan.mac.hcf`` shows selected rates of 6 Mb/s for legacy and
+``NON_NGV_10``, and 6.5 Mb/s for native NGV.
 
 .. code-block:: sh
 
@@ -95,3 +116,7 @@ value 2, and destination port 2001.
        -Y 'llc.type == 0x8947 && btpb.dstport == 2001' \
        -T fields -e frame.number -e wlan.da -e llc.type \
        -e geonw.ch.htype -e geonw.ch.nh -e btpb.dstport
+
+Even compatible radios share a finite channel. Continue to
+:doc:`congestion` to examine what happens when the source offers packets
+faster than the interface can send them.

@@ -9,19 +9,22 @@ ETSI ITS-G5 vehicular networking
    :align: center
    :width: 100%
 
-A car receives a warning about a blocked lane. Its router forwards the packet,
-but the car's own warning service never sees it. The car is outside the area
-the warning addresses. The next car is inside it.
+Return to the first 248 µs of the braking experiment. The front
+car sent a warning and two followers accepted it. How did the sender
+know their addresses? What could it do for a third car around a bend,
+beyond direct radio range?
 
-The same radio also carries routine speed reports. Those usually go just
-one hop. To follow either message, separate the decision to relay a
-packet from the decision to deliver it locally.
+A vehicle can announce information to nearby listeners or address a
+geographic region. A station outside that region might be just the
+neighbor we need to carry a warning towards it. We will follow a
+roadside warning for which one relay forwards the packet without
+delivering it to its own warning service.
 
-ITS-G5 is a direct wireless system for intelligent transport systems.
-In RODAS, vehicles and roadside units (RSUs) share a 5.9 GHz channel.
-They use **facilities services**, the software that creates and
-interprets position reports, warnings and intersection information.
-The modeled messages are unsigned.
+**ITS-G5** is a system for direct wireless communication in intelligent
+transport systems. In these examples cars and **roadside units (RSUs)**,
+fixed stations beside the road, share a 5.9 GHz channel. The software
+that creates and interprets reports and warnings belongs to the
+**facilities** layer. The messages we follow here are unsigned.
 
 .. important::
 
@@ -40,15 +43,22 @@ connection would be useful. In **outside the context of a basic service
 set** (OCB) operation, stations on the same channel exchange frames
 without first joining an access point.
 
-Profile 1 uses IEEE 802.11p. With a 10 MHz channel the OFDM symbol
-lasts 8 µs, including a 1.6 µs guard interval. The longer guard interval
-accommodates echoes arriving later. Motion raises a separate problem.
-At a radial speed of 30 m/s and 5.9 GHz, the Doppler shift is about
-590 Hz. A channel estimate made at the start of a long frame can become
-less useful by its end. Profile 2 adds IEEE 802.11bd next-generation
-vehicular (NGV) formats with training symbols inside the frame
-(**midambles**). This explains the format. A packet-level run does
-not measure the accuracy of a channel estimator.
+Two familiar radio impairments matter in different ways.
+
+* **Delay spread.** Profile 1 uses IEEE 802.11p. With a 10 MHz
+  channel its OFDM symbol lasts 8 µs, including a 1.6 µs guard
+  interval. The guard accommodates delayed copies of a symbol.
+* **Time variation.** At 30 m/s of relative radial motion, the
+  Doppler shift at 5.9 GHz is about 590 Hz. A channel estimate made
+  at the beginning of a long frame can age during transmission.
+  Profile 2 adds IEEE 802.11bd next-generation vehicular (NGV)
+  formats. Training symbols inside the frame, called **midambles**,
+  provide further opportunities to estimate the channel.
+
+Keep these physical motivations separate from the results of a
+packet-level simulation. We can count deliveries with each format.
+Those counts cannot tell us the estimation error of a particular
+receiver.
 
 .. figure:: figures/itsg5_ofdm_doppler_and_cam.png
    :align: center
@@ -61,11 +71,17 @@ not measure the accuracy of a channel estimator.
 How often should a vehicle speak?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A **Cooperative Awareness Message (CAM)** carries position, heading and
-speed. In :doc:`the moving vehicle example </showcases/wireless/itsg5/doc/cam>`,
-the car moves 15 m each second. With checks every 100 ms it travels
-4.5 m in three checks, exceeding the 4 m motion threshold. A stationary
-car can wait about a second between reports.
+To tell its neighbors where it is going, a car sends a **Cooperative
+Awareness Message (CAM)** with its position, heading and speed. If the
+car is parked, another report a tenth of a second later may tell the
+neighbors very little. For a moving car we can use distance traveled
+as a reason to send.
+
+In :doc:`the moving vehicle example </showcases/wireless/itsg5/doc/cam>`,
+the car travels at 15 m/s and checks its motion every 100 ms. After
+two checks it has moved 3 m, still short of the 4 m threshold. After
+three it has moved 4.5 m and can trigger a report. A stationary car
+can wait about a second between reports.
 
 When many stations send frequent reports, channel access takes longer
 and queued reports can become stale. **Decentralized congestion control
@@ -86,16 +102,23 @@ ratios.
 Who should receive a warning?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A **Decentralized Environmental Notification Message (DENM)** describes
-an event with a location and lifetime. Unlike an individual position
-report, a warning can be repeated or cancelled. The originating station
-and event sequence number identify the action. Each transmission of the
-same action can have a new network sequence number.
+A CAM reports how a vehicle is moving at a particular instant.
+A blocked lane is an event that
+can persist long after a particular car has passed. A **Decentralized
+Environmental Notification Message (DENM)** describes the event,
+including its location and lifetime. The origin can repeat the
+warning, update it or cancel it.
 
-**GeoNetworking** addresses an area. In single-hop broadcast (SHB) a
-station sends a message to its immediate neighbors. In geographic
-broadcast (GeoBroadcast or GBC) the destination is a region such as a
-circle or rectangle.
+Look again at ``action=10/0`` in the braking trace. It names station
+10 and event sequence number 0. A fresh transmission about that same
+event may have a different network sequence number. To count hazards,
+follow the action identifier. To follow a particular packet across
+relays, match the GeoNetworking source address and sequence number.
+
+The **GeoNetworking** layer chooses how the packet travels. Single-hop
+broadcast (SHB) reaches immediate neighbors. Geographic broadcast
+(GeoBroadcast or GBC) targets a region such as a circle or rectangle.
+The next decision depends on where a receiving station is.
 
 * Outside the region, a relay can send to a neighbor that makes progress
   toward it. Beacons provide position information for this choice.
@@ -112,11 +135,13 @@ circle or rectangle.
    :doc:`three-hop example </showcases/wireless/itsg5/doc/denm>` shows
    how a relay outside the region forwards without local acceptance.
 
-The **Basic Transport Protocol (BTP)** uses ports to deliver messages
-to services. At a junction, a **MAPEM** supplies lane geometry and
-the mapping from a vehicle's path through the junction to a signal group.
-A **SPATEM** supplies the current signal phase and timing. A vehicle
-needs both pieces to tell which light governs its turn.
+Once a packet qualifies for local delivery, the **Basic Transport
+Protocol (BTP)** uses a port to select the service. At a junction,
+two services work together. An intersection map message (**MAPEM**)
+associates lanes and paths through the junction with signal groups.
+A signal phase and timing message (**SPATEM**) tells us the state
+and timing of those groups. If group 3 has a green light, we still
+need the map to know whether group 3 controls our turn.
 
 .. _ug:sec:itsg5:overview:
 
@@ -215,10 +240,11 @@ short interframe spaces. :ned:`ItsG5Mac` suppresses duplicates.
 Configuring Decentralized Congestion Control (DCC)
 --------------------------------------------------
 
-A busy channel can delay a report at two points. The interface can hold
-a packet that's already waiting, and the application can postpone
-creating the next one. In the extended build, check how each uses the
-channel busy ratio (CBR).
+Your capture has fewer CAMs than you expected. A station could
+have generated them and held them in its interface. Or the application
+could have postponed generating them in the first place. In the
+extended build we can separate these effects by following the busy
+ratio back through three decisions.
 
 1. Can the interface transmit now? With ``wlan.dccEnabled = true``,
    :ned:`ItsG5Dcc` enforces an off-time between transmissions, a 4 ms
@@ -277,10 +303,18 @@ coordinates together if you move the scenario.
    *.roadside.eventSource.radius = 38m
    **.cam.generationEnabled = false
 
-In ``DenmGeoBroadcast`` the orange arrows from
-:ned:`ItsPacketExchangeCanvasVisualizer` connect the origin to accepting
-services. To inspect each radio hop, use the MAC captures. The two
-views answer different questions.
+.. admonition:: Exercise · Which stations get an arrow?
+
+   In ``DenmGeoBroadcast`` the road runs through the center of the
+   destination circle near x = 150 m. Three receivers lie at 60,
+   120 and 180 m. All three receive a radio frame. Which should
+   have orange arrows from the origin?
+
+   **Measure from the center.** The last two cars are 30 m away,
+   inside the 38 m radius. The first is 90 m away. It can forward
+   the packet towards the circle while staying outside it.
+   :ned:`ItsPacketExchangeCanvasVisualizer` draws arrows for the two
+   accepting services. Use the MAC captures to see the relay hop.
 
 .. _ug:sec:itsg5:sumo:
 
@@ -299,6 +333,12 @@ designated emergency vehicle to request phase changes.
 Measure a response
 ------------------
 
-:doc:`ch-sumo` explains when a request can first change the traffic.
-:doc:`ch-cooperative-driving` compares a response with controls that
-leave the traffic model in charge.
+If two copies arrive, did a relay forward the packet or did the source
+send another warning? :doc:`Trace the identifiers </developers-guide/ch-its-g5>`
+before evaluating :doc:`a repetition policy </research-guide/ch-contention>`.
+
+The radio can tell us that a warning reached the rear car. We
+learned in :doc:`ch-sumo` when a speed request can first affect
+traffic. One question remains. Would the rear car have slowed down
+anyway? In :doc:`ch-cooperative-driving` we will run the same road
+with the application response switched off.

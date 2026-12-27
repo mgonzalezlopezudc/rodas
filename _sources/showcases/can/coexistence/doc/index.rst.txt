@@ -1,20 +1,30 @@
 How background traffic delays a high-priority CAN frame
 =======================================================
 
-A controller releases a command every millisecond. In the CAN XL run,
-one command reaches the monitor 1,786 µs behind schedule. By then the
-controller has already released the next one.
+The diagnostic record in the previous lesson shares its bus with other
+vehicle functions. Suppose a brake command becomes ready while a diagnostic
+frame is already transmitting. This experiment releases a control command
+every millisecond and measures how background traffic changes its arrival
+times at a monitor.
 
-A large background frame can start just before a command becomes ready.
-The command can win the next arbitration, but the frame on the wire must
-finish first. This wait is called **non-preemptive blocking**.
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
+
+Suppose a large background frame starts just before the brake command
+becomes ready. The command can win the next arbitration, but it must first
+wait for the frame on the wire to finish. This wait is called
+**non-preemptive blocking**. It depends on both the background frame
+duration and the command release time.
 
 Compare a quiet bus with two diagnostic transfers and a stream of large
 CAN XL frames. ``CanMac`` gives the command priority at arbitration.
 ``CanPhy`` determines how long each winning frame occupies ``CanBus``.
 Look for the largest delay as well as the average.
 
-See the `rodas/showcases/can/coexistence <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/coexistence>`__ directory for the complete setup.
+See the `rodas/showcases/can/coexistence
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/coexistence>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -43,11 +53,11 @@ The five ``CanNode`` modules in ``CanCoexistenceShowcase`` share one
 Results
 -------
 
-Find the first ``0x080`` reception in each capture. Predict the next one
-1 ms later, the third 2 ms later, and so on. The table shows how late
-each reception was relative to this schedule. A delayed frame can also
-hold up a subsequent command. This measure includes that backlog and
-excludes any delay common to the first reception.
+Use the first ``0x080`` reception in each capture as the reference. The
+next would appear 1 ms later on a perfectly regular arrival schedule, the
+third 2 ms later, and so on. The table measures lateness against that
+schedule. It includes backlog from earlier commands and excludes any delay
+common to the first reception.
 
 .. list-table:: Arrival delay for control frame ``0x080`` (249 frames)
    :header-rows: 1
@@ -89,8 +99,17 @@ the background traffic starts.
    :width: 95%
    :alt: The command arrives on schedule on an idle bus. With large CAN XL frames the largest observed extra delay reaches 1,786 microseconds.
 
-   Per-frame blocking delay timeline and mean/worst-case summary for ``0x080``
-   across all four coexistence scenarios.
+   Follow the individual arrival delays in the timeline, then compare the
+   mean and maximum for each workload. The peaks show why a low mean alone
+   cannot describe the most delayed command.
+
+.. admonition:: Exercise · A delay beyond one period
+
+   Compare the worst CAN XL arrival delay with the 1 ms release interval.
+   How much longer is the measured delay than one interval?
+
+   **Compare like units.** The maximum is 1,786 µs, which is 786 µs more
+   than 1,000 µs. The next command has already been released by then.
 
 Run the experiment
 ------------------
@@ -106,3 +125,6 @@ Run the experiment
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanCoexistenceShowcase.ned <../CanCoexistenceShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+After a frame reaches a controller, the application may still select which
+traffic to use. Continue to :doc:`../../filtering/doc/index`.

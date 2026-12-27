@@ -1,10 +1,15 @@
 Which CAN frames reach each application?
 ========================================
 
-The radar controller receives 190 frames. Its application sees 50. The
-entertainment system, on the same cable, gets 80. To account for the
-difference, inspect each controller just before and just after it
-filters incoming traffic.
+A shared vehicle bus can carry radar, powertrain and entertainment data
+at the same time. Each receiving controller needs only part of that traffic.
+Here the radar interface sees 190 frames, while its application receives
+50. Follow the frames through the acceptance filter to explain the two
+counts and compare them with the other receivers.
+
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
 
 ``CanMac`` counts incoming frames before applying ``CanAcceptanceFilter``.
 For CAN XL, the filter can inspect a virtual channel identifier (VCID)
@@ -13,7 +18,9 @@ the radar rule below ignores the identifier, requires VCID ``0x10`` and
 checks only the top byte of AF for ``0xA1``. A mask bit of one means
 “compare this bit”.
 
-See the `rodas/showcases/can/filtering <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/filtering>`__ directory for the complete setup.
+See the `rodas/showcases/can/filtering
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/filtering>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -60,11 +67,12 @@ leave the filter empty.
 Results
 -------
 
-In ``UnfilteredComparison`` each receiving application gets all 190
-frames (117,920 B). In ``VirtualChannelFiltering`` start with the radar
-controller, ``adasEcu``. Its MAC still sees 190 frames but only the
-50 radar frames reach the application. Check the count by dividing
-the 200 ms observation period by the radar's 4 ms send interval.
+Begin with ``UnfilteredComparison``. Each receiving application gets all
+190 frames, or 117,920 B of payload. In ``VirtualChannelFiltering``, the
+radar controller's MAC still counts all 190, but its application accepts
+50 radar frames. The 200 ms observation window contains 50 releases at
+the configured 4 ms interval. The receiver-side rule selects delivered
+frames after they have occupied the shared bus.
 
 .. list-table:: Per-ECU hardware acceptance filtering results (0.2 s run)
    :header-rows: 1
@@ -100,19 +108,20 @@ the 200 ms observation period by the radar's 4 ms send interval.
      - 170 (89.5%)
      - 160 B
 
-For ``legacyEcu``, MAC filtering removes **89.5%** of frames and **99.86%** of
-payload bytes (117,920 B down to 160 B) before they reach the application.
-All 190 frames still occupy the bus. The rejected frames are deliberate
-filter decisions, so counting them as transmission failures would give
-the wrong loss rate.
+For ``legacyEcu``, filtering removes **89.5%** of frames and **99.86%** of
+payload bytes before application delivery, reducing the latter from 117,920
+B to 160 B. The bus still carries all 190 frames. These are deliberate
+selection decisions at the receiver, so they do not establish that the
+network lost those frames.
 
 .. figure:: media/filtering_isolation.png
    :align: center
    :width: 95%
    :alt: Each controller sees 190 frames. The radar application accepts 50, powertrain 40, entertainment 80 and chassis 20.
 
-   Per-ECU MAC-filtered vs. delivered frame counts (left) and upper-layer
-   payload volume comparison (right).
+   Compare accepted and filtered counts in the left panel, then compare
+   payload volumes on the right. The frame and byte fractions differ because
+   the four streams have different payload sizes.
 
 Check the four streams in a capture
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -129,6 +138,15 @@ look for its identifier instead.
    3   0.001520  →  CANXL 268  Priority: 512 (0x200), VCID: 32 (0x20), Length: 256
    4   0.002000  →  CAN 16     ID: 272 (0x110), Length: 8
 
+.. admonition:: Exercise · Decode a mask
+
+   The radar filter checks AF with ``0xA1000000/0xFF000000``. Would an
+   AF of ``0xA100002A`` satisfy that portion of the rule?
+
+   **Compare the masked bits.** Both values have ``0xA1`` in the top byte,
+   and the other bytes have zero mask bits, so the AF portion matches.
+   The frame must also satisfy the rule's VCID condition.
+
 Run the experiment
 ------------------
 
@@ -143,3 +161,11 @@ Run the experiment
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanFilteringShowcase.ned <../CanFilteringShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+Where does the extra traffic disappear? Follow the
+:doc:`receiving controller </developers-guide/ch-can>` and compare
+:doc:`the two-frame acceptance test </verification-guide/ch-correctness>`.
+That test uses an identifier mask in a separate network.
+
+The next lesson, :doc:`../../bitstuffing/doc/index`, returns to the wire
+to examine how a frame's data pattern affects its transmission time.

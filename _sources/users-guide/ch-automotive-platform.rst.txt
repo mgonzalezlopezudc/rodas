@@ -9,27 +9,91 @@ Gateways, ECU scheduling and brake commands
    :align: center
    :width: 100%
 
-Pause the simulation at 813 ms. The Ethernet monitor has a copy of the
-brake command. In one run the actuator has it too. In another, a cut
-wire has left it waiting. Both runs look the same from the monitor.
+Three cars are traveling at 15 m/s. At 898 ms the front car sends a
+braking warning. Both followers receive it. We will ride with the rear
+car and follow command number 1. At 900 ms a monitor in that car
+already has a copy. The brakes are still waiting.
 
-Start with ``Domain`` in ``examples/automotive/platform``. The following
-car receives a wireless warning. Trace its numbered command through the
-Controller Area Network (CAN), a processor and a gateway. The gateway
-sends a copy over Ethernet to the monitor and writes another to a
-scheduled FlexRay slot. **Only the FlexRay copy drives the actuator.**
-Even on a healthy link, that copy may have to wait for its slot.
+The table follows the ``DomainLate`` run. In this layout one
+computer handles the braking function. Its gateway sends a copy over
+Ethernet for inspection and writes the command to a FlexRay buffer.
+Only the FlexRay path leads to the actuator.
+
+For now, read ``denm`` in the log as the service that handles road
+warnings. We will examine the :doc:`radio exchange <ch-its-g5>` later.
+Here the question is what happens after the rear car accepts a warning.
+
+.. list-table:: One warning in the rear car, rounded to the nearest microsecond
+   :header-rows: 1
+
+   * - Time (ms)
+     - What has happened?
+     - Where to look in the log
+   * - 898.000
+     - The front car issues the warning.
+     - ``front.denm`` submits action ``10/0``.
+   * - 898.248
+     - The rear car accepts it and creates command 1.
+     - ``BrakeCommand`` links the action to ``serial=1``.
+   * - 898.486
+     - The CAN frame has reached the processor.
+     - ``ECU event=release`` starts job 1's deadline clock.
+   * - 899.486
+     - The processor finishes and the gateway writes both outputs.
+     - ``Gateway event=forward`` names slot 3.
+   * - 899.493
+     - The Ethernet copy arrives.
+     - ``Ethernet monitor`` reports serial 1.
+   * - 902.146
+     - The actuator accepts the FlexRay copy.
+     - ``BrakeActuation`` reports ``disposition=apply``.
+
+To reproduce the trace, activate the :doc:`extended build </COMPATIBILITY>`
+and start at the repository root. The loop runs six configurations from
+``examples/automotive/platform`` and gives each a results directory.
+The regular configurations send at 810 ms. The ``Late`` variants
+move the event to 898 ms.
+
+.. code-block:: sh
+
+   cd examples/automotive/platform
+   out=$(mktemp -d)
+   for layout in Distributed Domain Zonal DistributedLate DomainLate ZonalLate; do
+       mkdir -p "$out/$layout"
+       rodas --release -u Cmdenv -r 0 -c "$layout" --sim-time-limit=1.2s \
+           --result-dir="$out/$layout" > "$out/$layout/log" || break
+   done
+   grep -E 'Submitted DENM|BrakeCommand |ECU event=|Gateway event=|Ethernet monitor|BrakeActuation|SUMO sample rear' \
+       "$out/DomainLate/log"
+
+The log gives simulation time in seconds. Follow the event identifier
+until the car generates a command, then follow the serial number.
+The car creates a new packet for CAN, so searching for a single packet
+tree ID across the entire trip would lose the trail.
+
+.. note::
+
+   The 1.2 s window covers the first speed change in all six runs.
+   In the extended build used for this example, the default 2 s
+   ``Domain`` run stopped at 1.81 s with a null component error in
+   ``BrakeCanApp`` when the warning expired. This comparison covers
+   the onset of braking only.
 
 .. _ug:sec:platform:gateway:
 
 What happens at the gateway?
 ----------------------------
 
-A gateway receives a frame on one network and passes its data to another.
-Suppose it processes samples 41 and 42 before the next FlexRay slot.
-On Ethernet the gateway creates two packets. In a FlexRay buffer, 42
-replaces 41 before transmission. If the buffer is configured for
-continuous transmission it can send 42 again in the following cycle.
+The gateway finishes both writes at 899.486 ms. Why do the two
+receivers see the command at different times? On Ethernet a write
+creates a packet. On FlexRay it changes the contents of a buffer.
+The controller will consult that buffer at the scheduled slot.
+
+Suppose two updates, 41 and 42, reach the gateway before that slot.
+Expect two Ethernet packets. On FlexRay, 42 replaces 41. With
+continuous transmission the controller can even send 42 again in the
+next cycle. A capture showing two frames on each network could still
+hide the disappearance of update 41.
 
 :ned:`CanGateway` accepts eight-byte Classical CAN base frames. Each
 route identifies the output or outputs for a CAN identifier. In the
@@ -74,7 +138,9 @@ can report the slot payload.
 Can the processor meet its deadline?
 ------------------------------------
 
-An electronic control unit (ECU) may run several jobs on one processor.
+The brake job above started as soon as the CAN frame arrived.
+What if the ECU was already processing a door update? To see what
+the scheduler can do, isolate one processor and give it two jobs.
 A **release** is the instant work becomes ready. A **relative deadline**
 is the allowed time after release to finish the computation. A lower
 priority number gives a job precedence over other waiting jobs. Jobs
@@ -135,8 +201,13 @@ but the processor happens to be idle when the brake command arrives.
 How do frame bytes represent a physical quantity?
 -------------------------------------------------
 
-A **signal** here means a physical quantity encoded in a frame, such
-as speed in km/h. A database specifies its bit positions, byte order,
+Read the eight bytes at the gateway and the Ethernet monitor.
+Matching bytes establish that a copy arrived. To decide whether
+the receiver interprets them correctly, we need the agreed layout.
+
+Consider a wheel speed frame as a separate example. A **signal** in
+a vehicle database is a quantity encoded in a frame, such as speed
+in km/h. A database specifies its bit positions, byte order,
 scale and offset. The receiver reconstructs the value using
 
 .. math::
@@ -185,8 +256,8 @@ and receiver using the same incorrect layout can still agree.
 Where does the car process the command?
 ---------------------------------------
 
-Run ``Distributed``, ``Domain`` and ``Zonal`` in
-``examples/automotive/platform``. In each run the rear station accepts
+Return to the six logs. Compare ``Distributed``, ``Domain`` and
+``Zonal`` first. In each run the rear station accepts
 a wireless warning and :ned:`BrakeCanApp` sends a frame with identifier
 ``0x100`` over :ned:`CanBus`. The layouts differ in where they place
 :ned:`AutomotiveEcu` and how its result reaches the brakes.
@@ -245,8 +316,20 @@ layouts get the 810 ms warning to the actuator in time for submission at
 900 ms. By then the manager has already read the speed at 900 ms. The
 first sample that can change is the one at 1,000 ms.
 
-Now run ``DistributedLate``, ``ZonalLate`` and ``DomainLate``. Follow
-the 898 ms warning across the 900 ms boundary. Times below are absolute.
+.. admonition:: Exercise · Which car slows first?
+
+   Now take the 898 ms column. For each layout, add the actuator
+   delay to the warning time. Which actuator can make the 900 ms
+   submission? Cover the last column while you predict the first
+   lower speed sample.
+
+   **Compare absolute times.** The command arrives at 899.486 ms
+   in ``DistributedLate`` and at 899.507 ms in ``ZonalLate``. Both
+   can submit at 900 ms. In ``DomainLate`` it arrives at 902.146 ms.
+   Its first submission opportunity is 1,000 ms, after the manager
+   has read that step's speed.
+
+Use the diagram to check your arithmetic against the simulation.
 
 .. figure:: figures/automotive_brake_update_timing.svg
    :alt: Distributed and zonal commands arrive at 899.486 and 899.507 ms. Both cars slow to 14.955 m/s at 1,000 ms. The domain command arrives at 902.146 ms. That car first slows to 14.550 m/s at 1,100 ms.
@@ -259,10 +342,12 @@ the 898 ms warning across the 900 ms boundary. Times below are absolute.
 
 At 1,000 ms the distributed and zonal cars have slowed to 14.955 m/s.
 The domain car is still at 15 m/s because its actuator received the
-command at 902.146 ms. A difference of less than 3 ms in arrival time
-costs a full 100 ms step here. The delay depends on when the warning
-arrives relative to traffic updates. See :doc:`ch-sumo` for the order
-of operations.
+command at 902.146 ms. Subtract the distributed arrival time from the
+domain arrival time. The difference is **902.146 − 899.486 = 2.660 ms**.
+That interval straddles the update and costs a full 100 ms step.
+The early warning gives us a control. All three commands arrive
+well before the update and the first speed changes coincide.
+See :doc:`ch-sumo` for the order of operations.
 
 .. _ug:sec:platform:visualizers:
 
@@ -300,8 +385,10 @@ automotive panels. Select the observation that answers your question.
 Trace a missing command
 -----------------------
 
-Pause at 813 ms in ``DomainVisualized``, ``DomainOutageVisualized`` and
-``DomainCutSingleVisualized``. Find the last successful observation.
+Switch back to the early warning at 810 ms. In Qtenv, pause at
+813 ms in ``DomainVisualized``, ``DomainOutageVisualized`` and
+``DomainCutSingleVisualized``. Look for the last successful observation
+on each branch of the gateway.
 
 * In the baseline, the Ethernet monitor and FlexRay actuator both have
   a copy.
@@ -311,5 +398,13 @@ Pause at 813 ms in ``DomainVisualized``, ``DomainOutageVisualized`` and
   actuator does not. This is why the monitor alone cannot establish
   that the rear car will brake.
 
+How often would a difference of a few milliseconds cost a full step?
+:doc:`The phase study </research-guide/ch-phase>` lets you move the
+incident across 100 starting times. To change the onboard path itself,
+compare :doc:`three vehicle layouts </design-guide/ch-architecture>`.
+
 For the code that correlates events across protocols, see
-:doc:`/developers-guide/ch-automotive-extensions`.
+:doc:`/developers-guide/ch-automotive-extensions`. One question
+remains about the 900 ms boundary. What would happen if a request
+arrived **exactly** at 900 ms? The answer depends on how
+:doc:`SUMO and OMNeT++ share time <ch-sumo>`.
