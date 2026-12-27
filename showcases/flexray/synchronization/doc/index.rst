@@ -1,22 +1,27 @@
 Keeping FlexRay Cycles Aligned
 ==============================
 
-Let two clocks run freely, one 100 parts per million fast and the other just
-as slow. At 200 ppm relative drift they move about 1 µs apart in one 5 ms
-FlexRay cycle. With synchronization, even the widest gap between the three
-cycle starts in the drift experiment stays below 0.237 µs over cycles 24–39.
+Startup gives the controllers a common cycle. Each still schedules its
+slots using its own oscillator, whose rate can differ slightly from its
+peers. That difference accumulates, so the cluster needs continuing timing
+corrections.
 
-Each ECU still schedules slots on its own oscillator. Look at how the
-controllers use one another's synchronization frames to keep those
-schedules aligned.
+Use the :doc:`stock INET release build </README>` and the
+:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
+uses recorded events. You can run it without Qtenv or live traffic.
+
+This lab compares cycle starts across three ECUs, then changes one
+oscillator during a run. It shows what synchronization accomplishes and
+how the controllers respond when their timing source changes.
 
 Setup
 -----
 
-Each ``FlexRayNode`` has a local clock. ``FlexRayController`` uses the
-difference between expected and measured arrival times to adjust that
-clock's schedule. A clock running 100 parts per million (ppm) fast gains
-100 µs per second if left uncorrected.
+Each ``FlexRayNode`` has a local clock. ``FlexRayController`` compares
+expected and measured frame arrival times and adjusts its schedule. A clock
+running 100 parts per million (ppm) fast gains 100 µs per second if left
+uncorrected. A slow clock moves the same boundaries in the opposite
+direction.
 
 The first two configurations run the same passive bus and schedule for 240 ms.
 ``NominalClocks`` uses three nominal oscillators. ``OscillatorDrift`` uses
@@ -25,6 +30,9 @@ sync frames in their key slots after startup. All receiving controllers
 compare qualifying frame arrival times to their expected arrival times.
 The offset term adjusts the end of the odd cycle. Measurements paired
 across even and odd cycles also adjust the rate of subsequent cycles.
+Think of offset as a difference in where clocks place a boundary and rate
+as a difference in how quickly their schedules advance. Correcting one
+boundary alone would not remove a persistent rate difference.
 
 .. figure:: ../../wakeup/doc/figures/passive-bus.png
    :align: center
@@ -65,11 +73,26 @@ Results
      - 0.135618
      - 0.236968
 
+To interpret the spread, compare cycle starts with the same cycle number. A
+small spread means the controllers begin that cycle near one another. It
+does not mean that their oscillators have become identical or that every
+individual frame has zero delay.
+
 The drifting cluster stays within about 0.237 µs in this observation window.
 For scale, free-running clocks starting together would separate by about
 15 µs over the 15 intervals between those 16 samples. The free-running
 number is a calculation from the configured relative drift. Plot the
 measured spreads by cycle with ``python3 ../analyze.py synchronization``.
+
+.. admonition:: Exercise · Estimate free drift
+
+   Starting together, how far apart would clocks at −100 and +100 ppm
+   move in one 5 ms cycle without correction?
+
+   **They would separate by about 1 µs.** Their relative rate difference
+   is 200 ppm, so 5 ms × 200 / 1,000,000 = 0.001 ms. Compare this
+   estimate with the measured spread in the table, which includes modeled
+   corrections and does not start from the same hypothetical clock state.
 
 Run the configurations
 ----------------------
@@ -112,3 +135,6 @@ the temporary change. Run the three cases below and use
    rodas --release -u Cmdenv -c TemporaryFrequencyStep -r 0
 
 :download:`Simulation configuration <../omnetpp.ini>`.
+
+Continue to :doc:`../../scheduling/doc/index` to see how aligned cycles
+carry data in static and dynamic slots.

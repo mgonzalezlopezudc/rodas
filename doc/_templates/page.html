@@ -10,6 +10,12 @@
 
 {% block body %}
 {{ super() }}
+{% if pagename not in ('index', 'reference/topics', 'reference/glossary') %}
+<nav aria-label="Book reference">
+  <a href="{{ pathto('reference/topics') }}">Browse by topic</a> ·
+  <a href="{{ pathto('reference/glossary') }}">Glossary</a>
+</nav>
+{% endif %}
 <button id="rodas-sidebar-toggle" type="button" aria-label="Hide navigation"
         aria-expanded="true" title="Show or hide navigation">
   <svg aria-hidden="true"><use href="#svg-menu"></use></svg>

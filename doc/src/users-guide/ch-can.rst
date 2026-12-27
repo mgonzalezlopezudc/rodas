@@ -9,14 +9,16 @@ Controller Area Network (CAN) and ISO-TP
    :align: center
    :width: 100%
 
-Three electronic control units (ECUs) share a pair of wires. The brake
-and powertrain controllers start transmitting together. Three identifier
-bits later, the powertrain controller has stopped and the brake
-controller is still sending its original frame.
+The rear car has a brake command ready. At the same instant, the
+powertrain controller, which manages propulsion, has a status update.
+On LIN each would wait for a header. On the **Controller Area Network
+(CAN)** both can start as soon as the bus is free.
 
-On a **Controller Area Network** (CAN), the frame identifier tells
-listeners what the data means. Those same bits decide which controller
-gets to keep talking.
+Imagine putting a probe across the pair of wires. You might expect
+to see a collision followed by two retries. Instead you see one
+complete brake frame and, a little later, the status update. The
+first few bits of the brake frame did two jobs. They identified the
+data for listeners and settled who could continue transmitting.
 
 .. _ug:sec:can:theory:
 
@@ -33,7 +35,10 @@ With two senders, the bus value is the logical AND of the transmitted
 bits. Each sender reads the bus as it transmits. During **arbitration**
 a sender that writes one but reads zero stops and listens.
 
-Consider two data frames with 11-bit identifiers. Read from the left.
+Give the brake command identifier ``0x080`` and the powertrain update
+``0x100``. These example assignments give braking precedence. The bus
+has no knowledge of the functions behind the numbers. Read the two
+11-bit identifiers from the most significant bit on the left.
 
 .. code-block:: text
 
@@ -67,11 +72,13 @@ cause the transmitter to insert the opposite bit. The receiver removes
 the inserted bit before passing on the data. A run of zeros therefore
 uses more wire time than alternating zeros and ones.
 
-At 500 kbit/s a nominal bit lasts 2 µs. In the
-:doc:`stuffing experiment </showcases/can/bitstuffing/doc/index>`, changing
-eight data bytes from ``0xAA`` to ``0x00`` adds 26 µs. The difference
-includes changes to the checksum bits, so payload length alone cannot
-predict the exact duration.
+Turn this around and use a measured delay to count inserted bits.
+At 500 kbit/s each bit takes 2 µs. In the
+:doc:`stuffing experiment </showcases/can/bitstuffing/doc/index>`,
+replacing eight ``0xAA`` bytes with eight ``0x00`` bytes adds 26 µs,
+or 13 bit times. Counting runs in the payload alone can give a
+different answer. The change also alters the checksum and the runs
+that span field boundaries.
 
 .. figure:: figures/can_bit_timing_and_stuffing.png
    :align: center
@@ -86,6 +93,12 @@ predict the exact duration.
 
 Which frame format should I use?
 --------------------------------
+
+Our later brake command fits in eight bytes. A maintenance tool
+reading 512 bytes makes a different demand. We could divide the
+message into many small frames, or send larger frames and make
+other traffic wait longer for each one. The choice also depends on
+which formats the attached controllers understand.
 
 **Classical CAN** carries up to eight bytes. The base and extended
 formats use 11-bit and 29-bit identifiers respectively. A remote frame
@@ -233,19 +246,21 @@ listener. For a ready-made three-node network, see :doc:`/README`.
 Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing
 ---------------------------------------------------------------
 
-A brake command can have the highest priority on the bus and still wait
-behind a diagnostic frame. First the interface chooses a frame from its
-own queue. Then the bus chooses among interfaces. Once a frame starts
-transmitting, a newly arrived command has to wait for it to finish. This
-is **non-preemptive blocking**.
+Return to the two controllers. This time the brake command becomes
+ready one bit after the powertrain frame has won access. The brake
+controller cannot join an arbitration that has already ended. It
+waits for the frame to finish, an example of **non-preemptive
+blocking**. Even the best possible identifier cannot shorten that wait.
 
-For a particular message, separate the remaining time on an occupied
-bus, time spent waiting for other contenders and the message's own
-wire time. Include the required intermission between frames. In the
-:doc:`coexistence study </showcases/can/coexistence/doc/index>`, the
-largest observed delay with CAN XL background traffic exceeds the
-control message's 1 ms period. Change the start phase to see how much
-of the previous frame is still on the wire.
+To explain a late command, start at its release. How much of the
+current frame remains? After the intermission between frames, which
+message does the local queue offer? Which other controllers compete
+with it? Only after those waits do we count the command's own time
+on the wire. In the :doc:`coexistence study
+</showcases/can/coexistence/doc/index>`, a large CAN XL frame can
+push the observed delay past the control message's entire 1 ms
+period. Move the release relative to the background traffic to see
+this effect.
 
 For periodic sensor reports, you may prefer the latest value to a
 backlog. The following queue replaces an unsent packet with a new one
@@ -271,8 +286,11 @@ delay in the bus timing checks, set :par:`enablePropagationDelay` on
 Hardware Acceptance Filtering, RTR, and One-Shot Mode
 -----------------------------------------------------
 
-Set :par:`acceptanceFilter` on :ned:`CanMac` to select frames for
-delivery. An empty value accepts everything. Separate rules with a
+Suppose the dashboard needs wheel speed but has no use for a
+diagnostic reply. The dashboard controller can still check that
+reply on the wire and acknowledge it. Its **acceptance filter**
+decides whether to deliver a copy to the application. Configure
+:par:`acceptanceFilter` on :ned:`CanMac`. An empty value accepts everything. Separate rules with a
 comma or semicolon. In ``id/mask``, each one in the mask selects a bit
 that must match. Omitting the mask requires an exact match.
 
@@ -286,7 +304,9 @@ channel ``0x02`` and acceptance field ``0x00001000``.
    *.powertrainEcu.can[0].mac.acceptanceFilter = "0x110/0x7FF, 0x200/0x7F0"
    *.anotherReceiver.can[0].mac.acceptanceFilter = "0x100/0x7FF@0x02/0xFF:0x00001000/0xFFFFFFFF"
 
-For on-demand polling with Classical CAN, set :par:`rtr` on the
+A receiver can also ask for a value. In Classical CAN a remote
+transmission request (RTR) names the identifier of the data frame
+the requester wants. Set :par:`rtr` on the
 requesting :ned:`CanApp` and :par:`autoReplyRtr` on the responder.
 Both use the same identifier.
 
@@ -326,11 +346,12 @@ need not progress to bus-off.
    A fault changes the sender's and receiver's counters differently.
    Follow the transmit error counter to see when the sender stops.
 
-In RODAS, you can inject bit, stuff, CRC, form, and ACK faults directly through
-:ned:`CanPhy` using :par:`frameErrorRate`, :par:`faultModel` (``"ber"`` or
-Gilbert-Elliott ``"burst"``), or deterministic schedules
-(:par:`errorFrameSchedule`, :par:`rxErrorFrameSchedule`,
-:par:`overloadFrameSchedule`).
+For a repeatable demonstration, choose the exact frames that fail
+using :par:`errorFrameSchedule` or :par:`rxErrorFrameSchedule` on
+:ned:`CanPhy`. Use :par:`overloadFrameSchedule` to insert overload
+frames. For random faults, investigate :par:`frameErrorRate` and
+:par:`faultModel` (``"ber"`` or Gilbert-Elliott ``"burst"``).
+The model supports bit, stuffing, CRC, form and acknowledgement faults.
 
 .. figure:: /showcases/can/errorconfinement/doc/media/tec_error_state.png
    :align: center
@@ -391,11 +412,22 @@ The body ECU records frames without reassembling them.
    opp_scavetool query -l -T s -f 'name =~ "packetReceived:count"' \
        results/IsoTpDiagnostics-*.sca
 
-The powertrain application receives **one message**. The body application
-receives **eleven frames**. The First Frame carries 62 of the 512 bytes.
-The remaining 450 bytes need eight Consecutive Frames. With
-``blockSize = 4`` the receiver sends two Flow Control replies. The
-``stMin = 2`` setting requests a 2 ms minimum separation.
+.. admonition:: Exercise · One message, how many frames?
+
+   The tester sends 512 bytes over CAN FD with 64-byte data fields.
+   The First Frame uses two bytes for the transport header. Each
+   Consecutive Frame needs one. With ``blockSize = 4``, how many frames
+   should the listening body ECU count in both directions?
+
+   **Count data first.** After 62 bytes there are 450 left. Seven
+   frames of 63 bytes carry only 441, so we need eight Consecutive
+   Frames. The receiver grants permission twice, once for each block
+   of four. The body application sees **1 + 8 + 2 = 11 frames**.
+   The powertrain application gets **one reassembled message**.
+
+The receiver also requests a minimum separation of 2 ms with
+``stMin = 2``. A capture can therefore contain quiet time even when
+the tester has more data ready.
 
 To change the experiment, adjust the receiver's ``blockSize`` or
 ``stMin``. A block size of zero lets the sender finish after the first
@@ -448,6 +480,14 @@ error counters to explain an unexpected gap.
 Follow a complete transfer
 --------------------------
 
-Use the :doc:`diagnostic showcase </showcases/can/isotp/doc/index>` to
-compare one message with the frames needed to deliver it. For a bus
-that reserves transmission opportunities in advance, see :doc:`ch-flexray`.
+If a sender reports success but the host sees no packet, inspect the
+:doc:`controller's acceptance filter </developers-guide/ch-can>`. In
+:doc:`the two-frame test </developers-guide/ch-test-management>` you can
+work out which receiver acknowledged a frame it chose to discard.
+
+The :doc:`diagnostic showcase </showcases/can/isotp/doc/index>`
+lets you match a message to its frames in a capture. To measure
+the delay of a single frame, we need one more piece of information.
+A frame waiting in a queue is invisible on the bus. In
+:doc:`ch-reading-results` we will recover that wait from two vectors
+before turning to the reserved slots of :doc:`ch-flexray`.

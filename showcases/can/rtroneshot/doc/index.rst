@@ -1,10 +1,15 @@
 Polling a CAN sensor and retrying after contention
 ==================================================
 
-A sensor loses 50 bids for the bus. Switch on one-shot mode and it still
-sends all 100 readings. Losing a bid leaves a frame pending.
-``CanMac.oneShotMode`` disables retries after a transmission error, and
-neither of the two competing-sender runs injects one.
+A vehicle controller can request a sensor reading when it needs one, or
+the sensor can publish readings periodically. Both approaches produce bus
+traffic. Compare the request and response frames with a periodic stream,
+then introduce a competing sender to see how arbitration interacts with
+the controller's one-shot setting.
+
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
 
 First compare two ways to get the reading. The master can send a Remote
 Transmission Request (RTR) with a frame identifier and the requested
@@ -12,7 +17,9 @@ length. The sensor's ``CanApp`` replies under the same identifier. Or
 the sensor can send periodically. Then use the last two runs to see what
 happens when a second sender competes for the bus.
 
-See the `rodas/showcases/can/rtroneshot <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__ directory for the complete setup.
+See the `rodas/showcases/can/rtroneshot
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -68,11 +75,12 @@ Results
      - 100
      - 50
 
-The monitor counts 18 frames for nine readings and 99 for periodic
-streaming. Polling requests fewer samples and needs two frames per
-reading. The periodic sender releases its 100th sample at the run
-boundary, too late for the monitor to receive it. Inspect the alternating
-request and reply flags in ``results/rtr_polling.pcap``.
+The monitor counts 18 frames for nine polled readings and 99 frames for
+periodic streaming. Each polled reading needs a request and a reply, and the
+two configurations request different numbers of readings. The periodic
+sender releases sample 100 at the run boundary, too late for the monitor to
+receive it. Inspect the alternating request and reply flags in
+``results/rtr_polling.pcap``.
 
 .. code-block:: text
 
@@ -87,9 +95,20 @@ request and reply flags in ``results/rtr_polling.pcap``.
    The left panel counts completed frames. An RTR frame carries no data,
    so the count alone cannot tell you what fraction of time the bus was busy.
 
-Now compare the last two rows. Both have 50 lost bids and 100 sensor
-MAC sends. No transmission fault occurs, so the retry limit never comes
-into play. See :doc:`../../errorconfinement/doc/index` for a fault burst.
+Now compare the final two rows. Both have 50 lost bids and 100 sensor MAC
+sends. A lost bid leaves the frame pending and does not trigger the
+transmission-error retry behavior controlled by ``CanMac.oneShotMode``.
+Neither run injects a transmission fault. See
+:doc:`../../errorconfinement/doc/index` for a fault burst.
+
+.. admonition:: Exercise · Account for the monitor count
+
+   The one-shot run reports 149 monitor receptions and 100 sensor MAC
+   sends. Can those two numbers be interpreted as 149 sensor readings?
+
+   **Separate the senders.** The monitor also receives the higher-priority
+   controller's traffic. Its total combines streams and is measured at
+   reception, while the sensor count is measured at the MAC send point.
 
 Run the experiment
 ------------------
@@ -106,3 +125,8 @@ Run the experiment
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanRtrOneShotShowcase.ned <../CanRtrOneShotShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+The next group of labs follows a different in-vehicle network. In
+:doc:`/showcases/flexray/index`, controllers coordinate recurring transmission
+slots and must first establish a shared schedule. Compare that schedule with
+the CAN arbitration contests explored here.

@@ -213,3 +213,42 @@ For a new application, use the host interface above. If you change the
 controller itself, trace commands through :fun:`handleHostCommand()` and
 data through :fun:`assembleFrame()`, :fun:`receiveFrame()` and
 :fun:`deliverFrame()`.
+
+
+Exercise the assembly boundary
+------------------------------
+
+The :doc:`workload lab </showcases/flexray/workloads/doc/index>` places a
+release on either side of slot 3 assembly. The `controller declaration
+<../ned/rodas.linklayer.flexray.FlexRayController.html>`__ identifies the
+module. Follow ``assembleFrame()`` and ``FRAME_SENT`` in the `controller
+handler <../cpp/FlexRayController_8cc.html>`__. The `design record
+<https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-model-architecture.md>`__ and `module anatomy
+<https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-anatomy.md>`__ explain buffer ownership and versions.
+
+.. code-block:: text
+
+   before slot        host -> controller   write sample 41 to buffer
+   slot boundary      controller           assemble frame with sample 41
+   before action      host -> controller   update buffer to sample 42
+   action point       controller -> PHY   transmit assembled sample 41
+   FRAME_SENT         controller           retire only the version sent
+
+The last step matters for a single-shot buffer. A newer write must remain
+available for a later eligible slot. The recorder in the workload lab records
+application, buffer and wire events. Match their slot and channel as well as
+their time.
+
+**Exercise.** Change the stream phase from 204 µs in ``PhaseBefore`` to
+207 µs as in ``PhaseAfter``. The schedule and 5 ms period remain fixed.
+Which frame can first contain the new release?
+
+**Answer.** The phases are relative to the host start at 3 µs. In an established
+cycle, the 204 µs phase produces a release at 30.207 ms, just before
+assembly at 30.208 ms. The 207 µs phase produces a release at 30.210 ms
+and misses that assembly. The next eligible slot can carry the new value.
+In the release build, the recorder selected version 7 in the first case
+and version 6 in the second at 30.208 ms.
+Startup and eligibility still matter, so compare established cycles rather
+than assuming the first release is sent. A wire record containing a post-boundary
+write in the already assembled frame would contradict the boundary rule.

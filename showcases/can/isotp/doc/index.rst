@@ -1,21 +1,30 @@
 Sending a 256-byte diagnostic message over CAN
 ==============================================
 
-The engine application receives one 256-byte diagnostic message in each
-run. Open the two captures and you’ll find 46 frames in one and just six
-in the other.
+A diagnostic tester needs to send a 256-byte record to an engine
+controller. The record is too large for one CAN frame, so the endpoints
+use a transport protocol to exchange pieces and reassemble the message.
+Compare a Classical CAN run with a CAN FD run, then check both the frame
+captures and the engine application's delivery count.
 
-A Classical CAN frame holds at most eight bytes. The ISO transport
-protocol (ISO-TP, ISO 15765-2) splits the message at the tester and
-reassembles it at the engine. Some of the frames on the wire carry
-permission to send more data.
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
+
+A Classical CAN frame holds at most eight data bytes. The ISO transport
+protocol (ISO-TP, ISO 15765-2) divides the record at the tester and
+reassembles it at the engine controller. The receiver also sends control
+frames to tell the tester when it may continue, so frame count includes both
+data and permission.
 
 Start with the CAN FD run. The First Frame announces the message length.
 The receiver answers with a Flow Control frame authorizing up to four
 Consecutive Frames per block (``BS = 4``) and requesting a minimum separation
 of 2 ms (``STmin``). Count how many blocks each frame format needs.
 
-See the `rodas/showcases/can/isotp <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/isotp>`__ directory for the complete setup.
+See the `rodas/showcases/can/isotp
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/isotp>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -49,13 +58,12 @@ the transport protocol's control bytes.
 Results
 -------
 
-Check ``engineEcu.app[0]`` first. Both runs deliver one 256-byte message.
-In the Classical run the first frame carries six data bytes, leaving 250.
-At seven data bytes per subsequent frame, the sender needs 36 more
-frames. The receiver grants permission for four at a time, so it
-replies nine times. With CAN FD and bit rate switching (BRS), the
-first frame carries 62 bytes. The remaining 194 bytes fit in a single
-block of four frames.
+First check ``engineEcu.app[0]``. Each run delivers one complete 256-byte
+message. In Classical CAN, the First Frame carries six data bytes and
+leaves 250. Subsequent frames carry at most seven each, requiring 36.
+The receiver grants four at a time, so it sends nine Flow Control frames.
+With CAN FD and bit rate switching (BRS), the First Frame carries 62 bytes.
+The remaining 194 fit in one block of four Consecutive Frames.
 
 .. list-table:: 256-byte ISO-TP transfer comparison (BS = 4, STmin = 2 ms)
    :header-rows: 1
@@ -121,6 +129,15 @@ example, CF #2 ends 2.331 ms after CF #1. The gap includes the required
 wait and the next frame's transmission. The shorter final frame takes
 less time to finish.
 
+.. admonition:: Exercise · Count the last Classical frame
+
+   After the First Frame carries six bytes, 250 remain. How much data is
+   left for the 36th Consecutive Frame if the previous 35 carry seven each?
+
+   **Subtract the full frames.** The first 35 carry 245 bytes, leaving five
+   bytes for the final frame. The transport header and frame padding are
+   separate from those five message bytes.
+
 Run the experiment
 ------------------
 
@@ -138,3 +155,6 @@ and regenerate the comparison figure.
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanIsoTpShowcase.ned <../CanIsoTpShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+Continue to :doc:`../../coexistence/doc/index` to put a diagnostic transfer
+on the same bus as a high-priority control command.

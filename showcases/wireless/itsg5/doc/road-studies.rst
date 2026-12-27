@@ -1,10 +1,17 @@
 Junctions, moving obstacles and connected braking
 =================================================
 
-A car spends 2.7 fewer seconds waiting at a red light and still takes
-31.6 s to finish the trip. It spent the time approaching the junction
-more slowly. To tell who benefits from a message, follow the whole trip
-and check what happened to the cars on the other road.
+A car spends 2.7 fewer seconds waiting at a red light, yet its trip
+still takes 31.6 s. Earlier speed advice shifted some of the time into
+a slower approach. Follow the entire trip to interpret that result, then
+check the effect of signal priority on cars using the crossing road.
+
+The preceding lessons followed packets on a small road. These studies add
+SUMO, a road-traffic simulator that updates vehicle positions and speeds.
+An equipped vehicle has a simulated communication station. Other road
+users can still affect traffic or obstruct a radio path. The following
+car’s warning, its response and the resulting motion must be observed at
+separate points in this loop.
 
 Use the extended build from :doc:`/README`. Start each command block at
 the repository root. Unless stated otherwise, these examples use OMNeT++
@@ -20,13 +27,13 @@ Which moving car accepts the warning?
        rodas --release -u Cmdenv -c "$c" -r 0
    done
 
-``SumoNodeManager`` creates a station for each equipped car. ``SumoMobility``
-updates its position every 100 ms. The roadside station issues a warning
-for a circle of radius 35 m. Look at ``denmReceived:count``. In ``Profile1``,
-``vehicle[0]`` accepts one warning, while ``vehicle[1]`` accepts none even
-though it receives six position reports. Radio reach and geographic
-eligibility answer different questions. Watch ``vehicle[2]`` leave the
-simulation as its trip ends.
+``SumoNodeManager`` creates a station for each equipped car, and
+``SumoMobility`` updates its position every 100 ms. The roadside station
+issues a warning for a 35 m radius circle. Inspect ``denmReceived:count``
+in ``Profile1``. ``vehicle[0]`` accepts one warning, but ``vehicle[1]``
+accepts none even though it receives six position reports. A station can
+be within radio reach of a sender without being eligible for a particular
+geographic warning. Watch ``vehicle[2]`` leave when its trip ends.
 
 Which signal applies to my lane?
 --------------------------------
@@ -36,6 +43,11 @@ Which signal applies to my lane?
    cd showcases/wireless/itsg5/sumo
    rodas --release -u Cmdenv -f intersection.ini -c Intersection -r 0
 
+A junction signal controls a particular movement, meaning an entrance
+lane and its intended exit. Two cars at the same junction can therefore
+need different indications at the same instant. Predict their phases from
+the table after matching each lane pair to a signal group.
+
 ``SumoIntersectionStateProvider`` reads the signal program and junction map.
 ``MapemService`` sends the lane map (MAPEM) once per second. ``SpatemService``
 sends the signal phase and timing (SPATEM) after each traffic step.
@@ -43,9 +55,10 @@ sends the signal phase and timing (SPATEM) after each traffic step.
 signal group in the map. A west-to-east vehicle needs group 2. A
 south-to-east vehicle needs group 1.
 
-Read ``movementPhase`` at about 0.3002 s in ``Intersection``. The two
-observers report different phases because their cars will cross the same
-junction from different directions.
+Read ``movementPhase`` at about 0.3002 s in ``Intersection``. First
+identify each car’s entrance and exit in the table. The mapped signal
+groups differ, so the two observers report different phases at the same
+junction.
 
 .. list-table::
    :header-rows: 1
@@ -81,12 +94,12 @@ Who benefits from changing speed or signal timing?
        rodas --release -u Cmdenv -f intersection.ini -c "$c" -r 0
    done
 
-In the first three runs, compare ordinary driving with advice based on
-direct SUMO timing and advice based on radio messages. On red the
-observer divides the distance to the stop line by the time until the
-earliest possible phase change. For example, 30 m and 8 s give a speed
-cap of 3.75 m/s. A change can leave the light red for this car while
-cross traffic clears the junction.
+The first three runs compare ordinary driving, advice from direct SUMO
+timing and advice from radio messages. On red, the observer divides
+distance to the stop line by time until the earliest possible phase
+change. For 30 m and 8 s, that gives a 3.75 m/s speed cap. The phase
+change is only an earliest bound. The light can remain red for this car
+while crossing traffic clears the junction.
 
 In the last three runs, ``CorridorPriorityApp`` listens for position reports
 from emergency station 501. When its position, heading and age qualify,
@@ -97,9 +110,10 @@ triggered both requests. ``SumoScenarioManager`` sent them to SUMO at
 at 3.2 s. The controller listening for absent station 999 recorded zero
 requests. The fixed program has no priority controller or request counter.
 
-The six commands above stop at 15 s, while cars are still travelling.
-Run the trip comparison from the repository root to extend each run to
-60 s, add two runs with reception blocked and collect all 20 trips.
+The six commands above stop at 15 s, before the cars finish. A complete
+trip comparison needs a longer observation. From the repository root,
+run the following to extend each run to 60 s, add two blocked-reception
+controls and collect all 20 trips.
 
 .. code-block:: sh
 
@@ -131,16 +145,27 @@ What shadow does a truck cast?
    rodas --release -u Cmdenv -c General -r 0..3
    python3 plot.py results
 
-``SumoPhysicalEnvironment`` places a car or truck on the same trajectory.
-``SumoCoverageProbe`` computes power from a fixed 5.9 GHz source at 3,731
-grid points. Each point has its own clear reference at 0.05 s.
+``SumoPhysicalEnvironment`` places a car or a truck on the same
+trajectory. ``SumoCoverageProbe`` computes power from a fixed 5.9 GHz
+source at 3,731 grid points. Compare each point with its own clear
+reference at 0.05 s to identify where the moving body causes attenuation.
 
 .. figure:: ../coverage/coverage.png
    :alt: Attenuation maps at three times for car and truck bodies in sparse and dense traffic.
 
    Read down the first column at 0.85 s. In sparse traffic, 354 positions
    lose power with the car and 1,298 with the truck. Read across to see
-   the shadow move. The counts measure attenuation, not failed packets.
+   the shadow move. Each count refers to points on the grid.
+
+.. admonition:: Exercise · Compare the shadows
+
+   A shadow here is reduced received power relative to the reference
+   position. At 0.85 s, how many more grid points does the truck affect
+   than the car?
+
+   The difference is 1,298 − 354 = **944 points** in this configuration.
+   Those are attenuation counts. Packet delivery needs a separate
+   receiver and interference analysis.
 
 The truck is an illustrative solid metal body. This probe omits
 interference, diffraction and multipath. See the
@@ -149,6 +174,11 @@ for the geometry and threshold counts.
 
 Where did the braking delay occur?
 -----------------------------------
+
+The warning path also includes networks inside the car. A gateway moves
+a command between networks, while an actuator is the receiving component
+that requests the braking action. Follow each timestamp to find the point
+at which the traffic model can first show a change.
 
 Use the `interactive replay instructions <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/wireless/itsg5/replay>`__
 to follow one warning through the vehicle. In the recorded ``Domain`` run
@@ -162,3 +192,9 @@ request at 900 ms. The first lower speed appears at 1,000 ms.
    Select the warning and move the cursor from the actuator to the speed
    plot. The parallel Ethernet monitor confirms a separate copy. Only
    the actuator path controls this vehicle.
+
+To recreate the timeline, follow the
+`warning replay instructions <https://github.com/mgonzalezlopezudc/rodas/blob/main/showcases/wireless/itsg5/replay/README.md>`_.
+
+Continue to :doc:`A Coruña <../acoruna/doc/index>` to examine how a
+street layout changes which position reports two roadside receivers hear.

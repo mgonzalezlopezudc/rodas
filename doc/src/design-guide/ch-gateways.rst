@@ -1,0 +1,57 @@
+14. Building gateways
+=====================
+
+A gateway changes where a command can travel. It can forward one accepted
+CAN frame to Ethernet, update a FlexRay buffer, or do both. The FlexRay
+buffer retains its latest value until a scheduled transmission. Thus the
+number of slot receptions does not identify the number of distinct updates.
+
+.. code-block:: text
+
+   CAN frame -> route lookup -> optional FIFO and service -> Ethernet packet
+                                                 \-------> FlexRay latest-value buffer -> slot
+
+The `routing table <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.ini>`_
+routes ID ``0x100`` to slot 3 and ``0x101`` to Ethernet. In Routes,
+Ethernet receives the two ``0x101`` payloads at 2.24076 and 52.24076 ms.
+The two valid ``0x100`` updates go to FlexRay. An unmapped ID and a
+six-byte frame are rejected. The output selection explains the two Ethernet
+packets without assuming that two valid updates were lost.
+
+.. figure:: /experiments/gateway/timing.png
+   :width: 100%
+   :alt: Gateway timing on CAN, Ethernet and FlexRay
+
+   The example traces the same input across outputs with different timing.
+   Ethernet delivery and FlexRay opportunities do not have the same cadence.
+
+Queue a burst
+-------------
+
+With stock INET and a release build, source ``setenv`` at the root and run
+from ``examples/automotive/gateway``. The run uses no live traffic or display.
+
+.. code-block:: sh
+
+   rodas --release -u Cmdenv -f routing.ini -c Routes -r 0 --result-dir=/tmp/routes
+   rodas --release -u Cmdenv -f routing.ini -c GatewayQueue -r 0 --result-dir=/tmp/queue
+
+GatewayQueue changes the experiment to four inputs, 3 ms service and a
+capacity of two including the running frame. Predict which leave. The first
+starts at 50.218 ms, the second waits, the third arrives at 52.218 ms to
+a full queue, and the fourth arrives when service completes at 53.218 ms.
+Frames 1, 2 and 4 finish at 53.218, 56.218 and 59.218 ms. Check gateway
+forwarded and overflow counts, residence vectors and Ethernet bytes. The
+`worked routing example <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.md>`_
+provides the exact settings and a serial-number check.
+
+For a second prediction, suppose updates A and B write the same FlexRay
+buffer before its next slot. B survives at that opportunity if there is no
+later write. Ethernet can still send both when both select Ethernet. Actual
+slot timing and startup matter. The `cycle study
+<https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/cycles.md>`_
+compares 2.5, 5 and 10 ms cycles and shows that a peer joining late can miss
+early values. Use a sequence number and payload capture to establish identity.
+The :doc:`FlexRay workload lab </showcases/flexray/workloads/doc/index>`
+explores buffer updates. Next, place processing before the gateway in
+:doc:`ch-scheduling`.

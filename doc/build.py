@@ -25,7 +25,18 @@ def stage(src):
     shutil.copy(DOC / "index.rst", src)
     for variant in ("day", "night"):
         shutil.copy(DOC / "src" / f"rodas-coast-{variant}.webp", src)
-    for guide in ("users-guide", "developers-guide"):
+    # Keep the plots and downloadable tables beside their owning experiments.
+    # Limit staging to source assets so local simulation results stay private.
+    examples = ROOT / "examples/automotive"
+    for name in ("ecu", "gateway", "platform"):
+        destination = src / "experiments" / name
+        destination.mkdir(parents=True)
+        for asset in (examples / name).iterdir():
+            if asset.suffix in {".png", ".csv"} and asset.is_file():
+                shutil.copy(asset, destination)
+
+    for guide in ("users-guide", "design-guide", "research-guide", "developers-guide",
+                  "verification-guide", "reference"):
         shutil.copytree(DOC / "src" / guide, src / guide)
         # Browsers cannot load external icons inside an SVG shown as an image.
         # Resolve them against the original directory before Sphinx moves the SVG.

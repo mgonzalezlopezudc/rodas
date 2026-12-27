@@ -169,3 +169,37 @@ Add a new observation or command
 4. Populate the new field in
    :fun:`SumoScenarioManager::readOptionalObservations()` or dispatch the new
    command in :fun:`SumoScenarioManager::submitTrafficRequests()`.
+
+
+Exercise the strict step boundary
+----------------------------------
+
+The :doc:`SUMO lab </users-guide/ch-sumo>` uses a traffic step to update
+network mobility. See the `manager declaration
+<../ned/rodas.mobility.sumo.SumoScenarioManager.html>`__, its `step handler
+<../cpp/SumoScenarioManager_8cc.html>`__, the `architecture record
+<https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/sumo-model-architecture.md>`__ and `module anatomy
+<https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/sumo-anatomy.md>`__.
+
+.. code-block:: text
+
+   200 ms  manager   advance, validate and publish snapshot
+   200 ms  listener  stepCompleted -> request speed (requestedAt = 200 ms)
+   200 ms  manager   submit older requests only, retain this request
+   300 ms  manager   publish snapshot, then submit retained request
+   400 ms  manager   earliest subsequent snapshot reflecting that request
+
+The times assume 100 ms steps. An eligible submission does not guarantee that
+the vehicle reaches its target in the next sample. Traffic constraints and
+the requested speed change determine the subsequent movement.
+
+**Exercise.** Change the SUMO configuration's ``step-length`` from 0.1 s to
+0.2 s, and issue a request in the 200 ms notification. What is the earliest
+snapshot that can reflect it? Keep the route, seed and command fixed.
+
+**Answer.** The request is retained at 200 ms, submitted after the 400 ms
+snapshot, and can first affect the 600 ms snapshot. The strict comparison
+``requestedAt < snapshot.time`` remains the same. A change in the 200 ms or
+400 ms snapshot attributed to this request would require investigation. Compare
+the submitted-command trace and other traffic influences before deciding the
+manager applied it early.

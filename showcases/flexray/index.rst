@@ -1,15 +1,21 @@
 FlexRay timing and fault recovery
 =================================
 
-Three electronic control units (ECUs) share a timetable. All three are
-awake. None can send scheduled data yet. Each runs on its own
-oscillator, so they first need to agree on when a cycle starts.
+A following car receives a braking warning and its controller needs a recent
+command. Inside a vehicle, electronic control units (ECUs) exchange such
+values with other controllers. FlexRay provides a repeating communication
+cycle with assigned opportunities to send them. A **cluster** is the group
+of ECUs sharing that schedule.
 
-Follow the **cluster**, the group of ECUs, through wakeup, startup and
-clock synchronization. Once the clocks agree, each sender can use its
-assigned **slot**, a recurring opportunity to transmit. The last three
-studies show how delivery changes when a sender fills an earlier slot, a
-link fails or a sample arrives too late.
+Before a scheduled value can travel, the hardware must wake, the controllers
+must establish a cycle, and their local clocks must stay aligned. A
+**slot** is an opportunity in that cycle. Its timing, the state of each
+channel and the age of the value all affect what a receiver can use.
+
+In these labs three ECUs exchange numbered samples. Keep track of
+the sample number at both ends. If a number disappears, look for the
+last place you saw it. Was the receiver awake? Had it joined the cycle?
+Did the sender replace the value before its slot arrived?
 
 .. toctree::
    :maxdepth: 1
@@ -63,3 +69,6 @@ The figures are written to ``showcases/flexray/results/``. Replace ``all``
 with ``wakeup``, ``startup``, ``synchronization``, ``synchronization-steps``, ``scheduling``,
 ``dependability`` or ``workloads`` to plot
 one study. :download:`Analysis script <analyze.py>`.
+
+Start with :doc:`wakeup/doc/index`. A controller can wake its peers
+well before it finishes sending the wakeup pattern.

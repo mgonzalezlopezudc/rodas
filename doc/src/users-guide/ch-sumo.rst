@@ -9,15 +9,22 @@ Traffic Co-Simulation with Eclipse SUMO
    :align: center
    :width: 100%
 
-A warning reaches a car at 135 ms. The car asks to slow down. At 200 ms
-you check the speed and find it unchanged. The request can be on time
-and still have no visible effect until 300 ms.
+At 899.486 ms our actuator asked the rear car to slow down. At
+900 ms the recorded speed was still 15 m/s. At 1,000 ms it had
+fallen to 14.955 m/s. To understand why, imagine pausing OMNeT++
+just before the 900 ms event. Who owns the car's speed?
 
-Two clocks matter here. OMNeT++ schedules each network event at its own
-timestamp. Eclipse SUMO (Simulation of Urban MObility) advances
-vehicles, pedestrians and traffic lights in steps. In **co-simulation**
-the two exchange information as they run. RODAS gives the radios their
-positions from SUMO and sends the applications' requests back to SUMO.
+**Eclipse SUMO** (Simulation of Urban MObility) advances individual
+vehicles, pedestrians and traffic signals in time steps. It decides
+how far each car travels, taking account of the road and other
+vehicles. OMNeT++ schedules network events at their own timestamps.
+A packet can arrive between two traffic steps.
+
+Running the two models together and exchanging information during the
+run is called **co-simulation**. RODAS reads positions from SUMO to
+place the radios. A message received by one of those radios can in
+turn lead to a speed request. To see the order of the exchange, let
+us move the request to an earlier point on the clock.
 
 .. _ug:sec:sumo:theory:
 
@@ -35,11 +42,21 @@ Follow the warning across the next two updates.
 3. At 300 ms the new snapshot can show the effect. SUMO's car-following
    rules may also influence the speed.
 
-At a shared timestamp the manager runs at priority −1, before ordinary
-network events at priority 0. A request at exactly 200 ms misses that
-submission. It is eligible at 300 ms and can first affect the 400 ms
-sample. See the :doc:`signal advisory </showcases/mobility/sumo/doc/index>`
-for a runnable comparison.
+.. admonition:: Exercise · Arriving exactly on the step
+
+   Move the request to 200 ms. The traffic manager has scheduling
+   priority −1 and the application event has priority 0. What is the
+   first speed sample the request could change?
+
+   **Run the manager first.** At 200 ms it completes the update
+   before the application queues the request. The manager submits
+   that request at 300 ms. The first possible effect is at 400 ms.
+   By the same reasoning, a normal application event at exactly
+   900 ms in our braking example misses the 900 ms submission.
+
+Try the :doc:`signal advisory </showcases/mobility/sumo/doc/index>`
+to separate submission from observation. These times depend on the
+chosen step and event priorities.
 
 .. figure:: figures/sumo_step_quantization.png
    :align: center
@@ -52,6 +69,10 @@ for a runnable comparison.
 
 Where is the antenna?
 ~~~~~~~~~~~~~~~~~~~~~
+
+Now follow the opposite direction of the exchange. SUMO gives the
+network a position for each car. If you place a radio directly at
+that position, where will it be?
 
 SUMO locates a vehicle at the center of the front bumper on the
 ground plane. Its Cartesian coordinates already include the road
@@ -101,6 +122,11 @@ How RODAS connects the two simulations
 
 Choose how to run SUMO
 ~~~~~~~~~~~~~~~~~~~~~~
+
+There are three useful starting points. For a question about the
+shape of the junction you only need the map. To watch the traffic
+change, you also need a running traffic simulator. You can run it
+in a separate process or load it as a library.
 
 To inspect a road map, open the ``.net.xml`` file through
 :ned:`SumoRoadNetworkCanvasVisualizer` (2D) or
@@ -174,8 +200,13 @@ The unequipped car still participates in traffic.
 What can an application observe and change?
 -------------------------------------------
 
-Choose the observations your application needs on
-:ned:`SumoScenarioManager`.
+Picture a car turning right while a pedestrian crosses. The signal
+may allow travel straight ahead while the turn is restricted. A
+**movement** specifies a path through the junction from an incoming
+lane to an outgoing one. The application needs to associate the car
+with the correct movement before interpreting a light.
+
+Choose what :ned:`SumoScenarioManager` should report at each step.
 
 - Enable :par:`observePedestrians` to track walking and waiting
   pedestrians and learn when each starts and finishes a trip.
@@ -258,7 +289,16 @@ additional dependencies and distribution terms.
 Compare traffic and network observations
 ----------------------------------------
 
-Try :doc:`/showcases/mobility/sumo/doc/index` for Wi-Fi telemetry and
-:doc:`/showcases/wireless/itsg5/highway/doc/index` for a geographic
-warning. In both, compare the receive time with the first affected
-traffic sample. See :doc:`/developers-guide/ch-sumo` for the event order.
+Compare the :doc:`Wi-Fi telemetry </showcases/mobility/sumo/doc/index>`
+and :doc:`motorway warning </showcases/wireless/itsg5/highway/doc/index>`.
+Mark the reception, request, submission and first affected traffic
+sample in each trace. See :doc:`/developers-guide/ch-sumo` for the
+event order.
+
+To see what changes when the traffic clock ticks faster, compare
+:doc:`six step sizes </research-guide/ch-phase>`. Which statistic would
+hide the difference between frequent small delays and rare large ones?
+
+So far we have assumed the warning reaches the car. When cars enter
+and leave radio range, how can the sender even know whom to warn?
+In :doc:`ch-its-g5` we will send a message to a stretch of road.

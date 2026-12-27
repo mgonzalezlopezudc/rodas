@@ -1,14 +1,21 @@
 How a CAN controller isolates a faulty transmitter
 ==================================================
 
-The faulty controller fails to send 32 times in a row. The observer
-still gets all 15 frames from the healthy controller. To find out how
-the two share the bus during the fault, follow ``faultyEcu`` through two
-runs.
+A controller that repeatedly disrupts a shared bus can interfere with a
+brake command as well as ordinary updates. CAN tracks errors at each
+controller and changes its behavior when the error count crosses a
+threshold. Follow a faulty sender through two runs and check which frames
+a separate observer receives while that sender recovers.
 
-Its physical layer (``CanPhy``) injects errors on selected attempts. Its
-controller (``CanMac``) counts transmit errors (TEC) and each receiver
-counts receive errors (REC).
+For a rerun, use the :doc:`stock INET release build </README>` and the
+:doc:`CAN lab setup </showcases/can/index>`. The counters and captures
+can be collected in Cmdenv without a traffic simulation.
+
+The faulty node's physical layer (``CanPhy``) injects errors on selected
+attempts. Its controller (``CanMac``) maintains a transmit error counter
+(``TEC``), while each receiver maintains a receive error counter (``REC``). Track
+the counters separately because a given error affects the sender and
+receivers differently.
 
 The first 16 injected errors move the sender from **error active** to
 **error passive**. It can still send, but its error flag no longer drives
@@ -17,7 +24,9 @@ participating. Compare the time needed to return from each state.
 The rules modeled here are described in ISO 11898-1:2024, clauses
 6.6.7.5 and 8.1.4.2–8.1.4.4.
 
-See the `rodas/showcases/can/errorconfinement <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/errorconfinement>`__ directory for the complete setup.
+See the `rodas/showcases/can/errorconfinement
+<https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/errorconfinement>`__
+directory for the complete setup.
 
 How the nodes interact
 ----------------------
@@ -28,9 +37,10 @@ on its ``CanPhy`` selects the attempts that fail. A second sender
 (``healthyEcu``) uses ``0x222``. The listener (``observerEcu``) records
 all valid frames.
 
-Follow ``canTec`` and ``canErrorState`` at the faulty sender. Compare
-them with ``canRec`` at the listener to see how the same fault affects
-the two controllers differently.
+The sender's ``canTec`` and ``canErrorState`` reveal its progression
+through the fault. The listener's ``canRec`` measures receive errors at
+a different controller. Inspect both, because one event changes these
+counters by different amounts in the configured fault sequence.
 
 .. figure:: media/topology.png
    :align: center
@@ -55,9 +65,10 @@ Results
 Bus-Off Isolation and 128 × 11-Bit Recovery
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In ``BusOffIsolationAndRecovery`` each injected error adds eight to
-the transmit error counter (``TEC``) at ``faultyEcu`` and one to
-the receive error counter (``REC``) at each receiver.
+In ``BusOffIsolationAndRecovery``, each injected error adds eight to
+``faultyEcu``'s transmit error counter and one to each receiver's receive
+error counter. The sender's counter determines the state changes below.
+The healthy stream provides a separate observation of continued delivery.
 
 - At the 16th error (``TEC = 128``), ``faultyEcu`` transitions from
   **Error Active (0)** to **Error Passive (1)**.
@@ -78,9 +89,10 @@ Watch what happens at **2.7885 ms**. The first successful CAN FD
 transmission takes the sender's counter down to 127. That single
 success is enough to return to the error active state.
 
-Each subsequent success reduces the sender's counter by one. It
-reaches 99 at 29.1365 ms. The observer counts down once per valid
-frame received and reaches zero at 16.1345 ms.
+The next successes reduce the sender's counter one at a time, reaching 99
+at 29.1365 ms. The observer also reduces its counter on valid reception
+and reaches zero at 16.1345 ms. Compare the two curves using their own
+counters and event times, since they began at different values.
 
 .. figure:: media/tec_error_state.png
    :align: center
@@ -90,6 +102,16 @@ frame received and reaches zero at 16.1345 ms.
    In the upper plot, measure the interval between entering and leaving
    bus-off. In the lower plot, find the first success after the 16th
    error and watch the sender cross the error passive threshold.
+
+.. admonition:: Exercise · Idle recovery
+
+   A bus-off controller must count 128 sequences of 11 recessive bits.
+   At 500 kbit/s, how long would those bits take on a continuously idle
+   bus, and how does that compare with this run?
+
+   **Calculate the bit time.** One bit takes 2 µs, so 128 × 11 bits take
+   2.816 ms. The observed recovery interval is 3.040 ms because the bus
+   also carries the healthy node's traffic.
 
 Run the experiment
 ------------------
@@ -106,3 +128,6 @@ Run both configurations and regenerate the error-counter figure.
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanErrorConfinementShowcase.ned <../CanErrorConfinementShowcase.ned>`,
 :download:`plot_results.py <../plot_results.py>`
+
+With error handling in view, continue to :doc:`../../isotp/doc/index` to
+follow a diagnostic record that needs several CAN frames.

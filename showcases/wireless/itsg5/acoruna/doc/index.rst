@@ -1,9 +1,20 @@
 Around the corner in A Coruña
 =============================
 
-A roadside receiver hears a car **157 m away**. Nine seconds later the
-car is only **93 m away** and the receiver misses its report. What
-changed? Would a second receiver around the corner fill the gap?
+A roadside receiver hears a car **157 m away**, then misses its report
+nine seconds later when the car is only **93 m away**. Distance alone
+does not explain that observation in this model. Trace the paths past
+the buildings and test whether a second receiver fills the gap.
+
+The reference trip uses the :doc:`extended INET release build
+</COMPATIBILITY>` with SUMO. You can compare the two reception traces
+without a 3D display.
+
+The earlier small-road studies made it possible to count each hop. Here
+a real street layout introduces buildings and corners. Think of a
+following car or roadside listener trying to maintain a current estimate
+of another vehicle’s position. An old report may have arrived quickly
+and still be too old for the present situation.
 
 Follow one car from Avenida de Rubine across Praza de Pontevedra and
 down Rúa Juana de Vega. It broadcasts its position, speed and heading
@@ -26,9 +37,11 @@ repository root. The map is included and SUMO runs inside OMNeT++.
    cd showcases/wireless/itsg5/acoruna
    rodas --release -u Qtenv -c Buildings -r 0
 
-Use **Run Until** in **Express** mode. Enter each time below as an
-absolute simulation time and continue the same run. You can also
-follow the trip using the figures and recorded counts on this page.
+Use **Run Until** in **Express** mode and enter each time below as an
+absolute simulation time. Continue the same run between pauses. Each
+pause provides a snapshot of a cumulative process, so subtract an earlier
+counter from a later one to find what happened in the interval. The
+figures and recorded counts let you follow the exercise without Qtenv.
 
 * **Issued** counts reports the car submits for transmission. Both
   panels show the same sender. A ring marks each submission.
@@ -70,10 +83,11 @@ predict which ones will increase.
      - 22
      - 0
 
-The car issued **nine more reports** between 10.3 and 11.6 s. Neither
-receiver accepted any of them. Compare the fourth dot from the left
-on the map with the dot at the start of the dashed line. What lies
-between the car and stop 186 in each case?
+Subtract the counters at the two pauses. The car issued **nine more
+reports**, while neither receiver accepted another. To investigate the
+gap, compare the fourth dot from the left on the map with the dot at
+the start of the dashed line. Trace the line to stop 186 in each case
+and identify the building footprint in its way.
 
 .. _acoruna-delivery:
 
@@ -85,18 +99,19 @@ between the car and stop 186 in each case?
    ticks mean reception, gray ticks mean a miss. Between ticks the car
    sent no CAM.
 
-At 2.584 s, the fourth transmission has a clear path to stop 186
-across 157 m. At 11.584 s, the path is just 93 m long but cuts through
-the yellow footprint of `Praza de Pontevedra 24
+The fourth transmission at 2.584 s has a clear 157 m path to stop 186.
+At 11.584 s the path is shorter, at 93 m, but crosses the yellow
+footprint of `Praza de Pontevedra 24
 <https://www.openstreetmap.org/way/761852918>`__. In **Buildings**,
-INET's ``IdealObstacleLoss`` blocks the signal completely when a
-building intersects the straight line between antennas.
+INET’s ``IdealObstacleLoss`` treats any building intersection with the
+straight line between antennas as a complete blockage. The shorter path
+therefore does not restore this reception.
 
-If number 24 causes this gap, removing it should restore the reports
-on the bend and leave the first three misses on Avenida de Rubine
-unchanged. The :ref:`comparison run <acoruna-comparison>` does exactly
-that. Stop 186 gains **15 CAMs** between 10.38 and 13.09 s. Stop 526
-gains none because other buildings still block its path.
+Test that explanation by removing just number 24. If it causes the bend
+gap, stop 186 should gain reports there while the first three misses on
+Avenida de Rubine remain. The :ref:`comparison run <acoruna-comparison>`
+shows that pattern. Stop 186 gains **15 CAMs** between 10.38 and 13.09 s.
+Stop 526 gains none, since other buildings still obstruct its paths.
 
 How old is the last update?
 ---------------------------
@@ -111,14 +126,22 @@ How long has it been since the receiver heard the car? Continue to
    The circles mark the two reports that reached stop 186, labeled
    with their reception times. Each bar marks a missed transmission.
 
-The report received at 10.285 s took just 0.208 ms to arrive. At the
-11.6 s pause, **1.3 s** had passed since then. Only a new reception
-can change the delay display.
+Transmission delay measures how long a delivered report took to arrive.
+Update age measures how long ago the latest report was received.
 
-Leave a marker at the car's last reported position. It would sit there
-for **three seconds**, until 13.285 s. By then the car was **25 m**
-away. To measure how long a tracker has to rely on an old position,
-subtract successive reception times.
+.. admonition:: Exercise · Delay and age
+
+   The latest report arrived at 10.285 s after a 0.208 ms transmission
+   delay. How old is it at 11.6 s, and does a missed report change the
+   displayed delay?
+
+   Its age is about **1.3 s**. The displayed delay remains 0.208 ms
+   because no new delivery has replaced it. The next reception is at
+   13.285 s, **three seconds** after the previous one. By then the car
+   has moved **25 m** from that last reported position.
+
+Subtract successive reception times to measure how long a tracker must
+work without a new observation.
 
 Do two arrows mean both stops heard the same report?
 ----------------------------------------------------
@@ -157,11 +180,12 @@ goes out between these pauses. Which stop heard it?
      - 104
      - 29
 
-**Only stop 526** gained a report. Both arrows are still visible at
-32.3 s because each lasts 0.6 s. The arrow to 186 belongs to the CAM
-sent at 31.984 s, which both sites heard. The arrow to 526 belongs
-to the one sent at 32.184 s. At **35 s**, the buildings along Juana de
-Vega hide the car from the square and the count at 186 is still 104.
+The answer is **only stop 526**. Both arrows remain visible at 32.3 s
+because they persist for 0.6 s after a delivery. The arrow to 186
+represents the CAM sent at 31.984 s, which both sites heard. The arrow
+to 526 represents the later CAM sent at 32.184 s. By **35 s**, buildings
+along Juana de Vega hide the car from the square and the count at 186
+remains 104.
 
 What does the second receiver add?
 ----------------------------------
@@ -171,14 +195,18 @@ That adds up to 160 receptions from just 159 transmissions. Use the
 purple dots on the :ref:`map <acoruna-delivery>` to account for the
 difference.
 
+A reception is a sender–receiver pair. One broadcast can create two
+receptions, so adding receiver totals double-counts reports heard at both
+sites. Subtract the overlap to count distinct reports.
+
 Both stops heard the same **19 CAMs** between 28.984 and 31.984 s.
 Counting each report once gives **104 + 56 − 19 = 141** distinct
 reports. All **37** reports unique to stop 526 came after the turn.
 Of the 18 that neither site heard, three came at the start of the
 trip and 15 at the western bend.
 
-Stop 526 fills one gap and leaves the other. Which stretch of road do
-you need to cover?
+Stop 526 covers the road after the turn but leaves the western-bend
+gap. Choose a placement criterion before deciding whether it helps.
 
 * **Keep tracking the car after the turn.** Stop 526 supplies every
   remaining report on Juana de Vega.
@@ -202,11 +230,11 @@ can trigger a new CAM. Compare two pairs of consecutive reports.
   Its heading changes from 81.2° to 85.8°. That 4.6° change triggers
   a report at the very next check.
 
-A short bend can contribute as many reports as a long straight
-stretch. So **141 out of 159** measures the fraction of reports
-received. To study road coverage, divide the route into equal
-lengths and check which sections have receptions. Flag sections
-where the car sent nothing as unobserved. See the :doc:`CAM
+The turn produces reports more densely in space than the straight
+approach. So **141 out of 159** tells us the fraction of reports
+received. For road coverage, divide the route into equal
+lengths and check which sections have receptions. Mark a section where
+the car sent nothing as unobserved, since it provides no test of reception. See the :doc:`CAM
 generation study <../../doc/cam>` to explore how speed affects the
 spacing between reports.
 
@@ -289,13 +317,13 @@ Repeat the export with ``results/without24/*.vec``. There are now 17
 receptions in the same window. The 15 transmissions between the two
 circles on the timeline all reached stop 186.
 
-The counts alone cannot tell you which reports overlap. For the
-two original runs, ``plot_delivery.py`` checks that the car's recorded
-positions and transmission times agree. It uses the latest SUMO
-position at each transmission and matches receptions within the next
-millisecond. This works here because there is one sender and at least
-100 ms between transmissions. With overlapping senders, match packet
-identifiers instead.
+Counts alone do not identify which reports the stops heard in common.
+For the two original runs, ``plot_delivery.py`` first checks that the
+car’s positions and transmission times agree. It assigns the latest
+SUMO position to each transmission and matches receptions within the
+next millisecond. One sender and a separation of at least 100 ms make
+that matching usable here. With overlapping senders, use packet
+identifiers to distinguish their reports.
 
 The reference runs use OMNeT++ 6.5.0, the :doc:`extended INET build
 </COMPATIBILITY>` and SUMO 1.25.0. Stock INET 4.8.0 gave the same
@@ -340,12 +368,14 @@ the mapped street shapes, directions and speed limits. Lane counts
 are simplified and there is no timed signal plan. The scenario models
 one route and excludes underground traffic.
 
-Each obstacle uses a simplified convex outline of a mapped building.
-This can fill recesses. The model assumes 3 m per mapped floor, three
-floors when missing and an antenna plane 1.5 m above ground. Buildings
-block the direct path completely. Reflections, diffraction and terrain
-are omitted. A field prediction would need surveyed antenna positions
-and packet measurements along the route.
+Each obstacle uses a simplified convex outline of a mapped building,
+which can fill recesses in the actual footprint. The assumed height is
+3 m per mapped floor, or three floors when the count is missing. Both
+antennas lie in a plane 1.5 m above ground. The model blocks an
+intersected direct path completely and omits reflections, diffraction
+and terrain. These choices make the obstruction experiment interpretable.
+A field prediction needs surveyed antenna positions and packet
+measurements along the route.
 
 **Traffic.** The `city's mobility service
 <https://ide.coruna.gal/server/rest/services/Publica/MOV_MOVILIDAD/FeatureServer>`__

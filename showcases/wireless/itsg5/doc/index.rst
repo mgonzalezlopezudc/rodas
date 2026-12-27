@@ -1,10 +1,19 @@
 ITS-G5 vehicle and roadside communication
 =========================================
 
-Pause the roadside warning at 0.8 s. Two orange arrows leave the
-roadside unit (RSU). Neither points to the relay that carried the
-warning to both cars. Each arrow tells you where an application accepted
-the message. To see the radio hops, you need the packet captures.
+Pause the roadside warning at 0.8 s and follow the two orange arrows
+leaving the roadside unit (RSU), a fixed station beside the road. They
+end at the cars whose applications accepted the warning. They do not
+show the relay that carried the warning to those cars. Packet captures
+provide the individual radio hops and let you reconstruct that path.
+
+Imagine a following car approaching a vehicle that has braked ahead. It
+needs timely information about the road and, if its application decides
+to act, a way to turn that information into a speed request. This course
+follows those stages separately, from position reports and warnings to
+radio delivery and the traffic response. The scenarios later in the course
+use different roads and hazards, so their numerical results belong to
+their own configurations.
 
 ITS-G5 lets a vehicle exchange messages directly with nearby vehicles
 and roadside units. Try the first four studies on a 10 MHz channel at
@@ -49,8 +58,11 @@ Open an ``ItsStation``. The application services, called **facilities**,
 decide when to generate a message. The Basic Transport Protocol (BTP)
 selects the receiving service by port. The ``GeoNetworking`` router decides
 where to forward it. ``ItsG5Interface`` controls when and in which format
-it goes on air. A receiving station works back up this stack. The first
-four studies use INET mobility and unsigned messages.
+it goes on air. A receiving station works back up this stack. A packet
+can reach the radio yet fail to reach an application, so each layer
+supplies a different piece of evidence. The first four studies use
+INET mobility and unsigned messages. Start with :doc:`cam` to learn what a neighboring vehicle
+reports, then follow a hazard through :doc:`denm`.
 
 For live traffic, see :doc:`road-studies` and the
 :doc:`motorway study <../highway/doc/index>`.
@@ -82,11 +94,18 @@ ring marks the latest GeoBroadcast forwarding dispatch. The link displays
 include other traffic between these stations. Use the packet captures in
 :doc:`denm` to identify a specific hop.
 
-The counters accumulate service submissions and matched receptions separately.
-A repeated warning can increment the first counter without a new acceptance.
-The displayed delay includes time spent waiting for transmission and any
-forwarding. Arrow curvature separates messages on screen. The endpoints
-follow the vehicles as they move.
+Try a prediction before inspecting the captures. If the relay receives a
+warning on the radio but lies outside the destination area, will the orange
+application arrow end there? It will not. Forwarding and local acceptance
+are separate decisions in this configuration.
+
+The counters separately accumulate service submissions and matched
+receptions. Repeating a warning can increment submissions without a new
+acceptance. The displayed delay includes waiting for transmission and
+forwarding.
+Curved arrows separate overlapping messages on screen, and their
+endpoints follow the moving vehicles. Their shape does not describe the
+physical radio path.
 
 Try ``CamMoving`` for teal position reports. In ``sumo/``, run
 ``rodas --release -u Qtenv -f intersection.ini -c IntersectionVisualized -r 0`` with
@@ -171,11 +190,11 @@ Include event numbers, simulation times and module paths in the trace.
        --cmdenv-express-mode=false --cmdenv-event-banners=false \
        '--cmdenv-log-prefix=[%l] event=%e time=%t module=%M: '
 
-Match ``treeId`` across layers to follow packet copies. The DENM action
-identifier and reference time tie repeated submissions to the same event
-and version. The GeoBroadcast source address and sequence number identify
-one submission across relays. BTP, congestion samples, and packet drop
-reasons appear at detail level.
+Match ``treeId`` across layers to follow copies of one packet. The DENM
+action identifier and reference time associate repeated submissions
+with an event and version. The GeoBroadcast source address and sequence
+number identify one submission across relays. Detail logging also shows
+BTP decisions, congestion samples and packet drop reasons.
 
 
 In ``Trace`` at seed set 0, search for ``action=100/0``. The roadside

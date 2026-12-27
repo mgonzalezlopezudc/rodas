@@ -1,11 +1,14 @@
 Both had green in Salzburg
 ==========================
 
-A car turns right across the path of a rider going straight. Both have a
-green light. In the recording the car goes first. Hold the two approach
-speeds constant and **the rider gets there first**. Can the rider's
-own radio give the turning car enough information to stop short?
-Would a roadside warning help?
+A car turns right across the path of a rider travelling straight ahead.
+Both movements have a green light. In the recording the car crosses
+first, while a simulation that holds the initial approach speeds constant
+puts **the rider there first**. Use this encounter to examine whether a
+rider report or a roadside warning can prompt the car to stop short.
+
+Watch the recordings directly or use the :doc:`extended INET release
+build </COMPATIBILITY>` with SUMO and Qtenv to step through the encounter.
 
 .. raw:: html
 
@@ -28,6 +31,12 @@ Try the :ref:`interactive replay <salzburg-player>`, compare
 :ref:`direct rider reports <salzburg-d2d>` or
 :ref:`follow the roadside warning in Qtenv <salzburg-qtenv>`.
 
+This case study extends the course from a following car’s brake warning
+to a different conflict at a crossing. A rider and a car approach a
+shared area. The experiment asks what communication and an onboard
+response could change in a replay of measured movements. The radio,
+detector and braking choices are experimental assumptions described below.
+
 What happened on the road?
 --------------------------
 
@@ -48,10 +57,10 @@ part of the road that both passed through.
    The car left at 4.899 s. The rider entered at 5.298 s. Their
    **post-encroachment time** was 5.298 − 4.899 = 0.399 s.
 
-At about 10 samples per second, the scanner puts that gap at roughly
-four tenths of a second. It measures the time between the car leaving
-and the rider entering. We still don’t know when the driver saw the
-rider or how much time a warning had to arrive.
+The scanner samples at about 10 times per second. It therefore places
+the gap between the car leaving the area and the rider entering it at
+roughly four tenths of a second. That measurement does not establish
+when the driver saw the rider or how much warning time was available.
 
 .. _salzburg-player:
 
@@ -75,15 +84,16 @@ Press **Rider clears** and switch among **No warning**, **Rider VAM ·
 100 ms** and **Roadside · CAN and FlexRay**. Watch the front of the blue
 car relative to the dashed circle.
 
-At 2.95 s, the first traffic sample with the rider's rear beyond the
-crossing point, the unwarned car is already 0.34 m past it. With the
-rider's reports alone the car stops **6.51 m short**. With the roadside
-warning it stops **6.75 m short**.
+Use 2.95 s as a common comparison point. It is the first traffic
+sample at which the rider’s rear has passed the crossing point. The
+unwarned car is already 0.34 m past it. The car using rider reports
+stops **6.51 m short**, while the roadside warning case stops
+**6.75 m short**.
 
-The simulations measure distance along a lane to a **point**. The
-recording measures time between visits to an **area**. The point
-comparison isolates the effect of the command. It cannot establish
-whether a crash would have happened on the road.
+The simulation comparison measures lane distance to a **point**. The
+recorded post-encroachment time measures the interval between visits to
+an **area**. The point comparison helps isolate the command’s effect.
+It does not establish whether a crash would have occurred on the road.
 
 .. _salzburg-d2d:
 
@@ -105,12 +115,12 @@ decides whether to brake.
    0.250 s. The film stretches the two transmissions that trigger
    braking, keeping the simulation clocks synchronized.
 
-The car knows its own speed and distance along the turning lane to
-the marked crossing. For the rider it has only the report. It projects
-the position forward along the reported heading, allowing for the
-age of the fix. If that line misses the crossing by more than 2 m,
-the car ignores the report. Otherwise, it compares the predicted
-arrival times of the two front ends.
+The car knows its own speed and distance along the turning lane to the
+marked crossing. Its information about the rider comes from the report.
+It projects the reported position along the reported heading, accounting
+for the age of the position fix. If the projected line misses the
+crossing by more than 2 m, the application ignores the report. Otherwise
+it compares the predicted arrival times of the two front ends.
 
 At 0.850 s the car is still 2.03 s away. The next report arrives at
 0.950200 s. The car now predicts **1.93 s for itself and 1.67 s for
@@ -165,8 +175,9 @@ In ``Fallback`` the roadside unit transmits on another channel.
 The car still acts on the eighth VAM, reproducing the rider-only
 speed and distance samples.
 
-Two other failures have the same effect on motion. Compare the VAM
-counters in the replay to tell them apart.
+Two other configurations leave the car’s motion unchanged for different
+reasons. Compare the replay’s VAM counters, then check whether the
+application considers the received information fresh enough to use.
 
 * In ``D2DLoss`` the rider sends 69 reports on a different channel.
   The car receives none.
@@ -229,9 +240,10 @@ calculation gives
      - 6.98 m/s
      - 1.74 s
 
-Both arrival times are now within the chosen two-second horizon. They
-differ by about 0.24 s, inside the chosen 0.5 s tolerance. One step
-earlier the car was still just over two seconds away. The detector
+Divide each distance by its speed to reproduce the estimates. Both are
+inside the chosen two-second horizon, and their difference of about
+0.24 s is inside the chosen 0.5 s tolerance. One step earlier the car
+was still just beyond the horizon. At 0.900 s the detector therefore
 raises one alarm for the pair.
 
 The roadside unit broadcasts a Decentralized Environmental Notification
@@ -241,6 +253,12 @@ remains valid for three seconds.
 
 Where does the warning spend its time?
 --------------------------------------
+
+Inside a vehicle, electronic control units exchange commands over
+onboard networks. CAN is a shared vehicle bus and FlexRay provides
+scheduled transmission slots in this model. A gateway transfers the
+command between them. The brake actuator is the component that accepts
+the command and requests a traffic response.
 
 Once the car accepts the DENM, it sends an eight-byte brake command over
 CAN. The gateway hands the command to the FlexRay controller. Watch the
@@ -264,9 +282,9 @@ wait takes longer than the radio and CAN deliveries combined.
    the duration of each stage in microseconds. The wait for slot 3
    accounts for about **77%** of the time to the stop request in this run.
 
-Radio delivery takes 248 µs from submission to acceptance. Another
-218 µs elapse before the gateway accepts the CAN payload and passes it
-to the FlexRay controller. The gateway's ``gatewayForwarded`` signal
+The radio takes 248 µs from submission to acceptance. A further 218 µs
+elapse before the gateway accepts the CAN payload and passes it to the
+FlexRay controller. The gateway's ``gatewayForwarded`` signal
 marks that handoff. The controller starts transmitting in slot 3 on
 channel A at 2.115 ms after detection. At the end of the slot the
 receiving controller delivers the payload to the brake actuator. The
@@ -275,8 +293,9 @@ actuator requests zero speed for three seconds.
 Why do the direct and onboard responses tie?
 --------------------------------------------
 
-The direct response requests a stop at 0.900248 s. The onboard response
-requests one at 0.902146 s. Both reach the SUMO manager before 0.950 s.
+The direct response requests a stop at 0.900248 s, and the onboard
+response requests one at 0.902146 s. Both requests reach the SUMO
+manager before 0.950 s.
 At that step the manager reads the latest positions and speeds, then
 submits the waiting requests. The first lower speed appears in the
 **following** sample at 1.000 s.
@@ -288,6 +307,15 @@ submits the waiting requests. The first lower speed appears in the
    Follow each row from the request (circle) to the next traffic step
    (square) and the first lower speed (diamond). The vertical lines
    are 50 ms apart. All three rows use run 0.
+
+.. admonition:: Exercise · Compare request times with traffic steps
+
+   The direct request arrives at 0.900248 s and the onboard request at
+   0.902146 s. Must the first produce an earlier lower-speed sample?
+
+   No. Both reach the manager before the 0.950 s traffic step, and both
+   first show lower speed at **1.000 s**. The tie depends on their
+   position relative to the step boundary.
 
 In ``Delayed`` the gateway holds the command for another 100 ms. That
 moves the first lower speed to 1.100 s. At 4.73 m/s the car travels an
@@ -347,8 +375,9 @@ double-click ``onboard``. The radio has delivered the warning. Look at
    ``peer[1]``, which contains the brake actuator. The separate
    ``receiver`` on the lower branch is an Ethernet endpoint.
 
-The gateway is unavailable from 0.850 s until 0.950 s. When the CAN
-command arrives at 0.900466 s, the gateway drops it. Return to the top
+The gateway is unavailable from 0.850 s until 0.950 s. The CAN command
+arrives at 0.900466 s, during that interval, and the gateway drops it.
+The radio delivery counter alone cannot expose this onboard failure. Return to the top
 level and continue to **2.96 s** to see the traffic sample at 2.95 s.
 Qtenv places each icon at the front of the vehicle. The icon size is
 independent of the vehicle's length. What would you conclude from the
@@ -461,6 +490,11 @@ object even while the unit tracks two. The car uses the rider's reported
 centre, length, orientation and velocity to estimate when the rider's
 front will reach the crossing. The rider carries no radio.
 
+A collective perception message carries observations of objects that
+the sender has sensed. It can describe a rider with no radio, but the
+receiver depends on the sender’s sensor coverage and on successful
+message delivery. The two controls isolate those dependencies.
+
 The report at 1.1 s triggers braking at about 1.102 s. At 2.95 s the
 front of the car is still 5.80 m upstream. Compare ``CpmLoss``, where
 the receiver listens on a different channel, with ``CpmBlocked``, where
@@ -486,11 +520,11 @@ All inputs are included. To rebuild them with Python 3.11 or later,
 download `examples.zip <https://zenodo.org/records/19231310/files/examples.zip?download=1>`_
 and run ``python3 import_event.py /path/to/examples.zip``.
 
-The road drawing is schematic. The two SUMO paths cross without a shared
-junction, so SUMO imposes no automatic yielding. The model uses a bicycle
-as a proxy for the recorded two-wheeler. It includes no driver decision,
-rider reaction or collision response. The roadside detector reads both
-SUMO lane observations without sensing delay. The rider and roadside
+The drawing is schematic. The SUMO paths cross without a shared
+junction, so the traffic simulator imposes no automatic yielding. A
+bicycle stands in for the recorded two-wheeler. Driver decisions, rider
+reactions and collision response are outside this model. The roadside
+detector reads both SUMO lane observations without sensing delay. The rider and roadside
 radios, detection thresholds, braking response and faults are experimental
 choices in :download:`omnetpp.ini <../omnetpp.ini>`.
 
@@ -498,3 +532,7 @@ The figures use release run 0 with OMNeT++ seed 0, embedded SUMO seed 42
 and a 7.051 s time limit. The :download:`media notes <media/README.md>`
 give the capture times, event-log interval and commands for the
 :download:`plotting script <plot.py>`.
+
+The :doc:`motorway study <../../highway/doc/index>` combines these ideas
+on a longer road. It follows a geographic warning through moving traffic
+and compares message acceptance with the requested speed response.

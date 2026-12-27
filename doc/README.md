@@ -105,3 +105,25 @@ python3 -m http.server --directory "$preview/site" 8000
 Check the manual, a NED diagram and a C++ search result at
 [localhost](http://localhost:8000/). Publish the contents of
 `$preview/site`, including `.nojekyll` and `.buildinfo`, to `gh-pages`.
+
+## Maintain the book
+
+Use `doc/index.rst` for reading order. Give each chapter or lab one place
+in the contents. Add cross-links in `doc/src/reference/topics.rst` and at
+the point where the reader needs another explanation. Keep existing page
+names and section anchors. Reuse the example's plot and table through
+`/experiments/<directory>/` in the staged manual. Update the staging list
+in `doc/build.py` when adding another source directory.
+
+For every generated image, save the **full detailed text prompt exactly as
+submitted** beside the image in the source tree. Commit them together.
+Pair `name.webp` with `name.prompt.txt`. For multi-pass work keep every
+prompt in order, including edits, with each pass's input and output names.
+A shared file beside several variants must map each filename to its full
+prompt history, as in [the coastal illustrations](src/rodas-coast-prompts.md).
+Check these pairs before accepting a new or replacement image. A caption
+or a reconstructed prompt cannot recover a missing original.
+
+For simulation plots and screenshots keep the data, plotting commands
+or capture procedure with the owning example. Link that source from
+the relevant lesson so readers can reproduce the figure.

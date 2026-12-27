@@ -1,9 +1,18 @@
 How fresh is a sample when FlexRay delivers it?
 ===============================================
 
-Move a sample's release time by 3 µs and it can arrive almost **5 ms
-later**. The controller chooses the contents of a slot before it starts
-transmitting. A write just after that decision must wait a cycle.
+A brake controller needs a recent measurement when it makes a decision.
+Even with a working network, the application must write its sample in time
+for the controller to select it for a slot. A write just after that selection
+waits for a later cycle.
+
+Use the :doc:`stock INET release build </README>` and the
+:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
+uses recorded events. You can run it without Qtenv or live traffic.
+
+This lab varies release time, update rate and channel availability in
+separate runs. Moving a release by 3 µs can make its delivery almost
+**5 ms later**. Follow the sample through the buffer to understand why.
 
 .. figure:: phase.svg
    :alt: Sample 20 arrives after 36 microseconds when released before slot assembly, or 5033 microseconds when released just after it.
@@ -14,11 +23,13 @@ transmitting. A write just after that decision must wait a cycle.
 What to measure
 ---------------
 
-ECU 0's ``FlexRayDemoApp`` writes numbered samples. ``FlexRayController``
-selects the value to send. Two active stars carry channels A and B to ECU 2,
-where the receiving application accepts a newer sequence and suppresses
-duplicates. ``FlexRayEventRecorder`` records the application, transmit
-buffer and incoming wire events separately.
+Follow a numbered sample from ECU 0's ``FlexRayDemoApp`` to ECU 2.
+``FlexRayController`` selects a buffered value for transmission. Two active
+stars carry it on channels A and B, and the receiving application accepts a
+newer sequence while suppressing duplicates. ``FlexRayEventRecorder``
+records the application, transmit buffer and incoming wire events
+separately, making it possible to distinguish a replaced sample from a
+duplicate copy.
 
 Use cycles 20–29, from 100.138 ms up to 150.138 ms. For **latency**,
 start the clock when ECU 0 generates a sample and stop when ECU 2 first
@@ -44,6 +55,8 @@ Five comparisons
 3. **Write every 1 ms.** In ``FastContinuous`` and ``FastSingleShot``,
    five writes compete for one slot every 5 ms. The buffer replaces 40
    unsent samples. Only ten of the 50 updates reach the application.
+   The buffer holds the latest value, so each new write replaces
+   any sample still waiting for its turn.
 4. **Write every 10 ms.** In ``SparseContinuous`` the controller sends
    the previous value again. ECU 2 suppresses five duplicates.
    ``SparseSingleShot`` clears the buffer after each send. The intervening
@@ -61,6 +74,17 @@ Five comparisons
    Compare delivery and age together. The fast stream loses many updates
    but the sample selected for each transmission is still recent.
 
+.. admonition:: Exercise · Calculate the delivery fraction
+
+   In the fast-write runs, what fraction of the 50 generated updates does
+   ECU 2 accept during the window? Does this alone tell you the age of
+   the most recently accepted value?
+
+   **Ten out of 50 updates, or 20%, are accepted.** The fraction counts
+   updates, while age measures time since generation of the newest accepted
+   one. The figure shows why the accepted value can still be recent even
+   when intermediate updates are replaced.
+
 Run the configurations
 ----------------------
 
@@ -77,3 +101,12 @@ Start in ``showcases/flexray/workloads``.
 Analyze and plot with ``python3 ../analyze.py workloads``.
 
 :download:`Simulation configuration <../omnetpp.ini>`
+
+To find the last instant at which a new version can catch the slot,
+:doc:`trace the controller's snapshot </developers-guide/ch-flexray>`.
+For another example of :term:`age of information`, compare the two
+channels in :doc:`../../dependability/doc/index`.
+
+Continue to :doc:`/showcases/mobility/sumo/doc/index` to follow a vehicle on
+a road. Those labs couple traffic movement with network events, allowing you
+to trace when a received message can first affect a vehicle's motion.

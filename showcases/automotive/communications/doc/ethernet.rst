@@ -1,9 +1,19 @@
 Can a schedule make every command late?
 ========================================
 
-Yes. In phase 4 the same 13 wheel samples reach the actuator exactly
-once in all three configurations. Giving the queue a reserved window
-adds waiting time when a sample arrives just after that window closes.
+A wheel sensor takes a sample every 10 ms. The car needs a command
+at the actuator within 2 ms of each measurement. A designer gives
+that traffic an exclusive transmission window on the Ethernet
+switch. Is a 100 µs window long enough?
+
+For phase 4, use the :doc:`stock INET release build </README>`.
+The :doc:`lab setup <index>` shows how to select the wired comparison.
+You can read the capture without running the simulator.
+
+Look first at the dashed deadline in the plot. Each bar represents
+the slowest of 13 commands in one phase 4 run. To explain why the
+third bar crosses the line, we need to place the window on the same
+time axis as the measurements.
 
 .. figure:: media/deadlines.svg
    :width: 100%
@@ -41,11 +51,23 @@ waits 200 µs after accepting a sample before sending the command.
      - 2,630.33 µs
      - 13 / 0
 
-The two schedules open the wheel queue for the last 100 µs of each
-cycle. In ``Scheduled`` sample 1 waits for the opening at 25.9 ms.
-In ``LateWindow`` the opening moves to 27.4 ms. Samples repeat every
-10 ms, so they encounter the same point in both cycles. A different
-period could change which samples miss the deadline.
+.. admonition:: Exercise · When does the next window open?
+
+   Sample 1 is ready at 25 ms. Each schedule reserves the last
+   100 µs of a cycle for the wheel queue. The cycle lasts 1 ms in
+   ``Scheduled`` and 2.5 ms in ``LateWindow``. When can sample 1
+   first leave? Can the actuator still meet the 27 ms deadline?
+
+   **Mark the next cycle end.** The two cycles end at 26 and
+   27.5 ms. Subtract 0.1 ms to get openings at 25.9 and 27.4 ms.
+   In the second case the deadline has already passed while the
+   sample is waiting in the switch.
+
+Why do all 13 samples miss in ``LateWindow``? The 10 ms sampling
+period spans exactly four of its cycles. Each sample arrives at
+the same point in the schedule. Changing the period could break
+that pattern. In all three runs the actuator receives all 13
+commands exactly once.
 
 To reproduce the plot, run phase 4 from the repository root and pass its
 result directory to the plotting script in the OMNeT++ Python environment.
@@ -75,3 +97,10 @@ have one each. Every window has one output. Check ``actuated`` for IDs
 This replication experiment is separate from the IEEE 802.1DG automotive
 profile. The :doc:`compatibility notes </COMPATIBILITY>` describe the
 selected capabilities and unverified requirements.
+
+To follow the same command across a change of link type, compare
+:doc:`the gateway's input and output records </developers-guide/ch-automotive-extensions>`.
+
+A second link can keep a stream alive. Can it help if a receiver
+never gives permission to continue? Follow a :doc:`diagnostic read
+<diagnostics>` across two networks.

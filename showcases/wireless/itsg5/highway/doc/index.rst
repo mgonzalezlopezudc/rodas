@@ -1,16 +1,26 @@
 How a motorway warning changes vehicle speed
 ============================================
 
+A motorway has separated traffic flows and controlled entry ramps.
+**Upstream** means the direction traffic came from, before the hazard
+along its route. A gantry is a structure spanning the road that can
+carry signs and communication equipment. In this lesson a following
+vehicle can receive a warning before reaching the hazard and request a
+lower speed.
+
+Use :doc:`extended INET </COMPATIBILITY>` in release mode with SUMO.
+The speed comparison runs in Cmdenv. The 3D views use Qtenv and
+OpenSceneGraph.
+
 The gantry sends a warning to traffic **upstream**. A car passing right
 under it can hear the message and drive on. A car beyond the bridge can
 be out of direct radio range and still slow down. The warning names a
 stretch of road, and vehicles can relay it back toward that stretch.
 
 Compare ``HighwayProfile1`` with ``HighwayNoHazardResponse``. Six
-vehicles accept the warning in each run. Only the first lets them
-request a lower speed. Start with the roadside unit (RSU), then match
-each vehicle's warning counter to its speed request and subsequent speed
-trace.
+vehicles accept the warning in each run. In the first configuration
+their applications can request a lower speed. Start at the roadside unit
+(RSU), then match acceptance at each car to its request and speed trace.
 
 .. figure:: response.svg
    :alt: Traffic positions influence radio reception and forwarding. Accepted warnings can change the next speed request and later vehicle positions.
@@ -54,19 +64,21 @@ following landmarks on the 700 m road.
    materials and :download:`highway.net.xml <../highway.net.xml>` for
    lane geometry.
 
-``SumoNodeManager`` equips 18 vehicles with radios. Four other cars
-participate only in traffic. ``SumoPhysicalEnvironment`` includes both
-groups as moving obstacles. SUMO positions are measured east and north.
-``AttachedMobility`` places the antenna 2.65 m behind the front bumper and
-1.57 m above the road. GeoNetworking uses the vehicle position.
+``SumoNodeManager`` equips 18 vehicles with radios. Four further cars
+participate in traffic without stations. Both groups can obstruct radio
+paths through ``SumoPhysicalEnvironment``. SUMO measures positions east
+and north. ``AttachedMobility`` places each antenna 2.65 m behind the
+front bumper and 1.57 m above the road, while GeoNetworking uses the
+vehicle position. Those two positions serve different calculations.
 
 Can the radio path cross an obstacle?
 -------------------------------------
 
-``DielectricObstacleLoss`` uses the volumes along the direct path to
-compute attenuation. The static volumes come from
-:download:`highway_env.xml <../highway_env.xml>`. Inspect the intersection
-segments below to see where material can affect a link.
+``DielectricObstacleLoss`` calculates attenuation from material volumes
+intersected by the direct path between antennas. Static volumes come from
+:download:`highway_env.xml <../highway_env.xml>`. The intersection
+segments below identify places where material can affect a link. Their
+lengths are geometric inputs to the loss calculation.
 
 .. figure:: media/qtenv-3d-overpass-waves.png
    :align: center
@@ -83,21 +95,30 @@ segments below to see where material can affect a link.
    ``t ≈ 4.250857 s``) drawing crimson line-of-sight penetration segments through
    the concrete median overpass pier and acoustic barriers.
 
-At 1.26 mW transmit power and −85 dBm sensitivity, switching off
-obstacle loss in ``HighwayNoObstacles`` increases total receptions of
-Cooperative Awareness Messages (CAMs) from 4,484 to 4,511. The difference
-of 27 combines all obstacles. To attribute a change to a particular
-pier or truck, isolate that object and compare the affected links.
+.. admonition:: Exercise · Read the radio view
+
+   A colored wave passes a car in the display. Does that establish that
+   the car received the message?
+
+   No. The wave visualizes a transmission. Check reception counters and
+   packet traces at the car. Obstacle attenuation can affect individual
+   links differently.
+
+At 1.26 mW transmit power and −85 dBm sensitivity,
+``HighwayNoObstacles`` increases total Cooperative Awareness Message
+(CAM) receptions from 4,484 to 4,511. The difference of 27 combines
+the effects of all obstacles. Isolate a pier or truck and compare its
+affected links before attributing any part of the change to that object.
 
 Why do some cars report more often?
 -----------------------------------
 
-``CamService`` checks for a change in heading above 4°, displacement
-above 4 m or a speed change above 0.5 m/s. The generation interval
-ranges from 100 ms to 1 s. The two fixed roadside stations report every
-500 ms. The delay between creating a report and starting its radio
-transmission can vary, so two successive transmissions can be closer
-together than two motion checks.
+``CamService`` checks whether heading has changed by more than 4°,
+displacement by more than 4 m, or speed by more than 0.5 m/s. Its
+generation interval ranges from 100 ms to 1 s. The two fixed roadside
+stations report every 500 ms. After generation, a report may wait for
+the radio. Different waiting times can bring successive transmission
+starts closer together than the motion checks that generated them.
 
 .. figure:: media/cam-kinematics.png
    :align: center
@@ -107,12 +128,12 @@ together than two motion checks.
    panel means a **longer** wait between reports. For ``ramp0`` the
    longest gap is 800 ms. For ``eb_platoon0`` it is 300 ms.
 
-Look closely at ``eb_relay0`` (``vehicle[5]``) just after 4 s.
-``camGenerated`` records two reports at 4.072063 and 4.172063 s,
-100 ms apart. Both are waiting before the first starts transmitting.
-``camTransmitted`` records their starts at 4.177193 and 4.202409 s,
-only **25.216 ms apart**. The first report waited longer than the
-second. The motion check interval stayed at 100 ms.
+Look at ``eb_relay0`` (``vehicle[5]``) just after 4 s. The
+``camGenerated`` times are 4.072063 and 4.172063 s, exactly 100 ms
+apart. Both reports wait before the first transmission begins. Their
+``camTransmitted`` starts are 4.177193 and 4.202409 s, only **25.216 ms
+apart**. The first waited longer, so transmit spacing alone would give a
+misleading picture of the generation interval.
 
 In 16 s, the 18 equipped vehicles and two roadside units send 1,174
 CAMs. One broadcast can reach several stations. The **4,484 receptions**
@@ -122,10 +143,12 @@ Trace one warning to the brakes
 -------------------------------
 
 At 3 s, ``DenmEventSource`` triggers a Decentralized Environmental
-Notification Message (DENM). ``DenmService`` repeats the warning every
-250 ms for 2 s. The event stays valid for 8 s and expires at 11 s.
-The rectangle has half-length 110 m and half-width 15 m, centered at
-(250, −3) m. See :doc:`../../doc/denm` for a shorter forwarding example.
+Notification Message (DENM). ``DenmService`` repeats this event every
+250 ms for 2 s, and the event remains valid for 8 s until 11 s. Its
+destination rectangle is centered at (250, −3) m with half-length 110 m
+and half-width 15 m. A car must distinguish the transmitted copies from
+the single event they describe. See :doc:`../../doc/denm` for a shorter
+forwarding example.
 
 .. figure:: media/qtenv-3d-hazard-gantry.png
    :align: center
@@ -135,17 +158,24 @@ The rectangle has half-length 110 m and half-width 15 m, centered at
    the emergency breakdown bay while westbound relay traffic forwards DENM
    warnings upstream.
 
-Follow sequence 5, submitted at 4.250 s. The gantry capture records a
-unicast to ``wb_sedan0`` at 4.250248 s. The sedan forwards toward
-``wb_patrol0``. Inside the rectangle, a station can both deliver the
-warning locally and rebroadcast it to neighbors. The remaining hop limit
-decreases at each forwarding step.
+Follow sequence 5, submitted at 4.250 s. The gantry capture shows a
+unicast to ``wb_sedan0`` at 4.250248 s, followed by forwarding toward
+``wb_patrol0``. Once inside the rectangle, a station can deliver the
+warning to its own service and rebroadcast it to neighbors. The remaining
+hop limit falls at each forwarding step and helps identify copies of
+the same submission along the path.
 
-``DenmHazardResponseApp`` listens to ``DenmService``. In the response run
-it asks ``SumoMobility`` for 16.67 m/s (about 60 km/h). Look for
-``hazardReactionTriggered`` between 4.250663 and 4.265054 s. Those times
-mark **requests**. Use ``vehicleSpeed`` to see when SUMO actually slows
-each vehicle. Expiry releases the speed constraint.
+Once the warning service accepts a message, the application must
+decide whether to act. To change speed it must issue a request and
+SUMO must subsequently update the traffic state. Compare these stages
+with the simpler :doc:`road studies <../../doc/road-studies>`.
+
+``DenmHazardResponseApp`` receives the accepted warning from
+``DenmService``. In the response run it asks ``SumoMobility`` for
+16.67 m/s (about 60 km/h). The ``hazardReactionTriggered`` samples
+between 4.250663 and 4.265054 s mark **requests**, so inspect
+``vehicleSpeed`` separately to find when SUMO slows each vehicle.
+When the event expires, the application releases the speed constraint.
 
 .. figure:: media/denm-closed-loop-braking.png
    :align: center
@@ -186,6 +216,11 @@ approach to the signal group and records the latest usable phase.
    red again at 11.10019 s. A phase of −1 means the observer has
    no usable indication. The curves show what each car learned from
    received messages. The phases often coincide, so the lines overlap.
+
+A ramp meter is a traffic signal that regulates entry onto a motorway.
+Predict whether a phase received earlier is necessarily the signal’s
+current phase. It may have changed since that report, which is why the
+observer records the age of its information.
 
 Use ``movementObservationAge`` to check how old the information was
 when the observer reported it. The oldest usable sample for ``ramp0``
@@ -281,9 +316,10 @@ cars use the compatible ``NON_NGV_10`` format. They receive zero when
 the cars send native next-generation vehicular (NGV) frames. The newer
 radios can still receive the older roadside warning.
 
-``HighwayEmbedded`` runs SUMO in the same process. Its totals match
-``HighwayProfile1``, which connects to SUMO over TraCI. Equal totals
-alone cannot establish identical event timing.
+``HighwayEmbedded`` runs SUMO in the same process, while
+``HighwayProfile1`` connects through TraCI. Their totals match in this
+comparison. To establish event-by-event timing parity, compare the
+timestamps as well as the totals.
 
 Should the sender generate fewer reports?
 -----------------------------------------
@@ -321,21 +357,22 @@ also lets the application change how often it creates one.
      - 917
      - 2,610
 
-The busy ratio at ``eb_platoon0`` stays near 89% from the sample at
-4.1 s through 6.3 s in all three runs. The vehicle moves along the
-road while the interfering transmitter stays at x = 250 m. A low
-reading later in the trip describes the channel at that car. The
-source continues offering packets until about 11.5 s.
+At ``eb_platoon0`` the busy ratio stays near 89% from the 4.1 s sample
+through 6.3 s in all three runs. This is a local observation at a moving
+vehicle. The interfering transmitter stays at x = 250 m and continues
+offering packets until about 11.5 s. A later low reading at the car
+therefore does not mean that the source has stopped.
 
 Check ``backgroundLoad.endpoint`` separately. In
 ``HighwayCongestionDccOff``, it submits 5,000 packets and transmits
 3,969. The MAC records 1,031 expired packets. Disabling DCC still
 leaves the 100 ms queue lifetime in place.
 
-With vehicle DCC alone, 378 generated reports never transmit within the run.
-With application feedback the gap falls to 13, and fewer reports reach
-receivers overall. To judge how well vehicles can track one another,
-also measure the age of the last report at each receiver.
+Vehicle DCC alone leaves 378 generated reports untransmitted within the
+run. With application feedback the gap falls to 13 because the source
+generates fewer reports, and fewer reports reach receivers overall. To
+judge how well vehicles can track one another, also measure the age of
+the last report at each receiver.
 
 Reproducing the Showcase
 ------------------------
@@ -387,3 +424,33 @@ time in simulation seconds.
        -Y 'btpb.dstport == 2003 || btpb.dstport == 2004' \
        -T fields -e frame.time_epoch -e wlan.sa -e wlan.da \
        -e btpb.dstport -e geonw.ch.htype -e its.messageId | head -n 12
+
+Bringing the course together
+----------------------------
+
+Return to the following car in the :doc:`braking experiment
+</users-guide/ch-automotive-platform>`. There a wireless warning produces
+a command that crosses CAN, a processor and a gateway before a FlexRay
+actuator requests a speed change. A separate Ethernet copy reaches a
+monitor. The monitor’s receipt alone does not establish that the actuator
+received its copy.
+
+The motorway experiment adds a longer route to the warning itself. Its
+radio path and geographic destination decide which services accept the
+message. The response application can then request a speed, and a later
+SUMO sample reveals the traffic effect. These are separate experiments
+with different inputs and vehicle paths, so their times and counts should
+not be combined as one measured journey.
+
+As a final exercise, suppose a following car receives a warning but its
+speed stays unchanged. Where should you look? First inspect application
+acceptance and the response request. If the scenario uses an onboard
+network, follow the command through the gateway to the actuator. Finally
+compare the request time with traffic-step boundaries and the subsequent
+speed samples. A radio capture by itself establishes only part of that
+chain.
+
+Now design the path inside the following car. If the warning contains
+a speed, how can the receiving computer know which bytes carry the
+number and what one count means? Begin with a speedometer in
+:doc:`/design-guide/ch-signals`.

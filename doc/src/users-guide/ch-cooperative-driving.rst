@@ -9,16 +9,23 @@ Cooperative Driving Applications and Connected Vehicle Studies
    :align: center
    :width: 100%
 
-A car receives a brake warning and slows down. Replay the trip with the
-application response switched off and it may slow down at the same spot.
-SUMO already accounts for the gap to the car ahead, traffic signals and
-lane changes.
+Start a replay just before the front car sends its warning. This
+time, let the rear car receive the packet and ignore it. Does it
+still slow down?
 
-To isolate the warning's effect, run the same traffic twice. Let the
-packet arrive in both runs and disable the application's response in
-one. A third run without delivery helps distinguish a lost packet from
-one the application ignored. Once a car reacts, the gap between vehicles
-can change the radio path for later messages.
+It might. SUMO already makes a driver respond to the gap to the car
+ahead, to traffic signals and to lane changes. **Cooperative driving**
+adds another source of information. A car can learn about braking
+farther up the line before the driver immediately ahead reacts.
+The question for an experiment is how much that information changes
+the journey.
+
+Make two runs with the same initial traffic. Deliver the warning in
+both and enable the response in only one. Compare the speed histories
+up to and after the warning. A third run without delivery helps
+distinguish a lost packet from one the application ignored. Once a
+driver reacts, expect the runs to diverge. The changing gap can even
+alter the radio path of the next message.
 
 .. _ug:sec:coop:eebl:
 
@@ -34,13 +41,32 @@ deceleration of magnitude :math:`a_{\max}`. Its stopping distance is
 
    d_{\text{stop}} = v \cdot t_{\text{react}} + \frac{v^2}{2 a_{\max}}
 
-At 30 m/s, another 100 ms of waiting adds 3 m before braking begins.
-This calculation concerns one vehicle. To measure clearance between
-two vehicles, account for the initial gap and both trajectories.
-A shorter radio delay may leave the first affected SUMO step unchanged.
+The first term is the distance traveled while waiting. The second
+is the distance traveled under braking. At 30 m/s, another 100 ms
+of waiting adds 3 m to the first term.
+
+.. admonition:: Exercise · Does the rear car lose 1.5 m?
+
+   In our three-car study the rear car was traveling at 15 m/s.
+   The first lower speed sample came 100 ms later in ``DomainLate``
+   than in ``DistributedLate``. Can we infer that the gap to the car
+   ahead shrank by an extra 1.5 m?
+
+   **Check the quantity.** At constant speed the rear car travels
+   1.5 m in 100 ms. The car in the other run also travels during
+   those 100 ms, and the car ahead moves too. To calculate clearance,
+   use both trajectories in each run, the initial gap and consistent
+   vehicle reference points.
+
+Our timing result establishes when the measured speed first changed.
+To compare stopping distances we would also need to follow the cars
+through the rest of the maneuver.
 
 Follow a brake warning
 ~~~~~~~~~~~~~~~~~~~~~~
+
+To design the control run, locate the decision you want to switch
+off. Work forward from the warning source.
 
 1. :ned:`EmergencyBrakeApp` starts a scripted braking event and asks
    :ned:`DenmService` to issue a road warning (DENM, cause 99, subcause 1).
@@ -61,13 +87,19 @@ Follow a brake warning
 At a junction, change the speed or the light?
 ---------------------------------------------
 
-**Speed advice** changes the car's approach. :ned:`MapemService` sends
-the lane map. :ned:`SpatemService` sends signal phase and timing.
-:ned:`IntersectionObservationApp` identifies the relevant movement.
-For a fresh red indication it divides the remaining distance by the
-time until the earliest advertised phase change. It requests a speed
-cap if the result is below the configured approach speed. A change of
-phase can still leave this movement at red.
+Imagine approaching a red light 60 m away. The next phase change
+is advertised for six seconds from now. There are two ways to alter
+the encounter. You can advise the car to approach more slowly, or
+you can ask the controller to change the lights.
+
+**Speed advice** uses the lane map from :ned:`MapemService` and the
+phase and timing information from :ned:`SpatemService`.
+:ned:`IntersectionObservationApp` finds the signal governing the
+vehicle's movement. For a fresh red indication it divides the distance
+by the time to the earliest advertised change. In our example that
+gives 10 m/s. If this is lower than the configured approach speed,
+the application requests a speed cap. The next phase might still
+leave this movement at red.
 
 **Emergency priority** changes the signal program's progression.
 :ned:`CorridorPriorityApp` recognizes a designated emergency vehicle's
@@ -82,7 +114,9 @@ show both outcomes.
 Following another car and making room to merge
 ----------------------------------------------
 
-A **platoon** is a line of vehicles traveling together. The **time
+So far we have looked at a single follower. Now let each vehicle
+pass information to the next. A **platoon** is a line of vehicles
+traveling together. The **time
 headway** is the interval between consecutive vehicles passing the same
 point. :ned:`CooperativeCruiseControl` uses a predecessor's fresh
 position and speed reports to adjust the follower's target on a straight
@@ -105,6 +139,8 @@ SUMO still decides who may change lanes.
 Pedestrians and moving obstacles
 --------------------------------
 
+Pause a crossing simulation when the first pedestrian steps into
+the road. Can the approaching car hear the person in the picture?
 A pedestrian icon can represent an unequipped person. To send a beacon,
 the person needs a host and radio. Compare ``PedestrianMarkers``,
 ``PedestrianBeacon`` and ``PedestrianBeaconNoDelivery`` in the
@@ -145,3 +181,24 @@ For a missing or late response, trace the
 :doc:`radio path </developers-guide/ch-its-g5>`, then the
 :doc:`in-vehicle command </developers-guide/ch-automotive-extensions>`
 and the :doc:`traffic update </developers-guide/ch-sumo>`.
+
+From the first warning to the road
+-----------------------------------
+
+We can now answer the opening question. Moving the command onto the
+domain controller's path delayed actuation by 2.66 ms in the late
+comparison. That small change moved the request past a traffic update,
+so the first lower speed appeared 100 ms later. Move the warning
+to 810 ms and all three layouts reach the same update. The result
+depends on the position of the warning within the cycle.
+
+For a second request competing at the same junction, compare
+:doc:`the two ambulances </design-guide/ch-infrastructure>`. For two
+warnings inside one car, decide :doc:`which request survives
+</design-guide/ch-cooperation>`.
+
+Carry three questions into the :doc:`first five practical experiments
+</showcases/automotive/communications/doc/index>`. What does the
+receiver know? What can it do with that information? Where would you
+measure the effect? Start with a rider who carries no radio. This time
+a roadside sensor has to speak for someone else.

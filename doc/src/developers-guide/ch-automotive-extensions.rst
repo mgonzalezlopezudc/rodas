@@ -142,3 +142,40 @@ interpreting the full run.
   repetition with a FlexRay cluster template and computes the 11-bit
   header CRC. A slot number alone cannot tell you in which cycles the
   controller may transmit.
+
+
+Follow identity through conversion
+----------------------------------
+
+The :doc:`automotive Ethernet lab </users-guide/ch-automotive-ethernet>`
+compares the actuator and monitoring paths. The `gateway declaration
+<../ned/rodas.applications.automotive.gateway.CanGateway.html>`__ exposes
+``processingTime`` and queue capacity. Follow service completion in the
+`gateway handler <../cpp/CanGateway_8cc.html>`__ and the command layout in
+``BrakeCommand.h``.
+
+.. code-block:: text
+
+   input arrival     gateway queue    admit CAN packet or drop on capacity
+   service finish    gateway         write FlexRay buffer and Ethernet copy
+   slot boundary     controller      select buffer value for this slot
+   reception         actuator/sink   decode command and check validity
+
+The command serial and generation time are carried in the command snapshot.
+They identify the same demand across conversions. The packet tree ID can
+connect packet copies but cannot by itself cross an application boundary that
+creates a new packet. The event-chain visualizer also uses the ECU job ID to
+associate processing with the command. A repeated FlexRay buffer can appear
+in multiple cycles, so a frame count is not a count of distinct demands.
+
+**Exercise.** Increase the gateway ``processingTime`` from its default 0 s
+while keeping inputs and the FlexRay schedule fixed. Predict the effect on a
+command completed just before slot assembly.
+
+**Answer.** Service completion moves later. If it crosses the assembly
+boundary, that command waits for a later eligible slot. If it does not, the
+slot need not change. A longer service time can also cause queueing or drops
+under load, so inspect admission and completion as well as the actuator.
+The snapshot's serial and generation time should still match across the
+conversion. A mismatched serial or an output before service completion would
+contradict the intended path.

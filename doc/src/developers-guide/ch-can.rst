@@ -181,3 +181,40 @@ the pull contract with the active MAC. For changes to :ned:`ICanMac`,
 :ned:`ICanPhy` or :ned:`ICanBus`, follow :msg:`CanSignal` in both
 directions. Include the port configuration and lifecycle messages
 when checking a replacement.
+
+
+Acknowledge, then filter
+------------------------
+
+The :doc:`filtering lab </showcases/can/filtering/doc/index>` observes traffic
+at both the controller and application. The `CanMac NED declaration
+<../ned/rodas.linklayer.can.mac.CanMac.html>`__ exposes
+``acceptanceFilter``. Follow receive and acknowledgement handling in the
+`MAC <../cpp/CanMac_8cc.html>`__ and `bus <../cpp/CanBus_8cc.html>`__.
+The `architecture record <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/can-model-architecture.md>`__ and
+`anatomy <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/can-anatomy.md>`__ give the surrounding contracts.
+
+.. code-block:: text
+
+   frame reception     bus/receiver PHY    valid frame and ACK participation
+   receive indication  receiver MAC        packetReceivedFromLower
+   filter decision     receiver MAC        accept or discard upward delivery
+   later delivery      ISO-TP/application  reassembly or direct receipt
+
+An acknowledgement says an eligible receiver received the frame correctly.
+It does not promise that this receiver's application accepted its identifier
+or completed a segmented message. The receiver signal precedes the filter.
+
+**Exercise.** In ``VirtualChannelFiltering``, clear the legacy ECU's
+``acceptanceFilter`` as in ``UnfilteredComparison``. Keep the sender settings
+and seed fixed. What changes and what stays fixed?
+
+**Answer.** More correctly received traffic can reach that ECU's upper layer.
+The sender's configured identifiers, payloads and rates are unchanged. Check
+both ``packetReceivedFromLower`` and application receipt, not just a capture.
+In a 0.2 s release-build run, the legacy MAC observed 190 frames in each
+configuration. Its application received 20 with filtering and 190 without.
+The comparison configuration clears the other receivers' filters too. If a
+rejected frame reaches the upper layer, inspect the filter match and the
+configuration used by that run. ISO-TP delivery additionally needs all
+segments and their flow-control exchange.

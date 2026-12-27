@@ -1,27 +1,29 @@
 Road Traffic and Wireless Communication with SUMO
 =================================================
 
-A roadside unit broadcasts the state of a traffic light at 135 ms. The
-car gets the message about 82 µs later. At the 200 ms traffic update
-it’s still doing exactly what it would have done without the message.
-Check again at 300 ms.
+A roadside unit broadcasts a traffic light’s state at 135 ms and a car
+receives it about 82 µs later. At the 200 ms traffic update the car still
+has the same speed as in the control run. At 300 ms its speed differs.
+Follow the message, response and traffic steps to explain the delay.
 
-Eclipse SUMO moves the road users in steps. Between steps, OMNeT++ and
-INET simulate the packets. Follow the request through RODAS to see which
-step can first change the car's speed.
+Eclipse SUMO is a microscopic traffic simulator. It represents individual
+road users, their routes and the road network. A route selects a sequence
+of road segments, while lanes and signal connections determine how a
+vehicle can move through a junction. RODAS connects these movements to
+OMNeT++ so that a radio packet can influence a later traffic update.
 
 Start with **roadside telemetry** to measure radio coverage. Use the
 **signal advisory** to distinguish receiving a message, acting on it and
 seeing a change in traffic. These examples use ordinary Wi-Fi and UDP.
-For geographic warnings, continue to :doc:`/showcases/wireless/itsg5/doc/index`.
 
 Running the showcases
 ---------------------
 
 Use the :doc:`extended release build </README>` for these comparisons.
-The Traffic Control Interface (TraCI) connects to a separate SUMO
-process. Embedded SUMO runs in the simulator process. RODAS links
-both C++ libraries. See :ref:`ug:cha:sumo` for the timing model.
+The Traffic Control Interface (TraCI) connects RODAS to a separate SUMO
+process. Embedded SUMO runs in the simulator process instead. RODAS links
+both C++ libraries, and the same traffic experiment can select either
+backend. See :ref:`ug:cha:sumo` for the timing model.
 
 The runs used SUMO 1.25.0, OMNeT++ seed set 0 and SUMO seed 42. Start
 in ``showcases/mobility/sumo``. Use ``-u Qtenv`` to watch a simulation
@@ -50,6 +52,11 @@ fixed roadside unit listens on the telemetry port. The blue arrows show
 recent successful link-layer receptions as the cars pass the receiver.
 Pause around 6.5 s to see both links.
 
+Predict what happens after a car leaves the useful radio range. The host
+continues sending while its trip lasts, but those transmissions need not
+reach the roadside application. A link arrow and the application counter
+help locate different parts of that path.
+
 Together the two vehicles send 40 broadcasts in 14 s. The roadside application
 receives 22, with 11 from each vehicle. Delivery starts at a vehicle position
 of 45 m and ends at 95 m in these runs. Compare ``General`` with ``Embedded``
@@ -67,15 +74,17 @@ Building shadow
    (cd shadowing && rodas --release -u Qtenv -c General)
    (cd shadowing && rodas --release -u Qtenv -c BuildingShadow)
 
-The two configurations use the same routes, hosts, and packet schedule as
-the roadside showcase. ``BuildingShadow`` loads the warehouse footprint as
-an 8 m cuboid. :ned:`IdealObstacleLoss` blocks the radio path when the line
+The two configurations retain the routes, hosts and packet schedule from
+the roadside experiment. This makes the added building the feature to
+examine when comparing their counts. ``BuildingShadow`` loads the
+warehouse footprint as an 8 m cuboid. :ned:`IdealObstacleLoss` blocks the radio path when the line
 between a vehicle and the roadside antenna intersects the cuboid.
 
-With a clear path, the roadside application receives 22 of 40 packets. With
-the warehouse, it receives 12 of the same 40 packets. For each vehicle, the five
-packets sent at positions 60, 65, 70, 75, and 80 m are lost in the shadow.
-The receiver resumes delivery after each vehicle passes the building.
+The roadside application receives 22 of 40 packets with a clear path
+and 12 of the same 40 with the warehouse. Each vehicle loses five
+packets at positions 60, 65, 70, 75 and 80 m. After a vehicle passes
+the building, its path clears and delivery resumes. This comparison
+uses an ideal all-or-nothing obstruction model.
 
 Signalized intersection
 -----------------------
@@ -142,10 +151,10 @@ Signal advisory
    (cd crossing && rodas --release -u Cmdenv -c SignalAdvisoryNoResponse)
    (cd crossing && rodas --release -u Cmdenv -c SignalAdvisoryNoDelivery)
 
-Compare three stages. ``SumoSignalAdvisorySender`` broadcasts the
-current signal state at 135 ms. ``SumoSignalAdvisoryReceiver`` decides
-whether to request a speed change. ``SumoScenarioManager`` submits the
-request after a later traffic step.
+Follow three stages in order. ``SumoSignalAdvisorySender`` broadcasts
+the signal state at 135 ms. ``SumoSignalAdvisoryReceiver`` evaluates
+the information and can request a speed change.
+``SumoScenarioManager`` submits that request after a later traffic step.
 
 .. figure:: advisory.svg
    :alt: Advisory sent at 135 ms, speed request submitted after the 200 ms step, first changed speed at 300 ms.
@@ -158,6 +167,14 @@ background traffic. To interpret the signal, ``northCar`` checks which
 way it will cross the junction. If the advisory is fresh, the movement
 has a green light and the car can reach the junction in time, it
 requests 8.0 m/s for one second.
+
+.. admonition:: Exercise · When can the car respond?
+
+   The manager reads the traffic state at 200 ms and then submits the
+   speed request. Which sample can first show its effect?
+
+   The **300 ms** sample can first change. At 200 ms the state has
+   already been read before the request is submitted.
 
 Compare the two controls first. In the no-delivery run a different Wi-Fi
 channel prevents reception. In the no-response run ``northCar`` receives
@@ -228,8 +245,10 @@ used by the RODAS visualizers.
 Does receiving a warning change the speed?
 ------------------------------------------
 
-In ``hazardwarning`` the following car sends a UDP warning to the car
-ahead at 135 ms. The two runs differ only in how the receiver responds.
+This separate example reverses the direction of the course’s running
+brake-warning story. In ``hazardwarning`` the following car sends a UDP
+warning to the car ahead at 135 ms. Keep that sender and receiver
+assignment in mind when reading the logs. The two runs differ only in how the receiver responds.
 From ``showcases/mobility/sumo``, run both and inspect the manager log.
 
 .. code-block:: sh
@@ -241,12 +260,12 @@ From ``showcases/mobility/sumo``, run both and inspect the manager log.
        grep -E 'SUMO (sample|requested speed|set speed) lead ' "$c.log"
    done
 
-In both runs the receiving application counts one packet at 135.082 ms.
-Only in ``General`` does ``SumoHazardWarningApp`` ask for a limit of
-14.7 m/s. At 200 ms the manager reads 15 m/s and **then** submits
-the request. At 300 ms it reads 14.7 m/s. The same sample in
-``NoResponse`` still reads 15 m/s. Look for the speed just after the
-heading in each ``SUMO sample`` line.
+Both receiving applications count one packet at 135.082 ms. Only
+``General`` lets ``SumoHazardWarningApp`` request a 14.7 m/s limit. At
+200 ms the manager first reads 15 m/s and **then** submits that request.
+At 300 ms it reads 14.7 m/s, while the ``NoResponse`` sample remains at
+15 m/s. Locate the speed just after the heading in each ``SUMO sample``
+line to distinguish receipt from action.
 
 Explore the other traffic configurations
 ----------------------------------------
@@ -268,3 +287,11 @@ the named controls.
   signal index 1 while the south approach uses index 0. At 1.8 s the
   west movements have permissive green and must yield to conflicting
   traffic. ``NoSignalOverlay`` turns off signal collection and display.
+
+The `junction map <https://github.com/mgonzalezlopezudc/rodas/blob/main/showcases/mobility/sumo/trafficlights/README.md>`_
+explains the shared signal index. To find out which snapshot can
+reflect a speed request, :doc:`follow the update handler </developers-guide/ch-sumo>`.
+
+The cars here exchanged UDP packets over Wi-Fi. Continue to
+:doc:`/showcases/wireless/itsg5/doc/index` to see how a car can send
+position reports to its neighbors and warnings to a geographic area.
