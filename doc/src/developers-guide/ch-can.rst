@@ -3,8 +3,9 @@
 CAN and ISO-TP Architecture
 ===========================
 
-.. figure:: figures/openings/dev-frame-path.svg
-   :alt: The sender queues frame 0x080. It wins arbitration against 0x100 and passes the receiver’s filter.
+.. figure:: figures/landscapes/dev-can.webp
+   :alt: Four yellow blocks on a laptop match the four segments of a diagnostic
+         message shown along a van’s CAN bus.
    :align: center
    :width: 100%
 
@@ -16,6 +17,11 @@ fires before the acceptance filter runs.
 Trace one application submission through arbitration to the receiving
 application. For CAN frame formats and the ISO-TP transport protocol,
 see :doc:`/users-guide/ch-can`.
+
+.. figure:: figures/openings/dev-frame-path.svg
+   :alt: The sender queues frame 0x080. It wins arbitration against 0x100 and passes the receiver’s filter.
+   :align: center
+   :width: 100%
 
 .. _dg:sec:can:design-rationale:
 

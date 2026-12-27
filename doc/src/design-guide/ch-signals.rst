@@ -1,6 +1,12 @@
 12. Representing physical signals
 =================================
 
+.. figure:: figures/landscapes/signals.webp
+   :alt: Two technicians compare a sensor on a car’s front wheel with the speed
+         shown on the dashboard.
+   :align: center
+   :width: 100%
+
 A receiver must agree with the sender on both the bits and their meaning.
 The speedometer's ``d2 04`` is a two-byte little-endian integer. Its first
 byte contains the least significant bits, so the raw value is

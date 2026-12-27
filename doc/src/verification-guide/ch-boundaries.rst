@@ -1,6 +1,12 @@
 38. Testing timing and concurrency
 ===================================
 
+.. figure:: figures/landscapes/boundaries.webp
+   :alt: An engineer holds a stopwatch as a car’s front wheel reaches a white
+         line marked by three cones.
+   :align: center
+   :width: 100%
+
 A frame finishes decoding just as its slot closes. Is it late? A
 timestamp alone cannot tell you. You need to know which clock defines the
 deadline and which decision runs first at equality.

@@ -1,6 +1,12 @@
 40. Stating model limitations
 ==============================
 
+.. figure:: figures/landscapes/limits.webp
+   :alt: An observer records the queue as four cars approach a narrow stone
+         bridge.
+   :align: center
+   :width: 100%
+
 Can we replace the rear car's gateway with a constant delay? If the study
 asks when a single isolated command arrives, calibrating a delay might be
 enough. If it asks which command reaches the brakes during a burst, first

@@ -3,6 +3,12 @@
 Translating a protocol into a model
 ===================================
 
+.. figure:: figures/landscapes/dev-modeling.webp
+   :alt: A model builder places a chip in a miniature car with two wired
+         controllers. Its full-size counterpart stands on the quay outside.
+   :align: center
+   :width: 100%
+
 In the CAN arbitration lab, two frames can become ready together, yet only
 one begins transmission. The simulator must order the bids and report the
 winner. It does not need to schedule every bit of an undisturbed frame as a

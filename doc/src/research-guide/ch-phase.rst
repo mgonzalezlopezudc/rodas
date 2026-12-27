@@ -1,6 +1,12 @@
 21. When time resolution matters
 ================================
 
+.. figure:: figures/landscapes/phase.webp
+   :alt: Two cars pass evenly spaced lights along a coastal road, illustrating
+         successive traffic updates.
+   :align: center
+   :width: 100%
+
 Should a designer choose a traffic step from the mean delay alone? Predict
 what happens when the same warning moves from 898 ms to 895 ms and then
 899 ms. The two layouts use the same incident and step in each comparison.

@@ -1,6 +1,12 @@
 19. Designing for failure
 =========================
 
+.. figure:: figures/landscapes/failures.webp
+   :alt: One technician checks a diagnostic instrument connected to a car while
+         another inspects the front wheel.
+   :align: center
+   :width: 100%
+
 A missing command has several possible causes. Observe the source, each
 transfer, acceptance and actuator separately before deciding which component
 failed. Include age and integrity alongside presence.

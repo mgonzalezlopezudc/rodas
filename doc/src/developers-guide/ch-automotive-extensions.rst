@@ -3,8 +3,9 @@
 LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers
 ==================================================================
 
-.. figure:: figures/openings/dev-command-trace.svg
-   :alt: The processor finishes its job and the gateway forwards the command. The trace shows a wait before the bus slot opens.
+.. figure:: figures/landscapes/dev-automotive-extensions.webp
+   :alt: A cutaway traces a command through two controllers toward the front
+         wheel, where the brake caliper is visible between the spokes.
    :align: center
    :width: 100%
 
@@ -17,6 +18,11 @@ Compare the ECU's completion time with the gateway's output and the
 actuator's arrival time. For the network setup, see
 :doc:`/users-guide/ch-automotive-platform`. For the radio and traffic
 response, see :doc:`/users-guide/ch-cooperative-driving`.
+
+.. figure:: figures/openings/dev-command-trace.svg
+   :alt: The processor finishes its job and the gateway forwards the command. The trace shows a wait before the bus slot opens.
+   :align: center
+   :width: 100%
 
 .. _dg:sec:autoext:lin:
 

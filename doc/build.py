@@ -56,6 +56,7 @@ def stage(src):
     text = (guide / "test-management.md").read_text()
     text = re.sub(r"\]\((\.\./[^)#]+)", repository_link, text)
     (chapter / "ch-test-management.md").write_text(text)
+    shutil.copy(guide / "test-management.webp", chapter)
     shutil.copy(guide / "test-lifecycle.svg", chapter)
 
     shutil.copytree(ROOT / "showcases", src / "showcases", symlinks=True, ignore=shutil.ignore_patterns("results"))

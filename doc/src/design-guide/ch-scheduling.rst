@@ -1,6 +1,12 @@
 15. Scheduling vehicle computers
 =================================
 
+.. figure:: figures/landscapes/scheduling.webp
+   :alt: An engineer monitors a vehicle computer beside a clock. Two cables
+         connect the computer to a parked car.
+   :align: center
+   :width: 100%
+
 A processor can finish a command on time while the command is still waiting
 for output. Separate the computation deadline from the eventual packet
 release when budgeting the rear car's response.

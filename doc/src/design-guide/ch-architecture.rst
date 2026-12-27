@@ -1,6 +1,12 @@
 16. Choosing an electronic architecture
 ========================================
 
+.. figure:: figures/landscapes/architecture.webp
+   :alt: A cutaway seen from above shows four controllers near the wheels wired
+         to a central computer between the seats.
+   :align: center
+   :width: 100%
+
 A warning can reach the same actuator through different onboard layouts.
 The choice changes which link, processor and scheduled opportunity the
 command must traverse. Use one legend for all three paths below.

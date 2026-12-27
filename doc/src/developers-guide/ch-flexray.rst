@@ -3,8 +3,9 @@
 FlexRay Architecture
 ====================
 
-.. figure:: figures/openings/dev-slot-boundary.svg
-   :alt: At slot start the controller selects sample 41. The host writes 42 before transmission starts, but the outgoing frame still carries 41.
+.. figure:: figures/landscapes/dev-flexray.webp
+   :alt: A red car passes through bands of sunlight. A cutaway shows one sample
+         on the wire and another still in the controller.
    :align: center
    :width: 100%
 
@@ -15,6 +16,11 @@ The controller selects the value **at the start of the static slot**.
 Transmission begins later, at the action point. Check the write time
 against the slot boundary. See :doc:`/users-guide/ch-flexray` for the
 schedule and cluster setup.
+
+.. figure:: figures/openings/dev-slot-boundary.svg
+   :alt: At slot start the controller selects sample 41. The host writes 42 before transmission starts, but the outgoing frame still carries 41.
+   :align: center
+   :width: 100%
 
 .. _dg:sec:flexray:design-rationale:
 

@@ -1,6 +1,12 @@
 41. Reproducing and reviewing evidence
 ========================================
 
+.. figure:: figures/landscapes/review.webp
+   :alt: A reviewer compares two timing traces at a window overlooking a
+         coastal road. The nearer car’s brake lights glow at sunset.
+   :align: center
+   :width: 100%
+
 You have been asked whether a passing CAN test proves that the following
 car can respond to a warning. Write the narrowest conclusion supported by
 the evidence, then identify the first missing observation on the path to

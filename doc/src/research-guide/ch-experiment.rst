@@ -1,6 +1,12 @@
 20. Designing an experiment
 ===========================
 
+.. figure:: figures/landscapes/experiment.webp
+   :alt: Two researchers time three cars as they pass roadside markers above an
+         estuary.
+   :align: center
+   :width: 100%
+
 One run can show that a command missed a traffic update. It cannot say
 how often that happens under a different timing grid. To make that question
 testable, specify the population of incident times and compare layouts at

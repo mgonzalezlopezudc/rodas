@@ -1,6 +1,12 @@
 37. Detecting misleading results
 =================================
 
+.. figure:: figures/landscapes/blind-spots.webp
+   :alt: A lamp glows beside a receiver on a workbench. A screen hides the
+         other end of the circuit.
+   :align: center
+   :width: 100%
+
 Suppose the test still reports success after someone removes a probe.
 Would the same defect still be caught? You can answer by inventing two
 receivers that agree at every remaining observation point.

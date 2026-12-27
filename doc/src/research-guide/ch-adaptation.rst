@@ -1,6 +1,12 @@
 24. Adapting to congestion
 ==========================
 
+.. figure:: figures/landscapes/adaptation.webp
+   :alt: A red car approaches a queue on a stone bridge. Arcs above the
+         vehicles show activity on the shared radio channel.
+   :align: center
+   :width: 100%
+
 Should a sender space repetitions from its current channel measurement?
 The answer depends on what that measurement can reveal at the instant of
 the decision. The sender chooses once at brake onset. Later traffic cannot

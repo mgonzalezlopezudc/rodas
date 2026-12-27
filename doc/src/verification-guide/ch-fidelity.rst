@@ -1,6 +1,12 @@
 39. Establishing model fidelity
 ================================
 
+.. figure:: figures/landscapes/fidelity.webp
+   :alt: Two engineers compare a mechanical stopwatch with an electronic timer
+         beside a test car.
+   :align: center
+   :width: 100%
+
 Suppose two builds produce identical timestamps. A shared error could
 produce that agreement. Look for an expectation derived independently of
 the code that generated the result. Choose the comparison according to

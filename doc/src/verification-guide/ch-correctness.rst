@@ -1,6 +1,12 @@
 34. What does correctness mean?
 ================================
 
+.. figure:: figures/landscapes/correctness.webp
+   :alt: An engineer checks a receiver connected to a car. Three indicator
+         lamps show activity at different observation points.
+   :align: center
+   :width: 100%
+
 The rear car's radio has received a warning. A gateway sends two frames
 on the Controller Area Network (CAN). At the next computer you see just
 one packet delivered to the application. Has the simulation lost a frame?
