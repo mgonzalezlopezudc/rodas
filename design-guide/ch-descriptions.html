@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -904,10 +904,12 @@ when it cannot tell you when the bus will become free.</p>
 </table>
 </div>
 <p>A LIN master sends a header, and the selected publisher supplies the
-response. In the example the Motion poll repeats every 20 ms and State
-follows 8 ms later. A combined reading can mix different sampling times if
-values change between polls. FIBEX reconstructs transmit buffers using a
-separate cluster geometry template. See the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/fibex/README.md">import procedure</a>.</p>
+response. A poll consists of the header and its response. The schedule
+controls when the master sends each header. In the example the Motion poll
+repeats every 20 ms and State follows 8 ms later. A combined reading can
+mix signals sampled at different times if values change between polls.</p>
+<p>For FlexRay, the FIBEX importer uses a separate template for the cluster
+timing when it reconstructs the transmit buffers. See the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/fibex/README.md">import procedure</a>.</p>
 <section id="predict-and-observe">
 <h2>Predict and observe<a class="headerlink" href="#predict-and-observe" title="Link to this heading">¶</a></h2>
 <p>With a stock INET release build and <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">setenv</span></code>, run the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/lin/omnetpp.ini">LIN
@@ -920,7 +922,8 @@ rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w">
 <p>Predict the monitor’s valid frame count in a 41 ms run when the door stops
 answering. The documented results are four in Nominal and two in Missing.
 Five headers start in each case. The fifth begins at 40 ms and cannot finish
-before the cutoff. The missing-response counter identifies two completed
+before the cutoff, so counting started headers would overstate completed
+responses. The missing-response counter identifies two completed
 failed polls. See the <a class="reference internal" href="../users-guide/ch-lin.html"><span class="doc">LIN lesson</span></a> and the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/lin/README.md">full LIN example</a>.</p>
 <p>The LDF importer accepts a bounded subset including unconditional frames
 and unsigned scalar signals. It rejects diagnostic, sporadic and

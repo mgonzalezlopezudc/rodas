@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -937,7 +937,14 @@ to 895 ms in the domain layout. Check that the actuator crosses the
 900 ms boundary, that both requests were accepted and that the first
 lower sample moves from 1,100 to 1,000 ms. The two rows of
 <a class="reference internal" href="../research-guide/ch-phase.html"><span class="doc">the phase study</span></a> let you check the
-timing prediction. If the car is constrained, repeat with the same
+timing prediction.</p>
+<p><strong>Check your prediction.</strong> In the domain layout an incident at 898 ms
+reaches the actuator at 902.146 ms. Move the incident to 895 ms and it
+arrives at 897.146 ms. Those 5 ms put the two commands on opposite sides
+of the 900 ms update. The first lower speed sample moves a full traffic
+step earlier. Seeing 15 m/s at 1,000 ms alone could never tell you
+whether the warning was lost or the command was waiting for that update.</p>
+<p>If the car is constrained, repeat with the same
 leader trajectory and no warning to isolate its contribution.</p>
 <p><strong>What remains open?</strong> Even a correct prediction of the first speed
 sample leaves the stopping distance and the risk of collision open.

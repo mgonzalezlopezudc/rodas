@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -919,8 +919,9 @@ These are the reference commands for all 50 architecture cases:</p>
 <p>When all cases finish, the comparison checks the derived summary byte for
 byte against the tracked <code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code>. Inspect validation output
 as well. Matching a derived table alone cannot establish that every raw
-check ran. Repeating identical seeds checks reproducibility. Use new
-scenario draws to investigate variation.</p>
+check ran. Repeating identical seeds checks reproducibility under the
+recorded inputs. To measure how results vary across scenarios, draw new
+scenarios.</p>
 </section>
 <section id="a-campaign-and-interruption">
 <h2>A campaign and interruption<a class="headerlink" href="#a-campaign-and-interruption" title="Link to this heading">¶</a></h2>
@@ -965,7 +966,9 @@ and compare manifest revision, dirty state, linked libraries, seeds and
 input hashes. Check run completion and retain original <code class="docutils literal notranslate"><span class="pre">.vci</span></code> indexes,
 including indexes for empty series. Then inspect the differing rows and
 units. A difference may be a changed model, a partial run, or a measurement
-error. Do not silently replace the reference. Figures may also change with
+error. For example, first establish whether the same episode and observation
+window produced both rows. Only then trace a changed value to its source.
+Do not silently replace the reference. Figures may also change with
 rendering libraries even when tables agree.</p>
 </section>
 </section>

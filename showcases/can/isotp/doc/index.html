@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -1001,13 +1001,15 @@ separate from those five message bytes.</p>
 </section>
 <section id="run-the-experiment">
 <h2>Run the experiment<a class="headerlink" href="#run-the-experiment" title="Link to this heading">¶</a></h2>
-<p>Run both configurations, inspect the CAN FD capture with <code class="docutils literal notranslate"><span class="pre">tshark</span></code>
-and regenerate the comparison figure.</p>
+<p>Run both configurations and regenerate the comparison figure.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>showcases/can/isotp
 rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span>-c<span class="w"> </span>IsoTpClassicalCan
 rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span>-c<span class="w"> </span>IsoTpCanFdBrs
-tshark<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>&lt;<span class="w"> </span>results/isotp_canfd.pcap
 python3<span class="w"> </span>plot_results.py
+</pre></div>
+</div>
+<p>Optionally inspect the CAN FD capture with TShark:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tshark<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>&lt;<span class="w"> </span>results/isotp_canfd.pcap
 </pre></div>
 </div>
 <p>Download <a class="reference download internal" download="" href="../../../../_downloads/524e6d9c4ca3e485e9042cc626f905c9/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">omnetpp.ini</span></code></a>,

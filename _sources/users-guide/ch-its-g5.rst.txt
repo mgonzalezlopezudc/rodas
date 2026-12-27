@@ -60,13 +60,25 @@ packet-level simulation. We can count deliveries with each format.
 Those counts cannot tell us the estimation error of a particular
 receiver.
 
-.. figure:: figures/itsg5_ofdm_doppler_and_cam.png
-   :align: center
-   :width: 100%
-   :alt: The radio uses longer symbols on a narrower channel. Motion changes the position a vehicle reports.
+.. container::
+   :name: id1
 
-   Compare the symbol durations and then follow the moving vehicle.
-   Radio timing and the application's reporting interval are separate.
+   .. raw:: html
+
+      <figure class="signal-chart" aria-label="How much of a symbol is guard time?">
+        <p>How much of a symbol is guard time?</p>
+        <div class="measure"><strong>20 MHz OFDM reference</strong><span>0.8 µs guard + 3.2 µs useful</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wait" style="--span: 10%"></span>
+          <span class="work" style="--span: 40%"></span>
+        </div>
+        <div class="measure"><strong>10 MHz profile 1</strong><span>1.6 µs guard + 6.4 µs useful</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wait" style="--span: 20%"></span>
+          <span class="work" style="--span: 80%"></span>
+        </div>
+        <p>Both rows use the same time scale. Halving the channel width doubles both intervals. A longer guard interval (striped) can accommodate greater delay spread. It does not specify the transmitter’s range.</p>
+      </figure>
 
 How often should a vehicle speak?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -90,14 +102,27 @@ busy ratio (CBR)** measures the fraction of an observation interval
 that the channel appears busy. Different stations may see different
 ratios.
 
-.. figure:: figures/itsg5_dcc_mechanism.png
-   :align: center
-   :width: 100%
-   :alt: Channel congestion can delay queued frames and can also slow the generation of new reports.
+.. container::
+   :name: id2
 
-   Read the two effects separately. The access layer can hold a queued
-   packet. With feedback enabled, the application can also postpone
-   creating the next report.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Why might a report be missing from the air?">
+        <p>Why might a report be missing from the air?</p>
+        <div class="path-label">Before a packet exists</div>
+        <ol aria-label="Before a packet exists">
+          <li>Measure channel use</li>
+          <li>Adjust the minimum interval if feedback is on</li>
+          <li>Decide whether to generate a report</li>
+        </ol>
+        <div class="path-label">After a packet enters the queue</div>
+        <ol aria-label="After a packet enters the queue">
+          <li>Read the access limits</li>
+          <li>Wait for permission to send</li>
+          <li>Transmit if the report is still eligible</li>
+        </ol>
+        <p>Count reports created at the application and frames sent at the radio separately. A gap in a radio trace alone cannot identify which decision caused it.</p>
+      </figure>
 
 Who should receive a warning?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -111,7 +136,9 @@ warning, update it or cancel it.
 
 Look again at ``action=10/0`` in the braking trace. It names station
 10 and event sequence number 0. A fresh transmission about that same
-event may have a different network sequence number. To count hazards,
+event may have a different network sequence number. Conversely, a
+forwarded copy of one packet retains the packet identity used for
+duplicate detection. To count hazards,
 follow the action identifier. To follow a particular packet across
 relays, match the GeoNetworking source address and sequence number.
 
@@ -126,14 +153,14 @@ The next decision depends on where a receiving station is.
   service and broadcast it to other stations. Duplicate checks and the
   remaining hop limit constrain forwarding.
 
-.. figure:: figures/itsg5_geobroadcast_forwarding.png
-   :align: center
+.. figure:: /showcases/wireless/itsg5/doc/forwarding.svg
    :width: 100%
-   :alt: A relay outside the destination area sends a warning toward the area. A station inside can broadcast it locally.
+   :alt: The relay at 60 m forwards the warning. Only the stations at 120 and 180 m accept it locally.
 
-   Follow the warning toward the destination, then across it. The
-   :doc:`three-hop example </showcases/wireless/itsg5/doc/denm>` shows
-   how a relay outside the region forwards without local acceptance.
+   In the :doc:`three-hop example </showcases/wireless/itsg5/doc/denm>`
+   the relay is outside the destination area. It forwards the packet
+   without accepting the warning locally. The vehicle inside the area
+   can both accept it and forward it.
 
 Once a packet qualifies for local delivery, the **Basic Transport
 Protocol (BTP)** uses a port to select the service. At a junction,
@@ -154,14 +181,19 @@ a coordinate system that maps positions in metres to geographic
 coordinates. Trace a service message down to the radio and back up
 at a receiving station.
 
-.. figure:: figures/itsg5_stack.png
-   :align: center
-   :width: 100%
-   :alt: Messages move from services through BTP and GeoNetworking to the radio. Channel measurements travel back to the sender.
+.. container:: message-path
+   :name: id4
 
-   Follow a message down through its BTP-B port to the radio. Follow
-   the busy-ratio measurements back to the sender to see where
-   congestion control can change the next transmission.
+   One warning on its way to the radio
+
+   #. **DENM service** Describe the event and its location.
+   #. **BTP** Select destination port 2002.
+   #. **GeoNetworking** Address a region and choose how to reach it.
+   #. **Radio** Compete for access and transmit the frame.
+
+   Read the path in reverse at a destination. A relay can make its
+   forwarding decision in GeoNetworking before any local service sees a
+   warning.
 
 .. figure:: figures/itsg5_road.png
    :align: center
@@ -217,15 +249,18 @@ In native NGV, extra training symbols (midambles) can occur every
 :ned:`ItsG5Tx` can send up to three additional copies separated by
 short interframe spaces. :ned:`ItsG5Mac` suppresses duplicates.
 
-.. figure:: figures/itsg5_edca_and_v2x_channels.svg
-   :align: center
-   :width: 100%
-   :alt: Vehicular channels have different center frequencies. Traffic classes contend for access using different parameters.
+The channel index selects a frequency. Stations on that channel still
+compete to send. **Enhanced distributed channel access (EDCA)** gives
+traffic queues different waiting and random backoff parameters. A
+higher priority can improve a warning's chance of going first. It
+cannot interrupt a frame already on the air or prevent collisions.
 
-   The channel index selects a frequency. Enhanced distributed channel
-   access (EDCA) assigns contention parameters to traffic queues.
-   A higher priority increases the chance of early access. Busy time,
-   backoff and collisions still affect the result.
+.. _id7:
+
+Try this thought experiment. The warning needs a shorter wait than a
+position report, but another station has already begun its report.
+Which packet finishes first? On a shared channel with no collision,
+the ongoing transmission finishes before the warning can start.
 
 .. note::
 

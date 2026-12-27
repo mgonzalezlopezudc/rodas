@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -884,21 +884,23 @@ two others. The host has to write in time, and the controllers have
 to agree on when each turn begins.</p>
 <section id="read-one-communication-cycle">
 <span id="ug-sec-flexray-theory"></span><h2>Read one communication cycle<a class="headerlink" href="#read-one-communication-cycle" title="Link to this heading">¶</a></h2>
-<p>Begin with one horizontal row of the diagram. It shows a channel,
-a physical path that can carry frames. A <strong>cycle</strong> is one pass
+<p>A <strong>channel</strong> is a physical path that can carry frames. The two
+channels, A and B, share a schedule. A <strong>cycle</strong> is one pass
 through the schedule. The same slot number recurs on the next pass,
 so a controller also keeps a cycle counter. It can use that counter
-to reserve a turn every eighth cycle, for example. Now compare the
-second channel with the first.</p>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/flexray_cycle_timing.png"><img alt="Each cycle has a fixed segment, a dynamic segment, a symbol window and network idle time." src="../_images/flexray_cycle_timing.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Compare channels A and B. Fixed slots stay aligned. During the
-dynamic segment a longer transmission on one channel can move its
-next slot later than the corresponding slot on the other channel.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+to reserve a turn every eighth cycle, for example.</p>
+<div class="message-path docutils container" id="id1">
+<p>The four parts of one cycle</p>
+<ol class="arabic simple">
+<li><p><strong>Static segment</strong> The same slots return at fixed intervals.</p></li>
+<li><p><strong>Dynamic segment</strong> A busy slot can hold up the next one.</p></li>
+<li><p><strong>Symbol window</strong> Time for special signals.</p></li>
+<li><p><strong>Idle time</strong> The controllers prepare for the next cycle.</p></li>
+</ol>
+<p>Both channels enter the same four phases. Within the dynamic segment, a
+busy slot on A can delay the next slot on A while B continues
+independently.</p>
+</div>
 <ol class="arabic simple">
 <li><p>The <strong>static segment</strong> reserves equal slots. Each has an owner for
 that channel and cycle. At slot start the controller selects a buffer
@@ -912,6 +914,10 @@ must wait for another opportunity.</p></li>
 <li><p><strong>Network idle time</strong> (NIT) leaves a quiet interval before the next
 cycle. The controller can apply an offset correction here.</p></li>
 </ol>
+<p>In the <a class="reference internal" href="../showcases/flexray/scheduling/doc/index.html"><span class="doc">two-channel lab</span></a>,
+slot 87 begins 2,988.142 µs into cycle 8 on both channels when slot 86
+is empty. Give only A a frame in slot 86. Slot 87 now starts at
+3,015.139 µs on A, almost 27 µs later. Its start on B stays the same.</p>
 <section id="what-is-on-the-wire">
 <h3>What is on the wire?<a class="headerlink" href="#what-is-on-the-wire" title="Link to this heading">¶</a></h3>
 <p>An oscilloscope shows activity in the brake controller’s slot.
@@ -931,14 +937,25 @@ The number of these bits is independent of the payload values.</p>
 A <strong>passive bus</strong> connects nodes through taps. An <strong>active star</strong> has
 one branch per node and forwards signals between branches. Its forwarding
 and wakeup delays matter when comparing arrival times.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/flexray_topologies.png"><img alt="Nodes can connect directly to a shared wire or through branches of an active star. Two channels can use different topologies." src="../_images/flexray_topologies.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Follow A and B separately. A failure on one branch need not interrupt
-the other channel. Both still depend on the sending controller.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id2">
+<figure class="route-map" aria-label="Two independent paths between the same endpoints">
+  <p>Two independent paths between the same endpoints</p>
+  <div class="path-label">Channel A</div>
+  <ol aria-label="Channel A">
+    <li>Sender</li>
+    <li>Active star A</li>
+    <li>Receiver</li>
+  </ol>
+  <div class="branch">Imagine disconnecting the receiver’s branch here.</div>
+  <div class="path-label">Channel B</div>
+  <ol aria-label="Channel B">
+    <li>Sender</li>
+    <li>Active star B</li>
+    <li>Receiver</li>
+  </ol>
+  <div class="branch">The second copy can still reach the receiver on B.</div>
+  <p>This example duplicates a sample on two channels. Both paths depend on the same sender. A failure before it creates the sample affects both copies.</p>
+</figure></div>
 </section>
 <section id="how-do-independent-clocks-agree">
 <h3>How do independent clocks agree?<a class="headerlink" href="#how-do-independent-clocks-agree" title="Link to this heading">¶</a></h3>
@@ -955,19 +972,17 @@ Each receiver compares actual and expected arrival times. Differences
 within a cycle indicate a clock offset. Changes between even and odd
 cycles help estimate a rate error. The fault-tolerant midpoint (FTM)
 calculation limits the effect of extreme measurements.</p>
-<figure class="align-center" id="id3">
-<a class="reference internal image-reference" href="../_images/flexray_clock_sync_ftm.png"><img alt="The clock algorithm sorts deviations, trims extreme values and takes the midpoint of the remaining range." src="../_images/flexray_clock_sync_ftm.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Sort the timing differences and set aside the same number of
-extreme values at each end. The midpoint between the two remaining
-extremes gives a correction estimate.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
-<p>For example, sort four deviations measured in microticks,
-<code class="docutils literal notranslate"><span class="pre">−12,</span> <span class="pre">−2,</span> <span class="pre">+4,</span> <span class="pre">+18</span></code>. With four observations the algorithm drops one
-value at each end. The midpoint of −2 and +4 is +1 microtick. Changing
-+18 to +500 would give the same result. With only two observations
+<div class="docutils container" id="id3">
+<figure class="bit-chart" aria-label="Which clock readings determine the correction?">
+  <p>Which clock readings determine the correction?</p>
+  <div>Four arrival deviations in microticks</div>
+  <div class="bits" style="--cells: 4">
+    <span class="idle">−12</span><span class="key">−2</span><span class="key">+4</span><span class="idle">+18</span>
+  </div>
+  <p>Set aside one reading at each end. The midpoint of the two remaining readings is (−2 + 4) / 2 = +1 microtick.</p>
+</figure></div>
+<p>Changing +18 to +500 would give the same result because it would
+still be the largest reading. With only two observations
 neither extreme is discarded. The model drops one pair for three to
 seven values and two pairs for eight or more.</p>
 </section>
@@ -983,15 +998,25 @@ controller listens until it can confirm the schedule.</p>
 <a class="reference internal" href="../showcases/flexray/startup/doc/index.html"><span class="doc">startup</span></a>. In the first,
 the peers wake and no one starts the schedule. In the second,
 delaying the third node changes when it receives data.</p>
-<figure class="align-center" id="id4">
-<a class="reference internal image-reference" href="../_images/flexray_ttd_startup.png"><img alt="Two controllers establish cycle timing from startup frames. Another controller listens before joining." src="../_images/flexray_ttd_startup.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">First wake the bus drivers. Then follow the two startup controllers
-until their schedules agree. The third node must check that timing
-before it enters <code class="docutils literal notranslate"><span class="pre">NORMAL_ACTIVE</span></code>.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id4">
+<figure class="route-map" aria-label="Two ways to join the schedule">
+  <p>Two ways to join the schedule</p>
+  <div class="path-label">Start from a quiet network</div>
+  <ol aria-label="Start from a quiet network">
+    <li>Two coldstarters listen</li>
+    <li>One initiates startup</li>
+    <li>The other joins</li>
+    <li>Both check the timing</li>
+  </ol>
+  <div class="path-label">Join an active network</div>
+  <ol aria-label="Join an active network">
+    <li>A third controller listens</li>
+    <li>It observes startup frames</li>
+    <li>It checks their timing</li>
+    <li>It joins the cycle</li>
+  </ol>
+  <p>Waking a sleeping driver allows it to hear traffic. The controller still needs the checks above before it can take a scheduled turn.</p>
+</figure></div>
 </section>
 </section>
 <section id="flexray-modeling-in-rodas">
@@ -1065,7 +1090,9 @@ dynamic slot 87 every eighth cycle.</p></li>
 </div>
 <p>Read this entry as permission to use slot 87 on A in cycles
 0, 8, 16 and so on through 56. The default <code class="docutils literal notranslate"><span class="pre">cycleOffset</span></code> is zero.
-The counter wraps after 64 cycles. To choose another pattern, set
+The counter wraps after 64 cycles. For repetitions that do not divide
+64, the interval across that wrap need not equal the repetition. To
+choose another pattern, set
 the repetition to 1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 50 or 64 and
 the offset to a value from zero through one less than the repetition.</p>
 <div class="admonition-exercise-which-reading-survives admonition">

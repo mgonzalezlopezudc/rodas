@@ -42,7 +42,10 @@ deceleration of magnitude :math:`a_{\max}`. Its stopping distance is
    d_{\text{stop}} = v \cdot t_{\text{react}} + \frac{v^2}{2 a_{\max}}
 
 The first term is the distance traveled while waiting. The second
-is the distance traveled under braking. At 30 m/s, another 100 ms
+is the distance traveled under braking. This calculation assumes a
+level road, constant speed during the wait and constant deceleration
+to rest. It does not model a leading vehicle or SUMO's car-following
+behavior. At 30 m/s, another 100 ms
 of waiting adds 3 m to the first term.
 
 .. admonition:: Exercise · Does the rear car lose 1.5 m?

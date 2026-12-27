@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -914,12 +914,15 @@ incomplete matched sets are rejected.</p>
 <h2>Try it<a class="headerlink" href="#try-it" title="Link to this heading">¶</a></h2>
 <p>Calculate the light-load contact increase from waiting. The answer is
 20/128, or 15.63 percentage points. For heavy load it is 19/128, or 14.84
-points. The interaction is approximately −0.78 points. Resampling complete
+points. To measure the <strong>interaction</strong>, subtract the light-load penalty
+from the heavy-load penalty. That gives 19/128 − 20/128, or approximately
+−0.78 percentage points. Resampling complete
 four-run episodes gave a 95% interval from −3.91 to +1.56 points, so these
 results do not establish that radio load changes the benefit of preemption.
 A late warning can arrive after the background job finishes and still be
-too late to prevent contact. Use the linked study scripts and fresh output
-directories to reproduce each campaign. <a class="reference internal" href="ch-adaptation.html"><span class="doc">24. Adapting to congestion</span></a> asks what the
+too late to prevent contact. Zero processor wait therefore does not imply
+that the entire warning path was timely. Use the linked study scripts and
+fresh output directories to reproduce each campaign. <a class="reference internal" href="ch-adaptation.html"><span class="doc">24. Adapting to congestion</span></a> asks what the
 sender knew before choosing its spacing.</p>
 </section>
 </section>

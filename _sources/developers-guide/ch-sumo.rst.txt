@@ -83,13 +83,19 @@ Follow a step and the requests it can submit
 The manager schedules ``stepTimer`` at priority −1. A regular priority
 zero event at the same time therefore sees the new traffic state.
 
-.. figure:: figures/dev_sumo_step_sequence.svg
-   :align: center
-   :width: 100%
-   :alt: The manager advances traffic, publishes the snapshot, signals completion and sends queued commands.
+.. container:: message-path
+   :name: id2
 
-   A step advances traffic, checks and publishes the observations, then
-   submits eligible commands for subsequent traffic updates.
+   What the manager does at a step boundary
+
+   #. **Advance** Ask SUMO for the next road state.
+   #. **Commit** Validate the observations and publish the snapshot.
+   #. **Notify** Emit stepCompleted so listeners can respond.
+   #. **Submit** Send eligible requests to SUMO.
+
+   A listener can read the new snapshot immediately. A request it makes
+   during this notification is too new for the submission at the end of the
+   same step.
 
 ``commitSnapshot()`` checks the speed and position bounds of the bound
 mobility modules before replacing the current snapshot. If one vehicle
@@ -187,13 +193,23 @@ network mobility. See the `manager declaration
 <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/sumo-model-architecture.md>`__ and `module anatomy
 <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/sumo-anatomy.md>`__.
 
-.. code-block:: text
+.. list-table:: A speed request made during a notification
+   :header-rows: 1
+   :class: observation-table
 
-   200 ms  manager   advance, validate and publish snapshot
-   200 ms  listener  stepCompleted -> request speed (requestedAt = 200 ms)
-   200 ms  manager   submit older requests only, retain this request
-   300 ms  manager   publish snapshot, then submit retained request
-   400 ms  manager   earliest subsequent snapshot reflecting that request
+   * - Time
+     - What happens in this order
+   * - 200 ms
+     - The manager advances traffic, validates the snapshot and publishes it.
+   * - 200 ms
+     - A listener requests a speed change during ``stepCompleted``.
+   * - 200 ms
+     - The manager submits older requests. This one has
+       ``requestedAt = 200 ms`` and stays pending.
+   * - 300 ms
+     - The manager publishes the next snapshot, then submits the request.
+   * - 400 ms
+     - This is the first snapshot that can reflect the change.
 
 The times assume 100 ms steps. An eligible submission does not guarantee that
 the vehicle reaches its target in the next sample. Traffic constraints and
@@ -209,3 +225,7 @@ snapshot, and can first affect the 600 ms snapshot. The strict comparison
 400 ms snapshot attributed to this request would require investigation. Compare
 the submitted-command trace and other traffic influences before deciding the
 manager applied it early.
+
+We have traced one request to its first possible effect. In
+:doc:`ch-its-g5`, work back from several radio transmissions to find
+how many warnings the vehicle actually issued.

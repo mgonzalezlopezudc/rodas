@@ -24,9 +24,11 @@ them. With a 100 ms step the first lower speed samples are 1000 and 1100 ms.
 The difference in application is only 2.660 ms, yet the samples differ by
 100 ms. At 895 ms both commands make the 900 ms submission. At 899 ms both
 miss it. Their first lower samples are respectively 1000 ms and 1100 ms in
-both layouts. The simulation publishes a sample before submitting newly
-queued commands. For this free-flow case the first lower sample is at the
-second step boundary strictly after actuation. This rule must be checked
+both layouts. At a traffic boundary the simulation publishes a sample before
+submitting newly queued commands to SUMO. The command can then affect the following
+sample, which explains the extra step between submission and observation.
+For this free-flow case the first lower sample is at the second step boundary
+strictly after actuation. This rule must be checked
 again when other controllers or car following constrain motion.
 
 .. figure:: /experiments/platform/phase.png
@@ -48,7 +50,8 @@ Download :download:`phase.csv </experiments/platform/phase.csv>` and
 step and incident, subtract distributed ``reaction_ms`` from domain
 ``reaction_ms``. Repeat with zonal in place of domain. The reaction column
 is elapsed time from the incident, so subtraction gives the same difference
-as subtracting absolute response times. A positive value means the domain or zonal car first slowed later.
+as subtracting absolute response times. A positive value means the first
+lower speed sample occurred later in the domain or zonal layout.
 For the 898 ms incident with a 100 ms step, find 102 ms in the distributed
 row and 202 ms in the domain row. The difference is 100 ms. To recover
 the absolute times, add 898 ms to each value.
@@ -94,9 +97,10 @@ the absolute times, add 898 ms to each value.
 
 Zonal ties distributed in all 600 pairs. No domain pair is earlier. The
 1 ms sweep has equal numbers of 1, 2, 3, 4 and 5 ms differences. At larger
-steps, the 5 ms schedule repeats inside each step. For example, 15 cases
-at 20 ms contribute 300 ms in total. Three cases at 100 ms also contribute
-300 ms. Dividing either by 100 gives 3 ms. The equal means conceal changes
+steps, the 5 ms schedule repeats inside each step. A coarser step makes
+boundary crossings less frequent on this grid, but each crossing costs more
+sampled time. For example, 15 cases at 20 ms contribute 300 ms in total.
+Three cases at 100 ms also contribute 300 ms. Dividing either by 100 gives 3 ms. The equal means conceal changes
 in both frequency and magnitude. The mean onboard delay difference is about
 2.661 ms and need not equal the sampled 3 ms mean.
 

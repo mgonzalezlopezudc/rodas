@@ -64,6 +64,9 @@ reading a block of memory needs every byte. Replacing the first update
 with the second can improve the age of the displayed speed and ruin
 the diagnostic transfer.
 
+Increasing the bit rate shortens transmission. A sender may still
+have to wait for a poll, a reserved slot or another frame to finish.
+
 The consequences of a fault matter too. A **fail-safe** design enters
 a specified safe state, perhaps by disabling a function. A
 **fail-operational** design continues to provide the function under
@@ -113,14 +116,27 @@ These numbers illustrate a budget. In a run, measure the variation
 between messages (**jitter**) as well as the mean. The largest delay
 you observe depends on which traffic patterns you try.
 
-.. figure:: figures/automotive_latency_budget.png
-   :align: center
-   :width: 100%
-   :alt: Several stages contribute to the elapsed time between a sensor reading and an actuator command.
+.. container::
+   :name: id1
 
-   Follow the stages in panel A. Panel B relates the access and delivery
-   mechanisms to familiar network concepts. The deadline is a design
-   target to check against the measured delay.
+   .. raw:: html
+
+      <figure class="signal-chart" aria-label="What changes when the bit rate doubles?">
+        <p>What changes when the bit rate doubles?</p>
+        <div class="measure"><strong>Original rate</strong><span>1 + 0.2 + 1 = 2.2 ms</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wait" style="--span: 45.455%"></span>
+          <span class="wire" style="--span: 9.09%"></span>
+          <span class="work" style="--span: 45.455%"></span>
+        </div>
+        <div class="measure"><strong>Twice the rate</strong><span>1 + 0.1 + 1 = 2.1 ms</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wait" style="--span: 45.455%"></span>
+          <span class="wire" style="--span: 4.545%"></span>
+          <span class="work" style="--span: 45.455%"></span>
+        </div>
+        <p>Read each bar from left to right. Waiting for access (striped) and processing (green) each take 1 ms. Only the time on the wire (blue) shrinks. Both totals exceed the 2 ms deadline.</p>
+      </figure>
 
 .. _ug:sec:automotive:domains:
 
@@ -137,23 +153,41 @@ diagnostics provide displays, media and access for maintenance.
 Imagine tracing the cable from the front left wheel. Where does it
 end, and which computer calculates the response?
 
-1. In a **distributed** design a dedicated ECU near the sensor handles
-   its data on a local bus.
-2. In a **domain** design the chassis controller can process the readings
-   from all four wheels together. A gateway passes data to other domains.
-3. In a **zonal** design the wheel sensor shares a nearby gateway with
-   other devices in the same part of the car, perhaps even a lamp.
-   A high-capacity link, the **backbone**, carries the data to a central
-   computer. The local cables may be shorter, while the central
-   processor and the backbone now have to serve many functions.
+.. container::
+   :name: id2
 
-.. figure:: figures/automotive_ee_evolution.png
-   :align: center
-   :width: 100%
-   :alt: Controller layouts group vehicle electronics by individual function, related functions or physical location.
+   .. raw:: html
 
-   Compare where the wires meet and where the processing occurs.
-   These are example layouts. A vehicle can combine elements of all three.
+      <figure class="route-map" aria-label="One wheel speed reading, three ways to use it">
+        <p>One wheel speed reading, three ways to use it</p>
+        <div class="path-label">Distributed · one local function</div>
+        <ol aria-label="Distributed · one local function">
+          <li>Wheel sensor</li>
+          <li>Nearby brake ECU</li>
+        </ol>
+        <div class="branch">The local controller processes the reading.</div>
+        <div class="path-label">Domain · one group of related functions</div>
+        <ol aria-label="Domain · one group of related functions">
+          <li>Wheel sensor</li>
+          <li>Chassis controller</li>
+        </ol>
+        <div class="branch">All four wheels can report to the same chassis controller.</div>
+        <div class="path-label">Zonal · one part of the car</div>
+        <ol aria-label="Zonal · one part of the car">
+          <li>Wheel sensor</li>
+          <li>Front left gateway</li>
+          <li>Backbone</li>
+          <li>Central computer</li>
+        </ol>
+        <div class="branch">A lamp and a wheel sensor can share the gateway because they are close together.</div>
+        <p>Follow the signal to the computer that uses it, shown in green. A vehicle can combine elements of all three layouts.</p>
+      </figure>
+
+In the zonal example the **backbone** is the high-capacity link that
+carries readings from several parts of the car. Grouping devices by
+location can shorten local cables. It also brings traffic from unrelated
+functions together on the way to the central computer. Later we will ask
+how long a brake command can wait behind a camera frame.
 
 .. _ug:sec:automotive:protocol-landscape:
 

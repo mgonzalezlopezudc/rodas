@@ -42,7 +42,7 @@ through the fault. The listener's ``canRec`` measures receive errors at
 a different controller. Inspect both, because one event changes these
 counters by different amounts in the configured fault sequence.
 
-.. figure:: media/topology.png
+.. figure:: media/topology3.png
    :align: center
    :width: 80%
    :alt: A faulty transmitter, a healthy transmitter and an observer share a CAN bus.

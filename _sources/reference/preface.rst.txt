@@ -55,6 +55,12 @@ and the powertrain controller never loses. Yet each application receives
 20 frames from its two peers. A controller that loses arbitration waits
 and tries again. Check your reasoning in :doc:`/users-guide/ch-can`.
 
+Keep the three controllers in your notes for
+:doc:`/users-guide/ch-reading-results`. Later, the
+:doc:`arbitration lab </showcases/can/arbitration/doc/index>` uses four
+controllers, including one for the brakes. The same rule chooses the
+winner, but the waiting times and loss counts change.
+
 Keep a notebook
 ---------------
 

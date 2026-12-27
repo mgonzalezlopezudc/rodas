@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -866,7 +866,7 @@
           <section id="how-rodas-verifies-its-models">
 <h1>How RODAS verifies its models<a class="headerlink" href="#how-rodas-verifies-its-models" title="Link to this heading">¶</a></h1>
 <figure>
-<p><img alt="A test instrument connected to a car’s controller shows two pulses on the upper trace and only one on the lower trace." src="../_images/test-management.webp" /></p>
+<p><a class="reference internal" href="../_images/test-management.webp"><img alt="A test instrument connected to a car’s controller shows two pulses on the upper trace and only one on the lower trace." src="../_images/test-management.webp" style="width: 100%;" /></a></p>
 </figure>
 <p>A sender puts two valid frames on a Controller Area Network (CAN). The receiver’s application sees only the first. Did the second frame get lost on the bus, or did the receiver filter it out?</p>
 <p>The distinction matters because a controller should acknowledge a valid frame even when its filter blocks delivery to the application. To tell what happened, you need to watch the controller as well as the application.</p>
@@ -914,7 +914,7 @@
 </section>
 <section id="review-a-claim-independently">
 <h2>Review a claim independently<a class="headerlink" href="#review-a-claim-independently" title="Link to this heading">¶</a></h2>
-<p><img alt="A requirement leads to a fixture, independent review, execution and controls, recorded evidence and suite review. A missed fault or an overstatement sends the test and claim back for revision." src="../_images/test-lifecycle.svg" /></p>
+<p><a class="reference internal" href="../_images/test-lifecycle.svg"><img alt="A requirement leads to a fixture, independent review, execution and controls, recorded evidence and suite review. A missed fault or an overstatement sends the test and claim back for revision." src="../_images/test-lifecycle.svg" style="width: 100%;" /></a></p>
 <p>In a <strong>black-box review</strong>, the reviewer works from the test, its configuration, test-side helpers and applicable references. Withhold the model implementation, the proposed fix and earlier verdicts so the reviewer can form an independent expectation.</p>
 <p>Assign one fresh reviewer per new, renamed or edited test file. A change to the claims alone also needs review. Supply the exact version the reviewer will assess.</p>
 <p>Ask the reviewer to derive the stimulus, observation and failure condition <strong>before</strong> reading the proposed claims. Then ask what incorrect behavior could still pass. If a counterexample survives, strengthen the test or narrow the claim. Have the reviewer verify the final version. The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/tests/quality/README.md#review-a-change">review procedure</a> explains how to select a reviewer and record the result.</p>

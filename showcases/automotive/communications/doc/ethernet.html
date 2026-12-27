@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -939,11 +939,13 @@ commands exactly once.</p>
 <p>To reproduce the plot, run phase 4 from the repository root and pass its
 result directory to the plotting script in the OMNeT++ Python environment.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>examples/automotive/check_communications.py<span class="w"> </span>--phase<span class="w"> </span><span class="m">4</span>
-python3<span class="w"> </span>showcases/automotive/communications/plot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$RESULTS</span><span class="s2">"</span><span class="w"> </span>out/deadlines.svg
 </pre></div>
 </div>
-<p>Set <code class="docutils literal notranslate"><span class="pre">RESULTS</span></code> to the directory printed by the first command before
-running the second.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">RESULTS</span></code> to the directory that command prints, for example
+<code class="docutils literal notranslate"><span class="pre">RESULTS=/path/to/the/printed/directory</span></code>, then run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>showcases/automotive/communications/plot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$RESULTS</span><span class="s2">"</span><span class="w"> </span>out/deadlines.svg
+</pre></div>
+</div>
 </section>
 <section id="what-survives-a-link-failure">
 <h2>What survives a link failure?<a class="headerlink" href="#what-survives-a-link-failure" title="Link to this heading">¶</a></h2>

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -919,7 +919,9 @@ transmission reaches two applications in this network.</p>
 <section id="follow-a-single-message">
 <h2>Follow a single message<a class="headerlink" href="#follow-a-single-message" title="Link to this heading">¶</a></h2>
 <p>A <strong>vector</strong> records a sequence of values and their sample times.
-Export the queue and controller vectors from the <code class="docutils literal notranslate"><span class="pre">.vec</span></code> file.</p>
+The sample time says when the statistic was recorded. The value can
+describe an interval that began earlier. Export the queue and controller
+vectors from the <code class="docutils literal notranslate"><span class="pre">.vec</span></code> file.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>opp_scavetool<span class="w"> </span><span class="nb">export</span><span class="w"> </span>-F<span class="w"> </span>CSV-R<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-f<span class="w"> </span><span class="s1">'name =~ "queueingTime:vector" OR name =~ "canTxDelay:vector"'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/delay.csv"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>/*.vec

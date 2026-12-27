@@ -35,7 +35,7 @@ The nominal rate is 500 kbps. CAN FD sends data at 2 Mbps and CAN XL at
 10 Mbps. The twelve configurations in :download:`omnetpp.ini
 <../omnetpp.ini>` try four stuffing cases for each format.
 
-.. figure:: media/topology.png
+.. figure:: media/topology1.png
    :align: center
    :width: 75%
    :alt: One controller sends frames with a chosen byte pattern. A second controller records reception.

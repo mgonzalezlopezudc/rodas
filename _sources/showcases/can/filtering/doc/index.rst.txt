@@ -57,7 +57,7 @@ In ``VirtualChannelFiltering``, each receiver has its own
 ``can[0].mac.acceptanceFilter``. In ``UnfilteredComparison`` all four
 leave the filter empty.
 
-.. figure:: media/topology.png
+.. figure:: media/topology4.png
    :align: center
    :width: 85%
    :alt: One gateway sends to four controllers, each interested in a different stream.
@@ -155,8 +155,13 @@ Run the experiment
    cd showcases/can/filtering
    rodas --release -u Cmdenv -r 0 -c VirtualChannelFiltering
    rodas --release -u Cmdenv -r 0 -c UnfilteredComparison
-   tshark -r - -c 6 < results/canxl_backbone.pcap
    python3 plot_results.py
+
+Optionally inspect the first six captured frames with TShark:
+
+.. code-block:: bash
+
+   tshark -r - -c 6 < results/canxl_backbone.pcap
 
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanFilteringShowcase.ned <../CanFilteringShowcase.ned>`,

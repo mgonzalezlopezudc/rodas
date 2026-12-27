@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -996,16 +996,37 @@ controller may transmit.</p></li>
 </section>
 <section id="follow-identity-through-conversion">
 <h2>Follow identity through conversion<a class="headerlink" href="#follow-identity-through-conversion" title="Link to this heading">¶</a></h2>
-<p>The <a class="reference internal" href="../users-guide/ch-automotive-ethernet.html"><span class="doc">automotive Ethernet lab</span></a>
-compares the actuator and monitoring paths. The <a class="reference external" href="../ned/rodas.applications.automotive.gateway.CanGateway.html">gateway declaration</a> exposes
+<p>Recall the actuator and monitoring paths in
+<a class="reference internal" href="../users-guide/ch-automotive-platform.html"><span class="doc">the vehicle platform</span></a>.
+The monitor receives a copy over <a class="reference internal" href="../users-guide/ch-automotive-ethernet.html"><span class="doc">switched Ethernet</span></a>. How can you match it to the
+command sent to the actuator? The <a class="reference external" href="../ned/rodas.applications.automotive.gateway.CanGateway.html">gateway declaration</a> exposes
 <code class="docutils literal notranslate"><span class="pre">processingTime</span></code> and queue capacity. Follow service completion in the
 <a class="reference external" href="../cpp/CanGateway_8cc.html">gateway handler</a> and the command layout in
 <code class="docutils literal notranslate"><span class="pre">BrakeCommand.h</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>input arrival     gateway queue    admit CAN packet or drop on capacity
-service finish    gateway         write FlexRay buffer and Ethernet copy
-slot boundary     controller      select buffer value for this slot
-reception         actuator/sink   decode command and check validity
-</pre></div>
+<div class="table-wrapper observation-table docutils container" id="id1">
+<table class="observation-table docutils align-default" id="id1">
+<caption><span class="caption-text">One command, two outputs</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Observation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Arrival</p></td>
+<td><p>The gateway admits the CAN packet or drops it if the queue is full.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Service completion</p></td>
+<td><p>The gateway writes the FlexRay buffer and sends the Ethernet copy.</p></td>
+</tr>
+<tr class="row-even"><td><p>Slot boundary</p></td>
+<td><p>The FlexRay controller selects the buffered value for this slot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reception</p></td>
+<td><p>Check the command at each destination. The monitor can receive
+its copy before the actuator.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <p>The command serial and generation time are carried in the command snapshot.
 They identify the same demand across conversions. The packet tree ID can
@@ -1023,6 +1044,8 @@ under load, so inspect admission and completion as well as the actuator.
 The snapshot’s serial and generation time should still match across the
 conversion. A mismatched serial or an output before service completion would
 contradict the intended path.</p>
+<p>The actuator has accepted a command. When can you see the vehicle
+slow down? <a class="reference internal" href="ch-sumo.html"><span class="doc">Eclipse SUMO Integration Architecture</span></a> follows the command into the traffic simulator.</p>
 </section>
 </section>
 

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -1005,12 +1005,13 @@ with the same priority run in order of arrival.</p>
 job at time zero. A 2 ms foreground job arrives at 2 ms. Its relative
 deadline is 2 ms, so it must finish at 4 ms. Sending its result takes a
 further 0.5 ms on a separate output.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/automotive_gateway_ecu_platform.png"><img alt="A command can wait first for processor time and then for a scheduled network transmission." src="../_images/automotive_gateway_ecu_platform.png" style="width: 100%;" />
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/schedule.png"><img alt="The foreground job runs from 2 to 4 ms with preemption and from 6 to 8 ms without it." src="../_images/schedule.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Panel A locates the processor on the command path. In panel B both
-runs have 8 ms of work. Compare when the foreground job finishes.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+<p><span class="caption-text">Compare the end of the green interval with the separate output row.
+The processor finishes the foreground job 0.5 ms before the packet
+leaves. The red line marks the deadline missed in each run.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -1066,16 +1067,19 @@ offset gives 1,080 counts (<code class="docutils literal notranslate"><span clas
 is <code class="docutils literal notranslate"><span class="pre">38</span> <span class="pre">04</span></code> in little-endian order and <code class="docutils literal notranslate"><span class="pre">04</span> <span class="pre">38</span></code> in big-endian order.
 For a field spanning only part of a byte, also check the start bit and
 the database’s bit-numbering convention.</p>
-<figure class="align-center" id="id3">
-<a class="reference internal image-reference" href="../_images/automotive_signal_packing_and_gateway.png"><img alt="A signal occupies selected bits in a message. The gateway maps incoming data to outgoing networks." src="../_images/automotive_signal_packing_and_gateway.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">In panel A, follow one value through the two byte orders. Distinguish
-unused bits within the signal payload from the padding added by
-Ethernet. In panel B, count how many values survive on each output
-when a second update arrives before the next FlexRay slot.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id3">
+<figure class="bit-chart" aria-label="One speed, two byte orders">
+  <p>One speed, two byte orders</p>
+  <div>Little-endian · low byte first</div>
+  <div class="bits" style="--cells: 2">
+    <span class="key">38</span><span class="bit">04</span>
+  </div>
+  <div>Big-endian · high byte first</div>
+  <div class="bits" style="--cells: 2">
+    <span class="bit">04</span><span class="key">38</span>
+  </div>
+  <p>Both rows encode 54 km/h. The low byte (green) moves. If the receiver reads the first row as big-endian, it gets 0x3804, or 14,340 counts. At 0.05 km/h per count that would mean 717 km/h.</p>
+</figure></div>
 <p>Choose a Python helper in <code class="docutils literal notranslate"><span class="pre">python/rodas/automotive/</span></code> based on what
 your file describes.</p>
 <ul class="simple">

@@ -36,7 +36,9 @@ particular frame. Its configuration already tells it which identifier
 to watch. Here the client begins with a service identifier, instance
 and version. **Service discovery (SOME/IP-SD)** supplies the missing
 IP address and port. The client can then make several different calls
-to that endpoint.
+to that endpoint. Discovery establishes where to send a request. It
+does not establish that the method will reply or that the reply will
+arrive before the client timeout.
 
 In the RODAS example a **remote procedure call** (RPC) has two parts.
 The ``REQUEST`` names the service and method and carries the argument.
@@ -47,14 +49,18 @@ Other SOME/IP exchanges include one-way commands that require no reply,
 subscriptions to groups of events, and fields that clients can read,
 write or monitor for changes. The example uses only request and response.
 
-.. figure:: figures/someip_architecture_and_sd.png
-   :align: center
-   :width: 100%
-   :alt: A client discovers an endpoint and calls a method. The response carries the request identifier.
+.. container:: message-path
+   :name: id1
 
-   Panel A shows the service and its clients. In panel B follow discovery,
-   the echo call and the offer's expiry. Use panel C to match the request
-   and response in a capture.
+   Follow one echo call
+
+   #. **Find** The client asks who provides the service.
+   #. **Offer** The provider returns its address and port.
+   #. **Request** The client sends the argument to that endpoint.
+   #. **Response** The provider echoes the argument and request ID.
+
+   The first two messages locate the provider. The last two carry the call.
+   A capture can show a valid offer even when no response ever arrives.
 
 How to read a capture
 ~~~~~~~~~~~~~~~~~~~~~
@@ -63,7 +69,7 @@ Start with a call. You want to identify the operation, find the
 argument and match a later reply to this request even if several
 clients use the same service. Each SOME/IP message starts with a
 16-byte header. Read it in four groups of four bytes, most significant
-byte first, as in panel C.
+byte first. The example below uses service ``0x1234`` and method 1.
 
 #. The **message ID** identifies the service and its method or event.
    Each ID occupies two bytes.
@@ -91,36 +97,48 @@ To find discovery messages, look for service ``0xFFFF`` and method
    the service unavailable and restarts discovery. A server that goes
    silent can therefore remain listed until expiry.
 
-When many controllers start at once, they can flood the network with
-announcements. The discovery sequence in panel B spreads out the first
-announcements with a random wait, repeats them at increasing intervals,
-then switches to periodic offers.
+If every controller advertises its services immediately at startup,
+the announcements can compete for the same link. A random initial
+wait spreads out the first offers. Periodic offers can then refresh
+the information held by clients. In the ``Multicast`` example the
+provider waits between 140 and 150 ms before starting and sends cyclic
+offers every 300 ms.
 
-.. figure:: figures/someip_patterns_and_sd_phases.png
-   :align: center
-   :width: 100%
-   :alt: SOME/IP supports calls, one-way messages, events and fields. Discovery uses a sequence of startup phases.
+.. container::
+   :name: id2
 
-   Find the request and its reply in panel A. The other patterns
-   include sending without a reply, publishing events and accessing
-   fields. Panel B shows how a full implementation can spread out
-   service announcements at startup and divide a large message into
-   smaller UDP packets. The echo example uses a single small request.
+   .. raw:: html
 
-.. admonition:: Read a 20-byte SOME/IP request
+      <figure class="bit-chart" aria-label="Read a 20-byte SOME/IP request">
+        <p>Read a 20-byte SOME/IP request</p>
+        <div>Bytes 0–3 · service and method</div>
+        <div class="bits" style="--cells: 4">
+          <span class="key">12</span><span class="key">34</span><span class="bit">00</span><span class="bit">01</span>
+        </div>
+        <div>Bytes 4–7 · length</div>
+        <div class="bits" style="--cells: 4">
+          <span class="bit">00</span><span class="bit">00</span><span class="bit">00</span><span class="bit">0C</span>
+        </div>
+        <div>Bytes 8–11 · client and session</div>
+        <div class="bits" style="--cells: 4">
+          <span class="key">00</span><span class="key">01</span><span class="bit">00</span><span class="bit">01</span>
+        </div>
+        <div>Bytes 12–15 · protocol version, interface version, type, return code</div>
+        <div class="bits" style="--cells: 4">
+          <span class="bit">01</span><span class="bit">01</span><span class="other">00</span><span class="bit">00</span>
+        </div>
+        <div>Bytes 16–19 · argument</div>
+        <div class="bits" style="--cells: 4">
+          <span class="bit">12</span><span class="bit">34</span><span class="bit">56</span><span class="bit">78</span>
+        </div>
+        <p>Read each pair of hexadecimal digits as one byte. The length field counts the twelve bytes that follow it. The message type at byte 14 tells us this is a request.</p>
+      </figure>
 
-   A client calls method 1 on service ``0x1234`` with a four-byte
-   argument. The UDP payload contains these bytes.
+.. admonition:: Match the reply
 
-   ``12 34 00 01 | 00 00 00 0C | 00 01 00 01 | 01 01 00 00 | 12 34 56 78``
-
-   - ``12 34 00 01`` selects service ``0x1234`` and method 1.
-   - ``00 00 00 0C`` counts 12 remaining bytes, eight in the header
-     and four in the argument.
-   - ``00 01 00 01`` identifies client 1 and session 1.
-   - ``01 01 00 00`` specifies protocol and interface version 1,
-     a request and return code zero.
-   - ``12 34 56 78`` carries the argument.
+   This client uses ID 1 and session 1. The request names service
+   ``0x1234`` and method 1, and carries the argument ``0x12345678``.
+   Which byte would change in a successful reply?
 
    The echo server changes the message type to ``0x80`` and returns
    the same argument. Match the service, method, client and session
@@ -234,7 +252,7 @@ Diagnose a missing reply
    **Find the first request.** With the wrong instance the client
    finds no suitable offer and starts no call timer. With the wrong
    method it discovers an endpoint and makes two unanswered calls.
-   Only the second trace contains method requests.
+   Look for method requests in the trace with two timeouts.
 
 Use :doc:`the failure exercise </design-guide/ch-failures>` to choose
 observations that distinguish an unavailable service from a lost reply.

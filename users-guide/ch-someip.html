@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -890,7 +890,9 @@ particular frame. Its configuration already tells it which identifier
 to watch. Here the client begins with a service identifier, instance
 and version. <strong>Service discovery (SOME/IP-SD)</strong> supplies the missing
 IP address and port. The client can then make several different calls
-to that endpoint.</p>
+to that endpoint. Discovery establishes where to send a request. It
+does not establish that the method will reply or that the reply will
+arrive before the client timeout.</p>
 <p>In the RODAS example a <strong>remote procedure call</strong> (RPC) has two parts.
 The <code class="docutils literal notranslate"><span class="pre">REQUEST</span></code> names the service and method and carries the argument.
 The <code class="docutils literal notranslate"><span class="pre">RESPONSE</span></code> repeats the client ID and session ID so the client can
@@ -898,22 +900,24 @@ match the reply to its call.</p>
 <p>Other SOME/IP exchanges include one-way commands that require no reply,
 subscriptions to groups of events, and fields that clients can read,
 write or monitor for changes. The example uses only request and response.</p>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/someip_architecture_and_sd.png"><img alt="A client discovers an endpoint and calls a method. The response carries the request identifier." src="../_images/someip_architecture_and_sd.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Panel A shows the service and its clients. In panel B follow discovery,
-the echo call and the offer’s expiry. Use panel C to match the request
-and response in a capture.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="message-path docutils container" id="id1">
+<p>Follow one echo call</p>
+<ol class="arabic simple">
+<li><p><strong>Find</strong> The client asks who provides the service.</p></li>
+<li><p><strong>Offer</strong> The provider returns its address and port.</p></li>
+<li><p><strong>Request</strong> The client sends the argument to that endpoint.</p></li>
+<li><p><strong>Response</strong> The provider echoes the argument and request ID.</p></li>
+</ol>
+<p>The first two messages locate the provider. The last two carry the call.
+A capture can show a valid offer even when no response ever arrives.</p>
+</div>
 <section id="how-to-read-a-capture">
 <h3>How to read a capture<a class="headerlink" href="#how-to-read-a-capture" title="Link to this heading">¶</a></h3>
 <p>Start with a call. You want to identify the operation, find the
 argument and match a later reply to this request even if several
 clients use the same service. Each SOME/IP message starts with a
 16-byte header. Read it in four groups of four bytes, most significant
-byte first, as in panel C.</p>
+byte first. The example below uses service <code class="docutils literal notranslate"><span class="pre">0x1234</span></code> and method 1.</p>
 <ol class="arabic simple">
 <li><p>The <strong>message ID</strong> identifies the service and its method or event.
 Each ID occupies two bytes.</p></li>
@@ -941,35 +945,42 @@ endpoint refreshes the timer. If the timer expires, the client marks
 the service unavailable and restarts discovery. A server that goes
 silent can therefore remain listed until expiry.</p></li>
 </ol>
-<p>When many controllers start at once, they can flood the network with
-announcements. The discovery sequence in panel B spreads out the first
-announcements with a random wait, repeats them at increasing intervals,
-then switches to periodic offers.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/someip_patterns_and_sd_phases.png"><img alt="SOME/IP supports calls, one-way messages, events and fields. Discovery uses a sequence of startup phases." src="../_images/someip_patterns_and_sd_phases.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Find the request and its reply in panel A. The other patterns
-include sending without a reply, publishing events and accessing
-fields. Panel B shows how a full implementation can spread out
-service announcements at startup and divide a large message into
-smaller UDP packets. The echo example uses a single small request.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
-<div class="admonition-read-a-20-byte-some-ip-request admonition">
-<p class="admonition-title">Read a 20-byte SOME/IP request</p>
-<p>A client calls method 1 on service <code class="docutils literal notranslate"><span class="pre">0x1234</span></code> with a four-byte
-argument. The UDP payload contains these bytes.</p>
-<p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">34</span> <span class="pre">00</span> <span class="pre">01</span> <span class="pre">|</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">0C</span> <span class="pre">|</span> <span class="pre">00</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">01</span> <span class="pre">|</span> <span class="pre">01</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">|</span> <span class="pre">12</span> <span class="pre">34</span> <span class="pre">56</span> <span class="pre">78</span></code></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">34</span> <span class="pre">00</span> <span class="pre">01</span></code> selects service <code class="docutils literal notranslate"><span class="pre">0x1234</span></code> and method 1.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">00</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">0C</span></code> counts 12 remaining bytes, eight in the header
-and four in the argument.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">00</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">01</span></code> identifies client 1 and session 1.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">01</span> <span class="pre">01</span> <span class="pre">00</span> <span class="pre">00</span></code> specifies protocol and interface version 1,
-a request and return code zero.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">34</span> <span class="pre">56</span> <span class="pre">78</span></code> carries the argument.</p></li>
-</ul>
+<p>If every controller advertises its services immediately at startup,
+the announcements can compete for the same link. A random initial
+wait spreads out the first offers. Periodic offers can then refresh
+the information held by clients. In the <code class="docutils literal notranslate"><span class="pre">Multicast</span></code> example the
+provider waits between 140 and 150 ms before starting and sends cyclic
+offers every 300 ms.</p>
+<div class="docutils container" id="id2">
+<figure class="bit-chart" aria-label="Read a 20-byte SOME/IP request">
+  <p>Read a 20-byte SOME/IP request</p>
+  <div>Bytes 0–3 · service and method</div>
+  <div class="bits" style="--cells: 4">
+    <span class="key">12</span><span class="key">34</span><span class="bit">00</span><span class="bit">01</span>
+  </div>
+  <div>Bytes 4–7 · length</div>
+  <div class="bits" style="--cells: 4">
+    <span class="bit">00</span><span class="bit">00</span><span class="bit">00</span><span class="bit">0C</span>
+  </div>
+  <div>Bytes 8–11 · client and session</div>
+  <div class="bits" style="--cells: 4">
+    <span class="key">00</span><span class="key">01</span><span class="bit">00</span><span class="bit">01</span>
+  </div>
+  <div>Bytes 12–15 · protocol version, interface version, type, return code</div>
+  <div class="bits" style="--cells: 4">
+    <span class="bit">01</span><span class="bit">01</span><span class="other">00</span><span class="bit">00</span>
+  </div>
+  <div>Bytes 16–19 · argument</div>
+  <div class="bits" style="--cells: 4">
+    <span class="bit">12</span><span class="bit">34</span><span class="bit">56</span><span class="bit">78</span>
+  </div>
+  <p>Read each pair of hexadecimal digits as one byte. The length field counts the twelve bytes that follow it. The message type at byte 14 tells us this is a request.</p>
+</figure></div>
+<div class="admonition-match-the-reply admonition">
+<p class="admonition-title">Match the reply</p>
+<p>This client uses ID 1 and session 1. The request names service
+<code class="docutils literal notranslate"><span class="pre">0x1234</span></code> and method 1, and carries the argument <code class="docutils literal notranslate"><span class="pre">0x12345678</span></code>.
+Which byte would change in a successful reply?</p>
 <p>The echo server changes the message type to <code class="docutils literal notranslate"><span class="pre">0x80</span></code> and returns
 the same argument. Match the service, method, client and session
 IDs to the request. The RODAS client also checks the sender’s
@@ -1070,7 +1081,7 @@ from <code class="docutils literal notranslate"><span class="pre">WrongInstance<
 <p><strong>Find the first request.</strong> With the wrong instance the client
 finds no suitable offer and starts no call timer. With the wrong
 method it discovers an endpoint and makes two unanswered calls.
-Only the second trace contains method requests.</p>
+Look for method requests in the trace with two timeouts.</p>
 </div>
 <p>Use <a class="reference internal" href="../design-guide/ch-failures.html"><span class="doc">the failure exercise</span></a> to choose
 observations that distinguish an unavailable service from a lost reply.</p>

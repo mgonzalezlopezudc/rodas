@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -1024,8 +1024,11 @@ The frame must also satisfy the rule’s VCID condition.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>showcases/can/filtering
 rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span>-c<span class="w"> </span>VirtualChannelFiltering
 rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span>-c<span class="w"> </span>UnfilteredComparison
-tshark<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>-c<span class="w"> </span><span class="m">6</span><span class="w"> </span>&lt;<span class="w"> </span>results/canxl_backbone.pcap
 python3<span class="w"> </span>plot_results.py
+</pre></div>
+</div>
+<p>Optionally inspect the first six captured frames with TShark:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tshark<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>-c<span class="w"> </span><span class="m">6</span><span class="w"> </span>&lt;<span class="w"> </span>results/canxl_backbone.pcap
 </pre></div>
 </div>
 <p>Download <a class="reference download internal" download="" href="../../../../_downloads/5ed071c7bc94d04ff8c2d22a49de960c/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">omnetpp.ini</span></code></a>,

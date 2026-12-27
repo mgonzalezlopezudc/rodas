@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -933,14 +933,39 @@ transmit. From <code class="docutils literal notranslate"><span class="pre">READ
 establish a new schedule (coldstart), or join an existing one. Check
 for <code class="docutils literal notranslate"><span class="pre">NORMAL_ACTIVE</span></code> before looking for a periodic transmission.
 A node in <code class="docutils literal notranslate"><span class="pre">NORMAL_PASSIVE</span></code> can still receive.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/dev_flexray_poc_states.png"><img alt="The controller moves from configuration through wakeup and startup to operation. A fault can lead to passive operation or halt." src="../_images/dev_flexray_poc_states.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">The 17 states of <code class="docutils literal notranslate"><span class="pre">FlexRayController::State</span></code>. Follow the
-coldstart path for a leader or the integration path for a late joiner.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="table-wrapper observation-table docutils container" id="id2">
+<table class="observation-table docutils align-default" id="id2">
+<caption><span class="caption-text">Read the controller state before interpreting bus silence</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>State or phase</p></th>
+<th class="head"><p>What to inspect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>READY</p></td>
+<td><p>Has the host issued a wakeup or run command?</p></td>
+</tr>
+<tr class="row-odd"><td><p>WAKEUP_LISTEN or WAKEUP_SEND</p></td>
+<td><p>Is the driver listening for activity or sending the wakeup pattern?</p></td>
+</tr>
+<tr class="row-even"><td><p>Coldstart or integration</p></td>
+<td><p>Is the node initiating a schedule or checking startup frames from other nodes?</p></td>
+</tr>
+<tr class="row-odd"><td><p>NORMAL_ACTIVE</p></td>
+<td><p>Which buffers and channels can transmit in this cycle?</p></td>
+</tr>
+<tr class="row-even"><td><p>NORMAL_PASSIVE</p></td>
+<td><p>Look for received frames and clock corrections while transmission is inhibited.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HALT</p></td>
+<td><p>Find the failure that stopped communication before inspecting the queue.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are checkpoints in <code class="docutils literal notranslate"><span class="pre">FlexRayController::State</span></code>. Its 17 states
+also distinguish the intermediate listening, retry and consistency checks.
+A joining controller need not pass through every state.</p>
 <p>For a static slot 3 configured on both channels, follow these events.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">FlexRayDemoApp</span></code> sends <strong>one request per channel</strong>. The
@@ -1081,12 +1106,34 @@ data through <code class="docutils literal notranslate"><span class="pre">assemb
 release on either side of slot 3 assembly. The <a class="reference external" href="../ned/rodas.linklayer.flexray.FlexRayController.html">controller declaration</a> identifies the
 module. Follow <code class="docutils literal notranslate"><span class="pre">assembleFrame()</span></code> and <code class="docutils literal notranslate"><span class="pre">FRAME_SENT</span></code> in the <a class="reference external" href="../cpp/FlexRayController_8cc.html">controller
 handler</a>. The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-model-architecture.md">design record</a> and <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-anatomy.md">module anatomy</a> explain buffer ownership and versions.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>before slot        host -&gt; controller   write sample 41 to buffer
-slot boundary      controller           assemble frame with sample 41
-before action      host -&gt; controller   update buffer to sample 42
-action point       controller -&gt; PHY   transmit assembled sample 41
-FRAME_SENT         controller           retire only the version sent
-</pre></div>
+<p>Imagine two successive samples, 41 and 42. These labels help us follow
+the writes. The exercise below uses the version numbers from the lab.</p>
+<div class="table-wrapper observation-table docutils container" id="id4">
+<table class="observation-table docutils align-default" id="id4">
+<caption><span class="caption-text">A write between assembly and transmission</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>When</p></th>
+<th class="head"><p>Controller state</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Before the slot</p></td>
+<td><p>The host writes sample 41 to the buffer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slot boundary</p></td>
+<td><p>The controller assembles a frame containing 41.</p></td>
+</tr>
+<tr class="row-even"><td><p>Before the action point</p></td>
+<td><p>The host writes 42. The assembled frame still contains 41.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Action point</p></td>
+<td><p>The controller hands the frame containing 41 to the PHY.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FRAME_SENT</span></code></p></td>
+<td><p>Only the version just sent can be retired.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <p>The last step matters for a single-shot buffer. A newer write must remain
 available for a later eligible slot. The recorder in the workload lab records
@@ -1104,6 +1151,9 @@ and version 6 in the second at 30.208 ms.
 Startup and eligibility still matter, so compare established cycles rather
 than assuming the first release is sent. A wire record containing a post-boundary
 write in the already assembled frame would contradict the boundary rule.</p>
+<p>What if the value in that buffer came from another bus? In
+<a class="reference internal" href="ch-automotive-extensions.html"><span class="doc">LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers</span></a>, follow a brake command across a gateway
+and check which slot can carry it.</p>
 </section>
 </section>
 

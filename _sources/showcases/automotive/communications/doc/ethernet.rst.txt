@@ -75,10 +75,13 @@ result directory to the plotting script in the OMNeT++ Python environment.
 .. code-block:: bash
 
    python3 examples/automotive/check_communications.py --phase 4
-   python3 showcases/automotive/communications/plot.py "$RESULTS" out/deadlines.svg
 
-Set ``RESULTS`` to the directory printed by the first command before
-running the second.
+Set ``RESULTS`` to the directory that command prints, for example
+``RESULTS=/path/to/the/printed/directory``, then run:
+
+.. code-block:: bash
+
+   python3 showcases/automotive/communications/plot.py "$RESULTS" out/deadlines.svg
 
 What survives a link failure?
 -----------------------------

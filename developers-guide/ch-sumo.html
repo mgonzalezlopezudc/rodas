@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -929,14 +929,18 @@ See <code class="docutils literal notranslate"><span class="pre">node/sumo/</spa
 <span id="dg-sec-sumo-step-sequence"></span><h2>Follow a step and the requests it can submit<a class="headerlink" href="#follow-a-step-and-the-requests-it-can-submit" title="Link to this heading">¶</a></h2>
 <p>The manager schedules <code class="docutils literal notranslate"><span class="pre">stepTimer</span></code> at priority −1. A regular priority
 zero event at the same time therefore sees the new traffic state.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/dev_sumo_step_sequence.svg"><img alt="The manager advances traffic, publishes the snapshot, signals completion and sends queued commands." src="../_images/dev_sumo_step_sequence.svg" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">A step advances traffic, checks and publishes the observations, then
-submits eligible commands for subsequent traffic updates.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="message-path docutils container" id="id2">
+<p>What the manager does at a step boundary</p>
+<ol class="arabic simple">
+<li><p><strong>Advance</strong> Ask SUMO for the next road state.</p></li>
+<li><p><strong>Commit</strong> Validate the observations and publish the snapshot.</p></li>
+<li><p><strong>Notify</strong> Emit stepCompleted so listeners can respond.</p></li>
+<li><p><strong>Submit</strong> Send eligible requests to SUMO.</p></li>
+</ol>
+<p>A listener can read the new snapshot immediately. A request it makes
+during this notification is too new for the submission at the end of the
+same step.</p>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">commitSnapshot()</span></code> checks the speed and position bounds of the bound
 mobility modules before replacing the current snapshot. If one vehicle
 exceeds its limits, other hosts do not advance to a partly validated
@@ -1023,12 +1027,33 @@ command in <code class="docutils literal notranslate"><span class="pre">SumoScen
 <h2>Exercise the strict step boundary<a class="headerlink" href="#exercise-the-strict-step-boundary" title="Link to this heading">¶</a></h2>
 <p>The <a class="reference internal" href="../users-guide/ch-sumo.html"><span class="doc">SUMO lab</span></a> uses a traffic step to update
 network mobility. See the <a class="reference external" href="../ned/rodas.mobility.sumo.SumoScenarioManager.html">manager declaration</a>, its <a class="reference external" href="../cpp/SumoScenarioManager_8cc.html">step handler</a>, the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/sumo-model-architecture.md">architecture record</a> and <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/sumo-anatomy.md">module anatomy</a>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>200 ms  manager   advance, validate and publish snapshot
-200 ms  listener  stepCompleted -&gt; request speed (requestedAt = 200 ms)
-200 ms  manager   submit older requests only, retain this request
-300 ms  manager   publish snapshot, then submit retained request
-400 ms  manager   earliest subsequent snapshot reflecting that request
-</pre></div>
+<div class="table-wrapper observation-table docutils container" id="id3">
+<table class="observation-table docutils align-default" id="id3">
+<caption><span class="caption-text">A speed request made during a notification</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Time</p></th>
+<th class="head"><p>What happens in this order</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200 ms</p></td>
+<td><p>The manager advances traffic, validates the snapshot and publishes it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>200 ms</p></td>
+<td><p>A listener requests a speed change during <code class="docutils literal notranslate"><span class="pre">stepCompleted</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>200 ms</p></td>
+<td><p>The manager submits older requests. This one has
+<code class="docutils literal notranslate"><span class="pre">requestedAt</span> <span class="pre">=</span> <span class="pre">200</span> <span class="pre">ms</span></code> and stays pending.</p></td>
+</tr>
+<tr class="row-odd"><td><p>300 ms</p></td>
+<td><p>The manager publishes the next snapshot, then submits the request.</p></td>
+</tr>
+<tr class="row-even"><td><p>400 ms</p></td>
+<td><p>This is the first snapshot that can reflect the change.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <p>The times assume 100 ms steps. An eligible submission does not guarantee that
 the vehicle reaches its target in the next sample. Traffic constraints and
@@ -1042,6 +1067,9 @@ snapshot, and can first affect the 600 ms snapshot. The strict comparison
 400 ms snapshot attributed to this request would require investigation. Compare
 the submitted-command trace and other traffic influences before deciding the
 manager applied it early.</p>
+<p>We have traced one request to its first possible effect. In
+<a class="reference internal" href="ch-its-g5.html"><span class="doc">ETSI ITS-G5 Architecture</span></a>, work back from several radio transmissions to find
+how many warnings the vehicle actually issued.</p>
 </section>
 </section>
 

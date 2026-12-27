@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -902,14 +902,15 @@ low bits including the start bit. The longer pulse marks a new frame.</p></li>
 fifth falling edges span eight bit times. Divide that interval by
 eight to estimate the bit time for this frame.</p></li>
 </ol>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/lin_sync_and_voltage.png"><img alt="The sync byte creates alternating signal levels that a receiver can use to measure the duration of a bit." src="../_images/lin_sync_and_voltage.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Panel A shows the voltage levels. In panel B count the falling
-edges of the sync byte after the break.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id1">
+<figure class="bit-chart" aria-label="Measuring the sync byte on the wire">
+  <p>Measuring the sync byte on the wire</p>
+  <div>Start bit, eight data bits sent low bit first, then stop bit</div>
+  <div class="bits" style="--cells: 10">
+    <span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span>
+  </div>
+  <p>Each highlighted zero starts with a falling edge. Count the eight intervals from the start of the first zero to the start of the last. At 19.2 kbit/s they span about 417 µs, or 52 µs per bit.</p>
+</figure></div>
 <section id="how-long-does-a-poll-take">
 <h3>How long does a poll take?<a class="headerlink" href="#how-long-does-a-poll-take" title="Link to this heading">¶</a></h3>
 <p>Count from the start of the break to the end of the reply. A serial
@@ -919,15 +920,20 @@ byte (10) and protected identifier (10). That makes <strong>34 bit times
 before any data</strong>. The publisher then supplies one to eight data bytes
 and one checksum byte. The master can itself publish data, in which
 case it sends both parts.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/lin_topology_and_frame.png"><img alt="The master sends a header, a publisher answers and the schedule moves on to the next slot." src="../_images/lin_topology_and_frame.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Find the master in A. In B, notice where it finishes the header
-and the publisher starts the response. In C, follow the individual
-polls that resolve two simultaneous responses.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id2">
+<figure class="signal-chart" aria-label="Who occupies the wire during a two-byte poll?">
+  <p>Who occupies the wire during a two-byte poll?</p>
+  <div class="measure"><strong>Header · master</strong><span>34 bit times</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="wire" style="--span: 53.125%"></span>
+  </div>
+  <div class="measure"><strong>Response · selected publisher</strong><span>30 bit times</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="gap" style="--span: 53.125%"></span>
+    <span class="work" style="--span: 46.875%"></span>
+  </div>
+  <p>Both rows share a time axis. The master finishes the header before the publisher sends two data bytes and the checksum. With no pause between them, the exchange takes 64 bit times.</p>
+</figure></div>
 <p>A frame identifier occupies the low six bits of the <strong>protected
 identifier (PID)</strong>. IDs 0–59 carry ordinary signals. The master uses
 60 for diagnostic requests or a sleep command. A slave uses 61 for
@@ -972,7 +978,9 @@ start and stop bits.</p>
                    = \frac{64\text{ bits}}{19{,}200\text{ bit/s}}
                    \approx 3.333\text{ ms}\]</div>
 </div>
-<p>The header ends after 1.771 ms. A named schedule in RODAS
+<p>The header takes about 1.771 ms and the response takes
+1.5625 ms. These are nominal times, before any response delay
+or extra idle time. A named schedule in RODAS
 needs a slot longer than <span class="math notranslate nohighlight">\(1.4 \times T_{\text{nominal}}\)</span>,
 about 4.67 ms here. A 5 ms slot works if the configured response
 delay also leaves time to finish before the next header.</p>
@@ -1070,6 +1078,17 @@ start at event <code class="docutils literal notranslate"><span class="pre">0x20
 the two polls that settle the collision. The master then resumes
 <code class="docutils literal notranslate"><span class="pre">normal</span></code>. Notice that the two doors have different slot lengths even
 though their payloads are equally long.</p>
+<div class="message-path docutils container">
+<p>The opening collision in Scheduled</p>
+<ol class="arabic simple">
+<li><p><strong>0 ms</strong> The master invites both doors to reply to <code class="docutils literal notranslate"><span class="pre">0x20</span></code>. Their replies collide.</p></li>
+<li><p><strong>6 ms</strong> The master polls <code class="docutils literal notranslate"><span class="pre">0x12</span></code> alone.</p></li>
+<li><p><strong>11 ms</strong> The master polls <code class="docutils literal notranslate"><span class="pre">0x23</span></code> alone.</p></li>
+<li><p><strong>18 ms</strong> The normal schedule resumes with the sporadic slot.</p></li>
+</ol>
+<p>The two individual polls add 5 + 7 = 12 ms to the wait for the sporadic
+slot. Find those durations in the doors schedule below.</p>
+</div>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;lin&gt;</span>
 <span class="w">    </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"0x12"</span><span class="w"> </span><span class="na">length=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;frame</span><span class="w"> </span><span class="na">id=</span><span class="s">"0x23"</span><span class="w"> </span><span class="na">length=</span><span class="s">"2"</span><span class="nt">/&gt;</span>

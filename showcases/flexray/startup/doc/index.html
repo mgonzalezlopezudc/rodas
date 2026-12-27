@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -897,7 +897,8 @@ ECU 1’s <code class="docutils literal notranslate"><span class="pre">RUN</span
 startup frames in this case, and ECU 0 retries after failing the consistency
 check.</p>
 <figure class="align-center" id="id1">
-<img alt="Qtenv canvas showing ECU nodes 0, 1, and 2 on one passive bus." src="../../../../_images/passive-bus.png" />
+<a class="reference internal image-reference" href="../../../../_images/passive-bus.png"><img alt="Qtenv canvas showing ECU nodes 0, 1, and 2 on one passive bus." src="../../../../_images/passive-bus.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">The three configurations use this Qtenv topology. ECU 0 leads coldstart,
 ECU 1 can follow, and ECU 2 integrates from the startup frames on A.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
@@ -915,7 +916,8 @@ active about 32.052 ms after its own <code class="docutils literal notranslate">
 cycle. With one coldstarter, no controller becomes normal active and ECU 2
 receives no slot 3 payload during the run.</p>
 <figure class="align-center" id="id2">
-<img alt="Three timelines show host RUN, entry to normal active, and first delivery. Four attempts appear in the single-coldstarter run." src="../../../../_images/startup.png" />
+<a class="reference internal image-reference" href="../../../../_images/startup.png"><img alt="Three timelines show host RUN, entry to normal active, and first delivery. Four attempts appear in the single-coldstarter run." src="../../../../_images/startup.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">ECU 2’s later <code class="docutils literal notranslate"><span class="pre">RUN</span></code> shifts its first delivery to about 132 ms. The two
 coldstarters enter normal active at the same times in both successful runs.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>

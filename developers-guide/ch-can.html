@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -1033,27 +1033,48 @@ at both the controller and application. The <a class="reference external" href="
 <a class="reference external" href="../cpp/CanMac_8cc.html">MAC</a> and <a class="reference external" href="../cpp/CanBus_8cc.html">bus</a>.
 The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/can-model-architecture.md">architecture record</a> and
 <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/can-anatomy.md">anatomy</a> give the surrounding contracts.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>frame reception     bus/receiver PHY    valid frame and ACK participation
-receive indication  receiver MAC        packetReceivedFromLower
-filter decision     receiver MAC        accept or discard upward delivery
-later delivery      ISO-TP/application  reassembly or direct receipt
-</pre></div>
+<div class="table-wrapper observation-table docutils container" id="id3">
+<table class="observation-table docutils align-default" id="id3">
+<caption><span class="caption-text">Where can the same frame be observed?</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Observation</p></th>
+<th class="head"><p>What it tells you</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ACK on the bus</p></td>
+<td><p>At least one eligible receiver acknowledged the frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">packetReceivedFromLower</span></code></p></td>
+<td><p>This MAC received the frame from its lower layer.</p></td>
+</tr>
+<tr class="row-even"><td><p>Filter match</p></td>
+<td><p>The identifier passes this MAC’s acceptance rule.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Application receipt</p></td>
+<td><p>The packet reached the application. For ISO-TP, check reassembly too.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <p>An acknowledgement says an eligible receiver received the frame correctly.
 It does not promise that this receiver’s application accepted its identifier
 or completed a segmented message. The receiver signal precedes the filter.</p>
-<p><strong>Exercise.</strong> In <code class="docutils literal notranslate"><span class="pre">VirtualChannelFiltering</span></code>, clear the legacy ECU’s
-<code class="docutils literal notranslate"><span class="pre">acceptanceFilter</span></code> as in <code class="docutils literal notranslate"><span class="pre">UnfilteredComparison</span></code>. Keep the sender settings
-and seed fixed. What changes and what stays fixed?</p>
+<p><strong>Exercise.</strong> Compare <code class="docutils literal notranslate"><span class="pre">VirtualChannelFiltering</span></code> with
+<code class="docutils literal notranslate"><span class="pre">UnfilteredComparison</span></code>, which clears the filters on all four receivers.
+Keep the sender settings and seed fixed. Predict the effect on the
+legacy ECU at the MAC and at the application.</p>
 <p><strong>Answer.</strong> More correctly received traffic can reach that ECU’s upper layer.
 The sender’s configured identifiers, payloads and rates are unchanged. Check
 both <code class="docutils literal notranslate"><span class="pre">packetReceivedFromLower</span></code> and application receipt, not just a capture.
 In a 0.2 s release-build run, the legacy MAC observed 190 frames in each
 configuration. Its application received 20 with filtering and 190 without.
-The comparison configuration clears the other receivers’ filters too. If a
-rejected frame reaches the upper layer, inspect the filter match and the
+If a rejected frame reaches the upper layer, inspect the filter match and the
 configuration used by that run. ISO-TP delivery additionally needs all
 segments and their flow-control exchange.</p>
+<p>A CAN filter decides which received frames move up the stack. In
+<a class="reference internal" href="ch-flexray.html"><span class="doc">FlexRay Architecture</span></a>, a decision at the transmitter determines which version
+of a sample goes on the wire.</p>
 </section>
 </section>
 

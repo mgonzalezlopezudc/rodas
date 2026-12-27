@@ -15,10 +15,15 @@ Download the :download:`evaluation summary </experiments/platform/deadline-summa
 
 The `deadline study <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/deadline.md>`_
 uses the sender's estimated stopping budget and subtracts a configured
-processing allowance plus 0.234 ms. A lookup table then selects 15 or 30 ms
+processor time (1, 4 or 8 ms) plus 0.234 ms. The latter is the median
+delay left between receipt and actuation after accounting for the processor
+in the calibration runs. The sender knows the processor setting but cannot
+predict the exact queueing delay. A lookup table then selects 15 or 30 ms
 spacing for three submissions. The table estimates first-receipt probability
-by deadline and traffic load. Episodes 2000–2127 calibrate the table. Freeze
-it before evaluating the four policies on fresh episodes 3000–3127. The
+by deadline and traffic load, including episodes with no receipt in the
+denominator. The sender chooses the spacing with the larger estimate,
+breaking ties in favor of 15 ms. Episodes 2000–2127 calibrate the table.
+Freeze it before evaluating the four policies on fresh episodes 3000–3127. The
 fixed-spacing runs are paired controls, and a stopping-threshold rule is the
 primary comparison. Pilots are excluded, missing warnings count as failures
 and incomplete matched sets are rejected.
@@ -40,7 +45,8 @@ and 744 µs warning airtime per episode. Fixed 15 ms and deadline both
 reached 117 cars by 50 ms, but their commands met the reference actuation
 deadline in 99 and 98 episodes respectively. The reference deadline uses
 true simulated initial conditions and is used for evaluation, not supplied
-as a future observation to the sender.
+as a future observation to the sender. Thus the sender’s estimated budget
+and the reference used to score an actuation can differ.
 
 Try it
 ------

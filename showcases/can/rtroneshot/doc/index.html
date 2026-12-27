@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -956,7 +956,8 @@ receive it. Inspect the alternating request and reply flags in
 </pre></div>
 </div>
 <figure class="align-default" id="id3">
-<img alt="Nine requests and nine replies compared with 99 periodic frames. Both retry modes record 50 lost bids." src="../../../../_images/rtr_oneshot.png" />
+<a class="reference internal image-reference" href="../../../../_images/rtr_oneshot.png"><img alt="Nine requests and nine replies compared with 99 periodic frames. Both retry modes record 50 lost bids." src="../../../../_images/rtr_oneshot.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">The left panel counts completed frames. An RTR frame carries no data,
 so the count alone cannot tell you what fraction of time the bus was busy.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
@@ -982,8 +983,11 @@ reception, while the sensor count is measured at the MAC send point.</p>
 <span class="k">for</span><span class="w"> </span>c<span class="w"> </span><span class="k">in</span><span class="w"> </span>RtrOnDemandPolling<span class="w"> </span>PeriodicStreaming<span class="w"> </span>NormalRetryMode<span class="w"> </span>OneShotMode<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span>rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Cmdenv<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="nv">$c</span><span class="s2">"</span>
 <span class="k">done</span>
-tshark<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>-c<span class="w"> </span><span class="m">6</span><span class="w"> </span>&lt;<span class="w"> </span>results/rtr_polling.pcap
 python3<span class="w"> </span>plot_results.py
+</pre></div>
+</div>
+<p>Optionally inspect the first six captured frames with TShark:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tshark<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>-c<span class="w"> </span><span class="m">6</span><span class="w"> </span>&lt;<span class="w"> </span>results/rtr_polling.pcap
 </pre></div>
 </div>
 <p>Download <a class="reference download internal" download="" href="../../../../_downloads/77e53c31960d2cfae2e0677b2d4c8af5/omnetpp.ini"><code class="xref download docutils literal notranslate"><span class="pre">omnetpp.ini</span></code></a>,

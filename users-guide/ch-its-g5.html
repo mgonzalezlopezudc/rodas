@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -912,14 +912,21 @@ provide further opportunities to estimate the channel.</p></li>
 packet-level simulation. We can count deliveries with each format.
 Those counts cannot tell us the estimation error of a particular
 receiver.</p>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/itsg5_ofdm_doppler_and_cam.png"><img alt="The radio uses longer symbols on a narrower channel. Motion changes the position a vehicle reports." src="../_images/itsg5_ofdm_doppler_and_cam.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Compare the symbol durations and then follow the moving vehicle.
-Radio timing and the application’s reporting interval are separate.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id1">
+<figure class="signal-chart" aria-label="How much of a symbol is guard time?">
+  <p>How much of a symbol is guard time?</p>
+  <div class="measure"><strong>20 MHz OFDM reference</strong><span>0.8 µs guard + 3.2 µs useful</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="wait" style="--span: 10%"></span>
+    <span class="work" style="--span: 40%"></span>
+  </div>
+  <div class="measure"><strong>10 MHz profile 1</strong><span>1.6 µs guard + 6.4 µs useful</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="wait" style="--span: 20%"></span>
+    <span class="work" style="--span: 80%"></span>
+  </div>
+  <p>Both rows use the same time scale. Halving the channel width doubles both intervals. A longer guard interval (striped) can accommodate greater delay spread. It does not specify the transmitter’s range.</p>
+</figure></div>
 <section id="how-often-should-a-vehicle-speak">
 <h3>How often should a vehicle speak?<a class="headerlink" href="#how-often-should-a-vehicle-speak" title="Link to this heading">¶</a></h3>
 <p>To tell its neighbors where it is going, a car sends a <strong>Cooperative
@@ -938,15 +945,23 @@ and queued reports can become stale. <strong>Decentralized congestion control
 busy ratio (CBR)</strong> measures the fraction of an observation interval
 that the channel appears busy. Different stations may see different
 ratios.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/itsg5_dcc_mechanism.png"><img alt="Channel congestion can delay queued frames and can also slow the generation of new reports." src="../_images/itsg5_dcc_mechanism.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Read the two effects separately. The access layer can hold a queued
-packet. With feedback enabled, the application can also postpone
-creating the next report.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id2">
+<figure class="route-map" aria-label="Why might a report be missing from the air?">
+  <p>Why might a report be missing from the air?</p>
+  <div class="path-label">Before a packet exists</div>
+  <ol aria-label="Before a packet exists">
+    <li>Measure channel use</li>
+    <li>Adjust the minimum interval if feedback is on</li>
+    <li>Decide whether to generate a report</li>
+  </ol>
+  <div class="path-label">After a packet enters the queue</div>
+  <ol aria-label="After a packet enters the queue">
+    <li>Read the access limits</li>
+    <li>Wait for permission to send</li>
+    <li>Transmit if the report is still eligible</li>
+  </ol>
+  <p>Count reports created at the application and frames sent at the radio separately. A gap in a radio trace alone cannot identify which decision caused it.</p>
+</figure></div>
 </section>
 <section id="who-should-receive-a-warning">
 <h3>Who should receive a warning?<a class="headerlink" href="#who-should-receive-a-warning" title="Link to this heading">¶</a></h3>
@@ -958,7 +973,9 @@ including its location and lifetime. The origin can repeat the
 warning, update it or cancel it.</p>
 <p>Look again at <code class="docutils literal notranslate"><span class="pre">action=10/0</span></code> in the braking trace. It names station
 10 and event sequence number 0. A fresh transmission about that same
-event may have a different network sequence number. To count hazards,
+event may have a different network sequence number. Conversely, a
+forwarded copy of one packet retains the packet identity used for
+duplicate detection. To count hazards,
 follow the action identifier. To follow a particular packet across
 relays, match the GeoNetworking source address and sequence number.</p>
 <p>The <strong>GeoNetworking</strong> layer chooses how the packet travels. Single-hop
@@ -972,13 +989,14 @@ toward it. Beacons provide position information for this choice.</p></li>
 service and broadcast it to other stations. Duplicate checks and the
 remaining hop limit constrain forwarding.</p></li>
 </ul>
-<figure class="align-center" id="id3">
-<a class="reference internal image-reference" href="../_images/itsg5_geobroadcast_forwarding.png"><img alt="A relay outside the destination area sends a warning toward the area. A station inside can broadcast it locally." src="../_images/itsg5_geobroadcast_forwarding.png" style="width: 100%;" />
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../_images/forwarding.svg"><img alt="The relay at 60 m forwards the warning. Only the stations at 120 and 180 m accept it locally." src="../_images/forwarding.svg" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Follow the warning toward the destination, then across it. The
-<a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html"><span class="doc">three-hop example</span></a> shows
-how a relay outside the region forwards without local acceptance.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+<p><span class="caption-text">In the <a class="reference internal" href="../showcases/wireless/itsg5/doc/denm.html"><span class="doc">three-hop example</span></a>
+the relay is outside the destination area. It forwards the packet
+without accepting the warning locally. The vehicle inside the area
+can both accept it and forward it.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Once a packet qualifies for local delivery, the <strong>Basic Transport
@@ -997,15 +1015,18 @@ roadside units use <code class="docutils literal notranslate"><span class="pre">
 a coordinate system that maps positions in metres to geographic
 coordinates. Trace a service message down to the radio and back up
 at a receiving station.</p>
-<figure class="align-center" id="id4">
-<a class="reference internal image-reference" href="../_images/itsg5_stack.png"><img alt="Messages move from services through BTP and GeoNetworking to the radio. Channel measurements travel back to the sender." src="../_images/itsg5_stack.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Follow a message down through its BTP-B port to the radio. Follow
-the busy-ratio measurements back to the sender to see where
-congestion control can change the next transmission.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="message-path docutils container" id="id4">
+<p>One warning on its way to the radio</p>
+<ol class="arabic simple">
+<li><p><strong>DENM service</strong> Describe the event and its location.</p></li>
+<li><p><strong>BTP</strong> Select destination port 2002.</p></li>
+<li><p><strong>GeoNetworking</strong> Address a region and choose how to reach it.</p></li>
+<li><p><strong>Radio</strong> Compete for access and transmit the frame.</p></li>
+</ol>
+<p>Read the path in reverse at a destination. A relay can make its
+forwarding decision in GeoNetworking before any local service sees a
+warning.</p>
+</div>
 <figure class="align-center" id="id5">
 <a class="reference internal image-reference" href="../_images/itsg5_road.png"><img alt="A roadside mast followed by the relay, sending vehicle and receiver on a straight road." src="../_images/itsg5_road.png" style="width: 82%;" />
 </a>
@@ -1068,16 +1089,15 @@ delivery, compare <code class="docutils literal notranslate"><span class="pre">M
 4, 8 or 16 symbols. For group traffic in legacy format,
 <code class="docutils literal notranslate"><span class="pre">ItsG5Tx</span></code> can send up to three additional copies separated by
 short interframe spaces. <code class="docutils literal notranslate"><span class="pre">ItsG5Mac</span></code> suppresses duplicates.</p>
-<figure class="align-center" id="id7">
-<a class="reference internal image-reference" href="../_images/itsg5_edca_and_v2x_channels.svg"><img alt="Vehicular channels have different center frequencies. Traffic classes contend for access using different parameters." src="../_images/itsg5_edca_and_v2x_channels.svg" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">The channel index selects a frequency. Enhanced distributed channel
-access (EDCA) assigns contention parameters to traffic queues.
-A higher priority increases the chance of early access. Busy time,
-backoff and collisions still affect the result.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<p>The channel index selects a frequency. Stations on that channel still
+compete to send. <strong>Enhanced distributed channel access (EDCA)</strong> gives
+traffic queues different waiting and random backoff parameters. A
+higher priority can improve a warning’s chance of going first. It
+cannot interrupt a frame already on the air or prevent collisions.</p>
+<p id="id7">Try this thought experiment. The warning needs a shorter wait than a
+position report, but another station has already begun its report.
+Which packet finishes first? On a shared channel with no collision,
+the ongoing transmission finishes before the warning can start.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For Profile 1 channel busy ratio measurement (<code class="docutils literal notranslate"><span class="pre">ItsG5LocalBusyRatio</span></code>),

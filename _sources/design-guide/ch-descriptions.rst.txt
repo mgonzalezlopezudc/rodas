@@ -35,10 +35,13 @@ when it cannot tell you when the bus will become free.
      - Channel, slot, base cycle and repetition identify opportunities
 
 A LIN master sends a header, and the selected publisher supplies the
-response. In the example the Motion poll repeats every 20 ms and State
-follows 8 ms later. A combined reading can mix different sampling times if
-values change between polls. FIBEX reconstructs transmit buffers using a
-separate cluster geometry template. See the `import procedure
+response. A poll consists of the header and its response. The schedule
+controls when the master sends each header. In the example the Motion poll
+repeats every 20 ms and State follows 8 ms later. A combined reading can
+mix signals sampled at different times if values change between polls.
+
+For FlexRay, the FIBEX importer uses a separate template for the cluster
+timing when it reconstructs the transmit buffers. See the `import procedure
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/fibex/README.md>`_.
 
 Predict and observe
@@ -56,7 +59,8 @@ from ``examples/automotive/lin`` in separate directories.
 Predict the monitor's valid frame count in a 41 ms run when the door stops
 answering. The documented results are four in Nominal and two in Missing.
 Five headers start in each case. The fifth begins at 40 ms and cannot finish
-before the cutoff. The missing-response counter identifies two completed
+before the cutoff, so counting started headers would overstate completed
+responses. The missing-response counter identifies two completed
 failed polls. See the :doc:`LIN lesson </users-guide/ch-lin>` and the `full LIN example
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/lin/README.md>`_.
 

@@ -57,10 +57,13 @@ Try it
 
 Calculate the light-load contact increase from waiting. The answer is
 20/128, or 15.63 percentage points. For heavy load it is 19/128, or 14.84
-points. The interaction is approximately −0.78 points. Resampling complete
+points. To measure the **interaction**, subtract the light-load penalty
+from the heavy-load penalty. That gives 19/128 − 20/128, or approximately
+−0.78 percentage points. Resampling complete
 four-run episodes gave a 95% interval from −3.91 to +1.56 points, so these
 results do not establish that radio load changes the benefit of preemption.
 A late warning can arrive after the background job finishes and still be
-too late to prevent contact. Use the linked study scripts and fresh output
-directories to reproduce each campaign. :doc:`ch-adaptation` asks what the
+too late to prevent contact. Zero processor wait therefore does not imply
+that the entire warning path was timely. Use the linked study scripts and
+fresh output directories to reproduce each campaign. :doc:`ch-adaptation` asks what the
 sender knew before choosing its spacing.

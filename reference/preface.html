@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -913,6 +913,11 @@ loses twice per round, or 20 times. The body controller loses 10 times
 and the powertrain controller never loses. Yet each application receives
 20 frames from its two peers. A controller that loses arbitration waits
 and tries again. Check your reasoning in <a class="reference internal" href="../users-guide/ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a>.</p>
+<p>Keep the three controllers in your notes for
+<a class="reference internal" href="../users-guide/ch-reading-results.html"><span class="doc">Reading a simulation result</span></a>. Later, the
+<a class="reference internal" href="../showcases/can/arbitration/doc/index.html"><span class="doc">arbitration lab</span></a> uses four
+controllers, including one for the brakes. The same rule chooses the
+winner, but the waiting times and loss counts change.</p>
 </section>
 <section id="keep-a-notebook">
 <h2>Keep a notebook<a class="headerlink" href="#keep-a-notebook" title="Link to this heading">¶</a></h2>

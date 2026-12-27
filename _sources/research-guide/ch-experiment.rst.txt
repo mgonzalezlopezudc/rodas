@@ -17,16 +17,20 @@ command need different observations.
 A prediction that can fail
 --------------------------
 
-Suppose we predict that domain control first slows later than distributed
-control in at least one of the 100 incident times from 800 to 899 ms,
-with a 100 ms traffic step. The response is the first rear speed sample
-below the initial speed. The control is the distributed layout. A matched
-pair holds incident time, step, road, workload and seeds fixed while the
-layout changes. Subtract the distributed response time from the domain
-response time. Zero means the first samples tie, a positive value means
-domain is later, and a negative value would contradict its direction.
-This prediction does not claim that any selected offset represents its
-frequency in traffic.
+Our prediction is that for at least one incident time the rear car
+will slow later under domain control than under distributed control.
+Try all 100 incident times from 800 to 899 ms in 1 ms increments. Keep
+the traffic step at 100 ms. Record when the first rear speed sample
+falls below the initial speed.
+
+For each incident, hold the road, workload and seeds fixed and change
+only the layout. Those two runs form a **matched pair**. Subtract the
+distributed response time from the domain response time. Zero means
+the samples tie. A negative value means the domain layout responds
+earlier in that pair. One positive value supports the prediction.
+If every pair is zero or negative, the prediction fails on this grid.
+The grid says nothing about how often these incident times occur on
+the road.
 
 Keep the event names distinct throughout this part. **Incident time** is
 when the lead vehicle begins braking. A warning **release** is the sender's
@@ -36,10 +40,11 @@ change** is the first recorded rear sample below its initial speed. Bumper
 **clearance** is the distance from the rear car's front to the middle car's
 back. These are different events and can have different timestamps.
 
-Define failure before collecting results. A lost warning has no receipt or
-onboard actuation, but the car can still slow through car following. A run
-that has not stopped by the horizon has no observed stopping distance. It
-is not a zero-distance stop. Report the horizon and include missing warnings
+Define failure before collecting results. In this warning path a lost warning
+has no receipt or warning-triggered onboard actuation, but the car can still
+slow through car following. A run that has not stopped by the horizon has
+no observed stopping distance. Leave that value missing instead of
+entering zero. Report the horizon and include missing warnings
 in contact counts. For latency conditional on receipt, state that the
 population excludes lost warnings.
 

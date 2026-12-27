@@ -43,7 +43,7 @@ The five ``CanNode`` modules in ``CanCoexistenceShowcase`` share one
   CAN XL frame (``0x300``) every 3.1 ms.
 - ``monitorEcu`` records completed frames in a SocketCAN capture.
 
-.. figure:: media/topology.png
+.. figure:: media/topology2.png
    :align: center
    :width: 85%
    :alt: A control sender shares the bus with diagnostic endpoints, a bulk sender and a monitor.

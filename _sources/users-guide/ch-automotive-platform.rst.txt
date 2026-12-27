@@ -151,13 +151,13 @@ job at time zero. A 2 ms foreground job arrives at 2 ms. Its relative
 deadline is 2 ms, so it must finish at 4 ms. Sending its result takes a
 further 0.5 ms on a separate output.
 
-.. figure:: figures/automotive_gateway_ecu_platform.png
-   :align: center
+.. figure:: /experiments/ecu/schedule.png
    :width: 100%
-   :alt: A command can wait first for processor time and then for a scheduled network transmission.
+   :alt: The foreground job runs from 2 to 4 ms with preemption and from 6 to 8 ms without it.
 
-   Panel A locates the processor on the command path. In panel B both
-   runs have 8 ms of work. Compare when the foreground job finishes.
+   Compare the end of the green interval with the separate output row.
+   The processor finishes the foreground job 0.5 ms before the packet
+   leaves. The red line marks the deadline missed in each run.
 
 * In ``Preemptive``, the new job interrupts the background job. It
   completes at 4 ms and leaves the output at 4.5 ms. The background
@@ -220,15 +220,23 @@ is ``38 04`` in little-endian order and ``04 38`` in big-endian order.
 For a field spanning only part of a byte, also check the start bit and
 the database's bit-numbering convention.
 
-.. figure:: figures/automotive_signal_packing_and_gateway.png
-   :align: center
-   :width: 100%
-   :alt: A signal occupies selected bits in a message. The gateway maps incoming data to outgoing networks.
+.. container::
+   :name: id3
 
-   In panel A, follow one value through the two byte orders. Distinguish
-   unused bits within the signal payload from the padding added by
-   Ethernet. In panel B, count how many values survive on each output
-   when a second update arrives before the next FlexRay slot.
+   .. raw:: html
+
+      <figure class="bit-chart" aria-label="One speed, two byte orders">
+        <p>One speed, two byte orders</p>
+        <div>Little-endian · low byte first</div>
+        <div class="bits" style="--cells: 2">
+          <span class="key">38</span><span class="bit">04</span>
+        </div>
+        <div>Big-endian · high byte first</div>
+        <div class="bits" style="--cells: 2">
+          <span class="bit">04</span><span class="key">38</span>
+        </div>
+        <p>Both rows encode 54 km/h. The low byte (green) moves. If the receiver reads the first row as big-endian, it gets 0x3804, or 14,340 counts. At 0.05 km/h per count that would mean 717 km/h.</p>
+      </figure>
 
 Choose a Python helper in ``python/rodas/automotive/`` based on what
 your file describes.

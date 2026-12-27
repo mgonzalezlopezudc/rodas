@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -871,7 +871,10 @@ first, while a simulation that holds the initial approach speeds constant
 puts <strong>the rider there first</strong>. Use this encounter to examine whether a
 rider report or a roadside warning can prompt the car to stop short.</p>
 <p>Watch the recordings directly or use the <a class="reference internal" href="../../../../../COMPATIBILITY.html"><span class="doc">extended INET release
-build</span></a> with SUMO and Qtenv to step through the encounter.</p>
+build</span></a> with SUMO and Qtenv to step through the encounter.
+For the commands below, source <code class="docutils literal notranslate"><span class="pre">setenv</span></code> at the RODAS root and change
+to <code class="docutils literal notranslate"><span class="pre">showcases/wireless/itsg5/salzburg</span></code>. The later Qtenv walkthrough
+shows these steps explicitly.</p>
 <style>
 .sz-pair {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap:1rem}
 .sz-pair figure {margin:0; min-width:0}
@@ -1428,7 +1431,8 @@ It projects the reported position along the reported heading, accounting
 for the age of the position fix. If the projected line misses the
 crossing by more than 2 m, the application ignores the report. Otherwise
 it compares the predicted arrival times of the two front ends.</p>
-<p>At 0.850 s the car is still 2.03 s away. The next report arrives at
+<p>At 0.850 s the predicted time for the car to reach the crossing is still
+2.03 s. The next report arrives at
 0.950200 s. The car now predicts <strong>1.93 s for itself and 1.67 s for
 the rider</strong>. Both are within two seconds and the gap is less than
 half a second. The car immediately requests braking over the Controller

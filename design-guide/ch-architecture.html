@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -870,25 +870,50 @@
 </a>
 </figure>
 <p>A warning can reach the same actuator through different onboard layouts.
-The choice changes which link, processor and scheduled opportunity the
-command must traverse. Use one legend for all three paths below.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R = rear radio   C = CAN   P = processor   G = gateway
-F = FlexRay      E = Ethernet             A = actuator   M = monitor
-
-Distributed  R -&gt; C -&gt; P -&gt; A
-Domain       R -&gt; C -&gt; P -&gt; G -&gt; F -&gt; A
-                             \-&gt; E -&gt; M
-Zonal        R -&gt; C -&gt; front zone -&gt; E -&gt; P -&gt; gated E -&gt; A
-</pre></div>
-</div>
-<p>The domain monitor is a separate mirror branch. A monitor receipt does not
+In a <strong>distributed</strong> layout each function runs close to the device it
+controls. A <strong>domain</strong> groups related functions, such as powertrain
+control. A <strong>zone</strong> groups devices by location, even when they perform
+unrelated tasks. Follow the brake command in each example. Where could
+it have to wait for a processor or a transmission slot?</p>
+<figure class="route-map" aria-label="Three paths from a received warning to the brakes">
+  <p>Three paths from a received warning to the brakes</p>
+  <div class="path-label">Distributed</div>
+  <ol aria-label="Distributed">
+    <li>Rear radio</li>
+    <li>CAN</li>
+    <li>Brake ECU</li>
+    <li>Actuator</li>
+  </ol>
+  <div class="path-label">Domain</div>
+  <ol aria-label="Domain">
+    <li>Rear radio</li>
+    <li>CAN</li>
+    <li>Domain ECU</li>
+    <li>Gateway</li>
+    <li>FlexRay</li>
+    <li>Actuator</li>
+  </ol>
+  <div class="branch">At the gateway, a second copy travels by Ethernet to the monitor.</div>
+  <div class="path-label">Zonal</div>
+  <ol aria-label="Zonal">
+    <li>Rear radio</li>
+    <li>CAN</li>
+    <li>Front zone</li>
+    <li>Ethernet uplink</li>
+    <li>Central ECU</li>
+    <li>Timed Ethernet</li>
+    <li>Actuator</li>
+  </ol>
+  <p>The green endpoint requests a change in speed. Only one layout is active per run. A monitor can record a copy even if the actuator never gets one.</p>
+</figure><p>The domain monitor is a separate mirror branch. A monitor receipt does not
 prove the actuator received the FlexRay slot. The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/README.md">platform source</a>
 shows the complete model and <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/visualization.md">visualizer guide</a>
 explains how to follow packet copies. These are three configurations of the
 platform network with shared road conditions, not three physical production
 vehicles.</p>
 <figure class="align-default" id="id1">
-<img alt="Actuator arrivals straddle a traffic update in the late comparison" src="../_images/automotive_brake_update_timing.svg" />
+<a class="reference internal image-reference" href="../_images/automotive_brake_update_timing.svg"><img alt="Actuator arrivals straddle a traffic update in the late comparison" src="../_images/automotive_brake_update_timing.svg" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">The 900 ms boundary separates the actuator arrivals. The next speed
 observation occurs one step later in the domain case.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
@@ -907,7 +932,9 @@ rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w">
 <p>The incident is at 898 ms. The documented actuator times are 899.486 ms
 for distributed and 902.146 ms for domain. The 900 ms traffic update lies
 between them. Predict the first lower speed sample with 100 ms traffic
-steps. It is 1.000 s for distributed and 1.100 s for domain. The difference
+steps. It is 1.000 s for distributed and 1.100 s for domain. The distributed
+command is available at the 900 ms update. The domain
+command arrives just after it and waits for the next update. The difference
 is one traffic step even though the actuator difference is only 2.660 ms.
 Inspect the actuator event and sampled speed separately. A visualized domain
 run shows the mirror and actuator branches, as in the

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -884,7 +884,9 @@ data for listeners and settled who could continue transmitting.</p>
 the identifier to decide whether to pass the data to its application.
 For example, the brake and dashboard controllers might both subscribe
 to wheel speed. The sender needs no list of subscribers.</p>
-<p>On the shared pair, a <strong>dominant</strong> zero overrides a <strong>recessive</strong> one.
+<p>The receiver measures the voltage difference between the two wires.
+This helps reject noise picked up by both wires.
+On the shared pair, a <strong>dominant</strong> zero overrides a <strong>recessive</strong> one.
 With two senders, the bus value is the logical AND of the transmitted
 bits. Each sender reads the bus as it transmits. During <strong>arbitration</strong>
 a sender that writes one but reads zero stops and listens.</p>
@@ -892,27 +894,29 @@ a sender that writes one but reads zero stops and listens.</p>
 <code class="docutils literal notranslate"><span class="pre">0x100</span></code>. These example assignments give braking precedence. The bus
 has no knowledge of the functions behind the numbers. Read the two
 11-bit identifiers from the most significant bit on the left.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Brake        0x080    0 0 0 1 0 0 0 0 0 0 0
-Powertrain   0x100    0 0 1                    waits
-Bus                   0 0 0 1 0 0 0 0 0 0 0
-                          ^ first difference
-</pre></div>
-</div>
-<p>The first two bits match. On the third, powertrain sees a zero and
-withdraws. The brake frame continues with its original bits intact.
-This is <strong>non-destructive arbitration</strong>. The smaller number wins here
+<div class="docutils container" id="id1">
+<figure class="bit-chart" aria-label="Two senders compete for the bus">
+  <p>Two senders compete for the bus</p>
+  <div>Brake · 0x080</div>
+  <div class="bits" style="--cells: 11">
+    <span class="bit">0</span><span class="bit">0</span><span class="key">0</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span>
+  </div>
+  <div>Powertrain · 0x100</div>
+  <div class="bits" style="--cells: 11">
+    <span class="bit">0</span><span class="bit">0</span><span class="other">1</span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span>
+  </div>
+  <div>Bus value</div>
+  <div class="bits" style="--cells: 11">
+    <span class="bit">0</span><span class="bit">0</span><span class="key">0</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span>
+  </div>
+  <p>Compare the third column. The bus carries the brake controller’s zero. The powertrain controller reads a different bit from the one it sent and stops transmitting.</p>
+</figure></div>
+<p>The brake frame continues with its original bits intact. This is
+<strong>non-destructive arbitration</strong>. The smaller number wins here
 because both frames have the same identifier format. With an extended
 29-bit identifier, compare the leading 11 bits and arbitration control
 bits before the extension. A raw integer comparison can give the wrong
 order.</p>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/can_arbitration_and_generations.png"><img alt="A sender that writes a one but reads a zero loses arbitration. The winning frame continues." src="../_images/can_arbitration_and_generations.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Follow the first differing bit in the arbitration example. The frame
-formats below it share the bus access mechanism.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
 <section id="why-the-same-number-of-bytes-can-take-longer">
 <h3>Why the same number of bytes can take longer<a class="headerlink" href="#why-the-same-number-of-bytes-can-take-longer" title="Link to this heading">¶</a></h3>
 <p>Receivers use signal transitions to keep their sampling clocks aligned.
@@ -927,15 +931,25 @@ replacing eight <code class="docutils literal notranslate"><span class="pre">0xA
 or 13 bit times. Counting runs in the payload alone can give a
 different answer. The change also alters the checksum and the runs
 that span field boundaries.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/can_bit_timing_and_stuffing.png"><img alt="Receivers sample the difference between wire levels. Inserted bits keep long runs of equal bits from hiding timing edges." src="../_images/can_bit_timing_and_stuffing.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">A shows how a differential receiver rejects noise common to both
-wires. B shows where a bit is sampled. C compares the extra bits
-added to two payloads. CAN XL uses fixed stuffing in the data phase.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="docutils container" id="id2">
+<figure class="signal-chart" aria-label="First release to reception at 500 kbit/s">
+  <p>First release to reception at 500 kbit/s</p>
+  <div class="measure"><strong>Stuffing disabled</strong><span>214 µs · 107 bit times</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="wire" style="--span: 87.705%"></span>
+  </div>
+  <div class="measure"><strong>Eight 0xAA bytes</strong><span>218 µs · 109 bit times</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="wire" style="--span: 87.705%"></span>
+    <span class="wait" style="--span: 1.639%"></span>
+  </div>
+  <div class="measure"><strong>Eight 0x00 bytes</strong><span>244 µs · 122 bit times</span></div>
+  <div class="track" aria-hidden="true">
+    <span class="wire" style="--span: 87.705%"></span>
+    <span class="wait" style="--span: 12.295%"></span>
+  </div>
+  <p>The striped part is the time added by stuffing. The two payloads add 2 and 15 bits respectively. Their difference is 13 bits. These intervals end at reception, before the next transmission can start.</p>
+</figure></div>
 </section>
 </section>
 <section id="which-frame-format-should-i-use">
@@ -1164,14 +1178,17 @@ each injected transmit error adds eight to TEC. The 16th and 32nd
 failures reach the two thresholds. Other errors can follow different
 rules. For example, an isolated error-passive sender missing an ACK
 need not progress to bus-off.</p>
-<figure class="align-center" id="id6">
-<a class="reference internal image-reference" href="../_images/can_error_states.png"><img alt="As error counters rise, a transmitter can move from error active to error passive and then to bus-off." src="../_images/can_error_states.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">A fault changes the sender’s and receiver’s counters differently.
-Follow the transmit error counter to see when the sender stops.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+<div class="message-path docutils container" id="id6">
+<p>Follow the transmitter through the injected errors</p>
+<ol class="arabic simple">
+<li><p><strong>Start · TEC = 0</strong> The transmitter is error active.</p></li>
+<li><p><strong>16 failures · TEC = 128</strong> The transmitter becomes error passive. It can still send frames.</p></li>
+<li><p><strong>32 failures · TEC = 256</strong> The transmitter enters bus-off and stops sending.</p></li>
+</ol>
+<p>These counts assume eight points per error and no successes between
+errors. What would happen if the first success came immediately after
+failure 16?</p>
+</div>
 <p>For a repeatable demonstration, choose the exact frames that fail
 using <code class="docutils literal notranslate"><span class="pre">errorFrameSchedule</span></code> or <code class="docutils literal notranslate"><span class="pre">rxErrorFrameSchedule</span></code> on
 <code class="docutils literal notranslate"><span class="pre">CanPhy</span></code>. Use <code class="docutils literal notranslate"><span class="pre">overloadFrameSchedule</span></code> to insert overload
@@ -1196,18 +1213,9 @@ of data using Unified Diagnostic Services (UDS). The ISO transport
 protocol (ISO-TP, ISO 15765-2) divides a large message into CAN frames
 and reassembles them at the receiver. The default receive buffer in
 <code class="docutils literal notranslate"><span class="pre">IsoTp</span></code> is 65,535 bytes.</p>
-<figure class="align-center" id="id8">
-<a class="reference internal image-reference" href="../_images/can_isotp_sequence.png"><img alt="A short message fits in a single frame. A long transfer starts with a First Frame and a Flow Control reply." src="../_images/can_isotp_sequence.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">The tester uses <code class="docutils literal notranslate"><span class="pre">0x7E0</span></code> and the engine controller replies on
-<code class="docutils literal notranslate"><span class="pre">0x7E8</span></code>. Compare the short exchange in A with the additional
-permission and data frames in B.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
 <p>With normal addressing, a Classical CAN <strong>Single Frame</strong> carries up to
 seven message bytes. The first byte identifies the frame type and length.
-For a longer message, follow panel B.</p>
+For a longer message, follow the exchange in both directions.</p>
 <ol class="arabic simple">
 <li><p>The <strong>First Frame</strong> announces the total length and carries the first
 bytes. The sender starts its <code class="docutils literal notranslate"><span class="pre">N_Bs</span></code> timer while it awaits permission.</p></li>
@@ -1218,6 +1226,16 @@ The block size sets how many frames may follow before another reply.
 helps the receiver detect a missing segment. Its <code class="docutils literal notranslate"><span class="pre">N_Cr</span></code> timer limits
 the wait for the next one.</p></li>
 </ol>
+<div class="message-path docutils container" id="id8">
+<p>Permission travels in the opposite direction to data</p>
+<ol class="arabic simple">
+<li><p><strong>Tester · 0x7E0</strong> Send the First Frame and wait.</p></li>
+<li><p><strong>ECU · 0x7E8</strong> Grant a block of up to four frames, at least 2 ms apart.</p></li>
+<li><p><strong>Tester · 0x7E0</strong> Send up to four Consecutive Frames.</p></li>
+</ol>
+<p>If more bytes remain after the block, return to the permission step.
+These identifiers and timing settings come from IsoTpDiagnostics.</p>
+</div>
 <section id="run-a-512-byte-transfer">
 <h3>Run a 512-byte transfer<a class="headerlink" href="#run-a-512-byte-transfer" title="Link to this heading">¶</a></h3>
 <p>Use the <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/can">three-node CAN example</a>.

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -897,10 +897,16 @@ gateway’s workload, the actuator and the traffic model to investigate.</p></li
 called <code class="docutils literal notranslate"><span class="pre">ecuA</span></code>. Keep a single receiving electronic control unit, <code class="docutils literal notranslate"><span class="pre">ecuB</span></code>.
 Send one four-byte frame at 1 ms and another at 3 ms on a 500 kbit/s bus.
 These are the inputs of a dedicated CAN test. It has no radio or brakes.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ecuA sends     bus observes        ecuB receives       host sees
-0x205 at 1 ms  ACK from which port?  lower interface -&gt; filter -&gt; ?
-0x305 at 3 ms  ACK from which port?  lower interface -&gt; filter -&gt; ?
-</pre></div>
+<div class="message-path docutils container">
+<p>Four observations for each offer</p>
+<ol class="arabic simple">
+<li><p><strong>Sender</strong> Offer <code class="docutils literal notranslate"><span class="pre">0x205</span></code> at 1 ms and <code class="docutils literal notranslate"><span class="pre">0x305</span></code> at 3 ms.</p></li>
+<li><p><strong>Bus</strong> Which port acknowledges each frame?</p></li>
+<li><p><strong>Receiver MAC</strong> Which identifiers arrive before filtering?</p></li>
+<li><p><strong>Host</strong> Which identifiers pass the filter?</p></li>
+</ol>
+<p>Give each offer its own row in your notes. A single total at the host
+cannot tell you where the other frame disappeared.</p>
 </div>
 <p>Before looking at the test, predict what you could infer if the sender
 reported two successes. You would know that both transmissions completed.

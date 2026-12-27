@@ -197,12 +197,14 @@ Build OMNeT++ with Qtenv and OpenSceneGraph support (``WITH_QTENV=yes`` and
 ``WITH_OSG=yes``). Use an INET build with OSG and rebuild RODAS against it.
 Use the ``3D scene`` button on the network inspector's toolbar to open the
 3D view and the ``Module`` button to return to the canvas.
+Run the following from the repository root. The earlier examples start
+in ``showcases/mobility/sumo`` instead.
 
 .. code-block:: sh
 
    make -j4 MODE=release
    cd showcases/mobility/sumo/osg/crossing
-   rodas -u Qtenv -c PedestrianBeacon3D -r 0
+   rodas --release -u Qtenv -c PedestrianBeacon3D -r 0
 
 ``PedestrianMarkers3D`` shows the unequipped pedestrian. In
 ``PedestrianBeacon3D``, inspect the equipped pedestrian's host from its 3D

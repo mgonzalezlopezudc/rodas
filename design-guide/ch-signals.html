@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -882,19 +882,17 @@ network description. Its signal definition supplies bit position, width,
 byte order, signedness, scale and offset. The calculation is always
 <code class="docutils literal notranslate"><span class="pre">physical</span> <span class="pre">=</span> <span class="pre">raw</span> <span class="pre">×</span> <span class="pre">scale</span> <span class="pre">+</span> <span class="pre">offset</span></code> after interpreting signed fields.
 For the sample <code class="docutils literal notranslate"><span class="pre">d2</span> <span class="pre">04</span> <span class="pre">fe</span> <span class="pre">09</span></code>, the signed temperature byte <code class="docutils literal notranslate"><span class="pre">fe</span></code> is
-−2, and its −40 °C offset produces −42 °C. Status is 9.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>byte          0       1       2         3
-contents     d2      04      fe        09
-             +-- speed --+  temperature status
-             low     high   signed
-</pre></div>
-</div>
-<figure class="align-default" id="id1">
-<img alt="Signals packed into bytes and copied through a gateway" src="../_images/automotive_signal_packing_and_gateway.svg" />
-<figcaption>
-<p><span class="caption-text">Signal definitions establish the byte layout before the gateway copies it.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
+−2 in two’s complement. With a scale of 1 °C per count, its −40 °C
+offset produces −42 °C. Status is 9.</p>
+<div class="docutils container" id="id1">
+<figure class="bit-chart" aria-label="Inside the four-byte CAN payload">
+  <p>Inside the four-byte CAN payload</p>
+  <div>Bytes 0 to 3 in transmission order</div>
+  <div class="bits" style="--cells: 4">
+    <span class="key">D2</span><span class="key">04</span><span class="other">FE</span><span class="bit">09</span>
+  </div>
+  <p>Combine the first two bytes as 0x04D2 for speed. Read FE as a signed eight-bit temperature count. The last byte gives the status. This example uses 0.1 km/h per count, twice the scale in Chapter 8.</p>
+</figure></div>
 <section id="try-the-sample">
 <h2>Try the sample<a class="headerlink" href="#try-the-sample" title="Link to this heading">¶</a></h2>
 <p>Use a release build with stock INET. The run needs neither live traffic nor a display.

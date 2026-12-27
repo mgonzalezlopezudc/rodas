@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -893,7 +893,8 @@ Think of offset as a difference in where clocks place a boundary and rate
 as a difference in how quickly their schedules advance. Correcting one
 boundary alone would not remove a persistent rate difference.</p>
 <figure class="align-center" id="id1">
-<img alt="Qtenv canvas showing two coldstarters and a third ECU connected through three passive taps on A." src="../../../../_images/passive-bus.png" />
+<a class="reference internal image-reference" href="../../../../_images/passive-bus.png"><img alt="Qtenv canvas showing two coldstarters and a third ECU connected through three passive taps on A." src="../../../../_images/passive-bus.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">Both oscillator configurations use the same passive bus and exchange
 synchronization frames between ECU 0 and ECU 1 on A.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
@@ -907,7 +908,8 @@ after reaching normal active in cycle 8.</p>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <figure class="align-center" id="id2">
-<img alt="Cycle-start spread over cycles 24 through 39. The nominal curve stays at 0.025 microseconds. The drifting case alternates between about 0.136 and 0.237 microseconds." src="../../../../_images/synchronization.png" />
+<a class="reference internal image-reference" href="../../../../_images/synchronization.png"><img alt="Cycle-start spread over cycles 24 through 39. The nominal curve stays at 0.025 microseconds. The drifting case alternates between about 0.136 and 0.237 microseconds." src="../../../../_images/synchronization.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">The two traces show the spread across all three ECUs at each cycle start.
 With drift, the spread alternates between even and odd cycles and remains
@@ -982,7 +984,8 @@ for the permanent change, while the correction returns to zero after
 the temporary change. Run the three cases below and use
 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">../analyze.py</span> <span class="pre">synchronization-steps</span></code> to plot the response.</p>
 <figure class="align-default" id="id4">
-<img alt="Cycle-start spread and clock corrections after a sustained or temporary frequency change." src="../../../../_images/synchronization-steps.png" />
+<a class="reference internal image-reference" href="../../../../_images/synchronization-steps.png"><img alt="Cycle-start spread and clock corrections after a sustained or temporary frequency change." src="../../../../_images/synchronization-steps.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">The peaks mark changes in oscillator frequency. Follow the corrections
 after the peaks to distinguish the two runs.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>

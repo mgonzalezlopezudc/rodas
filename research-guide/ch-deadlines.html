@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -875,10 +875,15 @@ arrives within a common 50 ms cutoff may still reach the actuator too late.</p>
 <p>Download the <a class="reference download internal" download="" href="../_downloads/b3a10f9ee40b9b29a18d0dc6f2cc79bc/deadline-summary.csv"><code class="xref download docutils literal notranslate"><span class="pre">evaluation</span> <span class="pre">summary</span></code></a> and <a class="reference download internal" download="" href="../_downloads/7552750020e9958aa001944da88e165f/deadline-pairs.csv"><code class="xref download docutils literal notranslate"><span class="pre">paired</span> <span class="pre">comparisons</span></code></a> to check the results.</p>
 <p>The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/deadline.md">deadline study</a>
 uses the sender’s estimated stopping budget and subtracts a configured
-processing allowance plus 0.234 ms. A lookup table then selects 15 or 30 ms
+processor time (1, 4 or 8 ms) plus 0.234 ms. The latter is the median
+delay left between receipt and actuation after accounting for the processor
+in the calibration runs. The sender knows the processor setting but cannot
+predict the exact queueing delay. A lookup table then selects 15 or 30 ms
 spacing for three submissions. The table estimates first-receipt probability
-by deadline and traffic load. Episodes 2000–2127 calibrate the table. Freeze
-it before evaluating the four policies on fresh episodes 3000–3127. The
+by deadline and traffic load, including episodes with no receipt in the
+denominator. The sender chooses the spacing with the larger estimate,
+breaking ties in favor of 15 ms. Episodes 2000–2127 calibrate the table.
+Freeze it before evaluating the four policies on fresh episodes 3000–3127. The
 fixed-spacing runs are paired controls, and a stopping-threshold rule is the
 primary comparison. Pilots are excluded, missing warnings count as failures
 and incomplete matched sets are rejected.</p>
@@ -900,7 +905,8 @@ and 744 µs warning airtime per episode. Fixed 15 ms and deadline both
 reached 117 cars by 50 ms, but their commands met the reference actuation
 deadline in 99 and 98 episodes respectively. The reference deadline uses
 true simulated initial conditions and is used for evaluation, not supplied
-as a future observation to the sender.</p>
+as a future observation to the sender. Thus the sender’s estimated budget
+and the reference used to score an actuation can differ.</p>
 <section id="try-it">
 <h2>Try it<a class="headerlink" href="#try-it" title="Link to this heading">¶</a></h2>
 <p>Why is calibrating and evaluating on the same episodes a poor test? The

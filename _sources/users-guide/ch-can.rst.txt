@@ -30,6 +30,8 @@ the identifier to decide whether to pass the data to its application.
 For example, the brake and dashboard controllers might both subscribe
 to wheel speed. The sender needs no list of subscribers.
 
+The receiver measures the voltage difference between the two wires.
+This helps reject noise picked up by both wires.
 On the shared pair, a **dominant** zero overrides a **recessive** one.
 With two senders, the bus value is the logical AND of the transmitted
 bits. Each sender reads the bus as it transmits. During **arbitration**
@@ -40,28 +42,34 @@ Give the brake command identifier ``0x080`` and the powertrain update
 has no knowledge of the functions behind the numbers. Read the two
 11-bit identifiers from the most significant bit on the left.
 
-.. code-block:: text
+.. container::
+   :name: id1
 
-   Brake        0x080    0 0 0 1 0 0 0 0 0 0 0
-   Powertrain   0x100    0 0 1                    waits
-   Bus                   0 0 0 1 0 0 0 0 0 0 0
-                             ^ first difference
+   .. raw:: html
 
-The first two bits match. On the third, powertrain sees a zero and
-withdraws. The brake frame continues with its original bits intact.
-This is **non-destructive arbitration**. The smaller number wins here
+      <figure class="bit-chart" aria-label="Two senders compete for the bus">
+        <p>Two senders compete for the bus</p>
+        <div>Brake · 0x080</div>
+        <div class="bits" style="--cells: 11">
+          <span class="bit">0</span><span class="bit">0</span><span class="key">0</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span>
+        </div>
+        <div>Powertrain · 0x100</div>
+        <div class="bits" style="--cells: 11">
+          <span class="bit">0</span><span class="bit">0</span><span class="other">1</span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span><span class="idle"></span>
+        </div>
+        <div>Bus value</div>
+        <div class="bits" style="--cells: 11">
+          <span class="bit">0</span><span class="bit">0</span><span class="key">0</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span>
+        </div>
+        <p>Compare the third column. The bus carries the brake controller’s zero. The powertrain controller reads a different bit from the one it sent and stops transmitting.</p>
+      </figure>
+
+The brake frame continues with its original bits intact. This is
+**non-destructive arbitration**. The smaller number wins here
 because both frames have the same identifier format. With an extended
 29-bit identifier, compare the leading 11 bits and arbitration control
 bits before the extension. A raw integer comparison can give the wrong
 order.
-
-.. figure:: figures/can_arbitration_and_generations.png
-   :align: center
-   :width: 100%
-   :alt: A sender that writes a one but reads a zero loses arbitration. The winning frame continues.
-
-   Follow the first differing bit in the arbitration example. The frame
-   formats below it share the bus access mechanism.
 
 Why the same number of bytes can take longer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -80,14 +88,29 @@ or 13 bit times. Counting runs in the payload alone can give a
 different answer. The change also alters the checksum and the runs
 that span field boundaries.
 
-.. figure:: figures/can_bit_timing_and_stuffing.png
-   :align: center
-   :width: 100%
-   :alt: Receivers sample the difference between wire levels. Inserted bits keep long runs of equal bits from hiding timing edges.
+.. container::
+   :name: id2
 
-   A shows how a differential receiver rejects noise common to both
-   wires. B shows where a bit is sampled. C compares the extra bits
-   added to two payloads. CAN XL uses fixed stuffing in the data phase.
+   .. raw:: html
+
+      <figure class="signal-chart" aria-label="First release to reception at 500 kbit/s">
+        <p>First release to reception at 500 kbit/s</p>
+        <div class="measure"><strong>Stuffing disabled</strong><span>214 µs · 107 bit times</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wire" style="--span: 87.705%"></span>
+        </div>
+        <div class="measure"><strong>Eight 0xAA bytes</strong><span>218 µs · 109 bit times</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wire" style="--span: 87.705%"></span>
+          <span class="wait" style="--span: 1.639%"></span>
+        </div>
+        <div class="measure"><strong>Eight 0x00 bytes</strong><span>244 µs · 122 bit times</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wire" style="--span: 87.705%"></span>
+          <span class="wait" style="--span: 12.295%"></span>
+        </div>
+        <p>The striped part is the time added by stuffing. The two payloads add 2 and 15 bits respectively. Their difference is 13 bits. These intervals end at reception, before the next transmission can start.</p>
+      </figure>
 
 .. _ug:sec:can:generations:
 
@@ -338,13 +361,18 @@ failures reach the two thresholds. Other errors can follow different
 rules. For example, an isolated error-passive sender missing an ACK
 need not progress to bus-off.
 
-.. figure:: figures/can_error_states.png
-   :align: center
-   :width: 100%
-   :alt: As error counters rise, a transmitter can move from error active to error passive and then to bus-off.
+.. container:: message-path
+   :name: id6
 
-   A fault changes the sender's and receiver's counters differently.
-   Follow the transmit error counter to see when the sender stops.
+   Follow the transmitter through the injected errors
+
+   #. **Start · TEC = 0** The transmitter is error active.
+   #. **16 failures · TEC = 128** The transmitter becomes error passive. It can still send frames.
+   #. **32 failures · TEC = 256** The transmitter enters bus-off and stops sending.
+
+   These counts assume eight points per error and no successes between
+   errors. What would happen if the first success came immediately after
+   failure 16?
 
 For a repeatable demonstration, choose the exact frames that fail
 using :par:`errorFrameSchedule` or :par:`rxErrorFrameSchedule` on
@@ -374,18 +402,9 @@ protocol (ISO-TP, ISO 15765-2) divides a large message into CAN frames
 and reassembles them at the receiver. The default receive buffer in
 ``IsoTp`` is 65,535 bytes.
 
-.. figure:: figures/can_isotp_sequence.png
-   :align: center
-   :width: 100%
-   :alt: A short message fits in a single frame. A long transfer starts with a First Frame and a Flow Control reply.
-
-   The tester uses ``0x7E0`` and the engine controller replies on
-   ``0x7E8``. Compare the short exchange in A with the additional
-   permission and data frames in B.
-
 With normal addressing, a Classical CAN **Single Frame** carries up to
 seven message bytes. The first byte identifies the frame type and length.
-For a longer message, follow panel B.
+For a longer message, follow the exchange in both directions.
 
 1. The **First Frame** announces the total length and carries the first
    bytes. The sender starts its ``N_Bs`` timer while it awaits permission.
@@ -395,6 +414,18 @@ For a longer message, follow panel B.
 3. **Consecutive Frames** carry the rest. A four-bit sequence number
    helps the receiver detect a missing segment. Its ``N_Cr`` timer limits
    the wait for the next one.
+
+.. container:: message-path
+   :name: id8
+
+   Permission travels in the opposite direction to data
+
+   #. **Tester · 0x7E0** Send the First Frame and wait.
+   #. **ECU · 0x7E8** Grant a block of up to four frames, at least 2 ms apart.
+   #. **Tester · 0x7E0** Send up to four Consecutive Frames.
+
+   If more bytes remain after the block, return to the permission step.
+   These identifiers and timing settings come from IsoTpDiagnostics.
 
 Run a 512-byte transfer
 ~~~~~~~~~~~~~~~~~~~~~~~

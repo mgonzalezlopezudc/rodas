@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -873,22 +873,43 @@
 CAN frame to Ethernet, update a FlexRay buffer, or do both. The FlexRay
 buffer retains its latest value until a scheduled transmission. Thus the
 number of slot receptions does not identify the number of distinct updates.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CAN frame -&gt; route lookup -&gt; optional FIFO and service -&gt; Ethernet packet
-                                              \-------&gt; FlexRay latest-value buffer -&gt; slot
-</pre></div>
-</div>
-<p>The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.ini">routing table</a>
+<figure class="route-map" aria-label="Routing two kinds of CAN frame">
+  <p>Routing two kinds of CAN frame</p>
+  <div class="path-label">Identifier 0x100</div>
+  <ol aria-label="Identifier 0x100">
+    <li>CAN input</li>
+    <li>Route to FlexRay</li>
+    <li>Update the buffer</li>
+    <li>Send in slot 3</li>
+  </ol>
+  <div class="path-label">Identifier 0x101</div>
+  <ol aria-label="Identifier 0x101">
+    <li>CAN input</li>
+    <li>Route to Ethernet</li>
+    <li>Queue for output</li>
+    <li>Send a packet</li>
+  </ol>
+  <p>These are the two rules in Routes. Follow a single row for each valid input. A different configuration can select both outputs for one identifier.</p>
+</figure><p>The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.ini">routing table</a>
 routes ID <code class="docutils literal notranslate"><span class="pre">0x100</span></code> to slot 3 and <code class="docutils literal notranslate"><span class="pre">0x101</span></code> to Ethernet. In Routes,
 Ethernet receives the two <code class="docutils literal notranslate"><span class="pre">0x101</span></code> payloads at 2.24076 and 52.24076 ms.
 The two valid <code class="docutils literal notranslate"><span class="pre">0x100</span></code> updates go to FlexRay. An unmapped ID and a
 six-byte frame are rejected. The output selection explains the two Ethernet
 packets without assuming that two valid updates were lost.</p>
+<p>Now let the gateway forward each accepted frame to both outputs.
+The figure switches from the routing rules above to the
+<a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/README.md">timing examples</a>.
+How much time does the Ethernet gate add to the first delivery?</p>
 <figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="../_images/timing.png"><img alt="Gateway timing on CAN, Ethernet and FlexRay" src="../_images/timing.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">The example traces the same input across outputs with different timing.
-Ethernet delivery and FlexRay opportunities do not have the same cadence.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-text">These are separate runs of the gateway example. In <code class="docutils literal notranslate"><span class="pre">General</span></code>, the
+first frame reaches Ethernet 224.76 µs after release. In <code class="docutils literal notranslate"><span class="pre">TimeAware</span></code>,
+it waits for the gate and arrives after 506.76 µs. The difference is
+282 µs. In panel B, <code class="docutils literal notranslate"><span class="pre">Outage</span></code> drops the arrivals at 75, 85 and 95 ms.
+The gateway accepts the next one at 105 ms. Notice how often slot 3
+carries a value between two accepted inputs.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <section id="queue-a-burst">
@@ -903,6 +924,7 @@ rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w">
 capacity of two including the running frame. Predict which leave. The first
 starts at 50.218 ms, the second waits, the third arrives at 52.218 ms to
 a full queue, and the fourth arrives when service completes at 53.218 ms.
+Completion is processed first at that instant, freeing a place for frame 4.
 Frames 1, 2 and 4 finish at 53.218, 56.218 and 59.218 ms. Check gateway
 forwarded and overflow counts, residence vectors and Ethernet bytes. The
 <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.md">worked routing example</a>

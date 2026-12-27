@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -890,19 +890,22 @@ its controller and then requests wakeup on A. The pattern nominally lasts
 14 × (6 + 18) = 336 µs. A peer can recognize enough of it to wake before
 ECU 0 finishes sending all 14 symbols.</p>
 <figure class="align-center" id="id1">
-<img alt="Qtenv canvas showing three ECUs connected to separate taps on a blue passive bus." src="../../../../_images/passive-bus.png" />
+<a class="reference internal image-reference" href="../../../../_images/passive-bus.png"><img alt="Qtenv canvas showing three ECUs connected to separate taps on a blue passive bus." src="../../../../_images/passive-bus.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">In <code class="docutils literal notranslate"><span class="pre">PassiveWakeup</span></code>, the three ECUs attach to the same passive bus on A.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <figure class="align-center" id="id2">
-<img alt="Qtenv canvas showing three blue links converging on the channel A star." src="../../../../_images/active-star.png" />
+<a class="reference internal image-reference" href="../../../../_images/active-star.png"><img alt="Qtenv canvas showing three blue links converging on the channel A star." src="../../../../_images/active-star.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">In <code class="docutils literal notranslate"><span class="pre">StarWakeup</span></code>, each ECU has a separate branch to the sleeping star on A.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <figure class="align-center" id="id3">
-<img alt="Qtenv canvas showing the green B star above the ECUs and the blue A bus below them." src="../../../../_images/mixed-channels.png" />
+<a class="reference internal image-reference" href="../../../../_images/mixed-channels.png"><img alt="Qtenv canvas showing the green B star above the ECUs and the blue A bus below them." src="../../../../_images/mixed-channels.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">In <code class="docutils literal notranslate"><span class="pre">SequentialWakeup</span></code>, ECU 0 wakes the peers through the star on B (green),
 then through the passive bus on A (blue).</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
@@ -920,7 +923,8 @@ downstream drivers to recognize the pattern. In this setup, the
 star adds about 120 µs to ECU 1’s remote wakeup time. The initiating
 controller finishes sending at the same time in the two single-channel runs.</p>
 <figure class="align-center" id="id4">
-<img alt="Wakeup events relative to pattern start. Both peers wake after about 34 microseconds on the bus and 154 microseconds through the star." src="../../../../_images/wakeup.png" />
+<a class="reference internal image-reference" href="../../../../_images/wakeup.png"><img alt="Wakeup events relative to pattern start. Both peers wake after about 34 microseconds on the bus and 154 microseconds through the star." src="../../../../_images/wakeup.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">Each row starts at the first wakeup symbol on its channel. Both peer
 markers shift by about 120 µs when the pattern travels through the star.

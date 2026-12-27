@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -881,13 +881,28 @@ cycle, channel and frame contents fixed. Move the completion of decoding
 by one representable interval δ on either side of T. This is a paper
 experiment. In a simulation, verify that the generated events actually
 land at three distinct times after all clock conversions.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>completion        T − δ           T              T + δ
-controller        decoded         decoded        still waiting at T
-slot check        in time         in time        too late
-</pre></div>
+<div class="table-wrapper observation-table docutils container" id="id1">
+<table class="observation-table docutils align-default" id="id1">
+<caption><span class="caption-text">The slot closes at T</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Decoding ends</p></th>
+<th class="head"><p>Decision at the slot check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>T − δ</p></td>
+<td><p>In time. Decoding has already finished.</p></td>
+</tr>
+<tr class="row-odd"><td><p>T</p></td>
+<td><p>In time. At this timestamp the model processes decoding first.</p></td>
+</tr>
+<tr class="row-even"><td><p>T + δ</p></td>
+<td><p>Too late. Decoding is still under way.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p>At equality the model processes the frame observation before the MAC
-closes the slot. Check the receive indication for that slot and cycle.
+<p>Check the receive indication for that slot and cycle.
 Merely recording that some frame arrived later could count a subsequent
 cycle. The <a class="reference external" href="https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/model/flexray/notes.md">timing notes</a>
 also describe a dynamic trailing sequence, the final part of a dynamic

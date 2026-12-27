@@ -102,8 +102,8 @@ a particular path is attenuated.
    :width: 100%
    :alt: The position and heading define a vehicle’s pose. A following vehicle adjusts its speed to the vehicle ahead.
 
-   A shows how to convert a vehicle's position and heading. B shows
-   how antenna height changes which paths cross a truck. In C, follow
+   A shows how to convert a vehicle's position and heading. B separates
+   distance traveled while reacting from braking distance. In C, follow
    the request made between steps to the first later speed sample.
 
 .. _ug:sec:sumo:architecture:

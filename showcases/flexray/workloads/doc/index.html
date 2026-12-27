@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -876,7 +876,8 @@ uses recorded events. You can run it without Qtenv or live traffic.</p>
 separate runs. Moving a release by 3 µs can make its delivery almost
 <strong>5 ms later</strong>. Follow the sample through the buffer to understand why.</p>
 <figure class="align-default" id="id1">
-<img alt="Sample 20 arrives after 36 microseconds when released before slot assembly, or 5033 microseconds when released just after it." src="../../../../_images/phase.svg" />
+<a class="reference internal image-reference" href="../../../../_images/phase.svg"><img alt="Sample 20 arrives after 36 microseconds when released before slot assembly, or 5033 microseconds when released just after it." src="../../../../_images/phase.svg" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">Follow sequence 20 in the application and buffer event files. Each row
 is a separate run. The arrows show event order, with time in milliseconds.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
@@ -928,7 +929,8 @@ the single path delivers six of ten updates and mean age rises to
 at 2.536 ms. The cost is extra traffic on B.</p></li>
 </ol>
 <figure class="align-default" id="id2">
-<img alt="Application and wire measurements for the timing, buffer and redundancy experiments." src="../../../../_images/workloads.png" />
+<a class="reference internal image-reference" href="../../../../_images/workloads.png"><img alt="Application and wire measurements for the timing, buffer and redundancy experiments." src="../../../../_images/workloads.png" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">Compare delivery and age together. The fast stream loses many updates
 but the sample selected for each transmission is still recent.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>

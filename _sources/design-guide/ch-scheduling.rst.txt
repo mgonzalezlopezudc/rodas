@@ -14,21 +14,12 @@ release when budgeting the rear car's response.
 In the `ECU scheduling example <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/ecu/omnetpp.ini>`_,
 a periodic job starts at 0 ms, requires 6 ms of CPU and is due at 7 ms.
 A foreground packet arrives at 2 ms, needs 2 ms and is due at 4 ms. Output
-service adds 0.5 ms. Smaller priority numbers run first.
+service adds 0.5 ms. Smaller priority numbers run first. Preemption lets
+the higher-priority foreground job interrupt the periodic job. Without
+preemption the foreground job must wait for the periodic job to finish.
 
-.. code-block:: text
-
-   Interval (ms)    0–2        2–4          4–6        6–8
-   Preemptive       periodic   foreground   periodic   periodic
-   Nonpreemptive    periodic   periodic     periodic   foreground
-
-   Foreground output runs separately at 4–4.5 or 8–8.5 ms.
-
-With preemption the foreground finishes CPU service at 4 ms and leaves at
-4.5 ms. The periodic job finishes at 8 ms, missing its 7 ms deadline.
-Without preemption, the foreground waits until 6 ms, finishes at 8 ms and
-leaves at 8.5 ms. It misses its CPU deadline. Both schedules use 8 ms of
-CPU in the 12 ms run. Utilization alone cannot tell which deadline is met.
+Follow the foreground job in each row. Which job is using the processor
+at 2 ms? Mark when the foreground job finishes and when its packet leaves.
 
 .. figure:: /experiments/ecu/schedule.png
    :width: 100%
@@ -36,6 +27,13 @@ CPU in the 12 ms run. Utilization alone cannot tell which deadline is met.
 
    The foreground job completes sooner with preemption, while the periodic
    job misses its deadline. Output service follows CPU completion.
+
+With preemption the foreground finishes CPU service at 4 ms and leaves at
+4.5 ms. The periodic job finishes at 8 ms, missing its 7 ms deadline.
+Without preemption, the foreground waits until 6 ms, finishes at 8 ms and
+leaves at 8.5 ms. It misses its CPU deadline. Both schedules use 8 ms of
+CPU in the 12 ms run. Utilization is 8/12, or about 66.7%, in either
+case. That average alone cannot tell you which job missed its deadline.
 
 Run the comparison
 ------------------

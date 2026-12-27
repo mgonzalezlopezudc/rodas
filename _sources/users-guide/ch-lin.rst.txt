@@ -50,13 +50,19 @@ master sends a timing reference with each header.
    fifth falling edges span eight bit times. Divide that interval by
    eight to estimate the bit time for this frame.
 
-.. figure:: figures/lin_sync_and_voltage.png
-   :align: center
-   :width: 100%
-   :alt: The sync byte creates alternating signal levels that a receiver can use to measure the duration of a bit.
+.. container::
+   :name: id1
 
-   Panel A shows the voltage levels. In panel B count the falling
-   edges of the sync byte after the break.
+   .. raw:: html
+
+      <figure class="bit-chart" aria-label="Measuring the sync byte on the wire">
+        <p>Measuring the sync byte on the wire</p>
+        <div>Start bit, eight data bits sent low bit first, then stop bit</div>
+        <div class="bits" style="--cells: 10">
+          <span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span><span class="key">0</span><span class="bit">1</span>
+        </div>
+        <p>Each highlighted zero starts with a falling edge. Count the eight intervals from the start of the first zero to the start of the last. At 19.2 kbit/s they span about 417 µs, or 52 µs per bit.</p>
+      </figure>
 
 How long does a poll take?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -69,14 +75,24 @@ before any data**. The publisher then supplies one to eight data bytes
 and one checksum byte. The master can itself publish data, in which
 case it sends both parts.
 
-.. figure:: figures/lin_topology_and_frame.png
-   :align: center
-   :width: 100%
-   :alt: The master sends a header, a publisher answers and the schedule moves on to the next slot.
+.. container::
+   :name: id2
 
-   Find the master in A. In B, notice where it finishes the header
-   and the publisher starts the response. In C, follow the individual
-   polls that resolve two simultaneous responses.
+   .. raw:: html
+
+      <figure class="signal-chart" aria-label="Who occupies the wire during a two-byte poll?">
+        <p>Who occupies the wire during a two-byte poll?</p>
+        <div class="measure"><strong>Header · master</strong><span>34 bit times</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="wire" style="--span: 53.125%"></span>
+        </div>
+        <div class="measure"><strong>Response · selected publisher</strong><span>30 bit times</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="gap" style="--span: 53.125%"></span>
+          <span class="work" style="--span: 46.875%"></span>
+        </div>
+        <p>Both rows share a time axis. The master finishes the header before the publisher sends two data bytes and the checksum. With no pause between them, the exchange takes 64 bit times.</p>
+      </figure>
 
 A frame identifier occupies the low six bits of the **protected
 identifier (PID)**. IDs 0–59 carry ordinary signals. The master uses
@@ -125,7 +141,9 @@ identifiers 60 and 61 use the classic checksum.
                             = \frac{64\text{ bits}}{19{,}200\text{ bit/s}}
                             \approx 3.333\text{ ms}
 
-      The header ends after 1.771 ms. A named schedule in RODAS
+      The header takes about 1.771 ms and the response takes
+      1.5625 ms. These are nominal times, before any response delay
+      or extra idle time. A named schedule in RODAS
       needs a slot longer than :math:`1.4 \times T_{\text{nominal}}`,
       about 4.67 ms here. A 5 ms slot works if the configured response
       delay also leaves time to finish before the next header.
@@ -230,6 +248,18 @@ start at event ``0x20``, follow ``resolve="doors"`` to
 the two polls that settle the collision. The master then resumes
 ``normal``. Notice that the two doors have different slot lengths even
 though their payloads are equally long.
+
+.. container:: message-path
+
+   The opening collision in Scheduled
+
+   #. **0 ms** The master invites both doors to reply to ``0x20``. Their replies collide.
+   #. **6 ms** The master polls ``0x12`` alone.
+   #. **11 ms** The master polls ``0x23`` alone.
+   #. **18 ms** The normal schedule resumes with the sporadic slot.
+
+   The two individual polls add 5 + 7 = 12 ms to the wait for the sporadic
+   slot. Find those durations in the doors schedule below.
 
 .. code-block:: xml
 

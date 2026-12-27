@@ -22,14 +22,20 @@ by one representable interval δ on either side of T. This is a paper
 experiment. In a simulation, verify that the generated events actually
 land at three distinct times after all clock conversions.
 
-.. code-block:: text
+.. list-table:: The slot closes at T
+   :header-rows: 1
+   :class: observation-table
 
-   completion        T − δ           T              T + δ
-   controller        decoded         decoded        still waiting at T
-   slot check        in time         in time        too late
+   * - Decoding ends
+     - Decision at the slot check
+   * - T − δ
+     - In time. Decoding has already finished.
+   * - T
+     - In time. At this timestamp the model processes decoding first.
+   * - T + δ
+     - Too late. Decoding is still under way.
 
-At equality the model processes the frame observation before the MAC
-closes the slot. Check the receive indication for that slot and cycle.
+Check the receive indication for that slot and cycle.
 Merely recording that some frame arrived later could count a subsequent
 cycle. The `timing notes <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/model/flexray/notes.md>`_
 also describe a dynamic trailing sequence, the final part of a dynamic

@@ -30,21 +30,25 @@ to agree on when each turn begins.
 Read one communication cycle
 ----------------------------
 
-Begin with one horizontal row of the diagram. It shows a channel,
-a physical path that can carry frames. A **cycle** is one pass
+A **channel** is a physical path that can carry frames. The two
+channels, A and B, share a schedule. A **cycle** is one pass
 through the schedule. The same slot number recurs on the next pass,
 so a controller also keeps a cycle counter. It can use that counter
-to reserve a turn every eighth cycle, for example. Now compare the
-second channel with the first.
+to reserve a turn every eighth cycle, for example.
 
-.. figure:: figures/flexray_cycle_timing.png
-   :align: center
-   :width: 100%
-   :alt: Each cycle has a fixed segment, a dynamic segment, a symbol window and network idle time.
+.. container:: message-path
+   :name: id1
 
-   Compare channels A and B. Fixed slots stay aligned. During the
-   dynamic segment a longer transmission on one channel can move its
-   next slot later than the corresponding slot on the other channel.
+   The four parts of one cycle
+
+   #. **Static segment** The same slots return at fixed intervals.
+   #. **Dynamic segment** A busy slot can hold up the next one.
+   #. **Symbol window** Time for special signals.
+   #. **Idle time** The controllers prepare for the next cycle.
+
+   Both channels enter the same four phases. Within the dynamic segment, a
+   busy slot on A can delay the next slot on A while B continues
+   independently.
 
 1. The **static segment** reserves equal slots. Each has an owner for
    that channel and cycle. At slot start the controller selects a buffer
@@ -57,6 +61,11 @@ second channel with the first.
 3. The **symbol window** reserves time for special signaling.
 4. **Network idle time** (NIT) leaves a quiet interval before the next
    cycle. The controller can apply an offset correction here.
+
+In the :doc:`two-channel lab </showcases/flexray/scheduling/doc/index>`,
+slot 87 begins 2,988.142 µs into cycle 8 on both channels when slot 86
+is empty. Give only A a frame in slot 86. Slot 87 now starts at
+3,015.139 µs on A, almost 27 µs later. Its start on B stays the same.
 
 What is on the wire?
 ~~~~~~~~~~~~~~~~~~~~
@@ -81,13 +90,29 @@ A **passive bus** connects nodes through taps. An **active star** has
 one branch per node and forwards signals between branches. Its forwarding
 and wakeup delays matter when comparing arrival times.
 
-.. figure:: figures/flexray_topologies.png
-   :align: center
-   :width: 100%
-   :alt: Nodes can connect directly to a shared wire or through branches of an active star. Two channels can use different topologies.
+.. container::
+   :name: id2
 
-   Follow A and B separately. A failure on one branch need not interrupt
-   the other channel. Both still depend on the sending controller.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Two independent paths between the same endpoints">
+        <p>Two independent paths between the same endpoints</p>
+        <div class="path-label">Channel A</div>
+        <ol aria-label="Channel A">
+          <li>Sender</li>
+          <li>Active star A</li>
+          <li>Receiver</li>
+        </ol>
+        <div class="branch">Imagine disconnecting the receiver’s branch here.</div>
+        <div class="path-label">Channel B</div>
+        <ol aria-label="Channel B">
+          <li>Sender</li>
+          <li>Active star B</li>
+          <li>Receiver</li>
+        </ol>
+        <div class="branch">The second copy can still reach the receiver on B.</div>
+        <p>This example duplicates a sample on two channels. Both paths depend on the same sender. A failure before it creates the sample affects both copies.</p>
+      </figure>
 
 How do independent clocks agree?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -108,19 +133,22 @@ within a cycle indicate a clock offset. Changes between even and odd
 cycles help estimate a rate error. The fault-tolerant midpoint (FTM)
 calculation limits the effect of extreme measurements.
 
-.. figure:: figures/flexray_clock_sync_ftm.png
-   :align: center
-   :width: 100%
-   :alt: The clock algorithm sorts deviations, trims extreme values and takes the midpoint of the remaining range.
+.. container::
+   :name: id3
 
-   Sort the timing differences and set aside the same number of
-   extreme values at each end. The midpoint between the two remaining
-   extremes gives a correction estimate.
+   .. raw:: html
 
-For example, sort four deviations measured in microticks,
-``−12, −2, +4, +18``. With four observations the algorithm drops one
-value at each end. The midpoint of −2 and +4 is +1 microtick. Changing
-+18 to +500 would give the same result. With only two observations
+      <figure class="bit-chart" aria-label="Which clock readings determine the correction?">
+        <p>Which clock readings determine the correction?</p>
+        <div>Four arrival deviations in microticks</div>
+        <div class="bits" style="--cells: 4">
+          <span class="idle">−12</span><span class="key">−2</span><span class="key">+4</span><span class="idle">+18</span>
+        </div>
+        <p>Set aside one reading at each end. The midpoint of the two remaining readings is (−2 + 4) / 2 = +1 microtick.</p>
+      </figure>
+
+Changing +18 to +500 would give the same result because it would
+still be the largest reading. With only two observations
 neither extreme is discarded. The model drops one pair for three to
 seven values and two pairs for eight or more.
 
@@ -139,14 +167,29 @@ Compare :doc:`wakeup </showcases/flexray/wakeup/doc/index>` with
 the peers wake and no one starts the schedule. In the second,
 delaying the third node changes when it receives data.
 
-.. figure:: figures/flexray_ttd_startup.png
-   :align: center
-   :width: 100%
-   :alt: Two controllers establish cycle timing from startup frames. Another controller listens before joining.
+.. container::
+   :name: id4
 
-   First wake the bus drivers. Then follow the two startup controllers
-   until their schedules agree. The third node must check that timing
-   before it enters ``NORMAL_ACTIVE``.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Two ways to join the schedule">
+        <p>Two ways to join the schedule</p>
+        <div class="path-label">Start from a quiet network</div>
+        <ol aria-label="Start from a quiet network">
+          <li>Two coldstarters listen</li>
+          <li>One initiates startup</li>
+          <li>The other joins</li>
+          <li>Both check the timing</li>
+        </ol>
+        <div class="path-label">Join an active network</div>
+        <ol aria-label="Join an active network">
+          <li>A third controller listens</li>
+          <li>It observes startup frames</li>
+          <li>It checks their timing</li>
+          <li>It joins the cycle</li>
+        </ol>
+        <p>Waking a sleeping driver allows it to hear traffic. The controller still needs the checks above before it can take a scheduled turn.</p>
+      </figure>
 
 .. _ug:sec:flexray:overview:
 
@@ -233,7 +276,9 @@ Read it from the outside in.
 
 Read this entry as permission to use slot 87 on A in cycles
 0, 8, 16 and so on through 56. The default ``cycleOffset`` is zero.
-The counter wraps after 64 cycles. To choose another pattern, set
+The counter wraps after 64 cycles. For repetitions that do not divide
+64, the interval across that wrap need not equal the repetition. To
+choose another pattern, set
 the repetition to 1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 50 or 64 and
 the offset to a value from zero through one less than the repetition.
 

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -895,7 +895,10 @@ deceleration of magnitude <span class="math notranslate nohighlight">\(a_{\max}\
 \[d_{\text{stop}} = v \cdot t_{\text{react}} + \frac{v^2}{2 a_{\max}}\]</div>
 </div>
 <p>The first term is the distance traveled while waiting. The second
-is the distance traveled under braking. At 30 m/s, another 100 ms
+is the distance traveled under braking. This calculation assumes a
+level road, constant speed during the wait and constant deceleration
+to rest. It does not model a leading vehicle or SUMO’s car-following
+behavior. At 30 m/s, another 100 ms
 of waiting adds 3 m to the first term.</p>
 <div class="admonition-exercise-does-the-rear-car-lose-1-5-m admonition">
 <p class="admonition-title">Exercise · Does the rear car lose 1.5 m?</p>

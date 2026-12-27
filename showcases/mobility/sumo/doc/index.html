@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=d1828755" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/rodas-layout.css?v=a93d5489" />
     
     
 
@@ -996,7 +996,8 @@ the signal state at 135 ms. <code class="docutils literal notranslate"><span cla
 the information and can request a speed change.
 <code class="docutils literal notranslate"><span class="pre">SumoScenarioManager</span></code> submits that request after a later traffic step.</p>
 <figure class="align-default" id="id1">
-<img alt="Advisory sent at 135 ms, speed request submitted after the 200 ms step, first changed speed at 300 ms." src="../../../../_images/advisory.svg" />
+<a class="reference internal image-reference" href="../../../../_images/advisory.svg"><img alt="Advisory sent at 135 ms, speed request submitted after the 200 ms step, first changed speed at 300 ms." src="../../../../_images/advisory.svg" style="width: 100%;" />
+</a>
 <figcaption>
 <p><span class="caption-text">Follow the top row from left to right, then the lower row back to
 the left. The two events at 200 ms occur in order at the same time.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
@@ -1030,10 +1031,12 @@ runs.</p>
 <p>Build OMNeT++ with Qtenv and OpenSceneGraph support (<code class="docutils literal notranslate"><span class="pre">WITH_QTENV=yes</span></code> and
 <code class="docutils literal notranslate"><span class="pre">WITH_OSG=yes</span></code>). Use an INET build with OSG and rebuild RODAS against it.
 Use the <code class="docutils literal notranslate"><span class="pre">3D</span> <span class="pre">scene</span></code> button on the network inspector’s toolbar to open the
-3D view and the <code class="docutils literal notranslate"><span class="pre">Module</span></code> button to return to the canvas.</p>
+3D view and the <code class="docutils literal notranslate"><span class="pre">Module</span></code> button to return to the canvas.
+Run the following from the repository root. The earlier examples start
+in <code class="docutils literal notranslate"><span class="pre">showcases/mobility/sumo</span></code> instead.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-j4<span class="w"> </span><span class="nv">MODE</span><span class="o">=</span>release
 <span class="nb">cd</span><span class="w"> </span>showcases/mobility/sumo/osg/crossing
-rodas<span class="w"> </span>-u<span class="w"> </span>Qtenv<span class="w"> </span>-c<span class="w"> </span>PedestrianBeacon3D<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span>
+rodas<span class="w"> </span>--release<span class="w"> </span>-u<span class="w"> </span>Qtenv<span class="w"> </span>-c<span class="w"> </span>PedestrianBeacon3D<span class="w"> </span>-r<span class="w"> </span><span class="m">0</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">PedestrianMarkers3D</span></code> shows the unequipped pedestrian. In

@@ -21,19 +21,22 @@ network description. Its signal definition supplies bit position, width,
 byte order, signedness, scale and offset. The calculation is always
 ``physical = raw × scale + offset`` after interpreting signed fields.
 For the sample ``d2 04 fe 09``, the signed temperature byte ``fe`` is
-−2, and its −40 °C offset produces −42 °C. Status is 9.
+−2 in two’s complement. With a scale of 1 °C per count, its −40 °C
+offset produces −42 °C. Status is 9.
 
-.. code-block:: text
+.. container::
+   :name: id1
 
-   byte          0       1       2         3
-   contents     d2      04      fe        09
-                +-- speed --+  temperature status
-                low     high   signed
+   .. raw:: html
 
-.. figure:: /users-guide/figures/automotive_signal_packing_and_gateway.svg
-   :alt: Signals packed into bytes and copied through a gateway
-
-   Signal definitions establish the byte layout before the gateway copies it.
+      <figure class="bit-chart" aria-label="Inside the four-byte CAN payload">
+        <p>Inside the four-byte CAN payload</p>
+        <div>Bytes 0 to 3 in transmission order</div>
+        <div class="bits" style="--cells: 4">
+          <span class="key">D2</span><span class="key">04</span><span class="other">FE</span><span class="bit">09</span>
+        </div>
+        <p>Combine the first two bytes as 0x04D2 for speed. Read FE as a signed eight-bit temperature count. The last byte gives the status. This example uses 0.1 km/h per count, twice the scale in Chapter 8.</p>
+      </figure>
 
 Try the sample
 --------------
