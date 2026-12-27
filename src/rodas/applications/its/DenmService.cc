@@ -17,6 +17,18 @@ namespace inet {
 
 Define_Module(DenmService);
 
+static std::string payloadHex(const Packet& packet)
+{
+    static constexpr char digits[] = "0123456789abcdef";
+    std::string result;
+    auto payload = packet.peekDataAsBytes();
+    for (auto byte : payload->getBytes()) {
+        result += digits[byte >> 4];
+        result += digits[byte & 15];
+    }
+    return result;
+}
+
 const simsignal_t DenmService::denmSubmittedSignal = registerSignal("denmSubmitted");
 const simsignal_t DenmService::denmReceivedSignal = registerSignal("denmReceived");
 const simsignal_t DenmService::denmExpiredSignal = registerSignal("denmExpired");
@@ -152,8 +164,18 @@ void DenmService::submit(const OriginatedAction& action)
             << "/" << action.denm.actionId.sequenceNumber << " referenceTime=" << action.denm.referenceTime
             << " ms detectionTime=" << action.denm.detectionTime
             << " ms, " << (action.denm.cancellation ? "cancellation" : "active") << ", expires at " << action.expiration << " s\n";
+    if (par("tracePayload"))
+        EV_INFO << "denmSubmitted payload=" << payloadHex(*packet) << endl;
     emit(denmSubmittedSignal, packet);
-    socket.send(packet);
+    if (par("sidelinkModule").stdstringValue().empty())
+        socket.send(packet);
+    else {
+        auto pool = getModuleFromPar<cModule>(par("sidelinkModule"), this);
+        // Only the facilities payload crosses the direct radio bearer.
+        auto payload = new Packet("sidelinkDENM", packet->peekData());
+        delete packet;
+        sendDirect(payload, pool, "in");
+    }
 }
 
 void DenmService::handleMessage(cMessage *message)
@@ -168,6 +190,13 @@ void DenmService::handleMessage(cMessage *message)
             }
         }
     }
+    else if (message->arrivedOn("sidelinkIn")) {
+        std::unique_ptr<Packet> owned(check_and_cast<Packet *>(message));
+        auto pool = getModuleFromPar<cModule>(par("sidelinkModule"), this);
+        if (message->getSenderModule() != pool)
+            throw cRuntimeError("Unexpected sidelink source");
+        receivePayload(owned.get());
+    }
     else
         socket.processMessage(message);
     scheduleNextAction();
@@ -179,6 +208,11 @@ void DenmService::socketDataArrived(BtpSocket *, Packet *packet, const BtpInd& b
     const auto geo = packet->findTag<GeoNetworkingInd>();
     if (btp.getInteractive() || btp.getDestinationPort() != its::Denm::port || !geo || !geo->getGeoBroadcast())
         return;
+    receivePayload(packet);
+}
+
+void DenmService::receivePayload(Packet *packet)
+{
     its::Denm denm;
     simtime_t expiration;
     try {
@@ -223,6 +257,8 @@ void DenmService::socketDataArrived(BtpSocket *, Packet *packet, const BtpInd& b
             << " ms detectionTime=" << denm.detectionTime
             << " ms, " << (denm.cancellation ? "cancellation" : "active") << ", expires at " << expiration << " s\n";
     received.insert_or_assign(denm.actionId, ReceivedAction{std::move(denm), expiration});
+    if (par("tracePayload"))
+        EV_INFO << "denmReceived payload=" << payloadHex(*packet) << endl;
     emit(denmReceivedSignal, packet);
 }
 

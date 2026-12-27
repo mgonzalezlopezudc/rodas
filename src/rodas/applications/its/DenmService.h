@@ -127,6 +127,7 @@ class INET_API DenmService : public SimpleModule, public BtpSocket::ICallback
      * @param indication BTP port indication metadata.
      */
     virtual void socketDataArrived(BtpSocket *socket, Packet *packet, const BtpInd& indication) override;
+    void receivePayload(Packet *packet);
 
     /**
      * Removes expired originated and received DENM entries and emits denmExpiredSignal.

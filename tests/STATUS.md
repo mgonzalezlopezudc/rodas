@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**56 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**57 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 142 | 762 |
+| Regression | 143 | 765 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **263** | **1084** |
+| **Total** | **264** | **1087** |
 
 ## Open claims
 
@@ -132,6 +132,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/policing`](#examplesautomotivepolicing) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/reconnect`](#examplesautomotivereconnect) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/recovery`](#examplesautomotiverecovery) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/sidelink`](#examplesautomotivesidelink) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/sign`](#examplesautomotivesign) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/signals`](#examplesautomotivesignals) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`examples/automotive/wakeup`](#examplesautomotivewakeup) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -269,6 +270,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/recovery/check.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Door records both UDP and CAN service delays and separate gateway and peer state intervals |
+
+### `examples/automotive/sidelink`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/sidelink/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Both bearers submit identical sequences of ten 54-byte warnings at each placement and accepted bytes match the source |
 
 ### `examples/automotive/sign`
 
