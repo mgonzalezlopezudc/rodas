@@ -17,7 +17,7 @@ namespace inet::automotive {
 INET_API const Protocol& getGatewayPayloadProtocol();
 
 /// Formats the useful eight bytes, excluding any Ethernet padding, for replay.
-INET_API std::string formatGatewayPayload(const Packet& packet);
+INET_API std::string formatGatewayPayload(const Packet& packet, bool authenticated = false);
 
 class INET_API CanGateway : public flexray::FlexRayDemoApp
 {

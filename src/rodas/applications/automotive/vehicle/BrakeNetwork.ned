@@ -17,6 +17,8 @@ simple BrakeCanApp extends CanApp
         string denmModule = default("^.^.rear.denm");
         string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.
         bool acceptCrossingRisk = default(false); // Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
+        bool authenticated = default(false); // SecOC experiment with a retained freshness counter
+        string processorModule = default(""); // Optional BrakeProcessor
         bool protectedSnapshot = default(false);
         int dataId = default(4660);
         bool multiEvent = default(false); // Encode active warnings and cancellations as numbered snapshots.
@@ -24,7 +26,9 @@ simple BrakeCanApp extends CanApp
         startTime = -1s;
         frameFormat = default("cbff");
         dlc = -1;
-        payloadLength = this.protectedSnapshot ? 12B : 8B;
+        payloadLength = (this.protectedSnapshot ? 12B : 8B) + (this.authenticated ? 4B : 0B);
+        string simulationFault = default("") @enum("",badTag,badChecksum,repeat,drop);
+        int faultSerial = default(4);
         payloadPattern = "constant";
         fillByte = 170;
         rtr = false;
@@ -39,6 +43,8 @@ simple BrakeCanApp extends CanApp
         @statistic[brakeCommand](record=vector,count);
         @statistic[brakeCommandSerial](record=vector);
         @statistic[brakeActionCount](record=vector);
+    gates:
+        input completedJob @directIn;
 }
 
 // Apply brake requests from the configured FlexRay slot. The default profile
@@ -49,10 +55,14 @@ simple BrakeActuator extends FlexRayDemoApp
     parameters:
         string mobilityModule = default("^.^.^.rear.mobility");
         double holdTime @unit(s) = default(1s); // Used only in single-command mode.
+        bool authenticated = default(false); // SecOC experiment with a retained freshness counter
+        string processorModule = default(""); // Optional BrakeProcessor
         bool protectedSnapshot = default(false);
         int dataId = default(4660);
         bool multiEvent = default(false);
         bool bypassProtection = default(false);
+        @signal[authenticationResult](type=long);
+        @statistic[authenticationResult](record=vector);
         @signal[profileResult](type=long);
         @signal[receiverState](type=long);
         @statistic[profileResult](record=vector);
@@ -69,6 +79,8 @@ simple BrakeActuator extends FlexRayDemoApp
         @statistic[brakeApplied](record=vector,count);
         @statistic[brakeReleased](record=vector,count);
         @statistic[brakeSerial](record=vector);
+    gates:
+        input completedJob @directIn;
 }
 
 // Apply the same numbered brake snapshots as ~BrakeActuator after a
@@ -78,11 +90,17 @@ simple BrakeCommandSink extends SimpleModule
 {
     parameters:
         string mobilityModule = default("^.rear.mobility");
+        bool authenticated = default(false); // SecOC experiment with a retained freshness counter
+        string processorModule = default(""); // Optional BrakeProcessor
         bool protectedSnapshot = default(false);
         bool bypassProtection = default(false);
         int dataId = default(4660);
+        @signal[authenticationResult](type=long);
+        @statistic[authenticationResult](record=vector);
         @signal[profileResult](type=long);
         @signal[receiverState](type=long);
+        @statistic[profileResult](record=vector);
+        @statistic[receiverState](record=vector);
         string transport = default("Ethernet"); // Transport name in event logs.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates.
         @class(::inet::automotive::BrakeCommandSink);
@@ -95,5 +113,6 @@ simple BrakeCommandSink extends SimpleModule
         @statistic[brakeReleased](record=vector,count);
         @statistic[brakeSerial](record=vector);
     gates:
-        input in; // Eight application bytes, optionally padded, or exactly 12 bytes for Profile 5.
+        input in; // Eight or twelve bytes plus the optional four-byte security suffix.
+        input completedJob @directIn;
 }

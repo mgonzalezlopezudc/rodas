@@ -34,17 +34,20 @@ const Protocol& getGatewayPayloadProtocol()
     return gatewayPayloadProtocol;
 }
 
-std::string formatGatewayPayload(const Packet& packet)
+std::string formatGatewayPayload(const Packet& packet, bool authenticated)
 {
     if (packet.getDataLength() < B(8))
         return " serial=-1 payload=-";
-    const auto data = packet.peekAtFront<BytesChunk>(packet.getDataLength() == B(12) ? B(12) : B(8));
+    // Twelve bytes can mean Profile 5 alone or a plain snapshot plus a MAC.
+    const auto length = packet.getDataLength();
+    const bool profile5 = length == (authenticated ? B(16) : B(12));
+    const auto data = packet.peekAtFront<BytesChunk>(length == B(12) || (authenticated && length == B(16)) ? length : b(B(8)));
     std::string hex;
     for (auto byte : data->getBytes()) {
         hex += "0123456789abcdef"[byte >> 4];
         hex += "0123456789abcdef"[byte & 15];
     }
-    return " serial=" + std::to_string(data->getByte(packet.getDataLength() == B(12) ? 3 : 0)) + " payload=" + hex;
+    return " serial=" + std::to_string(data->getByte(profile5 ? 3 : 0)) + " payload=" + hex;
 }
 
 CanGateway::~CanGateway()
@@ -130,10 +133,10 @@ void CanGateway::parseRoutes()
             route.ethernet = !strcmp(ethernet, "true");
         }
         if (auto format = element->getAttribute("format")) {
-            if ((strcmp(format, "fd8") && strcmp(format, "fd12")) || route.ethernet || route.channels.empty())
-                throw cRuntimeError("Expected fd8 or fd12 on a FlexRay-only route");
+            if ((strcmp(format, "fd8") && strcmp(format, "fd12") && strcmp(format, "fd16")) || route.ethernet || route.channels.empty())
+                throw cRuntimeError("Expected fd8, fd12 or fd16 on a FlexRay-only route");
             route.fd = true;
-            route.bytes = !strcmp(format, "fd12") ? 12 : 8;
+            route.bytes = !strcmp(format, "fd16") ? 16 : !strcmp(format, "fd12") ? 12 : 8;
         }
         if (route.channels.empty() && !route.ethernet)
             throw cRuntimeError("Gateway route for canId %ld has no destination in %s", id, location);
@@ -212,7 +215,7 @@ void CanGateway::handleMessageWhenUp(cMessage *message)
     auto ind = packet->findTag<can::CanInd>();
     auto trace = [&](const char *event) {
         EV_INFO << "Gateway event=" << event << " time=" << simTime() << " canId=" << (ind ? static_cast<long>(ind->getCanId()) : -1L)
-                << formatGatewayPayload(*packet) << endl;
+                << formatGatewayPayload(*packet, par("authenticated")) << endl;
     };
     if (outageStart >= SIMTIME_ZERO && simTime() >= outageStart && simTime() < outageEnd) {
         trace("outage");
@@ -249,7 +252,7 @@ void CanGateway::handleMessageWhenUp(cMessage *message)
 void CanGateway::forwardPacket(Packet *packet)
 {
     auto fault = par("fault").stdstringValue();
-    if (packet->getDataLength() == B(12) && !fault.empty()) {
+    if (!par("authenticated").boolValue() && packet->getDataLength() == B(12) && !fault.empty()) {
         auto bytes = packet->peekDataAsBytes()->getBytes();
         if (bytes[2] == par("faultCounter").intValue()) {
             if (fault == "drop") {
@@ -286,7 +289,7 @@ void CanGateway::deliver(Packet *packet)
 {
     const auto id = packet->getTag<can::CanInd>()->getCanId();
     const auto& route = routes.at(id);
-    EV_INFO << "Gateway event=forward time=" << simTime() << " canId=" << id << formatGatewayPayload(*packet)
+    EV_INFO << "Gateway event=forward time=" << simTime() << " canId=" << id << formatGatewayPayload(*packet, par("authenticated"))
             << " slot=" << route.slotId << " channels=" << (route.channels.empty() ? "-" : route.channels)
             << " ethernet=" << int(route.ethernet) << endl;
     const auto payload = packet->peekData();

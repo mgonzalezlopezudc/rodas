@@ -9,7 +9,7 @@ import rodas.applications.flexray.FlexRayDemoApp;
 // The default route carries eight-byte Classical CAN base frames to FlexRay,
 // Ethernet or both. Each CAN ID can have one route. For example,
 // `<routes><route canId="0x100" slot="3" channels="A" ethernet="true"/></routes>`.
-// For static FlexRay alone, format="fd8" or "fd12" selects CAN FD base frames.
+// For static FlexRay alone, format="fd8", "fd12" or "fd16" selects CAN FD base frames.
 // Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
 // FlexRay buffers have a repetition of one and offset zero. Writes replace
 // earlier values until the slot starts. The FIFO models serial processing
@@ -17,6 +17,7 @@ import rodas.applications.flexray.FlexRayDemoApp;
 simple CanGateway extends FlexRayDemoApp
 {
     parameters:
+        bool authenticated = default(false); // Distinguish authenticated brake bytes from Profile 5 in traces
         string fault = default("") @enum("",flip,repeat,drop,swap);
         int faultCounter = default(3);
         double swapDelay @unit(s) = default(5ms);

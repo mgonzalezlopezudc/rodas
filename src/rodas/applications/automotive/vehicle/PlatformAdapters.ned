@@ -11,7 +11,9 @@ import inet.common.SimpleModule;
 simple VehicleCommandAdapter extends SimpleModule
 {
     parameters:
+        bool authenticated = default(false); // Distinguish authenticated brake bytes from Profile 5 in traces
         bool canInput = default(true);
+        int commandBytes @unit(B) = default(8B); // Exact length on CAN, minimum on Ethernet
         @class(::inet::automotive::VehicleCommandAdapter);
         @display("i=rodas/automotive_gateway");
     gates:

@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**45 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**46 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 131 | 720 |
+| Regression | 132 | 725 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **252** | **1042** |
+| **Total** | **253** | **1047** |
 
 ## Open claims
 
@@ -116,6 +116,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`examples/automotive`](#examplesautomotive) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/acf`](#examplesautomotiveacf) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/authentication`](#examplesautomotiveauthentication) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/awareness`](#examplesautomotiveawareness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/connected`](#examplesautomotiveconnected) | 2 | 0 | 1 | 1 | 0 | 0 |
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -156,6 +157,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/acf/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Reconstruct the expected forward Ethernet payloads from identified CAN inputs and compare delivered CAN frames in order |
+
+### `examples/automotive/authentication`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/authentication/check.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Source CAN FD brake snapshots match reference bytes for four protection choices in three route configurations |
 
 ### `examples/automotive/awareness`
 

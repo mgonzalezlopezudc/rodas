@@ -4,6 +4,9 @@
 
 #include <cmath>
 #include <map>
+#include <memory>
+#include "rodas/applications/automotive/vehicle/BrakeSecurity.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
 
 #include "rodas/applications/automotive/vehicle/BrakeCommand.h"
 #include "rodas/applications/canapp/CanApp.h"
@@ -26,14 +29,38 @@ class BrakeCanApp : public can::CanApp, public cListener
     bool multiEvent = false;
     uint8_t decelerationTenths = 0;
     std::optional<e2e::Stream> protection;
-    uint8_t counter = 0;
+    uint8_t counter = 0, serial = 0;
+    std::optional<BrakeSecurity> security;
+    opp_component_ptr<cModule> processor;
+    std::vector<uint8_t> previous;
+    std::string fault;
+    uint8_t faultSerial = 0;
     BrakeCommand command = {};
+    long session = 0;
+
+    void handleStartOperation(LifecycleOperation *operation) override
+    {
+        ++session;
+        CanApp::handleStartOperation(operation);
+    }
 
     void initialize(int stage) override
     {
         CanApp::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
             multiEvent = par("multiEvent");
+            if (par("authenticated")) {
+                if (!multiEvent || frameFormat != can::CAN_FBFF)
+                    throw cRuntimeError("Brake authentication requires multi-event CAN FD base frames");
+                security.emplace();
+            }
+            fault = par("simulationFault").stdstringValue();
+            if (!fault.empty()) {
+                auto selected = par("faultSerial").intValue();
+                if (!security || selected < 1 || selected > 255 || (fault == "badChecksum" && !par("protectedSnapshot").boolValue()))
+                    throw cRuntimeError("Invalid security fault configuration");
+                faultSerial = selected;
+            }
             if (par("protectedSnapshot")) {
                 if (!multiEvent || par("dataId").intValue() < 0 || par("dataId").intValue() > 65535)
                     throw cRuntimeError("Protection requires multi-event snapshots and a 16-bit Data ID");
@@ -52,6 +79,11 @@ class BrakeCanApp : public can::CanApp, public cListener
             }
         }
         else if (stage == INITSTAGE_LAST) {
+            if (!par("processorModule").stdstringValue().empty()) {
+                if (!multiEvent)
+                    throw cRuntimeError("Brake CPU requires multi-event snapshots");
+                processor = getModuleFromPar<cModule>(par("processorModule"), this);
+            }
             denm = getModuleFromPar<DenmService>(par("denmModule"), this);
             denm->subscribe("denmReceived", this);
             if (!par("crossingDetectorModule").stdstringValue().empty()) {
@@ -69,12 +101,41 @@ class BrakeCanApp : public can::CanApp, public cListener
 
     std::vector<uint8_t> buildPayloadBytes(uint16_t len, can::CanFrameFormat fmt, uint16_t dlc) override
     {
+        if (!multiEvent)
+            return CanApp::buildPayloadBytes(len, fmt, dlc);
+        auto bytes = command.encode();
+        bool inject = !fault.empty() && command.serial == faultSerial;
         if (protection) {
-            auto bytes = command.encode();
             bytes.push_back(0);
-            return protection->protect(bytes, counter++);
+            bytes = protection->protect(bytes, counter++);
+            if (inject && fault == "badChecksum")
+                bytes[0] ^= 1;
         }
-        return multiEvent ? command.encode() : CanApp::buildPayloadBytes(len, fmt, dlc);
+        if (security) {
+            security->protect(bytes);
+            if (inject && fault == "badTag")
+                bytes.back() ^= 1;
+            if (inject && fault == "repeat") {
+                if (previous.empty())
+                    throw cRuntimeError("No previous brake unit for repeat");
+                bytes = previous;
+            }
+            previous = bytes;
+        }
+        if (bytes.size() != len)
+            throw cRuntimeError("Wrong CAN FD length for brake snapshot");
+        return bytes;
+    }
+
+    void handleMessageWhenUp(cMessage *msg) override
+    {
+        if (msg->isSelfMessage() || !msg->arrivedOn("completedJob"))
+            return CanApp::handleMessageWhenUp(msg);
+        std::unique_ptr<Packet> job(check_and_cast<Packet *>(msg));
+        if (job->par("session").longValue() != session)
+            return;
+        command = BrakeCommand::decode(job->peekDataAsBytes()->getBytes()).value();
+        transmitCommand();
     }
 
     void handleMessageWhenDown(cMessage *message) override
@@ -87,6 +148,20 @@ class BrakeCanApp : public can::CanApp, public cListener
 
     void submitCommand()
     {
+        if (!processor)
+            return transmitCommand();
+        auto job = new Packet("generateBrake", makeShared<BytesChunk>(command.encode()));
+        job->addPar("session") = session;
+        job->addPar("endpoint") = long(getId());
+        sendDirect(job, processor, "in");
+    }
+
+    void transmitCommand()
+    {
+        if (fault == "drop" && command.serial == faultSerial) {
+            buildPayloadBytes(payloadLength, frameFormat, 0);
+            return;
+        }
         sendCanFrame(false, false);
         emit(registerSignal("brakeCommand"), 1L);
     }
@@ -94,7 +169,7 @@ class BrakeCanApp : public can::CanApp, public cListener
     void receiveSignal(cComponent *source, simsignal_t, intval_t value, cObject *details) override
     {
         Enter_Method_Silent();
-        if (source == crossingDetector.get()) {
+        if (crossingDetector && source == crossingDetector.get()) {
             if (value && isUp() && numSent == 0)
                 submitCommand();
             return;
@@ -146,7 +221,7 @@ class BrakeCanApp : public can::CanApp, public cListener
             }
             if (nowMs < 0 || nowMs > UINT32_MAX || expiresMs - nowMs > UINT16_MAX)
                 throw cRuntimeError("Brake command needs a 32-bit simulation time and 16-bit remaining validity in ms");
-            command = {static_cast<uint8_t>(numSent + 1), static_cast<uint32_t>(nowMs),
+            command = {++serial, static_cast<uint32_t>(nowMs),
                        static_cast<uint16_t>(expiresMs - nowMs), deadlinesMs.empty() ? uint8_t(0) : decelerationTenths,
                        withdrawal};
             EV_INFO << "BrakeCommand time=" << simTime().str() << " action=" << warning.actionId.stationId

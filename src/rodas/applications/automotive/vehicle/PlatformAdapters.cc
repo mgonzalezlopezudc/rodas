@@ -20,11 +20,15 @@ class VehicleCommandAdapter : public SimpleModule
 {
   protected:
     bool canInput = false;
+    int commandBytes = 8;
 
     void initialize() override
     {
         SimpleModule::initialize();
         canInput = par("canInput");
+        commandBytes = par("commandBytes");
+        if (commandBytes != 8 && commandBytes != 12 && commandBytes != 16)
+            throw cRuntimeError("Expected 8, 12 or 16 brake command bytes");
         getGatewayPayloadProtocol();
     }
 
@@ -33,17 +37,17 @@ class VehicleCommandAdapter : public SimpleModule
         std::unique_ptr<Packet> packet(check_and_cast<Packet *>(message));
         if (canInput) {
             const auto& ind = packet->getTag<can::CanInd>();
-            if (ind->getCanId() != 0x100 || ind->getRtr() || packet->getDataLength() != B(8) ||
+            if (ind->getCanId() != 0x100 || ind->getRtr() || packet->getDataLength() != B(commandBytes) ||
                     (ind->getFrameFormat() != can::CAN_CBFF && ind->getFrameFormat() != can::CAN_FBFF))
                 return;
         }
-        if (packet->getDataLength() < B(8))
+        if (packet->getDataLength() < B(commandBytes))
             throw cRuntimeError("Truncated brake command");
-        const auto& data = packet->peekAtFront<BytesChunk>(B(8));
+        const auto& data = packet->peekAtFront<BytesChunk>(B(commandBytes));
         for (int i = 0; i < gateSize("out"); ++i) {
             auto outgoing = new Packet("BrakeCommand", data);
             outgoing->addTag<PacketProtocolTag>()->setProtocol(&getGatewayPayloadProtocol());
-            EV_INFO << "Platform " << (canInput ? "CAN" : "Ethernet") << formatGatewayPayload(*outgoing)
+            EV_INFO << "Platform " << (canInput ? "CAN" : "Ethernet") << formatGatewayPayload(*outgoing, par("authenticated"))
                     << " port=" << i << endl;
             send(outgoing, "out", i);
         }

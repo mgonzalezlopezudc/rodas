@@ -3,6 +3,7 @@
 //
 
 #include "rodas/applications/automotive/vehicle/BrakeCommand.h"
+#include "rodas/applications/automotive/vehicle/BrakeSecurity.h"
 #include "rodas/applications/flexray/FlexRayDemoApp.h"
 #include "rodas/linklayer/flexray/FlexRayClusterConfiguration.h"
 #include "inet/common/ModuleAccess.h"
@@ -25,6 +26,9 @@ class BrakeControl
     double initialSpeed = 0;
     std::optional<BrakeCommand> latest;
     bool active = false;
+    long session = 0;
+    std::optional<BrakeSecurity> security;
+    opp_component_ptr<cModule> processor;
 
     void updateTarget()
     {
@@ -48,11 +52,23 @@ class BrakeControl
     void initialize(SumoMobility *target)
     {
         mobility = target;
+        if (owner->par("authenticated").boolValue())
+            security.emplace();
+        if (!owner->par("processorModule").stdstringValue().empty())
+            processor = getModuleFromPar<cModule>(owner->par("processorModule"), owner);
         interval = owner->par("controlInterval");
         if (interval <= SIMTIME_ZERO)
             throw cRuntimeError("Brake controller interval must be positive");
         timer = new cMessage("brakeControl");
     }
+
+    void stop(const char *reason)
+    {
+        ++session; // Ignore verification jobs still queued at restart.
+        release(reason);
+    }
+
+    bool usesProcessorOrSecurity() const { return processor || security.has_value(); }
 
     void release(const char *reason)
     {
@@ -77,18 +93,45 @@ class BrakeControl
         return true;
     }
 
-    void checkSnapshot(Packet& packet, e2e::Receiver& receiver, const char *path, int length, int channel = -1, int slot = 0)
+    void submit(Packet& packet, std::optional<e2e::Receiver>& receiver, const char *path, int length,
+                int channel = -1, int slot = 0)
     {
+        if (!receiver && !usesProcessorOrSecurity())
+            return receive(packet, path, channel, slot);
+        if (processor && packet.arrivedOn("completedJob") && packet.par("session").longValue() != session)
+            return;
+        if (processor && !packet.arrivedOn("completedJob")) {
+            auto job = packet.dup();
+            job->addPar("session") = session;
+            job->addPar("endpoint") = long(owner->getId());
+            owner->sendDirect(job, processor, "in");
+            return;
+        }
         if (packet.getDataLength() != B(length))
-            throw cRuntimeError("Unexpected static payload length");
+            throw cRuntimeError("Unexpected brake payload length");
         auto bytes = packet.peekDataAsBytes()->getBytes();
-        bytes.resize(12);
-        auto result = receiver.check(&bytes);
+        size_t authenticSize = receiver ? 12 : 8;
+        if (bytes.size() < authenticSize + (security ? 4 : 0))
+            throw cRuntimeError("Truncated brake payload");
+        bytes.resize(authenticSize + (security ? 4 : 0)); // exclude static slot padding
+        if (security) {
+            auto result = security->verify(bytes, authenticSize);
+            owner->emit(cComponent::registerSignal("authenticationResult"), long(result));
+            if (result != BrakeSecurity::ACCEPTED)
+                return;
+        }
+        if (!receiver) {
+            if (!security)
+                return receive(packet, path, channel, slot);
+            Packet snapshot("BrakeSnapshot", makeShared<BytesChunk>(bytes));
+            return receive(snapshot, path, channel, slot);
+        }
+        auto result = receiver->check(&bytes);
         owner->emit(cComponent::registerSignal("profileResult"), long(result));
-        owner->emit(cComponent::registerSignal("receiverState"), long(receiver.getState()));
+        owner->emit(cComponent::registerSignal("receiverState"), long(receiver->getState()));
         EV_INFO << "Profile5 counter=" << unsigned(bytes[2]) << " serial=" << unsigned(bytes[3])
-                << " result=" << int(result) << " state=" << int(receiver.getState()) << endl;
-        if (bytes.back() != 0 || (!owner->par("bypassProtection").boolValue() && !receiver.accepts(result)))
+                << " result=" << int(result) << " state=" << int(receiver->getState()) << endl;
+        if (bytes.back() != 0 || (!owner->par("bypassProtection").boolValue() && !receiver->accepts(result)))
             return;
         Packet snapshot("BrakeSnapshot", makeShared<BytesChunk>(e2e::Bytes(bytes.begin() + 3, bytes.begin() + 11)));
         receive(snapshot, path, channel, slot);
@@ -159,8 +202,8 @@ class BrakeCommandSink : public ApplicationBase
     }
 
     void handleStartOperation(LifecycleOperation *operation) override {}
-    void handleStopOperation(LifecycleOperation *operation) override { control.release("stop"); }
-    void handleCrashOperation(LifecycleOperation *operation) override { control.release("crash"); }
+    void handleStopOperation(LifecycleOperation *operation) override { control.stop("stop"); }
+    void handleCrashOperation(LifecycleOperation *operation) override { control.stop("crash"); }
 
     void handleMessageWhenDown(cMessage *message) override
     {
@@ -174,10 +217,8 @@ class BrakeCommandSink : public ApplicationBase
     {
         if (!control.handleTimer(message)) {
             std::unique_ptr<Packet> packet(check_and_cast<Packet *>(message));
-            if (receiver)
-                control.checkSnapshot(*packet, *receiver, par("transport").stringValue(), 12);
-            else
-                control.receive(*packet, par("transport").stringValue());
+            int length = (receiver ? 12 : 8) + (par("authenticated").boolValue() ? 4 : 0);
+            control.submit(*packet, receiver, par("transport").stringValue(), length);
         }
     }
 };
@@ -197,12 +238,13 @@ class BrakeActuator : public flexray::FlexRayDemoApp
     void handleStartOperation(LifecycleOperation *operation) override
     {
         FlexRayDemoApp::handleStartOperation(operation);
-        if (receiver) {
+        if (receiver || control.usesProcessorOrSecurity()) {
             auto cluster = getModuleFromPar<flexray::FlexRayClusterConfiguration>(par("configurationModule"), this);
             const auto& cycle = cluster->getCycle();
             staticBytes = 2 * cycle.staticPayloadWords;
-            if (staticBytes < 12 || brakeSlot > cycle.staticSlots)
-                throw cRuntimeError("Protected snapshot requires at least six static words");
+            int required = (receiver ? 12 : 8) + (par("authenticated").boolValue() ? 4 : 0);
+            if (staticBytes < required || brakeSlot > cycle.staticSlots)
+                throw cRuntimeError("Static slot cannot carry the configured brake unit");
         }
     }
 
@@ -215,6 +257,8 @@ class BrakeActuator : public flexray::FlexRayDemoApp
         if (stage == INITSTAGE_LOCAL) {
             mobility = getModuleFromPar<SumoMobility>(par("mobilityModule"), this);
             multiEvent = par("multiEvent");
+            if (!multiEvent && (par("authenticated").boolValue() || !par("processorModule").stdstringValue().empty()))
+                throw cRuntimeError("Authentication and CPU jobs require multi-event brake snapshots");
             if (par("protectedSnapshot")) {
                 if (!multiEvent || par("dataId").intValue() < 0 || par("dataId").intValue() > 65535)
                     throw cRuntimeError("Protection requires multi-event snapshots and a 16-bit Data ID");
@@ -242,14 +286,14 @@ class BrakeActuator : public flexray::FlexRayDemoApp
 
     void handleStopOperation(LifecycleOperation *operation) override
     {
-        control.release("stop");
+        control.stop("stop");
         clearBrake();
         FlexRayDemoApp::handleStopOperation(operation);
     }
 
     void handleCrashOperation(LifecycleOperation *operation) override
     {
-        control.release("crash");
+        control.stop("crash");
         clearBrake();
         FlexRayDemoApp::handleCrashOperation(operation);
     }
@@ -258,6 +302,12 @@ class BrakeActuator : public flexray::FlexRayDemoApp
     {
         if (control.handleTimer(message))
             return;
+        if (!message->isSelfMessage() && message->arrivedOn("completedJob")) {
+            std::unique_ptr<Packet> job(check_and_cast<Packet *>(message));
+            auto ind = job->getTag<flexray::FlexRayInd>();
+            control.submit(*job, receiver, "FlexRay", staticBytes, ind->getChannel(), ind->getSlotId());
+            return;
+        }
         if (release && message == release) {
             mobility->releaseSpeedLimit(this);
             return;
@@ -266,10 +316,8 @@ class BrakeActuator : public flexray::FlexRayDemoApp
             if (auto packet = dynamic_cast<Packet *>(message)) {
                 const auto& ind = packet->getTag<flexray::FlexRayInd>();
                 if ((brakeChannel == -1 || ind->getChannel() == brakeChannel) && ind->getSlotId() == brakeSlot && mobility->hasLiveSample()) {
-                    if (receiver)
-                        control.checkSnapshot(*packet, *receiver, "FlexRay", staticBytes, ind->getChannel(), ind->getSlotId());
-                    else if (multiEvent)
-                        control.receive(*packet, "FlexRay", ind->getChannel(), ind->getSlotId());
+                    if (multiEvent)
+                        control.submit(*packet, receiver, "FlexRay", staticBytes, ind->getChannel(), ind->getSlotId());
                     else {
                         auto data = packet->peekDataAsBytes();
                         const auto& bytes = data->getBytes();
