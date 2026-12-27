@@ -58,11 +58,11 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 147 | 782 |
+| Regression | 147 | 784 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **268** | **1104** |
+| **Total** | **268** | **1106** |
 
 ## Open claims
 
@@ -226,7 +226,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check.py](../examples/automotive/import/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Restricted ARXML reproduces hand-configured CAN releases and receiver capture |
+| [check.py](../examples/automotive/import/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Restricted ARXML reproduces hand-configured CAN releases and receiver capture |
 
 ### `examples/automotive/lin`
 

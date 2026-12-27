@@ -47,35 +47,84 @@ def queue_samples(path, module):
             if (row := line.split()) and len(row) == 4 and row[0] == matches[0]]
 
 
-def run(debug, frame=None):
+def run(debug, frame=None, remapped=False):
     with tempfile.TemporaryDirectory() as output:
         cmd = ['rodas', '--debug' if debug else '--release', '-u', 'Cmdenv', '-r', '0',
                f'--result-dir={output}']
+        sender = 'bodyEcu' if remapped else 'powertrainEcu'
         if frame is not None:
-            if frame.sender != 'Powertrain' or frame.receivers != ('Body',):
-                raise AssertionError('ECU map is incomplete')
-            params = frame.parameters({'Byte0': 210, 'Byte1': 4, 'Byte2': 254, 'Byte3': 9})
-            cmd += [f'--*.powertrainEcu.app[0].{key}={value}' for key, value in params.items()]
+            endpoints = ('Body', ('Diagnostics',)) if remapped else ('Powertrain', ('Body',))
+            if (frame.sender, frame.receivers) != endpoints:
+                raise AssertionError('unexpected ECU mapping')
+            if remapped:
+                # The original sender stays attached to consume indications but sends nothing.
+                cmd += ['--*.powertrainEcu.app[0].sendCount=0', '--*.bodyEcu.recordPcap=false',
+                        '--*.diagEcu.recordPcap=true',
+                        '--*.bodyEcu.app[0].typename="rodas.applications.canapp.CanDataApp"',
+                        '--*.bodyEcu.app[0].sendCount=4']
+                values = {'State': 0xabc, 'Counter': 0x123}
+            else:
+                values = {'Byte0': 210, 'Byte1': 4, 'Byte2': 254, 'Byte3': 9}
+            params = frame.parameters(values)
+            cmd += [f'--*.{sender}.app[0].{key}={value}' for key, value in params.items()]
             cmd += [f'--*.bus.nominalBitrate={frame.bitrate}bps',
                     f'--*.*Ecu.can[0].bitrate={frame.bitrate}bps']
         subprocess.run(cmd, cwd=HERE, check=True, stdout=subprocess.DEVNULL)
+        if remapped:
+            parameters = (Path(output) / 'General-#0.sca').read_text().splitlines()
+            if 'par CanBusExample.diagEcu recordPcap true' not in parameters or \
+                    'par CanBusExample.bodyEcu recordPcap false' not in parameters:
+                raise AssertionError('expected capture at the diagnostics ECU')
+            for item in ('bus nominalBitrate', 'bodyEcu.can[0] bitrate', 'powertrainEcu.can[0] bitrate',
+                         'diagEcu.can[0] bitrate'):
+                if f'par CanBusExample.{item} 250000bps' not in parameters:
+                    raise AssertionError(f'wrong remapped bit rate for {item}')
         records = pcap(Path(output) / 'received.pcap')
         releases = queue_samples(Path(output) / 'General-#0.vec',
-                                 'CanBusExample.powertrainEcu.can[0].queue')
+                                 f'CanBusExample.{sender}.can[0].queue')
         return releases, records
 
 
-def rejection(text, expected):
+def rejection(text, expected, marker, start=0):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / 'bad.arxml'
         path.write_text(text)
         try:
             load(path)
         except ValueError as exc:
-            if not re.match(re.escape(str(path)) + r':[1-9]\d*:[1-9]\d*: ', str(exc)) or expected not in str(exc):
-                raise AssertionError(f'missing source location or reason: {exc}') from exc
+            before = text[:text.index(marker, start)]
+            line = before.count('\n') + 1
+            column = len(before.rsplit('\n', 1)[-1]) + 1
+            if not str(exc).startswith(f'{path}:{line}:{column}: ') or expected not in str(exc):
+                raise AssertionError(f'expected {line}:{column} and {expected}, got {exc}') from exc
         else:
             raise AssertionError(f'accepted invalid input: {expected}')
+
+
+def compare_remapped(debug):
+    path = HERE / 'remapped.arxml'
+    frame, = load(path)
+    releases, received = run(debug, frame, remapped=True)
+    expected = [500, 1800, 3100, 4400]
+    if releases != [(Decimal(us) / 1000000, 24) for us in expected]:
+        raise AssertionError(f'unexpected remapped releases {releases}')
+    # Two little-endian 12-bit signals share the middle byte, giving 0x123abc.
+    if received != [(us + 272, 0x321, bytes.fromhex('bc3a12')) for us in expected]:
+        raise AssertionError(f'unexpected remapped receiver capture {received}')
+    print('CAN remap: Body to Diagnostics at 250 kbit/s, four 0x321 frames, 272 µs each')
+
+    text = path.read_text()
+    start = text.index('<COMMUNICATION-CONNECTOR-REF-CONDITIONAL>')
+    closing = '</COMMUNICATION-CONNECTOR-REF-CONDITIONAL>'
+    end = text.index(closing) + len(closing)
+    rejection(text[:start] + text[end:], 'not wired', '<FRAME-PORT-REF DEST="FRAME-PORT">/Vehicle/Body')
+    rejection(text.replace('/Vehicle/Diagnostics/Connector</', '/Vehicle/Body/Connector</'),
+              'duplicate physical channel connector', '<COMMUNICATION-CONNECTOR-REF DEST=', start=end)
+    rejection(text.replace('/Vehicle/Body/Connector</', '/Vehicle/Diagnostics</'),
+              'does not name CAN-COMMUNICATION-CONNECTOR', '<COMMUNICATION-CONNECTOR-REF DEST=')
+    rejection(text.replace('0.0005', '-0.0005'), 'offset must be nonnegative', '<VALUE>-0.0005')
+    rejection(text.replace('0.0013', '0'), 'period must be positive', '<VALUE>0</VALUE>')
+    rejection(text.replace('>250000<', ' unit="kbps">250<'), 'unsupported attribute', '<BAUDRATE')
 
 
 NETWORK = HERE.parents[2] / 'showcases/wireless/itsg5/highway/highway.net.xml'
@@ -156,9 +205,14 @@ if __name__ == '__main__':
         raise AssertionError(f'unexpected captured frames {received}')
     print(f'CAN: {len(received)} matching frames and release times, first receive {received[0][0]} µs')
     text = (HERE / 'vehicle.arxml').read_text()
-    rejection(text.replace('/Vehicle/Powertrain/Connector/Tx', '/Vehicle/Missing/Connector/Tx'), 'unknown qualified reference')
-    rejection(text.replace('<VALUE>0.001</VALUE>', '<VALUE unit="ms">1</VALUE>', 1), 'unsupported attribute')
-    rejection(text.replace('<START-POSITION>8</START-POSITION>', '<START-POSITION>0</START-POSITION>', 1), 'overlapping')
-    rejection(text.replace('</FRAME-PORT-REFS>', '<FRAME-PORT-REF DEST="FRAME-PORT">/Vehicle/Powertrain/Connector/Tx</FRAME-PORT-REF></FRAME-PORT-REFS>'), 'one sender')
+    rejection(text.replace('/Vehicle/Powertrain/Connector/Tx', '/Vehicle/Missing/Connector/Tx'),
+              'unknown qualified reference', '<FRAME-PORT-REF DEST=')
+    rejection(text.replace('<VALUE>0.001</VALUE>', '<VALUE unit="ms">1</VALUE>', 1), 'unsupported attribute',
+              '<VALUE unit=')
+    rejection(text.replace('<START-POSITION>8</START-POSITION>', '<START-POSITION>0</START-POSITION>', 1),
+              'overlapping', '<I-SIGNAL-TO-I-PDU-MAPPING><SHORT-NAME>Byte1Map')
+    rejection(text.replace('</FRAME-PORT-REFS>', '<FRAME-PORT-REF DEST="FRAME-PORT">/Vehicle/Powertrain/Connector/Tx</FRAME-PORT-REF></FRAME-PORT-REFS>'),
+              'one sender', '<CAN-FRAME-TRIGGERING>')
     print('Rejected broken reference, incompatible unit attribute, overlapping signals and duplicate sender port with source locations')
+    compare_remapped(args.debug)
     compare_scenario()

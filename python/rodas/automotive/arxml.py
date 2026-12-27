@@ -23,7 +23,9 @@ CHILDREN = {
     'CAN-CLUSTER-VARIANTS': {'CAN-CLUSTER-CONDITIONAL'},
     'CAN-CLUSTER-CONDITIONAL': {'PHYSICAL-CHANNELS', 'BAUDRATE'},
     'PHYSICAL-CHANNELS': {'CAN-PHYSICAL-CHANNEL'},
-    'CAN-PHYSICAL-CHANNEL': {'SHORT-NAME', 'FRAME-TRIGGERINGS'},
+    'CAN-PHYSICAL-CHANNEL': {'SHORT-NAME', 'COMM-CONNECTORS', 'FRAME-TRIGGERINGS'},
+    'COMM-CONNECTORS': {'COMMUNICATION-CONNECTOR-REF-CONDITIONAL'},
+    'COMMUNICATION-CONNECTOR-REF-CONDITIONAL': {'COMMUNICATION-CONNECTOR-REF'},
     'FRAME-TRIGGERINGS': {'CAN-FRAME-TRIGGERING'},
     'CAN-FRAME-TRIGGERING': {'SHORT-NAME', 'FRAME-PORT-REFS', 'FRAME-REF',
                              'CAN-ADDRESSING-MODE', 'CAN-FRAME-TX-BEHAVIOR', 'IDENTIFIER'},
@@ -47,11 +49,12 @@ CHILDREN = {
     'I-SIGNAL-TO-I-PDU-MAPPING': {'SHORT-NAME', 'I-SIGNAL-REF', 'PACKING-BYTE-ORDER', 'START-POSITION'},
     'I-SIGNAL': {'SHORT-NAME', 'LENGTH'},
 }
-LEAVES = {'SHORT-NAME', 'BAUDRATE', 'FRAME-PORT-REF', 'FRAME-REF',
+LEAVES = {'SHORT-NAME', 'BAUDRATE', 'COMMUNICATION-CONNECTOR-REF', 'FRAME-PORT-REF', 'FRAME-REF',
           'CAN-ADDRESSING-MODE', 'CAN-FRAME-TX-BEHAVIOR', 'IDENTIFIER',
           'COMMUNICATION-DIRECTION', 'FRAME-LENGTH', 'PDU-REF', 'START-POSITION',
           'PACKING-BYTE-ORDER', 'LENGTH', 'VALUE', 'I-SIGNAL-REF'}
-REFS = {'FRAME-PORT-REF': 'FRAME-PORT', 'FRAME-REF': 'CAN-FRAME',
+REFS = {'COMMUNICATION-CONNECTOR-REF': 'CAN-COMMUNICATION-CONNECTOR',
+        'FRAME-PORT-REF': 'FRAME-PORT', 'FRAME-REF': 'CAN-FRAME',
         'PDU-REF': 'I-SIGNAL-I-PDU', 'I-SIGNAL-REF': 'I-SIGNAL'}
 
 
@@ -159,6 +162,17 @@ def load(path):
     if bitrate <= 0:
         variant.fail('bitrate must be positive in bit/s')
     channel = _path(variant, 'PHYSICAL-CHANNELS', 'CAN-PHYSICAL-CHANNEL')
+    # A frame port can resolve to a valid ECU on an unconnected connector.
+    # Older extracts omit wiring and provide only the logical port assignments.
+    wiring = channel.one('COMM-CONNECTORS', required=False)
+    connectors = {}
+    if wiring is not None:
+        for entry in wiring.children:
+            ref = entry.one('COMMUNICATION-CONNECTOR-REF')
+            connector = _resolve(ref, index)
+            if ref.value() in connectors:
+                ref.fail('duplicate physical channel connector')
+            connectors[ref.value()] = connector
     triggers = _path(channel, 'FRAME-TRIGGERINGS').all('CAN-FRAME-TRIGGERING')
     if not triggers:
         channel.fail('expected at least one CAN frame triggering')
@@ -176,6 +190,10 @@ def load(path):
         senders, receivers, port_locations = [], [], {}
         for ref in ports:
             port = _resolve(ref, index)
+            if wiring is not None:
+                connector = _ancestor(port, 'CAN-COMMUNICATION-CONNECTOR')
+                if not any(connector is target for target in connectors.values()):
+                    ref.fail('frame port connector is not wired to the physical channel')
             ecu = _ancestor(port, 'ECU-INSTANCE').one('SHORT-NAME').value()
             direction = port.one('COMMUNICATION-DIRECTION').value()
             if direction not in ('IN', 'OUT'):
@@ -198,10 +216,13 @@ def load(path):
             pdu.fail('PDU and frame lengths must match')
         timing = _path(pdu, 'I-PDU-TIMING-SPECIFICATIONS', 'I-PDU-TIMING',
                        'TRANSMISSION-MODE-DECLARATION', 'TRANSMISSION-MODE-TRUE-TIMING', 'CYCLIC-TIMING')
-        offset = _number(_path(timing, 'TIME-OFFSET', 'VALUE'))
-        period = _number(_path(timing, 'TIME-PERIOD', 'VALUE'))
-        if offset < 0 or period <= 0:
-            timing.fail('offset must be nonnegative and period positive in seconds')
+        offset_node = _path(timing, 'TIME-OFFSET', 'VALUE')
+        period_node = _path(timing, 'TIME-PERIOD', 'VALUE')
+        offset, period = _number(offset_node), _number(period_node)
+        if offset < 0:
+            offset_node.fail('offset must be nonnegative in seconds')
+        if period <= 0:
+            period_node.fail('period must be positive in seconds')
         mappings = pdu.one('I-SIGNAL-TO-PDU-MAPPINGS').all('I-SIGNAL-TO-I-PDU-MAPPING')
         if not mappings:
             pdu.fail('expected at least one signal mapping')

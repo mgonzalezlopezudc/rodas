@@ -29,12 +29,39 @@ to `bodyEcu`. It compares the independently hand-configured
 [omnetpp.ini](omnetpp.ini) with a run whose CAN parameters come from the
 importer. Both release at 1, 2, 3 and 4 ms and the receiver captures four
 0x100 frames with bytes `d2 04 fe 09`. The first arrives at 1.162 ms. Capture
-times and bytes agree between runs, not merely the encoded input.
+times and bytes agree between runs.
+
+The [second extract](remapped.arxml) makes a fallback to those defaults
+visible. The sender moves to `bodyEcu`, and `diagEcu` records the reception.
+The caller leaves the original powertrain controller attached with its
+sender disabled. The checker reads the recorded bus and controller bit rates
+and the sender's queue vector, then compares the receiver capture with
+independent expectations.
+
+| Input | Original | Remapped |
+| --- | --- | --- |
+| Sender → receiver | Powertrain → Body | Body → Diagnostics |
+| Bit rate | 500 kbit/s | 250 kbit/s |
+| Identifier | `0x100` | `0x321` |
+| Data | `d2 04 fe 09` | `bc 3a 12` |
+| Release times (µs) | 1000, 2000, 3000, 4000 | 500, 1800, 3100, 4400 |
+| First receive time (µs) | 1162 | 772 |
+
+For example, the new payload packs two unsigned 12-bit signals. `State`
+occupies the low 12 bits with value `0xabc`. `Counter` contributes `0x123`
+at bit 12. The combined value is `0x123abc`, sent least significant byte
+first. All four records in this run arrived 272 µs after release. That
+time depends on this frame and bit rate.
+
+```sh
+python3 -m rodas.automotive.arxml examples/automotive/import/remapped.arxml \
+  --values '{"VehicleFrame":{"State":2748,"Counter":291}}'
+```
 
 The namespace and schema hint select AUTOSAR R24-11's `AUTOSAR_00053.xsd`,
 as identified by the [AUTOSAR release overview](https://www.autosar.org/fileadmin/standards/R24-11/AP/AUTOSAR_AP_TR_ReleaseOverview.pdf)
 and [serialization rules](https://www.autosar.org/fileadmin/standards/R24-11/FO/AUTOSAR_FO_TPS_ARXMLSerializationRules.pdf).
-Independently, `autosar-data` 0.18.1 loaded the fixture in strict R24-11 mode
+Independently, `autosar-data` 0.18.1 loaded both extracts in strict R24-11 mode
 with no warnings or unresolved references. This is separate from importer
 validation. The importer does not validate the full XSD. Validate other input
 against its licensed schema and all system-level constraints before use.
@@ -42,9 +69,13 @@ against its licensed schema and all system-level constraints before use.
 The supported subset is one CAN cluster and physical channel, standard
 Classical CAN frames, one aligned PDU per frame, little-endian unsigned
 integer signals with unit scale and offset, one cyclic transmission mode,
-one transmitting frame port and one or more receiving frame ports. It does
-not resolve a connector's physical wiring independently of those frame-port
-references. It rejects, among other things, signed or scaled signals, physical
+one transmitting frame port and one or more receiving frame ports.
+When a physical channel declares `COMM-CONNECTORS`, as in the second
+extract, every referenced port must belong to a listed CAN connector.
+Duplicate connector references and references to other object types are
+rejected. The original extract omits this list and establishes only logical
+port assignments. The caller still maps ECU names onto the fixed simulation
+topology. The importer rejects signed or scaled signals, physical
 units, multiplexing, update bits, CAN FD, PDU offsets, other timing modes,
 SOME/IP, VLANs, E2E and SecOC. Extend those explicitly before importing a
 system that uses them. A schema-valid file can still be outside this subset.
@@ -117,7 +148,9 @@ python3 examples/automotive/import/check.py
 python3 examples/automotive/import/check.py --debug
 ```
 
-The checker also rejects a missing AUTOSAR port reference, a duplicate
-sender port, overlapping signals, an unsupported scenario trigger, a missing actor
-and incompatible unit attributes, reporting input locations. The check is
-not a full standards conformance test or a substitute for XSD validation.
+For invalid CAN inputs the checker verifies the file, line, column and
+reason at the expected XML element. The mutations cover an unwired port,
+incorrect references, duplicate connectors or senders, overlapping signals,
+incompatible unit attributes, a negative offset and a zero period. Separate
+scenario controls exercise an unsupported trigger, a missing actor and an
+incompatible speed unit. These examples cover only the stated subsets.
