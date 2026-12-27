@@ -24,9 +24,12 @@ earlier. A faster record transfer can delay more brake frames.
 | --- | --- | --- |
 | Who gets to use a shared bus? | [CAN](../can/) and [LIN](lin/) | Identifier priority on the Controller Area Network (CAN) and scheduled responses on the Local Interconnect Network (LIN) |
 | How long can a gateway wait? | [CAN over Ethernet](acf/) | Batch size, Ethernet time and delivery deadlines across two CAN buses |
+| Can a sleeping controller meet a 2 ms budget? | [Integrated vehicle](vehicle/) | One brake snapshot through two CAN FD buses, a shared uplink, wake-up and authentication |
 | Will camera traffic delay a command? | [Stream policing](policing/) | Burst admission, wheel deadlines and CAN batching |
 | Does another observer help? | [Pedestrian perception](perception/) | Local detection, roadside and moving CPMs, occlusion and braking |
 | Which controllers wake up? | [CAN management](management/), [door wake-up](wakeup/) and [UDP service](recovery/) | Logical active time and confirmation latency |
+| Which port acknowledges after startup? | [Receiver readiness](readiness/) and [door unlock](unlock/) | Wake filtering, retries, service confirmation and controller energy |
+| What survives a restart? | [Freshness](freshness/) | Wrap, acceptance window, replay, interrupted processor jobs and counter exhaustion |
 | Can a command expire during verification? | [Onboard authentication](authentication/) | Source bytes, processor load, integrity checks and brake decisions |
 | How early must a speed limit arrive? | [Roadwork advice](ivim/) and [physical sign](sign/) | Cancellation, entry speed and concurrent braking |
 | Which bus and schedule suit the workload? | [Vehicle edge](edge/) and [backbone](backbone/) | PLCA, CAN FD, shaping, preemption and clock selection |

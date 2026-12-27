@@ -33,8 +33,8 @@ covers the starting models.
 | [1. CAN over Ethernet](../../examples/automotive/acf/) | A 1 ms wait packed ten records into four frames within the 2 ms budget. | Validate further profiles and peers beyond the selected ACF subset. |
 | [2. Stream policing](../../examples/automotive/policing/) | The unpoliced burst delayed all ten tunnel records past 2 ms. With policing, waits of 0, 250, 500 and 1,000 µs all passed. | Full 802.1DG station checks, colour metering and independently observed per-frame drop reasons. |
 | [3. Pedestrian CPM](../../examples/automotive/perception/) | Pycrate reproduced 120 logged CPMs, including vehicle reports generated 103 ms after measurement. The blocked control gave no warning. | Multiple objects, ambiguous associations, ID reuse, noisy sensors, segmented delivery under load, clearance and signed reports. |
-| [4. Network management](../../examples/automotive/management/) | [LIN request 42](../../examples/automotive/wakeup/) led to confirmation after 3.492 ms. A [parallel UDP exchange](../../examples/automotive/recovery/) took 18.34 µs. | Physical transceiver sleep, ACK suppression, queued requests, full CanNm and UdpNm procedures and measured power. |
-| [5. Onboard authentication](../../examples/automotive/authentication/) | Three paths carried all four protection choices. A valid command verified at expiry never applied. | Coordinated network wake, fresh synchronization after a cold restart, rollover and hardware costs. |
+| [4. Network management](../../examples/automotive/management/) | [LIN request 42](../../examples/automotive/wakeup/) led to confirmation after 3.492 ms. A [parallel UDP exchange](../../examples/automotive/recovery/) took 18.34 µs. | The [controller](../../examples/automotive/readiness/) and [queued unlock](../../examples/automotive/unlock/) comparisons use ideal wake filtering. Hardware decoding, full CanNm and UdpNm procedures and measured power remain open. |
+| [5. Onboard authentication](../../examples/automotive/authentication/) | Three paths carried all four protection choices. A valid command verified at expiry never applied. | The [freshness comparison](../../examples/automotive/freshness/) covers low-byte wrap and stops at full-counter exhaustion. Cold synchronization, key changes and hardware costs remain open. |
 | [6. Dynamic signs](../../examples/automotive/ivim/) | With [fixed recognition](../../examples/automotive/sign/), early radio advice gave 4 m/s at entry, late advice and the sign alone 7.75 m/s. | Replace the private unsigned message with the matching CEN ISO/TS 19321 definitions and verified IVIM encoding. Add authorization and the intersection scenario. |
 | [7. Ethernet at the edge](../../examples/automotive/edge/) | Three bus configurations delivered all 30 updates. [Backbone preemption](../../examples/automotive/backbone/) shortened urgent delivery from 97.090 to 7.730 µs. | Independent CAN wire-bit accounting, load sweeps and autonomous master selection. The two-domain switch is scripted. |
 | [8. Heavy vehicles](../../examples/automotive/trailer/) | Both listeners discarded a partial broadcast and received two fresh records after [reconnection](../../examples/automotive/reconnect/) at address 0x82. | Full NAME and address management, arbitrary interruption, directed recovery and independent diagnostic captures against the applicable SAE clauses. |
@@ -55,7 +55,7 @@ checkout before sourcing the environment. Run the comparisons from the repositor
 source setenv
 set -e
 make MODE=release -j3
-for experiment in acf policing perception management wakeup recovery authentication sign edge backbone reconnect import sidelink
+for experiment in acf policing perception management wakeup recovery readiness unlock authentication freshness vehicle sign edge backbone reconnect import sidelink
 do
     python3 "examples/automotive/$experiment/check.py"
 done
@@ -67,10 +67,9 @@ make check MODE=release
 The perception runner includes the private roadwork controls and the
 management runner includes the trailer controls. The additional CPM runner
 uses separate ASN.1 inputs. The [test register](../../tests/STATUS.md) records
-the scope of each regression. The three integrated showcases below remain
-follow-up work. The new combined runs cover a policed tunnel, a LIN
-request with CAN and UDP services, authenticated commands through the
-tunnel and broadcast transport after address reassignment.
+the scope of each regression. The [integrated vehicle](../../examples/automotive/vehicle/)
+combines the tunnel, policing, controller wake and brake authentication.
+The two other integrated showcases and the Ethernet edge extension remain open.
 
 ### Verification record
 
@@ -81,6 +80,15 @@ and ACF unit fixtures passed in extended debug and release and in stock
 release. Stock release also ran the wired policing, edge, backbone,
 management, wake-up, UDP, trailer and reconnect comparisons. These runs
 establish the recorded observations for the named configurations.
+
+Four further reviewed checkers add 16 regression claims. The receiver
+acknowledged on the fourth attempt with a 600 µs startup. The lock
+returned to sleep at 80.803 ms in the full and selective wake cases.
+The freshness runs exercised the low-byte boundary and the maximum full
+count. In the integrated run with a sleeping receiver, policing brought
+the decision from 5.871 ms to 1.045 ms after admission. The four checkers
+rejected changes to the recorded ACK port, the final lock state, a tag
+at the counter boundary and a destination CAN byte, respectively.
 
 Additional checks altered copies of run output. The reference checks
 rejected a changed CAN authentication tag, an altered received DENM and
@@ -734,6 +742,13 @@ five experiments. Each starts with one observable exchange.
 | Live external interfaces | Extend the [recorded virtual CAN comparison](../../examples/automotive/timing-transport.md) to an optional SocketCAN adapter. Add external SOME/IP and diagnostic peers, then packet replay and hardware-in-the-loop trials. | Match ordered wire bytes against deterministic replay. Report real-time overruns and clock alignment independently of simulated delay. |
 
 ## Three integrated showcases
+
+The [software-defined vehicle comparison](../../examples/automotive/vehicle/)
+now includes phases 1, 2, 4 and 5. It starts with an awake sender and
+a sleeping brake receiver. The [timeline](../../examples/automotive/vehicle/timeline.csv)
+distinguishes a budget overrun on the Ethernet path from one during
+controller startup and retries. The next comparison would replace an edge
+bus with phase 7 while holding release times and background traffic fixed.
 
 | Showcase | Assemble in this order | What the reader should be able to trace |
 | --- | --- | --- |
