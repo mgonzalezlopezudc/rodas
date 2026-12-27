@@ -26,7 +26,8 @@ def main():
     (HERE.parents[2] / "out").mkdir(exist_ok=True)
     root = Path(tempfile.mkdtemp(prefix="freshness-", dir=HERE.parents[2] / "out"))
     print(root, flush=True)
-    cases = ("Freshness", "WindowEight", "WindowNine", "BadTagRecovery", "ReplayAfterRestart", "Interrupted", "SenderInterrupted", "Exhaustion")
+    cases = ("Freshness", "WindowEight", "WindowNine", "BadTagRecovery", "BadWindowEdge",
+             "ColdReset", "ColdAligned", "ReplayAfterRestart", "Interrupted", "SenderInterrupted", "Exhaustion")
     if args.case and args.case not in cases:
         parser.error("unknown case: " + args.case)
     for case in cases:
@@ -55,21 +56,32 @@ def main():
         auth.require(len(frames) == expected_count, (case, len(frames)))
         if not accepted:
             auth.require(not values("brakeApplied"), (case, "unexpected application"))
-        initial = {"Freshness": 254, "WindowEight": 7, "WindowNine": 8}.get(case, 0)
-        if case not in ("BadTagRecovery", "ReplayAfterRestart"):
-            auth.require(all(reference(frame, initial + i + 1) for i, frame in enumerate(frames)), (case, "reference CMAC"))
+        initial = {"Freshness": 254, "WindowEight": 7, "WindowNine": 8, "BadWindowEdge": 7,
+                   "ColdReset": 256, "ColdAligned": 256}.get(case, 0)
+        for i, frame in enumerate(frames):
+            counter = initial + i + 1
+            if i == 0 and case in ("BadTagRecovery", "BadWindowEdge"):
+                auth.require(not reference(frame, counter), (case, "expected bad first tag"))
+                frame = frame[:-1] + bytes([frame[-1] ^ 1])
+            if i == 5 and case == "ReplayAfterRestart":
+                counter = 5
+            auth.require(reference(frame, counter), (case, counter, "reference CMAC"))
         if case == "Freshness":
             auth.require(result == [0] * 9 and [f[-4] for f in frames[:3]] == [255, 0, 1] and accepted == list(range(1, 10)), case)
-        elif case == "WindowEight":
+        elif case in ("WindowEight", "ColdAligned"):
             auth.require(result == [0] * 9 and accepted == list(range(1, 10)), case)
         elif case == "WindowNine":
             auth.require(result == [1] * 9 and not accepted, case)
         elif case == "BadTagRecovery":
-            auth.require(not reference(frames[0], 1) and reference(frames[0][:-1] + bytes([frames[0][-1] ^ 1]), 1), case)
-            auth.require(result == [2] + [0] * 8 and accepted == list(range(2, 10)) and reference(frames[1], 2), case)
+            auth.require(result == [2] + [0] * 8 and accepted == list(range(2, 10)), case)
+        elif case == "BadWindowEdge":
+            # Accepting the failed count of 8 would put count 9 inside the next window.
+            auth.require(result == [2] + [1] * 8 and not accepted, (case, result, accepted))
+        elif case == "ColdReset":
+            # Low bytes match 1..9, but all source tags use the next high byte.
+            auth.require(result == [2] * 8 + [1] and not accepted, (case, result, accepted))
         elif case == "ReplayAfterRestart":
             auth.require(frames[5] == frames[4] and result == [0] * 5 + [1] + [0] * 3 and accepted == [1, 2, 3, 4, 5, 7, 8, 9], (case, result, accepted))
-            auth.require(reference(frames[4], 5) and reference(frames[6], 7), case)
             auth.require(any(t == .132 for t, _ in samples["sink.brakeReleased"]), "restart did not release")
         elif case == "SenderInterrupted":
             auth.require(not frames and not result and not accepted and len(samples["generate.cpu.ecuSent"]) == 1 and samples["generate.cpu.ecuSent"][0][0] > .125, case)
