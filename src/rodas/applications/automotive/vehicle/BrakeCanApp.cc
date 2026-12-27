@@ -52,7 +52,10 @@ class BrakeCanApp : public can::CanApp, public cListener
             if (par("authenticated")) {
                 if (!multiEvent || frameFormat != can::CAN_FBFF)
                     throw cRuntimeError("Brake authentication requires multi-event CAN FD base frames");
-                security.emplace();
+                auto initial = par("initialFreshness").intValue();
+                if (initial < 0 || uint64_t(initial) > UINT32_MAX)
+                    throw cRuntimeError("Initial brake freshness must be in the range 0..4294967295");
+                security.emplace(static_cast<uint32_t>(initial));
             }
             fault = par("simulationFault").stdstringValue();
             if (!fault.empty()) {

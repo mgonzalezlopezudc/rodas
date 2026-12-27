@@ -8,7 +8,7 @@
 namespace inet::automotive {
 
 // One simulated security association. Both endpoints retain their counters
-// across warm restarts. A new simulation starts with synchronized state.
+// across warm restarts. Startup state is explicitly supplied by the experiment.
 class BrakeSecurity
 {
   private:
@@ -18,6 +18,7 @@ class BrakeSecurity
 
   public:
     enum Result { ACCEPTED, STALE, BAD_TAG, BAD_LENGTH };
+    explicit BrakeSecurity(uint32_t initialFreshness = 0) : freshness(initialFreshness) {}
     void protect(Bytes& data);
     Result verify(Bytes& data, size_t authenticSize);
 };

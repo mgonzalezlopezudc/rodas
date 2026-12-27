@@ -18,6 +18,7 @@ simple BrakeCanApp extends CanApp
         string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.
         bool acceptCrossingRisk = default(false); // Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
+        int initialFreshness = default(0); // Trusted startup state, retained across warm restarts.
         string processorModule = default(""); // Optional BrakeProcessor
         bool protectedSnapshot = default(false);
         int dataId = default(4660);
@@ -56,6 +57,7 @@ simple BrakeActuator extends FlexRayDemoApp
         string mobilityModule = default("^.^.^.rear.mobility");
         double holdTime @unit(s) = default(1s); // Used only in single-command mode.
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
+        int initialFreshness = default(0); // Trusted startup state, retained across warm restarts.
         string processorModule = default(""); // Optional BrakeProcessor
         bool protectedSnapshot = default(false);
         int dataId = default(4660);
@@ -91,6 +93,7 @@ simple BrakeCommandSink extends SimpleModule
     parameters:
         string mobilityModule = default("^.rear.mobility");
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
+        int initialFreshness = default(0); // Trusted startup state, retained across warm restarts.
         string processorModule = default(""); // Optional BrakeProcessor
         bool protectedSnapshot = default(false);
         bool bypassProtection = default(false);

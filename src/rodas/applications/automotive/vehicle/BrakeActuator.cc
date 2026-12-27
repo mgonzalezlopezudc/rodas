@@ -52,8 +52,12 @@ class BrakeControl
     void initialize(SumoMobility *target)
     {
         mobility = target;
-        if (owner->par("authenticated").boolValue())
-            security.emplace();
+        if (owner->par("authenticated").boolValue()) {
+            auto initial = owner->par("initialFreshness").intValue();
+            if (initial < 0 || uint64_t(initial) > UINT32_MAX)
+                throw cRuntimeError("Initial brake freshness must be in the range 0..4294967295");
+            security.emplace(static_cast<uint32_t>(initial));
+        }
         if (!owner->par("processorModule").stdstringValue().empty())
             processor = getModuleFromPar<cModule>(owner->par("processorModule"), owner);
         interval = owner->par("controlInterval");
