@@ -48,20 +48,28 @@ The reference runs use OMNeT++ 6.5.0, extended INET staged tree
 `a89dc9f21ee31a6dc6c08a23764506a74545fb8c` and SUMO 1.25.0.
 The [authentication](../../examples/automotive/authentication/) and
 [CPM](../../examples/automotive/perception/) references also need the
-libraries and schema files listed there. Set `INET_ROOT` to the prepared
-checkout before sourcing the environment. Run the comparisons from the repository root.
+libraries and schema files listed there. The [scenario importer](../../examples/automotive/import/)
+uses SUMO's Python TraCI tools. Set `SUMO_HOME` if they are installed
+outside the default `/usr/share/sumo` tree. Set `INET_ROOT` to the prepared
+checkout and run the comparisons from the repository root. The subshell
+keeps the build environment and error handling local to this run.
 
-```sh
-source setenv
-set -e
-make MODE=release -j3
-for experiment in acf policing perception management wakeup recovery readiness unlock authentication freshness vehicle sign edge backbone reconnect import sidelink
-do
-    python3 "examples/automotive/$experiment/check.py"
-done
-python3 examples/automotive/perception/check_cpm.py ../inet-standards
-python3 tests/quality/report.py
-make check MODE=release
+```bash
+(
+    : "${INET_ROOT:?Set INET_ROOT to the prepared extended INET checkout}"
+    source setenv || exit 1
+    set -e
+    make MODE=release -j3
+    for experiment in acf policing perception management wakeup recovery \
+        readiness unlock authentication freshness vehicle sign edge \
+        backbone reconnect import sidelink
+    do
+        python3 "examples/automotive/$experiment/check.py"
+    done
+    python3 examples/automotive/perception/check_cpm.py ../inet-standards
+    python3 tests/quality/report.py
+    make check MODE=release
+)
 ```
 
 The perception runner includes the private roadwork controls and the
@@ -81,12 +89,17 @@ release. Stock release also ran the wired policing, edge, backbone,
 management, wake-up, UDP, trailer and reconnect comparisons. These runs
 establish the recorded observations for the named configurations.
 
-In the controller and application comparisons the receiver
-acknowledged on the fourth attempt with a 600 µs startup. The lock
-returned to sleep at 80.803 ms in the full and selective wake cases.
+The three wake experiments use different startup delays.
+
+| Experiment | Startup delay | Observation |
+| --- | ---: | --- |
+| [CAN controller](../../examples/automotive/readiness/) | 600 µs | The receiver acknowledged the fourth attempt. |
+| [Door lock](../../examples/automotive/unlock/) | 4 ms | Full and selective wake both took 10.643 ms from the handle event to confirmation of request 42. The lock returned to sleep at 80.803 ms of simulation time. |
+| [Brake receiver](../../examples/automotive/vehicle/) | 500 µs | The fifth attempt reached the receiver. Policing reduced the time from admission to authentication from 5.871 ms to 1.045 ms. Adding a 1.25 ms batching delay raised it to 2.245 ms, beyond this experiment's 2 ms target. |
+
 With identical captured counters 257 through 265, a receiver initialized
-at 0 accepted none and one initialized at 256 accepted all nine. In the integrated run with a sleeping receiver, policing brought
-the decision from 5.871 ms to 1.045 ms after admission. The readiness, unlock, freshness and vehicle checkers
+at 0 accepted none and one initialized at 256 accepted all nine.
+The readiness, unlock, freshness and vehicle checkers
 rejected changes to the recorded ACK port, the final lock state, a tag
 at the counter boundary and a destination CAN byte, respectively.
 
@@ -756,7 +769,7 @@ bus with phase 7 while holding release times and background traffic fixed.
 
 | Showcase | Assemble in this order | What the reader should be able to trace |
 | --- | --- | --- |
-| **The software-defined vehicle** | Connect two zones with phase 1, add camera policing, wake one service, then authenticate its commands. Introduce the phase 7 edge network last. | Follow a numbered request from a sleeping ECU through both buses and a congested switch. Identify the first stage responsible for a missed deadline. |
+| **The software-defined vehicle** | Connect two zones with phase 1, add camera policing, wake the brake receiver and verify the command. Introduce the phase 7 edge network last. | Follow a numbered request from an awake sender through both buses and a congested switch to an initially sleeping receiver. Compare with the awake control. Identify the first stage responsible for a missed deadline. |
 | **The cooperative urban intersection** | Keep the [Salzburg replay](../../showcases/wireless/itsg5/salzburg/paths.net.xml) as a control. Its two paths have no signal controller. Put phase 3 observers and phase 6 signs at a signalized SUMO intersection with pedestrian routes and priority requests. Introduce signed messages in a separate run. | Follow one hidden road user from first observation through verification, risk prediction and braking. Show the vehicle's position at the conflict point. |
 | **The connected heavy-duty vehicle** | Start with phase 8 tractor and trailer, then add cooperative cruise control and a lead-vehicle warning. | Follow an address change and diagnostic transfer alongside the warning. Compare command age and minimum following distance with a run without the trailer event. |
 
@@ -777,11 +790,15 @@ from the repository root. Repeat activation and compilation after
 switching builds. Stop if either step fails.
 
 ```bash
-: "${INET_ROOT:?Set INET_ROOT to the prepared INET checkout}"
-source setenv && make MODE=release -j4
-rodas --release --print-library
-python3 examples/automotive/check_communications.py --phase 4
-python3 examples/automotive/check_timing_transport.py
+(
+    : "${INET_ROOT:?Set INET_ROOT to the prepared INET checkout}"
+    source setenv || exit 1
+    set -e
+    make MODE=release -j4
+    rodas --release --print-library
+    python3 examples/automotive/check_communications.py --phase 4
+    python3 examples/automotive/check_timing_transport.py
+)
 ```
 
 Check that the launcher selects `libRODAS_ext` for extended INET or
@@ -789,8 +806,13 @@ Check that the launcher selects `libRODAS_ext` for extended INET or
 perception and E2E comparisons before changing their inputs.
 
 ```bash
-python3 examples/automotive/check_communications.py --phase 1
-python3 examples/automotive/check_communications.py --phase 2
+(
+    : "${INET_ROOT:?Set INET_ROOT to the prepared extended INET checkout}"
+    source setenv || exit 1
+    set -e
+    python3 examples/automotive/check_communications.py --phase 1
+    python3 examples/automotive/check_communications.py --phase 2
+)
 ```
 
 The phase numbers accepted by this existing script belong to the
