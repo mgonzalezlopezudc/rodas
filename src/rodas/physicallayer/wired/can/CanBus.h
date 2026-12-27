@@ -139,6 +139,7 @@ class INET_API CanBus : public SimpleModule
     /// @name Per-port state arrays
     /// @{
     std::vector<bool> portActive;                        ///< True if port has joined and not withdrawn.
+    std::vector<bool> portControllerReady;                 ///< Controller readiness advertised by MAC.
     std::vector<bool> portHasRxFaultSchedule;            ///< True if port PHY requested `CAN_SIG_FRAME_START` fault triggers.
     std::vector<int> portCapability;                     ///< Port controller capability enum value.
     std::vector<bool> portListenOnly;                    ///< Port is in listen-only mode.

@@ -3,12 +3,16 @@
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/linklayer/can/mac/CanMac.h"
 
 namespace inet { namespace can {
 Define_Module(CanNmDemo);
 simsignal_t CanNmDemo::stateSignal = registerSignal("nmState");
 simsignal_t CanNmDemo::wakeIndicationSignal = registerSignal("nmWakeIndication");
 simsignal_t CanNmDemo::unlockDelaySignal = registerSignal("unlockDelay");
+simsignal_t CanNmDemo::serviceCommandSignal = registerSignal("serviceCommand");
+simsignal_t CanNmDemo::serviceRejectedSignal = registerSignal("serviceRejected");
+simsignal_t CanNmDemo::serviceConfirmationSignal = registerSignal("serviceConfirmation");
 
 CanNmDemo::~CanNmDemo()
 {
@@ -24,8 +28,14 @@ void CanNmDemo::initialize(int stage)
         timeoutTime = par("nmTimeout"); waitTime = par("waitSleepTime");
         nmBase = par("nmBase").intValue();
         role = par("serviceRole").stdstringValue();
+        startupPolicy = par("startupPolicy").stdstringValue();
         if (repeatTime <= SIMTIME_ZERO || cycleTime <= SIMTIME_ZERO || timeoutTime <= SIMTIME_ZERO || waitTime <= SIMTIME_ZERO || nmBase > 0x7f0 || canId < nmBase || canId > nmBase + 15 || frameFormat != CAN_CBFF || useIsoTp || !receiveEnabled || sendCount != 0 || (role != "none" && role != "body" && role != "lock") || par("serviceDelay").doubleValue() < 0)
             throw cRuntimeError("Invalid CanNmDemo timing, identifier or CanApp configuration");
+        if (role == "body" && startupPolicy != "immediate") {
+            auto peer = par("servicePeerNmId").intValue();
+            if (peer < nmBase || peer > nmBase + 15 || peer == canId)
+                throw cRuntimeError("The service peer must have a distinct network management identifier");
+        }
         requestEvent = new cMessage("request"); releaseEvent = new cMessage("release");
         repeatEvent = new cMessage("repeatEnd"); secondRequestEvent = new cMessage("secondRequest"); serviceEvent = new cMessage("doorCommand"); cycleEvent = new cMessage("nmCycle");
         timeoutEvent = new cMessage("nmTimeout"); sleepEvent = new cMessage("waitSleep");
@@ -50,6 +60,7 @@ void CanNmDemo::handleStartOperation(LifecycleOperation *operation)
 }
 void CanNmDemo::cancelEvents()
 {
+    awaitingConfirmation = pendingService = peerReady = false;
     cancelEvent(requestEvent); cancelEvent(releaseEvent); cancelEvent(repeatEvent);
     cancelEvent(cycleEvent); cancelEvent(timeoutEvent); cancelEvent(sleepEvent); cancelEvent(secondRequestEvent); cancelEvent(serviceEvent);
 }
@@ -63,6 +74,13 @@ void CanNmDemo::handleCrashOperation(LifecycleOperation *operation)
 }
 void CanNmDemo::changeState(State next)
 {
+    if (*par("managedController").stringValue()) {
+        auto controller = check_and_cast<CanMac *>(getModuleByPath(par("managedController")));
+        if (next == BUS_SLEEP)
+            controller->requestSleep();
+        else if (state == BUS_SLEEP)
+            controller->requestWake();
+    }
     state = next;
     emit(stateSignal, static_cast<long>(state));
     EV_INFO << "NM state " << static_cast<int>(state) << endl;
@@ -90,6 +108,7 @@ std::vector<uint8_t> CanNmDemo::buildPayloadBytes(uint16_t len, CanFrameFormat f
 }
 void CanNmDemo::sendService(uint32_t identifier)
 {
+    if (identifier == 0x500) emit(serviceCommandSignal, long(requestNumber));
     auto oldId = canId;
     canId = identifier;
     sendCanFrame(false, false);
@@ -98,10 +117,12 @@ void CanNmDemo::sendService(uint32_t identifier)
 void CanNmDemo::requestFromDoor(uint8_t number)
 {
     Enter_Method("requestFromDoor");
-    if (role != "body" || !number || serviceEvent->isScheduled())
+    if (role != "body" || !number || awaitingConfirmation || pendingService || serviceEvent->isScheduled())
         throw cRuntimeError("Invalid or overlapping door request");
     requestNumber = number;
     requestTime = simTime();
+    awaitingConfirmation = true;
+    peerReady = false;
     requested = true;
     if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
     else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
@@ -113,12 +134,23 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
         requested = true;
         if (msg == requestEvent && role == "body") {
             requestTime = simTime();
+            peerReady = false;
+            awaitingConfirmation = true;
             scheduleAt(simTime() + simtime_t(par("serviceDelay")), serviceEvent);
         }
         if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
         else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
     }
-    else if (msg == serviceEvent) sendService(0x500);
+    else if (msg == serviceEvent) {
+        if (startupPolicy == "immediate" || peerReady)
+            sendService(0x500);
+        else if (startupPolicy == "queue")
+            pendingService = true;
+        else {
+            awaitingConfirmation = false;
+            emit(serviceRejectedSignal, long(requestNumber));
+        }
+    }
     else if (msg == releaseEvent) {
         if (par("alwaysActive").boolValue()) return;
         requested = false;
@@ -139,17 +171,26 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
         if (state == READY_SLEEP) { changeState(PREPARE_SLEEP); scheduleAt(simTime() + waitTime, sleepEvent); }
         else if (state == REPEAT || state == NORMAL) refreshTimeout();
     }
-    else if (msg == sleepEvent) changeState(BUS_SLEEP);
+    else if (msg == sleepEvent) { lastExecuted = 0; changeState(BUS_SLEEP); }
     else {
         auto packet = check_and_cast<Packet *>(msg);
         auto ind = packet->findTag<CanInd>();
         if (ind && ind->getFrameFormat() == CAN_CBFF && packet->getDataLength() == B(8) &&
             packet->peekDataAsBytes()->getBytes()[0] != 0) {
             auto number = packet->peekDataAsBytes()->getBytes()[0];
-            if (ind->getCanId() == 0x500 && role == "lock" && state != BUS_SLEEP && state != PREPARE_SLEEP)
-                { requestNumber = number; sendService(0x501); }
-            else if (ind->getCanId() == 0x501 && role == "body" && number == requestNumber)
+            if (ind->getCanId() == 0x500 && role == "lock" && state != BUS_SLEEP && state != PREPARE_SLEEP && number != lastExecuted) {
+                lastExecuted = number; requestNumber = number; sendService(0x501);
+            }
+            else if (ind->getCanId() == 0x501 && role == "body" && awaitingConfirmation && number == requestNumber) {
+                awaitingConfirmation = false;
+                emit(serviceConfirmationSignal, long(number));
                 emit(unlockDelaySignal, simTime() - requestTime);
+            }
+        }
+        if (ind && role == "body" && awaitingConfirmation && ind->getFrameFormat() == CAN_CBFF &&
+                ind->getCanId() == static_cast<uint32_t>(par("servicePeerNmId").intValue()) && packet->getDataLength() == B(8)) {
+            peerReady = true;
+            if (pendingService) { pendingService = false; sendService(0x500); }
         }
         if (ind && ind->getFrameFormat() == CAN_CBFF && ind->getCanId() >= nmBase && ind->getCanId() <= nmBase + 15) {
             if (state == BUS_SLEEP) {

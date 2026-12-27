@@ -105,6 +105,7 @@ void CanBus::initialize()
     int numPorts = gateSize("port");
     portActive.assign(numPorts, true);
     portHasRxFaultSchedule.assign(numPorts, false);
+    portControllerReady.assign(numPorts, true);
     portCapability.assign(numPorts, 3);
     portListenOnly.assign(numPorts, false);
     portRestrictedOperation.assign(numPorts, false);
@@ -298,6 +299,7 @@ bool CanBus::isEligibleAckReceiver(int port) const
     return !isActiveWinner(port)
         && erroredRxPorts.count(port) == 0
         && portActive[port]
+        && portControllerReady[port]
         && !portListenOnly[port]
         && !portInProtocolException[port]
         && portErrorState[port] != CAN_BUS_OFF
@@ -577,6 +579,14 @@ void CanBus::handleMessage(cMessage *msg)
 void CanBus::handlePortConfig(int portIdx, CanSignal *sig)
 {
     if (portIdx >= 0 && portIdx < (int)portActive.size()) {
+        if (sig->getControllerReadinessSpecified()) {
+            portControllerReady[portIdx] = sig->getControllerReady();
+            if (!portControllerReady[portIdx]) {
+                cancelReceiverTrailerEvents(portIdx);
+                if (activeFrame && !isActiveWinner(portIdx))
+                    erroredRxPorts.insert(portIdx);
+            }
+        }
         if (sig->getHasRxFaultSchedule())
             portHasRxFaultSchedule[portIdx] = true;
         portCapability[portIdx] = sig->getControllerCapability();
@@ -612,7 +622,7 @@ void CanBus::handlePortConfig(int portIdx, CanSignal *sig)
 
 void CanBus::handleArbitrationBid(int portIdx, CanSignal *sig)
 {
-    if (!portActive[portIdx] || portErrorState[portIdx] == CAN_BUS_OFF || portRestrictedOperation[portIdx]
+    if (!portActive[portIdx] || !portControllerReady[portIdx] || portErrorState[portIdx] == CAN_BUS_OFF || portRestrictedOperation[portIdx]
         || portListenOnly[portIdx] || !isFormatCompatible(portCapability[portIdx], sig->getFrameFormat())
         || (!portErrorSignalling[portIdx] && sig->getFrameFormat() != CAN_XL)) {
         delete sig;
@@ -887,6 +897,17 @@ void CanBus::resolveArbitration()
     for (int port : activeWinnerPorts)
         sendControlToPort(port, CAN_SIG_ARB_WON);
 
+    // Snapshot participation at frame start; a waking port cannot join mid-frame.
+    for (int i = 0; i < (int)portActive.size(); ++i) {
+        if (!isActiveWinner(i) && portActive[i] && !portControllerReady[i] && gate("port$o", i)->isConnected()) {
+            erroredRxPorts.insert(i);
+            auto activity = new CanSignal();
+            activity->setSignalType(CAN_SIG_WAKE_ACTIVITY);
+            activity->setCanId(activeFrame->getCanId());
+            send(activity, "port$o", i);
+        }
+    }
+
     // Inform receivers of SOF, including controllers waiting out suspend transmission.
     for (int i = 0; i < (int)portActive.size(); ++i) {
         if (!isActiveWinner(i) && portActive[i] && portErrorState[i] != CAN_BUS_OFF
@@ -906,7 +927,7 @@ void CanBus::resolveArbitration()
         for (int i = 0; i < (int)portActive.size(); ++i) {
             if (isActiveWinner(i) || !portActive[i] || !gate("port$o", i)->isConnected())
                 continue;
-            if (portErrorState[i] == CAN_BUS_OFF || portInProtocolException[i])
+            if (portErrorState[i] == CAN_BUS_OFF || portInProtocolException[i] || erroredRxPorts.count(i))
                 continue;
             if (!portErrorSignalling[i])
                 continue;
@@ -1190,7 +1211,7 @@ void CanBus::resolveArbitration()
         // In the XL-only network, receivers re-integrate and withhold ACK.
         // The transmitter retains the frame and samples the ACK slot.
         for (size_t port = 0; port < portActive.size(); ++port)
-            if (portActive[port] && !isActiveWinner(port))
+            if (portActive[port] && portControllerReady[port] && !erroredRxPorts.count(port) && !isActiveWinner(port))
                 startPortIntegration(port);
     }
 
@@ -1873,7 +1894,7 @@ void CanBus::handleErrorOrOverloadSignal(int portIdx, CanSignal *sig)
     bps rate = sig->getNominalBitrate() > bps(0) ? sig->getNominalBitrate() : nominalBitrate;
     delete sig;
 
-    if (!portActive[portIdx] || portErrorState[portIdx] == CAN_BUS_OFF)
+    if (!portActive[portIdx] || !portControllerReady[portIdx] || portErrorState[portIdx] == CAN_BUS_OFF)
         return;
     if (portListenOnly[portIdx] || portRestrictedOperation[portIdx] || !portErrorSignalling[portIdx]) {
         if (phase == BusPhase::DATA && !isOverload && !isActiveWinner(portIdx)) {

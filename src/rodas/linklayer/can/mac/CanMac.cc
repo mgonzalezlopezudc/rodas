@@ -19,6 +19,9 @@ using namespace inet::physicallayer;
 
 Define_Module(CanMac);
 
+simsignal_t CanMac::controllerSleepingSignal = registerSignal("canControllerSleeping");
+simsignal_t CanMac::controllerReadySignal = registerSignal("canControllerReady");
+
 simsignal_t CanMac::canArbitrationLostSignal = registerSignal("canArbitrationLost");
 simsignal_t CanMac::canArbitrationAttemptSignal = registerSignal("canArbitrationAttempt");
 simsignal_t CanMac::canArbitrationWonSignal = registerSignal("canArbitrationWon");
@@ -39,6 +42,7 @@ CanMac::CanMac()
 
 CanMac::~CanMac()
 {
+    cancelAndDelete(wakeupTimer);
     cancelAndDelete(suspendTimer);
     cancelAndDelete(rxDrainTimer);
     clearRxBuffer();
@@ -73,6 +77,17 @@ void CanMac::initialize(int stage)
     MacProtocolBase::initialize(stage);
     if (stage == INITSTAGE_LOCAL) {
         bitrate = bps(par("bitrate"));
+        controllerSleeping = par("startSleeping");
+        controllerReady = !controllerSleeping;
+        wakeupDelay = par("wakeupDelay");
+        wakeupCanId = par("wakeupCanId").intValue();
+        auto mask = par("wakeupCanMask").intValue();
+        if (wakeupDelay < SIMTIME_ZERO || wakeupCanId < -1 || wakeupCanId > 0x1fffffff || mask < 0 || mask > 0x1fffffff)
+            throw cRuntimeError("Invalid CAN wake delay, identifier, or mask");
+        wakeupCanMask = mask;
+        wakeupTimer = new cMessage("canWakeup");
+        emit(controllerSleepingSignal, controllerSleeping);
+        emit(controllerReadySignal, controllerReady);
         retransmissionLimit = par("oneShotMode").boolValue() ? 0 : par("retransmissionLimit").intValue();
         if (retransmissionLimit < -1)
             throw cRuntimeError("retransmissionLimit must be -1 or nonnegative");
@@ -116,6 +131,8 @@ void CanMac::sendPortConfig()
 {
     auto sig = new CanSignal();
     sig->setSignalType(CAN_SIG_PORT_CONFIG);
+    sig->setControllerReadinessSpecified(true);
+    sig->setControllerReady(controllerReady);
     sig->setControllerCapability(static_cast<int>(controllerCapability));
     sig->setListenOnly(listenOnlyMode);
     sig->setRestrictedOperation(restrictedOperation);
@@ -254,7 +271,7 @@ void CanMac::encapsulate(Packet *packet)
 
 void CanMac::tryStartArbitration()
 {
-    if (operationalState != OPERATING || listenOnlyMode || restrictedOperation || busBusy || errorState == CAN_BUS_OFF || inSuspendTransmission)
+    if (!controllerReady || operationalState != OPERATING || listenOnlyMode || restrictedOperation || busBusy || errorState == CAN_BUS_OFF || inSuspendTransmission)
         return;
     if (txState == MacTxState::BIDDING || txState == MacTxState::TRANSMITTING)
         return;
@@ -351,7 +368,18 @@ void CanMac::sendSignalToPhy(CanSignalType type, Packet *encapsulated)
 void CanMac::handleLowerMessage(cMessage *message)
 {
     auto sig = check_and_cast<CanSignal *>(message);
+    if ((!controllerReady || wakeAwaitBusIdle) && (sig->getSignalType() == CAN_SIG_RX_ERROR_IND || sig->getSignalType() == CAN_SIG_ERROR_FRAME || sig->getSignalType() == CAN_SIG_DOMINANT_AFTER_FLAG)) {
+        delete sig;
+        return;
+    }
     switch (sig->getSignalType()) {
+        case CAN_SIG_WAKE_ACTIVITY:
+            // A long startup can span multiple attempts and intervening idle periods.
+            wakeAwaitBusIdle = true;
+            busBusy = true;
+            if (controllerSleeping && (wakeupCanId < 0 || (sig->getCanId() & wakeupCanMask) == (static_cast<uint32_t>(wakeupCanId) & wakeupCanMask)))
+                requestWake();
+            break;
         case CAN_SIG_ARB_WON:
             busBusy = true;
             localRxErrorReported = false;
@@ -516,6 +544,7 @@ void CanMac::handleLowerMessage(cMessage *message)
 
         case CAN_SIG_BUS_IDLE:
             busBusy = false;
+            wakeAwaitBusIdle = false;
             localRxErrorReported = false;
             if (txState == MacTxState::WAITING_BUS_IDLE)
                 txState = MacTxState::IDLE;
@@ -757,7 +786,13 @@ void CanMac::updateErrorState()
 
 void CanMac::handleSelfMessage(cMessage *message)
 {
-    if (message == suspendTimer) {
+    if (message == wakeupTimer) {
+        controllerReady = true;
+        emit(controllerReadySignal, true);
+        sendPortConfig();
+        tryStartArbitration();
+    }
+    else if (message == suspendTimer) {
         inSuspendTransmission = false;
         tryStartArbitration();
     }
@@ -773,6 +808,34 @@ void CanMac::handleSelfMessage(cMessage *message)
     else {
         delete message;
     }
+}
+
+void CanMac::requestSleep()
+{
+    Enter_Method("requestSleep");
+    if (controllerSleeping)
+        return;
+    if (busBusy || txState == MacTxState::BIDDING || txState == MacTxState::TRANSMITTING)
+        throw cRuntimeError("CAN controller sleep requires an idle bus");
+    cancelEvent(wakeupTimer);
+    if (controllerReady) {
+        controllerReady = false;
+        emit(controllerReadySignal, false);
+    }
+    controllerSleeping = true;
+    emit(controllerSleepingSignal, true);
+    sendPortConfig();
+}
+
+void CanMac::requestWake()
+{
+    Enter_Method("requestWake");
+    if (!controllerSleeping)
+        return;
+    controllerSleeping = false;
+    wakeAwaitBusIdle = busBusy;
+    emit(controllerSleepingSignal, false);
+    scheduleAfter(wakeupDelay, wakeupTimer);
 }
 
 void CanMac::handleStartOperation(LifecycleOperation *operation)
@@ -797,6 +860,11 @@ void CanMac::handleStopOperation(LifecycleOperation *operation)
 {
     cancelEvent(suspendTimer);
     cancelEvent(rxDrainTimer);
+    cancelEvent(wakeupTimer);
+    if (!controllerReady && !controllerSleeping) {
+        controllerSleeping = true;
+        emit(controllerSleepingSignal, true);
+    }
     clearRxBuffer();
     txAttemptInfo.clear();
     biddingQueuePacketId = -1;
@@ -810,6 +878,7 @@ void CanMac::handleStopOperation(LifecycleOperation *operation)
     currentTxRequestedEsi = false;
     txState = MacTxState::IDLE;
     busBusy = false;
+    wakeAwaitBusIdle = false;
     MacProtocolBase::handleStopOperation(operation);
 }
 
@@ -817,6 +886,11 @@ void CanMac::handleCrashOperation(LifecycleOperation *operation)
 {
     cancelEvent(suspendTimer);
     cancelEvent(rxDrainTimer);
+    cancelEvent(wakeupTimer);
+    if (!controllerReady && !controllerSleeping) {
+        controllerSleeping = true;
+        emit(controllerSleepingSignal, true);
+    }
     clearRxBuffer();
     txAttemptInfo.clear();
     biddingQueuePacketId = -1;
@@ -830,6 +904,7 @@ void CanMac::handleCrashOperation(LifecycleOperation *operation)
     currentTxRequestedEsi = false;
     txState = MacTxState::IDLE;
     busBusy = false;
+    wakeAwaitBusIdle = false;
     MacProtocolBase::handleCrashOperation(operation);
 }
 

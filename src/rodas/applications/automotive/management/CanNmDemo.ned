@@ -3,7 +3,7 @@ package rodas.applications.automotive.management;
 
 import rodas.applications.canapp.CanApp;
 
-// Bounded NM state-machine experiment. The CAN controller remains physically awake.
+// Bounded NM state-machine experiment. Controller sleep is configured independently.
 simple CanNmDemo extends CanApp
 {
     parameters:
@@ -20,6 +20,15 @@ simple CanNmDemo extends CanApp
         bool alwaysActive = default(false);
         string serviceRole @enum("none","body","lock") = default("none");
         double serviceDelay @unit(s) = default(3ms);
+        string startupPolicy @enum("immediate","queue","reject") = default("immediate");
+        string managedController = default(""); // Optional local CAN MAC to wake on active startup and sleep on BUS_SLEEP.
+        int servicePeerNmId = default(0x601); // Peer NM frame indicates application startup.
+        @signal[serviceCommand](type=long);
+        @signal[serviceRejected](type=long);
+        @signal[serviceConfirmation](type=long);
+        @statistic[serviceCommand](record=count,vector);
+        @statistic[serviceRejected](record=count,vector);
+        @statistic[serviceConfirmation](record=count,vector);
         @signal[unlockDelay](type=simtime_t);
         @statistic[unlockDelay](unit=s; record=count,vector; interpolationmode=none);
         @signal[nmState](type=long);

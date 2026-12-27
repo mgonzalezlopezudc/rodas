@@ -84,6 +84,16 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
     CanAcceptanceFilter acceptanceFilter;                              ///< Hardware acceptance filter applied to received frames.
     /// @}
 
+    bool controllerSleeping = false;
+    bool controllerReady = true;
+    bool wakeAwaitBusIdle = false;
+    simtime_t wakeupDelay = SIMTIME_ZERO;
+    int64_t wakeupCanId = -1;
+    uint32_t wakeupCanMask = 0x1fffffff;
+    cMessage *wakeupTimer = nullptr;
+    static simsignal_t controllerSleepingSignal;
+    static simsignal_t controllerReadySignal;
+
     /// @name Runtime TX/RX state
     /// @{
     MacTxState txState = MacTxState::IDLE;                             ///< Current MAC transmitter state.
@@ -313,6 +323,13 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
      * Destroys the CanMac instance, deleting timers and buffered RX packets.
      */
     virtual ~CanMac();
+
+    /// Request sleep while no local bid or transmission is in progress.
+    void requestSleep();
+    /// Start the configured readiness delay, independently of CAN activity.
+    void requestWake();
+    bool isReady() const { return controllerReady; }
+    bool isSleeping() const { return controllerSleeping; }
 
     /// @name IActivePacketSink interface
     /// @{

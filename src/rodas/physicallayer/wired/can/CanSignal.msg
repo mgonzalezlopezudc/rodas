@@ -36,6 +36,7 @@ enum CanSignalType
     CAN_SIG_REJOIN         = 10; // Node interface rejoin to the bus after lifecycle startup
     CAN_SIG_PORT_CONFIG    = 11; // Port capability, mode, error-state, and bit-timing advertisement to CanBus
     CAN_SIG_FRAME_START    = 12; // Frame-start notification to PHYs with local RX fault schedules
+    CAN_SIG_WAKE_ACTIVITY  = 18; // Ideal identifier observation for a sleeping controller
     CAN_SIG_RX_ERROR_IND   = 13; // Local RX fault trigger delivered from CanPhy or CanBus to CanMac
     CAN_SIG_RECESSIVE_SEQ  = 14; // Notification of 11 consecutive recessive bit occurrences (bus-off recovery)
     CAN_SIG_BUS_BUSY       = 15; // Notification that the bus is currently busy when a node joins or recovers
@@ -89,6 +90,8 @@ packet CanSignal
     int recessiveOccurrences = 0; // count of consecutive 11-bit recessive sequences carried in CAN_SIG_RECESSIVE_SEQ
     bool busBusy = false; // current bus busy status
     int errorBitPosition = -1; // zero-based on-wire bit position of an injected error (-1 if unpositioned)
+    bool controllerReadinessSpecified = false; // readiness field originates from MAC
+    bool controllerReady = true; // controller can participate from the next frame
     bool hasRxFaultSchedule = false; // true if the port PHY requires CAN_SIG_FRAME_START notifications for RX faults
     bool localFaultOnly = false; // true when injected faults apply only locally rather than across the bus
     int dataPhaseBits = -1; // exact fast-rate bit count before fault injection, or -1 for bids without PHY timing metadata

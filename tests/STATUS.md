@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**57 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**59 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 143 | 765 |
+| Regression | 145 | 772 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **264** | **1087** |
+| **Total** | **266** | **1094** |
 
 ## Open claims
 
@@ -130,11 +130,13 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/perception`](#examplesautomotiveperception) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/platform`](#examplesautomotiveplatform) | 5 | 0 | 4 | 1 | 0 | 0 |
 | [`examples/automotive/policing`](#examplesautomotivepolicing) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/readiness`](#examplesautomotivereadiness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/reconnect`](#examplesautomotivereconnect) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/recovery`](#examplesautomotiverecovery) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/sidelink`](#examplesautomotivesidelink) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/sign`](#examplesautomotivesign) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/signals`](#examplesautomotivesignals) | 2 | 0 | 0 | 2 | 0 | 0 |
+| [`examples/automotive/unlock`](#examplesautomotiveunlock) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/wakeup`](#examplesautomotivewakeup) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`python/rodas/automotive`](#pythonrodasautomotive) | 6 | 0 | 4 | 2 | 0 | 0 |
 | [`showcases/flexray/tests`](#showcasesflexraytests) | 3 | 0 | 3 | 0 | 0 | 0 |
@@ -259,6 +261,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/policing/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Check additional camera admission by ingress frame size, periodic gate and two-colour meter |
 
+### `examples/automotive/readiness`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/readiness/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Matching activity starts the readiness delay and delivery and confirmation follow a retry |
+
 ### `examples/automotive/reconnect`
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
@@ -289,6 +297,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/signals/check.py) | Baseline | Mixed | 1 | 1 | 0 | Classical CAN ID, length, flags and reserved byte in full records |
 | [check_dynamic.py](../examples/automotive/signals/check_dynamic.py) | Baseline | Mixed | 1 | 7 | 0 | LIN signal bit order and recessive unused bits |
+
+### `examples/automotive/unlock`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/unlock/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | LIN sleep and wake followed by a numbered listener request |
 
 ### `examples/automotive/wakeup`
 

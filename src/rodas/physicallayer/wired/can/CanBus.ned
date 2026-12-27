@@ -69,6 +69,7 @@ simple CanBus extends SimpleModule like ICanBus
         @signal[canBusIfsTime](type=simtime_t); // emitted with the elapsed duration of each Intermission (IFS) phase
         @signal[canBusNominalTime](type=simtime_t); // emitted with bus occupancy time spent at nominal bit rate
         @signal[canBusDataRateTime](type=simtime_t); // emitted with bus occupancy time spent at fast FD or XL data bit rate
+        @statistic[canAckContributor](title="Acknowledging receiver port"; record=vector?; interpolationmode=none);
         @statistic[packetReceived](title="bus frames"; source=packetReceived; record=count; interpolationmode=none); // total count of frames delivered by the bus
         @statistic[canBusArbitrationTime](title="bus arbitration phase time"; record=sum; unit=s; interpolationmode=none); // cumulative bus time spent in arbitration
         @statistic[canBusDataTime](title="bus data phase time"; record=sum; unit=s; interpolationmode=none); // cumulative bus time spent in frame transmission

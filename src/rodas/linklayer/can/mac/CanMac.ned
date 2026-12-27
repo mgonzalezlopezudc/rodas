@@ -49,6 +49,14 @@ simple CanMac extends MacProtocolBase like ICanMac
         bool reselectOnRetry = default(true); // re-evaluate the transmit queue head on retry so higher-priority frames can preempt
         string loopbackMode @enum("none","internal","external") = default("none"); // loopback mode ("none", "internal" without bus TX, or "external" with bus TX)
         string controllerCapability @enum("canClassic","canFdTolerant","canFd","canXl") = default("canXl"); // supported CAN protocol level ("canClassic", "canFdTolerant", "canFd", or "canXl")
+        bool startSleeping = default(false); // begin physically asleep until local wake or matching CAN activity
+        double wakeupDelay @unit(s) = default(0s); // delay from wake event to controller readiness
+        int wakeupCanId = default(-1); // ideal wake identifier, -1 accepts all traffic
+        int wakeupCanMask = default(0x1fffffff); // identifier mask for ideal wake filter
+        @signal[canControllerSleeping](type=bool);
+        @signal[canControllerReady](type=bool);
+        @statistic[canControllerSleeping](record=vector?; interpolationmode=sample-hold);
+        @statistic[canControllerReady](record=vector?; interpolationmode=sample-hold);
         bool listenOnlyMode = default(false); // monitor the bus without transmitting, driving ACK, or emitting active error flags
         bool restrictedOperation = default(false); // receive and drive ACK while inhibiting error and overload frame signalling
         bool errorSignalling = default(true); // enable error signalling (may be set to false only when controllerCapability is "canXl")
@@ -82,6 +90,7 @@ simple CanMac extends MacProtocolBase like ICanMac
         @statistic[canArbitrationLost](title="CAN arbitration losses"; record=count; interpolationmode=none); // total count of lost arbitration bids
         @statistic[canArbitrationAttempt](title="CAN arbitration attempts"; record=count; interpolationmode=none); // total count of arbitration bid attempts
         @statistic[canArbitrationWon](title="CAN arbitration wins"; record=count; interpolationmode=none); // total count of won arbitration bids
+        @statistic[canTransmissionConfirmed](record=vector?; interpolationmode=none); // optionally record confirmed packet tree IDs
         @statistic[canTxDelay](title="CAN TX delay"; record=mean,max,histogram,vector; unit=s; interpolationmode=none); // Delay recorded by the MAC on success. Inspect queueingTime on the queue for the wait before dequeue.
         @statistic[canRetransmissions](title="CAN retransmissions"; record=count; interpolationmode=none); // total count of CAN frame retransmissions
         @statistic[canPayloadBytesSent](title="CAN effective payload bytes sent"; record=sum; unit=B; interpolationmode=none); // cumulative effective payload bytes transmitted successfully

@@ -20,7 +20,10 @@ class INET_API CanNmDemo : public CanApp
     std::string role;
     simtime_t requestTime;
     uint8_t requestNumber = 1;
-    static simsignal_t stateSignal, wakeIndicationSignal, unlockDelaySignal;
+    uint8_t lastExecuted = 0;
+    bool awaitingConfirmation = false, pendingService = false, peerReady = false;
+    std::string startupPolicy;
+    static simsignal_t stateSignal, wakeIndicationSignal, unlockDelaySignal, serviceCommandSignal, serviceRejectedSignal, serviceConfirmationSignal;
     void initialize(int stage) override;
     void handleStartOperation(LifecycleOperation *operation) override;
     void handleStopOperation(LifecycleOperation *operation) override;
