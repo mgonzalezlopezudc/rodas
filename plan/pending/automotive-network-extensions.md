@@ -34,11 +34,11 @@ covers the starting models.
 | [2. Stream policing](../../examples/automotive/policing/) | The unpoliced burst delayed all ten tunnel records past 2 ms. With policing, waits of 0, 250, 500 and 1,000 µs all passed. | Full 802.1DG station checks, colour metering and independently observed per-frame drop reasons. |
 | [3. Pedestrian CPM](../../examples/automotive/perception/) | Pycrate reproduced 120 logged CPMs, including vehicle reports generated 103 ms after measurement. The blocked control gave no warning. | Multiple objects, ambiguous associations, ID reuse, noisy sensors, segmented delivery under load, clearance and signed reports. |
 | [4. Network management](../../examples/automotive/management/) | [LIN request 42](../../examples/automotive/wakeup/) led to confirmation after 3.492 ms. A [parallel UDP exchange](../../examples/automotive/recovery/) took 18.34 µs. | The [controller](../../examples/automotive/readiness/) and [queued unlock](../../examples/automotive/unlock/) comparisons use ideal wake filtering. Hardware decoding, full CanNm and UdpNm procedures and measured power remain open. |
-| [5. Onboard authentication](../../examples/automotive/authentication/) | Three paths carried all four protection choices. A valid command verified at expiry never applied. | The [freshness comparison](../../examples/automotive/freshness/) covers low-byte wrap and stops at full-counter exhaustion. Cold synchronization, key changes and hardware costs remain open. |
+| [5. Onboard authentication](../../examples/automotive/authentication/) | Three paths carried all four protection choices. A valid command verified at expiry never applied. | The [freshness comparison](../../examples/automotive/freshness/) tests low-byte wrap, cold initial conditions and full-counter exhaustion. Exchanging synchronization messages, changing keys and measuring hardware costs remain open. |
 | [6. Dynamic signs](../../examples/automotive/ivim/) | With [fixed recognition](../../examples/automotive/sign/), early radio advice gave 4 m/s at entry, late advice and the sign alone 7.75 m/s. | Replace the private unsigned message with the matching CEN ISO/TS 19321 definitions and verified IVIM encoding. Add authorization and the intersection scenario. |
 | [7. Ethernet at the edge](../../examples/automotive/edge/) | Three bus configurations delivered all 30 updates. [Backbone preemption](../../examples/automotive/backbone/) shortened urgent delivery from 97.090 to 7.730 µs. | Independent CAN wire-bit accounting, load sweeps and autonomous master selection. The two-domain switch is scripted. |
-| [8. Heavy vehicles](../../examples/automotive/trailer/) | Both listeners discarded a partial broadcast and received two fresh records after [reconnection](../../examples/automotive/reconnect/) at address 0x82. | Full NAME and address management, arbitrary interruption, directed recovery and independent diagnostic captures against the applicable SAE clauses. |
-| [9. Import](../../examples/automotive/import/) | Four CAN frames matched by release and bytes. A two-actor scenario reproduced all 60 SUMO samples. | Extend the restricted Classical CAN mapping to SOME/IP, Ethernet, VLAN, E2E and SecOC. The driving subset uses an existing road network. |
+| [8. Heavy vehicles](../../examples/automotive/trailer/) | Both listeners reported an interrupted transfer. The [capture](../../examples/automotive/reconnect/) contains 20 ordered frames, a gap from 215 to 300 ms and two complete records on the new address 0x82. | Full NAME and address management, arbitrary interruption, directed recovery and independent diagnostic captures against the applicable SAE clauses. |
+| [9. Import](../../examples/automotive/import/) | Four CAN frames matched by release and bytes. A second mapping changed the endpoints, identifier, rate and data. A two-actor scenario reproduced all 60 SUMO samples. | Extend the restricted Classical CAN mapping to SOME/IP, Ethernet, VLAN, E2E and SecOC. The driving subset uses an existing road network. |
 | [10. Sidelink](../../examples/automotive/sidelink/) | The small resource grid delivered ten warnings with no competitor, five with the visible competitor and zero with a hidden peer. | Validate an NR stack, sensing procedure, control channels and propagation before drawing radio-performance conclusions. |
 
 ### Reproduce the comparisons
@@ -74,25 +74,29 @@ The two other integrated showcases and the Ethernet edge extension remain open.
 ### Verification record
 
 The [test register](../../tests/quality/reviews.csv) contains separate
-black-box reviews for 15 new test files covering 57 regression claims.
+black-box reviews for 19 new test files covering 76 regression claims.
 The release smoke run and Python checks passed. The CPM, brake command
 and ACF unit fixtures passed in extended debug and release and in stock
 release. Stock release also ran the wired policing, edge, backbone,
 management, wake-up, UDP, trailer and reconnect comparisons. These runs
 establish the recorded observations for the named configurations.
 
-Four further reviewed checkers add 16 regression claims. The receiver
+In the controller and application comparisons the receiver
 acknowledged on the fourth attempt with a 600 µs startup. The lock
 returned to sleep at 80.803 ms in the full and selective wake cases.
-The freshness runs exercised the low-byte boundary and the maximum full
-count. In the integrated run with a sleeping receiver, policing brought
-the decision from 5.871 ms to 1.045 ms after admission. The four checkers
+With identical captured counters 257 through 265, a receiver initialized
+at 0 accepted none and one initialized at 256 accepted all nine. In the integrated run with a sleeping receiver, policing brought
+the decision from 5.871 ms to 1.045 ms after admission. The readiness, unlock, freshness and vehicle checkers
 rejected changes to the recorded ACK port, the final lock state, a tag
 at the counter boundary and a destination CAN byte, respectively.
 
-Additional checks altered copies of run output. The reference checks
-rejected a changed CAN authentication tag, an altered received DENM and
-a missing meter rejection. The original captures and vectors remained intact.
+The reconnect check rejected out-of-order frames, a frame inside the
+disconnect interval and a payload mismatch at one listener. The second
+ARXML mapping produced four frames with identifier `0x321` at 250 kbit/s.
+Forcing the original identifier `0x100` failed the capture comparison.
+Other checks rejected a changed CAN authentication tag, an altered
+received DENM and a missing meter rejection. These changes affected
+copies of the evidence or temporary inputs.
 
 ## Conventions for every phase
 
