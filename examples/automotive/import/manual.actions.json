@@ -1,0 +1,75 @@
+{
+  "actors": {
+    "ego": {
+      "speed": 10,
+      "frontOffset": 3.55
+    },
+    "lead": {
+      "speed": 8,
+      "frontOffset": 3.55
+    }
+  },
+  "events": [
+    {
+      "name": "Close",
+      "actor": "ego",
+      "trigger": {
+        "type": "distance",
+        "other": "lead",
+        "value": 39
+      },
+      "action": {
+        "type": "speed",
+        "value": 9
+      }
+    },
+    {
+      "name": "Slow",
+      "actor": "ego",
+      "trigger": {
+        "type": "time",
+        "value": 1
+      },
+      "action": {
+        "type": "speed",
+        "value": 6
+      }
+    },
+    {
+      "name": "Lane",
+      "actor": "ego",
+      "trigger": {
+        "type": "time",
+        "value": 2
+      },
+      "action": {
+        "type": "lane",
+        "value": 1
+      }
+    },
+    {
+      "name": "Trajectory",
+      "actor": "lead",
+      "trigger": {
+        "type": "time",
+        "value": 1.5
+      },
+      "action": {
+        "type": "trajectory",
+        "value": [
+          [
+            0,
+            281.2,
+            -11
+          ],
+          [
+            1,
+            286.2,
+            -11
+          ]
+        ]
+      }
+    }
+  ],
+  "stop": 3
+}

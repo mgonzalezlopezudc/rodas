@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**52 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**53 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 138 | 743 |
+| Regression | 139 | 747 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **259** | **1065** |
+| **Total** | **260** | **1069** |
 
 ## Open claims
 
@@ -123,6 +123,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/edge`](#examplesautomotiveedge) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/gateway`](#examplesautomotivegateway) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`examples/automotive/import`](#examplesautomotiveimport) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/lin`](#examplesautomotivelin) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/management`](#examplesautomotivemanagement) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -207,6 +208,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check_results.py](../examples/automotive/gateway/check_results.py) | Baseline | Regression | 0 | 5 | 0 | Admission and delivery accounting |
 | [check_routing.py](../examples/automotive/gateway/check_routing.py) | Baseline | Regression | 0 | 6 | 0 | FIFO, overflow and outage |
+
+### `examples/automotive/import`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/import/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Restricted ARXML reproduces hand-configured CAN releases and receiver capture |
 
 ### `examples/automotive/lin`
 

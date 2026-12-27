@@ -1,0 +1,6 @@
+<routes>
+  <vType id="car" length="4.5" width="1.8" maxSpeed="30" accel="3" decel="6" sigma="0" speedFactor="1"/>
+  <route id="road" edges="eb_mid eb_hazard eb_east"/>
+  <vehicle id="ego" type="car" route="road" depart="0" departLane="0" departPos="17.49" departSpeed="10"/>
+  <vehicle id="lead" type="car" route="road" depart="0" departLane="0" departPos="57.49" departSpeed="8"/>
+</routes>
