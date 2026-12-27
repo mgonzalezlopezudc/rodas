@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**46 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**50 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 132 | 725 |
+| Regression | 136 | 735 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **253** | **1047** |
+| **Total** | **257** | **1057** |
 
 ## Open claims
 
@@ -122,10 +122,14 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/gateway`](#examplesautomotivegateway) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/lin`](#examplesautomotivelin) | 1 | 0 | 0 | 1 | 0 | 0 |
+| [`examples/automotive/management`](#examplesautomotivemanagement) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/platform`](#examplesautomotiveplatform) | 5 | 0 | 4 | 1 | 0 | 0 |
 | [`examples/automotive/policing`](#examplesautomotivepolicing) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/reconnect`](#examplesautomotivereconnect) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/recovery`](#examplesautomotiverecovery) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/signals`](#examplesautomotivesignals) | 2 | 0 | 0 | 2 | 0 | 0 |
+| [`examples/automotive/wakeup`](#examplesautomotivewakeup) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`python/rodas/automotive`](#pythonrodasautomotive) | 6 | 0 | 4 | 2 | 0 | 0 |
 | [`showcases/flexray/tests`](#showcasesflexraytests) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -196,6 +200,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/lin/check.py) | Baseline | Mixed | 2 | 5 | 0 | Protected IDs, collision recovery and pending sporadic order |
 
+### `examples/automotive/management`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/management/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Logical management transitions and restart in the configured three-controller runs |
+
 ### `examples/automotive/merge`
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
@@ -218,12 +228,30 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/policing/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Check additional camera admission by ingress frame size, periodic gate and two-colour meter |
 
+### `examples/automotive/reconnect`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/reconnect/check.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | NAME conflict and reconnect update broadcast transport sender addresses |
+
+### `examples/automotive/recovery`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/recovery/check.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Door records both UDP and CAN service delays and separate gateway and peer state intervals |
+
 ### `examples/automotive/signals`
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/signals/check.py) | Baseline | Mixed | 1 | 1 | 0 | Classical CAN ID, length, flags and reserved byte in full records |
 | [check_dynamic.py](../examples/automotive/signals/check_dynamic.py) | Baseline | Mixed | 1 | 7 | 0 | LIN signal bit order and recessive unused bits |
+
+### `examples/automotive/wakeup`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/wakeup/check.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | After LIN wake only Door records request 42, an unlock delay and the two numbered CAN frames |
 
 ### `python/rodas/automotive`
 

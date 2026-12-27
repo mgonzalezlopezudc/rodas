@@ -1,0 +1,5 @@
+<lin>
+  <frame id="0x12" length="2"/>
+  <schedule name="park"><sleep duration="10ms"/></schedule>
+  <schedule name="normal"><slot id="0x12" duration="10ms"/></schedule>
+</lin>

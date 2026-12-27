@@ -14,10 +14,24 @@ simple J1939TransportApp like IApp
         @lifecycleSupport;
         string interfaceTableModule = default("^.interfaceTable");
         bool sender = default(false);
+        string dynamicName = default("0"); // opt-in bounded claim/reconnect experiment
+        int alternateAddress = default(0x81);
+        int reconnectAddress = default(0x82);
+        double disconnectAt @unit(s) = default(-1s);
+        double reconnectAt @unit(s) = default(-1s);
+        double reconnectWait @unit(s) = default(100ms); // experimental settling interval
+        @signal[dynamicAddress](type=long);
+        @statistic[dynamicAddress](record=vector);
         int sourceAddress = default(0x80);
         int destinationAddress = default(0xff); // 255 selects broadcast
         int pgn = default(0xef00);
         int payloadLength @unit(B) = default(20B); // sender generates 00, 01, ..., ff, 00, ...
+        string dm1Codes = default(""); // comma-separated SPN:FMI:occurrence values, version-4 encoding
+        string dm1AlternateCodes = default(""); // optional equally sized alternate DM1
+        bool decodeDm1 = default(false); // decode received version-4 DM1 records in the event log
+        string payloadHex = default(""); // optional application bytes as hexadecimal; empty preserves the generated sequence
+        string alternatePayloadHex = default(""); // alternate equal-sized payload for repeated transfers
+        double repeatInterval @unit(s) = default(0s); // opt in to subsequent transfers after successful completion
         int blockSize = default(255); // maximum number of packets per grant
         double startTime @unit(s) = default(1ms);
         double broadcastGap @unit(s) = default(50ms); // after MAC confirmation

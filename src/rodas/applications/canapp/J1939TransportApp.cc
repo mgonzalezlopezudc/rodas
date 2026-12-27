@@ -15,6 +15,7 @@
 #include "inet/networklayer/contract/IInterfaceTable.h"
 #include "rodas/linklayer/can/common/CanProtocol.h"
 #include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/applications/canapp/Dm1Codec.h"
 
 namespace inet::can {
 
@@ -30,10 +31,28 @@ class J1939TransportApp : public ApplicationBase, public cListener
     int source, destination, pgn, blockSize, interfaceId;
     bool sender;
     int length = 0, packets = 0, next = 1, lastGranted = 0, grantLimit = 0;
-    Bytes record;
-    cMessage *release = nullptr, *timeout = nullptr;
+    Bytes record, applicationBytes, alternativeBytes;
+    bool alternate = false;
+    simtime_t repeatInterval;
+    cMessage *release = nullptr, *timeout = nullptr, *claimEvent = nullptr, *disconnectEvent = nullptr, *reconnectEvent = nullptr;
+    uint64_t dynamicName = 0;
+    bool dynamicOnline = true;
     intval_t pending = -1;
     simsignal_t confirmed;
+
+    void reportDm1(const Bytes& bytes)
+    {
+        if (bytes.size() < 6 || (bytes.size() - 2) % 4)
+            throw cRuntimeError("Invalid DM1 application record length");
+        std::ostringstream result;
+        result << "DM1 lamps=" << unsigned(bytes[0]) << "," << unsigned(bytes[1]);
+        for (size_t i = 2; i < bytes.size(); i += 4) {
+            if (bytes[i + 3] & 0x80) throw cRuntimeError("Legacy DM1 SPN conversion is not supported");
+            unsigned spn = bytes[i] | (unsigned(bytes[i + 1]) << 8) | (unsigned(bytes[i + 2] >> 5) << 16);
+            result << " dtc=" << spn << ":" << unsigned(bytes[i + 2] & 31) << ":" << unsigned(bytes[i + 3] & 127);
+        }
+        EV_INFO << result.str() << endl;
+    }
 
     bool broadcast() const { return destination == 255; }
 
@@ -52,16 +71,46 @@ class J1939TransportApp : public ApplicationBase, public cListener
             pgn = par("pgn");
             blockSize = par("blockSize");
             length = par("payloadLength");
+            repeatInterval = par("repeatInterval");
+            std::string hex = par("payloadHex").stdstringValue();
+            if (hex.size() % 2 != 0 || hex.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
+                throw cRuntimeError("payloadHex must contain pairs of hexadecimal digits");
+            for (size_t i = 0; i < hex.size(); i += 2)
+                applicationBytes.push_back(static_cast<uint8_t>(std::stoul(hex.substr(i, 2), nullptr, 16)));
+            std::string second = par("alternatePayloadHex").stdstringValue();
+            if (second.size() % 2 != 0 || second.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
+                throw cRuntimeError("alternatePayloadHex must contain pairs of hexadecimal digits");
+            for (size_t i = 0; i < second.size(); i += 2)
+                alternativeBytes.push_back(static_cast<uint8_t>(std::stoul(second.substr(i, 2), nullptr, 16)));
+            std::string dm1 = par("dm1Codes").stdstringValue();
+            std::string dm1Alternate = par("dm1AlternateCodes").stdstringValue();
+            if (!dm1.empty()) {
+                if (pgn != 0xfeca || !applicationBytes.empty() || !alternativeBytes.empty())
+                    throw cRuntimeError("DM1 encoder requires PGN 0xfeca and no raw payload");
+                applicationBytes = encodeDm1(dm1);
+                if (!dm1Alternate.empty()) alternativeBytes = encodeDm1(dm1Alternate);
+            }
+            else if (!dm1Alternate.empty())
+                throw cRuntimeError("Alternate DM1 requires initial codes");
+            if (!alternativeBytes.empty() && (applicationBytes.empty() || alternativeBytes.size() != applicationBytes.size()))
+                throw cRuntimeError("alternate payload requires equal-sized initial application bytes");
+            if (sender && !applicationBytes.empty())
+                length = applicationBytes.size();
             if (source < 0 || source >= 254 || destination < 0 || destination > 255 ||
                 destination == 254 || destination == source || pgn < 0 || pgn > 0x3ffff ||
-                (pgn & 0xff) || (pgn & 0xff00) >= 0xf000 || pgn == 0xec00 || pgn == 0xeb00 ||
+                ((pgn & 0xff00) < 0xf000 && (pgn & 0xff)) ||
+                ((pgn & 0xff00) >= 0xf000 && destination != 255) || pgn == 0xec00 || pgn == 0xeb00 ||
                 blockSize < 1 || blockSize > 255 || (sender && (length < 9 || length > 1785)) ||
                 par("startTime").doubleValue() < 0 || par("broadcastGap").doubleValue() < 0 ||
-                par("inactivityTimeout").doubleValue() <= 0)
+                par("inactivityTimeout").doubleValue() <= 0 || repeatInterval < SIMTIME_ZERO)
                 throw cRuntimeError("Invalid J1939 transport parameters");
             release = new cMessage("release");
             timeout = new cMessage("inactivity");
             timeout->setSchedulingPriority(1);
+            dynamicName = std::stoull(par("dynamicName").stdstringValue(), nullptr, 0);
+            if (dynamicName && (!broadcast() || par("reconnectAddress").intValue() < 0 || par("reconnectAddress").intValue() >= 254))
+                throw cRuntimeError("Dynamic experiment requires broadcast and a valid reconnect address");
+            claimEvent = new cMessage("claim"); disconnectEvent = new cMessage("disconnect"); reconnectEvent = new cMessage("reconnect");
             confirmed = registerSignal("canTransmissionConfirmed");
             getParentModule()->subscribe(confirmed, this);
         }
@@ -77,8 +126,15 @@ class J1939TransportApp : public ApplicationBase, public cListener
         state = IDLE;
         next = 1;
         record.clear();
-        if (sender)
+        if (sender) {
             scheduleAt(std::max(simTime(), simtime_t(par("startTime"))), release);
+            if (dynamicName) {
+                scheduleAt(simTime(), claimEvent);
+                simtime_t offline = par("disconnectAt"), reconnect = par("reconnectAt");
+                if (offline >= simTime()) scheduleAt(offline, disconnectEvent);
+                if (reconnect >= simTime()) scheduleAt(reconnect, reconnectEvent);
+            }
+        }
     }
 
     void stop()
@@ -89,8 +145,23 @@ class J1939TransportApp : public ApplicationBase, public cListener
         state = FINISHED;
     }
 
-    void handleStopOperation(LifecycleOperation *) override { stop(); }
-    void handleCrashOperation(LifecycleOperation *) override { stop(); }
+    void handleStopOperation(LifecycleOperation *) override { stop(); cancelEvent(claimEvent); cancelEvent(disconnectEvent); cancelEvent(reconnectEvent); }
+    void handleCrashOperation(LifecycleOperation *) override { stop(); cancelEvent(claimEvent); cancelEvent(disconnectEvent); cancelEvent(reconnectEvent); }
+
+    void resetForNext()
+    {
+        cancelEvent(release);
+        cancelEvent(timeout);
+        pending = -1;
+        state = IDLE;
+        next = 1;
+        lastGranted = 0;
+        record.clear();
+        if (sender) {
+            alternate = !alternate;
+            scheduleAt(simTime() + repeatInterval, release);
+        }
+    }
 
     void fail(const char *reason)
     {
@@ -103,6 +174,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
     {
         stop();
         emit(registerSignal("transferComplete"), long(length));
+        if (repeatInterval > SIMTIME_ZERO) resetForNext();
     }
 
     void transmit(uint32_t type, const Bytes& data)
@@ -151,7 +223,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
             data[0] = next;
             int offset = (next - 1) * 7;
             for (int i = 0; i < 7 && offset + i < length; ++i)
-                data[1 + i] = uint8_t(offset + i);
+                data[1 + i] = applicationBytes.empty() ? uint8_t(offset + i) : (alternate && !alternativeBytes.empty() ? alternativeBytes[offset + i] : applicationBytes[offset + i]);
             ++next;
             transmit(DT, data);
         }
@@ -165,6 +237,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
         pending = -1;
         if (state == FINISHED) {
             cancelEvent(timeout);
+            if (repeatInterval > SIMTIME_ZERO) resetForNext();
             return;
         }
         rescheduleAfter(par("inactivityTimeout"), timeout);
@@ -232,9 +305,12 @@ class J1939TransportApp : public ApplicationBase, public cListener
             for (auto byte : record)
                 bytes << std::hex << std::setfill('0') << std::setw(2) << int(byte);
             EV_INFO << "J1939 reassembled " << bytes.str() << endl;
+            if (pgn == 0xfeca && par("decodeDm1").boolValue()) reportDm1(record);
             emit(registerSignal("reassembled"), long(record.size()));
             if (!broadcast())
                 control(EOM);
+            else if (repeatInterval > SIMTIME_ZERO)
+                resetForNext();
         }
         else if (!broadcast() && next > lastGranted)
             control(CTS);
@@ -242,15 +318,62 @@ class J1939TransportApp : public ApplicationBase, public cListener
             rescheduleAfter(par("inactivityTimeout"), timeout);
     }
 
+    void claim()
+    {
+        Bytes bytes(8);
+        for (int i = 0; i < 8; ++i) bytes[i] = (dynamicName >> (8 * i)) & 0xff;
+        auto packet = new Packet("addressClaim", makeShared<BytesChunk>(bytes));
+        auto req = packet->addTag<CanReq>();
+        req->setFrameFormat(CAN_CEFF); req->setCanId(0x18eeff00 | source); req->setDlc(8);
+        auto dispatch = packet->addTag<DispatchProtocolReq>(); dispatch->setProtocol(&can::protocol); dispatch->setServicePrimitive(SP_REQUEST);
+        packet->addTag<PacketProtocolTag>()->setProtocol(&can::protocol);
+        packet->addTag<InterfaceReq>()->setInterfaceId(interfaceId);
+        emit(registerSignal("dynamicAddress"), long(source));
+        send(packet, "socketOut");
+    }
+
     void handleMessageWhenUp(cMessage *msg) override
     {
+        if (msg == claimEvent) { claim(); return; }
+        if (msg == disconnectEvent) {
+            if (pending != -1) throw cRuntimeError("Cannot interrupt while a TP frame is queued or in flight");
+            dynamicOnline = false;
+            if (state != IDLE && state != FINISHED) fail("logical disconnect"); else stop();
+            return;
+        }
+        if (msg == reconnectEvent) {
+            dynamicOnline = true; source = par("reconnectAddress");
+            claim(); state = IDLE; next = 1; record.clear();
+            scheduleAt(simTime() + simtime_t(par("reconnectWait")), release);
+            return;
+        }
         if (msg == release)
             return sendNext();
         if (msg == timeout)
             return fail("inactivity");
         auto packet = check_and_cast<Packet *>(msg);
         auto ind = packet->findTag<CanInd>();
-        if (state != FINISHED && ind && ind->getFrameFormat() == CAN_CEFF && !ind->getRtr() &&
+        if (dynamicName && ind && ind->getFrameFormat() == CAN_CEFF && packet->getDataLength() == B(8) &&
+            (ind->getCanId() & 0x03ffff00) == 0x00eeff00) {
+            auto bytes = packet->peekDataAsBytes()->getBytes();
+            uint64_t other = 0;
+            for (int i = 0; i < 8; ++i) other |= uint64_t(bytes[i]) << (8 * i);
+            int claimed = ind->getCanId() & 0xff;
+            if (sender && dynamicOnline && other != dynamicName && claimed == source) {
+                if (other < dynamicName) {
+                    if (pending != -1) throw cRuntimeError("Cannot reassign while a TP frame is queued or in flight");
+                    if (state != IDLE && state != FINISHED) fail("source address conflict");
+                    source = par("alternateAddress"); claim();
+                }
+                else claim();
+            }
+            else if (!sender && other == dynamicName) {
+                if (state == RECEIVE_DATA) fail("source address claim invalidated record");
+                cancelEvent(timeout); source = claimed; state = IDLE; next = 1; record.clear();
+                emit(registerSignal("dynamicAddress"), long(source));
+            }
+        }
+        if (dynamicOnline && state != FINISHED && ind && ind->getFrameFormat() == CAN_CEFF && !ind->getRtr() &&
             packet->getDataLength() == B(8)) {
             if (ind->getCanId() == identifier(CM, sender))
                 receiveControl(packet->peekDataAsBytes()->getBytes());
@@ -264,7 +387,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
     ~J1939TransportApp() override
     {
         cancelAndDelete(release);
-        cancelAndDelete(timeout);
+        cancelAndDelete(timeout); cancelAndDelete(claimEvent); cancelAndDelete(disconnectEvent); cancelAndDelete(reconnectEvent);
     }
 };
 
