@@ -1,0 +1,58 @@
+# Temporary speed advice over ITS-G5
+
+Two cars start at opposite ends of a straight road. A roadside station sends a
+private speed advice at 0.5 s, updates it at 1.5 s, cancels it at 3 s, and
+replays the last update at 3.5 s. The eastbound car requests 6 m/s, then
+4 m/s, and withdraws its request on cancellation. The westbound car receives
+the same packets but continues at 10 m/s. In `LostCancellation` the station
+omits the cancellation. The eastbound request expires at 5 s instead. SUMO
+applies speed changes at subsequent traffic steps, respecting its vehicle
+acceleration and deceleration limits.
+
+This is an **unsigned private application experiment, not an IVIM**. It uses
+BTP-B port 60003, not the IVIM port. The fixed-width payload carries a version,
+provider and message identifiers, information timestamp, absolute expiry,
+status, an east-coordinate interval and a speed. The direction is eastbound.
+It is not a general geographic-zone encoding. The source sends one cancellation
+rather than modelling packet loss of multiple copies. In `ShortCancellation`
+the cancellation says it expires at 4 s. A replay at 4.5 s must still be
+rejected because the previously accepted update remains valid until 5 s. A receiver keeps the
+cancelled state until the prior validity window ends, so an equal-timestamp
+replay cannot reactivate it. The model accepts only its configured provider
+and message ID, but those values are unauthenticated and can be forged. It
+does not model ETSI authorization or signatures. The independent speed request
+uses `SumoMobility`'s per-owner arbitration, so its release does not itself
+release a different owner's request. `ConcurrentBrake` engages the existing
+`EmergencyBrakeApp` from 2 to 4 s. The car stays stopped after cancellation
+and resumes only after braking ends.
+
+For the effect on entry speed, compare [advance advice with a physical sign](../sign/).
+That experiment holds the recognition point fixed in all three cases.
+
+The road is 200 m long, traffic advances in 100 ms steps, both vehicles start
+at 10 m/s and the advice covers x = 0–150 m. The signal uses 5 mW transmit
+power, free-space loss and -85 dBm receiver sensitivity. The initial 1.26 mW
+setting put the first message below receiver sensitivity at the initial
+geometry. It was not an application rejection. These are scenario choices,
+not calibrated radio or roadwork data.
+
+With the repository environment and SUMO installed, run the experiment and
+its controls from the repository root.
+
+```sh
+export INET_ROOT="$HOME/workspace/inet-rodas-ten"
+source setenv
+python3 examples/automotive/perception/check.py
+```
+
+The checker uses fresh temporary result directories and also runs the Salzburg
+CPM controls described in the [perception note](../perception/README.md).
+The observed seed-0 release run accepted the first advice at 0.500192 s, the
+update at 1.500192 s and cancellation at 3.000192 s. The lost-cancellation
+case withdrew at 5 s. These results are one deterministic configuration, not
+a delivery-probability estimate.
+
+An actual IVIM implementation still needs the applicable ISO/TS 19321 ASN.1
+payload, the ETSI profile, independent encoding verification, validity and
+geographic semantics, recognition-point controls, and security processing.
+See [ETSI TS 103 301 V2.3.1 §7](https://www.etsi.org/deliver/etsi_ts/103300_103399/103301/02.03.01_60/ts_103301v020301p.pdf).

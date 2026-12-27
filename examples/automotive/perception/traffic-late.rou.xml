@@ -1,0 +1,10 @@
+<routes>
+ <vType id="car" length="4.5" maxSpeed="8" speedFactor="1" sigma="0"/>
+ <vType id="delivery" length="6" maxSpeed="6" speedFactor="1" sigma="0"/>
+ <route id="eastbound" edges="westIn eastOut"/>
+ <route id="northbound" edges="southIn northOut"/>
+ <vehicle id="van" type="delivery" route="eastbound" depart="0" departLane="1" departPos="30" departSpeed="6"/>
+ <vehicle id="car" type="car" route="eastbound" depart="0" departLane="1" departPos="10" departSpeed="8"/>
+ <vehicle id="observer" type="car" route="northbound" depart="0" departLane="1" departPos="20" departSpeed="6"/>
+ <person id="walker" depart="8" departPos="50" speedFactor="1"><walk from="westIn" to="westOut" arrivalPos="10" speed="1.4"/></person>
+</routes>

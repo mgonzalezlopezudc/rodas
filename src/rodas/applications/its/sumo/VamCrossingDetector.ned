@@ -9,7 +9,7 @@ import inet.common.SimpleModule;
 // One car, one equipped rider and a mapped crossing. At each VAM reception,
 // compare the car's remaining lane travel time with a straight-line prediction
 // from the rider's last reported position, heading and speed. Scene coordinates
-// must be east/north in metres, with the origin at the crossing.
+// must be east/north in metres. The conflict point defaults to the scene origin.
 simple VamCrossingDetector extends SimpleModule
 {
     parameters:
@@ -23,6 +23,8 @@ simple VamCrossingDetector extends SimpleModule
         int riderId;
         string turningLane;
         double turningCrossing @unit(m);
+        double conflictX @unit(m) = default(0m); // East coordinate of the crossing in the scene.
+        double conflictY @unit(m) = default(0m); // North coordinate of the crossing in the scene.
         double horizon @unit(s);
         double maxSeparation @unit(s);
         double maxReportAge @unit(s) = default(250ms);

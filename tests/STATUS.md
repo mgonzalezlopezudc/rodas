@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**53 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**56 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 139 | 747 |
+| Regression | 142 | 762 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **260** | **1069** |
+| **Total** | **263** | **1084** |
 
 ## Open claims
 
@@ -127,10 +127,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/lin`](#examplesautomotivelin) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/management`](#examplesautomotivemanagement) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
+| [`examples/automotive/perception`](#examplesautomotiveperception) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/platform`](#examplesautomotiveplatform) | 5 | 0 | 4 | 1 | 0 | 0 |
 | [`examples/automotive/policing`](#examplesautomotivepolicing) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/reconnect`](#examplesautomotivereconnect) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/recovery`](#examplesautomotiverecovery) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/sign`](#examplesautomotivesign) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/signals`](#examplesautomotivesignals) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`examples/automotive/wakeup`](#examplesautomotivewakeup) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`python/rodas/automotive`](#pythonrodasautomotive) | 6 | 0 | 4 | 2 | 0 | 0 |
@@ -233,6 +235,13 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/merge/check.py) | Baseline | Mixed | 1 | 4 | 0 | CAM generationDeltaTime field semantics |
 
+### `examples/automotive/perception`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/perception/check.py) | gpt-6.2-sol | Regression | 0 | 9 | 0 | Private roadwork update cancellation replay and expiry |
+| [check_cpm.py](../examples/automotive/perception/check_cpm.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Logged pedestrian CPMs decode and re-encode with the adapted Pycrate schemas and follow the selected 500 ms refresh |
+
 ### `examples/automotive/platform`
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
@@ -260,6 +269,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/recovery/check.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Door records both UDP and CAN service delays and separate gateway and peer state intervals |
+
+### `examples/automotive/sign`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/sign/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Fixed sign recognition and entry speed comparison |
 
 ### `examples/automotive/signals`
 

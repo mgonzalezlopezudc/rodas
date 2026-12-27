@@ -7,12 +7,14 @@
 
 namespace inet::its::cpm {
 
-// Stationary planar subset of TS 103 324 V2.1.1 and CDD V2.1.1.
-enum class Kind { UNKNOWN, CYCLIST, CAR };
+// Planar subset of TS 103 324 V2.1.1 and CDD V2.1.1.
+enum class Kind { UNKNOWN, CYCLIST, CAR, PEDESTRIAN };
+inline bool isTypeA(Kind kind) { return kind == Kind::CYCLIST || kind == Kind::PEDESTRIAN; }
+
 struct Object {
     uint16_t id = 0;
     int deltaMs = 0;
-    int eastCm = 0, northCm = 0; // Bounding box centre relative to the RSU.
+    int eastCm = 0, northCm = 0; // Bounding box centre relative to the report reference.
     int speedCms = -1, directionDecideg = -1; // Counterclockwise from east.
     int yawDecideg = -1, lengthDm = -1, quality = -1;
     Kind kind = Kind::UNKNOWN;
@@ -25,6 +27,7 @@ struct Report {
     int totalObjects = 0;
     int segment = 1, segments = 1;
     std::vector<Object> objects;
+    std::optional<int> orientationDecideg; // Vehicle body clockwise from north. Absent for an RSU.
 };
 struct CpmReport : cObject { Report message; };
 

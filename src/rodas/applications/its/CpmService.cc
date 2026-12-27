@@ -145,7 +145,7 @@ class CpmService : public SimpleModule, public BtpSocket::ICallback, public cLis
             m.sensorRadiusDm = radiusDm;
         bool group = std::any_of(tracks.begin(), tracks.end(), [now](const auto& entry) {
             const auto& t = entry.second;
-            return t.current.kind == Kind::CYCLIST && now - (t.last ? t.sentMs : t.firstMs) >= 500;
+            return isTypeA(t.current.kind) && now - (t.last ? t.sentMs : t.firstMs) >= 500;
         });
         std::vector<Track *> selected;
         for (auto& [name, t] : tracks) {

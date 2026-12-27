@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-27T23:25:53.774781+01:00 by Eclipse SUMO netconvert 1.25.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="examples/automotive/ivim/road.nod.xml"/>
+        <edge-files value="examples/automotive/ivim/road.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="examples/automotive/ivim/road.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="0.00,0.00,200.00,0.00" projParameter="!"/>
+
+    <edge id="eastbound" from="w" to="e" priority="-1">
+        <lane id="eastbound_0" index="0" speed="15.00" length="200.00" shape="0.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="westbound" from="e" to="w" priority="-1">
+        <lane id="westbound_0" index="0" speed="15.00" length="200.00" shape="200.00,1.60 0.00,1.60"/>
+    </edge>
+
+    <junction id="e" type="dead_end" x="200.00" y="0.00" incLanes="eastbound_0" intLanes="" shape="200.00,0.00 200.00,-3.20 200.00,0.00"/>
+    <junction id="w" type="dead_end" x="0.00" y="0.00" incLanes="westbound_0" intLanes="" shape="0.00,0.00 0.00,3.20 0.00,0.00"/>
+
+</net>

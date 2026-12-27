@@ -1,0 +1,144 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include "inet/common/MemoryInputStream.h"
+#include "inet/common/MemoryOutputStream.h"
+#include "inet/common/ModuleAccess.h"
+#include "inet/common/SimpleModule.h"
+#include "inet/common/packet/Packet.h"
+#include "rodas/mobility/sumo/SumoMobility.h"
+#include "rodas/mobility/sumo/SumoScenarioManager.h"
+#include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
+#include "rodas/transportlayer/contract/btp/BtpPortTag_m.h"
+#include "rodas/transportlayer/contract/btp/BtpSocket.h"
+
+namespace inet {
+
+// Private test profile: fixed-width big-endian fields. No IVIM interoperability,
+// signer authentication, or protection against a forged provider ID is implied.
+class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public cListener
+{
+    BtpSocket socket;
+    cMessage *timer = nullptr, *expiry = nullptr;
+    opp_component_ptr<SumoMobility> mobility;
+    opp_component_ptr<cModule> steps;
+    int port = 0, phase = 0;
+    uint32_t timestamp = 0, deadline = 0;
+    bool known = false, cancelled = false, active = false;
+    double start = 0, end = 0, limit = 0;
+
+    int numInitStages() const override { return NUM_INIT_STAGES; }
+    void initialize(int stage) override
+    {
+        SimpleModule::initialize(stage);
+        if (stage != INITSTAGE_LAST) return;
+        port = par("port");
+        const auto provider = par("providerId").intValue(), id = par("messageId").intValue();
+        start = par("zoneStart"); end = par("zoneEnd"); limit = par("speedLimit");
+        const double initialLimit = par("initialSpeedLimit");
+        if (port < 1 || port > 65535 || provider < 0 || provider > UINT32_MAX || id < 0 || id > UINT32_MAX ||
+            !std::isfinite(start) || !std::isfinite(end) || !std::isfinite(limit) || start < 0 || end <= start ||
+            end > 655.35 || limit <= 0 || limit > 655.35 || !std::isfinite(initialLimit) || initialLimit <= 0 || initialLimit > 655.35)
+            throw cRuntimeError("Invalid roadwork advice configuration");
+        socket.setOutputGate(gate("lowerLayerOut")); socket.setCallback(this); socket.bind(port);
+        if (par("publisher")) {
+            simtime_t a = par("firstAt"), b = par("updateAt"), c = par("cancelAt"), d = par("replayAt"), e = par("validUntil");
+            simtime_t cancellationEnd = par("cancellationValidUntil");
+            if (a < simTime() || a >= b || b >= c || c >= d || d >= e || e.inUnit(SIMTIME_MS) > UINT32_MAX)
+                throw cRuntimeError("Invalid roadwork advice timeline");
+            if (cancellationEnd != SimTime(-1) && (cancellationEnd <= c || cancellationEnd > e))
+                throw cRuntimeError("Invalid cancellation validity");
+            timer = new cMessage("publishRoadwork"); scheduleAt(a, timer);
+        }
+        else {
+            mobility = getModuleFromPar<SumoMobility>(par("mobilityModule"), this);
+            auto manager = getModuleFromPar<SumoScenarioManager>(par("managerModule"), this);
+            steps = manager->getParentModule();
+            steps->subscribe(SumoScenarioManager::stepCompletedSignal, this);
+            expiry = new cMessage("expireRoadwork");
+        }
+    }
+    void apply()
+    {
+        bool should = known && !cancelled && simTime() < SimTime(deadline, SIMTIME_MS) && mobility->hasLiveSample() &&
+            mobility->getCurrentPosition().x >= start && mobility->getCurrentPosition().x <= end &&
+            mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).x > 0;
+        if (should != active) {
+            active = should;
+            if (active) mobility->requestSpeedLimit(this, limit);
+            else mobility->releaseSpeedLimit(this);
+            emit(registerSignal("activeLimit"), active ? limit : -1.0);
+        }
+    }
+    void receiveSignal(cComponent *, simsignal_t, const SimTime&, cObject *) override
+    {
+        Enter_Method_Silent();
+        if (mobility->hasLiveSample()) emit(registerSignal("vehicleSpeed"), mobility->getCurrentVelocity().length());
+        apply();
+    }
+    void sendAdvice(bool withdraw, uint32_t stamp, double speed)
+    {
+        MemoryOutputStream out;
+        out.writeUint8(1); out.writeUint32Be(par("providerId").intValue()); out.writeUint32Be(par("messageId").intValue());
+        simtime_t until = withdraw && par("cancellationValidUntil").doubleValue() >= 0 ?
+            SimTime(par("cancellationValidUntil")) : SimTime(par("validUntil"));
+        out.writeUint32Be(stamp); out.writeUint32Be(until.inUnit(SIMTIME_MS));
+        out.writeUint8(withdraw ? 1 : 0); out.writeUint16Be(std::lround(100 * start));
+        out.writeUint16Be(std::lround(100 * end)); out.writeUint16Be(std::lround(100 * speed));
+        auto packet = new Packet("PrivateRoadworkAdvice", makeShared<BytesChunk>(out.getData()));
+        packet->addTag<GeoNetworkingReq>()->setLifetime(SimTime(1));
+        socket.prepareDatagram(packet, port); emit(registerSignal("submitted"), withdraw ? 1L : 0L); socket.send(packet);
+    }
+    void handleMessage(cMessage *msg) override
+    {
+        if (msg == timer) {
+            uint32_t update = SimTime(par("updateAt")).inUnit(SIMTIME_MS);
+            if (phase == 0) sendAdvice(false, SimTime(par("firstAt")).inUnit(SIMTIME_MS), par("initialSpeedLimit"));
+            else if (phase == 1) sendAdvice(false, update, limit);
+            else if (phase == 2 && par("sendCancellation")) sendAdvice(true, update, limit);
+            else if (phase == 3) sendAdvice(false, update, limit);
+            ++phase;
+            if (phase == 1) scheduleAt(par("updateAt"), timer);
+            else if (phase == 2) scheduleAt(par("cancelAt"), timer);
+            else if (phase == 3) scheduleAt(par("replayAt"), timer);
+        }
+        else if (msg == expiry) { apply(); known = false; }
+        else socket.processMessage(msg);
+    }
+    void socketDataArrived(BtpSocket *, Packet *packet, const BtpInd& btp) override
+    {
+        std::unique_ptr<Packet> owned(packet);
+        const auto geo = packet->findTag<GeoNetworkingInd>();
+        if (par("publisher") || btp.getInteractive() || btp.getDestinationPort() != port || !geo || geo->getGeoBroadcast() || packet->getDataLength() != B(24)) return;
+        MemoryInputStream in(packet->peekDataAsBytes()->getBytes());
+        if (in.readUint8() != 1 || in.readUint32Be() != par("providerId").intValue() || in.readUint32Be() != par("messageId").intValue()) return;
+        const auto stamp = in.readUint32Be(), until = in.readUint32Be();
+        const auto status = in.readUint8();
+        const auto lo = in.readUint16Be(), hi = in.readUint16Be(), speed = in.readUint16Be();
+        if (status > 1 || stamp > simTime().inUnit(SIMTIME_MS) || until <= simTime().inUnit(SIMTIME_MS) || stamp >= until || lo >= hi || speed == 0 ||
+            (known && (stamp < timestamp || (stamp == timestamp && (cancelled || !status))))) return;
+        // An equal-time cancellation must remain authoritative for at least
+        // the validity already accepted with that update.
+        const uint32_t retainedDeadline = known && status && stamp == timestamp ? std::max(deadline, until) : until;
+        const double oldLimit = limit;
+        const bool wasActive = active;
+        known = true; cancelled = status; timestamp = stamp; deadline = retainedDeadline;
+        start = lo / 100.; end = hi / 100.; limit = speed / 100.;
+        rescheduleAt(SimTime(deadline, SIMTIME_MS), expiry);
+        emit(registerSignal("accepted"), cancelled ? 1L : 0L);
+        apply();
+        if (wasActive && active && limit != oldLimit) {
+            mobility->requestSpeedLimit(this, limit);
+            emit(registerSignal("activeLimit"), limit);
+        }
+    }
+  public:
+    ~RoadworkAdvice() override {
+        if (steps) steps->unsubscribe(SumoScenarioManager::stepCompletedSignal, this);
+        if (active && mobility) mobility->releaseSpeedLimit(this);
+        cancelAndDelete(timer); cancelAndDelete(expiry);
+    }
+};
+Define_Module(RoadworkAdvice);
+} // namespace inet

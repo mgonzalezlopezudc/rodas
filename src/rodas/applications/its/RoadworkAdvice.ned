@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package rodas.applications.its;
+import inet.common.SimpleModule;
+
+// A deliberately private, unsigned application experiment, not an ETSI IVIM.
+// Publisher sends an initial advice, update, cancellation and old replay.
+// Receiver retains cancellation precedence until the original validity ends.
+simple RoadworkAdvice extends SimpleModule
+{
+    parameters:
+        bool publisher = default(false);
+        int port = default(60003);
+        int providerId = default(100);
+        int messageId = default(1);
+        double firstAt @unit(s) = default(500ms);
+        double updateAt @unit(s) = default(1500ms);
+        double cancelAt @unit(s) = default(3s);
+        double replayAt @unit(s) = default(3500ms);
+        double validUntil @unit(s) = default(5s);
+        double cancellationValidUntil @unit(s) = default(-1s); // -1 uses validUntil.
+        bool sendCancellation = default(true);
+        double zoneStart @unit(m) = default(0m);
+        double zoneEnd @unit(m) = default(150m);
+        double initialSpeedLimit @unit(mps) = default(6mps);
+        double speedLimit @unit(mps) = default(4mps);
+        string mobilityModule = default("^.mobility");
+        string managerModule = default("^.^.sumoManager");
+        @class(RoadworkAdvice);
+        @signal[submitted](type=long);
+        @signal[accepted](type=long);
+        @signal[activeLimit](type=double);
+        @signal[vehicleSpeed](type=double);
+        @statistic[submitted](record=count,vector);
+        @statistic[accepted](record=count,vector);
+        @statistic[activeLimit](record=vector; unit=mps);
+        @statistic[vehicleSpeed](record=vector; unit=mps);
+    gates:
+        input lowerLayerIn;
+        output lowerLayerOut;
+}

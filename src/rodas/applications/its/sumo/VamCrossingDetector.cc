@@ -55,6 +55,9 @@ class VamCrossingDetector : public SimpleModule, public cListener
         for (auto name : {"turningCrossing", "horizon", "maxSeparation", "maxReportAge", "maxLateralDistance"})
             if (!std::isfinite(par(name).doubleValue()) || par(name).doubleValue() < 0)
                 throw cRuntimeError("Invalid VAM crossing parameter %s", name);
+        for (auto name : {"conflictX", "conflictY"})
+            if (!std::isfinite(par(name).doubleValue()))
+                throw cRuntimeError("Invalid VAM crossing coordinate %s", name);
         vam = getModuleFromPar<cModule>(par("vamModule"), this);
         mobility = getModuleFromPar<SumoMobility>(par("mobilityModule"), this);
         position = getModuleFromPar<ItsPosition>(par("positionModule"), this);
@@ -107,10 +110,12 @@ class VamCrossingDetector : public SimpleModule, public cListener
         if (carDistance <= 0 || carSpeed <= 0)
             return;
 
-        // Project the displacement to the origin onto and across the reported
+        // Project the displacement to the conflict point onto and across the reported
         // direction of travel. WGS-84 headings count clockwise from north.
-        const double along = -p.x * std::sin(heading) - p.y * std::cos(heading);
-        const double across = p.x * std::cos(heading) - p.y * std::sin(heading);
+        const double dx = par("conflictX").doubleValue() - p.x;
+        const double dy = par("conflictY").doubleValue() - p.y;
+        const double along = dx * std::sin(heading) + dy * std::cos(heading);
+        const double across = -dx * std::cos(heading) + dy * std::sin(heading);
         if (std::abs(across) > par("maxLateralDistance").doubleValue())
             return;
         const double riderEta = along / speed - age.dbl();

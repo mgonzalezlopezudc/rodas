@@ -46,10 +46,11 @@ void putObject(UperWriter& w, const Object& o)
         w.integer(o.quality, {0, 15});
     if (o.kind != Kind::UNKNOWN) {
         w.bits(0, 3); // one class
-        if (o.kind == Kind::CYCLIST) {
+        if (isTypeA(o.kind)) {
             w.bits(1, 3); // vruSubClass
-            w.bits(1, 3); // bicyclistAndLightVruVehicle
-            w.bits(1, 4);
+            w.bits(o.kind == Kind::CYCLIST ? 1 : 0, 3);
+            // ENUMERATED encodes the root index, not the assigned value.
+            w.bits(1, o.kind == Kind::CYCLIST ? 4 : 3);
         }
         else {
             w.bits(0, 3);
@@ -99,7 +100,13 @@ Object getObject(UperReader& r)
     if (fields & CLASS) {
         r.expect(0, 3);
         switch (r.bits(3)) {
-            case 1: r.expect(1, 3); r.expect(1, 4); o.kind = Kind::CYCLIST; break;
+            case 1:
+                switch (r.bits(3)) {
+                    case 0: r.expect(1, 3); o.kind = Kind::PEDESTRIAN; break;
+                    case 1: r.expect(1, 4); o.kind = Kind::CYCLIST; break;
+                    default: throw cRuntimeError("Unsupported CPM VRU profile");
+                }
+                break;
             case 0: r.expect(5, 4); o.kind = Kind::CAR; break;
             default: throw cRuntimeError("Unsupported CPM classification");
         }
@@ -141,7 +148,15 @@ Bytes encode(const Report& m)
     // The final WITH COMPONENT constraint on ConstraintWrappedCpmContainers
     // removes the base list's extension bit (X.691:2021, 10.3.20).
     w.bits(m.sensorRadiusDm >= 0 ? 2 : 1, 3);
-    container(w, 2, {0});
+    if (m.orientationDecideg) {
+        UperWriter vehicle;
+        vehicle.bits(0, 4); // no extension, pitch, roll or trailers
+        vehicle.integer(*m.orientationDecideg, {0, 3601});
+        vehicle.integer(127, {1, 127});
+        container(w, 1, vehicle.bytes());
+    }
+    else
+        container(w, 2, {0});
     if (m.sensorRadiusDm >= 0) {
         UperWriter sensor;
         sensor.bits(0, 8); // one sensor
@@ -201,7 +216,12 @@ Report decode(const Bytes& data)
         for (int j = 0; j < length; ++j)
             bytes.push_back(r.bits(8));
         UperReader body(bytes);
-        if (id == 2)
+        if (id == 1) {
+            body.expect(0, 4);
+            m.orientationDecideg = body.integer({0, 3601});
+            body.integer({1, 127});
+        }
+        else if (id == 2)
             body.expect(0, 2);
         else if (id == 3 && m.segment == 1) {
             body.expect(0, 8);
@@ -232,7 +252,7 @@ Report decode(const Bytes& data)
             throw cRuntimeError("Unsupported CPM container");
         body.finish();
     }
-    if (!containers.count(2) || !containers.count(5))
+    if (containers.count(1) + containers.count(2) != 1 || !containers.count(5))
         throw cRuntimeError("Missing CPM container");
     r.finish();
     return m;
@@ -323,8 +343,8 @@ bool Track::due(int64_t now, bool refreshGroup) const
     if (current.quality <= 3)
         return false;
     if (!last)
-        return firstEvaluation || (current.kind == Kind::CYCLIST ? refreshGroup : now - firstMs >= 1000);
-    if (current.kind == Kind::CYCLIST)
+        return firstEvaluation || (isTypeA(current.kind) ? refreshGroup : now - firstMs >= 1000);
+    if (isTypeA(current.kind))
         return refreshGroup;
     return now - sentMs >= 1000 || std::hypot(current.eastCm - last->eastCm, current.northCm - last->northCm) > 400 ||
            std::abs(current.speedCms - last->speedCms) > 50 || turn(current, *last) >= 40;
