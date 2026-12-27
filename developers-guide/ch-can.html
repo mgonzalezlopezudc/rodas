@@ -866,7 +866,7 @@
           <section id="can-and-iso-tp-architecture">
 <span id="dg-cha-can"></span><h1>CAN and ISO-TP Architecture<a class="headerlink" href="#can-and-iso-tp-architecture" title="Link to this heading">¶</a></h1>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/dev-frame-path.svg"><img alt="The sender queues frame 0x080. It wins arbitration against 0x100 and passes the receiver’s filter." src="../_images/dev-frame-path.svg" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/dev-can.webp"><img alt="Four yellow blocks on a laptop match the four segments of a diagnostic message shown along a van’s CAN bus." src="../_images/dev-can.webp" style="width: 100%;" />
 </a>
 </figure>
 <p>The sender wins arbitration. The receiving controller reports a frame.
@@ -876,6 +876,10 @@ fires before the acceptance filter runs.</p>
 <p>Trace one application submission through arbitration to the receiving
 application. For CAN frame formats and the ISO-TP transport protocol,
 see <a class="reference internal" href="../users-guide/ch-can.html"><span class="doc">Controller Area Network (CAN) and ISO-TP</span></a>.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/dev-frame-path.svg"><img alt="The sender queues frame 0x080. It wins arbitration against 0x100 and passes the receiver’s filter." src="../_images/dev-frame-path.svg" style="width: 100%;" />
+</a>
+</figure>
 <section id="how-rodas-accounts-for-bits-without-scheduling-every-bit">
 <span id="dg-sec-can-design-rationale"></span><h2>How RODAS accounts for bits without scheduling every bit<a class="headerlink" href="#how-rodas-accounts-for-bits-without-scheduling-every-bit" title="Link to this heading">¶</a></h2>
 <p>Two eight-byte frames can occupy the bus for different lengths of time.

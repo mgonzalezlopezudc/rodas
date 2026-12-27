@@ -1,6 +1,12 @@
 14. Building gateways
 =====================
 
+.. figure:: figures/landscapes/gateways.webp
+   :alt: A technician sketches a gateway with one cable on the left and two on
+         the right. Beyond the table, a road forks near a stone bridge.
+   :align: center
+   :width: 100%
+
 A gateway changes where a command can travel. It can forward one accepted
 CAN frame to Ethernet, update a FlexRay buffer, or do both. The FlexRay
 buffer retains its latest value until a scheduled transmission. Thus the

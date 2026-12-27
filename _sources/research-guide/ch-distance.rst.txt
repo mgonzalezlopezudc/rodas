@@ -1,6 +1,11 @@
 22. From latency to distance
 =============================
 
+.. figure:: figures/landscapes/distance.webp
+   :alt: A small gap separates a red hatchback from the braking car ahead.
+   :align: center
+   :width: 100%
+
 Does an extra traffic step change the gap enough to matter? First calculate
 the rear car's travel, then compare it with the moving middle car. Travel
 alone is not bumper clearance.

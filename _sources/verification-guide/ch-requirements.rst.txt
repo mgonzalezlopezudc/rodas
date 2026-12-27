@@ -1,6 +1,12 @@
 35. Reading a protocol specification
 ======================================
 
+.. figure:: figures/landscapes/requirements.webp
+   :alt: An engineer consults a technical manual beside two devices connected
+         by a cable.
+   :align: center
+   :width: 100%
+
 What would convince you that a receiver had broken an acknowledgment
 rule? Start with a case in which it has no other reason to stay silent.
 Give it a valid frame, make it the sole receiver and let it participate

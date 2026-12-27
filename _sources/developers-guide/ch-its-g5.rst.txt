@@ -3,8 +3,9 @@
 ETSI ITS-G5 Architecture
 ========================
 
-.. figure:: figures/openings/dev-delivery.svg
-   :alt: A station inside the target area can forward a received warning and also deliver it to a local service.
+.. figure:: figures/landscapes/dev-its-g5.webp
+   :alt: Two golden arcs trace a warning from a road maintenance truck to a
+         yellow hatchback and on to a white car.
    :align: center
    :width: 100%
 
@@ -17,6 +18,11 @@ Follow one warning from the service that creates it to the service that
 accepts it. A relay outside the target area can forward the packet
 without acting on it. A receiver inside the area may already know about
 the event.
+
+.. figure:: figures/openings/dev-delivery.svg
+   :alt: A station inside the target area can forward a received warning and also deliver it to a local service.
+   :align: center
+   :width: 100%
 
 See :doc:`/users-guide/ch-its-g5` for radio settings and
 :doc:`/users-guide/ch-cooperative-driving` for the traffic response.

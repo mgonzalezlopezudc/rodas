@@ -866,7 +866,7 @@
           <section id="flexray-architecture">
 <span id="dg-cha-flexray"></span><h1>FlexRay Architecture<a class="headerlink" href="#flexray-architecture" title="Link to this heading">¶</a></h1>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/dev-slot-boundary.svg"><img alt="At slot start the controller selects sample 41. The host writes 42 before transmission starts, but the outgoing frame still carries 41." src="../_images/dev-slot-boundary.svg" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/dev-flexray.webp"><img alt="A red car passes through bands of sunlight. A cutaway shows one sample on the wire and another still in the controller." src="../_images/dev-flexray.webp" style="width: 100%;" />
 </a>
 </figure>
 <p>The host writes sample 42 before the first bit goes out. Why does the frame
@@ -875,6 +875,10 @@ still carry sample 41?</p>
 Transmission begins later, at the action point. Check the write time
 against the slot boundary. See <a class="reference internal" href="../users-guide/ch-flexray.html"><span class="doc">FlexRay</span></a> for the
 schedule and cluster setup.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/dev-slot-boundary.svg"><img alt="At slot start the controller selects sample 41. The host writes 42 before transmission starts, but the outgoing frame still carries 41." src="../_images/dev-slot-boundary.svg" style="width: 100%;" />
+</a>
+</figure>
 <section id="three-timing-decisions">
 <span id="dg-sec-flexray-design-rationale"></span><h2>Three timing decisions<a class="headerlink" href="#three-timing-decisions" title="Link to this heading">¶</a></h2>
 <ul class="simple">

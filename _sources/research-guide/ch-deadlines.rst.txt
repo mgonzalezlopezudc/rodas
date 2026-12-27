@@ -1,6 +1,12 @@
 26. Scheduling against deadlines
 ================================
 
+.. figure:: figures/landscapes/deadlines.webp
+   :alt: From behind the steering wheel, a driver sees the car ahead brake.
+         Three arcs above its roof show the warning transmissions.
+   :align: center
+   :width: 100%
+
 Can a sender choose warning spacing using the time left for delivery?
 A useful decision must account for processing after receipt. A warning that
 arrives within a common 50 ms cutoff may still reach the actuator too late.

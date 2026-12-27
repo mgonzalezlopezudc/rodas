@@ -1,6 +1,12 @@
 25. Predicting urgency
 ======================
 
+.. figure:: figures/landscapes/urgency.webp
+   :alt: A driver’s rear-view mirror shows one car close behind and a second
+         farther back around the bend.
+   :align: center
+   :width: 100%
+
 Should the sender spend its fastest repetitions on the vehicle with the
 least time to brake? It must estimate that time from information available
 before sending. The true simulated braking limits are useful for diagnosis,

@@ -1,6 +1,12 @@
 23. Communicating under adverse conditions
 ==========================================
 
+.. figure:: figures/landscapes/contention.webp
+   :alt: Golden arcs link three vehicles on a rain-soaked quay while a radio
+         mast transmits across the harbor.
+   :align: center
+   :width: 100%
+
 Can repeating a warning help if the processor is busy after reception?
 Separate the radio outcome from the later computation. The first accepted
 copy triggers the brake command. If every copy is lost, the car can still

@@ -3,8 +3,9 @@
 Eclipse SUMO Integration Architecture
 =====================================
 
-.. figure:: figures/openings/dev-step.svg
-   :alt: At each step the manager publishes the new traffic snapshot, then submits requests made before that step boundary.
+.. figure:: figures/landscapes/dev-sumo.webp
+   :alt: An engineer compares the positions of a bus and a car on a seafront
+         roundabout with their positions in a simulation on a tablet.
    :align: center
    :width: 100%
 
@@ -16,6 +17,11 @@ The manager submits only requests made **before** the step boundary. A
 request from the listener waits until the next step. To explain a delay,
 record when the application made the request, when RODAS submitted it
 and when SUMO first reported a different speed.
+
+.. figure:: figures/openings/dev-step.svg
+   :alt: At each step the manager publishes the new traffic snapshot, then submits requests made before that step boundary.
+   :align: center
+   :width: 100%
 
 See :doc:`/users-guide/ch-sumo` for configuration and
 :doc:`/users-guide/ch-cooperative-driving` for a braking example.

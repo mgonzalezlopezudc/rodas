@@ -866,7 +866,7 @@
           <section id="eclipse-sumo-integration-architecture">
 <span id="dg-cha-sumo"></span><h1>Eclipse SUMO Integration Architecture<a class="headerlink" href="#eclipse-sumo-integration-architecture" title="Link to this heading">¶</a></h1>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/dev-step.svg"><img alt="At each step the manager publishes the new traffic snapshot, then submits requests made before that step boundary." src="../_images/dev-step.svg" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/dev-sumo.webp"><img alt="An engineer compares the positions of a bus and a car on a seafront roundabout with their positions in a simulation on a tablet." src="../_images/dev-sumo.webp" style="width: 100%;" />
 </a>
 </figure>
 <p>A controller requests a lower speed while handling the notification that
@@ -876,6 +876,10 @@ requests. Will it pick up this one?</p>
 request from the listener waits until the next step. To explain a delay,
 record when the application made the request, when RODAS submitted it
 and when SUMO first reported a different speed.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/dev-step.svg"><img alt="At each step the manager publishes the new traffic snapshot, then submits requests made before that step boundary." src="../_images/dev-step.svg" style="width: 100%;" />
+</a>
+</figure>
 <p>See <a class="reference internal" href="../users-guide/ch-sumo.html"><span class="doc">Traffic Co-Simulation with Eclipse SUMO</span></a> for configuration and
 <a class="reference internal" href="../users-guide/ch-cooperative-driving.html"><span class="doc">Cooperative Driving Applications and Connected Vehicle Studies</span></a> for a braking example.</p>
 <section id="choose-the-traffic-backend">

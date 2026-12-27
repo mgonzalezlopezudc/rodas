@@ -1,6 +1,12 @@
 18. Cooperative driving
 =======================
 
+.. figure:: figures/landscapes/cooperation.webp
+   :alt: Two cars brake near a fallen branch and send warnings to a third car
+         behind them.
+   :align: center
+   :width: 100%
+
 A car may have more than one reason to slow. Cancelling one warning must
 leave any other active request in force. In the `overlapping hazard example
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/connected/multi-event.md>`_,

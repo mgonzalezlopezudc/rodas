@@ -1,5 +1,11 @@
 # How RODAS verifies its models
 
+<figure>
+
+![A test instrument connected to a car’s controller shows two pulses on the upper trace and only one on the lower trace.](test-management.webp)
+
+</figure>
+
 A sender puts two valid frames on a Controller Area Network (CAN). The receiver’s application sees only the first. Did the second frame get lost on the bus, or did the receiver filter it out?
 
 The distinction matters because a controller should acknowledge a valid frame even when its filter blocks delivery to the application. To tell what happened, you need to watch the controller as well as the application.

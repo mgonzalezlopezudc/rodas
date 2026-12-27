@@ -1,6 +1,12 @@
 17. Connecting vehicles to infrastructure
 =========================================
 
+.. figure:: figures/landscapes/infrastructure.webp
+   :alt: Blue arcs show an ambulance sending a priority request as it
+         approaches a red traffic light.
+   :align: center
+   :width: 100%
+
 An intersection can answer a priority request only if it can associate the
 request with a vehicle and a mapped approach. A lane map tells the vehicle
 which intersection and lane it is approaching. A signal indication describes

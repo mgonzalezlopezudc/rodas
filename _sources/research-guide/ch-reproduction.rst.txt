@@ -1,6 +1,12 @@
 27. Conducting a reproducible study
 ===================================
 
+.. figure:: figures/landscapes/reproduction.webp
+   :alt: A researcher compares two curves on a laptop beside sketches of the
+         cars and two portable drives.
+   :align: center
+   :width: 100%
+
 A table is reproducible only when its inputs and comparison can be recovered.
 Keep the revision, dirty state, build, simulator versions, seeds, command and
 raw outputs together. The campaign manifest records these details and input

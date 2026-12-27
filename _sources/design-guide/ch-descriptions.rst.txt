@@ -1,6 +1,12 @@
 13. Describing vehicle networks
 ===============================
 
+.. figure:: figures/landscapes/descriptions.webp
+   :alt: An engineer compares a wiring plan with three color-coded controllers
+         in a service van.
+   :align: center
+   :width: 100%
+
 A signal definition explains how to recover a value. A schedule adds the
 transmission opportunity and a publisher binds that opportunity to a node.
 These are distinct questions when designing the rear car's warning path.
