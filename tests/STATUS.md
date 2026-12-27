@@ -53,16 +53,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**42 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**44 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 128 | 708 |
+| Regression | 130 | 717 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **249** | **1030** |
+| **Total** | **251** | **1039** |
 
 ## Open claims
 
@@ -115,6 +115,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Directory | Files | Supported | Regression | Mixed | Weak | Unresolved |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`examples/automotive`](#examplesautomotive) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`examples/automotive/acf`](#examplesautomotiveacf) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/awareness`](#examplesautomotiveawareness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/connected`](#examplesautomotiveconnected) | 2 | 0 | 1 | 1 | 0 | 0 |
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -140,7 +141,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 17 | 0 | 7 | 10 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 18 | 0 | 8 | 10 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -148,6 +149,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check_communications.py](../examples/automotive/check_communications.py) | gpt-6.2-sol | Regression | 0 | 15 | 0 | Salzburg reception and braking controls |
 | [check_timing_transport.py](../examples/automotive/check_timing_transport.py) | gpt-6.2-sol | Regression | 0 | 7 | 0 | Distinguish a missing update from a drifting clock |
+
+### `examples/automotive/acf`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/acf/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Reconstruct the expected forward Ethernet payloads from identified CAN inputs and compare delivered CAN frames in order |
 
 ### `examples/automotive/awareness`
 
@@ -508,6 +515,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [AcfCan_1.test](unit/AcfCan_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Match two Open1722 TSCF v0 encodings and recover the mixed CAN and CAN FD fields |
 | [BrakeCommand_1.test](unit/BrakeCommand_1.test) | Baseline | Regression | 0 | 4 | 0 | The enable snapshot has the fixed eight-byte encoding and survives zero padding |
 | [CanBitTiming_1.test](unit/CanBitTiming_1.test) | gpt-6.2-sol | Mixed | 8 | 13 | 0 | DLC and payload length conversion |
 | [CanFrameVectors_1.test](unit/CanFrameVectors_1.test) | Baseline | Mixed | 7 | 1 | 0 | Classical data and extended remote encoding and acceptance |

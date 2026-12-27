@@ -1,0 +1,103 @@
+%description:
+ACF CAN field mapping, bounded decoding and per-stream batch boundaries
+
+%includes:
+#include <stdexcept>
+#include "rodas/applications/automotive/gateway/AcfCan.h"
+
+%activity:
+using namespace inet::automotive::acf;
+auto require = [](bool ok, const char *reason) {
+    ASSERT(ok);
+    if (!ok)
+        throw cRuntimeError("ACF check failed: %s", reason);
+};
+// Generated with examples/automotive/acf/open1722.c and Open1722 v0.9.8.
+Bytes single{0x05,0x81,0xff,0x00,1,2,3,4,5,6,7,8,0xfe,0xdc,0xba,0x98,
+             0,0,0,0,0,0x14,0,0,2,5,0x60,1,1,2,3,4,5,6,7,8,0,0,1,0x23,0,1,2,0};
+Bytes multi = single;
+multi[21] = 0x30;
+multi.insert(multi.end(), {2,7,0x2f,31,0,0,0,0,7,0x5b,0xcd,0x15,1,0x23,0x45,0x67,0,1,2,3,4,5,6,7,8,9,10,11});
+Record base{0x123, false, false, false, false, 1, 0x0102030405060708ULL, {0,1,2}};
+Record fd{0x1234567, true, true, true, true, 31, 123456789, {0,1,2,3,4,5,6,7,8,9,10,11}};
+Batch batch{0x0102030405060708ULL, 255, 0xfedcba98, {base}};
+require(encode(batch) == single, "Open1722 single");
+batch.records.push_back(fd);
+require(encode(batch) == multi, "Open1722 multi");
+auto same = [](const Record& a, const Record& b) {
+    return a.id == b.id && a.extended == b.extended && a.fd == b.fd && a.brs == b.brs &&
+           a.esi == b.esi && a.bus == b.bus && a.ingressNs == b.ingressNs && a.data == b.data;
+};
+auto decoded = decode(multi);
+require(decoded.stream == batch.stream && decoded.sequence == 255 && decoded.presentationNs == 0xfedcba98 &&
+        decoded.records.size() == 2 && same(decoded.records[0], base) && same(decoded.records[1], fd), "peer fields");
+single.resize(46);
+auto padded = decode(single);
+require(padded.records.size() == 1 && same(padded.records.front(), base), "Ethernet padding");
+auto rejects = [&](const Bytes& data) {
+    try { decode(data); }
+    catch (const std::invalid_argument&) { return true; }
+    return false;
+};
+for (size_t n = 0; n < multi.size(); ++n)
+    require(rejects(Bytes(multi.begin(), multi.begin() + n)), "truncated batch");
+for (auto change : std::vector<std::pair<int,int>>{{0,6},{1,0x91},{3,1},{16,1},{21,44},{24,4},
+        {25,4},{26,0x70},{27,32},{38,8},{44,4},{45,0},{45,8},{46,0x0f},{46,0x2d},{46,0x6f},{56,0xe1}}) {
+    auto bad = multi;
+    bad[change.first] = change.second;
+    require(rejects(bad), "bad header, identifier, length or flags");
+}
+for (int length = 0; length <= 65; ++length) {
+    fd.data.resize(length, 42);
+    bool allowed = length <= 8 || length == 12 || length == 16 || length == 20 || length == 24 ||
+                   length == 32 || length == 48 || length == 64;
+    batch.records = {fd};
+    try {
+        auto wire = encode(batch);
+        require(allowed, "invalid FD length accepted");
+        auto result = decode(wire);
+        require(result.records.size() == 1 && same(result.records.front(), fd), "FD length round trip");
+    }
+    catch (const std::invalid_argument&) { require(!allowed, "valid FD length rejected"); }
+}
+base.data.resize(8);
+Buffer fit(72);
+auto deadline = SimTime(500, SIMTIME_US);
+auto tick = SimTime::fromRaw(1);
+fit.append(base, deadline);
+require(!fit.due(deadline - tick) && fit.due(deadline) && fit.due(deadline + tick), "timer boundary");
+fit.append(base, deadline + tick);
+require(fit.due(0) && fit.deadline() == deadline && !fit.fits(base), "exact fit");
+auto pair = fit.take();
+require(pair.size() == 2 && fit.empty() && !fit.due(deadline), "taken batch");
+Buffer shortByOne(71);
+shortByOne.append(base, deadline);
+require(!shortByOne.fits(base) && !shortByOne.due(0), "one byte over budget");
+Buffer urgent;
+urgent.append(base, deadline);
+urgent.append(base, deadline - tick);
+urgent.append(base, deadline + tick);
+require(urgent.deadline() == deadline - tick, "earliest budget");
+// Simulated ingress times at the buffer API. Expiry wins a tie with an arrival.
+for (auto sweep : std::vector<std::pair<int, std::vector<size_t>>>{
+        {0, {1,1,1,1,1,1,1,1,1,1}}, {250, {3,3,3,1}}, {500, {5,5}}, {1000, {10}}}) {
+    Buffer queue;
+    std::vector<size_t> sizes;
+    for (int i = 0; i < 10; ++i) {
+        auto arrival = SimTime(i * 100, SIMTIME_US);
+        if (queue.due(arrival))
+            sizes.push_back(queue.take().size());
+        queue.append(base, arrival + SimTime(sweep.first, SIMTIME_US));
+        if (queue.due(arrival))
+            sizes.push_back(queue.take().size());
+    }
+    if (!queue.empty()) {
+        require(queue.due(SimTime(2, SIMTIME_MS)), "last timer");
+        sizes.push_back(queue.take().size());
+    }
+    require(sizes == sweep.second, "100 us ingress sweep");
+}
+EV << "Verified AcfCan\n";
+
+%contains: stdout
+Verified AcfCan
