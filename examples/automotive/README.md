@@ -23,6 +23,16 @@ earlier. A faster record transfer can delay more brake frames.
 | Question | Example | What to compare |
 | --- | --- | --- |
 | Who gets to use a shared bus? | [CAN](../can/) and [LIN](lin/) | Identifier priority on the Controller Area Network (CAN) and scheduled responses on the Local Interconnect Network (LIN) |
+| How long can a gateway wait? | [CAN over Ethernet](acf/) | Batch size, Ethernet time and delivery deadlines across two CAN buses |
+| Will camera traffic delay a command? | [Stream policing](policing/) | Burst admission, wheel deadlines and CAN batching |
+| Does another observer help? | [Pedestrian perception](perception/) | Local detection, roadside and moving CPMs, occlusion and braking |
+| Which controllers wake up? | [CAN management](management/), [door wake-up](wakeup/) and [UDP service](recovery/) | Logical active time and confirmation latency |
+| Can a command expire during verification? | [Onboard authentication](authentication/) | Source bytes, processor load, integrity checks and brake decisions |
+| How early must a speed limit arrive? | [Roadwork advice](ivim/) and [physical sign](sign/) | Cancellation, entry speed and concurrent braking |
+| Which bus and schedule suit the workload? | [Vehicle edge](edge/) and [backbone](backbone/) | PLCA, CAN FD, shaping, preemption and clock selection |
+| Can a trailer resume a transfer? | [Address and diagnostic controls](trailer/) and [reconnection](reconnect/) | Address conflict, partial data and fresh broadcasts |
+| Does a system description reproduce the same run? | [ARXML and OpenSCENARIO](import/) | CAN captures and SUMO trajectories |
+| Why does a warning disappear? | [Experimental sidelink](sidelink/) | Resource overlap, half duplex, range and ITS-G5 controls |
 | What if a frame arrives too late for its slot? | [FlexRay](../flexray/), [gateway](gateway/) and [schedule import](fibex/) | Reception times, slot numbers and which update reached the listener |
 | What do individual bytes mean? | [Vehicle signals](signals/) and [diagnostic protocols](signals/protocol-profiles.md) | Encoded values, CAN identifiers and service replies |
 | Can a controller find a service yet receive no reply? | [SOME/IP](someip/) | Discovery offers, calls and timeouts |

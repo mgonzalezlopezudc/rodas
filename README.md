@@ -8,9 +8,13 @@ You can follow the same kind of delay through a whole car. When the vehicle ahea
 
 ## Explore the models
 
+The [automotive extension plan](plan/pending/automotive-network-extensions.md)
+links each comparison to its implementation, measurements and remaining work.
+
 | Question | Start here |
 | --- | --- |
 | Which electronic control unit (ECU) wins when three share a Controller Area Network (CAN) bus? | [CAN arbitration](examples/can/) and [ISO-TP](showcases/can/isotp) |
+| Can ten updates share one Ethernet frame and still meet their deadlines? | [IEEE 1722 CAN gateway](examples/automotive/acf/) |
 | What changes when a bus becomes a star? | [FlexRay topologies](examples/flexray) |
 | What happens when a scheduled response is missing? | [LIN](examples/automotive/lin) |
 | How do scheduling and routing affect delivery? | [ECU scheduling](examples/automotive/ecu), [gateway](examples/automotive/gateway) and [SOME/IP](examples/automotive/someip) |
