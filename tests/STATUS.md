@@ -58,11 +58,11 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 147 | 781 |
+| Regression | 147 | 782 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **268** | **1103** |
+| **Total** | **268** | **1104** |
 
 ## Open claims
 
@@ -279,7 +279,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check.py](../examples/automotive/reconnect/check.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | NAME conflict and reconnect update broadcast transport sender addresses |
+| [check.py](../examples/automotive/reconnect/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | NAME conflict and reconnect update broadcast transport sender addresses |
 
 ### `examples/automotive/recovery`
 
