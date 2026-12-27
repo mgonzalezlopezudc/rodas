@@ -369,10 +369,11 @@ Check ``backgroundLoad.endpoint`` separately. In
 leaves the 100 ms queue lifetime in place.
 
 Vehicle DCC alone leaves 378 generated reports untransmitted within the
-run. With application feedback the gap falls to 13 because the source
-generates fewer reports, and fewer reports reach receivers overall. To
-judge how well vehicles can track one another, also measure the age of
-the last report at each receiver.
+run. With application feedback the gap falls to 13. The applications
+also generate fewer reports, and fewer reports reach receivers overall.
+The vehicles move in response to traffic, so these runs do not hold every
+input to generation fixed. To judge how well vehicles can track one
+another, also measure the age of the last report at each receiver.
 
 Reproducing the Showcase
 ------------------------

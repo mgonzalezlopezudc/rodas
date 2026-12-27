@@ -119,8 +119,13 @@ Run the experiment
    for c in RtrOnDemandPolling PeriodicStreaming NormalRetryMode OneShotMode; do
        rodas --release -u Cmdenv -r 0 -c "$c"
    done
-   tshark -r - -c 6 < results/rtr_polling.pcap
    python3 plot_results.py
+
+Optionally inspect the first six captured frames with TShark:
+
+.. code-block:: bash
+
+   tshark -r - -c 6 < results/rtr_polling.pcap
 
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanRtrOneShotShowcase.ned <../CanRtrOneShotShowcase.ned>`,

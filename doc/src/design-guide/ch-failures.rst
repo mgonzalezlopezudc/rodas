@@ -38,8 +38,10 @@ from ``examples/automotive/someip``.
 
 Predict the evidence when the provider suppresses replies. Both documented
 runs have two finds and two offers. Echo has two replies and no timeout.
-NoReply has no replies and two 50 ms timeouts. Inspect discovery and call
-counts separately. The :doc:`SOME/IP lesson </users-guide/ch-someip>`
+NoReply has no replies and two 50 ms timeouts. The offers show that
+discovery succeeded. The timeouts show that the calls did not receive replies
+within their waiting period. Inspect discovery and call counts separately.
+The :doc:`SOME/IP lesson </users-guide/ch-someip>`
 explains discovery. An incorrect service instance can instead prevent calls
 from starting at all.
 
@@ -53,7 +55,8 @@ two fault cases from the `platform configurations
 For example, DomainOutage drops the gateway arrival while DomainCutSingle
 isolates the actuator branch. Predict each point before running. A mirrored
 monitor can still receive a command when its actuator branch is cut. Dual
-paths can share the source, processor or gateway, so two links do not remove
+paths can share the source, processor or gateway. For example, a gateway
+outage before the split can remove both outputs, so two links do not remove
 all common causes. The `gateway outage example
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/README.md>`_
 shows how accepted work and outage drops differ.

@@ -12,10 +12,26 @@ CAN frame to Ethernet, update a FlexRay buffer, or do both. The FlexRay
 buffer retains its latest value until a scheduled transmission. Thus the
 number of slot receptions does not identify the number of distinct updates.
 
-.. code-block:: text
+.. raw:: html
 
-   CAN frame -> route lookup -> optional FIFO and service -> Ethernet packet
-                                                 \-------> FlexRay latest-value buffer -> slot
+   <figure class="route-map" aria-label="Routing two kinds of CAN frame">
+     <p>Routing two kinds of CAN frame</p>
+     <div class="path-label">Identifier 0x100</div>
+     <ol aria-label="Identifier 0x100">
+       <li>CAN input</li>
+       <li>Route to FlexRay</li>
+       <li>Update the buffer</li>
+       <li>Send in slot 3</li>
+     </ol>
+     <div class="path-label">Identifier 0x101</div>
+     <ol aria-label="Identifier 0x101">
+       <li>CAN input</li>
+       <li>Route to Ethernet</li>
+       <li>Queue for output</li>
+       <li>Send a packet</li>
+     </ol>
+     <p>These are the two rules in Routes. Follow a single row for each valid input. A different configuration can select both outputs for one identifier.</p>
+   </figure>
 
 The `routing table <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.ini>`_
 routes ID ``0x100`` to slot 3 and ``0x101`` to Ethernet. In Routes,
@@ -24,12 +40,21 @@ The two valid ``0x100`` updates go to FlexRay. An unmapped ID and a
 six-byte frame are rejected. The output selection explains the two Ethernet
 packets without assuming that two valid updates were lost.
 
+Now let the gateway forward each accepted frame to both outputs.
+The figure switches from the routing rules above to the
+`timing examples <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/README.md>`_.
+How much time does the Ethernet gate add to the first delivery?
+
 .. figure:: /experiments/gateway/timing.png
    :width: 100%
    :alt: Gateway timing on CAN, Ethernet and FlexRay
 
-   The example traces the same input across outputs with different timing.
-   Ethernet delivery and FlexRay opportunities do not have the same cadence.
+   These are separate runs of the gateway example. In ``General``, the
+   first frame reaches Ethernet 224.76 µs after release. In ``TimeAware``,
+   it waits for the gate and arrives after 506.76 µs. The difference is
+   282 µs. In panel B, ``Outage`` drops the arrivals at 75, 85 and 95 ms.
+   The gateway accepts the next one at 105 ms. Notice how often slot 3
+   carries a value between two accepted inputs.
 
 Queue a burst
 -------------
@@ -46,6 +71,7 @@ GatewayQueue changes the experiment to four inputs, 3 ms service and a
 capacity of two including the running frame. Predict which leave. The first
 starts at 50.218 ms, the second waits, the third arrives at 52.218 ms to
 a full queue, and the fourth arrives when service completes at 53.218 ms.
+Completion is processed first at that instant, freeing a place for frame 4.
 Frames 1, 2 and 4 finish at 53.218, 56.218 and 59.218 ms. Check gateway
 forwarded and overflow counts, residence vectors and Ethernet bytes. The
 `worked routing example <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.md>`_

@@ -200,27 +200,39 @@ at both the controller and application. The `CanMac NED declaration
 The `architecture record <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/can-model-architecture.md>`__ and
 `anatomy <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/can-anatomy.md>`__ give the surrounding contracts.
 
-.. code-block:: text
+.. list-table:: Where can the same frame be observed?
+   :header-rows: 1
+   :class: observation-table
 
-   frame reception     bus/receiver PHY    valid frame and ACK participation
-   receive indication  receiver MAC        packetReceivedFromLower
-   filter decision     receiver MAC        accept or discard upward delivery
-   later delivery      ISO-TP/application  reassembly or direct receipt
+   * - Observation
+     - What it tells you
+   * - ACK on the bus
+     - At least one eligible receiver acknowledged the frame.
+   * - ``packetReceivedFromLower``
+     - This MAC received the frame from its lower layer.
+   * - Filter match
+     - The identifier passes this MAC’s acceptance rule.
+   * - Application receipt
+     - The packet reached the application. For ISO-TP, check reassembly too.
 
 An acknowledgement says an eligible receiver received the frame correctly.
 It does not promise that this receiver's application accepted its identifier
 or completed a segmented message. The receiver signal precedes the filter.
 
-**Exercise.** In ``VirtualChannelFiltering``, clear the legacy ECU's
-``acceptanceFilter`` as in ``UnfilteredComparison``. Keep the sender settings
-and seed fixed. What changes and what stays fixed?
+**Exercise.** Compare ``VirtualChannelFiltering`` with
+``UnfilteredComparison``, which clears the filters on all four receivers.
+Keep the sender settings and seed fixed. Predict the effect on the
+legacy ECU at the MAC and at the application.
 
 **Answer.** More correctly received traffic can reach that ECU's upper layer.
 The sender's configured identifiers, payloads and rates are unchanged. Check
 both ``packetReceivedFromLower`` and application receipt, not just a capture.
 In a 0.2 s release-build run, the legacy MAC observed 190 frames in each
 configuration. Its application received 20 with filtering and 190 without.
-The comparison configuration clears the other receivers' filters too. If a
-rejected frame reaches the upper layer, inspect the filter match and the
+If a rejected frame reaches the upper layer, inspect the filter match and the
 configuration used by that run. ISO-TP delivery additionally needs all
 segments and their flow-control exchange.
+
+A CAN filter decides which received frames move up the stack. In
+:doc:`ch-flexray`, a decision at the transmitter determines which version
+of a sample goes on the wire.

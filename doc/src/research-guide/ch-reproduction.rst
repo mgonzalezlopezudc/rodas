@@ -60,8 +60,9 @@ These are the reference commands for all 50 architecture cases::
 When all cases finish, the comparison checks the derived summary byte for
 byte against the tracked ``measurements.csv``. Inspect validation output
 as well. Matching a derived table alone cannot establish that every raw
-check ran. Repeating identical seeds checks reproducibility. Use new
-scenario draws to investigate variation.
+check ran. Repeating identical seeds checks reproducibility under the
+recorded inputs. To measure how results vary across scenarios, draw new
+scenarios.
 
 A campaign and interruption
 ----------------------------
@@ -110,7 +111,9 @@ and compare manifest revision, dirty state, linked libraries, seeds and
 input hashes. Check run completion and retain original ``.vci`` indexes,
 including indexes for empty series. Then inspect the differing rows and
 units. A difference may be a changed model, a partial run, or a measurement
-error. Do not silently replace the reference. Figures may also change with
+error. For example, first establish whether the same episode and observation
+window produced both rows. Only then trace a changed value to its source.
+Do not silently replace the reference. Figures may also change with
 rendering libraries even when tables agree.
 
 Choose a research project

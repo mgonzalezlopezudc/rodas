@@ -37,54 +37,51 @@ link such as 100BASE-T1, two endpoints can transmit simultaneously.
 Each knows its own signal and can subtract an estimate of its echo
 to recover the signal from the other end.
 
-The table describes physical technologies. For example, PAM3 uses
-three amplitude levels and PAM4 uses four. The packet simulations here
-use link rates and frame durations. They do not simulate voltage levels
-or validate a cable design.
+For a packet simulation, start with the link rate and ask who else
+can use the wire. The examples below use frame durations. They leave
+voltage levels and cable design outside the model.
 
 .. list-table:: Automotive Single-Pair Ethernet PHY family
    :header-rows: 1
-   :widths: 17 17 15 21 30
+   :class: observation-table
 
-   * - Standard
-     - Speed & Duplex
-     - Topology
-     - Line Coding
-     - Typical Vehicle Role
-   * - **10BASE-T1S** (802.3cg)
-     - 10 Mbit/s half-duplex (PLCA)
-     - Multidrop bus (≤ 25 m)
-     - 4B/5B + DME
-     - Switchless zonal edge sensors, lamps, body I/O (:doc:`ch-10base-t1s`)
-   * - **100BASE-T1** (802.3bw)
-     - 100 Mbit/s full-duplex
-     - Point-to-point (≤ 15 m)
-     - 3B2T + PAM3 + echo cancel
-     - Domain links, cameras, gateways, diagnostics
-   * - **1000BASE-T1** (802.3bp)
-     - 1 Gbit/s full-duplex
-     - Point-to-point (≤ 15–40 m)
-     - 80B/81B + RS-FEC + PAM3
-     - Links from zones to a central computer, radar and lidar traffic
-   * - **MultiGBASE-T1** (802.3ch)
-     - 2.5 / 5 / 10 Gbit/s full-duplex
-     - Point-to-point (≤ 15 m)
-     - PAM4 + LDPC (shielded)
-     - Sensor fusion and links between central computers
+   * - Link and rate
+     - Example connection
+   * - 10BASE-T1S (802.3cg) at 10 Mbit/s
+     - Multiple sensors and lamps share a half-duplex bus (:doc:`ch-10base-t1s`).
+   * - 100BASE-T1 (802.3bw) at 100 Mbit/s
+     - A camera connects directly to a switch in full-duplex mode.
+   * - 1000BASE-T1 (802.3bp) at 1 Gbit/s
+     - A zone controller has a full-duplex link to the central computer.
+   * - MultiGBASE-T1 (802.3ch) at 2.5, 5 or 10 Gbit/s
+     - Two central computers exchange data over a full-duplex link.
 
 Switches can forward frames between links with different rates. If a
 fast input feeds a slower output, the queue can grow even when neither
 link experiences a collision.
 
-.. figure:: figures/automotive_ethernet_phy_comparison.png
-   :align: center
-   :width: 100%
-   :alt: Echo cancellation lets two endpoints share a pair. Preemption can shorten the guard time before an urgent frame.
+.. container::
+   :name: id2
 
-   A shows how a receiver subtracts its own transmitted signal on a
-   shared pair. B illustrates how interrupting a lower-priority frame
-   can shorten the guard band. The two times depend on the assumed
-   frame and fragment lengths.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Who shares the pair?">
+        <p>Who shares the pair?</p>
+        <div class="path-label">Multidrop · 10BASE-T1S</div>
+        <ol class="bus" aria-label="Multidrop · 10BASE-T1S">
+          <li>Sensor A</li>
+          <li>Sensor B</li>
+          <li>Controller</li>
+        </ol>
+        <div class="branch">One shared pair. With PLCA, the nodes take turns.</div>
+        <div class="path-label">Point to point · 100BASE-T1</div>
+        <ol class="duplex" aria-label="Point to point · 100BASE-T1">
+          <li>Camera transmits and receives</li>
+          <li>Switch transmits and receives</li>
+        </ol>
+        <div class="branch">One pair between two endpoints. Both can send at once.</div>
+        <p>The device order on the shared cable does not determine the transmission order. On the full-duplex link, each receiver uses its local transmit signal to cancel the echo.</p>
+      </figure>
 
 .. _ug:sec:autoeth:why-tsn:
 
@@ -114,18 +111,30 @@ be free for an urgent one.
 How TSN controls the wait
 -------------------------
 
-Draw a time window beside each output port on the route. If a
-command leaves the first port just as the second window closes, it
-may wait a full cycle there. The clocks, the offset between windows
-and the frames already on the wire all matter.
+A **gate** controls whether a queue can start sending. Draw a window
+for each output port showing when the command queue's gate is open.
+A frame that reaches the next queue just after its window closes must
+wait for the next opening. Compare the windows below on a common time
+axis from 0 to 1,000 µs.
 
-.. figure:: figures/automotive_ethernet_tsn.png
-   :align: center
-   :width: 100%
-   :alt: A sender uses two paths to a receiver. Gate schedules control access to switch ports along the way.
+.. container::
+   :name: id3
 
-   Follow the copies along the two paths in panel A. At each output port,
-   look for the interval reserved for urgent traffic.
+   .. raw:: html
+
+      <figure class="signal-chart" aria-label="Two outputs with a 1 ms cycle">
+        <p>Two outputs with a 1 ms cycle</p>
+        <div class="measure"><strong>Port 1 · gate open</strong><span>0–200 µs</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="work" style="--span: 20%"></span>
+        </div>
+        <div class="measure"><strong>Port 2 · gate open</strong><span>200–400 µs</span></div>
+        <div class="track" aria-hidden="true">
+          <span class="gap" style="--span: 20%"></span>
+          <span class="work" style="--span: 20%"></span>
+        </div>
+        <p>Suppose the command reaches port 2 at 410 µs. Its window (green) closed 10 µs ago. The next one opens at 1,200 µs, so the command waits 790 µs even with perfectly aligned clocks. The two windows here are illustrative.</p>
+      </figure>
 
 * **Clock synchronization.** The generalized Precision Time Protocol
   (gPTP, IEEE 802.1AS) distributes a time reference. If two switches
@@ -187,7 +196,8 @@ In ``gates.csv``, find ``switch.eth[0].macLayer.queue``. A value of
 one means open. Gate 1 opens at 0, 1,000 and 2,000 µs and closes
 200 µs after opening. Gate 0 opens at 200 and 1,200 µs and closes
 at 878 and 1,878 µs. A gate opening permits a transmission. It does
-not tell you whether a packet was waiting.
+not tell you whether a packet was waiting or whether it finished before
+its deadline.
 
 .. admonition:: Exercise · Reconstruct the switch settings
 

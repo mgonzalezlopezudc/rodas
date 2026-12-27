@@ -42,11 +42,18 @@ changes the burst start while pairing 64 episodes at six offsets. A
 measured policy uses the latest congestion estimate. An announced policy
 is given the competing transmitter's schedule, with no modeled announcement
 message or signaling cost. Across the five offsets overlapping the warning
-window, notice avoided 11 contacts and added four. Averaging the paired
-reductions gives 7/320, or 2.19 percentage points. The paired bootstrap
-interval is −0.31 to +5.63 points and the result falls short of the
-preselected five-point target. The +100 ms offset is a control outside that
-window. Complete episodes, including all offsets, are resampled together.
+window, advance notice avoided 11 contacts and added four compared with
+the measured policy. The +100 ms offset is a control outside that window.
+That leaves 64 × 5 = 320 pairs, with a net reduction of 7/320, or 2.19
+percentage points. This falls short of the five-point target.
+
+How uncertain is that estimate? The same episode appears at five offsets.
+To keep those observations together, draw 64 episodes with replacement,
+keeping both policies and all offsets together. Recalculate the reduction
+over the five overlapping offsets. The study repeated this procedure
+10,000 times. The resulting **paired bootstrap** gives a 95% interval
+from −0.31 to +5.63 percentage points. It includes both
+zero and the target, so the estimate alone cannot settle the decision.
 
 The `local sensing study <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/localbusy.md>`_
 compares the controller estimate, a local radio measurement and assumed
@@ -55,7 +62,9 @@ reading detected a busy channel in 56 cases where the controller was still
 below threshold. It changed 31 decisions, avoided one contact and added
 none. That is a missed opportunity for the controller, but too few changed
 outcomes to establish an effect. A false announcement changed 36 intervals
-and avoided one contact. It does not show false alerts are harmless.
+and avoided one contact. The false notice changes the sender’s choice even
+though the predicted burst never occurs. One such comparison cannot
+establish the effect of false alerts in general.
 Randomizing the competitor phase and a simultaneous-start control expose
 sensitivity to precise packet timing.
 

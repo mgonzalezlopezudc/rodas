@@ -141,16 +141,20 @@ less time to finish.
 Run the experiment
 ------------------
 
-Run both configurations, inspect the CAN FD capture with ``tshark``
-and regenerate the comparison figure.
+Run both configurations and regenerate the comparison figure.
 
 .. code-block:: bash
 
    cd showcases/can/isotp
    rodas --release -u Cmdenv -r 0 -c IsoTpClassicalCan
    rodas --release -u Cmdenv -r 0 -c IsoTpCanFdBrs
-   tshark -r - < results/isotp_canfd.pcap
    python3 plot_results.py
+
+Optionally inspect the CAN FD capture with TShark:
+
+.. code-block:: bash
+
+   tshark -r - < results/isotp_canfd.pcap
 
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanIsoTpShowcase.ned <../CanIsoTpShowcase.ned>`,

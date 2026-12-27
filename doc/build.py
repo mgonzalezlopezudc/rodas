@@ -60,6 +60,16 @@ def stage(src):
     shutil.copy(guide / "test-lifecycle.svg", chapter)
 
     shutil.copytree(ROOT / "showcases", src / "showcases", symlinks=True, ignore=shutil.ignore_patterns("results"))
+    # Sphinx disambiguates identical basenames in worker completion order.
+    # Pin the original CAN diagram URLs in the staged copy only.
+    can_labs = ("arbitration", "bitstuffing", "coexistence", "errorconfinement",
+                "filtering", "isotp", "rtroneshot")
+    for index, lab in enumerate(can_labs[1:], start=1):
+        page = src / "showcases/can" / lab / "doc/index.rst"
+        image = f"media/topology{index}.png"
+        (page.parent / "media/topology.png").rename(page.parent / image)
+        page.write_text(page.read_text().replace("media/topology.png", image))
+
     for name in ("README.md", "COMPATIBILITY.md"):
         text = (ROOT / name).read_text()
         text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc|_scripts)/)", "](" + REPO, text)
@@ -233,7 +243,43 @@ def main():
 
 
 def main_sphinx_build(source, output, doctrees):
-    return sphinx_main(["-W", "-j", "4", "-d", str(doctrees), "-c", str(DOC), str(source), str(output)])
+    status = sphinx_main(["-W", "-j", "4", "-d", str(doctrees), "-c", str(DOC), str(source), str(output)])
+    if status:
+        return status
+
+    # Keep direct links from the first edition working after replacing
+    # these illustrations with diagrams that reflow with the text.
+    for name in (
+        "automotive_ee_evolution.png",
+        "automotive_ethernet_phy_comparison.png",
+        "automotive_ethernet_tsn.png",
+        "automotive_gateway_ecu_platform.png",
+        "automotive_latency_budget.png",
+        "automotive_signal_packing_and_gateway.png",
+        "automotive_signal_packing_and_gateway.svg",
+        "can_arbitration_and_generations.png",
+        "can_bit_timing_and_stuffing.png",
+        "can_error_states.png",
+        "can_isotp_sequence.png",
+        "dev_flexray_poc_states.png",
+        "dev_sumo_step_sequence.svg",
+        "flexray_clock_sync_ftm.png",
+        "flexray_cycle_timing.png",
+        "flexray_topologies.png",
+        "flexray_ttd_startup.png",
+        "itsg5_dcc_mechanism.png",
+        "itsg5_edca_and_v2x_channels.svg",
+        "itsg5_geobroadcast_forwarding.png",
+        "itsg5_ofdm_doppler_and_cam.png",
+        "itsg5_stack.png",
+        "lin_sync_and_voltage.png",
+        "lin_topology_and_frame.png",
+        "someip_architecture_and_sd.png",
+        "someip_patterns_and_sd_phases.png",
+    ):
+        guide = "developers-guide" if name.startswith("dev_") else "users-guide"
+        shutil.copyfile(source / guide / "figures" / name, output / "_images" / name)
+    return 0
 
 
 if __name__ == "__main__":

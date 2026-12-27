@@ -68,7 +68,9 @@ Follow a single message
 -----------------------
 
 A **vector** records a sequence of values and their sample times.
-Export the queue and controller vectors from the ``.vec`` file.
+The sample time says when the statistic was recorded. The value can
+describe an interval that began earlier. Export the queue and controller
+vectors from the ``.vec`` file.
 
 .. code-block:: sh
 

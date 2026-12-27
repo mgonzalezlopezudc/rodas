@@ -83,13 +83,28 @@ establish a new schedule (coldstart), or join an existing one. Check
 for ``NORMAL_ACTIVE`` before looking for a periodic transmission.
 A node in ``NORMAL_PASSIVE`` can still receive.
 
-.. figure:: figures/dev_flexray_poc_states.png
-   :align: center
-   :width: 100%
-   :alt: The controller moves from configuration through wakeup and startup to operation. A fault can lead to passive operation or halt.
+.. list-table:: Read the controller state before interpreting bus silence
+   :header-rows: 1
+   :class: observation-table
 
-   The 17 states of :cpp:`FlexRayController::State`. Follow the
-   coldstart path for a leader or the integration path for a late joiner.
+   * - State or phase
+     - What to inspect
+   * - READY
+     - Has the host issued a wakeup or run command?
+   * - WAKEUP_LISTEN or WAKEUP_SEND
+     - Is the driver listening for activity or sending the wakeup pattern?
+   * - Coldstart or integration
+     - Is the node initiating a schedule or checking startup frames from other nodes?
+   * - NORMAL_ACTIVE
+     - Which buffers and channels can transmit in this cycle?
+   * - NORMAL_PASSIVE
+     - Look for received frames and clock corrections while transmission is inhibited.
+   * - HALT
+     - Find the failure that stopped communication before inspecting the queue.
+
+These are checkpoints in :cpp:`FlexRayController::State`. Its 17 states
+also distinguish the intermediate listening, retry and consistency checks.
+A joining controller need not pass through every state.
 
 For a static slot 3 configured on both channels, follow these events.
 
@@ -232,13 +247,25 @@ handler <../cpp/FlexRayController_8cc.html>`__. The `design record
 <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-model-architecture.md>`__ and `module anatomy
 <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-anatomy.md>`__ explain buffer ownership and versions.
 
-.. code-block:: text
+Imagine two successive samples, 41 and 42. These labels help us follow
+the writes. The exercise below uses the version numbers from the lab.
 
-   before slot        host -> controller   write sample 41 to buffer
-   slot boundary      controller           assemble frame with sample 41
-   before action      host -> controller   update buffer to sample 42
-   action point       controller -> PHY   transmit assembled sample 41
-   FRAME_SENT         controller           retire only the version sent
+.. list-table:: A write between assembly and transmission
+   :header-rows: 1
+   :class: observation-table
+
+   * - When
+     - Controller state
+   * - Before the slot
+     - The host writes sample 41 to the buffer.
+   * - Slot boundary
+     - The controller assembles a frame containing 41.
+   * - Before the action point
+     - The host writes 42. The assembled frame still contains 41.
+   * - Action point
+     - The controller hands the frame containing 41 to the PHY.
+   * - ``FRAME_SENT``
+     - Only the version just sent can be retired.
 
 The last step matters for a single-shot buffer. A newer write must remain
 available for a later eligible slot. The recorder in the workload lab records
@@ -258,3 +285,7 @@ and version 6 in the second at 30.208 ms.
 Startup and eligibility still matter, so compare established cycles rather
 than assuming the first release is sent. A wire record containing a post-boundary
 write in the already assembled frame would contradict the boundary rule.
+
+What if the value in that buffer came from another bus? In
+:doc:`ch-automotive-extensions`, follow a brake command across a gateway
+and check which slot can carry it.

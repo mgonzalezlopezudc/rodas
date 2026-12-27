@@ -12,8 +12,9 @@ leave any other active request in force. In the `overlapping hazard example
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/connected/multi-event.md>`_,
 the front car issues a warning at 810 ms and the middle car adds another at
 1210 ms. The front cancels at 1310 ms. The snapshot still requests
-4.5 m/s² and carries the later expiry at 2210 ms. The rear actuator receives this
-revised deadline at 1.312146 s. Repeated FlexRay slots do not constitute
+4.5 m/s² and carries the later expiry at 2210 ms because the middle
+car's warning remains active. The rear actuator receives the revised
+deadline at 1.312146 s. Repeated FlexRay slots do not constitute
 new applications of the same snapshot.
 
 Run and predict
@@ -34,8 +35,9 @@ The bounded runs show the cancellation and resulting actuator update
 but stop before either expiry. The source study
 reports a minimum speed of 10.545 m/s for MultiCancelLatest, compared
 with 8.745 m/s in MultiEvent. Observe command serial, cancellation
-flag, remaining lifetime, actuator release and sampled speed. The minimum
-speed occurs after release because motion is sampled at traffic steps.
+flag, remaining lifetime, actuator release and sampled speed.
+The study places the lowest speed sample after release. SUMO records
+motion at discrete steps, so the two timestamps can differ.
 In the edition verification, full runs stopped with a null component error
 at expiry, so the reported release and minimum speed were not independently
 reproduced. The bounded commands above complete before that error.

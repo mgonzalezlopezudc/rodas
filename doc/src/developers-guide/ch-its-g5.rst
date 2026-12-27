@@ -224,13 +224,25 @@ implementation. The `stack record <https://github.com/mgonzalezlopezudc/rodas/bl
 `module anatomy <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/its-g5-anatomy.md>`__ and `road user message design
 <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/its-g5-vam.md>`__ explain their separate responsibilities.
 
-.. code-block:: text
+.. list-table:: Which identity changes when you see another transmission?
+   :header-rows: 1
+   :class: observation-table
 
-   trigger          DENM service   create action ID, submit warning
-   network send     GeoNetworking  assign broadcast sequence to submission
-   radio exchange   MAC/PHY        transmit and possibly repeat local copies
-   later reception  relay          possibly forward same network packet
-   repeat interval  DENM service   submit same action as a new network packet
+   * - Operation
+     - What to compare with the original
+   * - First event trigger
+     - Record the action ID assigned by the DENM service.
+   * - First GeoBroadcast
+     - Record the originator and the network sequence number.
+   * - Local radio copy
+     - Same network packet and transmitter, different transmission time.
+   * - Forwarding by a relay
+     - Same network packet, different transmitter.
+   * - Timed service repetition
+     - Same action ID, new network sequence number.
+
+The last three rows describe different ways to see another transmission.
+A relay can forward a packet even if the source never repeats the warning.
 
 The action ID identifies the warning across service repetitions. Originator
 and GeoBroadcast sequence identify a network packet. Radio copies and relay

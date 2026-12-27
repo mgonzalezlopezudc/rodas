@@ -39,11 +39,17 @@ called ``ecuA``. Keep a single receiving electronic control unit, ``ecuB``.
 Send one four-byte frame at 1 ms and another at 3 ms on a 500 kbit/s bus.
 These are the inputs of a dedicated CAN test. It has no radio or brakes.
 
-.. code-block:: text
+.. container:: message-path
 
-   ecuA sends     bus observes        ecuB receives       host sees
-   0x205 at 1 ms  ACK from which port?  lower interface -> filter -> ?
-   0x305 at 3 ms  ACK from which port?  lower interface -> filter -> ?
+   Four observations for each offer
+
+   #. **Sender** Offer ``0x205`` at 1 ms and ``0x305`` at 3 ms.
+   #. **Bus** Which port acknowledges each frame?
+   #. **Receiver MAC** Which identifiers arrive before filtering?
+   #. **Host** Which identifiers pass the filter?
+
+   Give each offer its own row in your notes. A single total at the host
+   cannot tell you where the other frame disappeared.
 
 Before looking at the test, predict what you could infer if the sender
 reported two successes. You would know that both transmissions completed.

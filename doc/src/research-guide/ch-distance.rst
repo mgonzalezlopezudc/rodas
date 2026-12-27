@@ -12,7 +12,7 @@ alone is not bumper clearance.
 
 At 12 m/s, one 10 ms step corresponds to 12 × 0.010 = 0.12 m. In one
 short-gap case distributed and zonal commands reached the actuator before
-the 810 ms submission, while domain reached it at 812.146 ms. The first
+the 810 ms traffic update, while domain reached it at 812.146 ms. The first
 slower samples were 820 ms and 830 ms. Distributed stopped with 5 cm
 clearance. Domain made contact. The extra 12 cm of rear travel exceeds
 that margin, but this calculation is specific to the paired trajectories.

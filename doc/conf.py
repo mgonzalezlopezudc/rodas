@@ -23,7 +23,17 @@ def add_section_navigation(app, pagename, templatename, context, doctree):
         context["furo_navigation_tree"] = get_navigation_tree(tree)
 
 
+def link_full_size_figures(app, doctree):
+    """Let Sphinx link unsized diagrams to the original for close inspection."""
+    for image in doctree.findall(nodes.image):
+        if (image.parent and not isinstance(image.parent, nodes.reference)
+                and not any(key in image for key in ("width", "height", "scale"))
+                and "no-scaled-link" not in image["classes"]):
+            image["width"] = "100%"
+
+
 def setup(app):
+    app.connect("doctree-read", link_full_size_figures)
     app.connect("html-page-context", add_section_navigation, priority=600)
     app.add_lexer("ned", TextLexer)
     for role in ("ned", "cpp", "par", "msg", "fun", "gate"):

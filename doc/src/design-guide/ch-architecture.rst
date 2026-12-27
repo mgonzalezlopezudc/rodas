@@ -8,18 +8,45 @@
    :width: 100%
 
 A warning can reach the same actuator through different onboard layouts.
-The choice changes which link, processor and scheduled opportunity the
-command must traverse. Use one legend for all three paths below.
+In a **distributed** layout each function runs close to the device it
+controls. A **domain** groups related functions, such as powertrain
+control. A **zone** groups devices by location, even when they perform
+unrelated tasks. Follow the brake command in each example. Where could
+it have to wait for a processor or a transmission slot?
 
-.. code-block:: text
+.. raw:: html
 
-   R = rear radio   C = CAN   P = processor   G = gateway
-   F = FlexRay      E = Ethernet             A = actuator   M = monitor
-
-   Distributed  R -> C -> P -> A
-   Domain       R -> C -> P -> G -> F -> A
-                                \-> E -> M
-   Zonal        R -> C -> front zone -> E -> P -> gated E -> A
+   <figure class="route-map" aria-label="Three paths from a received warning to the brakes">
+     <p>Three paths from a received warning to the brakes</p>
+     <div class="path-label">Distributed</div>
+     <ol aria-label="Distributed">
+       <li>Rear radio</li>
+       <li>CAN</li>
+       <li>Brake ECU</li>
+       <li>Actuator</li>
+     </ol>
+     <div class="path-label">Domain</div>
+     <ol aria-label="Domain">
+       <li>Rear radio</li>
+       <li>CAN</li>
+       <li>Domain ECU</li>
+       <li>Gateway</li>
+       <li>FlexRay</li>
+       <li>Actuator</li>
+     </ol>
+     <div class="branch">At the gateway, a second copy travels by Ethernet to the monitor.</div>
+     <div class="path-label">Zonal</div>
+     <ol aria-label="Zonal">
+       <li>Rear radio</li>
+       <li>CAN</li>
+       <li>Front zone</li>
+       <li>Ethernet uplink</li>
+       <li>Central ECU</li>
+       <li>Timed Ethernet</li>
+       <li>Actuator</li>
+     </ol>
+     <p>The green endpoint requests a change in speed. Only one layout is active per run. A monitor can record a copy even if the actuator never gets one.</p>
+   </figure>
 
 The domain monitor is a separate mirror branch. A monitor receipt does not
 prove the actuator received the FlexRay slot. The `platform source
@@ -52,7 +79,9 @@ configurations <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/au
 The incident is at 898 ms. The documented actuator times are 899.486 ms
 for distributed and 902.146 ms for domain. The 900 ms traffic update lies
 between them. Predict the first lower speed sample with 100 ms traffic
-steps. It is 1.000 s for distributed and 1.100 s for domain. The difference
+steps. It is 1.000 s for distributed and 1.100 s for domain. The distributed
+command is available at the 900 ms update. The domain
+command arrives just after it and waits for the next update. The difference
 is one traffic step even though the actuator difference is only 2.660 ms.
 Inspect the actuator event and sampled speed separately. A visualized domain
 run shows the mirror and actuator branches, as in the

@@ -9,6 +9,9 @@ rider report or a roadside warning can prompt the car to stop short.
 
 Watch the recordings directly or use the :doc:`extended INET release
 build </COMPATIBILITY>` with SUMO and Qtenv to step through the encounter.
+For the commands below, source ``setenv`` at the RODAS root and change
+to ``showcases/wireless/itsg5/salzburg``. The later Qtenv walkthrough
+shows these steps explicitly.
 
 .. raw:: html
 
@@ -122,7 +125,8 @@ for the age of the position fix. If the projected line misses the
 crossing by more than 2 m, the application ignores the report. Otherwise
 it compares the predicted arrival times of the two front ends.
 
-At 0.850 s the car is still 2.03 s away. The next report arrives at
+At 0.850 s the predicted time for the car to reach the crossing is still
+2.03 s. The next report arrives at
 0.950200 s. The car now predicts **1.93 s for itself and 1.67 s for
 the rider**. Both are within two seconds and the gap is less than
 half a second. The car immediately requests braking over the Controller

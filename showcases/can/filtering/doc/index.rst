@@ -155,8 +155,13 @@ Run the experiment
    cd showcases/can/filtering
    rodas --release -u Cmdenv -r 0 -c VirtualChannelFiltering
    rodas --release -u Cmdenv -r 0 -c UnfilteredComparison
-   tshark -r - -c 6 < results/canxl_backbone.pcap
    python3 plot_results.py
+
+Optionally inspect the first six captured frames with TShark:
+
+.. code-block:: bash
+
+   tshark -r - -c 6 < results/canxl_backbone.pcap
 
 Download :download:`omnetpp.ini <../omnetpp.ini>`,
 :download:`CanFilteringShowcase.ned <../CanFilteringShowcase.ned>`,

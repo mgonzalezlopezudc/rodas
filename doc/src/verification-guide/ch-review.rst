@@ -69,7 +69,16 @@ to 895 ms in the domain layout. Check that the actuator crosses the
 900 ms boundary, that both requests were accepted and that the first
 lower sample moves from 1,100 to 1,000 ms. The two rows of
 :doc:`the phase study </research-guide/ch-phase>` let you check the
-timing prediction. If the car is constrained, repeat with the same
+timing prediction.
+
+**Check your prediction.** In the domain layout an incident at 898 ms
+reaches the actuator at 902.146 ms. Move the incident to 895 ms and it
+arrives at 897.146 ms. Those 5 ms put the two commands on opposite sides
+of the 900 ms update. The first lower speed sample moves a full traffic
+step earlier. Seeing 15 m/s at 1,000 ms alone could never tell you
+whether the warning was lost or the command was waiting for that update.
+
+If the car is constrained, repeat with the same
 leader trajectory and no warning to isolate its contribution.
 
 **What remains open?** Even a correct prediction of the first speed

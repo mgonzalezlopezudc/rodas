@@ -85,7 +85,7 @@ Glossary
       the data before transmission begins. See :doc:`/developers-guide/ch-flexray`.
 
    SOME/IP
-      Scalable service-Oriented MiddlewarE over IP. Clients discover
+      Scalable service-Oriented Middleware over IP. Clients discover
       providers and invoke services on the vehicle network. See
       :doc:`/users-guide/ch-someip`.
 

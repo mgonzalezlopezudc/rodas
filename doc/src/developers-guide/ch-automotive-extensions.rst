@@ -153,19 +153,31 @@ interpreting the full run.
 Follow identity through conversion
 ----------------------------------
 
-The :doc:`automotive Ethernet lab </users-guide/ch-automotive-ethernet>`
-compares the actuator and monitoring paths. The `gateway declaration
+Recall the actuator and monitoring paths in
+:doc:`the vehicle platform </users-guide/ch-automotive-platform>`.
+The monitor receives a copy over :doc:`switched Ethernet
+</users-guide/ch-automotive-ethernet>`. How can you match it to the
+command sent to the actuator? The `gateway declaration
 <../ned/rodas.applications.automotive.gateway.CanGateway.html>`__ exposes
 ``processingTime`` and queue capacity. Follow service completion in the
 `gateway handler <../cpp/CanGateway_8cc.html>`__ and the command layout in
 ``BrakeCommand.h``.
 
-.. code-block:: text
+.. list-table:: One command, two outputs
+   :header-rows: 1
+   :class: observation-table
 
-   input arrival     gateway queue    admit CAN packet or drop on capacity
-   service finish    gateway         write FlexRay buffer and Ethernet copy
-   slot boundary     controller      select buffer value for this slot
-   reception         actuator/sink   decode command and check validity
+   * - Stage
+     - Observation
+   * - Arrival
+     - The gateway admits the CAN packet or drops it if the queue is full.
+   * - Service completion
+     - The gateway writes the FlexRay buffer and sends the Ethernet copy.
+   * - Slot boundary
+     - The FlexRay controller selects the buffered value for this slot.
+   * - Reception
+     - Check the command at each destination. The monitor can receive
+       its copy before the actuator.
 
 The command serial and generation time are carried in the command snapshot.
 They identify the same demand across conversions. The packet tree ID can
@@ -185,3 +197,6 @@ under load, so inspect admission and completion as well as the actuator.
 The snapshot's serial and generation time should still match across the
 conversion. A mismatched serial or an output before service completion would
 contradict the intended path.
+
+The actuator has accepted a command. When can you see the vehicle
+slow down? :doc:`ch-sumo` follows the command into the traffic simulator.

@@ -18,6 +18,8 @@ The `stopping-margin study <https://github.com/mgonzalezlopezudc/rodas/blob/main
 estimates the rear car's delay budget from received position and speed
 reports and assumed braking limits. A budget is the time the rear could
 continue at its current speed before braking must begin under the model.
+The estimate depends on how hard both vehicles can brake.
+
 The front sender projects reports to onset, subtracts vehicle length to
 estimate the gap and selects 15 ms spacing when the estimated budget is at
 most 50 ms. Otherwise it uses the load-based selection. Missing or unusable
@@ -57,10 +59,11 @@ fallback when reports are missing.
 The point and conservative policies recorded 31 and 29 contacts. Three
 contacts were avoided and one added, so the net gain is 2/128 = 1.56
 percentage points, below the five-point target. Exact limits recorded 34
-contacts despite improving urgency classification. A more accurate label
-need not make a particular transmission arrive sooner. Four discordant
-pairs provide little evidence for a reliable reduction. The chosen error
-range is a sensitivity assumption, not a calibrated sensor specification.
+contacts despite improving urgency classification. Why can a more accurate
+estimate lead to a worse outcome? Changing the spacing also changes which
+transmissions encounter competing radio traffic. Only four pairs changed
+their contact outcome, so the evidence for a reduction is weak. The study
+varies the assumed error to see how sensitive the result is to it.
 
 Try it
 ------
