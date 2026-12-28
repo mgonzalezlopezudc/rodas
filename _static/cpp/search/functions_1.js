@@ -14,12 +14,14 @@ var searchData=
   ['boolean_11',['boolean',['../classinet_1_1its_1_1vam_1_1anonymous__namespace_02VamCodec_8cc_03_1_1Codec.html#a857dd719c8ed469e7454a39587cd519e',1,'inet::its::vam::anonymous_namespace{VamCodec.cc}::Codec']]],
   ['bounded_12',['bounded',['../classinet_1_1flexray_1_1FlexRayClockCorrection.html#a7f52c753c3496ebd10bab91e45e80def',1,'inet::flexray::FlexRayClockCorrection']]],
   ['brakecontrol_13',['BrakeControl',['../classinet_1_1automotive_1_1BrakeControl.html#a3225bd86163d4c281a6c22558b77be97',1,'inet::automotive::BrakeControl']]],
-  ['broadcastcontrol_14',['broadcastControl',['../classinet_1_1physicallayer_1_1CanBus.html#a50f8a7f90baa09f35706ae4456f8d225',1,'inet::physicallayer::CanBus']]],
-  ['btpsocket_15',['BtpSocket',['../classinet_1_1BtpSocket.html#ab469ad4b0c0393906efd5cf3e4bafa48',1,'inet::BtpSocket']]],
-  ['buffereventkindname_16',['bufferEventKindName',['../namespaceinet_1_1flexray_1_1anonymous__namespace_02FlexRayEventRecorder_8cc_03.html#ac5d22db5a4ec69f12808660a26cde10c',1,'inet::flexray::anonymous_namespace{FlexRayEventRecorder.cc}']]],
-  ['buildarbitrationbits_17',['buildArbitrationBits',['../classinet_1_1can_1_1CanBitTiming.html#a99007ef74cc30305bf297885fe816428',1,'inet::can::CanBitTiming']]],
-  ['buildframebitstream_18',['buildFrameBitstream',['../classinet_1_1can_1_1CanBitTiming.html#a15601feb1643cc40b5f5104f046e7665',1,'inet::can::CanBitTiming']]],
-  ['buildpayloadbytes_19',['buildPayloadBytes',['../classinet_1_1automotive_1_1BrakeCanApp.html#a2e581373129766d98db63b41c4af7393',1,'inet::automotive::BrakeCanApp::buildPayloadBytes()'],['../classinet_1_1can_1_1CanApp.html#a83eb04938f077d199f2437e1294b7a4f',1,'inet::can::CanApp::buildPayloadBytes()'],['../classinet_1_1can_1_1CanDataApp.html#a42cb7a5202f64a0c7d0fbce34a789c76',1,'inet::can::CanDataApp::buildPayloadBytes()'],['../classinet_1_1can_1_1CanSignalApp.html#a03f9ba4bf9bf376cfe7086244aa97633',1,'inet::can::CanSignalApp::buildPayloadBytes()']]],
-  ['buildrawcontrolprefix_20',['buildRawControlPrefix',['../namespaceinet_1_1can_1_1anonymous__namespace_02CanBitTiming_8cc_03.html#a405425952f9317226c79c020421529c1',1,'inet::can::anonymous_namespace{CanBitTiming.cc}']]],
-  ['bytes_21',['bytes',['../classinet_1_1its_1_1UperWriter.html#aba258e71048283cf46a554f4cc407479',1,'inet::its::UperWriter']]]
+  ['brakesecurity_14',['BrakeSecurity',['../classinet_1_1automotive_1_1BrakeSecurity.html#af51b0db76d8ea8185cff5bf201e91db8',1,'inet::automotive::BrakeSecurity']]],
+  ['broadcastcontrol_15',['broadcastControl',['../classinet_1_1physicallayer_1_1CanBus.html#a50f8a7f90baa09f35706ae4456f8d225',1,'inet::physicallayer::CanBus']]],
+  ['btpsocket_16',['BtpSocket',['../classinet_1_1BtpSocket.html#ab469ad4b0c0393906efd5cf3e4bafa48',1,'inet::BtpSocket']]],
+  ['buffer_17',['Buffer',['../classinet_1_1automotive_1_1acf_1_1Buffer.html#a85cfc5e1f62f55105d229844cac7e37c',1,'inet::automotive::acf::Buffer']]],
+  ['buffereventkindname_18',['bufferEventKindName',['../namespaceinet_1_1flexray_1_1anonymous__namespace_02FlexRayEventRecorder_8cc_03.html#ac5d22db5a4ec69f12808660a26cde10c',1,'inet::flexray::anonymous_namespace{FlexRayEventRecorder.cc}']]],
+  ['buildarbitrationbits_19',['buildArbitrationBits',['../classinet_1_1can_1_1CanBitTiming.html#a99007ef74cc30305bf297885fe816428',1,'inet::can::CanBitTiming']]],
+  ['buildframebitstream_20',['buildFrameBitstream',['../classinet_1_1can_1_1CanBitTiming.html#a15601feb1643cc40b5f5104f046e7665',1,'inet::can::CanBitTiming']]],
+  ['buildpayloadbytes_21',['buildPayloadBytes',['../classinet_1_1can_1_1CanNmDemo.html#aed3dd5f67680ff584734611583296ce5',1,'inet::can::CanNmDemo::buildPayloadBytes()'],['../classinet_1_1automotive_1_1BrakeCanApp.html#a2e581373129766d98db63b41c4af7393',1,'inet::automotive::BrakeCanApp::buildPayloadBytes()'],['../classinet_1_1can_1_1CanApp.html#a83eb04938f077d199f2437e1294b7a4f',1,'inet::can::CanApp::buildPayloadBytes()'],['../classinet_1_1can_1_1CanDataApp.html#a42cb7a5202f64a0c7d0fbce34a789c76',1,'inet::can::CanDataApp::buildPayloadBytes()'],['../classinet_1_1can_1_1CanSignalApp.html#a03f9ba4bf9bf376cfe7086244aa97633',1,'inet::can::CanSignalApp::buildPayloadBytes()']]],
+  ['buildrawcontrolprefix_22',['buildRawControlPrefix',['../namespaceinet_1_1can_1_1anonymous__namespace_02CanBitTiming_8cc_03.html#a405425952f9317226c79c020421529c1',1,'inet::can::anonymous_namespace{CanBitTiming.cc}']]],
+  ['bytes_23',['bytes',['../classinet_1_1its_1_1UperWriter.html#aba258e71048283cf46a554f4cc407479',1,'inet::its::UperWriter']]]
 ];

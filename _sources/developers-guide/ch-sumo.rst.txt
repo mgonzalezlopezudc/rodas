@@ -1,7 +1,9 @@
 .. _dg:cha:sumo:
 
-Eclipse SUMO Integration Architecture
-=====================================
+.. _eclipse-sumo-integration-architecture:
+
+32. Coupling traffic and network events
+=======================================
 
 .. figure:: figures/landscapes/dev-sumo.webp
    :alt: An engineer compares the positions of a bus and a car on a seafront
@@ -49,14 +51,27 @@ by the application.
 Who owns the traffic state?
 ---------------------------
 
-.. figure:: figures/dev_sumo_classes.png
-   :align: center
-   :width: 100%
-   :alt: The scenario manager owns a SUMO session. Vehicle and pedestrian mobility modules consume its observations.
+.. container::
+   :name: id1
 
-   The manager owns the traffic session. Each mobility module follows
-   one SUMO identifier. The radio cache behavior shown here applies to
-   the extended framework.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Where did this position come from?">
+        <p>Where did this position come from?</p>
+        <div class="path-label">At a traffic update</div>
+        <ol aria-label="At a traffic update">
+          <li class="device server">Session reads SUMO state</li>
+          <li class="device manager">Manager publishes a snapshot</li>
+          <li>Mobility module looks up its ID</li>
+        </ol>
+        <div class="path-label">When a vehicle leaves</div>
+        <ol aria-label="When a vehicle leaves">
+          <li>ID disappears from traffic</li>
+          <li>Node manager removes the dynamic host</li>
+          <li>Mobility module releases its binding</li>
+        </ol>
+        <p>A missing radio packet alone cannot tell you that the car left. Check the traffic snapshot for its ID first. The removal path applies to dynamically managed hosts.</p>
+      </figure>
 
 * :cpp:`SumoSession` permits one active session per simulator process.
   It provides ``advance()``, observation readers and commands for

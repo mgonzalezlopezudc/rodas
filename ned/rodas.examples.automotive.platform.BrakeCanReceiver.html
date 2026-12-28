@@ -230,13 +230,15 @@ can: CanInterface {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.platform.BrakeCanReceiver-usage.png" width="383" height="190" usemap="#rodas.examples.automotive.platform.BrakeCanReceiver-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.platform.BrakeCanReceiver-usage.png" width="425" height="190" usemap="#rodas.examples.automotive.platform.BrakeCanReceiver-usage"/>
 <map id="rodas.examples.automotive.platform.BrakeCanReceiver-usage" name="rodas.examples.automotive.platform.BrakeCanReceiver-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="125,81,266,109"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="6,157,119,185"/>
-<area shape="rect" id="node3" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="143,157,248,185"/>
-<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="272,157,378,185"/>
-<area shape="rect" id="node5" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="133,6,258,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="155,81,296,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="36,157,149,185"/>
+<area shape="rect" id="node3" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="173,157,278,185"/>
+<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="302,157,408,185"/>
+<area shape="rect" id="node5" href="rodas.examples.automotive.authentication.BrakeExperiment.html" target="_parent" title="Network BrakeExperiment" alt="" coords="6,6,139,33"/>
+<area shape="rect" id="node6" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="163,6,288,33"/>
+<area shape="rect" id="node7" href="rodas.examples.automotive.vehicle.VehicleZones.html" target="_parent" title="Network VehicleZones" alt="" coords="311,6,420,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -254,9 +256,22 @@ Unresolved types are missing from the diagram.</p>
       <th class="description">Description</th>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.authentication.BrakeExperiment" href="rodas.examples.automotive.authentication.BrakeExperiment.html">BrakeExperiment</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.platform.VehiclePlatform" href="rodas.examples.automotive.platform.VehiclePlatform.html">VehiclePlatform</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.vehicle.VehicleZones" href="rodas.examples.automotive.vehicle.VehicleZones.html">VehicleZones</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A warning received by the rear car triggers an authenticated snapshot.
+Both camera flows share the zone uplink with the tunneled CAN FD data.</p>
+</td>
    </tr>
 </table>
 <h3 class="subtitle">Extends</h3>

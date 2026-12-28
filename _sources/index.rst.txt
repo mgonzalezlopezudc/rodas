@@ -45,9 +45,15 @@ Choose a first experiment
   <showcases/mobility/sumo/doc/index>` first changes a car's speed.
   The :doc:`motorway study <showcases/wireless/itsg5/highway/doc/index>`
   combines traffic, radio coverage and driver response.
+* **Against the clock** — In :doc:`A split second on the road
+  <showcases/automotive/replay/index>`, change when a car slows down,
+  who goes first at a merge or how many bytes reach a listener.
 * **At a crossing** — Replay :doc:`a right turn in Salzburg
   <showcases/wireless/itsg5/salzburg/doc/index>`, then compare a rider's
   direct ITS-G5 reports with a roadside warning. Follow both paths to the brakes.
+* **After dark** — Try :doc:`three interactive experiments
+  <showcases/automotive/afterdark/index>`. Wake a door lock, look past
+  a van and find out why the sixth warning never arrives.
 
 .. toctree::
    :caption: Getting started
@@ -61,27 +67,29 @@ Choose a first experiment
    :caption: I. Inside the vehicle
    :maxdepth: 3
 
-   1. From a warning to the brakes <users-guide/ch-automotive-overview>
-   2. Polling a door switch with LIN <users-guide/ch-lin>
-   3. Competing for the CAN bus <users-guide/ch-can>
-   4. Measuring a frame’s delay <users-guide/ch-reading-results>
-   5. Reserving time with FlexRay <users-guide/ch-flexray>
-   6. Sharing an Ethernet backbone <users-guide/ch-automotive-ethernet>
-   7. Finding a service with SOME/IP <users-guide/ch-someip>
-   8. Following the brake command <users-guide/ch-automotive-platform>
+   users-guide/ch-automotive-overview
+   users-guide/ch-lin
+   users-guide/ch-can
+   users-guide/ch-reading-results
+   users-guide/ch-flexray
+   users-guide/ch-automotive-ethernet
+   users-guide/ch-someip
+   users-guide/ch-automotive-platform
 
 .. toctree::
    :caption: II. On the road
    :maxdepth: 3
 
-   9. When SUMO changes the speed <users-guide/ch-sumo>
-   10. Reaching other cars with ITS-G5 <users-guide/ch-its-g5>
-   11. Measuring the effect on traffic <users-guide/ch-cooperative-driving>
+   users-guide/ch-sumo
+   users-guide/ch-its-g5
+   users-guide/ch-cooperative-driving
 
 .. toctree::
    :caption: III. Experiments in automotive communications
    :maxdepth: 4
 
+   showcases/automotive/afterdark/index
+   showcases/automotive/replay/index
    showcases/automotive/communications/doc/index
    showcases/can/index
    showcases/flexray/index
@@ -120,12 +128,12 @@ Choose a first experiment
    :caption: VI. Inside the simulator
    :maxdepth: 3
 
-   28. Translating a protocol into a model <developers-guide/ch-modeling>
-   29. CAN and ISO-TP <developers-guide/ch-can>
-   30. FlexRay <developers-guide/ch-flexray>
-   31. Gateways, processors and services <developers-guide/ch-automotive-extensions>
-   32. Coupling traffic and network events <developers-guide/ch-sumo>
-   33. Vehicular radio services <developers-guide/ch-its-g5>
+   developers-guide/ch-modeling
+   developers-guide/ch-can
+   developers-guide/ch-flexray
+   developers-guide/ch-automotive-extensions
+   developers-guide/ch-sumo
+   developers-guide/ch-its-g5
 
 .. toctree::
    :caption: VII. Can we trust the simulation?
@@ -133,7 +141,7 @@ Choose a first experiment
 
    verification-guide/ch-correctness
    verification-guide/ch-requirements
-   36. How RODAS verifies its models <developers-guide/ch-test-management>
+   developers-guide/ch-test-management
    verification-guide/ch-blind-spots
    verification-guide/ch-boundaries
    verification-guide/ch-fidelity

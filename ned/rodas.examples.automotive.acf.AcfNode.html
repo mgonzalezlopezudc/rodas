@@ -1,0 +1,1461 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="OMNeT++ NED doc generator"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+<link rel="stylesheet" href="../_static/ned/material-icons.css">
+<link rel="stylesheet" href="../_static/ned/material.blue-light_blue.min.css">
+<link rel="stylesheet" href="../_static/ned/style.css" type="text/css" />
+
+<script type="text/javascript" src="../_static/ned/jquery.js"></script>
+<script type="text/javascript" src="../_static/ned/navtreedata.js"></script>
+<script type="text/javascript" src="../_static/ned/navtree.js"></script>
+<title>AcfNode</title>
+</head>
+<body>
+
+<div class="mdl-layout mdl-js-layout mdl-layout--fixed-drawer">
+  <div class="drawer mdl-layout__drawer">
+    <a href="../index.html">RODAS documentation</a><nav id="side-nav" class="mdl-navigation">
+      <div id="nav-tree">
+        <div id="nav-tree-contents">
+          <div id="nav-sync" class="sync"></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script type="text/javascript">
+  $(document).ready(function(){initNavTree(location.pathname.split("/").slice(-1).toString(),'');});
+  </script>
+
+  <main class="mdl-layout__content">
+    <header class="mdl-layout__header">
+      <div id="top" class="mdl-layout__header-row">
+        <span class="mdl-layout-title">AcfNode</span>
+        <div class="mdl-layout-spacer"></div>
+  <!--
+        <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable">
+          <label class="mdl-button mdl-js-button mdl-button--icon" for="search">
+            <i class="material-icons">search</i>
+          </label>
+          <div class="mdl-textfield__expandable-holder">
+            <input class="mdl-textfield__input" type="text" id="search" />
+            <label class="mdl-textfield__label" for="search">Enter your query...</label>
+          </div>
+        </div>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon">
+          <i class="material-icons">code</i>
+        </button>
+        <button class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--icon" id="hdrbtn">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <ul class="mdl-menu mdl-js-menu mdl-js-ripple-effect mdl-menu--bottom-right" for="hdrbtn">
+          <li class="mdl-menu__item">OMNeT++ Website</li>
+        </ul>
+  -->
+      </div>
+    </header>
+
+    <div id="doc-content">
+
+    <p>Package: <a class="reference-ned" href="packages.html#rodas_examples_automotive_acf">rodas.examples.automotive.acf</a></p>
+<h2 class="comptitle" style="float: left;">AcfNode</h2>
+<span class="mdl-chip" style="float: right; margin-top: 6pt; background-color: #00ff0040;">
+    <span class="mdl-chip__text">compound module</span>
+</span><div style="clear: both;"/>
+<p>(no description)</p>
+<img src="../_static/ned/rodas.examples.automotive.acf.AcfNode-type.png" width="560" height="544" ismap="yes" usemap="#type-diagram"/><map name="type-diagram">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html" title="status : NodeStatus
+[from inet] ↗
+
+Keeps track of the status of the network node (up, down, etc.) for other modules, and also displays...
+
+Source:
+status: NodeStatus if hasStatus {
+    @display(&quot;p=125,80;is=s&quot;);
+}" alt="status : NodeStatus
+[from inet] ↗
+
+Keeps track of the status of the network node (up, down, etc.) for other modules, and also displays...
+
+Source:
+status: NodeStatus if hasStatus {
+    @display(&quot;p=125,80;is=s&quot;);
+}" coords="37,63,78,112">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.clock.contract.IClock.html" title="clock : like IClock
+
+IClock [from inet] ↗: Interface for clock models.
+
+Source:
+clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
+    @display(&quot;p=125,320;is=s&quot;);
+}" alt="clock : like IClock
+
+IClock [from inet] ↗: Interface for clock models.
+
+Source:
+clock: &lt;default(&quot;&quot;)&gt; like IClock if typename != &quot;&quot; {
+    @display(&quot;p=125,320;is=s&quot;);
+}" coords="40,169,75,218">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyStorage.html" title="energyStorage : like IEnergyStorage
+
+IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
+
+Source:
+energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
+    @display(&quot;p=125,400;is=s&quot;);
+}" alt="energyStorage : like IEnergyStorage
+
+IEnergyStorage [from inet] ↗: The energy storage models describe devices that absorb energy produced by generators, and provide...
+
+Source:
+energyStorage: &lt;default(&quot;&quot;)&gt; like IEnergyStorage if typename != &quot;&quot; {
+    @display(&quot;p=125,400;is=s&quot;);
+}" coords="7,205,107,254">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyManagement.html" title="energyManagement : like IEnergyManagement
+
+IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
+
+Source:
+energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
+    @display(&quot;p=125,480;is=s&quot;);
+}" alt="energyManagement : like IEnergyManagement
+
+IEnergyManagement [from inet] ↗: The energy management models monitor an energy storage, estimate its state, and control the...
+
+Source:
+energyManagement: &lt;default(&quot;&quot;)&gt; like IEnergyManagement if typename != &quot;&quot; {
+    @display(&quot;p=125,480;is=s&quot;);
+}" coords="-12,240,126,289">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.power.contract.IEnergyGenerator.html" title="energyGenerator : like IEnergyGenerator
+
+IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
+
+Source:
+energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
+    @display(&quot;p=125,560;is=s&quot;);
+}" alt="energyGenerator : like IEnergyGenerator
+
+IEnergyGenerator [from inet] ↗: The energy generator models describe the energy generation process of devices over time.
+
+Source:
+energyGenerator: &lt;default(&quot;&quot;)&gt; like IEnergyGenerator if typename != &quot;&quot; {
+    @display(&quot;p=125,560;is=s&quot;);
+}" coords="-1,276,116,325">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.mobility.contract.IMobility.html" title="mobility : like IMobility
+
+IMobility [from inet] ↗: The module interface for mobility models.
+
+Source:
+mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
+    @display(&quot;p=125,160;is=s&quot;);
+}" alt="mobility : like IMobility
+
+IMobility [from inet] ↗: The module interface for mobility models.
+
+Source:
+mobility: &lt;default(&quot;&quot;)&gt; like IMobility if typename != &quot;&quot; {
+    @display(&quot;p=125,160;is=s&quot;);
+}" coords="29,98,85,147">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.IMeasurer.html" title="measurer : like IMeasurer
+
+IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
+
+Source:
+measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
+    @display(&quot;p=125,640;is=s&quot;);
+}" alt="measurer : like IMeasurer
+
+IMeasurer [from inet] ↗: Interface for all standalone measurement modules.
+
+Source:
+measurer: &lt;default(&quot;&quot;)&gt; like IMeasurer if typename != &quot;&quot; {
+    @display(&quot;p=125,640;is=s&quot;);
+}" coords="24,311,90,360">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html" title="environment : ExternalEnvironment
+[from inet] ↗
+
+Executes a setup command on the host OS during initialization and another teardown command during...
+
+Source:
+environment: ExternalEnvironment if hasEnvironment {
+    @display(&quot;p=125,800;is=s&quot;);
+}" alt="environment : ExternalEnvironment
+[from inet] ↗
+
+Executes a setup command on the host OS during initialization and another teardown command during...
+
+Source:
+environment: ExternalEnvironment if hasEnvironment {
+    @display(&quot;p=125,800;is=s&quot;);
+}" coords="13,382,101,431">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" title="interfaceTable : InterfaceTable
+[from inet] ↗
+
+Keeps the table of network interfaces.
+
+Source:
+interfaceTable: InterfaceTable {
+    @display(&quot;p=80,60&quot;);
+}" alt="interfaceTable : InterfaceTable
+[from inet] ↗
+
+Keeps the table of network interfaces.
+
+Source:
+interfaceTable: InterfaceTable {
+    @display(&quot;p=80,60&quot;);
+}" coords="-11,46,85,111">
+<area shape="rect" href="rodas.applications.automotive.gateway.AcfCanGateway.html" title="gateway : AcfCanGateway
+
+One native Ethernet peer and one local CAN interface.
+
+Source:
+gateway: AcfCanGateway {
+    @display(&quot;p=240,60&quot;);
+}" alt="gateway : AcfCanGateway
+
+One native Ethernet peer and one local CAN interface.
+
+Source:
+gateway: AcfCanGateway {
+    @display(&quot;p=240,60&quot;);
+}" coords="80,46,137,111">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="canDispatcher : MessageDispatcher
+[from inet] ↗
+
+Facilitates the interconnection of applications, protocols, and network interfaces, dispatching...
+
+Source:
+canDispatcher: MessageDispatcher {
+    @display(&quot;p=140,180&quot;);
+}" alt="canDispatcher : MessageDispatcher
+[from inet] ↗
+
+Facilitates the interconnection of applications, protocols, and network interfaces, dispatching...
+
+Source:
+canDispatcher: MessageDispatcher {
+    @display(&quot;p=140,180&quot;);
+}" coords="15,118,113,145">
+<area shape="rect" href="rodas.linklayer.can.CanInterface.html" title="can : CanInterface
+
+Connects a node's applications to one CAN bus.
+
+Source:
+can: CanInterface {
+    @display(&quot;p=140,320&quot;);
+}" alt="can : CanInterface
+
+Connects a node's applications to one CAN bus.
+
+Source:
+can: CanInterface {
+    @display(&quot;p=140,320&quot;);
+}" coords="42,159,90,228">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html" title="socket : EthernetSocketIo
+[from inet] ↗
+
+Provides Ethernet socket handling for generic applications.
+
+Source:
+socket: EthernetSocketIo {
+    interface = &quot;eth&quot;;
+    localAddress = parent.address;
+    remoteAddress = parent.peer;
+    protocol = &quot;tsn&quot;;
+    steal = true;
+    @display(&quot;p=340,120&quot;);
+}" alt="socket : EthernetSocketIo
+[from inet] ↗
+
+Provides Ethernet socket handling for generic applications.
+
+Source:
+socket: EthernetSocketIo {
+    interface = &quot;eth&quot;;
+    localAddress = parent.address;
+    remoteAddress = parent.peer;
+    protocol = &quot;tsn&quot;;
+    steal = true;
+    @display(&quot;p=340,120&quot;);
+}" coords="130,73,176,138">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" title="dispatcher : MessageDispatcher
+[from inet] ↗
+
+Facilitates the interconnection of applications, protocols, and network interfaces, dispatching...
+
+Source:
+dispatcher: MessageDispatcher {
+    @display(&quot;p=340,180&quot;);
+}" alt="dispatcher : MessageDispatcher
+[from inet] ↗
+
+Facilitates the interconnection of applications, protocols, and network interfaces, dispatching...
+
+Source:
+dispatcher: MessageDispatcher {
+    @display(&quot;p=340,180&quot;);
+}" coords="116,118,188,145">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html" title="encapsulation : EthernetEncapsulation
+[from inet] ↗
+
+Performs Ethernet II or Ethernet with LLC/SNAP encapsulation/decapsulation.
+
+Source:
+encapsulation: EthernetEncapsulation {
+    registerProtocol = true;
+    @display(&quot;p=340,250&quot;);
+}" alt="encapsulation : EthernetEncapsulation
+[from inet] ↗
+
+Performs Ethernet II or Ethernet with LLC/SNAP encapsulation/decapsulation.
+
+Source:
+encapsulation: EthernetEncapsulation {
+    registerProtocol = true;
+    @display(&quot;p=340,250&quot;);
+}" coords="104,130,200,195">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html" title="eth : EthernetInterface
+[from inet] ↗
+
+Represents an Ethernet network interface.
+
+Source:
+eth: EthernetInterface {
+    address = parent.address;
+    @display(&quot;p=340,320&quot;);
+}" alt="eth : EthernetInterface
+[from inet] ↗
+
+Represents an Ethernet network interface.
+
+Source:
+eth: EthernetInterface {
+    address = parent.address;
+    @display(&quot;p=340,320&quot;);
+}" coords="132,161,176,226">
+<area shape="rect" class="externaltype" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" title="capture : PcapRecorder
+[from inet] ↗
+
+Records PCAP traces of frames sent/received by other modules within the same host.
+
+Source:
+capture: PcapRecorder {
+    moduleNamePatterns = &quot;eth&quot;;
+    fileFormat = &quot;pcap&quot;;
+    @display(&quot;p=450,320&quot;);
+}" alt="capture : PcapRecorder
+[from inet] ↗
+
+Records PCAP traces of frames sent/received by other modules within the same host.
+
+Source:
+capture: PcapRecorder {
+    moduleNamePatterns = &quot;eth&quot;;
+    fileFormat = &quot;pcap&quot;;
+    @display(&quot;p=450,320&quot;);
+}" coords="175,161,227,226">
+</map>
+<h3 class="subtitle">Usage diagram</h3>
+<p>The following diagram shows usage relationships between types.
+Unresolved types are missing from the diagram.</p>
+<img src="../_static/ned/rodas.examples.automotive.acf.AcfNode-usage.png" width="1346" height="190" usemap="#rodas.examples.automotive.acf.AcfNode-usage"/>
+<map id="rodas.examples.automotive.acf.AcfNode-usage" name="rodas.examples.automotive.acf.AcfNode-usage">
+<area shape="rect" id="node1" href="rodas.examples.automotive.acf.AcfNode.html" target="_parent" title="Compound Module AcfNode" alt="" coords="607,81,683,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html" target="_parent" title="Simple Module InterfaceTable [from inet] ↗" alt="" coords="6,157,119,185"/>
+<area shape="rect" id="node3" href="rodas.applications.automotive.gateway.AcfCanGateway.html" target="_parent" title="Simple Module AcfCanGateway" alt="" coords="144,157,269,185"/>
+<area shape="rect" id="node4" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html" target="_parent" title="Compound Module EthernetInterface [from inet] ↗" alt="" coords="292,157,427,185"/>
+<area shape="rect" id="node5" href="rodas.linklayer.can.CanInterface.html" target="_parent" title="Compound Module CanInterface" alt="" coords="451,157,556,185"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html" target="_parent" title="Simple Module EthernetSocketIo [from inet] ↗" alt="" coords="579,157,711,185"/>
+<area shape="rect" id="node7" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html" target="_parent" title="Simple Module PcapRecorder [from inet] ↗" alt="" coords="735,157,845,185"/>
+<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html" target="_parent" title="Simple Module MessageDispatcher [from inet] ↗" alt="" coords="869,157,1018,185"/>
+<area shape="rect" id="node9" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html" target="_parent" title="Simple Module EthernetEncapsulation [from inet] ↗" alt="" coords="1043,157,1210,185"/>
+<area shape="rect" id="node10" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="1234,157,1341,185"/>
+<area shape="rect" id="node11" href="rodas.examples.automotive.acf.AcfNetwork.html" target="_parent" title="Network AcfNetwork" alt="" coords="379,6,476,33"/>
+<area shape="rect" id="node12" href="rodas.examples.automotive.authentication.BrakeExperiment.html" target="_parent" title="Network BrakeExperiment" alt="" coords="501,6,634,33"/>
+<area shape="rect" id="node13" href="rodas.examples.automotive.policing.CameraNetwork.html" target="_parent" title="Network CameraNetwork" alt="" coords="659,6,786,33"/>
+<area shape="rect" id="node14" href="rodas.examples.automotive.vehicle.VehicleZones.html" target="_parent" title="Network VehicleZones" alt="" coords="809,6,918,33"/>
+</map>
+<h3 class="subtitle">Inheritance diagram</h3>
+<p>The following diagram shows inheritance relationships for this type.
+Unresolved types are missing from the diagram.</p>
+<img src="../_static/ned/rodas.examples.automotive.acf.AcfNode-inheritance.png" width="98" height="114" usemap="#rodas.examples.automotive.acf.AcfNode-inheritance"/>
+<map id="rodas.examples.automotive.acf.AcfNode-inheritance" name="rodas.examples.automotive.acf.AcfNode-inheritance">
+<area shape="rect" id="node1" href="rodas.examples.automotive.acf.AcfNode.html" target="_parent" title="Compound Module AcfNode" alt="" coords="11,81,87,109"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html" target="_parent" title="Compound Module NodeBase [from inet] ↗" alt="" coords="6,6,93,33"/>
+</map>
+<h3 class="subtitle">Used in</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.acf.AcfNetwork" href="rodas.examples.automotive.acf.AcfNetwork.html">AcfNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.authentication.BrakeExperiment" href="rodas.examples.automotive.authentication.BrakeExperiment.html">BrakeExperiment</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.policing.CameraNetwork" href="rodas.examples.automotive.policing.CameraNetwork.html">CameraNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.vehicle.VehicleZones" href="rodas.examples.automotive.vehicle.VehicleZones.html">VehicleZones</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A warning received by the rear car triggers an authenticated snapshot.
+Both camera flows share the zone uplink with the tunneled CAN FD data.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Extends</h3>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.node.base.NodeBase [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.node.base.NodeBase.html">NodeBase</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>The fundamental infrastructure for all network nodes focusing on non-communication
+aspects of network nodes.</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Parameters</h3>
+<table class="paramstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="inherited">
+      <td>displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>hasStatus</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>hasEnvironment</td>
+      <td>bool</td>
+      <td>false</td>
+      <td></td>
+   </tr>
+   <tr class="inherited">
+      <td>osgModel</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>3D model for OSG visualization, no 3D model by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>osgModelColor</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tint color, no colorization by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>canvasImage</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Image for canvas visualization, no image by default</p>
+</td>
+   </tr>
+   <tr class="inherited">
+      <td>canvasImageColor</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Tint color, no colorization by default</p>
+</td>
+   </tr>
+   <tr class="local">
+      <td>address</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>peer</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Properties</h3>
+<table class="propertiestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="value">Value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td>class</td>
+      <td>NodeBase</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>networkNode</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>labels</td>
+      <td>node</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td>display</td>
+      <td>i=rodas/automotive_gateway</td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Gates</h3>
+<table class="gatestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Direction</th>
+      <th class="gatesize">Size</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>bus</td>
+      <td>inout</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>ethernet</td>
+      <td>inout</td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Statistics</h3>
+<table class="statisticstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="title">Title</th>
+      <th class="source">Source</th>
+      <th class="record">Record</th>
+      <th class="unit">Unit</th>
+      <th class="interpolationmode">Interpolation Mode</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr class="local">
+      <td>confirmed</td>
+      <td></td>
+      <td>can.mac.canTransmissionConfirmed</td>
+      <td>count, vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>ingress</td>
+      <td></td>
+      <td>packetBytes(can.mac.packetSentToUpper)</td>
+      <td>vector</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr class="local">
+      <td>ethernetStart</td>
+      <td></td>
+      <td>eth.mac.transmissionStarted</td>
+      <td>vector(count)</td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
+<h3 class="subtitle">Unassigned submodule parameters</h3>
+<table class="deepparamstable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="defaultvalue">Default value</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{stateStr}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.lifecycle.NodeStatus [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.lifecycle.NodeStatus.html">status</a>.initialStatus</td>
+      <td>string</td>
+      <td>"UP"</td>
+      <td>
+<p>TODO @signal, @statistic</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.initStage</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Initialization stage for the setup command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.globalNamespace</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Create new network namespaces under /var/run/netns/ (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.namespace</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Name of the host OS network namespace (optional) (Linux only)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.setupCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.ExternalEnvironment [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.ExternalEnvironment.html">environment</a>.teardownCommand</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>A host OS system command</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"{numInterfaces} interfaces"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">interfaceTable</a>.displayAddresses</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Whether to display IP addresses on links</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.direction</td>
+      <td>string</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.busId</td>
+      <td>int</td>
+      <td>1</td>
+      <td>
+<p>ACF bus number for the mapped pair</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.transmitStream</td>
+      <td>int</td>
+      <td>1</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.receiveStream</td>
+      <td>int</td>
+      <td>1</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.transmitId</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+-1 admits all local data frame IDs
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.receiveId</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+-1 admits all remote data frame IDs
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.initialSequence</td>
+      <td>int</td>
+      <td>0</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.maxPayload</td>
+      <td>int</td>
+      <td>1500B</td>
+      <td>
+<p>Includes the TSCF header</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.maxWait</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Oldest record's maximum wait</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.urgentId</td>
+      <td>int</td>
+      <td>-1</td>
+      <td>
+<p>Optional shorter budget on this CAN ID</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.urgentWait</td>
+      <td>double</td>
+      <td>0s</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.presentationDelay</td>
+      <td>double</td>
+      <td>0s</td>
+      <td>
+<p>Relative to batch closure</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">gateway</a>.presentationCapacity</td>
+      <td>int</td>
+      <td>64</td>
+      <td>
+<p>Batches awaiting presentation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">canDispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.linklayer.can.CanInterface" href="rodas.linklayer.can.CanInterface.html">can</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rcvd: {numReceived} pks\nsent: {numSent} pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Relative module path of the interface table</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after lifecycle stop operation finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.applications.ethernet.EthernetSocketIo [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.ethernet.EthernetSocketIo.html">socket</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"processed {numProcessedPackets} pk ({processedTotalLength})"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>Module path to the <a class="externaltype" title="inet.networklayer.common.InterfaceTable [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.networklayer.common.InterfaceTable.html">InterfaceTable</a> module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardServiceRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.forwardProtocolRegistration</td>
+      <td>bool</td>
+      <td>true</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.interfaceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps network interface names to connected submodule names (e.g. {"eth0": "bridging"}), overrides automatically learned dispatching; * overrides all learned network interfaces, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.serviceMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ethernetmac": "bridging"}), overrides automatically learned dispatching; * overrides all learned services, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.MessageDispatcher [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.MessageDispatcher.html">dispatcher</a>.protocolMapping</td>
+      <td>object</td>
+      <td>{}</td>
+      <td>
+<p>Maps protocols to connected submodule names (e.g. {"ipv4": "bridging"}), overrides automatically learned dispatching; * overrides all learned protocols, ? overrides default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"passed up: {totalFromMAC}\nsent: {totalFromHigherLayer}"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.interfaceTableModule</td>
+      <td>string</td>
+      <td></td>
+      <td>
+<p>The path to the InterfaceTable module</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.fcsMode</td>
+      <td>string</td>
+      <td>"declared"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationExtraTime</td>
+      <td>double</td>
+      <td>-1s</td>
+      <td>
+<p>Extra time after the lifecycle stop operation has finished</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetEncapsulation [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetEncapsulation.html">encapsulation</a>.stopOperationTimeout</td>
+      <td>double</td>
+      <td>2s</td>
+      <td>
+<p>Timeout value for the lifecycle stop operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.fileFormat</td>
+      <td>string</td>
+      <td>"pcapng"</td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">pcapRecorder</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.promiscuous</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>If true, all packets are received, otherwise only the
+ones with matching destination MAC address</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.duplexMode</td>
+      <td>bool</td>
+      <td></td>
+      <td>
+<p>Selects full-duplex (true) or half-duplex (false) operation</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.linklayer.ethernet.basic.EthernetInterface [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.ethernet.basic.EthernetInterface.html">eth</a>.<a class="externaltype" title="inet.linklayer.contract.IEtherMac [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.linklayer.contract.IEtherMac.html">mac</a>.mtu</td>
+      <td>int</td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.displayStringTextFormat</td>
+      <td>string</td>
+      <td>"rec: %n pks"</td>
+      <td>
+<p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.verbose</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Whether to log packets on the module output</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.recordEmptyPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if zero length packets are recorded or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.enableConvertingPackets</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Specifies if converting packets to link type is allowed or not</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.pcapFile</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>The PCAP file to be written, suggested value: pcapFile = "${resultdir}/${configname}-#${runnumber}" + fullpath() + ".pcap"</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.snaplen</td>
+      <td>int</td>
+      <td>65535</td>
+      <td>
+<p>Maximum number of bytes to record per packet</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.timePrecision</td>
+      <td>int</td>
+      <td>6</td>
+      <td>
+<p>Time precision in recorded file. pcap supports only 6 (usec) or 9 (nanosec), pcapng supports more values (see 'if_tsresol' option in pcapng file format).</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.dumpBadFrames</td>
+      <td>bool</td>
+      <td>true</td>
+      <td>
+<p>Enable dump of frames with hasBitError</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.sendingSignalNames</td>
+      <td>string</td>
+      <td>"transmissionEnded"</td>
+      <td>
+<p>Space-separated list of outbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.receivingSignalNames</td>
+      <td>string</td>
+      <td>"receptionEnded"</td>
+      <td>
+<p>Space-separated list of inbound packet signals to subscribe to</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.dumpProtocols</td>
+      <td>string</td>
+      <td>"ethernetmac ethernetmacnofcs ppp ieee80211mac"</td>
+      <td>
+<p>Space-separated list of protocol names as defined in the Protocol class</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.packetFilter</td>
+      <td>object</td>
+      <td>"*"</td>
+      <td>
+<p>Which packets are considered, matches all packets by default</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.helpers</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Usable PcapRecorder::IHelper helpers for accept packettype and store/convert packet as specified linktype
+currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
+"inet::physicallayer::Ieee80211RadiotapPcapRecorderHelper" (IEEE 802.11 frames as Radiotap records)</p>
+</td>
+   </tr>
+   <tr>
+      <td><a class="externaltype" title="inet.common.packet.recorder.PcapRecorder [from inet] ↗" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.common.packet.recorder.PcapRecorder.html">capture</a>.alwaysFlush</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Flush the pcapFile after each write to ensure that all packets are captured in case of a crash</p>
+</td>
+   </tr>
+</table>
+<h3 class="subtitle">Source code</h3>
+<pre class="src">
+<span style="color: #8b0000; font-weight: bold; ">module</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">AcfNode</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">extends</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">NodeBase</span><span style="color: #1a1a1a; font-style: italic; ">
+{
+    </span><span style="color: #8b0000; font-weight: bold; ">parameters</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">address</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #00008b; font-weight: bold; ">string</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">peer</span><span style="color: #1a1a1a; font-style: italic; ">;
+        *.</span><span style="color: #1a1a1a; ">interfaceTableModule</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">default</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">absPath</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;.interfaceTable&quot;</span><span style="color: #1a1a1a; font-style: italic; ">));
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;i=rodas/automotive_gateway&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">confirmed</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">canTransmissionConfirmed</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">,</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">ingress</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">packetBytes</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">packetSentToUpper</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">ethernetStart</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">eth</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">mac</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">transmissionStarted</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">));
+    </span><span style="color: #8b0000; font-weight: bold; ">gates</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #00008b; font-weight: bold; ">inout</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">ethernet</span><span style="color: #1a1a1a; font-style: italic; ">;
+    </span><span style="color: #8b0000; font-weight: bold; ">submodules</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">interfaceTable</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">InterfaceTable</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=80,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">AcfCanGateway</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=240,60&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">canDispatcher</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=140,180&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">CanInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=140,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">EthernetSocketIo</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">interface</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;eth&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">localAddress</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">address</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">remoteAddress</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">peer</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">protocol</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;tsn&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">steal</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=340,120&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">MessageDispatcher</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=340,180&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">encapsulation</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">EthernetEncapsulation</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">registerProtocol</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">true</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=340,250&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">eth</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">EthernetInterface</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">address</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #8b0000; font-weight: bold; ">parent</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">address</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=340,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+        </span><span style="color: #1a1a1a; ">capture</span><span style="color: #1a1a1a; font-style: italic; ">: </span><span style="color: #1a1a1a; ">PcapRecorder</span><span style="color: #1a1a1a; font-style: italic; "> {
+            </span><span style="color: #1a1a1a; ">moduleNamePatterns</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;eth&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; ">fileFormat</span><span style="color: #1a1a1a; font-style: italic; "> = </span><span style="color: #006400; ">&quot;pcap&quot;</span><span style="color: #1a1a1a; font-style: italic; ">;
+            </span><span style="color: #1a1a1a; font-weight: bold; ">@display</span><span style="color: #1a1a1a; font-style: italic; ">(</span><span style="color: #006400; ">&quot;p=450,320&quot;</span><span style="color: #1a1a1a; font-style: italic; ">);
+        }
+    </span><span style="color: #8b0000; font-weight: bold; ">connections</span><span style="color: #1a1a1a; font-style: italic; ">:
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">canOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canDispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++;
+        </span><span style="color: #1a1a1a; ">canDispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">canIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">canDispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">canDispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++;
+        </span><span style="color: #1a1a1a; ">bus</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">can</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ethernetOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">trafficIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">trafficOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">gateway</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">ethernetIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">socketOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++;
+        </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">socket</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">socketIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">out</span><span style="color: #1a1a1a; font-style: italic; ">++ </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">encapsulation</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">encapsulation</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">dispatcher</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">in</span><span style="color: #1a1a1a; font-style: italic; ">++;
+        </span><span style="color: #1a1a1a; ">encapsulation</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">eth</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">eth</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">upperLayerOut</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">encapsulation</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">lowerLayerIn</span><span style="color: #1a1a1a; font-style: italic; ">;
+        </span><span style="color: #1a1a1a; ">ethernet</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #8b0000; font-weight: bold; ">&lt;--&gt;</span><span style="color: #1a1a1a; font-style: italic; "> </span><span style="color: #1a1a1a; ">eth</span><span style="color: #1a1a1a; font-style: italic; ">.</span><span style="color: #1a1a1a; ">phys</span><span style="color: #1a1a1a; font-style: italic; ">;
+}
+
+</span></pre>
+File: <a href="examples-automotive-acf-AcfNetwork.ned.html">examples/automotive/acf/AcfNetwork.ned</a>
+<hr><p class="footer"><a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top"><img src="../_static/ned/by-sa.svg"></a> This documentation is released under the <a href="http://creativecommons.org/licenses/by-sa/3.0" target="_top">Creative Commons license</a></p>
+
+
+    </div><!-- doc-content -->
+  </main>
+</div>
+
+<script type="text/javascript" src="../_static/ned/material.min.js"></script>
+<script type="text/javascript">
+(function() {
+  var layout = document.querySelector('.mdl-layout--fixed-drawer');
+  if (!layout) {
+    return;
+  }
+  var drawer = layout.querySelector('.mdl-layout__drawer');
+  if (!drawer) {
+    return;
+  }
+  // restore width
+  if (window.localStorage && localStorage.getItem('neddoc-drawer-width')) {
+    var savedWidth = localStorage.getItem('neddoc-drawer-width') + 'px';
+    layout.style.setProperty('--drawer-width', savedWidth);
+    drawer.style.width = savedWidth;
+  }
+
+  var update = function() {
+    var width = drawer.getBoundingClientRect().width;
+    layout.style.setProperty('--drawer-width', width + 'px');
+    // save width
+    if (window.localStorage) {
+      localStorage.setItem('neddoc-drawer-width', width);
+    }
+  };
+  var observer;
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(function() { update(); });
+    observer.observe(drawer);
+  } else {
+    window.addEventListener('resize', update);
+  }
+})();
+</script>
+</body>
+</html>

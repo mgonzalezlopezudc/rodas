@@ -97,9 +97,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3225bd86163d4c281a6c22558b77be97" id="r_a3225bd86163d4c281a6c22558b77be97"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3225bd86163d4c281a6c22558b77be97">BrakeControl</a> (cSimpleModule *owner)</td></tr>
 <tr class="memitem:a43667d6b2fb7cc2b20027356ce7466d6" id="r_a43667d6b2fb7cc2b20027356ce7466d6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43667d6b2fb7cc2b20027356ce7466d6">~BrakeControl</a> ()</td></tr>
 <tr class="memitem:a46244aedf477e325d0f9539faf11e31a" id="r_a46244aedf477e325d0f9539faf11e31a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46244aedf477e325d0f9539faf11e31a">initialize</a> (<a class="el" href="classinet_1_1SumoMobility.html">SumoMobility</a> *target)</td></tr>
+<tr class="memitem:a66a11d348d7cb97c3d6d2aeac2d7d098" id="r_a66a11d348d7cb97c3d6d2aeac2d7d098"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66a11d348d7cb97c3d6d2aeac2d7d098">stop</a> (const char *reason)</td></tr>
+<tr class="memitem:aa2ce1fb90df14c1adb0b4138b98504c8" id="r_aa2ce1fb90df14c1adb0b4138b98504c8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2ce1fb90df14c1adb0b4138b98504c8">usesProcessorOrSecurity</a> () const</td></tr>
 <tr class="memitem:ae11445d5cfe528312ed0e0c591fdbef6" id="r_ae11445d5cfe528312ed0e0c591fdbef6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae11445d5cfe528312ed0e0c591fdbef6">release</a> (const char *reason)</td></tr>
 <tr class="memitem:a118231a57f7b963a37b47a225ee1d336" id="r_a118231a57f7b963a37b47a225ee1d336"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a118231a57f7b963a37b47a225ee1d336">handleTimer</a> (cMessage *message)</td></tr>
-<tr class="memitem:a27dc3ab34f3c269a51cf92a321152f60" id="r_a27dc3ab34f3c269a51cf92a321152f60"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27dc3ab34f3c269a51cf92a321152f60">checkSnapshot</a> (Packet &amp;packet, <a class="el" href="classinet_1_1automotive_1_1e2e_1_1Receiver.html">e2e::Receiver</a> &amp;receiver, const char *path, int length, int channel=-1, int slot=0)</td></tr>
+<tr class="memitem:a5d3aa995c0910ab5c8eae09ef245a163" id="r_a5d3aa995c0910ab5c8eae09ef245a163"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d3aa995c0910ab5c8eae09ef245a163">submit</a> (Packet &amp;packet, std::optional&lt; <a class="el" href="classinet_1_1automotive_1_1e2e_1_1Receiver.html">e2e::Receiver</a> &gt; &amp;receiver, const char *path, int length, int channel=-1, int slot=0)</td></tr>
 <tr class="memitem:aeda00ff74d42b1f0a74c028e8a1af78d" id="r_aeda00ff74d42b1f0a74c028e8a1af78d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeda00ff74d42b1f0a74c028e8a1af78d">receive</a> (Packet &amp;packet, const char *path, int channel=-1, int slot=0)</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -154,55 +156,6 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a27dc3ab34f3c269a51cf92a321152f60" name="a27dc3ab34f3c269a51cf92a321152f60"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27dc3ab34f3c269a51cf92a321152f60">&#9670;&#160;</a></span>checkSnapshot()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void inet::automotive::BrakeControl::checkSnapshot </td>
-          <td>(</td>
-          <td class="paramtype">Packet &amp;</td>          <td class="paramname"><span class="paramname"><em>packet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classinet_1_1automotive_1_1e2e_1_1Receiver.html">e2e::Receiver</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>receiver</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a118231a57f7b963a37b47a225ee1d336" name="a118231a57f7b963a37b47a225ee1d336"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a118231a57f7b963a37b47a225ee1d336">&#9670;&#160;</a></span>handleTimer()</h2>
 
@@ -306,6 +259,105 @@ Public Member Functions</h2></td></tr>
           <td>(</td>
           <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>reason</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a66a11d348d7cb97c3d6d2aeac2d7d098" name="a66a11d348d7cb97c3d6d2aeac2d7d098"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66a11d348d7cb97c3d6d2aeac2d7d098">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inet::automotive::BrakeControl::stop </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>reason</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5d3aa995c0910ab5c8eae09ef245a163" name="a5d3aa995c0910ab5c8eae09ef245a163"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d3aa995c0910ab5c8eae09ef245a163">&#9670;&#160;</a></span>submit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inet::automotive::BrakeControl::submit </td>
+          <td>(</td>
+          <td class="paramtype">Packet &amp;</td>          <td class="paramname"><span class="paramname"><em>packet</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="classinet_1_1automotive_1_1e2e_1_1Receiver.html">e2e::Receiver</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>receiver</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>channel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa2ce1fb90df14c1adb0b4138b98504c8" name="aa2ce1fb90df14c1adb0b4138b98504c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2ce1fb90df14c1adb0b4138b98504c8">&#9670;&#160;</a></span>usesProcessorOrSecurity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool inet::automotive::BrakeControl::usesProcessorOrSecurity </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>

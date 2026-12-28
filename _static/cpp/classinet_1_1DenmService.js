@@ -12,6 +12,7 @@ var classinet_1_1DenmService =
     [ "initialize", "classinet_1_1DenmService.html#a4bdc96322af66ee5bb39682c472482d0", null ],
     [ "numInitStages", "classinet_1_1DenmService.html#a346a02fe84214a6d62d253e5cdd2d999", null ],
     [ "processExpiredActions", "classinet_1_1DenmService.html#a92fbbebca4166d9dd194d04922f5c765", null ],
+    [ "receivePayload", "classinet_1_1DenmService.html#a2add7041cf94e21ef6393fe3bcd73ab1", null ],
     [ "scheduleNextAction", "classinet_1_1DenmService.html#a86a235e587af016dc53ac27c6be212aa", null ],
     [ "setEvent", "classinet_1_1DenmService.html#ac4fe92613a9a25688581ebacd6e632ed", null ],
     [ "socketDataArrived", "classinet_1_1DenmService.html#a787167324c011942ab57e4af8981d08a", null ],

@@ -1,7 +1,9 @@
 .. _ug:cha:automotive-ethernet:
 
-Automotive Ethernet Backbones and Time-Sensitive Networking
-===========================================================
+.. _automotive-ethernet-backbones-and-time-sensitive-networking:
+
+6. Sharing an Ethernet backbone
+===============================
 
 .. figure:: figures/landscapes/automotive-ethernet.webp
    :alt: A stream of camera frames and a short brake command reach the same
@@ -69,15 +71,15 @@ link experiences a collision.
         <p>Who shares the pair?</p>
         <div class="path-label">Multidrop · 10BASE-T1S</div>
         <ol class="bus" aria-label="Multidrop · 10BASE-T1S">
-          <li>Sensor A</li>
-          <li>Sensor B</li>
-          <li>Controller</li>
+          <li class="device ecu">Sensor A</li>
+          <li class="device ecu">Sensor B</li>
+          <li class="device ecu">Controller</li>
         </ol>
         <div class="branch">One shared pair. With PLCA, the nodes take turns.</div>
         <div class="path-label">Point to point · 100BASE-T1</div>
         <ol class="duplex" aria-label="Point to point · 100BASE-T1">
           <li>Camera transmits and receives</li>
-          <li>Switch transmits and receives</li>
+          <li class="device gateway">Switch transmits and receives</li>
         </ol>
         <div class="branch">One pair between two endpoints. Both can send at once.</div>
         <p>The device order on the shared cable does not determine the transmission order. On the full-duplex link, each receiver uses its local transmit signal to cancel the echo.</p>

@@ -10,5 +10,6 @@ var searchData=
   ['validatespatem_7',['validateSpatem',['../namespaceinet_1_1its_1_1anonymous__namespace_02SpatemCodec_8cc_03.html#a3ac323aa6ef18cc6d6ba6405bb62a1fb',1,'inet::its::anonymous_namespace{SpatemCodec.cc}']]],
   ['validatetrafficconfiguration_8',['validateTrafficConfiguration',['../classinet_1_1flexray_1_1FlexRayDemoApp.html#ae85873324783c2fafc3f000241650949',1,'inet::flexray::FlexRayDemoApp']]],
   ['vehiclegeometry_9',['VehicleGeometry',['../structinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment_1_1VehicleGeometry.html#a64d17b5f19249e40a08e4d9542dc1db9',1,'inet::physicalenvironment::SumoPhysicalEnvironment::VehicleGeometry']]],
-  ['visitobjects_10',['visitObjects',['../classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html#a5fa78974f2dcb9441ae78dcfca905d8a',1,'inet::physicalenvironment::SumoPhysicalEnvironment']]]
+  ['verify_10',['verify',['../classinet_1_1automotive_1_1BrakeSecurity.html#a3284e7129baa6093ec5de20453bf0e4e',1,'inet::automotive::BrakeSecurity']]],
+  ['visitobjects_11',['visitObjects',['../classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html#a5fa78974f2dcb9441ae78dcfca905d8a',1,'inet::physicalenvironment::SumoPhysicalEnvironment']]]
 ];

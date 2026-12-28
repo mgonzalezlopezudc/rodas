@@ -1075,6 +1075,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.trafficClass</td>
       <td>int</td>
       <td>0</td>
@@ -2013,6 +2029,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.trafficClass</td>
       <td>int</td>
       <td>0</td>
@@ -2948,6 +2980,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">rear</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">rear</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
 </td>
    </tr>
    <tr>
@@ -4462,6 +4510,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>40ms</td>
       <td>
 <p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Distinguish authenticated brake bytes from Profile 5 in traces</p>
 </td>
    </tr>
    <tr>
@@ -6743,10 +6799,26 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">inputStage</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Distinguish authenticated brake bytes from Profile 5 in traces</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">inputStage</a>.canInput</td>
       <td>bool</td>
       <td>true</td>
       <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">inputStage</a>.commandBytes</td>
+      <td>int</td>
+      <td>8B</td>
+      <td>
+<p>Exact length on CAN, minimum on Ethernet</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.executionTime</td>
@@ -6856,6 +6928,30 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>SecOC experiment with a retained freshness counter</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.initialFreshness</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Trusted startup state, retained across warm restarts.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.processorModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional BrakeProcessor</p>
 </td>
    </tr>
    <tr>
@@ -7580,6 +7676,22 @@ ones with matching destination MAC address</p>
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">outputStage</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Distinguish authenticated brake bytes from Profile 5 in traces</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">outputStage</a>.commandBytes</td>
+      <td>int</td>
+      <td>8B</td>
+      <td>
+<p>Exact length on CAN, minimum on Ethernet</p>
 </td>
    </tr>
    <tr>

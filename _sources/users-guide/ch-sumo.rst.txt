@@ -1,7 +1,9 @@
 .. _ug:cha:sumo:
 
-Traffic Co-Simulation with Eclipse SUMO
-=======================================
+.. _traffic-co-simulation-with-eclipse-sumo:
+
+9. When SUMO changes the speed
+==============================
 
 .. figure:: figures/landscapes/sumo.webp
    :alt: A bus and cars wait while pedestrians cross a seafront street. Marks
@@ -9,9 +11,9 @@ Traffic Co-Simulation with Eclipse SUMO
    :align: center
    :width: 100%
 
-At 899.486 ms our actuator asked the rear car to slow down. At
-900 ms the recorded speed was still 15 m/s. At 1,000 ms it had
-fallen to 14.955 m/s. To understand why, imagine pausing OMNeT++
+In ``DistributedLate``, the rear actuator asked the car to slow down
+at 899.486 ms. At 900 ms the recorded speed was still 15 m/s.
+At 1,000 ms it had fallen to 14.955 m/s. To understand why, imagine pausing OMNeT++
 just before the 900 ms event. Who owns the car's speed?
 
 **Eclipse SUMO** (Simulation of Urban MObility) advances individual
@@ -58,14 +60,66 @@ Try the :doc:`signal advisory </showcases/mobility/sumo/doc/index>`
 to separate submission from observation. These times depend on the
 chosen step and event priorities.
 
-.. figure:: figures/sumo_step_quantization.png
-   :align: center
-   :width: 100%
-   :alt: A request that misses the current update waits until the next SUMO step.
+.. container::
+   :name: id1
 
-   A small change in network delay can move a command across a traffic
-   step. Compare warnings at 810 and 898 ms in
-   :doc:`ch-automotive-platform`.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="When can a request change the observed speed?">
+        <p>When can a request change the observed speed?</p>
+        <div class="path-label">Request before the 200 ms update</div>
+        <ol aria-label="Request before the 200 ms update">
+          <li>135 ms<br>Queue</li>
+          <li>200 ms<br>Submit</li>
+          <li>300 ms<br>First possible effect</li>
+        </ol>
+        <div class="path-label">Request at 200 ms, after the manager runs</div>
+        <ol aria-label="Request at 200 ms, after the manager runs">
+          <li>200 ms<br>Queue</li>
+          <li>300 ms<br>Submit</li>
+          <li>400 ms<br>First possible effect</li>
+        </ol>
+        <p>An extra 65 ms before the request moves the first possible effect by a full 100 ms step.</p>
+      </figure>
+
+Why are the first speed changes different?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Return to the 898 ms warning in :doc:`ch-automotive-platform`. Compare
+``DistributedLate`` with ``DomainLate``. Both actuators use the same braking rate. Why does one car first slow to
+14.955 m/s and the other to 14.550 m/s?
+
+There are two clocks to follow. The actuator issues a target speed
+immediately and updates it every **10 ms**. Each target is lower by
+4.5 m/s² × 0.010 s = **0.045 m/s**. The traffic manager collects those
+requests and submits them in order every **100 ms**. Count how many
+requests are waiting at the first submission.
+
+.. raw:: html
+
+   <figure class="route-map" aria-label="Two first submissions at the same braking rate">
+     <p>One target or ten?<small>Both cars start at 15 m/s. Times below are simulation times.</small></p>
+     <div class="path-label">DistributedLate · one request before 900 ms</div>
+     <ol aria-label="Distributed layout">
+       <li class="device brake"><strong>899.486 ms</strong>First target of 14.955&nbsp;m/s</li>
+       <li class="device manager"><strong>900 ms</strong>Submit one target</li>
+       <li class="device vehicle"><strong>1,000 ms</strong>Observe 14.955&nbsp;m/s</li>
+     </ol>
+     <div class="path-label">DomainLate · ten requests before 1,000 ms</div>
+     <ol aria-label="Domain layout">
+       <li class="device brake"><strong>902.146 ms</strong>First target of 14.955&nbsp;m/s</li>
+       <li class="device manager"><strong>1,000 ms</strong>Submit ten targets in order</li>
+       <li class="device vehicle"><strong>1,100 ms</strong>Observe 14.550&nbsp;m/s</li>
+     </ol>
+     <p>The manager reads the current speed before submitting the waiting targets. The next traffic step reveals their effect.</p>
+   </figure>
+
+**Check the count.** In ``DomainLate`` the tenth request comes nine
+intervals after the first, at 902.146 + 90 = 992.146 ms. Its target
+is 15 − 10 × 0.045 = 14.550 m/s. In the log, find the ten
+``SUMO set speed rear`` entries at 1 s. The last target matches the
+next speed sample on this open road. A slower vehicle ahead could
+limit the speed further.
 
 Where is the antenna?
 ~~~~~~~~~~~~~~~~~~~~~
@@ -97,28 +151,56 @@ a particular path is attenuated.
    so that an old list of nearby radios cannot hide a new neighbor.
    The extended framework checks for discontinuous motion automatically.
 
-.. figure:: figures/sumo_coords_and_carfollowing.svg
-   :align: center
-   :width: 100%
-   :alt: The position and heading define a vehicle’s pose. A following vehicle adjusts its speed to the vehicle ahead.
+.. container::
+   :name: id2
 
-   A shows how to convert a vehicle's position and heading. B separates
-   distance traveled while reacting from braking distance. In C, follow
-   the request made between steps to the first later speed sample.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Placing an antenna 2 m behind the front bumper">
+        <p>Placing an antenna 2 m behind the front bumper</p>
+        <div class="path-label">Eastbound · SUMO heading 90°, INET yaw 0°</div>
+        <ol aria-label="Eastbound · SUMO heading 90°, INET yaw 0°">
+          <li>Bumper<br>(102, 30) m</li>
+          <li>Subtract 2 m from x</li>
+          <li>Antenna<br>(100, 30) m</li>
+        </ol>
+        <div class="path-label">Northbound · SUMO heading 0°, INET yaw 90°</div>
+        <ol aria-label="Northbound · SUMO heading 0°, INET yaw 90°">
+          <li>Bumper<br>(102, 30) m</li>
+          <li>Subtract 2 m from y</li>
+          <li>Antenna<br>(102, 28) m</li>
+        </ol>
+        <p>These are example coordinates in the horizontal plane. Rotate the offset with the vehicle, then add the mounting height to the ground elevation.</p>
+      </figure>
 
 .. _ug:sec:sumo:architecture:
 
 How RODAS connects the two simulations
 --------------------------------------
 
-.. figure:: figures/sumo_architecture.svg
-   :align: center
-   :width: 100%
-   :alt: SUMO supplies road user positions through the manager. Network applications return commands through the same manager.
+.. container::
+   :name: id3
 
-   Follow a vehicle position from SUMO to the mobility model, radio
-   and display. Follow a speed request back through the manager to
-   SUMO. The two directions have different timing.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Who updates the position and who requests the speed?">
+        <p>Who updates the position and who requests the speed?</p>
+        <div class="path-label">From traffic to the network · an observation</div>
+        <ol aria-label="From traffic to the network · an observation">
+          <li class="device vehicle">SUMO advances the car</li>
+          <li class="device manager">Manager publishes its position</li>
+          <li>Mobility module moves the radio</li>
+          <li class="device monitor">Qtenv shows the new position</li>
+        </ol>
+        <div class="path-label">From the network to traffic · a request</div>
+        <ol aria-label="From the network to traffic · a request">
+          <li class="device roadside">Station sends an advisory</li>
+          <li class="device ecu">Car requests a lower speed</li>
+          <li class="device manager">Manager submits the request</li>
+          <li class="device vehicle">SUMO computes the next speed</li>
+        </ol>
+        <p>The radio uses the last published position even in a run without a display. Only a later traffic update can show the effect of a request.</p>
+      </figure>
 
 Choose how to run SUMO
 ~~~~~~~~~~~~~~~~~~~~~~

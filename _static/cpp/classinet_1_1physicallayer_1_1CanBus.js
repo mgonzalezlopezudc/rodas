@@ -106,6 +106,7 @@ var classinet_1_1physicallayer_1_1CanBus =
     [ "portActive", "classinet_1_1physicallayer_1_1CanBus.html#a33cff5a826bb409917b0eb223c037567", null ],
     [ "portBusOffRestartRequested", "classinet_1_1physicallayer_1_1CanBus.html#a68a366cf621ac2a0d331237f5f437a40", null ],
     [ "portCapability", "classinet_1_1physicallayer_1_1CanBus.html#a0b6444335b025fee0d1349f06dd5cfe0", null ],
+    [ "portControllerReady", "classinet_1_1physicallayer_1_1CanBus.html#a58488ff6f386bb4d6ae91d38a108065c", null ],
     [ "portErrorSignalling", "classinet_1_1physicallayer_1_1CanBus.html#a0516972c9a3b54e29ca3fd6a59d4e9b5", null ],
     [ "portErrorState", "classinet_1_1physicallayer_1_1CanBus.html#a88c53522c12c8ae48c9462db2283888e", null ],
     [ "portHasRxFaultSchedule", "classinet_1_1physicallayer_1_1CanBus.html#ac3e02463c3d82d47c5e16196a817e053", null ],

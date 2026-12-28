@@ -1,7 +1,9 @@
 .. _ug:cha:flexray:
 
-FlexRay
-=======
+.. _flexray:
+
+5. Reserving time with FlexRay
+==============================
 
 .. figure:: figures/landscapes/flexray.webp
    :alt: Two rows of pulses along a car echo the evenly spaced bridge piers
@@ -99,16 +101,16 @@ and wakeup delays matter when comparing arrival times.
         <p>Two independent paths between the same endpoints</p>
         <div class="path-label">Channel A</div>
         <ol aria-label="Channel A">
-          <li>Sender</li>
-          <li>Active star A</li>
-          <li>Receiver</li>
+          <li class="device ecu">Sender</li>
+          <li class="device star">Active star A</li>
+          <li class="device ecu">Receiver</li>
         </ol>
         <div class="branch">Imagine disconnecting the receiver’s branch here.</div>
         <div class="path-label">Channel B</div>
         <ol aria-label="Channel B">
-          <li>Sender</li>
-          <li>Active star B</li>
-          <li>Receiver</li>
+          <li class="device ecu">Sender</li>
+          <li class="device star">Active star B</li>
+          <li class="device ecu">Receiver</li>
         </ol>
         <div class="branch">The second copy can still reach the receiver on B.</div>
         <p>This example duplicates a sample on two channels. Both paths depend on the same sender. A failure before it creates the sample affects both copies.</p>
@@ -385,8 +387,10 @@ current slot. :doc:`Find the assembly event </developers-guide/ch-flexray>`
 and see what that means for a :doc:`gateway </design-guide/ch-gateways>`.
 
 Use the :doc:`workload study </showcases/flexray/workloads/doc/index>`
-to match a sample's sequence number at generation, buffer selection
-and acceptance. Later the :doc:`brake gateway <ch-automotive-platform>`
+to follow an application sample through a transmit buffer. The sample
+number and buffer version can differ. Match the write time to see
+which version carries the sample. Later the
+:doc:`brake gateway <ch-automotive-platform>`
 will write one copy of a command to such a buffer and send another
 over Ethernet. First, what does a reserved opportunity mean on
 :doc:`a switched Ethernet link <ch-automotive-ethernet>`?

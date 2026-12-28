@@ -7,28 +7,48 @@
    :align: center
    :width: 100%
 
-An intersection can answer a priority request only if it can associate the
-request with a vehicle and a mapped approach. A lane map tells the vehicle
-which intersection and lane it is approaching. A signal indication describes
-the present phase. A request adds the station identity, intended intersection
-and estimated arrival. The response must match the request before the car
-can treat it as its own.
+Two ambulances each submit request 7 to the same intersection.
+The controller broadcasts two different answers in a single message.
+How does each ambulance pick the right one?
 
-The `corridor experiment <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/communications.md>`_
-uses two roadside controllers and two competing ambulance approaches.
-At the first controller, station 501 wins over 502 by the local earliest
-arrival rule, with station ID resolving a tie. Replies arrive 4.224 and
-3.224 ms after the respective submissions. At 1.2 s the manager submits a
-phase change, yellow appears in the 1.3 s snapshot and green in the 3.3 s
-snapshot. The eastbound grant arrives at 1.305224 s. At that point the
-light is still yellow. To learn when the vehicle sees green, check the
-signal state in the traffic snapshots.
+Start with the intersection and the station that made the request.
+The request number distinguishes that station's requests. The version
+identifies its latest update. The lane map tells the controller which
+approach the ambulance is using, and the estimated arrival helps it
+decide which request to serve.
 
-.. figure:: /showcases/automotive/communications/doc/media/priority.svg
-   :alt: Priority requests and signal decisions at the intersection
+In the `corridor experiment <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/communications.md>`_,
+two ambulances approach the first of two roadside controllers. Station
+501 travels east and station 502 approaches from a side road. The local
+controller favors the earliest estimated arrival. If the estimates tie,
+the lower station ID wins.
 
-   A request and its response are linked to an approach. The actual phase
-   must still be observed in the traffic simulation.
+Did the first reply grant priority?
+-----------------------------------
+
+.. include:: /showcases/automotive/communications/doc/priority-exchange.inc
+
+Neither ambulance has a grant yet. Station 502 has a rejection.
+Station 501 must wait for another status message. Switch from
+milliseconds to seconds to compare that message with the traffic lights.
+
+.. container:: message-path
+
+   From a decision to a green light for station 501
+
+   #. **1.200 s** The traffic manager submits a phase change.
+   #. **1.300 s** The traffic snapshot shows yellow.
+   #. **1.305224 s** Station 501 receives the grant during yellow.
+   #. **3.300 s** The traffic snapshot shows green.
+
+   The grant tells the ambulance that the controller accepted its
+   request. To find the first green light, follow the signal in SUMO.
+
+**Check the elapsed time.** Station 501 submits at 0.401 s and
+receives the grant at 1.305224 s. The wait is 0.904224 s, or
+904.224 ms. The :doc:`priority lab
+</showcases/automotive/communications/doc/priority>` shows where to
+find both replies in the packet capture.
 
 Compare journeys
 ----------------
@@ -42,15 +62,19 @@ the `intersection configurations <https://github.com/mgonzalezlopezudc/rodas/blo
    rodas --release -u Cmdenv -f intersection.ini -c DemandFixed -r 0 --result-dir=/tmp/fixed
    rodas --release -u Cmdenv -f intersection.ini -c DemandRequests -r 0 --result-dir=/tmp/requests
 
-The fixed and request runs use the same four departures and 45 s cutoff.
-Predict whether serving eastbound first helps everyone. In the documented
-run eastbound arrival changes from 35.6 to 20.6 s, a gain of 15.0 s. The
-side ambulance changes from 22.1 to 37.4 s, a loss of 15.3 s. Ordinary
-cars stop for 13.6 and 14.7 s in the request case, versus zero in the fixed
-case. Compare each vehicle's identity and journey, not just total grants.
-Passage is defined from sampled position and arrival is the journey outcome.
-The latter includes travel after the intersection, so the two times answer
-different questions.
+The fixed and request runs have the same four departures and a 45 s
+cutoff. Does giving the eastbound ambulance priority help everyone?
+
+* The eastbound ambulance arrives at 20.6 s instead of 35.6 s. It
+  saves 15.0 s.
+* The ambulance on the side road arrives at 37.4 s instead of 22.1 s.
+  It loses 15.3 s.
+* The two ordinary cars spend 13.6 and 14.7 s stopped. Neither
+  stopped in the fixed run.
+
+Match each vehicle by ID. Use sampled position to tell when it passed
+the intersection. Use arrival time to measure the whole trip, including
+the part after the intersection.
 
 The :doc:`road studies lab </showcases/wireless/itsg5/doc/road-studies>`
 provides wider road context. These local policies and scripted arrival

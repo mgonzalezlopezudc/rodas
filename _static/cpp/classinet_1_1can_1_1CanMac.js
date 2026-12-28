@@ -35,6 +35,8 @@ var classinet_1_1can_1_1CanMac =
     [ "handleUpperPacket", "classinet_1_1can_1_1CanMac.html#a6f3077bac54d328015347c4c77c7ba54", null ],
     [ "incrementRec", "classinet_1_1can_1_1CanMac.html#a2c37c5b1429637be8bfaf6f0b3dd82f9", null ],
     [ "initialize", "classinet_1_1can_1_1CanMac.html#aa37351683264eca422826d290f5a3dd9", null ],
+    [ "isReady", "classinet_1_1can_1_1CanMac.html#a6fed6057b565e6c771a4cb7c9bc13964", null ],
+    [ "isSleeping", "classinet_1_1can_1_1CanMac.html#a42bad3264372d20c5e0f1c53574a805e", null ],
     [ "numInitStages", "classinet_1_1can_1_1CanMac.html#a77b2ddeab64667e1bbda7f1e20971bcb", null ],
     [ "onRxError", "classinet_1_1can_1_1CanMac.html#a63c68ed291eb7d2924b67cc6782708bd", null ],
     [ "onRxSuccess", "classinet_1_1can_1_1CanMac.html#ad877d638c7e86627d282dd880c327f9b", null ],
@@ -42,6 +44,8 @@ var classinet_1_1can_1_1CanMac =
     [ "onTxSuccess", "classinet_1_1can_1_1CanMac.html#a89d3832ed902ec1a79b0708d41daba5f", null ],
     [ "pullBiddingPacketFromQueue", "classinet_1_1can_1_1CanMac.html#a938218488f3a9248717676a938fedb41", null ],
     [ "refreshDisplay", "classinet_1_1can_1_1CanMac.html#a84163a2ad6a06f63eaf2d5c00f53e5bb", null ],
+    [ "requestSleep", "classinet_1_1can_1_1CanMac.html#ad4871e34dd50d1a23e2905b5b7898f83", null ],
+    [ "requestWake", "classinet_1_1can_1_1CanMac.html#a2badbb9d69fc11e8468653983b7d0cfe", null ],
     [ "sendPortConfig", "classinet_1_1can_1_1CanMac.html#a08fc4a09b05f97707108a6c8a945581b", null ],
     [ "sendSignalToPhy", "classinet_1_1can_1_1CanMac.html#a7feec87f582fefef287b74968a6b4e2a", null ],
     [ "tryStartArbitration", "classinet_1_1can_1_1CanMac.html#a8fbe3971825d339c61c8abb1ba18c84e", null ],
@@ -54,6 +58,8 @@ var classinet_1_1can_1_1CanMac =
     [ "busOffRecessiveSeqCount", "classinet_1_1can_1_1CanMac.html#a112d5db7fa30b5db3474c0b469654fe9", null ],
     [ "busOffRestartRequested", "classinet_1_1can_1_1CanMac.html#a20eddd0ae046a94d719559b4820f0bdd", null ],
     [ "controllerCapability", "classinet_1_1can_1_1CanMac.html#ab8b444876c4421d893a71c85e8d9ed07", null ],
+    [ "controllerReady", "classinet_1_1can_1_1CanMac.html#a6208a47485373f360a548d357f346326", null ],
+    [ "controllerSleeping", "classinet_1_1can_1_1CanMac.html#a4733e16654b91bd6db7574e35548f9bc", null ],
     [ "currentFrameAttempts", "classinet_1_1can_1_1CanMac.html#a18889b4dc41599fccf7c1f746d4df6a6", null ],
     [ "currentFrameStartTime", "classinet_1_1can_1_1CanMac.html#ade111bc8af06ebd1cf5c8e5148420d4e", null ],
     [ "currentTxRequestedEsi", "classinet_1_1can_1_1CanMac.html#aa3231ce766c1fd9ec01aed2405fbf850", null ],
@@ -78,5 +84,10 @@ var classinet_1_1can_1_1CanMac =
     [ "tec", "classinet_1_1can_1_1CanMac.html#aa0281e4e8c873407bb9c8b25357fbac3", null ],
     [ "transmissionErrors", "classinet_1_1can_1_1CanMac.html#a54ca6f3d3d9e9a6d0fb226bfbd21a51e", null ],
     [ "txAttemptInfo", "classinet_1_1can_1_1CanMac.html#a7aae7f0475cfb52e68320eee79835b92", null ],
-    [ "txState", "classinet_1_1can_1_1CanMac.html#a791a58ec63933a4f31c07517ad9e33de", null ]
+    [ "txState", "classinet_1_1can_1_1CanMac.html#a791a58ec63933a4f31c07517ad9e33de", null ],
+    [ "wakeAwaitBusIdle", "classinet_1_1can_1_1CanMac.html#a8f8b8d8d685163c4e2e8a6910e18f37e", null ],
+    [ "wakeupCanId", "classinet_1_1can_1_1CanMac.html#a3e3a9b958a1236e755030a3021871f60", null ],
+    [ "wakeupCanMask", "classinet_1_1can_1_1CanMac.html#a7e5db252a5619a603ce26d4f2d7c938d", null ],
+    [ "wakeupDelay", "classinet_1_1can_1_1CanMac.html#a5a3711dbc0e80c40ac8d37bf37c485b9", null ],
+    [ "wakeupTimer", "classinet_1_1can_1_1CanMac.html#a82aee8723305d0fc6ef98a9495952106", null ]
 ];

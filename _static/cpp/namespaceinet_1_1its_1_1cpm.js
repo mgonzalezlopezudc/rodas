@@ -23,10 +23,12 @@ var namespaceinet_1_1its_1_1cpm =
     [ "Kind", "namespaceinet_1_1its_1_1cpm.html#a0367fa2e165cd0b37ed0bddfaf0186f6", [
       [ "UNKNOWN", "namespaceinet_1_1its_1_1cpm.html#a0367fa2e165cd0b37ed0bddfaf0186f6a696b031073e74bf2cb98e5ef201d4aa3", null ],
       [ "CYCLIST", "namespaceinet_1_1its_1_1cpm.html#a0367fa2e165cd0b37ed0bddfaf0186f6adc7d7b298b7f6de975635fe264f279be", null ],
-      [ "CAR", "namespaceinet_1_1its_1_1cpm.html#a0367fa2e165cd0b37ed0bddfaf0186f6aedc860e2d30b3a5c8823c026e7a79e03", null ]
+      [ "CAR", "namespaceinet_1_1its_1_1cpm.html#a0367fa2e165cd0b37ed0bddfaf0186f6aedc860e2d30b3a5c8823c026e7a79e03", null ],
+      [ "PEDESTRIAN", "namespaceinet_1_1its_1_1cpm.html#a0367fa2e165cd0b37ed0bddfaf0186f6afb97c381a019025eba60f0fbd236197c", null ]
     ] ],
     [ "assemble", "namespaceinet_1_1its_1_1cpm.html#a40c60d9f0300d223c94fadfede20606e", null ],
     [ "decode", "namespaceinet_1_1its_1_1cpm.html#adfa81a2e96df2b94ee15f514d45b24f8", null ],
     [ "encode", "namespaceinet_1_1its_1_1cpm.html#aed75daafc98428ba90ce27e90ac579bb", null ],
-    [ "front", "namespaceinet_1_1its_1_1cpm.html#a9ebf620fc0c41225538e4bbaf5751741", null ]
+    [ "front", "namespaceinet_1_1its_1_1cpm.html#a9ebf620fc0c41225538e4bbaf5751741", null ],
+    [ "isTypeA", "namespaceinet_1_1its_1_1cpm.html#a3ccfd0c3bb8081e7deb71f6bf7c21dde", null ]
 ];

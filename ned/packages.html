@@ -129,6 +129,14 @@
       <th class="description">Description</th>
    </tr>
    <tr>
+      <td><a title="rodas.applications.automotive.gateway.AcfCanGateway" href="rodas.applications.automotive.gateway.AcfCanGateway.html">AcfCanGateway</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>One native Ethernet peer and one local CAN interface. Each direction has
+one stream. Duplex endpoints require disjoint local and remote CAN IDs.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">AutomotiveEcu</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -144,7 +152,7 @@ leaves through out after computation and FIFO output service.</p>
 <p>The default route carries eight-byte Classical CAN base frames to FlexRay,
 Ethernet or both. Each CAN ID can have one route. For example,
 <tt>&lt;routes&gt;&lt;route canId="0x100" slot="3" channels="A" ethernet="true"/&gt;&lt;/routes&gt;</tt>.
-For static FlexRay alone, format="fd8" or "fd12" selects CAN FD base frames.
+For static FlexRay alone, format="fd8", "fd12" or "fd16" selects CAN FD base frames.
 Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
 FlexRay buffers have a repetition of one and offset zero. Writes replace
 earlier values until the slot starts. The FIFO models serial processing
@@ -165,6 +173,65 @@ data bytes. Logs the eight useful bytes at reception for trace comparisons.</p>
       <td>
 <p>Observes the same eight data bytes as the Ethernet gateway monitor
 in a configured FlexRay static slot, retaining repeated samples.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_automotive_management"> </span>
+<h2 class="subtitle">rodas.applications.automotive.management</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.management.CanNmDemo" href="rodas.applications.automotive.management.CanNmDemo.html">CanNmDemo</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Bounded NM state-machine experiment. Controller sleep is configured independently.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.management.LinDoorTrigger" href="rodas.applications.automotive.management.LinDoorTrigger.html">LinDoorTrigger</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.management.UdpNmDemo" href="rodas.applications.automotive.management.UdpNmDemo.html">UdpNmDemo</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_applications_automotive_policing"> </span>
+<h2 class="subtitle">rodas.applications.automotive.policing</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.policing.StreamAdmission" href="rodas.applications.automotive.policing.StreamAdmission.html">StreamAdmission</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Limits the MAC service data unit before checking the downstream gate.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_applications_automotive_sidelink"> </span>
+<h2 class="subtitle">rodas.applications.automotive.sidelink</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.sidelink.SidelinkPool" href="rodas.applications.automotive.sidelink.SidelinkPool.html">SidelinkPool</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Experimental Mode 2 resource grid. One periodic broadcast per station,
+four candidate slots after generation and two frequency subchannels.</p>
 </td>
    </tr>
 </table>
@@ -202,6 +269,16 @@ triggers one frame. Multi-event mode sends the combined state on each change.</p
 transport adapter has removed the CAN or Ethernet header. Retransmitted
 snapshots do not restart the braking ramp or extend the deadline.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeJobReturn" href="rodas.applications.automotive.vehicle.BrakeJobReturn.html">BrakeJobReturn</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeProcessor" href="rodas.applications.automotive.vehicle.BrakeProcessor.html">BrakeProcessor</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
    </tr>
    <tr>
       <td><a title="rodas.applications.automotive.vehicle.LinTelemetry" href="rodas.applications.automotive.vehicle.LinTelemetry.html">LinTelemetry</a></td>
@@ -260,6 +337,18 @@ The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
       <td>
 <p>Sends one Classical CAN frame per J1939 message using a 29-bit identifier.</p>
 </td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.J1939ClaimDemo" href="rodas.applications.canapp.J1939ClaimDemo.html">J1939ClaimDemo</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Illustrative NAME conflict experiment, not a complete J1939-81 implementation.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.J1939Dm1App" href="rodas.applications.canapp.J1939Dm1App.html">J1939Dm1App</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
    </tr>
    <tr>
       <td><a title="rodas.applications.canapp.J1939TransportApp" href="rodas.applications.canapp.J1939TransportApp.html">J1939TransportApp</a></td>
@@ -378,6 +467,13 @@ incoming lane to an outgoing lane.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.its.PedestrianExperiment" href="rodas.applications.its.PedestrianExperiment.html">PedestrianExperiment</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Unsigned sensor experiment with a private control and a one-pedestrian CPM option.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.its.PerceptionService" href="rodas.applications.its.PerceptionService.html">PerceptionService</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -386,6 +482,15 @@ perception) traffic for a common Cartesian simulation scene. Each instance
 binds one private BTP-B port. The application bytes use a RODAS-specific
 layout, incompatible with ETSI VAM and CPM encodings. For ETSI VAM
 on BTP-B port 2018 use <a title="rodas.applications.its.VamService" href="rodas.applications.its.VamService.html">VamService</a>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.RoadworkAdvice" href="rodas.applications.its.RoadworkAdvice.html">RoadworkAdvice</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>A deliberately private, unsigned application experiment, not an ETSI IVIM.
+Publisher sends an initial advice, update, cancellation and old replay.
+Receiver retains cancellation precedence until the original validity ends.</p>
 </td>
    </tr>
    <tr>
@@ -495,6 +600,13 @@ CAMs. Missing or stale reports leave the ordinary congestion rule in place.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.its.sumo.PhysicalRoadSign" href="rodas.applications.its.sumo.PhysicalRoadSign.html">PhysicalRoadSign</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Fixed recognition and entry points in a straight eastbound scene.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.its.sumo.SumoIntersectionStateProvider" href="rodas.applications.its.sumo.SumoIntersectionStateProvider.html">SumoIntersectionStateProvider</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -508,7 +620,7 @@ CAMs. Missing or stale reports leave the ordinary congestion rule in place.</p>
 <p>One car, one equipped rider and a mapped crossing. At each VAM reception,
 compare the car's remaining lane travel time with a straight-line prediction
 from the rider's last reported position, heading and speed. Scene coordinates
-must be east/north in metres, with the origin at the crossing.</p>
+must be east/north in metres. The conflict point defaults to the scene origin.</p>
 </td>
    </tr>
 </table>
@@ -616,6 +728,39 @@ runs without a graphical display.</p>
 </td>
    </tr>
 </table>
+<span id="rodas_examples_automotive_acf"> </span>
+<h2 class="subtitle">rodas.examples.automotive.acf</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.acf.AcfNetwork" href="rodas.examples.automotive.acf.AcfNetwork.html">AcfNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.acf.AcfNode" href="rodas.examples.automotive.acf.AcfNode.html">AcfNode</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_authentication"> </span>
+<h2 class="subtitle">rodas.examples.automotive.authentication</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.authentication.BrakeExperiment" href="rodas.examples.automotive.authentication.BrakeExperiment.html">BrakeExperiment</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
 <span id="rodas_examples_automotive_awareness"> </span>
 <h2 class="subtitle">rodas.examples.automotive.awareness</h2>
 <table class="typestable">
@@ -637,6 +782,22 @@ runs without a graphical display.</p>
       <td>
 <p>A pedestrian transmits self-reports while an independent roadside sensor
 samples both the pedestrian and the vehicle advertising via CAM.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_backbone"> </span>
+<h2 class="subtitle">rodas.examples.automotive.backbone</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.backbone.FailoverNetwork" href="rodas.examples.automotive.backbone.FailoverNetwork.html">FailoverNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Two independent gPTP domains feed a scripted MultiClock selection.</p>
 </td>
    </tr>
 </table>
@@ -709,6 +870,20 @@ The optional background source substitutes a packet for the periodic timer.</p>
 </td>
    </tr>
 </table>
+<span id="rodas_examples_automotive_edge"> </span>
+<h2 class="subtitle">rodas.examples.automotive.edge</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.edge.CanEdge" href="rodas.examples.automotive.edge.CanEdge.html">CanEdge</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
 <span id="rodas_examples_automotive_gateway"> </span>
 <h2 class="subtitle">rodas.examples.automotive.gateway</h2>
 <table class="typestable">
@@ -734,6 +909,25 @@ The optional background source substitutes a packet for the periodic timer.</p>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">GatewayScenario</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_ivim"> </span>
+<h2 class="subtitle">rodas.examples.automotive.ivim</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.ivim.Roadwork" href="rodas.examples.automotive.ivim.Roadwork.html">Roadwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.ivim.RoadworkStation" href="rodas.examples.automotive.ivim.RoadworkStation.html">RoadworkStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td><i>(no description)</i></td>
    </tr>
@@ -773,6 +967,20 @@ The optional background source substitutes a packet for the periodic timer.</p>
       <td><i>(no description)</i></td>
    </tr>
 </table>
+<span id="rodas_examples_automotive_management"> </span>
+<h2 class="subtitle">rodas.examples.automotive.management</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.management.ManagementNetwork" href="rodas.examples.automotive.management.ManagementNetwork.html">ManagementNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
 <span id="rodas_examples_automotive_merge"> </span>
 <h2 class="subtitle">rodas.examples.automotive.merge</h2>
 <table class="typestable">
@@ -788,6 +996,25 @@ The optional background source substitutes a packet for the periodic timer.</p>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.merge.MergeVehicle" href="rodas.examples.automotive.merge.MergeVehicle.html">MergeVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_perception"> </span>
+<h2 class="subtitle">rodas.examples.automotive.perception</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.perception.PedestrianCrossing" href="rodas.examples.automotive.perception.PedestrianCrossing.html">PedestrianCrossing</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.perception.PedestrianStation" href="rodas.examples.automotive.perception.PedestrianStation.html">PedestrianStation</a></td>
       <td><i>compound&nbsp;module</i></td>
       <td><i>(no description)</i></td>
    </tr>
@@ -848,6 +1075,97 @@ The separate noise source inherited from WirelessBraking affects reception.</p>
 </td>
    </tr>
 </table>
+<span id="rodas_examples_automotive_policing"> </span>
+<h2 class="subtitle">rodas.examples.automotive.policing</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.policing.CameraNetwork" href="rodas.examples.automotive.policing.CameraNetwork.html">CameraNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_readiness"> </span>
+<h2 class="subtitle">rodas.examples.automotive.readiness</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.readiness.ReadinessNetwork" href="rodas.examples.automotive.readiness.ReadinessNetwork.html">ReadinessNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_reconnect"> </span>
+<h2 class="subtitle">rodas.examples.automotive.reconnect</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.reconnect.ReconnectNetwork" href="rodas.examples.automotive.reconnect.ReconnectNetwork.html">ReconnectNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>The monitor hears both directions, independently of the brake filter.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_recovery"> </span>
+<h2 class="subtitle">rodas.examples.automotive.recovery</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.recovery.RecoveryNetwork" href="rodas.examples.automotive.recovery.RecoveryNetwork.html">RecoveryNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_sidelink"> </span>
+<h2 class="subtitle">rodas.examples.automotive.sidelink</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.sidelink.RadioComparison" href="rodas.examples.automotive.sidelink.RadioComparison.html">RadioComparison</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_sign"> </span>
+<h2 class="subtitle">rodas.examples.automotive.sign</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.sign.SignComparison" href="rodas.examples.automotive.sign.SignComparison.html">SignComparison</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.sign.SignVehicle" href="rodas.examples.automotive.sign.SignVehicle.html">SignVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
 <span id="rodas_examples_automotive_someip"> </span>
 <h2 class="subtitle">rodas.examples.automotive.someip</h2>
 <table class="typestable">
@@ -863,6 +1181,67 @@ The separate noise source inherited from WirelessBraking affects reception.</p>
    </tr>
    <tr>
       <td><a title="rodas.examples.automotive.someip.SomeIpNetwork" href="rodas.examples.automotive.someip.SomeIpNetwork.html">SomeIpNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_trailer"> </span>
+<h2 class="subtitle">rodas.examples.automotive.trailer</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.trailer.TrailerNetwork" href="rodas.examples.automotive.trailer.TrailerNetwork.html">TrailerNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>The monitor hears both directions, independently of the brake filter.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_unlock"> </span>
+<h2 class="subtitle">rodas.examples.automotive.unlock</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.unlock.UnlockNetwork" href="rodas.examples.automotive.unlock.UnlockNetwork.html">UnlockNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_vehicle"> </span>
+<h2 class="subtitle">rodas.examples.automotive.vehicle</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.vehicle.VehicleZones" href="rodas.examples.automotive.vehicle.VehicleZones.html">VehicleZones</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A warning received by the rear car triggers an authenticated snapshot.
+Both camera flows share the zone uplink with the tunneled CAN FD data.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_examples_automotive_wakeup"> </span>
+<h2 class="subtitle">rodas.examples.automotive.wakeup</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.wakeup.WakeupNetwork" href="rodas.examples.automotive.wakeup.WakeupNetwork.html">WakeupNetwork</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
    </tr>
@@ -1377,6 +1756,66 @@ selects incoming activity and can isolate a branch.</p>
 radio model. Stock INET 4.8 can report 20 MHz for an OFDM mode with
 10 MHz spacing. This module keeps the simulated signal on the channel
 width used by <a title="rodas.linklayer.ieee80211.ItsG5Interface" href="rodas.linklayer.ieee80211.ItsG5Interface.html">ItsG5Interface</a>.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_automotive_merge"> </span>
+<h2 class="subtitle">rodas.showcases.automotive.merge</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.automotive.merge.MergeShowcase" href="rodas.showcases.automotive.merge.MergeShowcase.html">MergeShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Both stations broadcast. Show just the reports the mainline car can use.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.automotive.merge.TrackedMergeVehicle" href="rodas.showcases.automotive.merge.TrackedMergeVehicle.html">TrackedMergeVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td>
+<p>Record front-bumper coordinates directly, including travel after crossing.</p>
+</td>
+   </tr>
+</table>
+<span id="rodas_showcases_automotive_roadworks"> </span>
+<h2 class="subtitle">rodas.showcases.automotive.roadworks</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.automotive.roadworks.RoadworksShowcase" href="rodas.showcases.automotive.roadworks.RoadworksShowcase.html">RoadworksShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Show the radio station separately from the point of sign recognition.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.automotive.roadworks.TrackedSignVehicle" href="rodas.showcases.automotive.roadworks.TrackedSignVehicle.html">TrackedSignVehicle</a></td>
+      <td><i>compound&nbsp;module</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+</table>
+<span id="rodas_showcases_automotive_trailer"> </span>
+<h2 class="subtitle">rodas.showcases.automotive.trailer</h2>
+<table class="typestable">
+   <tr>
+      <th class="name">Name</th>
+      <th class="type">Type</th>
+      <th class="description">Description</th>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.automotive.trailer.TrailerShowcase" href="rodas.showcases.automotive.trailer.TrailerShowcase.html">TrailerShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Keep the port order of the reconnection example. The monitor is passive.</p>
 </td>
    </tr>
 </table>

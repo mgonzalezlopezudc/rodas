@@ -1,19 +1,20 @@
 Static Slots and Independent Dynamic Channels
 =============================================
 
-Once controllers share a cycle, when does a value get its turn? A static
-slot has a fixed place in the cycle. A dynamic segment provides additional
-opportunities whose timing depends on earlier activity.
+ECU 1 sends the same data in slot 87 on two channels. Will the two
+transmissions start together? First leave slot 86 empty. Then fill it
+on A alone and predict which copy of slot 87 moves.
 
 Use the :doc:`stock INET release build </README>` and the
 :doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
 uses recorded events. You can run it without Qtenv or live traffic.
 
-In that segment, ``FlexRayController`` advances past an empty slot in one
-short interval called a **minislot**. An occupied slot takes longer. This
-lab sends a copy of slot 87 on each of two channels and fills the preceding
-slot on A in one run. Compare the resulting times to see how each channel
-advances.
+Slot 3 belongs to the **static segment**. Its start time is fixed
+within each cycle. Slots 86 and 87 belong to the **dynamic segment**.
+On each channel, ``FlexRayController`` spends one short interval,
+a **minislot**, on an empty dynamic slot. A transmission takes several
+minislots. The two channels can therefore reach slot 87 at different
+times even when their cycles start together.
 
 Setup
 -----
@@ -35,16 +36,15 @@ every eighth cycle. ``EarlierSlotEmpty`` leaves that buffer empty.
 Results
 -------
 
-Read across the table to follow a frame from ``FlexRayPhy`` at ECU 1
-to ``FlexRayDemoApp`` at ECU 2. The start and delivery columns observe
-different ends of the path, so their difference includes transmission and
-reception. Compare the two B rows as a control for the change made on A.
+Use ECU 0's start of cycle 8 as time zero for every row. The first
+time in a row comes from the transmitting ``FlexRayPhy`` at ECU 1.
+The second comes from the receiving ``FlexRayDemoApp`` at ECU 2.
+Compare starts with starts and deliveries with deliveries.
 
-Both copies of slot 87 start together when slot 86 is empty on A and B.
-When A carries slot 86, the earlier transmission occupies multiple
-minislots. The A copy of slot 87 starts about 27 µs later and reaches ECU 2
-about 27 µs later. The start and delivery on B are identical across the two
-runs. Slot 3 starts at 74.007401 µs after ECU 0's cycle start in both runs.
+With slot 86 empty, both copies start at 2,988.142 µs. A two-byte
+frame in slot 86 on A moves the A start to 3,015.139 µs. The B start
+stays put. As a second check, static slot 3 starts 74.007401 µs after
+the cycle begins in both runs.
 
 .. figure:: media/scheduling.png
    :align: center
@@ -84,8 +84,13 @@ runs. Slot 3 starts at 74.007401 µs after ECU 0's cycle start in both runs.
    Does the B copy shift too?
 
    **A is 27 µs later and B does not shift in these runs.** Subtract
-   3020.120405 from 3047.120405 µs. The A transmission consumes extra
-   minislots, while the independent B timeline is unchanged.
+   3,020.120405 from 3,047.120405 µs. Occupying slot 86 takes four
+   minislots instead of one. The extra three cost about 3 × 9 = 27 µs.
+
+   Why is the shift at the transmitter 26.997300 µs? ECU 1's clock
+   runs 100 parts per million fast in this configuration. Its nominal
+   27 µs take about 27 / 1.0001 µs of simulation time. ECU 2 uses
+   its own clock to deliver the frame at a slot boundary.
 
 Plot the static and dynamic windows with ``python3 ../analyze.py scheduling``.
 The script selects the cycle from ECU 0's ``cycleStarted`` vector. It uses

@@ -1,6 +1,7 @@
 var structinet_1_1its_1_1cpm_1_1Report =
 [
     [ "objects", "structinet_1_1its_1_1cpm_1_1Report.html#a82a7bf1b87295000d59754cc82f976e5", null ],
+    [ "orientationDecideg", "structinet_1_1its_1_1cpm_1_1Report.html#a7d322c28771ddf8302a66380362493c0", null ],
     [ "reference", "structinet_1_1its_1_1cpm_1_1Report.html#a2f1f3701ba4d201857f3c37542806e6c", null ],
     [ "segment", "structinet_1_1its_1_1cpm_1_1Report.html#ab1f447694580ca425ed9503921e2fcc7", null ],
     [ "segments", "structinet_1_1its_1_1cpm_1_1Report.html#a06185322ff11d8ae1d675c1bcbd88c1a", null ],

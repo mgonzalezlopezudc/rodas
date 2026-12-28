@@ -114,6 +114,7 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a0367fa2e165cd0b37ed0bddfaf0186f6" id="r_a0367fa2e165cd0b37ed0bddfaf0186f6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6">Kind</a> { <a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6a696b031073e74bf2cb98e5ef201d4aa3">UNKNOWN</a>
 , <a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6adc7d7b298b7f6de975635fe264f279be">CYCLIST</a>
 , <a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6aedc860e2d30b3a5c8823c026e7a79e03">CAR</a>
+, <a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6afb97c381a019025eba60f0fbd236197c">PEDESTRIAN</a>
  }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -121,6 +122,7 @@ Functions</h2></td></tr>
 <tr class="memitem:aed75daafc98428ba90ce27e90ac579bb" id="r_aed75daafc98428ba90ce27e90ac579bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a1b9e75ee385b9136c15f5f915e526151">Bytes</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed75daafc98428ba90ce27e90ac579bb">encode</a> (const <a class="el" href="structinet_1_1its_1_1cpm_1_1Report.html">Report</a> &amp;m)</td></tr>
 <tr class="memitem:adfa81a2e96df2b94ee15f514d45b24f8" id="r_adfa81a2e96df2b94ee15f514d45b24f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structinet_1_1its_1_1cpm_1_1Report.html">Report</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfa81a2e96df2b94ee15f514d45b24f8">decode</a> (const <a class="el" href="#a1b9e75ee385b9136c15f5f915e526151">Bytes</a> &amp;data)</td></tr>
 <tr class="memitem:a40c60d9f0300d223c94fadfede20606e" id="r_a40c60d9f0300d223c94fadfede20606e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="#a1b9e75ee385b9136c15f5f915e526151">Bytes</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40c60d9f0300d223c94fadfede20606e">assemble</a> (const <a class="el" href="structinet_1_1its_1_1cpm_1_1Report.html">Report</a> &amp;report, size_t budget)</td></tr>
+<tr class="memitem:a3ccfd0c3bb8081e7deb71f6bf7c21dde" id="r_a3ccfd0c3bb8081e7deb71f6bf7c21dde"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ccfd0c3bb8081e7deb71f6bf7c21dde">isTypeA</a> (<a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6">Kind</a> kind)</td></tr>
 <tr class="memitem:a9ebf620fc0c41225538e4bbaf5751741" id="r_a9ebf620fc0c41225538e4bbaf5751741"><td class="memItemLeft" align="right" valign="top">Coord&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ebf620fc0c41225538e4bbaf5751741">front</a> (const Coord &amp;origin, const <a class="el" href="structinet_1_1its_1_1cpm_1_1Object.html">Object</a> &amp;o)</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
@@ -162,6 +164,7 @@ Functions</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a0367fa2e165cd0b37ed0bddfaf0186f6a696b031073e74bf2cb98e5ef201d4aa3" name="a0367fa2e165cd0b37ed0bddfaf0186f6a696b031073e74bf2cb98e5ef201d4aa3"></a>UNKNOWN&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a0367fa2e165cd0b37ed0bddfaf0186f6adc7d7b298b7f6de975635fe264f279be" name="a0367fa2e165cd0b37ed0bddfaf0186f6adc7d7b298b7f6de975635fe264f279be"></a>CYCLIST&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a0367fa2e165cd0b37ed0bddfaf0186f6aedc860e2d30b3a5c8823c026e7a79e03" name="a0367fa2e165cd0b37ed0bddfaf0186f6aedc860e2d30b3a5c8823c026e7a79e03"></a>CAR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0367fa2e165cd0b37ed0bddfaf0186f6afb97c381a019025eba60f0fbd236197c" name="a0367fa2e165cd0b37ed0bddfaf0186f6afb97c381a019025eba60f0fbd236197c"></a>PEDESTRIAN&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -240,6 +243,31 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const <a class="el" href="structinet_1_1its_1_1cpm_1_1Object.html">Object</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>o</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3ccfd0c3bb8081e7deb71f6bf7c21dde" name="a3ccfd0c3bb8081e7deb71f6bf7c21dde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ccfd0c3bb8081e7deb71f6bf7c21dde">&#9670;&#160;</a></span>isTypeA()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool inet::its::cpm::isTypeA </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a0367fa2e165cd0b37ed0bddfaf0186f6">Kind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>

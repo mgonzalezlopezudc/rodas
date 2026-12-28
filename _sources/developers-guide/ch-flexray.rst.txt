@@ -1,7 +1,9 @@
 .. _dg:cha:flexray:
 
-FlexRay Architecture
-====================
+.. _flexray-architecture:
+
+30. Inside a FlexRay controller
+===============================
 
 .. figure:: figures/landscapes/dev-flexray.webp
    :alt: A red car passes through bands of sunlight. A cutaway shows one sample
@@ -50,13 +52,33 @@ Start in ``src/rodas/linklayer/flexray/`` for the schedule and controller,
 ``src/rodas/physicallayer/wired/flexray/`` for the wire, and
 ``src/rodas/applications/flexray/`` for host behavior.
 
-.. figure:: figures/dev_flexray_architecture.svg
-   :align: center
-   :width: 100%
-   :alt: One local clock serves a FlexRay controller and separate physical layers for channels A and B.
+Suppose the host can send in static slot 3 on channel A in every
+cycle. It selects a buffer with four numbers in order. The slot is
+3, channel A is 0, the repetition period is 1 cycle and the offset
+is 0. Changing the channel to 1 would select a separate buffer for B
+if one is configured.
 
-   A controller uses a local clock and separate physical interfaces for
-   channels A and B. A star can isolate a branch of one channel.
+.. container::
+   :name: id1
+
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Which buffer receives the update?">
+        <p>Which buffer receives the update?</p>
+        <div class="path-label">Sender · slot 3 on channel A</div>
+        <ol aria-label="Sender · slot 3 on channel A">
+          <li class="device ecu">Host sets FlexRayReq</li>
+          <li class="device controller">Controller updates buffer (3, 0, 1, 0)</li>
+          <li>Controller selects data for the slot</li>
+        </ol>
+        <div class="path-label">On a successful transmission</div>
+        <ol aria-label="On a successful transmission">
+          <li>Channel A carries the frame</li>
+          <li>Receiver decodes it</li>
+          <li class="device ecu">Host gets the payload and FlexRayInd</li>
+        </ol>
+        <p>The local clock determines when the controller selects the data. The request names a repeating schedule. The indication reports the actual cycle number, slot and channel of the received frame.</p>
+      </figure>
 
 * :cpp:`FlexRayClusterConfiguration` validates the cluster XML and
   supplies per-node parameters and transmit slot descriptions.
@@ -248,7 +270,9 @@ handler <../cpp/FlexRayController_8cc.html>`__. The `design record
 <https://github.com/mgonzalezlopezudc/rodas/blob/11c27e61/doc/project/design/flexray-anatomy.md>`__ explain buffer ownership and versions.
 
 Imagine two successive samples, 41 and 42. These labels help us follow
-the writes. The exercise below uses the version numbers from the lab.
+the writes. The workload lab has two counters. Its application starts
+with sample 0, and the first write to this buffer creates version 1.
+For example, the seventh write carries sample 6 in buffer version 7.
 
 .. list-table:: A write between assembly and transmission
    :header-rows: 1
@@ -276,15 +300,20 @@ their time.
 207 µs as in ``PhaseAfter``. The schedule and 5 ms period remain fixed.
 Which frame can first contain the new release?
 
-**Answer.** The phases are relative to the host start at 3 µs. In an established
-cycle, the 204 µs phase produces a release at 30.207 ms, just before
-assembly at 30.208 ms. The 207 µs phase produces a release at 30.210 ms
-and misses that assembly. The next eligible slot can carry the new value.
-In the release build, the recorder selected version 7 in the first case
-and version 6 in the second at 30.208 ms.
-Startup and eligibility still matter, so compare established cycles rather
-than assuming the first release is sent. A wire record containing a post-boundary
-write in the already assembled frame would contradict the boundary rule.
+**Answer.** Follow the write just after 30 ms. Add the host start offset
+of 3 µs to each phase and compare the result with assembly at 30.208 ms.
+
+* **PhaseBefore.** Adding 3 + 204 µs gives a release at 30.207 ms.
+  Version 7 is ready with 1 µs to spare.
+* **PhaseAfter.** Adding 3 + 207 µs gives a release at 30.210 ms.
+  The controller has already selected version 6. Version 7 must wait
+  for the next eligible slot.
+
+At 30.208 ms the sender can select a version while ECU 2 is still
+joining. To check reception too, move to the lab's measurement window.
+At 100.208 ms the controller selects version 21 in ``PhaseBefore``
+and version 20 in ``PhaseAfter``. Look for samples 20 and 19,
+respectively, in ECU 2's ``accepted`` rows at 100.243 ms.
 
 What if the value in that buffer came from another bus? In
 :doc:`ch-automotive-extensions`, follow a brake command across a gateway

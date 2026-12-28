@@ -1,7 +1,9 @@
 .. _ug:cha:cooperative-driving:
 
-Cooperative Driving Applications and Connected Vehicle Studies
-==============================================================
+.. _cooperative-driving-applications-and-connected-vehicle-studies:
+
+11. Measuring the effect on traffic
+===================================
 
 .. figure:: figures/landscapes/cooperative-driving.webp
    :alt: An ambulance sends its position to a roadside controller as it
@@ -200,8 +202,13 @@ For a second request competing at the same junction, compare
 warnings inside one car, decide :doc:`which request survives
 </design-guide/ch-cooperation>`.
 
-Carry three questions into the :doc:`first five practical experiments
-</showcases/automotive/communications/doc/index>`. What does the
-receiver know? What can it do with that information? Where would you
-measure the effect? Start with a rider who carries no radio. This time
-a roadside sensor has to speak for someone else.
+Carry three questions into the labs. What does the receiver know?
+What can it do with that information? Where would you measure the
+effect?
+
+Start with the door lock. In the first chapter on LIN, a switch
+waited for a poll. Now the computer at the other end may be asleep.
+Watch what happens between the driver's request and the first reply.
+If you want to stay with braking, jump to the :doc:`five communication
+experiments </showcases/automotive/communications/doc/index>`.
+The first asks how to warn a car about a rider who carries no radio.

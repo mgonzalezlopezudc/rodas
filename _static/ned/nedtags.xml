@@ -1,6 +1,18 @@
 <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
 <tagfile>
   <compound kind="class">
+    <name>rodas.applications.automotive.gateway.AcfCanGateway</name>
+    <filename>rodas.applications.automotive.gateway.AcfCanGateway.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.acf.AcfNetwork</name>
+    <filename>rodas.examples.automotive.acf.AcfNetwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.acf.AcfNode</name>
+    <filename>rodas.examples.automotive.acf.AcfNode.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.examples.automotive.platform.AdaptiveBraking</name>
     <filename>rodas.examples.automotive.platform.AdaptiveBraking.html</filename>
   </compound>
@@ -49,12 +61,28 @@
     <filename>rodas.applications.automotive.vehicle.BrakeCommandSink.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.examples.automotive.authentication.BrakeExperiment</name>
+    <filename>rodas.examples.automotive.authentication.BrakeExperiment.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.BrakeJobReturn</name>
+    <filename>rodas.applications.automotive.vehicle.BrakeJobReturn.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.vehicle.BrakeProcessor</name>
+    <filename>rodas.applications.automotive.vehicle.BrakeProcessor.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.examples.automotive.connected.BrakeVehicle</name>
     <filename>rodas.examples.automotive.connected.BrakeVehicle.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.transportlayer.btp.Btp</name>
     <filename>rodas.transportlayer.btp.Btp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.policing.CameraNetwork</name>
+    <filename>rodas.examples.automotive.policing.CameraNetwork.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.applications.its.CamService</name>
@@ -93,6 +121,10 @@
     <filename>rodas.applications.canapp.CanDataApp.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.examples.automotive.edge.CanEdge</name>
+    <filename>rodas.examples.automotive.edge.CanEdge.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase</name>
     <filename>rodas.showcases.can.errorconfinement.CanErrorConfinementShowcase.html</filename>
   </compound>
@@ -119,6 +151,10 @@
   <compound kind="class">
     <name>rodas.linklayer.can.mac.CanMac</name>
     <filename>rodas.linklayer.can.mac.CanMac.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.management.CanNmDemo</name>
+    <filename>rodas.applications.automotive.management.CanNmDemo.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.node.can.CanNode</name>
@@ -227,6 +263,10 @@
   <compound kind="class">
     <name>rodas.applications.its.sumo.EmergencyBrakeApp</name>
     <filename>rodas.applications.its.sumo.EmergencyBrakeApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.backbone.FailoverNetwork</name>
+    <filename>rodas.examples.automotive.backbone.FailoverNetwork.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.physicallayer.wired.flexray.FlexRayActiveStar</name>
@@ -493,6 +533,14 @@
     <filename>rodas.applications.canapp.J1939App.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.applications.canapp.J1939ClaimDemo</name>
+    <filename>rodas.applications.canapp.J1939ClaimDemo.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.canapp.J1939Dm1App</name>
+    <filename>rodas.applications.canapp.J1939Dm1App.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.applications.canapp.J1939TransportApp</name>
     <filename>rodas.applications.canapp.J1939TransportApp.html</filename>
   </compound>
@@ -503,6 +551,10 @@
   <compound kind="class">
     <name>rodas.linklayer.lin.LinBus</name>
     <filename>rodas.linklayer.lin.LinBus.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.management.LinDoorTrigger</name>
+    <filename>rodas.applications.automotive.management.LinDoorTrigger.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.linklayer.lin.LinNode</name>
@@ -517,8 +569,16 @@
     <filename>rodas.applications.automotive.vehicle.LinTelemetry.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.examples.automotive.management.ManagementNetwork</name>
+    <filename>rodas.examples.automotive.management.ManagementNetwork.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.applications.its.MapemService</name>
     <filename>rodas.applications.its.MapemService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.automotive.merge.MergeShowcase</name>
+    <filename>rodas.showcases.automotive.merge.MergeShowcase.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.examples.automotive.merge.MergeVehicle</name>
@@ -545,6 +605,18 @@
     <filename>rodas.visualizer.base.PacketExchangeVisualizerBase.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.examples.automotive.perception.PedestrianCrossing</name>
+    <filename>rodas.examples.automotive.perception.PedestrianCrossing.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.PedestrianExperiment</name>
+    <filename>rodas.applications.its.PedestrianExperiment.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.perception.PedestrianStation</name>
+    <filename>rodas.examples.automotive.perception.PedestrianStation.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.applications.its.PerceptionService</name>
     <filename>rodas.applications.its.PerceptionService.html</filename>
   </compound>
@@ -553,8 +625,28 @@
     <filename>rodas.examples.automotive.awareness.PerceptionStation.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.applications.its.sumo.PhysicalRoadSign</name>
+    <filename>rodas.applications.its.sumo.PhysicalRoadSign.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.sidelink.RadioComparison</name>
+    <filename>rodas.examples.automotive.sidelink.RadioComparison.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.readiness.ReadinessNetwork</name>
+    <filename>rodas.examples.automotive.readiness.ReadinessNetwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.reconnect.ReconnectNetwork</name>
+    <filename>rodas.examples.automotive.reconnect.ReconnectNetwork.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.showcases.wireless.itsg5.salzburg.RecordedUser</name>
     <filename>rodas.showcases.wireless.itsg5.salzburg.RecordedUser.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.recovery.RecoveryNetwork</name>
+    <filename>rodas.examples.automotive.recovery.RecoveryNetwork.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.showcases.wireless.itsg5.sumo.RequestedPriority</name>
@@ -565,8 +657,28 @@
     <filename>rodas.showcases.wireless.itsg5.sumo.RequestVehicle.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.examples.automotive.ivim.Roadwork</name>
+    <filename>rodas.examples.automotive.ivim.Roadwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.its.RoadworkAdvice</name>
+    <filename>rodas.applications.its.RoadworkAdvice.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.automotive.roadworks.RoadworksShowcase</name>
+    <filename>rodas.showcases.automotive.roadworks.RoadworksShowcase.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.ivim.RoadworkStation</name>
+    <filename>rodas.examples.automotive.ivim.RoadworkStation.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.showcases.wireless.itsg5.salzburg.Salzburg</name>
     <filename>rodas.showcases.wireless.itsg5.salzburg.Salzburg.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.sidelink.SidelinkPool</name>
+    <filename>rodas.applications.automotive.sidelink.SidelinkPool.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.applications.automotive.gateway.SignalFlexRayReceiver</name>
@@ -575,6 +687,14 @@
   <compound kind="class">
     <name>rodas.applications.its.SignalPriorityService</name>
     <filename>rodas.applications.its.SignalPriorityService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.sign.SignComparison</name>
+    <filename>rodas.examples.automotive.sign.SignComparison.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.sign.SignVehicle</name>
+    <filename>rodas.examples.automotive.sign.SignVehicle.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.applications.someip.SomeIpApp</name>
@@ -591,6 +711,10 @@
   <compound kind="class">
     <name>rodas.applications.its.SpatemService</name>
     <filename>rodas.applications.its.SpatemService.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.applications.automotive.policing.StreamAdmission</name>
+    <filename>rodas.applications.automotive.policing.StreamAdmission.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.showcases.mobility.sumo.dynamic.SumoAdhocHost</name>
@@ -753,8 +877,24 @@
     <filename>rodas.examples.automotive.diagnostics.TimingNetwork.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.showcases.automotive.merge.TrackedMergeVehicle</name>
+    <filename>rodas.showcases.automotive.merge.TrackedMergeVehicle.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.automotive.roadworks.TrackedSignVehicle</name>
+    <filename>rodas.showcases.automotive.roadworks.TrackedSignVehicle.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.examples.automotive.awareness.TrafficAwareness</name>
     <filename>rodas.examples.automotive.awareness.TrafficAwareness.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.trailer.TrailerNetwork</name>
+    <filename>rodas.examples.automotive.trailer.TrailerNetwork.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.showcases.automotive.trailer.TrailerShowcase</name>
+    <filename>rodas.showcases.automotive.trailer.TrailerShowcase.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.examples.automotive.j1939.TransportNetwork</name>
@@ -765,8 +905,16 @@
     <filename>rodas.showcases.wireless.itsg5.salzburg.TurningCar.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.applications.automotive.management.UdpNmDemo</name>
+    <filename>rodas.applications.automotive.management.UdpNmDemo.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.applications.canapp.UdsReadDataApp</name>
     <filename>rodas.applications.canapp.UdsReadDataApp.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.unlock.UnlockNetwork</name>
+    <filename>rodas.examples.automotive.unlock.UnlockNetwork.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.applications.its.sumo.VamCrossingDetector</name>
@@ -789,8 +937,16 @@
     <filename>rodas.examples.automotive.platform.VehiclePlatform.html</filename>
   </compound>
   <compound kind="class">
+    <name>rodas.examples.automotive.vehicle.VehicleZones</name>
+    <filename>rodas.examples.automotive.vehicle.VehicleZones.html</filename>
+  </compound>
+  <compound kind="class">
     <name>rodas.examples.automotive.platform.VisualizedVehiclePlatform</name>
     <filename>rodas.examples.automotive.platform.VisualizedVehiclePlatform.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>rodas.examples.automotive.wakeup.WakeupNetwork</name>
+    <filename>rodas.examples.automotive.wakeup.WakeupNetwork.html</filename>
   </compound>
   <compound kind="class">
     <name>rodas.applications.someip.WheelSpeed</name>

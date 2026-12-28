@@ -117,6 +117,21 @@ Unresolved types are missing from the diagram.</p>
       <th class="description">Description</th>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.acf.AcfNetwork" href="rodas.examples.automotive.acf.AcfNetwork.html">AcfNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.authentication.BrakeExperiment" href="rodas.examples.automotive.authentication.BrakeExperiment.html">BrakeExperiment</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.policing.CameraNetwork" href="rodas.examples.automotive.policing.CameraNetwork.html">CameraNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
       <td><a title="rodas.showcases.can.arbitration.CanArbitrationShowcase" href="rodas.showcases.can.arbitration.CanArbitrationShowcase.html">CanArbitrationShowcase</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
@@ -136,6 +151,11 @@ CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
    </tr>
    <tr>
       <td><a title="rodas.showcases.can.coexistence.CanCoexistenceShowcase" href="rodas.showcases.can.coexistence.CanCoexistenceShowcase.html">CanCoexistenceShowcase</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.edge.CanEdge" href="rodas.examples.automotive.edge.CanEdge.html">CanEdge</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
    </tr>
@@ -165,6 +185,42 @@ CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
       <td><i>(no description)</i></td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.management.ManagementNetwork" href="rodas.examples.automotive.management.ManagementNetwork.html">ManagementNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.readiness.ReadinessNetwork" href="rodas.examples.automotive.readiness.ReadinessNetwork.html">ReadinessNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.reconnect.ReconnectNetwork" href="rodas.examples.automotive.reconnect.ReconnectNetwork.html">ReconnectNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>The monitor hears both directions, independently of the brake filter.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.recovery.RecoveryNetwork" href="rodas.examples.automotive.recovery.RecoveryNetwork.html">RecoveryNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.trailer.TrailerNetwork" href="rodas.examples.automotive.trailer.TrailerNetwork.html">TrailerNetwork</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>The monitor hears both directions, independently of the brake filter.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.showcases.automotive.trailer.TrailerShowcase" href="rodas.showcases.automotive.trailer.TrailerShowcase.html">TrailerShowcase</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>Keep the port order of the reconnection example. The monitor is passive.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.j1939.TransportNetwork" href="rodas.examples.automotive.j1939.TransportNetwork.html">TransportNetwork</a></td>
       <td><i>network</i></td>
       <td>
@@ -172,7 +228,25 @@ CAN XL, error confinement, ISO-TP diagnostics, and SocketCAN PCAP capture.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.unlock.UnlockNetwork" href="rodas.examples.automotive.unlock.UnlockNetwork.html">UnlockNetwork</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.platform.VehiclePlatform" href="rodas.examples.automotive.platform.VehiclePlatform.html">VehiclePlatform</a></td>
+      <td><i>network</i></td>
+      <td><i>(no description)</i></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.vehicle.VehicleZones" href="rodas.examples.automotive.vehicle.VehicleZones.html">VehicleZones</a></td>
+      <td><i>network</i></td>
+      <td>
+<p>A warning received by the rear car triggers an authenticated snapshot.
+Both camera flows share the zone uplink with the tunneled CAN FD data.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.wakeup.WakeupNetwork" href="rodas.examples.automotive.wakeup.WakeupNetwork.html">WakeupNetwork</a></td>
       <td><i>network</i></td>
       <td><i>(no description)</i></td>
    </tr>
@@ -519,6 +593,15 @@ Arbitration is evaluated in bit order during bid resolution.</p>
       <th class="description">Description</th>
    </tr>
    <tr class="local">
+      <td>canAckContributor</td>
+      <td>Acknowledging receiver port</td>
+      <td></td>
+      <td>vector?</td>
+      <td></td>
+      <td>none</td>
+      <td></td>
+   </tr>
+   <tr class="local">
       <td>packetReceived</td>
       <td>bus frames</td>
       <td>packetReceived</td>
@@ -670,7 +753,8 @@ Arbitration is evaluated in bit order during bid resolution.</p>
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusIfsTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with the elapsed duration of each Intermission (IFS) phase
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusNominalTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with bus occupancy time spent at nominal bit rate
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@signal</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusDataRateTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">type</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">simtime_t</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// emitted with bus occupancy time spent at fast FD or XL data bit rate
-</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus frames&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of frames delivered by the bus
+</span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canAckContributor</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;Acknowledging receiver port&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">vector</span><span style="color: #1a1a1a; font-style: italic; ">?; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">);
+        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus frames&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">source</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">packetReceived</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">count</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// total count of frames delivered by the bus
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusArbitrationTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus arbitration phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in arbitration
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusDataTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus data phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in frame transmission
 </span><span style="color: #1a1a1a; font-style: italic; ">        </span><span style="color: #1a1a1a; font-weight: bold; ">@statistic</span><span style="color: #1a1a1a; font-style: italic; ">[</span><span style="color: #1a1a1a; ">canBusErrorTime</span><span style="color: #1a1a1a; font-style: italic; ">](</span><span style="color: #1a1a1a; ">title</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #006400; ">&quot;bus error phase time&quot;</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">record</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">sum</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">unit</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">s</span><span style="color: #1a1a1a; font-style: italic; ">; </span><span style="color: #1a1a1a; ">interpolationmode</span><span style="color: #1a1a1a; font-style: italic; ">=</span><span style="color: #1a1a1a; ">none</span><span style="color: #1a1a1a; font-style: italic; ">); </span><span style="color: #a9a9a9; font-style: italic; ">// cumulative bus time spent in error frames

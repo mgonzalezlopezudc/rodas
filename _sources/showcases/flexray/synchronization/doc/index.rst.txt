@@ -23,16 +23,22 @@ running 100 parts per million (ppm) fast gains 100 µs per second if left
 uncorrected. A slow clock moves the same boundaries in the opposite
 direction.
 
-The first two configurations run the same passive bus and schedule for 240 ms.
-``NominalClocks`` uses three nominal oscillators. ``OscillatorDrift`` uses
-offsets of −100 ppm, +100 ppm, and 0 ppm. The two coldstarters keep emitting
-sync frames in their key slots after startup. All receiving controllers
-compare qualifying frame arrival times to their expected arrival times.
-The offset term adjusts the end of the odd cycle. Measurements paired
-across even and odd cycles also adjust the rate of subsequent cycles.
-Think of offset as a difference in where clocks place a boundary and rate
-as a difference in how quickly their schedules advance. Correcting one
-boundary alone would not remove a persistent rate difference.
+The first two configurations use the same passive bus and schedule for
+240 ms. In ``NominalClocks`` all three oscillators run at their nominal
+rate. In ``OscillatorDrift`` their offsets are −100, +100 and 0 ppm.
+Without correction the fastest and slowest clocks would drift apart by
+200 µs per second, or 48 µs over the run.
+
+The two controllers that can initiate startup (the **coldstarters**)
+continue to send synchronization frames in their designated slots.
+Each receiver compares expected and actual arrivals in two ways.
+
+* **Offset.** How far away is the next cycle boundary from where it
+  should be? The controller adjusts the end of the odd cycle.
+* **Rate.** How quickly is that difference changing? Measurements
+  from paired even and odd cycles adjust the rate of later cycles.
+
+Correct the offset alone and a fast clock will soon pull ahead again.
 
 .. figure:: ../../wakeup/doc/figures/passive-bus.png
    :align: center

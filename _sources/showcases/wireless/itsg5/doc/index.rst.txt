@@ -54,15 +54,25 @@ Use TShark for packet captures and ``opp_scavetool`` for counters.
 How to read a station
 ---------------------
 
-Open an ``ItsStation``. The application services, called **facilities**,
-decide when to generate a message. The Basic Transport Protocol (BTP)
-selects the receiving service by port. The ``GeoNetworking`` router decides
-where to forward it. ``ItsG5Interface`` controls when and in which format
-it goes on air. A receiving station works back up this stack. A packet
-can reach the radio yet fail to reach an application, so each layer
-supplies a different piece of evidence. The first four studies use
-INET mobility and unsigned messages. Start with :doc:`cam` to learn what a neighboring vehicle
-reports, then follow a hazard through :doc:`denm`.
+Open an ``ItsStation``. Trace a warning down the sender's stack and
+back up the receiver's. At each step ask what would prevent delivery.
+
+.. container:: message-path radio-path
+
+   From a service to the air
+
+   #. **Facilities** An application service decides when to issue a warning.
+   #. **BTP** The Basic Transport Protocol identifies the receiving service by port.
+   #. **GeoNetworking** The router selects where to forward the packet.
+   #. **Radio** ``ItsG5Interface`` selects a transmission format and competes for airtime.
+
+   A relay can decode a frame and forward the warning without delivering
+   it to its own application. Check the destination area before counting
+   that relay as a recipient.
+
+The first four studies use INET mobility and unsigned messages. Start
+with :doc:`cam` to learn what a neighboring vehicle reports, then follow
+a hazard through :doc:`denm`.
 
 For live traffic, see :doc:`road-studies` and the
 :doc:`motorway study <../highway/doc/index>`.

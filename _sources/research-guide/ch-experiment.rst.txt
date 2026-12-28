@@ -32,13 +32,24 @@ If every pair is zero or negative, the prediction fails on this grid.
 The grid says nothing about how often these incident times occur on
 the road.
 
-Keep the event names distinct throughout this part. **Incident time** is
-when the lead vehicle begins braking. A warning **release** is the sender's
-submission to the radio service, and **receipt** is acceptance at the rear.
-**Actuation** is application of the onboard brake command. The **first speed
-change** is the first recorded rear sample below its initial speed. Bumper
-**clearance** is the distance from the rear car's front to the middle car's
-back. These are different events and can have different timestamps.
+Which clock reading belongs in the comparison?
+----------------------------------------------
+
+.. container:: message-path
+
+   From the front car's decision to the rear car's motion
+
+   #. **Release** The front car submits the warning to the radio service.
+   #. **Receipt** The rear car accepts the warning.
+   #. **Actuation** The rear actuator applies the onboard command.
+   #. **Motion** The first recorded rear speed below its initial value appears.
+
+   Use the incident, when the front car begins braking, as the time
+   origin. In this experiment the first submission coincides with the
+   incident. Later copies have their own submission times.
+
+A speed sample describes one car. **Clearance** depends on two. Measure
+from the rear car's front bumper to the middle car's rear bumper.
 
 Define failure before collecting results. In this warning path a lost warning
 has no receipt or warning-triggered onboard actuation, but the car can still

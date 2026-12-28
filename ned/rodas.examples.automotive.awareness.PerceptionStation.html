@@ -362,14 +362,14 @@ detector: CamStoppedVehicleDetector if roadsideUnit {
 <h3 class="subtitle">Usage diagram</h3>
 <p>The following diagram shows usage relationships between types.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.examples.automotive.awareness.PerceptionStation-usage.png" width="634" height="190" usemap="#rodas.examples.automotive.awareness.PerceptionStation-usage"/>
+<img src="../_static/ned/rodas.examples.automotive.awareness.PerceptionStation-usage.png" width="635" height="190" usemap="#rodas.examples.automotive.awareness.PerceptionStation-usage"/>
 <map id="rodas.examples.automotive.awareness.PerceptionStation-usage" name="rodas.examples.automotive.awareness.PerceptionStation-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="312,81,448,109"/>
-<area shape="rect" id="node2" href="rodas.applications.its.CamStoppedVehicleDetector.html" target="_parent" title="Simple Module CamStoppedVehicleDetector" alt="" coords="6,157,213,185"/>
-<area shape="rect" id="node3" href="rodas.applications.its.PerceptionService.html" target="_parent" title="Simple Module PerceptionService" alt="" coords="237,157,376,185"/>
-<area shape="rect" id="node4" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="400,157,506,185"/>
-<area shape="rect" id="node5" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="531,157,629,185"/>
-<area shape="rect" id="node6" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="314,6,446,33"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.awareness.PerceptionStation.html" target="_parent" title="Compound Module PerceptionStation" alt="" coords="263,81,399,109"/>
+<area shape="rect" id="node2" href="rodas.applications.its.VamService.html" target="_parent" title="Simple Module VamService" alt="" coords="6,157,104,185"/>
+<area shape="rect" id="node3" href="rodas.applications.its.CamStoppedVehicleDetector.html" target="_parent" title="Simple Module CamStoppedVehicleDetector" alt="" coords="128,157,336,185"/>
+<area shape="rect" id="node4" href="rodas.applications.its.PerceptionService.html" target="_parent" title="Simple Module PerceptionService" alt="" coords="360,157,499,185"/>
+<area shape="rect" id="node5" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="523,157,629,185"/>
+<area shape="rect" id="node6" href="rodas.examples.automotive.awareness.TrafficAwareness.html" target="_parent" title="Network TrafficAwareness" alt="" coords="265,6,396,33"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -918,6 +918,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
 </td>
    </tr>
    <tr>

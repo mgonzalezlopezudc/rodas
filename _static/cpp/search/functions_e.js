@@ -32,7 +32,7 @@ var searchData=
   ['processstop_29',['processStop',['../classinet_1_1SumoSignalAdvisoryReceiver.html#a2bf175a2e59e34ce55d0ff2e524aac01',1,'inet::SumoSignalAdvisoryReceiver']]],
   ['propagateupdate_30',['propagateUpdate',['../classinet_1_1flexray_1_1FlexRayActiveStar.html#a8ca85ac8ef4a633338ecbbf3349f874d',1,'inet::flexray::FlexRayActiveStar']]],
   ['propagationlimitexceeded_31',['propagationLimitExceeded',['../classinet_1_1physicallayer_1_1CanPhy.html#a366026e673816b6cff2f92e8f34ca463',1,'inet::physicallayer::CanPhy']]],
-  ['protect_32',['protect',['../structinet_1_1automotive_1_1e2e_1_1Stream.html#a687550101df28b744033c7de1511384a',1,'inet::automotive::e2e::Stream']]],
+  ['protect_32',['protect',['../structinet_1_1automotive_1_1e2e_1_1Stream.html#a687550101df28b744033c7de1511384a',1,'inet::automotive::e2e::Stream::protect()'],['../classinet_1_1automotive_1_1BrakeSecurity.html#ac46a40c7f4a9e2fc4d6a82c2b90716eb',1,'inet::automotive::BrakeSecurity::protect()']]],
   ['protectedidentifier_33',['protectedIdentifier',['../namespaceinet_1_1lin.html#a2e1cf79a10d75814906ca078207d33cd',1,'inet::lin']]],
   ['protocol_34',['protocol',['../namespaceinet_1_1can.html#a57c4c538648ae3fba3a2dce825704e97',1,'inet::can::protocol()'],['../namespaceinet_1_1isotp.html#aa6fbeb3fa390e966ed7c5ddb797c5a78',1,'inet::isotp::protocol()']]],
   ['protocoltolinktype_35',['protocolToLinkType',['../classinet_1_1can_1_1CanSocketCanPcapRecorderHelper.html#a9eb9ecbda68bbdb76c995d0b48eb49e7',1,'inet::can::CanSocketCanPcapRecorderHelper']]],

@@ -1,7 +1,9 @@
 .. _dg:cha:automotive-extensions:
 
-LIN, SOME/IP, Automotive Gateways, ECU Scheduling, and Visualizers
-==================================================================
+.. _lin-some-ip-automotive-gateways-ecu-scheduling-and-visualizers:
+
+31. Gateways, processors and services
+=====================================
 
 .. figure:: figures/landscapes/dev-automotive-extensions.webp
    :alt: A cutaway traces a command through two controllers toward the front
@@ -23,6 +25,12 @@ response, see :doc:`/users-guide/ch-cooperative-driving`.
    :alt: The processor finishes its job and the gateway forwards the command. The trace shows a wait before the bus slot opens.
    :align: center
    :width: 100%
+
+Two smaller examples will help us isolate where a wait begins. In
+LIN, a device waits for a scheduled poll. In SOME/IP, a client may
+have to discover a service before it can call it. These are separate
+experiments. When we return to the brake command, follow the gateway
+and processor without adding either wait to the trace.
 
 .. _dg:sec:autoext:lin:
 
@@ -88,9 +96,11 @@ gateway wrote.
 
 * In ``vehicle/BrakeCommand.h``, an eight-byte snapshot carries a serial
   number, generation time in milliseconds, validity in milliseconds and
-  the requested deceleration or a cancellation. Each snapshot describes
-  the current demand. Losing an update can still postpone an action or
-  leave the receiver with an expired value.
+  the requested deceleration. A separate flag records whether an
+  action was withdrawn. In :doc:`the two-warning example
+  </design-guide/ch-cooperation>`, command 3 carries the cancellation
+  flag and still requests 4.5 m/s². The other warning remains active.
+  Add the validity to the generation time to recover the expiry.
 * In ``gateway/AutomotiveEcu.cc``, lower priority numbers run first.
   Jobs at the same priority run in arrival order. Preemption saves the
   remaining execution time. Background work, including work triggered

@@ -56,3 +56,27 @@ document.addEventListener("DOMContentLoaded", () => {
       setWidth(sidebar.getBoundingClientRect().width || Number(handle.getAttribute("aria-valuenow")));
   });
 });
+
+// Keep a short comparison side by side. If the columns do not fit, repeat
+// their headings beside each value so the reader can follow one row at a time.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const table of document.querySelectorAll("article .table-wrapper table")) {
+    if (table.tHead?.rows.length !== 1 || table.querySelector("[rowspan], [colspan]")) continue;
+    const headers = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+    const wrapper = table.closest(".table-wrapper");
+    let lastWidth = 0;
+    const fitRows = () => {
+      if (wrapper.clientWidth === lastWidth) return;
+      lastWidth = wrapper.clientWidth;
+      table.classList.remove("read-by-row");
+      if (table.offsetWidth <= lastWidth) return;
+      for (const row of table.querySelectorAll("tbody tr")) {
+        Array.from(row.cells).forEach((cell, index) => {
+          cell.dataset.column = headers[index];
+        });
+      }
+      table.classList.add("read-by-row");
+    };
+    new ResizeObserver(fitRows).observe(wrapper);
+  }
+});

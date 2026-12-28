@@ -1,7 +1,9 @@
 .. _ug:cha:lin:
 
-Local Interconnect Network (LIN)
-================================
+.. _local-interconnect-network-lin:
+
+2. Polling a door switch with LIN
+=================================
 
 .. figure:: figures/landscapes/lin.webp
    :alt: A passenger presses the window switch. A cutaway of the door shows the
@@ -249,7 +251,7 @@ the two polls that settle the collision. The master then resumes
 ``normal``. Notice that the two doors have different slot lengths even
 though their payloads are equally long.
 
-.. container:: message-path
+.. container:: message-path door-poll
 
    The opening collision in Scheduled
 

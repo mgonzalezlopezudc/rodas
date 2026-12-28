@@ -1,26 +1,37 @@
 Sending a 256-byte diagnostic message over CAN
 ==============================================
 
-A diagnostic tester needs to send a 256-byte record to an engine
-controller. The record is too large for one CAN frame, so the endpoints
-use a transport protocol to exchange pieces and reassemble the message.
-Compare a Classical CAN run with a CAN FD run, then check both the frame
-captures and the engine application's delivery count.
+A tester needs to send a 256-byte record to an engine controller.
+Even a 64-byte CAN FD frame cannot carry the whole record. Four such
+frames would have room for exactly 256 bytes. Why does the monitor
+record **six** frames?
 
 For a rerun, use the :doc:`stock INET release build </README>` and the
 :doc:`CAN lab setup </showcases/can/index>`. The counters and captures
 can be collected in Cmdenv without a traffic simulation.
 
-A Classical CAN frame holds at most eight data bytes. The ISO transport
-protocol (ISO-TP, ISO 15765-2) divides the record at the tester and
-reassembles it at the engine controller. The receiver also sends control
-frames to tell the tester when it may continue, so frame count includes both
-data and permission.
+The ISO transport protocol (ISO-TP, ISO 15765-2) divides the record at
+the tester and reassembles it at the engine controller. Some bytes in
+each frame tell the receiver how to reassemble the record. The receiver
+also sends frames in the opposite direction.
 
-Start with the CAN FD run. The First Frame announces the message length.
-The receiver answers with a Flow Control frame authorizing up to four
-Consecutive Frames per block (``BS = 4``) and requesting a minimum separation
-of 2 ms (``STmin``). Count how many blocks each frame format needs.
+.. raw:: html
+
+   <figure class="route-map" aria-label="One block of a CAN FD diagnostic transfer">
+     <p>How a 256-byte record crosses the bus<small>Follow the sender of each frame in the CAN FD run.</small></p>
+     <ol aria-label="Three stages of the CAN FD exchange">
+       <li class="device client"><strong>1 · Tester</strong>The First Frame gives the total length and 62 bytes of data.</li>
+       <li class="device ecu"><strong>2 · Engine ECU</strong>One Flow Control frame grants permission for four more frames.</li>
+       <li class="device client"><strong>3–6 · Tester</strong>Four Consecutive Frames carry 63, 63, 63 and 5 bytes of data.</li>
+     </ol>
+     <p>Five frames carry data. The receiver’s reply brings the total to six.</p>
+   </figure>
+
+The Flow Control frame sets a **block size** of four (``BS = 4``) and
+requests at least 2 ms of separation between Consecutive Frames
+(``STmin``). After four, the tester needs fresh permission if it still
+has bytes to send. Predict how often it must pause with eight-byte
+Classical CAN frames.
 
 See the `rodas/showcases/can/isotp
 <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/isotp>`__
@@ -123,10 +134,19 @@ The tester sends on ``0x7E0`` and the engine controller replies on
    5   0.005111  →  CANFD 72 ID: 2016 (0x7e0), Length: 64   # CF #3 (63 B data)
    6   0.007216  →  CANFD 72 ID: 2016 (0x7e0), Length: 8    # CF #4 (5 B data, padded to 8 B)
 
-The capture clock starts at the end of the First Frame. The final
-timestamp therefore excludes that frame's own transmission time. For
-example, CF #2 ends 2.331 ms after CF #1. The gap includes the required
-wait and the next frame's transmission. The shorter final frame takes
+The displayed time starts at the first **reception** at the monitor.
+The 7.216 ms span therefore excludes the wait and transmission up
+to that first reception. In simulation time the tester releases the
+message at 2.000 ms. The monitor records the first frame at 2.329 ms
+and the last at 9.545 ms. The two intervals are therefore
+
+* 9.545 − 2.329 = **7.216 ms** between the monitor's first and last records.
+* 9.545 − 2.000 = **7.545 ms** from the tester's release to the last record.
+
+Use the engine application's own timestamp if you need the time of
+reassembly. You can also measure the spacing within a block. CF #2
+ends 2.331 ms after CF #1. The gap includes the required wait and the
+next frame's transmission. The shorter final frame takes
 less time to finish.
 
 .. admonition:: Exercise · Count the last Classical frame

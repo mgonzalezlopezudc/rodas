@@ -8,9 +8,13 @@ You can follow the same kind of delay through a whole car. When the vehicle ahea
 
 ## Explore the models
 
+The [automotive extension plan](https://github.com/mgonzalezlopezudc/rodas/tree/main/plan/pending/automotive-network-extensions.md)
+links each comparison to its implementation, measurements and remaining work.
+
 | Question | Start here |
 | --- | --- |
 | Which electronic control unit (ECU) wins when three share a Controller Area Network (CAN) bus? | [CAN arbitration](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/can/) and [ISO-TP](https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/isotp) |
+| Can ten updates share one Ethernet frame and still meet their deadlines? | [IEEE 1722 CAN gateway](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/acf/) |
 | What changes when a bus becomes a star? | [FlexRay topologies](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/flexray) |
 | What happens when a scheduled response is missing? | [LIN](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/lin) |
 | How do scheduling and routing affect delivery? | [ECU scheduling](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/ecu), [gateway](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/gateway) and [SOME/IP](https://github.com/mgonzalezlopezudc/rodas/tree/main/examples/automotive/someip) |

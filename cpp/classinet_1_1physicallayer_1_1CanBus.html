@@ -182,6 +182,8 @@ Protected Attributes</h2></td></tr>
 <tr id="pro-attribs-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Per-port state arrays</div></td></tr>
 <tr class="memitem:a33cff5a826bb409917b0eb223c037567" id="r_a33cff5a826bb409917b0eb223c037567"><td class="memItemLeft" align="right" valign="top">std::vector&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33cff5a826bb409917b0eb223c037567">portActive</a></td></tr>
 <tr class="memdesc:a33cff5a826bb409917b0eb223c037567"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if port has joined and not withdrawn.  <br /></td></tr>
+<tr class="memitem:a58488ff6f386bb4d6ae91d38a108065c" id="r_a58488ff6f386bb4d6ae91d38a108065c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58488ff6f386bb4d6ae91d38a108065c">portControllerReady</a></td></tr>
+<tr class="memdesc:a58488ff6f386bb4d6ae91d38a108065c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controller readiness advertised by MAC.  <br /></td></tr>
 <tr class="memitem:ac3e02463c3d82d47c5e16196a817e053" id="r_ac3e02463c3d82d47c5e16196a817e053"><td class="memItemLeft" align="right" valign="top">std::vector&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3e02463c3d82d47c5e16196a817e053">portHasRxFaultSchedule</a></td></tr>
 <tr class="memdesc:ac3e02463c3d82d47c5e16196a817e053"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if port PHY requested <span class="tt">CAN_SIG_FRAME_START</span> fault triggers.  <br /></td></tr>
 <tr class="memitem:a0b6444335b025fee0d1349f06dd5cfe0" id="r_a0b6444335b025fee0d1349f06dd5cfe0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b6444335b025fee0d1349f06dd5cfe0">portCapability</a></td></tr>
@@ -3167,6 +3169,30 @@ Core bus state and configuration</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Port controller capability enum value. </p>
+
+</div>
+</div>
+<a id="a58488ff6f386bb4d6ae91d38a108065c" name="a58488ff6f386bb4d6ae91d38a108065c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58488ff6f386bb4d6ae91d38a108065c">&#9670;&#160;</a></span>portControllerReady</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;bool&gt; inet::physicallayer::CanBus::portControllerReady</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Controller readiness advertised by MAC. </p>
 
 </div>
 </div>

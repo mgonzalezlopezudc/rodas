@@ -107,7 +107,7 @@ snapshot replaces the target and retains its original expiration time.</p>
 <p>The default route carries eight-byte Classical CAN base frames to FlexRay,
 Ethernet or both. Each CAN ID can have one route. For example,
 <tt>&lt;routes&gt;&lt;route canId="0x100" slot="3" channels="A" ethernet="true"/&gt;&lt;/routes&gt;</tt>.
-For static FlexRay alone, format="fd8" or "fd12" selects CAN FD base frames.
+For static FlexRay alone, format="fd8", "fd12" or "fd16" selects CAN FD base frames.
 Omitting the slot disables FlexRay, and omitting ethernet disables Ethernet.
 FlexRay buffers have a repetition of one and offset zero. Writes replace
 earlier values until the slot starts. The FIFO models serial processing

@@ -423,18 +423,18 @@ bodyInputs: PacketMultiplexer if bodyTraffic && zonal {
 Unresolved types are missing from the diagram.</p>
 <img src="../_static/ned/rodas.examples.automotive.platform.VehiclePlatform-usage.png" width="1540" height="114" usemap="#rodas.examples.automotive.platform.VehiclePlatform-usage"/>
 <map id="rodas.examples.automotive.platform.VehiclePlatform-usage" name="rodas.examples.automotive.platform.VehiclePlatform-usage">
-<area shape="rect" id="node1" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="689,6,813,33"/>
-<area shape="rect" id="node2" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="6,81,86,109"/>
-<area shape="rect" id="node3" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html" target="_parent" title="Simple Module VehicleCommandAdapter" alt="" coords="110,81,296,109"/>
-<area shape="rect" id="node4" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="320,81,392,109"/>
-<area shape="rect" id="node5" href="rodas.applications.automotive.vehicle.LinTelemetry.html" target="_parent" title="Simple Module LinTelemetry" alt="" coords="417,81,522,109"/>
-<area shape="rect" id="node6" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="546,81,687,109"/>
-<area shape="rect" id="node7" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="710,81,792,109"/>
-<area shape="rect" id="node8" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.common.PacketMultiplexer.html" target="_parent" title="Simple Module PacketMultiplexer [from inet] ↗" alt="" coords="816,81,953,109"/>
-<area shape="rect" id="node9" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" target="_parent" title="Simple Module AutomotiveEcu" alt="" coords="976,81,1097,109"/>
-<area shape="rect" id="node10" href="rodas.examples.automotive.platform.BodyClusters.html" target="_parent" title="Compound Module BodyClusters" alt="" coords="1120,81,1227,109"/>
-<area shape="rect" id="node11" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" target="_parent" title="Simple Module BrakeCommandSink" alt="" coords="1252,81,1405,109"/>
-<area shape="rect" id="node12" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="1429,81,1535,109"/>
+<area shape="rect" id="node1" href="rodas.examples.automotive.platform.VehiclePlatform.html" target="_parent" title="Network VehiclePlatform" alt="" coords="690,6,814,33"/>
+<area shape="rect" id="node2" href="rodas.examples.automotive.platform.BrakeCanReceiver.html" target="_parent" title="Compound Module BrakeCanReceiver" alt="" coords="6,81,146,109"/>
+<area shape="rect" id="node3" href="rodas.physicallayer.wired.can.CanBus.html" target="_parent" title="Simple Module CanBus" alt="" coords="170,81,242,109"/>
+<area shape="rect" id="node4" href="rodas.node.can.CanNode.html" target="_parent" title="Compound Module CanNode" alt="" coords="266,81,347,109"/>
+<area shape="rect" id="node5" href="rodas.applications.automotive.gateway.AutomotiveEcu.html" target="_parent" title="Simple Module AutomotiveEcu" alt="" coords="370,81,491,109"/>
+<area shape="rect" id="node6" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.queueing.common.PacketMultiplexer.html" target="_parent" title="Simple Module PacketMultiplexer [from inet] ↗" alt="" coords="514,81,651,109"/>
+<area shape="rect" id="node7" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html" target="_parent" title="Simple Module BrakeCommandSink" alt="" coords="675,81,828,109"/>
+<area shape="rect" id="node8" href="rodas.applications.automotive.vehicle.LinTelemetry.html" target="_parent" title="Simple Module LinTelemetry" alt="" coords="852,81,958,109"/>
+<area shape="rect" id="node9" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html" target="_parent" title="Simple Module VehicleCommandAdapter" alt="" coords="981,81,1168,109"/>
+<area shape="rect" id="node10" href="rodas.examples.automotive.platform.ZoneLink.html" target="_parent" title="Compound Module ZoneLink" alt="" coords="1191,81,1272,109"/>
+<area shape="rect" id="node11" href="rodas.examples.automotive.platform.BodyClusters.html" target="_parent" title="Compound Module BodyClusters" alt="" coords="1297,81,1404,109"/>
+<area shape="rect" id="node12" href="ned.IdealChannel.html" target="_parent" title="Channel IdealChannel" alt="" coords="1428,81,1534,109"/>
 </map>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
@@ -1057,6 +1057,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">front</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
 </td>
    </tr>
    <tr>
@@ -1998,6 +2014,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">middle</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.trafficClass</td>
       <td>int</td>
       <td>0</td>
@@ -2933,6 +2965,22 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">rear</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.tracePayload</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>log the encoded warning for bearer comparisons</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.connected.BrakeVehicle" href="rodas.examples.automotive.connected.BrakeVehicle.html">rear</a>.<a title="rodas.applications.its.DenmService" href="rodas.applications.its.DenmService.html">denm</a>.sidelinkModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional direct experimental bearer instead of BTP for outgoing DENMs</p>
 </td>
    </tr>
    <tr>
@@ -4447,6 +4495,14 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>40ms</td>
       <td>
 <p>Legacy periodic write interval for <tt>dynamicSlot</tt>.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.examples.automotive.gateway.GatewayScenario" href="rodas.examples.automotive.gateway.GatewayScenario.html">onboard</a>.<a title="rodas.examples.automotive.gateway.GatewayNode" href="rodas.examples.automotive.gateway.GatewayNode.html">gateway</a>.<a title="rodas.applications.automotive.gateway.CanGateway" href="rodas.applications.automotive.gateway.CanGateway.html">host</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Distinguish authenticated brake bytes from Profile 5 in traces</p>
 </td>
    </tr>
    <tr>
@@ -6728,10 +6784,26 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">inputStage</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Distinguish authenticated brake bytes from Profile 5 in traces</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">inputStage</a>.canInput</td>
       <td>bool</td>
       <td>true</td>
       <td></td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">inputStage</a>.commandBytes</td>
+      <td>int</td>
+      <td>8B</td>
+      <td>
+<p>Exact length on CAN, minimum on Ethernet</p>
+</td>
    </tr>
    <tr>
       <td><a title="rodas.applications.automotive.gateway.AutomotiveEcu" href="rodas.applications.automotive.gateway.AutomotiveEcu.html">ecu</a>.executionTime</td>
@@ -6841,6 +6913,30 @@ currently available: "inet::AckingMacToEthernetPcapRecorderHelper",
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>SecOC experiment with a retained freshness counter</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.initialFreshness</td>
+      <td>int</td>
+      <td>0</td>
+      <td>
+<p>Trusted startup state, retained across warm restarts.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.BrakeCommandSink" href="rodas.applications.automotive.vehicle.BrakeCommandSink.html">sink</a>.processorModule</td>
+      <td>string</td>
+      <td>""</td>
+      <td>
+<p>Optional BrakeProcessor</p>
 </td>
    </tr>
    <tr>
@@ -7565,6 +7661,22 @@ ones with matching destination MAC address</p>
       <td>""</td>
       <td>
 <p>Determines the text that is written on top of the submodule, supports displaying pars, watches, and module-specific information</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">outputStage</a>.authenticated</td>
+      <td>bool</td>
+      <td>false</td>
+      <td>
+<p>Distinguish authenticated brake bytes from Profile 5 in traces</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.automotive.vehicle.VehicleCommandAdapter" href="rodas.applications.automotive.vehicle.VehicleCommandAdapter.html">outputStage</a>.commandBytes</td>
+      <td>int</td>
+      <td>8B</td>
+      <td>
+<p>Exact length on CAN, minimum on Ethernet</p>
 </td>
    </tr>
    <tr>

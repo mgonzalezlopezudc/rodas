@@ -71,5 +71,6 @@ var searchData=
   ['attempts_68',['attempts',['../classinet_1_1visualizer_1_1AutomotiveBusCanvasVisualizer.html#af17f5cbd95c3f2426318fb0f01e172bd',1,'inet::visualizer::AutomotiveBusCanvasVisualizer']]],
   ['automaticbusoffrestart_69',['automaticBusOffRestart',['../classinet_1_1can_1_1CanMac.html#a8609b7e9ef6afb880e4d104d45a3b4e2',1,'inet::can::CanMac']]],
   ['autoreplyrtr_70',['autoReplyRtr',['../classinet_1_1can_1_1CanApp.html#adb74fd410260708aeb3563c28cba24d9',1,'inet::can::CanApp']]],
-  ['awakedrivers_71',['awakeDrivers',['../classinet_1_1flexray_1_1FlexRayDemoApp.html#ac2417b0967e8dacae174e46a9de9379b',1,'inet::flexray::FlexRayDemoApp']]]
+  ['awaitingconfirmation_71',['awaitingConfirmation',['../classinet_1_1can_1_1CanNmDemo.html#afd0e9c202c8972ab944549c93fa6df27',1,'inet::can::CanNmDemo']]],
+  ['awakedrivers_72',['awakeDrivers',['../classinet_1_1flexray_1_1FlexRayDemoApp.html#ac2417b0967e8dacae174e46a9de9379b',1,'inet::flexray::FlexRayDemoApp']]]
 ];

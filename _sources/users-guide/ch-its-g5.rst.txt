@@ -1,7 +1,9 @@
 .. _ug:cha:its-g5:
 
-ETSI ITS-G5 vehicular networking
-================================
+.. _etsi-its-g5-vehicular-networking:
+
+10. Reaching other cars with ITS-G5
+===================================
 
 .. figure:: figures/landscapes/its-g5.webp
    :alt: A roadside unit broadcasts a lane closure warning to cars approaching a
@@ -11,8 +13,8 @@ ETSI ITS-G5 vehicular networking
 
 Return to the first 248 µs of the braking experiment. The front
 car sent a warning and two followers accepted it. How did the sender
-know their addresses? What could it do for a third car around a bend,
-beyond direct radio range?
+know their addresses? It could broadcast without knowing either
+one. What if a third car is around a bend, beyond direct radio range?
 
 A vehicle can announce information to nearby listeners or address a
 geographic region. A station outside that region might be just the
@@ -39,9 +41,9 @@ What changes when stations move?
 --------------------------------
 
 Vehicles can pass through radio range before a conventional Wi-Fi
-connection would be useful. In **outside the context of a basic service
-set** (OCB) operation, stations on the same channel exchange frames
-without first joining an access point.
+connection would be useful. Stations using :term:`OCB` (operation
+outside the context of a basic service set) exchange frames on the
+same channel without first joining an access point.
 
 Two familiar radio impairments matter in different ways.
 
@@ -181,7 +183,7 @@ a coordinate system that maps positions in metres to geographic
 coordinates. Trace a service message down to the radio and back up
 at a receiving station.
 
-.. container:: message-path
+.. container:: message-path radio-path
    :name: id4
 
    One warning on its way to the radio

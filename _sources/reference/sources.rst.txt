@@ -93,3 +93,37 @@ and `saved radio profiles <https://github.com/mgonzalezlopezudc/rodas/blob/main/
 The `release fragments <https://github.com/mgonzalezlopezudc/rodas/tree/main/doc/whatsnew>`_
 record individual changes. Use :doc:`topics` to return to the corresponding
 experiment.
+
+Further experiments
+-------------------
+
+These examples were added after the source snapshot above. Use each
+example's own settings and limitations when comparing its results.
+Start with a question you encountered in the book.
+
+* **Where does a gateway spend its time?**
+  `Compare two access links <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/edge/README.md>`_,
+  `batch CAN frames <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/acf/README.md>`_,
+  `limit a camera burst <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/policing/README.md>`_,
+  and `change the backbone schedule <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/backbone/README.md>`_.
+* **Which events must happen before the door unlocks?**
+  `Wake a LIN device <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/wakeup/README.md>`_,
+  `follow the CAN request <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/management/README.md>`_,
+  and `trace the combined path <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/recovery/README.md>`_.
+* **When can a sleeping vehicle respond?**
+  Check `when the CAN controller can acknowledge <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/readiness/README.md>`_
+  and `trace the door unlock <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/unlock/README.md>`_.
+* **Does a valid command arrive in time?**
+  Follow `a counter through wraparound <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/freshness/README.md>`_
+  and `an authenticated command across two buses <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/vehicle/README.md>`_.
+* **What happens when a trailer reconnects?**
+  `Inspect the address exchange <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/trailer/README.md>`_ and
+  `interrupt a transfer <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/reconnect/README.md>`_.
+* **Which inputs can a brake controller use?**
+  `Import a vehicle description and an encounter <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/import/README.md>`_ and
+  `check the delay of an authenticated command <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/authentication/README.md>`_.
+* **What can a following car learn over the radio?**
+  `Track a pedestrian <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/perception/README.md>`_,
+  `receive temporary speed advice <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/ivim/README.md>`_,
+  `compare a roadside sign <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/sign/README.md>`_,
+  and `try a reserved radio resource <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/sidelink/README.md>`_.

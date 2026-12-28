@@ -17,5 +17,6 @@ var searchData=
   ['updatestar_14',['updateStar',['../classinet_1_1flexray_1_1FlexRayActiveStar.html#a2bab9d1184234fd2fb70d6f8b19c40db',1,'inet::flexray::FlexRayActiveStar']]],
   ['updatevehicles_15',['updateVehicles',['../classinet_1_1physicalenvironment_1_1SumoPhysicalEnvironment.html#a871942af0ba09cf8af8f3c21b6dd4b3f',1,'inet::physicalenvironment::SumoPhysicalEnvironment']]],
   ['uperreader_16',['UperReader',['../classinet_1_1its_1_1UperReader.html#afde993a843c01dece70a3d971479b556',1,'inet::its::UperReader']]],
-  ['utility_17',['utility',['../structinet_1_1its_1_1cpm_1_1Track.html#afee17714043849880a4779b91f7655a1',1,'inet::its::cpm::Track']]]
+  ['usesprocessororsecurity_17',['usesProcessorOrSecurity',['../classinet_1_1automotive_1_1BrakeControl.html#aa2ce1fb90df14c1adb0b4138b98504c8',1,'inet::automotive::BrakeControl']]],
+  ['utility_18',['utility',['../structinet_1_1its_1_1cpm_1_1Track.html#afee17714043849880a4779b91f7655a1',1,'inet::its::cpm::Track']]]
 ];

@@ -1,7 +1,9 @@
 .. _ug:cha:automotive-platform:
 
-Gateways, ECU scheduling and brake commands
-===========================================
+.. _gateways-ecu-scheduling-and-brake-commands:
+
+8. Following the brake command
+==============================
 
 .. figure:: figures/landscapes/automotive-platform.webp
    :alt: A gateway above the front wheel routes a brake command along two paths.
@@ -74,10 +76,11 @@ tree ID across the entire trip would lose the trail.
 .. note::
 
    The 1.2 s window covers the first speed change in all six runs.
-   In the extended build used for this example, the default 2 s
-   ``Domain`` run stopped at 1.81 s with a null component error in
-   ``BrakeCanApp`` when the warning expired. This comparison covers
-   the onset of braking only.
+   To see when the actuator releases its request, repeat ``Domain``
+   without the time override. Search for ``BrakeRelease`` in the
+   2 s log. The warning expires at 810 + 1,000 = 1,810 ms.
+   :doc:`Two overlapping warnings </design-guide/ch-cooperation>`
+   change which expiry controls the brakes.
 
 .. _ug:sec:platform:gateway:
 
@@ -286,7 +289,8 @@ a wireless warning and :ned:`BrakeCanApp` sends a frame with identifier
   body data from two rear zones to the central ECU as background work.
 
 Each eight-byte command contains a serial number, generation time,
-remaining validity and current braking demand or withdrawal. The
+remaining validity, braking demand and a cancellation flag. The flag
+records a withdrawal. Another warning can still require braking. The
 actuator can recover the current demand from a newer command even if
 an intermediate update was overwritten. It cannot reconstruct the
 history of the missing updates.

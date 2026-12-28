@@ -86,14 +86,16 @@ for <tt>canId</tt> triggers a data frame after <tt>rtrReplyDelay</tt>.</p>
 <h3 class="subtitle">Inheritance diagram</h3>
 <p>The following diagram shows inheritance relationships for this type.
 Unresolved types are missing from the diagram.</p>
-<img src="../_static/ned/rodas.applications.canapp.CanApp-inheritance.png" width="488" height="190" usemap="#rodas.applications.canapp.CanApp-inheritance"/>
+<img src="../_static/ned/rodas.applications.canapp.CanApp-inheritance.png" width="778" height="190" usemap="#rodas.applications.canapp.CanApp-inheritance"/>
 <map id="rodas.applications.canapp.CanApp-inheritance" name="rodas.applications.canapp.CanApp-inheritance">
-<area shape="rect" id="node1" href="rodas.applications.canapp.CanApp.html" target="_parent" title="Simple Module CanApp" alt="" coords="218,81,290,109"/>
+<area shape="rect" id="node1" href="rodas.applications.canapp.CanApp.html" target="_parent" title="Simple Module CanApp" alt="" coords="349,81,421,109"/>
 <area shape="rect" id="node3" href="rodas.applications.automotive.vehicle.BrakeCanApp.html" target="_parent" title="Simple Module BrakeCanApp" alt="" coords="6,157,114,185"/>
 <area shape="rect" id="node4" href="rodas.applications.canapp.CanDataApp.html" target="_parent" title="Simple Module CanDataApp" alt="" coords="138,157,240,185"/>
-<area shape="rect" id="node5" href="rodas.applications.canapp.CanSignalApp.html" target="_parent" title="Simple Module CanSignalApp" alt="" coords="264,157,375,185"/>
-<area shape="rect" id="node6" href="rodas.applications.canapp.J1939App.html" target="_parent" title="Simple Module J1939App" alt="" coords="400,157,482,185"/>
-<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="218,6,290,33"/>
+<area shape="rect" id="node5" href="rodas.applications.automotive.management.CanNmDemo.html" target="_parent" title="Simple Module CanNmDemo" alt="" coords="264,157,373,185"/>
+<area shape="rect" id="node6" href="rodas.applications.canapp.CanSignalApp.html" target="_parent" title="Simple Module CanSignalApp" alt="" coords="396,157,507,185"/>
+<area shape="rect" id="node7" href="rodas.applications.canapp.J1939App.html" target="_parent" title="Simple Module J1939App" alt="" coords="532,157,614,185"/>
+<area shape="rect" id="node8" href="rodas.applications.canapp.J1939ClaimDemo.html" target="_parent" title="Simple Module J1939ClaimDemo" alt="" coords="638,157,772,185"/>
+<area shape="rect" id="node2" href="https://inet.omnetpp.org/docs/4.8/api/types/inet.applications.contract.IApp.html" target="_parent" title="Module Interface IApp [from inet] ↗" alt="" coords="349,6,421,33"/>
 </map>
 <h3 class="subtitle">Known subclasses</h3>
 <table class="typestable">
@@ -121,6 +123,13 @@ The array must contain exactly payloadLength integers in the range 0..255.</p>
 </td>
    </tr>
    <tr>
+      <td><a title="rodas.applications.automotive.management.CanNmDemo" href="rodas.applications.automotive.management.CanNmDemo.html">CanNmDemo</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Bounded NM state-machine experiment. Controller sleep is configured independently.</p>
+</td>
+   </tr>
+   <tr>
       <td><a title="rodas.applications.canapp.CanSignalApp" href="rodas.applications.canapp.CanSignalApp.html">CanSignalApp</a></td>
       <td><i>simple&nbsp;module</i></td>
       <td>
@@ -135,6 +144,13 @@ The DBC and LDF helpers in python/rodas/automotive produce this layout.</p>
       <td><i>simple&nbsp;module</i></td>
       <td>
 <p>Sends one Classical CAN frame per J1939 message using a 29-bit identifier.</p>
+</td>
+   </tr>
+   <tr>
+      <td><a title="rodas.applications.canapp.J1939ClaimDemo" href="rodas.applications.canapp.J1939ClaimDemo.html">J1939ClaimDemo</a></td>
+      <td><i>simple&nbsp;module</i></td>
+      <td>
+<p>Illustrative NAME conflict experiment, not a complete J1939-81 implementation.</p>
 </td>
    </tr>
 </table>

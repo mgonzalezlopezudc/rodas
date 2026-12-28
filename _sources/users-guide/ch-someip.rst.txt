@@ -1,7 +1,9 @@
 .. _ug:cha:someip:
 
-SOME/IP Service-Oriented Middleware
-===================================
+.. _some-ip-service-oriented-middleware:
+
+7. Finding a service with SOME/IP
+=================================
 
 .. figure:: figures/landscapes/someip.webp
    :alt: A car faces the marina while its dashboard display shows the bollards
@@ -49,7 +51,7 @@ Other SOME/IP exchanges include one-way commands that require no reply,
 subscriptions to groups of events, and fields that clients can read,
 write or monitor for changes. The example uses only request and response.
 
-.. container:: message-path
+.. container:: message-path echo-call
    :name: id1
 
    Follow one echo call

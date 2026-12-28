@@ -1,7 +1,9 @@
 .. _ug:cha:automotive-overview:
 
-Automotive and Vehicular Communications
-=======================================
+.. _automotive-and-vehicular-communications:
+
+1. From a warning to the brakes
+===============================
 
 .. figure:: figures/landscapes/automotive-overview.webp
    :alt: A braking car sends a wireless warning to the car behind it. A cutaway
@@ -19,18 +21,38 @@ arrived. A recorder beside the brakes could tell you when the car
 delivered a command. Neither one measures speed. We need to follow the
 warning as it changes form.
 
-#. **On the road**, the front car announces an event. Other road users
-   and roadside equipment can exchange information this way. The general
-   term is **vehicle-to-everything (V2X)** communication.
-#. **Inside the rear car**, an application interprets the event and
-   produces a local command. An :term:`electronic control unit (ECU) <ECU>` is a
-   computer that handles one or more vehicle functions. The command
-   may cross several ECUs and a **gateway** that transfers data between
-   networks.
-#. **At the brakes**, an :term:`actuator` converts a command into physical
-   action. In our experiment its model requests a speed change. A second
-   simulator, Eclipse SUMO, advances the traffic in steps. We can now
-   ask when the rear car first travels more slowly.
+.. raw:: html
+
+   <figure class="route-map" aria-label="Three cars and one warning">
+     <p>Three cars and one warning<small>Follow the radio message from the front car and the brake command inside the rear car.</small></p>
+     <div class="path-label">On the road · both followers receive the same broadcast</div>
+     <div class="participants">
+       <div class="device vehicle"><strong>Rear car</strong>Receives the warning and requests a lower speed.</div>
+       <div class="device vehicle"><strong>Middle car</strong>Receives the warning. Its rear bumper defines the gap ahead of our car.</div>
+       <div class="device vehicle"><strong>Front car</strong>Brakes and broadcasts the warning at 898 ms.</div>
+     </div>
+     <div class="path-label">Inside the rear car · follow the command</div>
+     <ol aria-label="From a radio message to a speed request">
+       <li class="device radio">Radio receives the warning</li>
+       <li class="device ecu">Computer prepares a brake command</li>
+       <li class="device brake">Actuator requests a lower speed</li>
+     </ol>
+     <p>The rear car hears the front car directly. The middle car matters later, when we measure how much room the rear car has to stop.</p>
+   </figure>
+
+The radio exchange is one example of **vehicle-to-everything (V2X)**
+communication. The same family of technologies can connect a car
+to roadside equipment.
+
+Inside the car, a computer responsible for one or more vehicle functions
+is an :term:`electronic control unit (ECU) <ECU>`. A command may pass
+through several ECUs and a **gateway** that transfers data between
+networks. At the brakes, an :term:`actuator` converts the command into
+physical action.
+
+In the simulation the actuator requests a speed change. A second
+simulator, Eclipse SUMO, advances traffic in steps. When will the
+recorded speed first fall below 15 m/s?
 
 That last question will take us through the whole course. We begin
 inside the rear car, then return to the radio link and the road. The
@@ -162,22 +184,22 @@ end, and which computer calculates the response?
         <p>One wheel speed reading, three ways to use it</p>
         <div class="path-label">Distributed · one local function</div>
         <ol aria-label="Distributed · one local function">
-          <li>Wheel sensor</li>
-          <li>Nearby brake ECU</li>
+          <li class="device controller">Wheel sensor</li>
+          <li class="device ecu">Nearby brake ECU</li>
         </ol>
         <div class="branch">The local controller processes the reading.</div>
         <div class="path-label">Domain · one group of related functions</div>
         <ol aria-label="Domain · one group of related functions">
-          <li>Wheel sensor</li>
-          <li>Chassis controller</li>
+          <li class="device controller">Wheel sensor</li>
+          <li class="device ecu">Chassis controller</li>
         </ol>
         <div class="branch">All four wheels can report to the same chassis controller.</div>
         <div class="path-label">Zonal · one part of the car</div>
         <ol aria-label="Zonal · one part of the car">
-          <li>Wheel sensor</li>
-          <li>Front left gateway</li>
+          <li class="device controller">Wheel sensor</li>
+          <li class="device gateway">Front left gateway</li>
           <li>Backbone</li>
-          <li>Central computer</li>
+          <li class="device server">Central computer</li>
         </ol>
         <div class="branch">A lamp and a wheel sensor can share the gateway because they are close together.</div>
         <p>Follow the signal to the computer that uses it, shown in green. A vehicle can combine elements of all three layouts.</p>
@@ -194,19 +216,34 @@ how long a brake command can wait behind a camera frame.
 Choose a model
 --------------
 
+A faster link shortens the time spent sending bits. How much time
+could that save on a small command? Start by dividing the number of
+bits by the bit rate.
+
+.. container::
+   :name: id3
+
+   .. raw:: html
+
+      <figure class="route-map" aria-label="What can the bit rate tell you?">
+        <p>What can the bit rate tell you?</p>
+        <div class="path-label">Eight bytes on a 500 kbit/s bus</div>
+        <ol aria-label="Eight bytes on a 500 kbit/s bus">
+          <li>64 bits ready</li>
+          <li>2 µs per bit</li>
+          <li>128 µs for the data</li>
+        </ol>
+        <div class="path-label">Eight bytes on a 10 Mbit/s link</div>
+        <ol aria-label="Eight bytes on a 10 Mbit/s link">
+          <li>64 bits ready</li>
+          <li>0.1 µs per bit</li>
+          <li>6.4 µs for the data</li>
+        </ol>
+        <p>These are just the times for 64 bits. A real frame carries extra bits and may have to wait for access. Use the table below to decide what else to measure.</p>
+      </figure>
+
 For a first reading, work down the table in order. If you already have
 a problem to investigate, use the last column to pick a measurement.
-The distinction between bit rate and waiting time will come up at
-every change of network.
-
-.. figure:: figures/automotive_protocol_landscape.svg
-   :align: center
-   :width: 100%
-   :alt: Comparison of vehicle networks by data rate and application.
-
-   Read the vertical axis as a rate comparison. The horizontal axis gives
-   a qualitative guide to scheduling. Actual delay depends on the
-   configuration and competing traffic.
 
 .. list-table:: Questions you can explore with RODAS
    :header-rows: 1
@@ -254,7 +291,9 @@ If you have run the :doc:`installation example </README>`, keep its
 results. In :doc:`ch-reading-results` we will use the sending ECU's
 queue and controller to account for every microsecond of its first
 diagnostic frame. The :doc:`CAN arbitration showcase
-</showcases/can/arbitration/doc/index>` then adds a fourth sender.
+</showcases/can/arbitration/doc/index>` uses a different network.
+Four controllers send at different intervals and a fifth listens.
+Predict who wins the first round before comparing the loss counts.
 
 If you want to inspect a complete command first, open the
 :doc:`connected braking replay </showcases/wireless/itsg5/doc/road-studies>`.

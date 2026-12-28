@@ -128,6 +128,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a2a25ea3e5473caf9abe39a9136206cbb" id="r_a2a25ea3e5473caf9abe39a9136206cbb"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a25ea3e5473caf9abe39a9136206cbb">handleMessage</a> (cMessage *message) override</td></tr>
 <tr class="memitem:af9c32c932b0ffc52eb06ae1561b2dcec" id="r_af9c32c932b0ffc52eb06ae1561b2dcec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9c32c932b0ffc52eb06ae1561b2dcec">submit</a> (const <a class="el" href="structinet_1_1DenmService_1_1OriginatedAction.html">OriginatedAction</a> &amp;action)</td></tr>
 <tr class="memitem:a787167324c011942ab57e4af8981d08a" id="r_a787167324c011942ab57e4af8981d08a"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a787167324c011942ab57e4af8981d08a">socketDataArrived</a> (<a class="el" href="classinet_1_1BtpSocket.html">BtpSocket</a> *<a class="el" href="#a6f09c91022f0dd4f006691eb120b61d0">socket</a>, Packet *packet, const BtpInd &amp;indication) override</td></tr>
+<tr class="memitem:a2add7041cf94e21ef6393fe3bcd73ab1" id="r_a2add7041cf94e21ef6393fe3bcd73ab1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2add7041cf94e21ef6393fe3bcd73ab1">receivePayload</a> (Packet *packet)</td></tr>
 <tr class="memitem:a92fbbebca4166d9dd194d04922f5c765" id="r_a92fbbebca4166d9dd194d04922f5c765"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92fbbebca4166d9dd194d04922f5c765">processExpiredActions</a> ()</td></tr>
 <tr class="memitem:a86a235e587af016dc53ac27c6be212aa" id="r_a86a235e587af016dc53ac27c6be212aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86a235e587af016dc53ac27c6be212aa">scheduleNextAction</a> ()</td></tr>
 <tr class="memitem:a55234ecbff0dfae36f0e272b579a7c80" id="r_a55234ecbff0dfae36f0e272b579a7c80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55234ecbff0dfae36f0e272b579a7c80">configureRepetition</a> (<a class="el" href="structinet_1_1DenmService_1_1OriginatedAction.html">OriginatedAction</a> &amp;action, simtime_t interval, simtime_t duration)</td></tr>
@@ -420,6 +421,31 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Removes expired originated and received DENM entries and emits denmExpiredSignal. </p>
+
+</div>
+</div>
+<a id="a2add7041cf94e21ef6393fe3bcd73ab1" name="a2add7041cf94e21ef6393fe3bcd73ab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2add7041cf94e21ef6393fe3bcd73ab1">&#9670;&#160;</a></span>receivePayload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inet::DenmService::receivePayload </td>
+          <td>(</td>
+          <td class="paramtype">Packet *</td>          <td class="paramname"><span class="paramname"><em>packet</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
