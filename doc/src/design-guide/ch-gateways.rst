@@ -19,14 +19,14 @@ number of slot receptions does not identify the number of distinct updates.
      <div class="path-label">Identifier 0x100</div>
      <ol aria-label="Identifier 0x100">
        <li>CAN input</li>
-       <li>Route to FlexRay</li>
+       <li class="device gateway">Route to FlexRay</li>
        <li>Update the buffer</li>
        <li>Send in slot 3</li>
      </ol>
      <div class="path-label">Identifier 0x101</div>
      <ol aria-label="Identifier 0x101">
        <li>CAN input</li>
-       <li>Route to Ethernet</li>
+       <li class="device gateway">Route to Ethernet</li>
        <li>Queue for output</li>
        <li>Send a packet</li>
      </ol>
@@ -67,13 +67,19 @@ from ``examples/automotive/gateway``. The run uses no live traffic or display.
    rodas --release -u Cmdenv -f routing.ini -c Routes -r 0 --result-dir=/tmp/routes
    rodas --release -u Cmdenv -f routing.ini -c GatewayQueue -r 0 --result-dir=/tmp/queue
 
-GatewayQueue changes the experiment to four inputs, 3 ms service and a
-capacity of two including the running frame. Predict which leave. The first
-starts at 50.218 ms, the second waits, the third arrives at 52.218 ms to
-a full queue, and the fourth arrives when service completes at 53.218 ms.
-Completion is processed first at that instant, freeing a place for frame 4.
-Frames 1, 2 and 4 finish at 53.218, 56.218 and 59.218 ms. Check gateway
-forwarded and overflow counts, residence vectors and Ethernet bytes. The
+In ``GatewayQueue`` four frames arrive 1 ms apart. Service takes 3 ms.
+The gateway has room for two frames, **including the one in service**.
+Which frame will it drop?
+
+* At 50.218 ms frame 1 starts service. At 51.218 ms frame 2 takes
+  the only waiting place.
+* At 52.218 ms both places are occupied. The gateway drops frame 3.
+* At 53.218 ms two events coincide. The gateway completes frame 1
+  first, so frame 2 starts service and frame 4 can join the queue.
+
+Look for three completions at 53.218, 56.218 and 59.218 ms. Check the
+forwarded and overflow counts, residence times and Ethernet bytes.
+The
 `worked routing example <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/routing.md>`_
 provides the exact settings and a serial-number check.
 

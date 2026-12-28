@@ -19,16 +19,21 @@ star.
 Setup
 -----
 
-A bus driver is the circuit that sends and receives signals on a channel.
-Only ECU 0 starts with its drivers awake. Its ``FlexRayDemoApp`` selects a
-channel and issues ``WAKEUP``. After listening for activity,
-``FlexRayController`` instructs ``FlexRayPhy`` to transmit 14 symbols. Each
-has a nominal 6 µs active phase and 18 µs idle phase. Sleeping peers qualify
-the pattern and report remote wakeup, after which their hosts enable the
-corresponding drivers. In the mixed cluster, ECU 0 completes B, reconfigures
-its controller and then requests wakeup on A. The pattern nominally lasts
-14 × (6 + 18) = 336 µs. A peer can recognize enough of it to wake before
-ECU 0 finishes sending all 14 symbols.
+A **bus driver** is the circuit that sends and receives signals on a
+channel. Only ECU 0 starts with its drivers awake. Follow one wakeup
+from ECU 0 to a sleeping neighbor.
+
+1. The host application (``FlexRayDemoApp``) selects a channel and
+   issues ``WAKEUP``. The controller listens for activity.
+2. On a quiet channel, ``FlexRayController`` tells ``FlexRayPhy`` to send
+   14 symbols. Each has a 6 µs active phase and an 18 µs idle phase.
+   The full pattern nominally lasts 14 × (6 + 18) = 336 µs.
+3. A sleeping neighbor reports remote wakeup as soon as it recognizes
+   enough of the pattern. Its host enables the corresponding driver.
+   This can happen before ECU 0 finishes all 14 symbols.
+
+In the mixed cluster, trace the channels separately. ECU 0 finishes
+on B, reconfigures its controller and then requests wakeup on A.
 
 .. figure:: figures/passive-bus.png
    :align: center

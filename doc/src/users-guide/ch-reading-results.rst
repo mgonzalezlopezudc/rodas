@@ -1,5 +1,7 @@
-Reading a simulation result
-===========================
+.. _reading-a-simulation-result:
+
+4. Measuring a frame’s delay
+============================
 
 .. figure:: figures/landscapes/reading-results.webp
    :alt: At a roadside lookout, an engineer compares the timing of three signals
@@ -101,9 +103,11 @@ first ``queueingTime`` sample at 1.452 ms, when the controller wins
 arbitration. Under the default policy, the frame stays in the queue
 through both losses. Only then does the controller take it out.
 
-Add the wait to the controller delay to get **452 + 266 = 718 µs**.
-Check the sum against the timestamps. The frame was ready at 1 ms and
-the controller confirmed success at 1.718 ms.
+Check the wait against the other two rows. The first two frames
+each take 220 µs. The next sender waits another three bit times before
+starting. At 500 kbit/s that gap lasts 3 × 2 = 6 µs. The diagnostic
+frame therefore waits **2 × (220 + 6) = 452 µs**. Add its own 266 µs
+to get 718 µs, exactly the interval from 1 ms to 1.718 ms.
 
 This sum works because the two intervals meet exactly in this run.
 A different queue policy or a retry after an error can change which

@@ -37,19 +37,27 @@ first speed change and before warning expiry::
        --sim-time-limit=1.2s --result-dir="$single_results" \
        > "$single_results/log" 2>&1
 
-In the edition check on revision ``11c27e61cadb`` with local documentation
-edits, the extended INET build, OMNeT++ 6.5.0 and SUMO 1.25.0, this run
-reached 1.2 s. The log shows the first rear speed request at 0.902146075 s
-and the first lower 100 ms rear sample at 1.1 s. The seeds were OMNeT++
-seed set 0 and SUMO seed 42. Check the samples in the log against the
-898 ms row of :download:`phase.csv </experiments/platform/phase.csv>`.
-A separate default 2 s Domain run stopped at 1.81 s in ``BrakeCanApp``
-on warning expiry. This short run supports onset observations only. It
-does not validate expiry or sustained braking.
+Look for two events in the log. In the recorded run the rear car
+requested a lower speed at 0.902146075 s. The first lower speed sample
+appeared at 1.1 s. To check the result against
+:download:`phase.csv </experiments/platform/phase.csv>`, select
+``Domain``, ``step_ms = 100`` and ``event_ms = 898``. Subtract 898 ms
+from both timestamps. The delays should be 4.146075 and 202 ms.
 
-For comparison, the full architecture benchmark uses run 0, OMNeT++
-seed set 0 and SUMO seed 42. The expiry failure can interrupt it on this
-revision. Skip to the phase sweep for a comparison confined to onset.
+The run used revision ``11c27e61cadb`` with local documentation edits,
+extended INET, OMNeT++ 6.5.0 and SUMO 1.25.0. The OMNeT++ seed set
+was 0 and the SUMO seed was 42.
+
+**What can the short run verify?** It covers the start of braking.
+To check release, omit the time override and look for ``BrakeRelease``
+before the 2 s limit. Keep the revision with the result. In an earlier
+extended build at ``11c27e61cadb``, ``Domain`` stopped at 1.81 s with
+a null component error in ``BrakeCanApp``. In the extended release
+rerun at ``3710ac2e``, ``Domain`` released the request at 1.81 s
+and ``DomainLate`` at 1.898 s. Both reached 2 s.
+
+For the full architecture benchmark use run 0, OMNeT++ seed set 0 and
+SUMO seed 42. To study only the onset of braking, skip to the phase sweep.
 These are the reference commands for all 50 architecture cases::
 
    python3 check.py --jobs 4 --results "$book_results/architecture" \
@@ -79,9 +87,12 @@ Keep the entire directory, including hidden files and original vector
 indexes. If workers stop before completion, rerun the first command with
 ``--resume`` and the same inputs, build and seeds. The runner verifies
 receipts and hashes, reuses complete batches and reruns missing or damaged
-ones. It then validates the whole study. Use ``--reuse`` for analysis only.
+ones. It then validates the whole study.
+
+Use ``--reuse`` for analysis only.
 Both modes can rewrite derived products. A change to a hashed input, even a
 comment, can prevent resume. Start a new directory when inputs change.
+
 Older phase campaigns have a special legacy import whose previous build
 cannot be authenticated. The `campaign guide <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/consolidation.md>`_
 documents recovery and the reference reproduction in detail.
@@ -103,32 +114,40 @@ and 12 controls. Both ``phase.csv`` and ``comparison.csv`` matched the
 saved tables byte for byte. The number of batches completed before an
 interruption depends on the machine. Check the two attempt records in
 ``manifest.json`` and add the reused and scheduled batches. The expected
-total for this sweep is 102. The campaign stops at 1.15 s, before the
-expiry problem in the longer example.
+total for this sweep is 102. The campaign stops at 1.15 s, so the
+comparison covers the start of braking and leaves release untested.
 
-If comparison fails, preserve the evidence. First read the validation error
-and compare manifest revision, dirty state, linked libraries, seeds and
-input hashes. Check run completion and retain original ``.vci`` indexes,
-including indexes for empty series. Then inspect the differing rows and
-units. A difference may be a changed model, a partial run, or a measurement
-error. For example, first establish whether the same episode and observation
-window produced both rows. Only then trace a changed value to its source.
-Do not silently replace the reference. Figures may also change with
-rendering libraries even when tables agree.
+If a comparison fails, keep the original files and work in this order.
+
+1. Read the validation error. Check that the runs finished and that
+   the original ``.vci`` vector indexes are present, even for empty series.
+2. Compare the manifests. Look for changes to revision, local edits,
+   libraries, seeds and input hashes.
+3. Match the first differing rows by episode, observation window and
+   units. Trace the value back to its source before changing a reference.
+
+Compare tables before images. Different versions of a plotting library
+can draw the same data differently.
 
 Choose a research project
 -------------------------
 
-The `survey <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/research/README.md>`_,
-reviewed on 19 December 2026, separates published literature, RODAS
-measurements and proposed work. One open question asks whether a follower
-can lose its speed target even if every generated packet arrives. First
-predict the effect of suppressing generation on a lossless link. Then compare
-a faster generator with selected packet losses giving the same received
-update times. Log generation, transmission, receipt, expiry and target
-withdrawal. The survey's 45 ms lapse is a prediction for stated settings,
-not a measured change in vehicle motion. Test a finer traffic step and use
-independent scenarios before generalizing.
+Can a car lose its cruise-control target if every report arrives?
+The `survey <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/research/README.md>`_
+reviewed on 19 December 2026 proposes the following experiment.
+
+Enable the optional feedback that slows position reporting on a busy
+channel. At a sustained busy ratio of 85%, the minimum interval rises
+to about 645 ms. The controller withdraws a target when the latest
+reported position is 600 ms old. Even with immediate delivery, that
+leaves about **645 − 600 = 45 ms** without a target. This is a prediction.
+A 100 ms traffic step could hide the entire interval.
+
+First impose that reporting interval on a lossless link. Then send
+reports faster and drop selected packets to reproduce the same arrival
+times. Log generation, transmission, receipt, expiry and target withdrawal.
+Check the position timestamps and contents before attributing a difference
+to loss. Use a finer traffic step to look for a change in motion.
 
 A second project can vary clock alignment and noncommensurate traffic steps
 in the phase study. A third can repeat the urgency comparison with independent

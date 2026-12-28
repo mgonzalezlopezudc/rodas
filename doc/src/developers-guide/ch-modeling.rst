@@ -1,7 +1,9 @@
 .. _dg:cha:modeling:
 
-Translating a protocol into a model
-===================================
+.. _translating-a-protocol-into-a-model:
+
+28. Translating a protocol into a model
+=======================================
 
 .. figure:: figures/landscapes/dev-modeling.webp
    :alt: A model builder places a chip in a miniature car with two wired

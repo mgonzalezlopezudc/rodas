@@ -1,0 +1,90 @@
+<style>
+.night .slots {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  text-align: center;
+  align-items: center;
+  gap: .35rem;
+  margin-block: 1rem;
+}
+.night .slots i {
+  display: grid;
+  place-content: center;
+  height: 2.8rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  font-style: normal;
+}
+.night .slots .occupied { background: #1c3e53; border-color: currentColor; font-weight: bold; }
+.night .slots .overlap {
+  background: repeating-linear-gradient(120deg, #702f30 0 5px, #572b35 5px 10px);
+  color: #ffd8cf;
+}
+.night .warnings { display: grid; grid-template-columns: repeat(10, 1fr); gap: .25rem; }
+.night .warnings button { padding: .3rem 0; font-size: .95rem; min-width: 0; }
+.night .warnings [aria-pressed=true] { border-color: white; box-shadow: inset 0 -3px white; }
+.night .warnings span { display: block; font-size: 1.15rem; line-height: 1.15; font-weight: 700; }
+.night .warnings button:nth-child(6) { margin-left: .35rem; }
+@container (max-width: 30rem) {
+  .night .warnings { grid-template-columns: repeat(5,1fr); }
+  .night .warnings button:nth-child(6) { margin-left: 0; }
+  .night .warnings button:nth-child(6) { margin-left: 0; }
+  .night .warnings span { display: inline; margin-left: .3rem; }
+}
+</style>
+<script>
+{
+    const seek = nightReplay({
+        label: "Radio setting",
+        choices: [["Visible", "Visible rival"], ["OtherFrequency", "Prefer frequency B"],
+            ["NextSlot", "Prefer slot 2"], ["Hidden", "Hidden rival"], ["HalfDuplex", "Rear transmits"]],
+        initial: "Visible", steps: 10, start: 5, interval: 1400,
+        stepLabel: "Warning in order of transmission",
+        render(data, config, index, panel) {
+            const run = data.filter(r => r.Configuration === config);
+            const row = run[index];
+            const front = +row["Source resource"];
+            const rival = +row["Competing resource"];
+            const time = +row["Generation time (ms)"];
+            const other = config === "HalfDuplex" ? "Rear" : "Middle";
+            function cell(id) {
+                if (id === front && id === rival) return '<i class="occupied overlap">Both</i>';
+                if (id === front) return '<i class="occupied sea">Front</i>';
+                if (id === rival) return `<i class="occupied amber">${other}</i>`;
+                return `<i class="muted">${id}</i>`;
+            }
+            const received = run.filter(r => r["Reception time (ms)"]).length;
+            const grid = panel.querySelector(".plot");
+            if (!grid.children.length) {
+                grid.innerHTML = `<div class="warnings"></div><div class="detail"></div>`;
+                run.forEach((_, i) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.onclick = () => seek(i);
+                    grid.firstElementChild.append(button);
+                });
+            }
+            grid.querySelectorAll("button").forEach((button, i) => {
+                const rx = run[i]["Reception time (ms)"];
+                button.innerHTML = `${i+1}<span class="${rx ? "sea" : "rose"}">${rx ? "✓" : "×"}</span>`;
+                button.setAttribute("aria-label", `Warning ${i+1}, ${run[i].Outcome}`);
+                button.setAttribute("aria-pressed", i === index);
+            });
+            grid.querySelector(".detail").innerHTML = `
+                <div class="slots muted" aria-hidden="true">
+                  <b>ms</b>${[1,2,3,4].map(d => `<span>${time+d}</span>`).join("")}
+                  <b>A</b>${[0,2,4,6].map(cell).join("")}
+                  <b>B</b>${[1,3,5,7].map(cell).join("")}
+                </div>
+                <div class="line"><b>${row.Outcome}</b><span>${received} of ${run.length} received</span></div>
+                <div class="metrics">
+                  <div>Front car<b>Resource ${front}</b></div>
+                  <div>${other} car<b>Resource ${rival}</b></div>
+                  <div>Rear accepts<b>${row["Reception time (ms)"] ? +row["Reception time (ms)"] + " ms" : "—"}</b></div>
+                </div>`;
+            panel.querySelector(".tips").textContent = `${config} · At ${time} ms the front car ${row["New source reservation"] ? "selects" : "reuses"} resource ${front} for warning ${row["Warning ID"]}. Columns give slot start times. Click a warning to inspect it.`;
+            return {position: `${index+1} of 10`, title: `Warning ${index+1}`};
+        }
+    });
+}
+</script>

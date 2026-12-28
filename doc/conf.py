@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from docutils import nodes
 from furo.navigation import get_navigation_tree
 from pygments.lexers.special import TextLexer
@@ -10,8 +12,8 @@ html_theme = "furo"
 html_title = "RODAS documentation"
 html_logo = "src/rodas-emblem.svg"
 html_static_path = ["_static"]
-html_css_files = ["rodas-layout.css"]
-html_js_files = ["rodas-layout.js"]
+html_css_files = ["rodas-layout.css", "rodas-diagrams.css"]
+html_js_files = ["rodas-layout.js", "rodas-diagrams.js"]
 templates_path = ["_templates"]
 exclude_patterns = ["showcases/**/*.md"]
 
@@ -32,7 +34,20 @@ def link_full_size_figures(app, doctree):
             image["width"] = "100%"
 
 
+def diagram_sources(app, pagename, templatename, context, doctree):
+    """Expose the page's vector diagrams to the book theme, including offline."""
+    if doctree is None:
+        return
+    context["diagram_sources"] = {
+        filename: (Path(app.srcdir) / uri).read_text()
+        for uri, (documents, filename) in app.env.images.items()
+        if pagename in documents and filename.endswith(".svg")
+        and filename != "automotive_icon_legend.svg"
+    }
+
+
 def setup(app):
+    app.connect("html-page-context", diagram_sources)
     app.connect("doctree-read", link_full_size_figures)
     app.connect("html-page-context", add_section_navigation, priority=600)
     app.add_lexer("ned", TextLexer)

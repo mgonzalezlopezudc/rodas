@@ -55,6 +55,8 @@ def stage(src):
 
     text = (guide / "test-management.md").read_text()
     text = re.sub(r"\]\((\.\./[^)#]+)", repository_link, text)
+    # Keep the original chapter bookmark when MyST builds a numbered title.
+    text = text.replace("# ", "(how-rodas-verifies-its-models)=\n# 36. ", 1)
     (chapter / "ch-test-management.md").write_text(text)
     shutil.copy(guide / "test-management.webp", chapter)
     shutil.copy(guide / "test-lifecycle.svg", chapter)
@@ -72,7 +74,7 @@ def stage(src):
 
     for name in ("README.md", "COMPATIBILITY.md"):
         text = (ROOT / name).read_text()
-        text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc|_scripts)/)", "](" + REPO, text)
+        text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc|plan|_scripts)/)", "](" + REPO, text)
         (src / name).write_text(text)
 
     for path in src.rglob("*.rst"):
@@ -247,21 +249,43 @@ def main_sphinx_build(source, output, doctrees):
     if status:
         return status
 
+    # The book and Qtenv use the same illustrations for physical devices.
+    icons = output / "_static" / "devices"
+    icons.mkdir(exist_ok=True)
+    for icon in (ROOT / "images/automotive/realistic").glob("*_vl.png"):
+        shutil.copyfile(icon, icons / icon.name)
+
+    for name in ("brake_actuator", "itsg5_interface", "its_denm", "btp", "geonetworking",
+                 "can_bus", "can_mac", "can_phy", "can_queue", "flexray_star", "sumo_manager"):
+        shutil.copyfile(ROOT / "images/rodas" / f"{name}_vl.png", icons / f"{name}_vl.png")
+
     # Keep direct links from the first edition working after replacing
     # these illustrations with diagrams that reflow with the text.
+    shutil.copyfile(source / "showcases/automotive/communications/doc/media/priority.svg",
+                    output / "_images/priority.svg")
+    shutil.copyfile(source / "showcases/flexray/workloads/doc/phase.svg",
+                    output / "_images/phase.svg")
     for name in (
         "automotive_ee_evolution.png",
         "automotive_ethernet_phy_comparison.png",
         "automotive_ethernet_tsn.png",
         "automotive_gateway_ecu_platform.png",
         "automotive_latency_budget.png",
+        "automotive_protocol_landscape.svg",
         "automotive_signal_packing_and_gateway.png",
         "automotive_signal_packing_and_gateway.svg",
         "can_arbitration_and_generations.png",
+        "can_architecture.svg",
         "can_bit_timing_and_stuffing.png",
         "can_error_states.png",
+        "can_frame_and_j1939.svg",
         "can_isotp_sequence.png",
+        "dev_can_pipeline.svg",
+        "dev_can_state_machines.svg",
+        "dev_flexray_architecture.svg",
         "dev_flexray_poc_states.png",
+        "dev_itsg5_architecture.svg",
+        "dev_sumo_classes.png",
         "dev_sumo_step_sequence.svg",
         "flexray_clock_sync_ftm.png",
         "flexray_cycle_timing.png",
@@ -276,6 +300,9 @@ def main_sphinx_build(source, output, doctrees):
         "lin_topology_and_frame.png",
         "someip_architecture_and_sd.png",
         "someip_patterns_and_sd_phases.png",
+        "sumo_architecture.svg",
+        "sumo_coords_and_carfollowing.svg",
+        "sumo_step_quantization.png",
     ):
         guide = "developers-guide" if name.startswith("dev_") else "users-guide"
         shutil.copyfile(source / guide / "figures" / name, output / "_images" / name)

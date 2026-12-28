@@ -1,7 +1,9 @@
 .. _dg:cha:its-g5:
 
-ETSI ITS-G5 Architecture
-========================
+.. _etsi-its-g5-architecture:
+
+33. Tracing an ITS-G5 warning
+=============================
 
 .. figure:: figures/landscapes/dev-its-g5.webp
    :alt: Two golden arcs trace a warning from a road maintenance truck to a
@@ -55,14 +57,6 @@ The radio interface decides how and when to transmit it.
 Follow one warning through the code
 -----------------------------------
 
-.. figure:: figures/dev_itsg5_architecture.svg
-   :align: center
-   :width: 100%
-   :alt: Services send via BTP and GeoNetworking to the radio. A feedback path returns congestion measurements to the sender.
-
-   Outgoing data travels toward the radio. Congestion measurements can
-   also travel back to the service generating position reports.
-
 1. In ``src/rodas/applications/its/``, :cpp:`DenmService::submit()`
    creates a packet for a Decentralized Environmental Notification
    Message (DENM). Repeated submissions can describe the same event.
@@ -79,6 +73,23 @@ Follow one warning through the code
 4. :ned:`ItsG5Interface` selects a link format and contends for access.
    At an in-area receiver the packet can pass up through :cpp:`Btp`
    to :cpp:`DenmService` and also be eligible for further forwarding.
+
+.. container::
+   :name: id1
+
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Where does the warning begin?">
+        <p>Where does the warning begin?</p>
+        <div class="path-label">Byte offsets from the start of this GeoBroadcast packet</div>
+        <ol aria-label="Byte offsets from the start of this GeoBroadcast packet">
+          <li>0–3<br>Basic header</li>
+          <li>4–11<br>Common header</li>
+          <li>12–55<br>GeoBroadcast header</li>
+          <li>56–59<br>BTP-B</li>
+        </ol>
+        <p>The DENM starts at byte offset 60. If you are reading a link-layer capture, locate the first GeoNetworking byte before counting.</p>
+      </figure>
 
 For a concrete trace compare the captures and receiver counts in
 :doc:`/showcases/wireless/itsg5/doc/denm`.

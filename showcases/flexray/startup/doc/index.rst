@@ -1,19 +1,18 @@
 Coldstart and Late Integration
 ==============================
 
-After wakeup, a controller can listen to the channel but still lacks a
-shared communication cycle. Startup frames help controllers establish that
-cycle. A controller joining later must first determine when it can participate.
+ECU 2 hears four startup frames. Is that enough to tell whether
+two controllers agree on the schedule? All four could have come
+from the same sender.
 
 Use the :doc:`stock INET release build </README>` and the
-:doc:`FlexRay lab setup </showcases/flexray/index>`. The timing analysis
-uses recorded events. You can run it without Qtenv or live traffic.
+:doc:`FlexRay lab setup </showcases/flexray/index>`. These runs
+need neither Qtenv nor a traffic simulation.
 
-In this lab ECU 2 can hear startup frames and still wait for the full
-140 ms run. The experiment keeps the passive bus and two distinct startup
-frame IDs fixed, while changing when hosts issue ``RUN``, the command to
-begin participation. Follow ECU 2 through its first application delivery
-to distinguish reception of a startup frame from joining the schedule.
+Keep the passive bus and the schedule fixed. Change when each host
+issues ``RUN``, the command to start participating. Compare the time
+ECU 2 gets that command with the time its application first receives
+data.
 
 Setup
 -----
@@ -29,8 +28,8 @@ ECU 1 starts listening at 13 ms and follows the leader. ECU 2 starts
 listening at 13.5 ms. The two coldstarters exchange key-slot frames. ECU 2
 uses the startup frames to align its local schedule, then checks two
 successive double cycles with qualifying startup frames from distinct IDs.
-The frame ID identifies the scheduled sender for this check, so a second
-frame from the same ID cannot supply the evidence of a distinct sender.
+In this schedule ECU 0 owns key slot 1 and ECU 1 owns key slot 2.
+Hearing slot 1 twice still leaves ECU 2 without a frame from slot 2.
 
 ``LateIntegration`` moves only ECU 2's ``RUN`` command to 100 ms. Its bus
 driver is already awake, so the existing cluster can keep running while
@@ -49,9 +48,11 @@ check.
 Results
 -------
 
-Read each row from left to right. The first three times mark controller
-readiness. Only the last column confirms that the receiving application
-got the slot 3 data. A dash means the event never occurred within 140 ms.
+Follow the three markers for ECU 2 in the figure. The host gives
+permission to participate (``RUN``). The controller joins the schedule
+(``NORMAL_ACTIVE``). Finally the application receives data in slot 3.
+The table gives the last two times for ECU 2. A dash means that the
+event did not occur during the 140 ms run.
 
 With both coldstarters available, ECU 0 and ECU 1 enter normal active at the
 same times in the first two runs. When ECU 2 starts late, it enters normal

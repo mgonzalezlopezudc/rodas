@@ -17,12 +17,19 @@ Calculate a cycle
 
 For Basic Configuration 1a in the
 `FlexRay schedule <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/model/flexray/notes.md>`_,
-add the reserved time, the empty dynamic segment, the symbol window and
-the network idle interval. All four terms below are in microseconds.
+assume no node sends in the dynamic segment. Its empty slots still
+consume time. Add the durations from left to right.
 
-.. code-block:: text
+.. container:: message-path
 
-   85 × 35 + 219 × 9 + 40 + 14 = 2,975 + 1,971 + 54 = 5,000
+   Accounting for one FlexRay cycle
+
+   #. **Static segment** 85 reserved slots × 35 µs = 2,975 µs
+   #. **Dynamic segment** 219 empty minislots × 9 µs = 1,971 µs
+   #. **Symbol window** 40 µs for protocol symbols
+   #. **Network idle time** 14 µs for clock adjustments
+
+   The four durations add up to 2,975 + 1,971 + 40 + 14 = 5,000 µs.
 
 This predicts a nominal 5 ms cycle. Clock corrections can alter individual
 intervals. To check whether the three controllers keep time together,

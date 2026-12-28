@@ -1,7 +1,9 @@
 .. _ug:cha:can:
 
-Controller Area Network (CAN) and ISO-TP
-========================================
+.. _controller-area-network-can-and-iso-tp:
+
+3. Competing for the CAN bus
+============================
 
 .. figure:: figures/landscapes/can.webp
    :alt: An engineer connects a diagnostic tablet to a parked car. Three
@@ -163,15 +165,34 @@ data portion makes its length predictable for a given payload size.
      - Dual (:par:`xlDataBitrate`)
      - 11-bit Priority ID, 8-bit ``VCID``, ``SDT``, 32-bit ``AF``, fixed stuffing in the data phase
 
-.. figure:: figures/can_frame_and_j1939.svg
-   :align: center
-   :width: 100%
-   :alt: The CAN FD header signals a change of bit rate. A J1939 identifier carries priority, message information and the sender address.
+On trucks and buses, **J1939** assigns meanings to parts of an
+extended CAN identifier. A **parameter group number** (PGN) tells
+a receiver how to interpret the data. Take this example from the
+broadcast format, known as PDU2.
 
-   In A, the bit rate switch (BRS) marks the change to the fast data
-   phase. Six dominant bits in an active error flag interrupt the frame.
-   B shows how a heavy vehicle using J1939 encodes priority, message
-   type and source address in a 29-bit identifier.
+.. container::
+   :name: id4
+
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Reading the J1939 identifier 0x0CF00400">
+        <p>Reading the J1939 identifier 0x0CF00400</p>
+        <div class="path-label">From the most significant bit to the least significant</div>
+        <ol aria-label="From the most significant bit to the least significant">
+          <li>3 bits<br>Priority 3</li>
+          <li>18 bits<br>Group 0x0F004</li>
+          <li>8 bits<br>Source 0x00</li>
+        </ol>
+        <p>Here the middle field identifies parameter group 61444. The final byte tells you which controller sent it.</p>
+      </figure>
+
+To decide which format applies, count bytes from the right. Skip
+the source (00) and the next byte (04). The third byte is the format
+byte, here 0xF0 (240). Values of 240 and above indicate PDU2.
+
+For values below 240, J1939 uses the PDU1 format.
+The byte just before the source then holds a destination address.
+Replace that byte with zero when calculating the PGN.
 
 .. _ug:sec:can:overview:
 
@@ -198,14 +219,27 @@ more than one CAN interface.
 See the :doc:`developer guide </developers-guide/ch-can>` for the
 signals and tags exchanged at each step.
 
-.. figure:: figures/can_architecture.svg
-   :align: center
-   :width: 100%
-   :alt: CAN nodes, a diagnostic tester and a traffic monitor share a bus. Each node has a local queue and controller.
+.. container::
+   :name: id5
 
-   The diagnostic tester and the other controllers share the same bus.
-   The sniffer records the traffic so you can compare the sequence of
-   frames with the messages an application receives.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="A brake command on a two-node CAN bus">
+        <p>A brake command on a two-node CAN bus</p>
+        <div class="path-label">Brake ECU · sending</div>
+        <ol aria-label="Brake ECU · sending">
+          <li class="device ecu">Application queues frame 0x110</li>
+          <li class="device mac">Controller wins access</li>
+          <li class="device phy">Physical layer drives the bus</li>
+        </ol>
+        <div class="path-label">Powertrain ECU · receiving</div>
+        <ol aria-label="Powertrain ECU · receiving">
+          <li class="device phy">Physical layer reads the bits</li>
+          <li class="device mac">Controller validates the frame</li>
+          <li class="device ecu">Application receives the payload</li>
+        </ol>
+        <p>The receiver acknowledges a valid frame on the bus. Its acceptance filter decides separately whether to pass the payload up. In the example below, both controllers participate even though only one application sends data.</p>
+      </figure>
 
 .. _ug:sec:can:topology:
 
@@ -238,7 +272,7 @@ the shared bus.
 
 Set the bus and both interfaces to 500 kbit/s in ``omnetpp.ini``.
 The brake controller sends five CAN FD frames with a faster data
-phase at 2 Mbit/s. The powertrain controller only listens.
+phase at 2 Mbit/s. The powertrain application sends no data.
 
 .. code-block:: ini
 
@@ -261,15 +295,15 @@ phase at 2 Mbit/s. The powertrain controller only listens.
    *.powertrainEcu.app[0].sendCount = 0
 
 Check ``powertrainEcu.app[0].packetReceived:count`` for five frames.
-The receiver uses the same bit rates. A zero send count makes it a
-listener. For a ready-made three-node network, see :doc:`/README`.
+A zero send count silences the application. The CAN controller still
+acknowledges valid frames. For a ready-made three-node network, see :doc:`/README`.
 
 .. _ug:sec:can:arbitration:
 
 Priority Arbitration, Non-Preemptive Blocking, and Bit-Stuffing
 ---------------------------------------------------------------
 
-Return to the two controllers. This time the brake command becomes
+Now let the powertrain application send too. A brake command becomes
 ready one bit after the powertrain frame has won access. The brake
 controller cannot join an arbitration that has already ended. It
 waits for the frame to finish, an example of **non-preemptive
@@ -350,9 +384,13 @@ An acknowledgement means at least one peer validated the transmission.
 It gives no assurance that a particular application accepted the data.
 
 ``CanMac`` tracks transmit and receive errors separately (``TEC`` and
-``REC``). A node starts **error active**. At 128 on either counter it
-becomes **error passive**, so its own error flag cannot drive the bus
-dominant. Above 255 on the transmit counter it enters **bus-off** and
+``REC``). A node starts **error active**. In Classical CAN its active
+error flag consists of six dominant bits. In a stuffed field this breaks
+the stuffing rule, alerting the other nodes.
+
+At 128 on either counter the node becomes **error passive**. Its own
+error flag can no longer drive the bus dominant. Above 255 on the
+transmit counter it enters **bus-off** and
 stops participating.
 
 In the :doc:`fault example </showcases/can/errorconfinement/doc/index>`
@@ -415,7 +453,7 @@ For a longer message, follow the exchange in both directions.
    helps the receiver detect a missing segment. Its ``N_Cr`` timer limits
    the wait for the next one.
 
-.. container:: message-path
+.. container:: message-path diagnostic-path
    :name: id8
 
    Permission travels in the opposite direction to data

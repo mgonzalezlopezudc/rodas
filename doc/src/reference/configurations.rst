@@ -58,8 +58,9 @@ for the exact versions, recording settings and limits of the reruns.
 
 * `Connected cars <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/connected/README.md>`_ uses
   ``cars.sumocfg``. For two warnings use ``multievent.ini``,
-  ``MultiEvent`` and ``MultiCancelLatest``. Read the remaining expiry in
-  ms at 1.5 s, before either warning expires.
+  ``MultiEvent`` and ``MultiCancelLatest``. Follow the :doc:`third command
+  </design-guide/ch-cooperation>` through each 2.4 s run. Compare
+  ``expiresMs`` in milliseconds with ``BrakeRelease`` time in seconds.
 * `Platform <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/README.md>`_ compares
   ``DistributedLate`` and ``DomainLate`` through 1.2 s. The
   :doc:`phase table </research-guide/ch-phase>` stores elapsed milliseconds

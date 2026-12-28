@@ -107,15 +107,6 @@
 
 /* Give long explanations a comfortable line length while keeping the full
    reading column for figures, tables and code. */
-article {
-  --book-ink: #14324a;
-  --book-blue: #225e9b;
-  --book-teal: #096b65;
-  --book-rust: #983d19;
-  --book-rule: #c4d6df;
-  --book-paper: #f5f9fb;
-}
-
 article section > :is(p, ol, ul, dl, .admonition) {
   max-width: 77ch;
 }
@@ -157,211 +148,6 @@ article figure figcaption p {
   text-align: inherit;
 }
 
-/* The labels in the teaching diagrams are selectable, reflowable text.
-   Each diagram has its own paper and ink in both reading themes. */
-article :is(.message-path.container, .signal-chart, .bit-chart, .route-map) {
-  margin: 1.6rem 0;
-  padding: clamp(0.85rem, 2.3vw, 1.5rem);
-  border: 1px solid var(--book-rule);
-  border-radius: 0.6rem;
-  color: var(--book-ink);
-  background: var(--book-paper);
-  font-size: 0.96rem;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-  container-type: inline-size;
-}
-
-article :is(.message-path, .signal-chart, .bit-chart, .route-map) strong {
-  color: inherit;
-}
-
-article :is(.message-path, .signal-chart, .bit-chart, .route-map) > p:first-child {
-  font-size: 1.1rem;
-  font-weight: 650;
-  margin: 0 0 1rem;
-}
-
-article :is(.message-path, .signal-chart, .bit-chart, .route-map) > p:last-child {
-  margin: 1rem 0 0;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--book-rule);
-}
-
-/* Read paths left to right on a wide page and top to bottom on a phone. */
-article :is(.message-path, .route-map) ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  gap: 1.7rem;
-}
-
-article :is(.message-path, .route-map) li {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  margin: 0;
-  padding: 0.7rem 0.6rem;
-  border-top: 3px solid var(--book-blue);
-  background: #e3eff9;
-  text-align: center;
-}
-
-article :is(.message-path, .route-map) li:last-child {
-  border-color: var(--book-teal);
-  background: #d7eee9;
-}
-
-article :is(.message-path, .route-map) li + li::before {
-  content: "→";
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  transform: translateY(-50%);
-  width: 1.7rem;
-  text-align: center;
-  font-size: 1.3rem;
-  color: var(--book-blue);
-}
-
-article .message-path code.literal {
-  color: var(--book-ink);
-  background: white;
-  border-color: var(--book-rule);
-}
-
-article .message-path li p {
-  margin: 0;
-}
-
-article .message-path li strong {
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-article .route-map .path-label {
-  font: inherit;
-  font-weight: 650;
-  color: var(--book-blue);
-  margin: 1.15rem 0 0.4rem;
-}
-
-article .route-map .branch {
-  margin: 0.5rem 0 0 auto;
-  padding: 0.5rem 0.8rem;
-  border-left: 3px solid var(--book-rust);
-  background: #f9e9de;
-  width: fit-content;
-}
-
-/* Bar widths are fractions of the same axis within each example. */
-article .signal-chart .track {
-  display: flex;
-  background: #e1e9ed;
-  height: 1.5rem;
-  margin: 0.35rem 0 0.85rem;
-  border-radius: 0.2rem;
-  overflow: hidden;
-}
-
-article .signal-chart .track span {
-  flex: 0 0 var(--span);
-  background: var(--book-blue);
-}
-
-article .signal-chart .track .wait {
-  background: repeating-linear-gradient(120deg, #a54b25 0 5px, #c4693b 5px 8px);
-}
-
-article .signal-chart .track .work {
-  background: var(--book-teal);
-}
-
-article .signal-chart .measure {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 0.5rem;
-}
-
-article .bit-chart .bits {
-  display: grid;
-  grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
-  gap: 0.15rem;
-  margin: 0.35rem 0 0.7rem;
-  font: 600 1.05rem/2.1 var(--font-stack--monospace);
-  text-align: center;
-}
-
-article .bit-chart .bits span {
-  background: #daeaf7;
-  border-bottom: 2px solid var(--book-blue);
-}
-
-article .bit-chart .bits .key {
-  color: white;
-  background: var(--book-teal);
-  border-color: var(--book-teal);
-}
-
-article .bit-chart .bits .other {
-  color: white;
-  background: var(--book-rust);
-  border-color: var(--book-rust);
-}
-
-article .bit-chart .bits .idle {
-  background: transparent;
-  border: 0;
-}
-
-article .signal-chart .track .gap {
-  background: transparent;
-}
-
-article .route-map ol.bus li + li::before {
-  content: "─";
-}
-
-article .route-map ol.duplex li + li::before {
-  content: "↔";
-}
-
-@container (max-width: 42rem) {
-  article :is(.message-path, .route-map) ol {
-    flex-direction: column;
-    gap: 1.45rem;
-  }
-
-  article :is(.message-path, .route-map) li {
-    padding: 0.45rem;
-    border-top: 0;
-    border-left: 3px solid var(--book-blue);
-  }
-
-  article :is(.message-path, .route-map) li:last-child {
-    border-left-color: var(--book-teal);
-  }
-
-  article :is(.message-path, .route-map) li + li::before {
-    content: "↓";
-    top: -1.45rem;
-    right: 50%;
-    transform: translateX(50%);
-    line-height: 1.45rem;
-  }
-
-  article .route-map ol.bus li + li::before {
-    content: "│";
-  }
-
-  article .route-map ol.duplex li + li::before {
-    content: "↕";
-  }
-}
-
 article table.observation-table {
   width: 100%;
   line-height: 1.45;
@@ -391,4 +177,105 @@ article table.observation-table td:first-child {
     font-size: 0.9rem;
     overflow-wrap: normal;
   }
+}
+
+/* Keep the contents and the opening illustration in view together. */
+.sidebar-brand .sidebar-logo-container {
+  width: 5rem;
+  margin: 0.3rem auto;
+}
+
+article h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.45rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+article h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  text-wrap: balance;
+}
+
+article section > figure img {
+  display: block;
+  margin-inline: auto;
+  box-shadow: 0 0 0 1px var(--color-background-border);
+}
+
+article figure figcaption {
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--color-brand-primary);
+}
+
+article table.docutils {
+  font-variant-numeric: tabular-nums;
+}
+
+article table.docutils caption {
+  padding: 0.6rem 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* The original header row remains available to screen readers. */
+article table.read-by-row,
+article table.read-by-row :is(caption, tbody, tr) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+article table.read-by-row :is(colgroup, thead) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+article table.read-by-row tr {
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--color-background-border);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+article table.read-by-row td {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  column-gap: 0.7rem;
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+article table.read-by-row td::before {
+  content: attr(data-column);
+  color: var(--color-foreground-secondary);
+  font-weight: 500;
+  grid-row: 1;
+  grid-column: 1;
+}
+
+article table.read-by-row td > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+article table.read-by-row td:first-child {
+  font-weight: 650;
+  background: var(--color-background-secondary);
+}
+
+article table.read-by-row td + td {
+  border-top: 1px solid var(--color-background-border);
+}
+
+article table.read-by-row td code {
+  white-space: normal;
 }

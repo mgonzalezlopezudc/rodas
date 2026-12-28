@@ -1,21 +1,24 @@
 Polling a CAN sensor and retrying after contention
 ==================================================
 
-A vehicle controller can request a sensor reading when it needs one, or
-the sensor can publish readings periodically. Both approaches produce bus
-traffic. Compare the request and response frames with a periodic stream,
-then introduce a competing sender to see how arbitration interacts with
-the controller's one-shot setting.
+A sensor loses 50 bids for the bus. You switch on **one-shot mode**,
+which prevents an automatic retry after a transmission error. How
+many more readings will the monitor miss?
+
+To answer that question we need to distinguish three events. The
+sensor produces a reading, its controller wins access to the bus,
+and the monitor receives a frame. First follow one reading on a
+quiet bus. Then add a competitor.
 
 For a rerun, use the :doc:`stock INET release build </README>` and the
 :doc:`CAN lab setup </showcases/can/index>`. The counters and captures
 can be collected in Cmdenv without a traffic simulation.
 
-First compare two ways to get the reading. The master can send a Remote
-Transmission Request (RTR) with a frame identifier and the requested
-length. The sensor's ``CanApp`` replies under the same identifier. Or
-the sensor can send periodically. Then use the last two runs to see what
-happens when a second sender competes for the bus.
+A controller can ask for a reading by sending a **Remote Transmission
+Request (RTR)**. The request names a frame identifier and the number
+of bytes expected in the reply. The sensor responds with a data frame
+under that identifier. A periodic sensor can send the same data
+without a poll.
 
 See the `rodas/showcases/can/rtroneshot
 <https://github.com/mgonzalezlopezudc/rodas/tree/main/showcases/can/rtroneshot>`__
@@ -75,12 +78,13 @@ Results
      - 100
      - 50
 
-The monitor counts 18 frames for nine polled readings and 99 frames for
-periodic streaming. Each polled reading needs a request and a reply, and the
-two configurations request different numbers of readings. The periodic
-sender releases sample 100 at the run boundary, too late for the monitor to
-receive it. Inspect the alternating request and reply flags in
-``results/rtr_polling.pcap``.
+Why does a request show a length of eight?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Open ``results/rtr_polling.pcap``. The first line below shows
+``Length: 8``, but the RTR frame carries no data. It asks for eight
+bytes. Only the second frame carries the reading. The time column
+measures seconds from the first captured frame.
 
 .. code-block:: text
 
@@ -89,26 +93,54 @@ receive it. Inspect the alternating request and reply flags in
    3   0.010000  →  CAN 16 ID: 288 (0x120), Length: 8 (Remote Transmission Request)
    4   0.010224  →  CAN 16 ID: 288 (0x120), Length: 8
 
+.. raw:: html
+
+   <figure class="route-map" aria-label="Timing of the first CAN poll">
+     <p>One poll, two frames<small>The monitor records both frames. These times use the simulation clock.</small></p>
+     <ol aria-label="First request and response">
+       <li class="device controller"><strong>2.000 ms</strong>The master releases the request.</li>
+       <li class="device monitor"><strong>2.090 ms</strong>The monitor receives the request.</li>
+       <li class="device monitor"><strong>2.314 ms</strong>The monitor receives the data.</li>
+     </ol>
+     <p>From one capture entry to the next, 224 µs pass. From the master’s release to the monitor’s first reading, 314 µs pass.</p>
+   </figure>
+
+The master sends nine polls, starting at 2 ms and ending at 82 ms.
+That gives 9 requests + 9 replies = 18 frames. The periodic sensor
+starts at 1 ms and sends every millisecond. Its hundredth release
+falls at the 100 ms cutoff. The monitor has received 99 readings by
+then. The two runs ask for different numbers of readings, so their
+frame counts alone cannot measure the cost of polling.
+
+What changes when the sensor loses a bid?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 .. figure:: media/rtr_oneshot.png
    :alt: Nine requests and nine replies compared with 99 periodic frames. Both retry modes record 50 lost bids.
 
-   The left panel counts completed frames. An RTR frame carries no data,
-   so the count alone cannot tell you what fraction of time the bus was busy.
+   On the left, separate requests from readings. On the right, compare
+   the same competing traffic with one-shot mode off and on.
 
-Now compare the final two rows. Both have 50 lost bids and 100 sensor MAC
-sends. A lost bid leaves the frame pending and does not trigger the
-transmission-error retry behavior controlled by ``CanMac.oneShotMode``.
-Neither run injects a transmission fault. See
-:doc:`../../errorconfinement/doc/index` for a fault burst.
+Compare ``results/normal_retry.pcap`` and ``results/one_shot.pcap``.
+At 1 ms the two senders compete. The monitor receives ``0x080`` at
+1.218 ms and the sensor's ``0x200`` at 1.444 ms in both runs.
+The sensor lost arbitration, so its frame was still waiting for its
+first successful turn. The same contest recurs every 2 ms.
+
+One-shot mode changes what happens after a **transmission error**.
+Neither run injects such an error, so the two traces agree. The
+:doc:`fault burst lab <../../errorconfinement/doc/index>` shows how to
+recognize a failed transmission.
 
 .. admonition:: Exercise · Account for the monitor count
 
    The one-shot run reports 149 monitor receptions and 100 sensor MAC
    sends. Can those two numbers be interpreted as 149 sensor readings?
 
-   **Separate the senders.** The monitor also receives the higher-priority
-   controller's traffic. Its total combines streams and is measured at
-   reception, while the sensor count is measured at the MAC send point.
+   **Count by identifier.** The higher-priority controller releases
+   at 1, 3, …, 99 ms. All 50 of its frames arrive. The sensor accounts
+   for the other 149 − 50 = 99 frames. Its last release is again at
+   the cutoff. The 50 lost bids cost time, but no additional readings.
 
 Run the experiment
 ------------------

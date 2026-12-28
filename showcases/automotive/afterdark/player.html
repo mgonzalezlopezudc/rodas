@@ -1,0 +1,149 @@
+<style>
+.night {
+  --sky: #0c2032;
+  --mist: #bdcfe0;
+  --sea: #64e0d0;
+  --amber: #ffce78;
+  --rose: #ff9986;
+  --line: #395366;
+  background: var(--sky);
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border-radius: 0 0 .65rem .65rem;
+  margin-bottom: 1.5rem;
+  color: #f5f8fc;
+  color-scheme: dark;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+img.night-art { display: block; width: 100%; border-radius: .65rem .65rem 0 0; }
+.night button, .night select {
+  font: inherit;
+  color: inherit;
+  background: #142f45;
+  border: 1px solid #557184;
+  border-radius: .35rem;
+  padding: .45rem .7rem;
+  cursor: pointer;
+  min-height: 2.5rem;
+  max-width: 100%;
+}
+.night button:hover, .night select:hover { border-color: white; }
+.night :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.night .options, .night .line, .night .transport, .night .metrics {
+  display: flex;
+  gap: .55rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.night .options { margin-bottom: 1.1rem; }
+.night label, .night .muted, .night .metrics { color: var(--mist); font-size: .92rem; }
+.night select { margin-left: .5rem; color: white; }
+.night .readout {
+  font-size: clamp(1.25rem, 3.8cqw, 1.7rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--amber);
+}
+.night .metrics { align-items: baseline; margin-top: 1rem; }
+.night .metrics b { display: block; font-size: 1.12rem; font-weight: 600; color: white; }
+.night .transport { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.night .transport button { background: var(--amber); color: #101f2b; font-weight: bold; min-width: 5.4rem; }
+.night input[type=range] { flex: 1; cursor: pointer; min-width: 4rem; height: 2rem; accent-color: var(--amber); }
+.night .transport output { text-align: right; min-width: 5.8rem; }
+.night .tips { font-size: .94rem; margin-top: .9rem; color: var(--mist); }
+.night .sea { color: var(--sea); }
+.night .rose { color: var(--rose); }
+.night .amber { color: var(--amber); }
+@container (max-width: 32rem) {
+  .night .options label { width: 100%; }
+  .night select { display: block; margin: .25rem 0 0; width: 100%; }
+  .night .transport { gap: .6rem; }
+  .night .transport output { min-width: 4rem; }
+  .night .metrics { gap: .65rem; }
+}
+@media print {
+  .night .transport, .night select { display: none; }
+  .night { print-color-adjust: exact; }
+}
+</style>
+<script>
+// Sphinx reads the same CSV that readers can download. A template keeps the
+// source table out of the layout and lets the replay run from a file URL.
+function nightReplay({label, choices, initial, steps, stepLabel, start, interval, render}) {
+    const table = document.querySelector("#night-data").content.querySelector("table");
+    const cells = row => Array.from(row.cells, cell => cell.textContent.trim());
+    const headers = cells(table.rows[0]);
+    const data = Array.from(table.tBodies[0].rows, row => {
+        const values = cells(row);
+        return Object.fromEntries(headers.map((key, i) => [key, values[i]]));
+    });
+    const panel = document.querySelector(".night");
+    const choose = panel.querySelector("select");
+    const range = panel.querySelector("input");
+    const play = panel.querySelector(".transport button");
+    const readout = panel.querySelector(".readout");
+    panel.querySelector("label span").textContent = label;
+    for (const [value, text] of choices) choose.add(new Option(text, value));
+    choose.value = initial;
+    range.max = steps - 1;
+    range.value = start;
+    range.setAttribute("aria-label", stepLabel);
+    let timer;
+    function pause() {
+        clearInterval(timer);
+        timer = null;
+        play.textContent = "Play";
+    }
+    function draw() {
+        const {title, position} = render(data, choose.value, range.valueAsNumber, panel);
+        readout.textContent = title;
+        range.setAttribute("aria-valuetext", position);
+        panel.querySelector("output").textContent = position;
+    }
+    function seek(index) {
+        pause();
+        range.value = index;
+        draw();
+    }
+    choose.onchange = range.oninput = () => seek(range.value);
+    play.onclick = () => {
+        if (timer) return pause();
+        if (range.valueAsNumber === steps - 1) seek(0);
+        play.textContent = "Pause";
+        timer = setInterval(() => {
+            range.stepUp();
+            draw();
+            if (range.valueAsNumber === steps - 1) pause();
+        }, interval);
+    };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+    panel.hidden = false;
+    draw();
+    return seek;
+}
+</script>
+<style>
+/* Frame the relevant part of each 1600 × 1000 Qtenv capture. Opening the
+   figure shows the original window, including the simulation clock. */
+.night-trace.lock-queue { --crop: 1330 / 210; --width: 120.3%; --x: -14.4%; --y: -60%; }
+.night-trace.stop-timer { --crop: 755 / 658; --width: 211.92%; --x: 0%; --y: -26.4%; max-width: 32rem; }
+.night-trace.slot-end { --crop: 1170 / 158; --width: 136.75%; --x: -25.6%; --y: -79.3%; }
+.night-trace a.image-reference {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--crop);
+  overflow: hidden;
+  border-radius: .4rem;
+}
+.night-trace a.image-reference img {
+  position: absolute;
+  width: var(--width) !important;
+  max-width: none;
+  transform: translate(var(--x), var(--y));
+  left: 0;
+  top: 0;
+}
+</style>

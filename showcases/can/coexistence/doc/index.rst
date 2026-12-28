@@ -1,18 +1,17 @@
 How background traffic delays a high-priority CAN frame
 =======================================================
 
-The diagnostic record in the previous lesson shares its bus with other
-vehicle functions. Suppose a brake command becomes ready while a diagnostic
-frame is already transmitting. This experiment releases a control command
-every millisecond and measures how background traffic changes its arrival
-times at a monitor.
+In the previous lesson we timed a 256-byte diagnostic transfer. Now
+increase the record to 1,024 bytes and share the bus with a controller
+that sends a brake command every millisecond. How long can a command
+wait even when it has the highest priority?
 
 For a rerun, use the :doc:`stock INET release build </README>` and the
 :doc:`CAN lab setup </showcases/can/index>`. The counters and captures
 can be collected in Cmdenv without a traffic simulation.
 
-Suppose a large background frame starts just before the brake command
-becomes ready. The command can win the next arbitration, but it must first
+Picture a large frame starting just before the brake command becomes
+ready. The command can win the next arbitration, but it must first
 wait for the frame on the wire to finish. This wait is called
 **non-preemptive blocking**. It depends on both the background frame
 duration and the command release time.
@@ -53,20 +52,42 @@ The five ``CanNode`` modules in ``CanCoexistenceShowcase`` share one
 Results
 -------
 
-Use the first ``0x080`` reception in each capture as the reference. The
-next would appear 1 ms later on a perfectly regular arrival schedule, the
-third 2 ms later, and so on. The table measures lateness against that
-schedule. It includes backlog from earlier commands and excludes any delay
-common to the first reception.
+How can the table show zero lateness on a bus that takes time to send
+a frame? Start with ``results/control_alone.pcap``. The first command
+is ready at 1 ms. The monitor records it at 1.218 ms. The next
+arrives at 2.218 ms, exactly one period later.
 
-.. list-table:: Arrival delay for control frame ``0x080`` (249 frames)
+We measure **lateness** against that regular arrival schedule. Take
+the first reception in each run and add 1 ms for each subsequent
+command. Subtract this predicted time from the actual reception time.
+Any delay common to all the commands cancels. In
+``results/control_canxl_bulk.pcap``, the first arrival is again
+1.218 ms. The twentieth would be due 19 ms later.
+
+.. raw:: html
+
+   <figure class="route-map" aria-label="Two intervals for the twentieth control command">
+     <p>How late was command 20?<small>Follow identifier 0x080 in the CAN XL run. All times use the simulation clock.</small></p>
+     <ol aria-label="Command 20 from release to reception">
+       <li class="device ecu"><strong>20.000 ms</strong>The ECU releases the command.</li>
+       <li class="device monitor"><strong>20.218 ms</strong>Expected arrival on the regular schedule.</li>
+       <li class="device monitor"><strong>22.004 ms</strong>The monitor records the frame.</li>
+     </ol>
+     <p>From release to reception, 2.004 ms pass. The frame arrives 22.004 − 20.218 = 1.786 ms late.</p>
+   </figure>
+
+Read the mean and maximum together. The 99th percentile gives a
+delay at the high end of the distribution. About 99% of arrivals
+have this much lateness or less.
+
+.. list-table:: Lateness relative to the first arrival of ``0x080`` (249 frames)
    :header-rows: 1
 
    * - Configuration
      - Background Workload
-     - Mean delay
-     - 99th Percentile
-     - Maximum delay
+     - Mean lateness
+     - 99th percentile
+     - Maximum lateness
    * - ``ControlAlone``
      - None (baseline)
      - 0.0 µs
@@ -105,11 +126,13 @@ the background traffic starts.
 
 .. admonition:: Exercise · A delay beyond one period
 
-   Compare the worst CAN XL arrival delay with the 1 ms release interval.
-   How much longer is the measured delay than one interval?
+   By the time the monitor records command 20, how many **later**
+   commands has the application already released?
 
-   **Compare like units.** The maximum is 1,786 µs, which is 786 µs more
-   than 1,000 µs. The next command has already been released by then.
+   **Two.** Commands 21 and 22 became ready at 21 and 22 ms.
+   The lateness of 1.786 ms exceeds one period. The full interval
+   from release to reception exceeds two. Use the latter to count
+   releases while the command was in transit.
 
 Run the experiment
 ------------------

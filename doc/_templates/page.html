@@ -10,6 +10,9 @@
 
 {% block body %}
 {{ super() }}
+{% if diagram_sources %}
+<script type="application/json" id="diagram-sources">{{ diagram_sources | tojson }}</script>
+{% endif %}
 {% if pagename not in ('index', 'reference/topics', 'reference/glossary') %}
 <nav aria-label="Book reference">
   <a href="{{ pathto('reference/topics') }}">Browse by topic</a> ·

@@ -18,18 +18,39 @@ you are unsure when a request first affects a speed sample.
 Mark the boundary
 -----------------
 
-At 898 ms the distributed actuator applies the command at 899.486 ms and
-the domain actuator at 902.146 ms. The 900 ms traffic update falls between
-them. With a 100 ms step the first lower speed samples are 1000 and 1100 ms.
-The difference in application is only 2.660 ms, yet the samples differ by
-100 ms. At 895 ms both commands make the 900 ms submission. At 899 ms both
-miss it. Their first lower samples are respectively 1000 ms and 1100 ms in
-both layouts. At a traffic boundary the simulation publishes a sample before
-submitting newly queued commands to SUMO. The command can then affect the following
-sample, which explains the extra step between submission and observation.
-For this free-flow case the first lower sample is at the second step boundary
-strictly after actuation. This rule must be checked
-again when other controllers or car following constrain motion.
+Start with the 898 ms incident. The distributed actuator applies the
+command at 899.486 ms. The domain actuator applies it at 902.146 ms.
+The two times are only **2.660 ms** apart, but the 900 ms traffic
+update falls between them.
+
+At each boundary SUMO advances the vehicles. The manager reads their
+speeds, then submits requests that were ready before that boundary.
+Read across the table to see what the manager can do with each command.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Update
+     - Distributed
+     - Domain
+   * - 900 ms
+     - Read 15 m/s, then submit.
+     - Read 15 m/s. The command has yet to arrive.
+   * - 1,000 ms
+     - Observe the first lower speed.
+     - Read 15 m/s, then submit.
+   * - 1,100 ms
+     - Continue braking.
+     - Observe the first lower speed.
+
+Move the incident to 895 ms. Both commands now make the 900 ms
+submission, so both cars first slow at 1,000 ms. Move it to 899 ms
+and both miss that submission. Both first slow at 1,100 ms.
+
+In this free-flow case, mark the first boundary strictly after
+actuation for submission, then the next one for the first visible
+effect. If another vehicle or controller already limits the speed,
+you will need a control run to isolate the effect of this command.
 
 .. figure:: /experiments/platform/phase.png
    :width: 100%
@@ -45,16 +66,21 @@ again when other controllers or car following constrain motion.
 Count the pairs
 ---------------
 
-Download :download:`phase.csv </experiments/platform/phase.csv>` and
-:download:`comparison.csv </experiments/platform/comparison.csv>`. For each
-step and incident, subtract distributed ``reaction_ms`` from domain
-``reaction_ms``. Repeat with zonal in place of domain. The reaction column
-is elapsed time from the incident, so subtraction gives the same difference
-as subtracting absolute response times. A positive value means the first
-lower speed sample occurred later in the domain or zonal layout.
-For the 898 ms incident with a 100 ms step, find 102 ms in the distributed
-row and 202 ms in the domain row. The difference is 100 ms. To recover
-the absolute times, add 898 ms to each value.
+In :download:`phase.csv </experiments/platform/phase.csv>`, select
+``step_ms = 100`` and ``event_ms = 898``. The event time is a timestamp.
+Both ``actuator_ms`` and ``reaction_ms`` are **delays from that event**.
+
+* In the distributed row, add 1.486 ms to 898 ms to recover the
+  actuator time, 899.486 ms. Add 102 ms to 898 ms to recover the
+  first lower speed sample, 1,000 ms.
+* In the domain row, the same additions give 898 + 4.146 = 902.146 ms
+  and 898 + 202 = 1,100 ms.
+
+For each matched pair, subtract the distributed ``reaction_ms`` from
+the domain value. Here the difference is 202 − 102 = **100 ms**.
+The common event time cancels. A positive difference counts in the
+*Later* column below. Repeat with zonal in place of domain and compare
+your counts with :download:`comparison.csv </experiments/platform/comparison.csv>`.
 
 .. list-table:: Domain relative to distributed over 100 incident times per step
    :header-rows: 1
@@ -95,25 +121,34 @@ the absolute times, add 898 ms to each value.
      - 3 ms
      - 100 ms
 
-Zonal ties distributed in all 600 pairs. No domain pair is earlier. The
-1 ms sweep has equal numbers of 1, 2, 3, 4 and 5 ms differences. At larger
-steps, the 5 ms schedule repeats inside each step. A coarser step makes
-boundary crossings less frequent on this grid, but each crossing costs more
-sampled time. For example, 15 cases at 20 ms contribute 300 ms in total.
-Three cases at 100 ms also contribute 300 ms. Dividing either by 100 gives 3 ms. The equal means conceal changes
-in both frequency and magnitude. The mean onboard delay difference is about
-2.661 ms and need not equal the sampled 3 ms mean.
+The 100 ms row answers the question from Chapter 20. The domain car
+first slowed later in three pairs and tied in 97. **One later pair
+would have been enough** to support our prediction. Across all six
+step sizes the zonal and distributed layouts tied in all 600 pairs.
+
+Why does every row have a mean of 3 ms? At 20 ms, 15 pairs contribute
+20 ms each and 85 contribute zero. At 100 ms, just three pairs
+contribute 100 ms each. Both sums are 300 ms over 100 pairs. The
+coarser step makes a difference less frequent on this grid, but each
+difference is larger.
+
+The 1 ms row is different. Every pair differs, with 20 differences
+each of 1, 2, 3, 4 and 5 ms. Their mean is also 3 ms. This measures the
+delay between sampled responses. The mean difference between actuator
+times is about 2.661 ms.
 
 Try another boundary
 --------------------
 
-Before inspecting the table, predict the first slower samples for an
-incident at 896 ms with a 100 ms step. Distributed applies at 897.486 ms
-and domain at 902.146 ms. The answer is 1000 and 1100 ms. Compare with 895
-and 899 ms to see where the tie changes. These 100 selected integer offsets
-use fixed seeds and one clock alignment. Three of 100 is a grid count, not
-a probability for road traffic. Noncommensurate steps and submillisecond
-phases could give different results.
+**Exercise.** Set the incident to 896 ms with a 100 ms step. The
+distributed command arrives at 897.486 ms and the domain command at
+902.146 ms. Which column should get this pair?
+
+**Answer.** Count it under *Later*. The first lower speeds appear at
+1,000 and 1,100 ms. The grid uses fixed seeds and one alignment of the
+clocks. The fraction 3/100 describes that grid. To estimate a probability
+for road traffic we would need to know how incident times are distributed
+relative to both clocks.
 
 The `phase study <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/phase-study.md>`_
 provides checks and the separate full reproduction procedure. Its sweep

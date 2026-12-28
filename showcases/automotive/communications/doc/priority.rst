@@ -15,13 +15,10 @@ and intersection as well as the request ID. The controller also
 echoes the version so each ambulance can recognize a reply to its
 current request.
 
-.. figure:: media/priority.svg
-   :width: 100%
-   :alt: Stations 501 and 502 request priority. A single status reports processing and rejection. Station 501 receives a grant after yellow begins.
+.. include:: priority-exchange.inc
 
-   First intersection in ``Requests``, run 0. The arrows show the
-   decisions for each requester. The two initial decisions travel in
-   one broadcast. Times are rounded to the nearest millisecond.
+Station 501 still needs a second reply. To find the grant, first
+locate the broadcast that put its request on hold.
 
 Open the :download:`eastbound capture <media/request.pcapng>` and
 :download:`controller capture <media/priority.pcapng>` from
@@ -36,6 +33,13 @@ to find the signal request and status messages.
    snapshot shows yellow. Controller frame 21 reports *granted* for
    501. The first matching grant arrives 904.224 ms after submission
    of the original request. The first observed eastbound green is at 3.3 s.
+
+**Check the time origin.** The log starts the eastbound request at
+401.000 ms. The capture records frame 1 at 401.200 ms and controller
+frame 6 at 405.224 ms. Subtracting the capture timestamps gives
+4.024 ms. Measuring from submission includes the first 0.200 ms and
+gives 4.224 ms. The same reply took 3.224 ms from the side-road
+submission, which came 1 ms later.
 
 .. admonition:: Exercise · A missing grant
 

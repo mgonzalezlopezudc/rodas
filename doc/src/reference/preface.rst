@@ -39,7 +39,8 @@ recur every 10 ms for ten rounds. If the order never changes, how many
 times does the last sender lose the competition?
 
 From the repository root with the release build ready, run one case in
-a fresh directory. Use the same shell for both commands.
+a fresh directory. Keep the same shell open so the last command can
+find the results.
 
 .. code-block:: bash
 
@@ -58,8 +59,9 @@ and tries again. Check your reasoning in :doc:`/users-guide/ch-can`.
 Keep the three controllers in your notes for
 :doc:`/users-guide/ch-reading-results`. Later, the
 :doc:`arbitration lab </showcases/can/arbitration/doc/index>` uses four
-controllers, including one for the brakes. The same rule chooses the
-winner, but the waiting times and loss counts change.
+senders, including a brake controller, and a separate monitor. The
+senders have different periods, so the same group no longer competes
+in every round.
 
 Keep a notebook
 ---------------
@@ -70,7 +72,9 @@ you measured yourself. A diagram of the three cars connects the questions
 across chapters. Each lab names its own network. In particular the
 short-gap study changes how the middle car brakes.
 
-The first two parts explain the networks. Part III offers 28 labs.
+The first two parts explain the networks. Part III opens with short
+experiments you can explore in the browser. The labs that follow let
+you check what you saw against packet captures and simulation results.
 Part IV asks you to design the rear car. Part V tests decisions against
 saved studies. Parts VI and VII follow the simulator's decisions and
 evaluate their evidence. You can always return to one protocol through

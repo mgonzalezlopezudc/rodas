@@ -1,0 +1,80 @@
+<style>
+.night .speed { position: relative; margin: 1.2rem .65rem 1.9rem 2rem; }
+.night .speed svg { width: 100%; height: clamp(9rem, 26cqw, 13rem); display: block; overflow: visible; }
+.night .speed small { position: absolute; color: var(--mist); font-size: .82rem; }
+.night .speed .y { right: calc(100% + .65rem); transform: translateY(-50%); }
+.night .speed .x { top: calc(100% + .32rem); transform: translateX(-50%); }
+.night .speed polyline { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.night .speed .point {
+  position: absolute; width: .65rem; height: .65rem; border-radius: 50%;
+  background: currentColor; transform: translate(-50%,-50%); box-shadow: 0 0 0 2px var(--sky);
+}
+</style>
+<script>
+nightReplay({
+    label: "Sensor cutoff",
+    choices: [
+        ["Cut4000", "4.000 s"], ["Cut4001", "4.001 s"], ["Cut4100", "4.100 s"],
+        ["RoadsideContinuous", "No cutoff"], ["LocalOnly", "Ignore radio"],
+        ["Cut3500", "3.500 s"], ["Cut3600", "3.600 s"], ["Cut3700", "3.700 s"],
+        ["Cut3800", "3.800 s"], ["Cut3900", "3.900 s"]
+    ],
+    initial: "Cut4001", steps: 120, start: 50, interval: 95,
+    stepLabel: "Time in the crossing simulation",
+    render(data, config, index, panel) {
+        const row = data.find(r => r.Configuration === config);
+        const speed = r => r["Car speed samples at 100 ms (m/s)"].split(" ").map(Number);
+        const active = speed(row);
+        const local = speed(data.find(r => r.Configuration === "LocalOnly"));
+        const time = +row["First speed sample (s)"] + index / 10;
+        const request = +row["Stop request (s)"];
+        const release = +row["Stop release (s)"];
+        const plot = panel.querySelector(".plot");
+        if (plot.dataset.config !== config) {
+            plot.dataset.config = config;
+            const points = values => values.map((v, i) => `${i+1},${8-v}`).join(" ");
+            const ticks = (values, axis, offset) => values.map(n =>
+                `<small class="${axis}" style="${offset(n)}">${n}</small>`).join("");
+            plot.innerHTML = `
+                <div class="line">
+                  <b class="sea">Selected · <span class="active-speed"></span></b>
+                  <span class="amber">Local only · <span class="local-speed"></span></span>
+                </div>
+                <div class="speed" aria-hidden="true">
+                  <svg viewBox="0 0 120 8" preserveAspectRatio="none">
+                    <path d="M0 0H120 M0 2H120 M0 4H120 M0 6H120 M0 8H120"
+                      stroke="var(--line)" vector-effect="non-scaling-stroke"/>
+                    ${request ? `<rect x="${request*10}" width="${(release-request)*10}" height="8" fill="#64e0d025"/>` : ""}
+                    <polyline stroke="var(--sea)" points="${points(active)}"/>
+                    <polyline stroke="var(--amber)" stroke-dasharray="5 6" points="${points(local)}"/>
+                    <line y1="0" y2="8" stroke="white" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <i class="point amber"></i><i class="point sea"></i>
+                  ${ticks([0,2,4,6,8], "y", v => "top:" + (8-v)*12.5 + "%")}
+                  ${ticks([0,2,4,6,8,10,12], "x", t => "left:" + t/12*100 + "%")}
+                </div>
+                <div class="line muted"><span>Speed (m/s)</span><span>Simulation time (s)</span></div>
+                <div class="metrics">
+                  <div>Reports in 12 s<b>${row["Car radio reports received"]}</b></div>
+                  <div>First local sighting<b>${row["First car local observation (s)"]} s</b></div>
+                  <div>Stop request<b>${request ? request.toFixed(6) + " s" : "None"}</b></div>
+                </div>`;
+            panel.querySelector(".tips").textContent = config + " · " +
+                (request ? "The shaded band marks the two-second stop request." :
+                           "The selected speed trace coincides with the local-only trace.") +
+                " Drag to inspect each 100 ms sample.";
+        }
+        plot.querySelector(".active-speed").textContent = active[index].toFixed(2) + " m/s";
+        plot.querySelector(".local-speed").textContent = local[index].toFixed(2) + " m/s";
+        for (const [color, series] of [["sea", active], ["amber", local]]) {
+            const dot = plot.querySelector(".point." + color);
+            dot.style.left = time/12*100 + "%";
+            dot.style.top = (8-series[index])*12.5 + "%";
+        }
+        plot.querySelector("line").setAttribute("transform", `translate(${index+1} 0)`);
+        const title = !request || time < request ? "No stop request" :
+            time < release ? "Stop requested" : "Request released";
+        return {position: time.toFixed(1) + " s", title};
+    }
+});
+</script>

@@ -1,7 +1,9 @@
 .. _dg:cha:can:
 
-CAN and ISO-TP Architecture
-===========================
+.. _can-and-iso-tp-architecture:
+
+29. Following a frame through CAN and ISO-TP
+============================================
 
 .. figure:: figures/landscapes/dev-can.webp
    :alt: Four yellow blocks on a laptop match the four segments of a diagnostic
@@ -66,13 +68,27 @@ also passes through :cpp:`CanSocketCanPcapRecorderHelper`.
 Trace a frame from application to receiver
 ------------------------------------------
 
-.. figure:: figures/dev_can_pipeline.svg
-   :align: center
-   :width: 90%
-   :alt: An application frame or a segment from ISO-TP waits in the same queue before the controller competes on the bus.
+.. container::
+   :name: id1
 
-   A direct CAN request and an ISO-TP segment enter the same queue.
-   The receiver can observe a frame at the MAC before a filter discards it.
+   .. raw:: html
+
+      <figure class="route-map" aria-label="Two ways to reach the CAN transmit queue">
+        <p>Two ways to reach the CAN transmit queue</p>
+        <div class="path-label">Direct request · one application frame</div>
+        <ol aria-label="Direct request · one application frame">
+          <li class="device ecu">CanApp supplies the payload</li>
+          <li>CanReq identifies the frame</li>
+          <li class="device queue">Queue waits for bus access</li>
+        </ol>
+        <div class="path-label">Long diagnostic message · several frames</div>
+        <ol aria-label="Long diagnostic message · several frames">
+          <li class="device client">Application supplies IsoTpReq</li>
+          <li>ISO-TP adds a CanReq to each segment</li>
+          <li class="device queue">Each segment enters the same queue</li>
+        </ol>
+        <p>After the queue, both paths use the same controller and physical layer. At the receiver, count individual frames before reassembly and complete messages after it.</p>
+      </figure>
 
 1. :cpp:`CanApp` adds :msg:`CanReq` to a packet and selects the CAN
    interface with :msg:`InterfaceReq`. With :par:`useIsoTp`, it supplies
@@ -98,20 +114,38 @@ Trace a frame from application to receiver
 Interpret the state changes
 ---------------------------
 
-.. figure:: figures/dev_can_state_machines.svg
-   :align: center
-   :width: 100%
-   :alt: The bus selects a winning bid, carries its data and observes an intermission. Losing senders wait until the bus is idle.
+.. container::
+   :name: id2
 
-   Follow the MAC of one sender and the shared bus independently.
-   A sender can be waiting while the bus carries someone else's frame.
+   .. raw:: html
 
-Suppose two nodes bid together with base identifiers ``0x080`` and
-``0x100``. Both enter ``BIDDING``. The first wins and enters
-``TRANSMITTING``. The other records ``canArbitrationLost`` and enters
-``WAITING_BUS_IDLE``. With queue reselection, a higher-priority arrival
-can take its place at the next opportunity. Losing arbitration does
-not count as a transmission error.
+      <figure class="route-map" aria-label="One arbitration, three state histories">
+        <p>One arbitration, three state histories</p>
+        <div class="path-label">Shared bus</div>
+        <ol aria-label="Shared bus">
+          <li>IDLE</li>
+          <li>ARBITRATION</li>
+          <li>DATA</li>
+        </ol>
+        <div class="path-label">Brake ECU · 0x080</div>
+        <ol aria-label="Brake ECU · 0x080">
+          <li class="device ecu">Ready to send</li>
+          <li>BIDDING</li>
+          <li>TRANSMITTING</li>
+        </ol>
+        <div class="path-label">Powertrain ECU · 0x100</div>
+        <ol aria-label="Powertrain ECU · 0x100">
+          <li class="device ecu">Ready to send</li>
+          <li>BIDDING</li>
+          <li>WAITING_BUS_IDLE</li>
+        </ol>
+        <p>Compare the final states at the same instant. The bus carries the brake frame while the other controller waits. After the frame and intermission, the next arbitration can begin.</p>
+      </figure>
+
+The powertrain controller records ``canArbitrationLost``. This loss
+leaves the transmit error counter unchanged. With queue reselection,
+a new, higher-priority frame in that controller's queue can take the
+waiting frame's place at the next opportunity.
 
 To interpret ``canTxDelay``, inspect ``currentFrameStartTime`` at
 ``CAN_SIG_TX_ACKED``. With ``reselectOnRetry`` enabled, a lost or

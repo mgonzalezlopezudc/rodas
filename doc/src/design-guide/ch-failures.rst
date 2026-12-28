@@ -7,26 +7,41 @@
    :align: center
    :width: 100%
 
-A missing command has several possible causes. Observe the source, each
-transfer, acceptance and actuator separately before deciding which component
-failed. Include age and integrity alongside presence.
+A monitor records a brake command. The actuator never applies it.
+Before blaming the actuator, draw the two branches of the
+:doc:`domain layout <ch-architecture>`. The monitor sees Ethernet.
+The actuator listens on FlexRay. Which part of the path have you
+actually checked?
+
+Trace one command by its serial number. First establish where it
+arrived. Then check whether the receiver could use it.
 
 .. list-table:: Observations for a command
    :header-rows: 1
 
    * - Symptom
-     - Observation that discriminates it
+     - What to check
    * - Missing
-     - Source release, route acceptance, drop reason and destination count
+     - Find the last point that recorded the command. Did the next
+       component report a drop?
    * - Stale
-     - Generation timestamp and expiry compared with receiver time
+     - Compare the generation time and validity with the receiver's
+       clock. Was the command still valid when it arrived?
    * - Corrupted
-     - Integrity check result and captured payload, even when a frame arrived
+     - Compare the captured bytes and the integrity check result.
+       Which bytes did the check cover?
    * - Late
-     - Release, CPU completion, transmission and actuator timestamps against the deadline
+     - Compare the actuator time with the deadline. Use processor
+       and transmission times to locate the delay.
 
-A service offer is evidence of availability, not a successful call. The
-`SOME/IP example <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/someip/README.md>`_
+A command can be late and still valid. For example, a command that
+arrives after 5 ms misses a 2 ms deadline even if it stays valid for
+a full second.
+
+What does a service offer prove?
+--------------------------------
+
+The `SOME/IP example <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/someip/README.md>`_
 advertises an echo service. Use stock INET with a release build, source
 ``setenv`` and run its `configurations <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/someip/omnetpp.ini>`_
 from ``examples/automotive/someip``.
@@ -36,11 +51,12 @@ from ``examples/automotive/someip``.
    rodas --release -u Cmdenv -c Echo -r 0 --result-dir=/tmp/echo
    rodas --release -u Cmdenv -c NoReply -r 0 --result-dir=/tmp/no-reply
 
-Predict the evidence when the provider suppresses replies. Both documented
-runs have two finds and two offers. Echo has two replies and no timeout.
-NoReply has no replies and two 50 ms timeouts. The offers show that
-discovery succeeded. The timeouts show that the calls did not receive replies
-within their waiting period. Inspect discovery and call counts separately.
+If the provider suppresses replies, which counters should change?
+Both runs have two discovery requests and two offers. In ``Echo`` the
+client receives two replies. In ``NoReply`` it receives none. Each call
+times out after 50 ms. Discovery succeeded in both runs. To check a
+call, match its request to a reply or timeout.
+
 The :doc:`SOME/IP lesson </users-guide/ch-someip>`
 explains discovery. An incorrect service instance can instead prevent calls
 from starting at all.
@@ -48,24 +64,60 @@ from starting at all.
 Design the rear car
 -------------------
 
-Draw a sensor, processor, gateway and actuator, with observation points at
-release, gateway admission and output, and actuation. Pick a baseline and
-two fault cases from the `platform configurations
+Return to the 810 ms braking warning. Use the extended INET build
+with SUMO for the `platform configurations
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/platform/omnetpp.ini>`_.
-For example, DomainOutage drops the gateway arrival while DomainCutSingle
-isolates the actuator branch. Predict each point before running. A mirrored
-monitor can still receive a command when its actuator branch is cut. Dual
-paths can share the source, processor or gateway. For example, a gateway
-outage before the split can remove both outputs, so two links do not remove
-all common causes. The `gateway outage example
-<https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/README.md>`_
-shows how accepted work and outage drops differ.
+In ``DomainOutage`` the gateway rejects arrivals during an outage.
+In ``DomainCutSingle`` a break isolates the actuator's FlexRay branch.
+For each fault, predict which receivers should see command 1.
 
-Allocate a delay budget from generation through actuation, including queueing,
-output service and bus opportunities. The `timing study
+Start at the repository root with the extended build active. The
+first 1.2 s cover both the warning and the next traffic updates.
+
+.. code-block:: sh
+
+   cd examples/automotive/platform
+   out=$(mktemp -d)
+   for run in Domain DomainOutage DomainCutSingle; do
+       mkdir "$out/$run"
+       rodas --release -u Cmdenv -c "$run" -r 0 --sim-time-limit=1.2s \
+           --result-dir="$out/$run" > "$out/$run/log" 2>&1 || break
+       grep -E 'BrakeCommand |Gateway event=|Ethernet monitor|BrakeActuation ' "$out/$run/log"
+   done
+
+.. list-table:: Command 1 in the rear car, rounded to the nearest microsecond
+   :header-rows: 1
+   :class: observation-table
+
+   * - Configuration
+     - Gateway decision
+     - Ethernet monitor
+     - FlexRay actuator
+   * - ``Domain``
+     - Forward at 811.484 ms
+     - 811.491 ms
+     - 812.146 ms
+   * - ``DomainOutage``
+     - Drop at 811.484 ms
+     - No copy
+     - No copy
+   * - ``DomainCutSingle``
+     - Forward at 811.484 ms
+     - 811.491 ms
+     - No copy
+
+Only the cut reproduces our opening observation. The monitor sees
+the same bytes at the same time as in the baseline. To distinguish
+the two runs, follow the other branch. In the outage the command
+never reaches the fork. Even a second FlexRay channel downstream
+would depend on the same gateway. The `gateway outage example
+<https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/gateway/README.md>`_
+also distinguishes work already in progress from new arrivals.
+
+**Exercise.** Could a delivery rate of 100% rule out a
+timing failure? The `timing study
 <https://github.com/mgonzalezlopezudc/rodas/blob/main/examples/automotive/timing-transport.md>`_
-shows four late wheel samples during clock recovery with no missing samples.
-A new combination of modules remains a design exercise until a runnable
-configuration is checked. State the expected evidence for normal, missing,
-stale, corrupted and late data. Move to :doc:`/research-guide/ch-experiment`
-to turn these predictions into a controlled comparison.
+delivered all 113 wheel samples, yet four missed the deadline.
+Count deliveries first, then compare each delay with its deadline.
+In :doc:`/research-guide/ch-experiment` we turn that distinction into
+a prediction about when the rear car slows down.

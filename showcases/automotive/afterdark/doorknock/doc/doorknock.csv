@@ -1,0 +1,18 @@
+Configuration,Wake policy,Lock startup delay (ms),Handle time (ms),Request 42 time (ms),Lock ready time (ms),Previous 0x601 completion (ms),First fresh 0x601 completion (ms),0x500 completion (ms),0x501 completion (ms),Confirmation time (ms),Handle to confirmed (ms),Unrelated controller,Body retries through confirmation
+Always,always awake,already awake,15.0,20.583333,0.0,20.448,25.448,25.698,25.948,25.948,10.948,already awake,0
+Full3,full wake,3,15.0,20.583333,23.583333,none,24.151,24.401,24.651,24.651333,9.651333,woke,13
+Selective3,selective wake,3,15.0,20.583333,23.583333,none,24.151,24.401,24.651,24.651333,9.651333,stayed asleep,13
+Full4,full wake,4,15.0,20.583333,24.583333,none,25.143,25.393,25.643,25.643333,10.643333,woke,17
+Selective4,selective wake,4,15.0,20.583333,24.583333,none,25.143,25.393,25.643,25.643333,10.643333,stayed asleep,17
+Full4_3,full wake,4.3,15.0,20.583333,24.883333,none,25.399,25.649,25.899,25.899333,10.899333,woke,18
+Selective4_3,selective wake,4.3,15.0,20.583333,24.883333,none,25.399,25.649,25.899,25.899333,10.899333,stayed asleep,18
+Full4_35,full wake,4.35,15.0,20.583333,24.933333,none,25.399,25.649,25.899,25.899333,10.899333,woke,18
+Selective4_35,selective wake,4.35,15.0,20.583333,24.933333,none,25.399,25.649,25.899,25.899333,10.899333,stayed asleep,18
+Full4_5,full wake,4.5,15.0,20.583333,25.083333,none,25.655,25.905,26.155,26.155333,11.155333,woke,19
+Selective4_5,selective wake,4.5,15.0,20.583333,25.083333,none,25.655,25.905,26.155,26.155333,11.155333,stayed asleep,19
+Full5,full wake,5,15.0,20.583333,25.583333,none,26.395,26.645,26.895,26.895333,11.895333,woke,21
+Selective5,selective wake,5,15.0,20.583333,25.583333,none,26.395,26.645,26.895,26.895333,11.895333,stayed asleep,21
+Full6,full wake,6,15.0,20.583333,26.583333,none,27.419,27.669,27.919,27.919333,12.919333,woke,25
+Selective6,selective wake,6,15.0,20.583333,26.583333,none,27.419,27.669,27.919,27.919333,12.919333,stayed asleep,25
+Full8,full wake,8,15.0,20.583333,28.583333,none,29.467,29.717,29.967,29.967333,14.967333,woke,33
+Selective8,selective wake,8,15.0,20.583333,28.583333,none,29.467,29.717,29.967,29.967333,14.967333,stayed asleep,33

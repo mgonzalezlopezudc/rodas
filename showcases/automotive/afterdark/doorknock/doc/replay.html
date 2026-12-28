@@ -1,0 +1,71 @@
+<style>
+.night .lane {
+  display: flex;
+  height: 1.15rem;
+  margin: .4rem 0 1rem;
+  border-radius: .2rem;
+  background: #223b50;
+  overflow: hidden;
+}
+.night .lane i { display: block; }
+.night .lane .starting {
+  background: repeating-linear-gradient(120deg, #485d70 0 4px, #2e465d 4px 8px);
+}
+.night .lane .ready { background: var(--sea); }
+.night .lane .service { background: var(--amber); }
+.night .lane .reply { background: #fff3d4; }
+.night .key { display: flex; gap: .4rem 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.night .key span::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: .9rem; height: .65rem; margin-right: .4rem; background: currentColor;
+}
+.night .key .start::before {
+  background: repeating-linear-gradient(120deg, #70879a 0 3px, #2e465d 3px 6px);
+}
+</style>
+<script>
+nightReplay({
+    label: "Wake policy",
+    choices: [["selective wake", "Selective"], ["full wake", "Full"]],
+    initial: "selective wake", steps: 8, start: 1, interval: 1700,
+    stepLabel: "Lock startup delay",
+    render(data, policy, index, panel) {
+        const awake = data.find(row => row.Configuration === "Always");
+        const row = data.filter(row => row["Wake policy"] === policy)[index];
+        const delay = +row["Lock startup delay (ms)"];
+        const latency = r => +r["Handle to confirmed (ms)"];
+        const delta = latency(row) - latency(awake);
+        function lane(r, name) {
+            // Each lane runs from the body request to 10 ms after it.
+            const request = +r["Request 42 time (ms)"];
+            const ready = Math.max(request, +r["Lock ready time (ms)"]);
+            const fresh = +r["First fresh 0x601 completion (ms)"];
+            const command = +r["0x500 completion (ms)"];
+            const confirmed = +r["Confirmation time (ms)"];
+            const part = (kind, duration) => `<i class="${kind}" style="width:${duration * 10}%"></i>`;
+            return `<div class="line"><b>${name}</b><span>${confirmed.toFixed(3)} ms</span></div>
+                <div class="lane" aria-hidden="true">
+                  ${part("starting", ready - request)}${part("ready", fresh - ready)}
+                  ${part("service", command - fresh)}${part("reply", confirmed - command)}
+                </div>`;
+        }
+        panel.querySelector(".plot").innerHTML = `
+            <div class="key muted">
+              <span class="start">Starting</span><span class="sea">Waiting for 0x601</span>
+              <span class="amber">Command</span><span style="color:#fff3d4">Reply</span>
+            </div>
+            ${lane(awake, "Always awake")}${lane(row, "Waking in " + delay + " ms")}
+            <div class="line muted"><span>Request at ${(+row["Request 42 time (ms)"]).toFixed(3)} ms</span><span>+10 ms</span></div>
+            <div class="metrics">
+              <div>Lock ready<b>${(+row["Lock ready time (ms)"]).toFixed(3)} ms</b></div>
+              <div>Fresh 0x601<b>${row["First fresh 0x601 completion (ms)"]} ms</b></div>
+              <div>Body retries<b>${row["Body retries through confirmation"]}</b></div>
+              <div>Other controller<b>${row["Unrelated controller"]}</b></div>
+            </div>`;
+        panel.querySelector(".tips").textContent =
+            `${row.Configuration} took ${latency(row).toFixed(3)} ms from handle to reply. Drag to vary startup time, or play the eight recorded settings in order.`;
+        return {position: delay.toFixed(2) + " ms",
+                title: `${Math.abs(delta).toFixed(3)} ms ${delta < 0 ? "earlier" : "later"}`};
+    }
+});
+</script>

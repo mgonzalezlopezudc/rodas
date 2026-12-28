@@ -1,0 +1,51 @@
+Configuration,Warning ID,Generation time (ms),Source resource,Competing resource,Reception time (ms),Outcome,New source reservation,Co-channel overlap
+Visible,10/0,210,1,0,212.0,Received,1,No
+Visible,10/1,310,1,0,312.0,Received,,No
+Visible,10/2,410,1,0,412.0,Received,,No
+Visible,10/3,510,1,0,512.0,Received,,No
+Visible,10/4,610,1,0,612.0,Received,,No
+Visible,10/5,710,0,0,,Co-channel overlap,0,Yes
+Visible,10/6,810,0,0,,Co-channel overlap,,Yes
+Visible,10/7,910,0,0,,Co-channel overlap,,Yes
+Visible,10/8,1010,0,0,,Co-channel overlap,,Yes
+Visible,10/9,1110,0,0,,Co-channel overlap,,Yes
+NextSlot,10/0,210,2,0,213.0,Received,2,No
+NextSlot,10/1,310,2,0,313.0,Received,,No
+NextSlot,10/2,410,2,0,413.0,Received,,No
+NextSlot,10/3,510,2,0,513.0,Received,,No
+NextSlot,10/4,610,2,0,613.0,Received,,No
+NextSlot,10/5,710,2,0,713.0,Received,2,No
+NextSlot,10/6,810,2,0,813.0,Received,,No
+NextSlot,10/7,910,2,0,913.0,Received,,No
+NextSlot,10/8,1010,2,0,1013.0,Received,,No
+NextSlot,10/9,1110,2,0,1113.0,Received,,No
+OtherFrequency,10/0,210,1,0,212.0,Received,1,No
+OtherFrequency,10/1,310,1,0,312.0,Received,,No
+OtherFrequency,10/2,410,1,0,412.0,Received,,No
+OtherFrequency,10/3,510,1,0,512.0,Received,,No
+OtherFrequency,10/4,610,1,0,612.0,Received,,No
+OtherFrequency,10/5,710,1,0,712.0,Received,1,No
+OtherFrequency,10/6,810,1,0,812.0,Received,,No
+OtherFrequency,10/7,910,1,0,912.0,Received,,No
+OtherFrequency,10/8,1010,1,0,1012.0,Received,,No
+OtherFrequency,10/9,1110,1,0,1112.0,Received,,No
+Hidden,10/0,210,0,0,,Co-channel overlap,0,Yes
+Hidden,10/1,310,0,0,,Co-channel overlap,,Yes
+Hidden,10/2,410,0,0,,Co-channel overlap,,Yes
+Hidden,10/3,510,0,0,,Co-channel overlap,,Yes
+Hidden,10/4,610,0,0,,Co-channel overlap,,Yes
+Hidden,10/5,710,0,0,,Co-channel overlap,0,Yes
+Hidden,10/6,810,0,0,,Co-channel overlap,,Yes
+Hidden,10/7,910,0,0,,Co-channel overlap,,Yes
+Hidden,10/8,1010,0,0,,Co-channel overlap,,Yes
+Hidden,10/9,1110,0,0,,Co-channel overlap,,Yes
+HalfDuplex,10/0,210,0,1,,Receiver transmitting,0,No
+HalfDuplex,10/1,310,0,1,,Receiver transmitting,,No
+HalfDuplex,10/2,410,0,1,,Receiver transmitting,,No
+HalfDuplex,10/3,510,0,1,,Receiver transmitting,,No
+HalfDuplex,10/4,610,0,1,,Receiver transmitting,,No
+HalfDuplex,10/5,710,0,1,,Receiver transmitting,0,No
+HalfDuplex,10/6,810,0,1,,Receiver transmitting,,No
+HalfDuplex,10/7,910,0,1,,Receiver transmitting,,No
+HalfDuplex,10/8,1010,0,1,,Receiver transmitting,,No
+HalfDuplex,10/9,1110,0,1,,Receiver transmitting,,No
