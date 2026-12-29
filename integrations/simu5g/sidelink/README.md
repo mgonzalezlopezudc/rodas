@@ -1,5 +1,10 @@
 # NR-V2X PC5 feasibility
 
+The [experimental Mode 2 braking bearer](model.md) now implements a bounded
+slot-level profile in RODAS. The original source audit below explains how its
+resource allocation differs from Simu5G’s D2D path and gives a standalone
+candidate-filter example.
+
 Simu5G v1.9.0 provides a direct UE-to-UE data path whose resources are assigned
 by the serving gNB. In the proposed out-of-coverage NR-V2X experiment, each
 vehicle's radio, or user equipment (UE), must select resources autonomously
@@ -137,9 +142,9 @@ MAC chooses a resource. [Runnable reference](candidate_filter.py)
    message and deadline misses before comparing braking under identical
    initial conditions. Repeat across seeds and channel assumptions.
 
-The evidence in this study is a source audit and a deterministic candidate
-calculation. The radio tests and the application-to-radio experiment above
-are acceptance criteria for a subsequent implementation.
+The evidence in this feasibility study is a source audit and a deterministic
+candidate calculation. See the [executable profile and replay](model.md) for
+the integrated braking experiment and the scope of its radio evidence.
 
 [23.287]: https://www.etsi.org/deliver/etsi_ts/123200_123299/123287/16.05.00_60/ts_123287v160500p.pdf
 [38.101]: https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/16.17.00_60/ts_13810101v161700p.pdf#page=43

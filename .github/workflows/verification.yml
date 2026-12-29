@@ -58,7 +58,7 @@ jobs:
             fi
           fi
           echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
-          # Preserve the stock jobs. Add an extended release build for changes
+          # Preserve the stock jobs. Also check extended release for changes
           # that can alter the crossing or the command path.
           crossing=false
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]] &&
@@ -95,13 +95,21 @@ jobs:
     # documentation-only result may skip the simulation matrix.
     if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (matrix.prediction || github.event_name == 'schedule' || inputs.extended) && 240 || 120 }}
+    timeout-minutes: ${{ matrix.extended && 240 || 120 }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.changes.outputs.crossing == 'true' && '[{"mode":"release"},{"mode":"debug"},{"mode":"release","prediction":true}]' || '[{"mode":"release"},{"mode":"debug"}]') }}
+        mode: [release, debug]
+        extended: [false, true]
+        # Run cellular checks on both frameworks. The ordinary suites stay on
+        # the selected framework, with the crossing check on extended release.
+        include:
+          - extended: false
+            cellular_only: ${{ github.event_name == 'schedule' || inputs.extended == true }}
+          - extended: true
+            cellular_only: ${{ github.event_name != 'schedule' && inputs.extended != true }}
     env:
-      EXTENDED: ${{ matrix.prediction || github.event_name == 'schedule' || inputs.extended || false }}
+      EXTENDED: ${{ matrix.extended }}
       OMNET_REVISION: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
       MODE: ${{ matrix.mode }}
       CCACHE_DIR: /home/runner/work/rodas-ccache
@@ -329,8 +337,40 @@ jobs:
           ccache --zero-stats
           export CCACHE_STATSLOG="$RUNNER_TEMP/build-compiler.log"
           python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
+      - name: Prepare pinned Simu5G source
+        run: |
+          variant=stock
+          if [[ "$EXTENDED" == true ]]; then variant=extended; fi
+          rodas/_scripts/prepare-simu5g "$GITHUB_WORKSPACE/Simu5G" "$variant"
+      - name: Restore Simu5G library
+        uses: actions/cache/restore@v5
+        id: simu5g
+        with:
+          key: simu5g-v1-${{ steps.cache.outputs.inet }}-${{ hashFiles('rodas/_scripts/prepare-simu5g', 'rodas/integrations/simu5g/inet-4.8.patch') }}
+          path: &simu5g |
+            Simu5G/src/libsimu5g*.so
+            Simu5G/src/**/*_m.h
+            Simu5G/src/simu5g/common/features.h
+      - name: Build and verify cellular integration
+        working-directory: rodas
+        shell: bash
+        run: |
+          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
+          export SIMU5G_ROOT="$GITHUB_WORKSPACE/Simu5G"
+          source ./setenv
+          if [[ "${{ steps.simu5g.outputs.cache-hit }}" != true ]]; then
+            make -C "$SIMU5G_ROOT" -j"$(nproc)" MODE="$MODE"
+          fi
+          make simu5g -j"$(nproc)" MODE="$MODE"
+          python3 tests/misc/cellular/check.py --mode "$MODE"
+      - name: Save Simu5G library
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.simu5g.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.simu5g.outputs.cache-primary-key }}
+          path: *simu5g
       - name: Check feature migration, smoke scenarios and native fixtures
-        if: matrix.prediction != true
+        if: matrix.cellular_only != true
         working-directory: rodas
         shell: bash
         run: |
@@ -364,7 +404,7 @@ jobs:
           if [[ -n $smoke_pid ]]; then wait "$smoke_pid" || status=$?; fi
           exit "$status"
       - name: Compare automotive communications
-        if: matrix.mode == 'release' && matrix.prediction != true
+        if: matrix.mode == 'release' && matrix.cellular_only != true
         working-directory: rodas
         shell: bash
         run: |
@@ -379,7 +419,7 @@ jobs:
           done
           python3 -u examples/automotive/check_timing_transport.py 2>&1 | tee -a "$RUNNER_TEMP/communications.log"
       - name: Compare automotive extensions
-        if: matrix.mode == 'release' && matrix.prediction != true
+        if: matrix.mode == 'release' && matrix.cellular_only != true
         working-directory: rodas
         shell: bash
         run: |
@@ -419,7 +459,7 @@ jobs:
           cat "$summary" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
       - name: Compare predicted crossings and gateway failures
-        if: matrix.mode == 'release' && env.EXTENDED == 'true'
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && (matrix.cellular_only != true || needs.changes.outputs.crossing == 'true')
         working-directory: rodas
         shell: bash
         run: |
@@ -436,13 +476,13 @@ jobs:
           python3 examples/automotive/check_prediction.py "$root"
       - name: Identify the crossing workload
         id: crossing
-        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.prediction != true
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.cellular_only != true
         working-directory: rodas
         run: |
           inputs=$(git ls-files -s examples/automotive/{resilience,intersection,emergency,acf} | sha256sum | cut -d' ' -f1)
           echo "prefix=resilience-v1-${{ steps.sources.outputs.inet }}-$inputs" >> "$GITHUB_OUTPUT"
       - name: Restore crossing performance reference
-        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.prediction != true
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.cellular_only != true
         uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/resilience-time.json
@@ -450,7 +490,7 @@ jobs:
           restore-keys: |
             ${{ steps.crossing.outputs.prefix }}-
       - name: Measure the short resilience suite
-        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.prediction != true
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.cellular_only != true
         working-directory: rodas
         shell: bash
         run: |
@@ -473,7 +513,7 @@ jobs:
           current.replace(reference)
           PY
       - name: Run paired resilience trials
-        if: github.event_name == 'schedule' && matrix.mode == 'release'
+        if: github.event_name == 'schedule' && matrix.mode == 'release' && matrix.cellular_only != true
         working-directory: rodas
         shell: bash
         run: |
@@ -482,7 +522,7 @@ jobs:
           export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
           python3 examples/automotive/resilience/check.py --jobs 3 --seeds 12
       - name: Save crossing performance reference
-        if: matrix.mode == 'release' && env.EXTENDED == 'true' && github.ref == 'refs/heads/main'
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.cellular_only != true && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/resilience-time.json
@@ -542,7 +582,7 @@ jobs:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v7
-        if: always() && matrix.mode == 'release' && env.EXTENDED == 'true'
+        if: always() && matrix.mode == 'release' && env.EXTENDED == 'true' && (matrix.cellular_only != true || needs.changes.outputs.crossing == 'true')
         with:
           name: crossing-results
           path: |
@@ -556,7 +596,7 @@ jobs:
             ${{ runner.temp }}/resilience-time.json
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
-        if: always() && matrix.mode == 'release' && matrix.prediction != true
+        if: always() && matrix.mode == 'release' && matrix.cellular_only != true
         with:
           name: policing-results
           path: |
@@ -564,9 +604,9 @@ jobs:
             rodas/out/policing-*/*/drops.csv
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
-        if: failure() && matrix.mode == 'release'
+        if: failure() && matrix.mode == 'release' && (matrix.cellular_only != true || needs.changes.outputs.crossing == 'true')
         with:
-          name: ${{ matrix.prediction && 'prediction-run-logs' || 'communication-run-logs' }}
+          name: ${{ matrix.cellular_only && 'prediction-run-logs' || 'communication-run-logs' }}
           path: |
             rodas/out/**/run.log
             rodas/out/*-*/*/*.pcap
@@ -574,7 +614,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: verification-${{ matrix.prediction && 'prediction' || matrix.mode }}
+          name: verification-${{ matrix.cellular_only && format('cellular-{0}-{1}', matrix.extended && 'extended' || 'stock', matrix.mode) || matrix.mode }}
           path: |
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log

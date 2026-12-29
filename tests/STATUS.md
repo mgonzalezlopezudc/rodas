@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Hybrid, PC5 and MEC cooperation, 29 December 2026](reports/black-box/21/README.md) | 26 scenarios passed in both modes on both INET variants. | Handover reception gaps, one-way radio failure, sidelink collisions and retries, crossing and platoon requests. |
 | [Cellular warning delivery, 29 December 2026](reports/black-box/20/README.md) | 12 release runs passed on each INET build. | Four independently reviewed claims covering serving cells, packet reception, relay timing and brake actuation. |
 | [Crossing prediction, 29 December 2026](reports/black-box/19/README.md) | 62 extended release runs passed. All 35 core rows matched debug. | Five independently reviewed claims and five altered traces rejected. The study retains the adverse near-miss result. |
 | [Degraded perception, 29 December 2026](reports/black-box/18/README.md) | 148 extended release runs passed. All 16 core cases matched in debug. | Four independently reviewed claims, six altered traces rejected and a separate two-walker follow-up in both builds. |
@@ -64,11 +65,11 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 154 | 813 |
+| Regression | 154 | 819 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **275** | **1135** |
+| **Total** | **275** | **1141** |
 
 ## Open claims
 
@@ -395,7 +396,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
+| [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 10 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
 
 ### `tests/misc/featurestate`
 

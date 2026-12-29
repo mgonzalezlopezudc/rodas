@@ -11,6 +11,16 @@ simple HazardApp like IApp
         bool sender = default(false);
         bool subscribeSubmissions = default(false); // Enable when ITS-G5 also carries submissions.
         string denmModule;
+        string peerCamModule = default(""); // With a recent CAM from the recipient, suppress the extra NR copy.
+        int peerStationId = default(-1);
+        double maxPeerSilence @unit(s) = default(500ms);
+        bool tracePayload = default(false);
+        @signal[mirrorSelected](type=long);
+        @statistic[mirrorSelected](record=vector);
+        @signal[cellularAccepted](type=long);
+        @statistic[cellularAccepted](record=vector);
+        @signal[peerSilence](type=simtime_t);
+        @statistic[peerSilence](record=vector; unit=s);
         int localPort = default(5000);
         string destAddress = default("");
         int destPort = default(5000);
@@ -43,4 +53,15 @@ simple HazardRelay like IApp
     gates:
         input socketIn;
         output socketOut;
+}
+
+// Refresh the lead brake action during its one-second hold in the comparative study.
+simple WarningUpdates
+{
+    parameters:
+        @class(WarningUpdates);
+        @signal[offered](type=simtime_t);
+        @signal[accepted](type=simtime_t);
+        @statistic[offered](record=vector; unit=s);
+        @statistic[accepted](record=vector; unit=s);
 }

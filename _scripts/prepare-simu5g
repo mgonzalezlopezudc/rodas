@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Prepare a disposable Simu5G source tree for one selected INET variant.
+set -euo pipefail
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+revision=524f22705028bb638ad1d5ccb3069b735354a4a8 # v1.9.0
+if [[ $# != 2 || ( $2 != stock && $2 != extended ) ]]; then
+    echo "Usage: $0 DESTINATION stock|extended" >&2
+    exit 2
+fi
+destination=$1
+variant=$2
+[[ ! -e $destination && ! -L $destination ]] || { echo "$destination already exists" >&2; exit 1; }
+# Keep a failed checkout or patch from looking like a prepared source tree.
+work=$(mktemp -d -- "${destination}.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+"$root/_scripts/ci-fetch" "$work/source" https://github.com/Unipisa/Simu5G.git "$revision"
+git -C "$work/source" checkout -q --detach "$revision"
+if [[ $variant == stock ]]; then
+    git -C "$work/source" apply --check "$root/integrations/simu5g/inet-4.8.patch"
+    git -C "$work/source" apply "$root/integrations/simu5g/inet-4.8.patch"
+fi
+mv -T -- "$work/source" "$destination"

@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package rodas.cellular;
+
+import inet.common.SimpleModule;
+
+// Slot-level experimental NR PC5 Mode 2 bearer for three DENM stations.
+simple Mode2Pool extends SimpleModule
+{
+    parameters:
+        @class(Mode2Pool);
+        string source = default("^.front.denm");
+        string competitor = default("^.middle.denm");
+        string destination = default("^.rear.denm");
+        string sourceMobility = default("^.front.mobility");
+        string competitorMobility = default("^.middle.mobility");
+        string destinationMobility = default("^.rear.mobility");
+
+        string poolBitmap = default("11101");
+        string unavailableSlots = default(""); // S-SSB and non-SL slot indices in a 10,240-slot cycle.
+        int subchannels = default(2);
+        int selectionStartSlots = default(2);
+        int selectionEndSlots = default(12);
+        double sensingWindow @unit(s) = default(100ms);
+        int sensingProcessingSlots = default(1);
+        double reservationPeriod @unit(s) = default(100ms);
+        double packetDelayBudget @unit(s) = default(50ms);
+        int retainedPercent = default(20);
+        int sourcePriority = default(3);
+        int competitorPriority = default(3);
+        int destinationPriority = default(3);
+        string rsrpThresholds = default(""); // 64 dBm values in receive-priority-first order, or the default table.
+        double rsrpThresholdDbm = default(-90);
+        int sourcePreference = default(-1); // -1 draws uniformly from the reported candidates.
+        int competitorPreference = default(-1);
+        int destinationPreference = default(-1);
+        int reselectionCounter = default(0); // 0 draws from the profile's MAC counter interval.
+        double keepProbability = default(0);
+
+        double frequency @unit(Hz) = default(5.9GHz);
+        double transmitPowerDbm = default(20);
+        double noisePowerDbm = default(-105);
+        double controlSinrDb = default(-4);
+        double secondStageSinrDb = default(-4);
+        double dataSinrDb = default(2);
+        bool hiddenCompetitor = default(false);
+        double hiddenAttenuationDb = default(80); // Additional loss in both directions between source and competitor.
+        int transportBlockBytes = default(96);
+        int bearerOverheadBytes = default(8);
+
+        bool feedbackEnabled = default(false); // Source and competitor unicast to destination, destination to source.
+        int feedbackPeriodSlots = default(2); // Logical pool slots, 1, 2 or 4.
+        int feedbackMinGapSlots = default(2); // Logical pool slots.
+        double feedbackSinrDb = default(-4);
+        int maxRetransmissions = default(1);
+
+        @signal[attempts](type=long);
+        @signal[transmissionSlot](type=long);
+        @signal[controlDecoded](type=long);
+        @signal[secondStageDecoded](type=long);
+        @signal[dataDecoded](type=long);
+        @signal[delivered](type=long);
+        @signal[retransmissions](type=long);
+        @signal[dropped](type=long);
+        @signal[feedback](type=long);
+        @signal[overlap](type=long);
+        @signal[sinr](type=double);
+        @statistic[attempts](record=count,vector);
+        @statistic[transmissionSlot](record=count,vector);
+        @statistic[controlDecoded](record=count,sum,vector);
+        @statistic[secondStageDecoded](record=count,sum,vector);
+        @statistic[dataDecoded](record=count,sum,vector);
+        @statistic[delivered](record=count,vector);
+        @statistic[retransmissions](record=count,vector);
+        @statistic[dropped](record=count,vector);
+        @statistic[feedback](record=count,vector);
+        @statistic[overlap](record=count,sum,vector);
+        @statistic[sinr](record=vector);
+
+    gates:
+        input in @directIn;
+}

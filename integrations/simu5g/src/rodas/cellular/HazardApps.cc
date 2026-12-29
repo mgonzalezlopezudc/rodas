@@ -44,12 +44,37 @@ class HazardApp : public HazardUdpBase, public cListener
 {
     opp_component_ptr<DenmService> source;
     opp_component_ptr<DenmService> receiver;
+    opp_component_ptr<cModule> cam;
+    simtime_t lastPeer = -1;
+
+    void trace(const Packet *packet) const
+    {
+        if (!par("tracePayload").boolValue())
+            return;
+        static const char digits[] = "0123456789abcdef";
+        std::string hex;
+        const auto data = packet->peekDataAsBytes();
+        for (auto byte : data->getBytes()) {
+            hex += digits[byte >> 4];
+            hex += digits[byte & 15];
+        }
+        EV_INFO << "cellularDENM payload=" << hex << endl;
+    }
+
   protected:
     void initialize(int stage) override
     {
         HazardUdpBase::initialize(stage);
         if (stage == INITSTAGE_APPLICATION_LAYER) {
             auto service = getModuleFromPar<DenmService>(par("denmModule"), this);
+            if (!par("peerCamModule").stdstringValue().empty()) {
+                auto peer = par("peerStationId").intValue();
+                if (!par("sender").boolValue() || !par("subscribeSubmissions").boolValue() ||
+                    peer < 0 || peer > UINT32_MAX || par("maxPeerSilence").doubleValue() <= 0)
+                    throw cRuntimeError("Adaptive mirroring requires a subscribed sender, peer ID and positive silence bound");
+                cam = getModuleFromPar<cModule>(par("peerCamModule"), this);
+                cam->subscribe("camReceived", this);
+            }
             if (par("sender").boolValue()) {
                 source = service;
                 if (par("subscribeSubmissions").boolValue())
@@ -57,6 +82,7 @@ class HazardApp : public HazardUdpBase, public cListener
             }
             else {
                 receiver = service;
+                receiver->subscribe("denmReceived", this);
             }
         }
     }
@@ -65,16 +91,38 @@ class HazardApp : public HazardUdpBase, public cListener
         if (message->arrivedOn("in")) {
             if (!source || par("subscribeSubmissions").boolValue() || message->getSenderModule() != source)
                 throw cRuntimeError("Unexpected direct DENM source");
-            sendPayload(check_and_cast<Packet *>(message));
+            auto packet = check_and_cast<Packet *>(message);
+            trace(packet);
+            sendPayload(packet);
             emit(registerSignal("hazardSent"), 1L);
         }
         else
             HazardUdpBase::handleMessage(message);
     }
-    void receiveSignal(cComponent *, simsignal_t, cObject *value, cObject *) override
+    void receiveSignal(cComponent *origin, simsignal_t, cObject *value, cObject *) override
     {
         Enter_Method_Silent();
         auto packet = check_and_cast<Packet *>(value);
+        if (origin == receiver) {
+            // The local injection is a direct message. A BTP delivery has a different sender.
+            emit(registerSignal("cellularAccepted"), long(packet->getSenderModule() == this));
+            return;
+        }
+        if (origin == cam) {
+            const auto report = its::Cam::decode(packet->peekDataAsBytes()->getBytes());
+            if (report.stationId == par("peerStationId").intValue())
+                lastPeer = simTime();
+            return;
+        }
+        // A recently heard peer is evidence of a reverse link only. The one-way
+        // outage scenario exposes the consequence of assuming reciprocity.
+        bool mirror = !cam || lastPeer < SIMTIME_ZERO || simTime() - lastPeer > SimTime(par("maxPeerSilence"));
+        if (lastPeer >= SIMTIME_ZERO)
+            emit(registerSignal("peerSilence"), simTime() - lastPeer);
+        emit(registerSignal("mirrorSelected"), long(mirror));
+        if (!mirror)
+            return;
+        trace(packet);
         // Forward only the facilities payload, not the GeoNetworking tags.
         sendPayload(new Packet("cellularDENM", packet->peekData()));
         emit(registerSignal("hazardSent"), 1L);
@@ -83,6 +131,7 @@ class HazardApp : public HazardUdpBase, public cListener
     {
         std::unique_ptr<Packet> owned(packet);
         if (receiver) {
+            trace(packet);
             auto payload = new Packet("cellularDENM", packet->peekData());
             sendDirect(payload, receiver, "sidelinkIn");
             emit(registerSignal("hazardReceived"), 1L);
@@ -91,6 +140,10 @@ class HazardApp : public HazardUdpBase, public cListener
   public:
     ~HazardApp() override
     {
+        if (cam)
+            cam->unsubscribe("camReceived", this);
+        if (receiver)
+            receiver->unsubscribe("denmReceived", this);
         if (source && source->isSubscribed("denmSubmitted", this))
             source->unsubscribe("denmSubmitted", this);
     }

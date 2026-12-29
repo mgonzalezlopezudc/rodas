@@ -5,6 +5,8 @@ import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 import rodas.examples.automotive.connected.BrakeVehicle;
 import rodas.examples.automotive.gateway.GatewayScenario;
+import rodas.cellular.Mode2Pool;
+import rodas.cellular.WarningUpdates;
 import rodas.mobility.sumo.SumoScenarioManager;
 import inet.node.ethernet.Eth10G;
 import simu5g.nodes.MecHost;
@@ -15,8 +17,16 @@ import simu5g.simulations.nr.networks.MultiCell_Standalone;
 network CellularBraking extends MultiCell_Standalone
 {
     parameters:
+        bool usePc5 = default(false);
+        bool updateStream = default(false);
         bool useMec = default(false);
     submodules:
+        stream: WarningUpdates if updateStream {
+            @display("p=950,360");
+        }
+        pool: Mode2Pool if usePc5 {
+            @display("p=950,300");
+        }
         mecHost: MecHost if useMec {
             @display("p=850,210");
         }

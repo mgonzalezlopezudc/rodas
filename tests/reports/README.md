@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [hybrid and direct radio review](black-box/21/README.md) examines a one-way failure, PC5 overlap and feedback, and cooperative speed requests.
+
 The [cellular warning review](black-box/20/README.md) follows the same DENM through a nearby server, a MEC host and a hybrid receiver.
 
 The [crossing prediction review](black-box/19/README.md) follows the second pedestrian, late interventions, radio scheduling and gateway failures.
@@ -43,6 +45,7 @@ Reviewers first read each test, its inputs and its helpers to determine what wou
 | [17](black-box/17/README.md) | 1 | 4 | Repeated braking and verification overload. The [comparison](black-box/17/comparison.csv) includes six paired seeds on each of two routes. |
 | [18](black-box/18/README.md) | 1 | 4 | Retention and filtered clearance over [148 recorded runs](black-box/18/comparison.csv). |
 | [19](black-box/19/README.md) | 1 | 5 | Footprint prediction, report scheduling, urban observers and protected brake commands in [62 release runs](black-box/19/comparison.csv). |
+| [21](black-box/21/README.md) | 1 | 10 | Handover gaps, adaptive and redundant paths, PC5 feedback and MEC cooperation. |
 | [20](black-box/20/README.md) | 1 | 4 | Bidirectional 5G traffic, serving-cell changes and [braking times](black-box/20/comparison.csv) over ITS-G5, NR and hybrid delivery. |
 
 The [corrections plan](../../plan/pending/automotive-test-corrections.md#first-review-decisions-and-evidence-limits) preserves the first four reviews. The [open questions](../STATUS.md#open-claims) track the current status of disputed or unavailable requirements.

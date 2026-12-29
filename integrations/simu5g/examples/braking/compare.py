@@ -11,14 +11,15 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-CASES = ("Control", "ItsG5Only", "NrEdge", "NrMec", "NrCloud", "NrCongested", "NrHandover", "Hybrid")
+CASES = ("Control", "ItsG5Only", "NrEdge", "NrMec", "NrCloud", "NrCongested", "NrHandover", "Hybrid",
+         "HybridOneWay", "HybridNrOutage", "Adaptive", "AdaptiveBlocked", "AdaptiveOneWay", "Pc5")
 METRICS = ("brakeEngaged", "hazardSent", "hazardAtRelay", "hazardRelayed", "hazardReceived",
-           "denmReceived", "brakeCommand", "brakeApplied", "servingCell")
+           "denmReceived", "brakeCommand", "brakeApplied", "servingCell", "mirrorSelected",
+           "peerSilence", "cellularAccepted", "transmissionSlot")
 
 
-def configure_sumo(folder):
+def configure_sumo(folder, original):
     # Keep one set of SUMO outputs per replication, even for simultaneous runs.
-    original = ROOT / "examples/automotive/connected/cars.sumocfg"
     tree = ET.parse(original)
     for entry in tree.findall("input/*"):
         entry.set("value", str((original.parent / entry.attrib["value"]).resolve()))
@@ -43,18 +44,19 @@ def road_metrics(folder):
                 first_collider_speed_mps=collisions[0].attrib["colliderSpeed"] if collisions else None)
 
 
-def measure(case, seed, folder, deadline):
+def simulate(case, seed, folder, options=(), metrics=METRICS,
+             sumo=ROOT / "examples/automotive/connected/cars.sumocfg"):
     folder.mkdir()
-    config = configure_sumo(folder)
+    config = configure_sumo(folder, sumo)
     log = folder / "run.log"
     command = [ROOT / "bin/rodas", "--release", "--simu5g", "-u", "Cmdenv", "-c", case, "-r", "0",
-               f"--seed-set={seed}", f"--result-dir={folder}", f'--*.sumoManager.sumoConfiguration="{config}"']
+               f"--seed-set={seed}", f"--result-dir={folder}", f'--*.sumoManager.sumoConfiguration="{config}"', *options]
     with log.open("w") as stream:
         result = subprocess.run(command, cwd=HERE, stdout=stream, stderr=subprocess.STDOUT)
     trace = log.read_text()
     if result.returncode or "Simulation time limit reached" not in trace:
         raise RuntimeError(f"Run failed, see {log}")
-    query = "type =~ vector AND (" + " OR ".join(f'name =~ "{name}:vector*"' for name in METRICS) + ")"
+    query = "type =~ vector AND (" + " OR ".join(f'name =~ "{name}:vector*"' for name in metrics) + ")"
     output = folder / "events.csv"
     subprocess.run(["opp_scavetool", "export", "-F", "CSV-R", "-f", query,
                     "-o", output, folder / f"{case}-#0.vec"], check=True)
@@ -71,6 +73,12 @@ def measure(case, seed, folder, deadline):
             records[key] = list(zip(map(float, row["vectime"].split()),
                                     map(float, row["vecvalue"].split()), strict=True))
 
+    return records
+
+
+def measure(case, seed, folder, deadline):
+    records = simulate(case, seed, folder)
+
     def first(module, metric):
         samples = records[module, metric]
         return samples[0][0] if samples else None
@@ -84,7 +92,7 @@ def measure(case, seed, folder, deadline):
     command_time = first("onboard.source.app[0]", "brakeCommand")
     applied = first("onboard.peer[1].host", "brakeApplied")
     uplink = downlink = processing = None
-    if case not in ("Control", "ItsG5Only"):
+    if case not in ("Control", "ItsG5Only", "Pc5"):
         relay = "mecHost.independentMecApp[0]" if case == "NrMec" else "server.app[0]"
         ingress = first(relay, "hazardAtRelay")
         egress = first(relay, "hazardRelayed")
@@ -109,8 +117,10 @@ def main():
     args = parser.parse_args()
     if args.jobs < 1 or len(set(args.seeds)) != len(args.seeds) or len(set(args.cases)) != len(args.cases):
         parser.error("Choose a positive job count and unique seeds and cases")
-    if not 0 < args.deadline_ms <= 2190:
-        parser.error("Choose a positive deadline within the 2190 ms observation window")
+    late_brake = any(case.startswith("Adaptive") or case == "HybridOneWay" for case in args.cases)
+    window = 1790 if late_brake else 2190
+    if not 0 < args.deadline_ms <= window:
+        parser.error(f"Choose a positive deadline within the shortest {window} ms observation window")
     parent = ROOT / "out"
     parent.mkdir(exist_ok=True)
     directory = Path(tempfile.mkdtemp(prefix="cellular-", dir=parent))

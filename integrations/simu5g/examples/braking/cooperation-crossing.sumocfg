@@ -1,0 +1,7 @@
+<configuration>
+    <input>
+        <net-file value="../../../../examples/automotive/intersection/junction.net.xml"/>
+        <route-files value="cooperation-crossing.rou.xml"/>
+    </input>
+    <time><step-length value="0.1"/></time>
+</configuration>
