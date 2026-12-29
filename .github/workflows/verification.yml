@@ -20,6 +20,44 @@ env:
   EXTENDED: ${{ github.event_name == 'schedule' || inputs.extended || false }}
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # A PR merge normally includes its base at depth two. Longer push
+          # ranges fall back to the full suite if the old tip is unavailable.
+          fetch-depth: 2
+      - name: Identify documentation-only changes
+        id: diff
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.sha }}
+        shell: bash
+        run: |
+          # A new branch, inaccessible old push tip, or failed diff must run
+          # the full suite. Renames are compared as a deletion and an addition.
+          docs_only=false
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && "$AFTER" =~ ^[0-9a-f]{40}$ ]] &&
+             git cat-file -e "$BEFORE^{commit}" 2>/dev/null &&
+             git cat-file -e "$AFTER^{commit}" 2>/dev/null; then
+            # Exit 1 means there is a change; errors must not skip the suite.
+            if git diff --no-ext-diff --no-renames --quiet "$BEFORE" "$AFTER" --; then
+              :
+            else
+              status=$?
+              if [[ $status == 1 ]] &&
+                 git diff --no-ext-diff --no-renames --quiet "$BEFORE" "$AFTER" -- . ':(exclude)doc/**'; then
+                docs_only=true
+              fi
+            fi
+          fi
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+
   python:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -41,6 +79,10 @@ jobs:
           if-no-files-found: error
 
   simulation:
+    needs: changes
+    # Run even if classification was skipped or failed; only an explicit
+    # documentation-only result may skip the simulation matrix.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.extended) && 240 || 120 }}
     strategy:
