@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [multi-object perception review](black-box/15/README.md) covers track selection, measurement age, segmentation, sensor controls and the observed speed response.
+
 The [clock recovery and transport review](black-box/14/README.md) compares three synchronized Ethernet runs and eight J1939 and brake traffic runs on both INET builds.
 
 The [automotive communications review](black-box/13/README.md) covers six files. It traces five protocol changes to their source material and separates the black-box verdicts from the execution and packet evidence.
@@ -26,6 +28,7 @@ Reviewers first read each test, its inputs and its helpers to determine what wou
 | [12](black-box/12/README.md) | 237 | 976 | [Controlled changes](black-box/12/controls.md) exposed missing run and sample checks. The [follow-up](black-box/12/followup/README.md) records 389 individually verified runs per build and a new runner claim. |
 | [13](black-box/13/README.md) | 6 | 37 | Five targeted native fixtures and the release comparison script. The [input hashes](black-box/13/inputs.sha256) identify the reviewed snapshot. |
 | [14](black-box/14/README.md) | 1 | 7 | Clock loss and recovery, J1939 frame comparisons and brake delays. The [input hashes](black-box/14/inputs.sha256) cover the checker and experiment inputs. |
+| [15](black-box/15/README.md) | 2 | 7 | Multi-object crossing and track lifetime. The [paired summaries](black-box/15/comparison.csv) cover 46 configurations and repetitions per mode. |
 
 The [corrections plan](../../plan/pending/automotive-test-corrections.md#first-review-decisions-and-evidence-limits) preserves the first four reviews. The [open questions](../STATUS.md#open-claims) track the current status of disputed or unavailable requirements.
 

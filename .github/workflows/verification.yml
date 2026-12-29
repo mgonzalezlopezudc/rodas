@@ -376,7 +376,7 @@ jobs:
           unset OMNETPP_NED_PACKAGE_EXCLUSIONS
           experiments=(acf policing management wakeup recovery readiness unlock reconnect import edge backbone)
           if [[ "$EXTENDED" == true ]]; then
-            experiments+=(perception authentication freshness vehicle sign sidelink cpm)
+            experiments+=(perception authentication freshness vehicle sign sidelink cpm multi)
             /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/reference" pycryptodomex==3.24.2 pycrate==0.8.1
             export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
             mkdir "$RUNNER_TEMP/asn"
@@ -392,7 +392,9 @@ jobs:
           status=0
           for experiment in "${experiments[@]}"; do
             args=("examples/automotive/$experiment/check.py")
-            if [[ "$experiment" == cpm ]]; then args=(examples/automotive/perception/check_cpm.py "$RUNNER_TEMP/asn"); fi
+            if [[ "$experiment" == cpm || "$experiment" == multi ]]; then
+              args=("examples/automotive/perception/check_$experiment.py" "$RUNNER_TEMP/asn")
+            fi
             echo "Running $experiment" | tee -a "$RUNNER_TEMP/extensions.log"
             if python3 -u "${args[@]}" 2>&1 | tee -a "$RUNNER_TEMP/extensions.log"; then
               echo "- $experiment passed" >> "$summary"
@@ -457,6 +459,12 @@ jobs:
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.mode == 'release' && env.EXTENDED == 'true'
+        with:
+          name: crossing-results
+          path: rodas/out/crossing-*/comparison.csv
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         if: always() && matrix.mode == 'release'
         with:

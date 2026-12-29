@@ -35,7 +35,9 @@ Release CI also runs the [automotive extension comparisons](../plan/pending/auto
 Stock and extended INET cover the wired gateways, policing, network management,
 wake and recovery, trailer reconnection, import, Ethernet edge and backbone.
 The extended job adds perception, authentication, freshness, the integrated
-vehicle, dynamic signs, sidelink and independent CPM decoding. The decoder
+vehicle, dynamic signs, sidelink, independent CPM decoding and the
+[46-run crossing comparison](../examples/automotive/perception/multi.md).
+Download its `comparison.csv` from the `crossing-results` artifact. The decoder
 uses six [pinned ETSI inputs](../_scripts/extension-asn.sha256). Keep the
 full NED path for the edge and backbone examples, which use networks from
 INET's examples and showcases.

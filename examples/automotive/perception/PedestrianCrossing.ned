@@ -2,7 +2,7 @@
 package rodas.examples.automotive.perception;
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
-import rodas.applications.its.PedestrianExperiment;
+import rodas.applications.its.ICrossingPerception;
 import rodas.mobility.sumo.SumoScenarioManager;
 import rodas.node.its.ItsStation;
 
@@ -15,7 +15,7 @@ module PedestrianStation extends ItsStation
         btp.localPorts = [2001, 2002, useCpm ? 2009 : 60004];
         mobility.typename = vehicle ? "SumoMobility" : "StationaryMobility";
     submodules:
-        perception: PedestrianExperiment { stationId = parent.stationId; useCpm = parent.useCpm; }
+        perception: <default("PedestrianExperiment")> like ICrossingPerception { stationId = parent.stationId; useCpm = parent.useCpm; }
     connections:
         perception.lowerLayerOut --> btp.upperLayerIn++;
         perception.lowerLayerIn <-- btp.upperLayerOut++;

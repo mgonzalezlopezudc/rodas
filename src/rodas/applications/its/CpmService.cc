@@ -143,22 +143,9 @@ class CpmService : public SimpleModule, public BtpSocket::ICallback, public cLis
         m.totalObjects = tracks.size();
         if (now >= refresh)
             m.sensorRadiusDm = radiusDm;
-        bool group = std::any_of(tracks.begin(), tracks.end(), [now](const auto& entry) {
-            const auto& t = entry.second;
-            return isTypeA(t.current.kind) && now - (t.last ? t.sentMs : t.firstMs) >= 500;
-        });
-        std::vector<Track *> selected;
-        for (auto& [name, t] : tracks) {
-            if (t.due(now, group))
-                selected.push_back(&t);
-            t.firstEvaluation = false;
-        }
+        auto selected = selectTracks(tracks, now);
         if (selected.empty() && m.sensorRadiusDm < 0)
             return;
-        std::sort(selected.begin(), selected.end(), [now](auto a, auto b) {
-            auto x = a->utility(now), y = b->utility(now);
-            return x == y ? a->current.id < b->current.id : x > y;
-        });
         for (auto t : selected) {
             auto object = t->current;
             object.deltaMs = std::max<int64_t>(-2048, t->sampleMs - now);

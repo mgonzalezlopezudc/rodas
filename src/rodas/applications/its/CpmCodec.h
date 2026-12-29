@@ -71,4 +71,7 @@ struct Track {
     bool due(int64_t now, bool refreshGroup) const;
 };
 
+// Evaluate inclusion and utility in a fixed frame before changing the wire origin.
+std::vector<Track *> selectTracks(std::map<std::string, Track>& tracks, int64_t now);
+
 } // namespace inet::its::cpm

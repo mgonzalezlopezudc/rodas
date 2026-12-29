@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Multi-object perception, 29 December 2026](reports/black-box/15/README.md) | 46 crossing runs and two native fixtures passed in each extended mode. | Debug and release summaries matched. Three altered release observations failed on replay. The full native suite was outside this review. |
 | [Clock recovery and J1939 transport, 26 December 2026](reports/black-box/14/README.md) | 11 cases passed on stock and extended release builds. Extended debug results matched on replay. | Three timing and eight CAN scenarios. Seven altered observations failed as expected per build. Linux supplied two independent 20-byte exchanges. |
 | [Automotive communications, 26 December 2026](reports/black-box/13/README.md) | 24 selected fixtures passed per build. Release comparisons passed in 76 extended and 49 stock runs. | The 49 wired runs are a subset repeated on stock INET. Five native negative controls failed as expected per build and five altered scenario observations failed on replay. |
 | [Targeted coverage checks, 26 December 2026](reports/black-box/12/coverage-followup/README.md) | Six changed fixtures and the existing SOME/IP discovery fixture passed in each build. Seven negative controls failed as expected per build. | The runner verified 19 protocol verdicts per build. The VAM unit test separately checked four reference vectors. The last full run predates these changes. |
@@ -53,16 +54,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**61 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**63 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 147 | 786 |
+| Regression | 149 | 793 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **268** | **1108** |
+| **Total** | **270** | **1115** |
 
 ## Open claims
 
@@ -128,7 +129,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/lin`](#examplesautomotivelin) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/management`](#examplesautomotivemanagement) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
-| [`examples/automotive/perception`](#examplesautomotiveperception) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`examples/automotive/perception`](#examplesautomotiveperception) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`examples/automotive/platform`](#examplesautomotiveplatform) | 5 | 0 | 4 | 1 | 0 | 0 |
 | [`examples/automotive/policing`](#examplesautomotivepolicing) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/readiness`](#examplesautomotivereadiness) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -157,7 +158,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 18 | 0 | 8 | 10 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 19 | 0 | 9 | 10 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -252,6 +253,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/perception/check.py) | gpt-6.2-sol | Regression | 0 | 9 | 0 | Private roadwork update cancellation replay and expiry |
 | [check_cpm.py](../examples/automotive/perception/check_cpm.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Logged pedestrian CPMs decode and re-encode with the adapted Pycrate schemas and follow the selected 500 ms refresh |
+| [check_multi.py](../examples/automotive/perception/check_multi.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Compare two walker list orders and reports from a moving observer |
 
 ### `examples/automotive/platform`
 
@@ -634,6 +636,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [CanFrameVectors_1.test](unit/CanFrameVectors_1.test) | Baseline | Mixed | 7 | 1 | 0 | Classical data and extended remote encoding and acceptance |
 | [CanProtocolPrinter_1.test](unit/CanProtocolPrinter_1.test) | Baseline | Regression | 0 | 2 | 0 | CAN and ISO-TP packet summaries |
 | [CpmCodec_1.test](unit/CpmCodec_1.test) | gpt-6.2-sol | Mixed | 2 | 2 | 0 | Encode a cyclist and a car and decode selected fields of the cyclist |
+| [CrossingTracks_1.test](unit/CrossingTracks_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Select a staggered pair of Type-A tracks together |
 | [DiagnosticWire_1.test](unit/DiagnosticWire_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Read, extended session refresh and expiry |
 | [E2eProtection_1.test](unit/E2eProtection_1.test) | gpt-6.2-sol | Mixed | 1 | 4 | 0 | Three first-counter CRC vectors |
 | [FlexRayApplicationMessageCodec_1.test](unit/FlexRayApplicationMessageCodec_1.test) | Baseline | Regression | 0 | 2 | 0 | Big-endian minimum and invalid lengths |

@@ -2,8 +2,18 @@
 package rodas.applications.its;
 import inet.common.SimpleModule;
 
+moduleinterface ICrossingPerception
+{
+    parameters:
+        int stationId;
+        bool useCpm;
+    gates:
+        input lowerLayerIn;
+        output lowerLayerOut;
+}
+
 // Unsigned sensor experiment with a private control and a one-pedestrian CPM option.
-simple PedestrianExperiment extends SimpleModule
+simple PedestrianExperiment extends SimpleModule like ICrossingPerception
 {
     parameters:
         int stationId;

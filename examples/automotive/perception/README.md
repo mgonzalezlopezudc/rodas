@@ -17,6 +17,10 @@ pedestrian comes from the live SUMO person snapshot. Only the sensor code
 reads the named pedestrian and van states. The predictor uses the car's own
 mobility and the sensor observations, not the pedestrian's SUMO state.
 
+To compare two walkers, delayed segments and noisy observations, use
+the [multi-object experiment](multi.md). It keeps the original cases
+below as controls and adds a separate receiver that follows each track.
+
 ## Private control
 
 The sensor samples every 100 ms. The roadside and moving source send after

@@ -32,7 +32,7 @@ covers the starting models.
 | --- | --- | --- |
 | [1. CAN over Ethernet](../../examples/automotive/acf/) | A 1 ms wait packed ten records into four frames within the 2 ms budget. | The [mixed traffic comparison](../../examples/automotive/policing/#how-much-time-should-the-gateway-reserve) now exercises per-ID ingress budgets. Validate further profiles and peers beyond the selected ACF subset. |
 | [2. Stream policing](../../examples/automotive/policing/) | The unpoliced burst delayed all ten tunnel records past 2 ms. With policing, waits of 0, 250, 500 and 1,000 µs all passed. | The checker now compares recorded rejection reasons with calculated decisions. Full 802.1DG station checks and three-colour metering remain open. |
-| [3. Pedestrian CPM](../../examples/automotive/perception/) | Pycrate reproduced 120 logged CPMs, including vehicle reports generated 103 ms after measurement. The blocked control gave no warning. | Multiple objects, ambiguous associations, ID reuse, noisy sensors, segmented delivery under load, clearance and signed reports. |
+| [3. Pedestrian CPM](../../examples/automotive/perception/) | Pycrate reproduced 120 logged CPMs, including vehicle reports generated 103 ms after measurement. The blocked control gave no warning. | The [multi-object comparison](../../examples/automotive/perception/multi.md) adds association, noisy detections, segmentation and sampled clearance. Sensor calibration, dense radio traffic and signed reports remain open. |
 | [4. Network management](../../examples/automotive/management/) | [LIN request 42](../../examples/automotive/wakeup/) led to confirmation after 3.492 ms. A [parallel UDP exchange](../../examples/automotive/recovery/) took 18.34 µs. | The [controller](../../examples/automotive/readiness/) and [queued unlock](../../examples/automotive/unlock/) comparisons use ideal wake filtering. Hardware decoding, full CanNm and UdpNm procedures and measured power remain open. |
 | [5. Onboard authentication](../../examples/automotive/authentication/) | Three paths carried all four protection choices. A valid command verified at expiry never applied. | The [freshness comparison](../../examples/automotive/freshness/) tests low-byte wrap, cold initial conditions and full-counter exhaustion. Exchanging synchronization messages, changing keys and measuring hardware costs remain open. |
 | [6. Dynamic signs](../../examples/automotive/ivim/) | With [fixed recognition](../../examples/automotive/sign/), early radio advice gave 4 m/s at entry, late advice and the sign alone 7.75 m/s. | Replace the private unsigned message with the matching CEN ISO/TS 19321 definitions and verified IVIM encoding. Add authorization and the intersection scenario. |
@@ -337,6 +337,10 @@ largest passing wait does not establish a bound. Report this comparison
 separately from wheel actuation.
 
 ## 3. Cooperative perception
+
+The [multi-object implementation plan](multi-object-perception.md) expands
+this experiment into six stages, from two pedestrians in one message to
+measuring warning quality and vehicle response under radio load.
 
 **Deliverable — Behind the delivery van.** A moving vehicle and a roadside
 sensor observe a pedestrian intermittently. Can the approaching car use

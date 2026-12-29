@@ -1,0 +1,91 @@
+%description:
+Mixed CPM selection, ID retention, receiver freshness and association
+
+%includes:
+#include "rodas/applications/its/CrossingTracks.h"
+
+%activity:
+using namespace inet::its::cpm;
+using inet::Coord;
+auto require = [](bool ok, const char *why) {
+    ASSERT(ok);
+    if (!ok)
+        throw cRuntimeError("Failed %s", why);
+};
+std::map<std::string, Track> senders;
+auto& walker = senders["walker"];
+auto& bike = senders["bike"];
+auto& parked = senders["parked"];
+auto previous = [](Track& track, Kind kind, int id, int sent) {
+    track.current.kind = kind;
+    track.current.id = id;
+    track.current.quality = 4;
+    track.last = track.current;
+    track.sentMs = sent;
+    track.firstEvaluation = false;
+};
+previous(walker, Kind::PEDESTRIAN, 7, 0);
+previous(bike, Kind::CYCLIST, 8, 200);
+previous(parked, Kind::CAR, 9, 0);
+auto early = selectTracks(senders, 499);
+auto due = selectTracks(senders, 500);
+require(early.empty() && due.size() == 2 &&
+        std::set<Track *>(due.begin(), due.end()) == std::set<Track *>{&walker, &bike}, "staggered group");
+bike.current.quality = 3;
+auto limited = selectTracks(senders, 500);
+require(limited == std::vector<Track *>{&walker}, "quality equality");
+
+ObjectIds ids;
+ids.retain(65535, 100);
+ids.retain(0, 200);
+ids.expire(60099);
+require(!ids.available(65535), "retained");
+ids.expire(60100);
+require(ids.available(65535) && !ids.available(0), "independent reuse");
+
+auto ms = [](int v) { return SimTime(v, SIMTIME_MS); };
+auto point = [&](int t, double x, double speed = 0.) {
+    return Detection{Kind::PEDESTRIAN, ms(t), Coord(x, 0, 0), Coord(speed, 0, 0)};
+};
+CrossingTracks tracks;
+auto add = [&](TrackKey key, Detection detection, bool expected) {
+    bool accepted = tracks.update(key, detection, ms(1000), ms(500));
+    require(accepted == expected, "observation acceptance");
+};
+add({10, 4}, point(1001, 1), false);
+add({10, 4}, point(499, 1), false);
+add({10, 4}, point(500, 1, 2), true);
+add({10, 4}, point(500, 6), false);
+add({11, 5}, point(900, 5), true);
+add({11, 5}, point(800, 9), false);
+auto predict = [&](Association policy) { return tracks.predict(ms(1000), policy, 3, 2); };
+auto separate = predict(Association::SEPARATE);
+auto merged = predict(Association::AVERAGE);
+auto newest = predict(Association::FRESHEST);
+bool projected = false;
+for (const auto& estimate : separate)
+    if (estimate.members == std::vector<TrackKey>{{10, 4}})
+        projected = estimate.state.centre.x == 2;
+require(separate.size() == 2 && projected, "projection");
+require(merged.size() == 1 && merged[0].members.size() == 2 && merged[0].state.centre.x == 3.5 &&
+        merged[0].state.velocity.x == 1 && newest.size() == 1 && newest[0].state.centre.x == 5, "association");
+add({10, 6}, point(900, 4), true);
+auto ambiguous = predict(Association::AVERAGE);
+require(ambiguous.size() == 3, "no transitive match");
+for (auto& estimate : ambiguous)
+    require(estimate.ambiguous && estimate.members.size() == 1, "ambiguity");
+add({11, 4}, point(900, 50), true);
+require(tracks.size() == 4, "same numeric ID at two stations");
+tracks.expire(ms(1000), ms(500));
+require(tracks.size() == 4, "age equality");
+tracks.expire(ms(1000) + SimTime::fromRaw(1), ms(500));
+require(tracks.size() == 3, "one tick over age");
+tracks.expire(ms(1500), ms(500));
+require(tracks.size() == 0, "silence");
+bool reused = tracks.update({10, 4}, point(61000, 80), ms(61000), ms(500));
+auto after = tracks.predict(ms(61100), Association::AVERAGE, 3, 2);
+require(reused && after.size() == 1 && after[0].state.centre.x == 80, "fresh state");
+EV << "Verified crossing tracks\n";
+
+%contains: stdout
+Verified crossing tracks

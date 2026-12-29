@@ -360,4 +360,23 @@ double Track::utility(int64_t now) const
         std::min(1.0, turn(current, *last) / 80) + std::clamp((now - sentMs - 100) / 900.0, 0.0, 1.0);
 }
 
+std::vector<Track *> selectTracks(std::map<std::string, Track>& tracks, int64_t now)
+{
+    bool group = std::any_of(tracks.begin(), tracks.end(), [now](const auto& entry) {
+        const auto& t = entry.second;
+        return isTypeA(t.current.kind) && now - (t.last ? t.sentMs : t.firstMs) >= 500;
+    });
+    std::vector<Track *> selected;
+    for (auto& [name, t] : tracks) {
+        if (t.due(now, group))
+            selected.push_back(&t);
+        t.firstEvaluation = false;
+    }
+    std::sort(selected.begin(), selected.end(), [now](auto a, auto b) {
+        auto x = a->utility(now), y = b->utility(now);
+        return x == y ? a->current.id < b->current.id : x > y;
+    });
+    return selected;
+}
+
 } // namespace inet::its::cpm
