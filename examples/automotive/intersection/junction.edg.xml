@@ -1,0 +1,12 @@
+<edges>
+    <edge id="westIn" from="west" to="centre" priority="3" allow="passenger" speed="10" shape="0,60 65,60"/>
+    <edge id="eastOut" from="centre" to="east" priority="3" allow="passenger" speed="10" shape="65,60 200,60"/>
+    <edge id="eastIn" from="east" to="centre" priority="3" allow="passenger" speed="10" shape="200,66.4 65,66.4"/>
+    <edge id="westOut" from="centre" to="west" priority="3" allow="passenger" speed="10" shape="65,66.4 0,66.4"/>
+    <edge id="southIn" from="south" to="centre" priority="2" allow="passenger bicycle" speed="10"/>
+    <edge id="southOut" from="centre" to="south" priority="2" allow="passenger bicycle" speed="10"/>
+    <edge id="northIn" from="north" to="centre" priority="2" allow="passenger bicycle" speed="10"/>
+    <edge id="northOut" from="centre" to="north" priority="2" allow="passenger bicycle" speed="10"/>
+    <edge id="path" from="pathSouth" to="pathNorth" allow="pedestrian" speed="2" width="1.6" spreadType="center"/>
+    <edge id="bay" from="bayWest" to="bayEast" allow="delivery" speed="10" width="2" spreadType="center"/>
+</edges>

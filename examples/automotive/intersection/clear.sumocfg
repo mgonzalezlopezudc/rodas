@@ -1,0 +1,12 @@
+<configuration>
+    <input>
+        <net-file value="junction.net.xml"/>
+        <route-files value="vehicles.rou.xml,clear.rou.xml"/>
+    </input>
+    <time>
+        <step-length value="0.02"/>
+    </time>
+    <processing>
+        <pedestrian.model value="nonInteracting"/>
+    </processing>
+</configuration>

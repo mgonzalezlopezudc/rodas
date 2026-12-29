@@ -1,0 +1,94 @@
+:root {
+    --ink: #132d44;
+    --teal: #006a70;
+    --ice: #c5dbe5;
+    --gold: #ffc571;
+    font: 16px/1.45 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: #f1f6f7;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+main { width: min(94%, 1340px); margin: clamp(16px, 2.2vw, 36px) auto }
+header, .brand, .controls, label, #events button, #signals, .status { display: flex; align-items: center; gap: 12px }
+header, label, #events button { justify-content: space-between }
+header { align-items: end; flex-wrap: wrap }
+.brand { font-weight: 750; color: var(--teal); font-size: 13px; letter-spacing: .06em }
+.brand span { color: #78939b }
+.brand svg { width: 26px; fill: currentColor }
+h1 { font-size: clamp(26px, 3.2vw, 44px); letter-spacing: -.045em; line-height: 1.15; margin-top: 6px }
+h2 { font-size: 21px; letter-spacing: -.025em }
+#description, .outcomes p, footer { color: #48606e; margin: 10px 0 18px }
+label { font-size: 14px; font-weight: 500; flex-wrap: wrap }
+button, select, input { cursor: pointer; color: inherit; font: inherit }
+button, select { font-weight: 640; border: 0; border-radius: 6px; padding: 8px 12px; background: white }
+select { border: 1px solid #bdcecf; padding: 8px; max-width: 100% }
+button:hover { filter: brightness(1.12) }
+:focus-visible { outline: 3px solid #188fd7; outline-offset: -2px }
+.replay { display: grid; grid-template-columns: minmax(0, 1fr) 310px; border-radius: 14px; overflow: hidden; background: var(--ink); color: white; box-shadow: 0 7px 22px #132f4014 }
+.scene { position: relative }
+canvas { display: block; width: 100% }
+#street { aspect-ratio: 2.14; min-height: 375px }
+.status, #signals, #camera { position: absolute; background: #0a2439eb; border-radius: 6px; font-size: 14px }
+.status { top: 14px; left: 14px; gap: 6px; padding: 4px 10px }
+#speed { font-size: 21px }
+#brake { font-weight: 700; color: var(--gold) }
+#camera { top: 14px; right: 14px; border-color: transparent }
+#signals, #reference { bottom: 12px; padding: 5px 10px; font-size: 13px }
+#signals { left: 14px }
+#reference { position: absolute; right: 14px; background: #0a2439eb; border-radius: 6px }
+#signals span { display: flex; align-items: center; gap: 6px }
+#signals i { width: 9px; height: 9px; border-radius: 50% }
+.controls { padding: 11px 16px; background: #0a2337 }
+#play { color: var(--ink); background: var(--gold); min-width: 78px }
+#reset { padding: 0; font-size: 24px; background: none; width: 28px }
+input { flex: 1; min-width: 0; margin: 0; height: 32px; accent-color: #69e4cd }
+#clock { font: 14px ui-monospace, monospace; white-space: nowrap }
+.replay select { background-color: #203d54; color: white; border-color: #506b80 }
+#rate { padding: 6px; font-size: 14px }
+#trace { height: 164px; cursor: crosshair; touch-action: pan-y }
+.log { padding: 16px; border-left: 1px solid #35516b; display: flex; flex-direction: column; min-height: 0 }
+.log label { color: var(--ice); margin: 8px 0 12px }
+#events { flex: 1 1 0; height: 0; overflow-y: auto; scrollbar-color: #63839a transparent; scrollbar-width: thin }
+#events button { width: 100%; background: none; padding: 9px 7px; color: #e4f2f6; font-size: 14px; text-align: left; gap: 6px; font-weight: 500 }
+#events time { color: var(--ice); font: 12px ui-monospace, monospace }
+#events small { display: block; font-size: 12px; color: var(--ice) }
+#events button:hover { background: #23465d }
+#events [aria-current=true] { background: #315370; color: var(--gold); font-weight: 700 }
+#trust { border-top: 1px solid #466478; padding-top: 12px; margin-top: 10px; color: var(--ice); font-size: 14px }
+#closest { margin-top: 10px; font-size: 14px; color: var(--gold); background: #254860 }
+details { margin-top: 20px; color: var(--teal) }
+summary { cursor: pointer; font-weight: 650 }
+figure { margin: 14px 0 }
+video { display: block; width: min(100%, 1180px); aspect-ratio: 1180 / 768 }
+figcaption { font-size: 14px; margin-top: 8px; color: #48606e }
+.outcomes { margin-top: 26px }
+.outcomes p { margin-top: 4px }
+.scroll { overflow-x: auto }
+table { width: 100%; font-size: 15px; border-collapse: collapse; text-align: right; white-space: nowrap }
+th, td { padding: 10px; border-bottom: 1px solid #d5e0e4 }
+th:first-child, td:first-child { text-align: left }
+th { color: #496678; font-size: 14px }
+td button { padding: 0; background: none; color: var(--teal); text-decoration: underline; text-underline-offset: 3px }
+tr.selected { background: #d3efea }
+.overlap { color: #a13420; font-weight: 700 }
+footer { font-size: 14px; margin-top: 22px; max-width: 100ch }
+@media (max-width: 940px) {
+    .replay { grid-template-columns: minmax(0, 1fr) }
+    .log { border-top: 1px solid #35516b; height: 345px }
+    #street { min-height: 300px }
+}
+@media (max-width: 550px) {
+    .controls { gap: 5px; padding: 9px 7px }
+    #clock { font-size: 12px }
+    #play { min-width: 57px; padding: 8px; font-size: 14px }
+    #rate { padding: 6px 2px }
+    #signals, #camera, #reference, .status { font-size: 12px }
+    #reference { bottom: 38px; left: 6px; right: auto }
+    #signals { left: 6px; bottom: 6px }
+    .status { left: 6px; top: 6px }
+    #camera { right: 6px; top: 6px }
+    #speed { font-size: 17px }
+    header label { max-width: 100% }
+}

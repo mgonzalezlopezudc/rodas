@@ -15,7 +15,8 @@ simple BrakeCanApp extends CanApp
 {
     parameters:
         string denmModule = default("^.^.rear.denm");
-        string perceptionModule = default(""); // Use the first local risk instead of DENM in authenticated multi-event mode.
+        string perceptionModule = default(""); // Use local risk instead of DENM in authenticated multi-event mode.
+        bool renewable = default(false); // Each local risk=1 renews braking and risk=0 cancels it. Otherwise latch the first risk=1.
         double commandLifetime @unit(s) = default(5s); // Local snapshot lifetime from generation, in whole milliseconds.
         string directSinkModule = default(""); // Ideal comparison only. Send the local snapshot directly to an idealControl sink.
         string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.

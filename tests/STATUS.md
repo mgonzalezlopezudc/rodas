@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Signalized junction, 29 December 2026](reports/black-box/17/README.md) | 55 runs passed per extended build. The CSV and replay data matched across modes. | Four independently reviewed claims, five altered observations rejected and 17 replay selections checked in Chromium. |
 | [Cooperative emergency braking, 29 December 2026](reports/black-box/16/README.md) | 47 runs passed per extended build. The CSV and replay data matched across modes. | One independently reviewed checker, four altered observations rejected and eight existing vehicle cases repeated in release. |
 | [Multi-object perception, 29 December 2026](reports/black-box/15/README.md) | 46 crossing runs and two native fixtures passed in each extended mode. | Debug and release summaries matched. Three altered release observations failed on replay. The full native suite was outside this review. |
 | [Clock recovery and J1939 transport, 26 December 2026](reports/black-box/14/README.md) | 11 cases passed on stock and extended release builds. Extended debug results matched on replay. | Three timing and eight CAN scenarios. Seven altered observations failed as expected per build. Linux supplied two independent 20-byte exchanges. |
@@ -55,16 +56,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**64 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**65 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 150 | 796 |
+| Regression | 151 | 800 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **271** | **1118** |
+| **Total** | **272** | **1122** |
 
 ## Open claims
 
@@ -128,6 +129,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/freshness`](#examplesautomotivefreshness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/gateway`](#examplesautomotivegateway) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/import`](#examplesautomotiveimport) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/intersection`](#examplesautomotiveintersection) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/lin`](#examplesautomotivelin) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/management`](#examplesautomotivemanagement) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -236,6 +238,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/import/check.py) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Restricted ARXML reproduces hand-configured CAN releases and receiver capture |
+
+### `examples/automotive/intersection`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/intersection/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Renewal and a second encounter |
 
 ### `examples/automotive/lin`
 

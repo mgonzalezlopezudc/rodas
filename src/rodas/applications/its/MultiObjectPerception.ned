@@ -24,7 +24,29 @@ simple MultiObjectPerception extends PedestrianExperiment
         bool duplicateSecond = default(false);
         bool reverseDelivery = default(false); // Stagger earlier segments by an extra millisecond per position
         double sensorStop @unit(s) = default(9s);
+        bool continuous = default(false); // Publish renewable risk levels to an external controller.
+        double approachAcceleration @unit(mps2) = default(0mps2);
+        double approachLimit @unit(mps) = default(10mps);
+        double refreshInterval @unit(s) = default(200ms);
+        double clearanceMargin @unit(m) = default(1.5m); // Keep a detected conflict active until the walker clears the lane.
+        double uncertainty @unit(m) = default(0m); // Extra projected travel distance allowed in arrival-time matching.
+        bool requireAgreement = default(false); // At least two unambiguous reporters for a new intervention.
+        double northBias @unit(m) = default(0m); // Reference fix error at t=0
+        double northDrift @unit(mps) = default(0mps);
+        volatile bool fixAvailable = default(true);
+        bool periodicObjects = default(false); // Report all currently detected objects at each sample.
+        string sidelinkModule = default("");
+        string trustRoot = default(""); // Empty selects the unsigned profile
+        string credential = default("");
+        bool corruptSignature = default(false);
+        double verificationTime @unit(s) = default(1ms);
+        int verificationCapacity = default(8); // Includes the packet in service.
+        @signal[verified](type=long);
+        @statistic[verified](record=vector,count);
+        @signal[verificationDropped](type=long);
+        @statistic[verificationDropped](record=vector,count);
         @class(MultiObjectPerception);
     gates:
+        input sidelinkIn @directIn;
         input replay @directIn;
 }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Braking at a busy junction · RODAS</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="brand"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 18 11 2h10L11 18zm14 0L25 2h6L21 18z"/></svg> RODAS <span>/</span> Automotive</div>
+      <h1>Braking at a busy junction</h1>
+    </div>
+    <label>Recorded run <select id="run"></select></label>
+  </header>
+  <p id="description"></p>
+  <noscript>Enable JavaScript to inspect the recorded runs.</noscript>
+  <div class="replay">
+    <section aria-label="Road replay">
+      <div class="scene">
+        <canvas id="street" role="img"></canvas>
+        <div class="status"><strong id="speed"></strong> km/h <span id="brake"></span></div>
+        <select id="camera" aria-label="Camera">
+          <option value="junction">Junction 3D</option>
+          <option value="top">Top view</option>
+          <option value="wide">All traffic</option>
+        </select>
+        <div id="signals"></div>
+        <div id="reference" hidden></div>
+      </div>
+      <div class="controls">
+        <button id="play">Play</button>
+        <button id="reset" title="Return to start" aria-label="Return to start">↺</button>
+        <input type="range" id="time" aria-label="Simulation time" step="any">
+        <output id="clock"></output>
+        <select id="rate" aria-label="Playback speed">
+          <option value=".1">0.1×</option><option value=".5">0.5×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <canvas id="trace" role="img" aria-label="Car speed, brake application periods, command generation and acceptance times. Use the simulation time slider to inspect the trace."></canvas>
+    </section>
+    <section class="log">
+      <h2>Event trace</h2>
+      <label>Show <select id="filter">
+        <option value="control">Risk and braking</option>
+        <option value="commands">Commands</option>
+        <option value="radio">Sensing and radio</option>
+        <option value="trust">Trust and reports</option>
+        <option value="all">All events</option>
+      </select></label>
+      <div id="events"></div>
+      <div id="trust"></div>
+      <button id="closest"></button>
+    </section>
+  </div>
+  <details id="capture">
+    <summary>Watch the Repeat run in Qtenv · 23 s</summary>
+    <figure>
+      <video src="qtenv.mp4" controls preload="none" playsinline aria-label="Qtenv excerpts of the Repeat run"></video>
+      <figcaption>These excerpts show how the command travels through the simulated network.
+        Read the Qtenv clock for simulation time. The video plays independently of the replay.</figcaption>
+    </figure>
+  </details>
+  <section class="outcomes">
+    <h2>Compare complete runs</h2>
+    <p>Select a run to see the same instant in the replay.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Recorded run</th><th>Commands</th><th>Accepted</th><th>Brake onsets</th><th>Min. clearance</th><th>Contact</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+  </section>
+  <footer>
+    The replay interpolates SUMO positions between samples and holds the last recorded speed and signal state.
+    Select a trace entry to jump to its timestamp. Pending begins when the actuator accepts a brake request.
+    An accepted cancellation during this delay prevents the brake from applying. A release ends braking already in progress.
+    The dashed outline marks the car in the Unbraked run once its front bumper is at least 0.5 m ahead and still in view.
+    Scenery and labels are illustrative. OMNeT++ supplies the event times. The command count includes renewals and cancellations
+    submitted by the car. A one-shot controller can ignore changes in perceived risk after its first command.
+    The radio trace lists observations that were later accepted and messages sent, including those with no accepted tracks.
+    A Collective Perception Message (CPM) can carry several tracks. Adjacent entries need not refer to the same track.
+    Clearance is the shortest distance from a walker's centre to the car's footprint across all recorded samples and walkers,
+    less the walker's 0.30 m radius. Zero clearance or less counts as contact.
+  </footer>
+</main>
+</body>
+</html>

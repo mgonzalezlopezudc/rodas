@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 #include <algorithm>
 #include <cmath>
+#include <deque>
 #include <memory>
 
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/SimpleModule.h"
 #include "inet/mobility/contract/IMobility.h"
 #include "rodas/applications/its/CrossingTracks.h"
+#include "rodas/applications/its/CpmTrust.h"
 #include "rodas/mobility/sumo/SumoMobility.h"
 #include "rodas/mobility/sumo/SumoScenarioManager.h"
 #include "rodas/networklayer/geonetworking/GeoNetworkingReq_m.h"
@@ -39,6 +41,12 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
     int64_t nextSensorMs = 0;
     uint32_t station = 0;
     bool warned = false;
+    simtime_t nextRefresh;
+    std::set<TrackKey> hazards;
+    opp_component_ptr<cModule> sidelink;
+    std::unique_ptr<CpmTrust> trust;
+    std::deque<Bytes> verification;
+    cMessage *verify = nullptr;
 
     int numInitStages() const override { return NUM_INIT_STAGES; }
     void initialize(int stage) override
@@ -65,6 +73,22 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             nextSample < SIMTIME_ZERO || maxAge <= SIMTIME_ZERO || par("sensorStop").doubleValue() <= nextSample.dbl())
             throw cRuntimeError("Invalid multi-object CPM configuration");
         station = par("stationId").intValue();
+        if ((par("continuous") && par("applyBrake")) || par("refreshInterval").doubleValue() <= 0 ||
+            par("approachAcceleration").doubleValue() < 0 || par("approachLimit").doubleValue() <= 0 ||
+            par("uncertainty").doubleValue() < 0 || par("clearanceMargin").doubleValue() < 0 ||
+            par("verificationTime").doubleValue() < 0 || par("verificationCapacity").intValue() < 1)
+            throw cRuntimeError("Invalid crossing controller or verification queue");
+        if (!par("sidelinkModule").stdstringValue().empty()) {
+            if (par("fixedDelivery") || !par("periodicObjects"))
+                throw cRuntimeError("Sidelink requires periodic objects and no fixed delivery");
+            sidelink = getModuleFromPar<cModule>(par("sidelinkModule"), this);
+        }
+        if (!par("trustRoot").stdstringValue().empty()) {
+            if (par("transmit") && par("credential").stdstringValue().empty())
+                throw cRuntimeError("Signed CPM sender requires a credential");
+            trust = std::make_unique<CpmTrust>(par("trustRoot").stdstringValue(), par("credential").stdstringValue());
+            verify = new cMessage("completeCpmVerification");
+        }
         auto mode = par("association").stdstringValue();
         if (mode != "separate" && mode != "freshest" && mode != "average")
             throw cRuntimeError("Invalid association policy");
@@ -149,15 +173,31 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                 ++it;
         if (generate && !tracks.empty())
             scheduleAfter(par("transmissionDelay"), generate);
-        if (car && !seen.empty())
+        if (car && !seen.empty() && !par("continuous"))
             evaluate();
     }
 
     void submit()
     {
+        if (!par("fixAvailable")) {
+            EV_INFO << "Fix unavailable" << endl;
+            return;
+        }
         auto fix = position->sample();
+        // Keep sensor offsets relative to the physical station. Only its
+        // advertised reference point moves when the position fix drifts.
+        double shift = par("northBias").doubleValue() + simTime().dbl() * par("northDrift").doubleValue();
+        if (shift != 0) {
+            auto cs = getModuleFromPar<IGeographicCoordinateSystem>(position->par("coordinateSystemModule"), position.get());
+            fix.geographicPosition = cs->computeGeographicCoordinate(fix.scenePosition + Coord(0, shift, 0));
+        }
         auto now = fix.timestamp;
         auto selected = selectTracks(tracks, now);
+        if (par("periodicObjects")) {
+            selected.clear();
+            for (auto& entry : tracks)
+                selected.push_back(&entry.second);
+        }
         Report report;
         report.timeMs = now;
         report.station = station;
@@ -183,7 +223,10 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         }
         if (par("reverseList"))
             std::reverse(report.objects.begin(), report.objects.end());
-        auto pieces = assemble(report, par("budget").intValue());
+        int budget = par("budget").intValue();
+        if (trust)
+            budget = std::min(budget, 1394 - int(CpmTrust::overhead));
+        auto pieces = assemble(report, budget);
         if (par("reverseList") && pieces.size() != 1)
             throw cRuntimeError("List order control requires one segment");
         for (auto track : selected) {
@@ -201,9 +244,20 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             EV_INFO << "Encoded " << hex << endl;
             if (par("fixedDelivery") && index == 2 && par("dropSecond"))
                 continue;
-            auto packet = new Packet("CPM", makeShared<BytesChunk>(bytes));
+            auto wire = trust ? trust->sign(bytes) : bytes;
+            if (trust && par("corruptSignature"))
+                wire.back() ^= 1;
+            if (trust) {
+                std::string envelope;
+                for (auto byte : wire)
+                    envelope += opp_stringf("%02x", unsigned(byte));
+                EV_INFO << "SignedCPM " << envelope << endl;
+            }
+            auto packet = new Packet("CPM", makeShared<BytesChunk>(wire));
             emit(registerSignal("submitted"), long(index));
-            if (par("fixedDelivery")) {
+            if (sidelink)
+                sendDirect(packet, sidelink, "in");
+            else if (par("fixedDelivery")) {
                 auto dest = getModuleFromPar<cModule>(par("fixedReceiver"), this)->gate("replay");
                 simtime_t delay = par(index == 2 ? "secondDelay" : "deliveryDelay");
                 if (par("reverseDelivery"))
@@ -236,9 +290,23 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
     {
         if (!car || !par("acceptRadio"))
             return;
+        auto bytes = packet->peekDataAsBytes()->getBytes();
+        if (!trust)
+            return consume(bytes);
+        if (verification.size() >= size_t(par("verificationCapacity").intValue())) {
+            emit(registerSignal("verificationDropped"), 1L);
+            return;
+        }
+        verification.push_back(std::move(bytes));
+        if (verification.size() == 1)
+            scheduleAfter(par("verificationTime"), verify);
+    }
+
+    void consume(const Bytes& bytes)
+    {
         Report report;
         try {
-            report = decode(packet->peekDataAsBytes()->getBytes());
+            report = decode(bytes);
         }
         catch (const cRuntimeError&) {
             return;
@@ -277,10 +345,23 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         if (speed < 0.1 || carSpeed < 0.1)
             return false;
         double eta = (d.x * v.x + d.y * v.y) / (speed * speed);
-        double carEta = (point.x - car->getCurrentPosition().x) / carSpeed;
+        double distance = point.x - car->getCurrentPosition().x;
+        double carEta = distance / carSpeed;
+        // A vehicle leaving a stop can reach the crossing well before
+        // the constant-speed prediction. Bound that estimate by acceleration.
+        if (par("continuous") && distance > 0) {
+            double a = par("approachAcceleration").doubleValue();
+            double limit = par("approachLimit").doubleValue();
+            if (a > 0 && carSpeed < limit) {
+                double ramp = (limit - carSpeed) / a;
+                double travel = (carSpeed + limit) * ramp / 2;
+                carEta = distance > travel ? ramp + (distance - travel) / limit :
+                         (sqrt(carSpeed * carSpeed + 2 * a * distance) - carSpeed) / a;
+            }
+        }
         return std::abs(d.x * v.y - d.y * v.x) / speed <= par("maxLateral").doubleValue() &&
                eta > 0 && carEta > 0 && std::max(eta, carEta) <= par("horizon").doubleValue() &&
-               std::abs(eta - carEta) <= par("separation").doubleValue();
+               std::abs(eta - carEta) <= par("separation").doubleValue() + par("uncertainty").doubleValue() / speed;
     }
 
     void evaluate()
@@ -290,8 +371,22 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         receiver.expire(simTime(), maxAge);
         auto estimates = receiver.predict(simTime(), policy, par("matchDistance"), par("matchSpeed"));
         bool risk = false;
+        std::set<TrackKey> active;
         for (const auto& estimate : estimates) {
-            bool candidate = conflict(estimate.state);
+            bool candidate = conflict(estimate.state) && (!par("requireAgreement") ||
+                             (!estimate.ambiguous && estimate.members.size() >= 2));
+            if (par("continuous")) {
+                // Braking changes the car ETA. Keep an existing intervention
+                // tied to that track until it clears or its evidence expires.
+                for (auto key : estimate.members) {
+                    const auto& state = estimate.state;
+                    if (hazards.count(key) && state.velocity.y > 0 &&
+                        state.centre.y <= par("conflictY").doubleValue() + par("clearanceMargin").doubleValue())
+                        candidate = true;
+                }
+                if (candidate)
+                    active.insert(estimate.members.begin(), estimate.members.end());
+            }
             risk |= candidate;
             std::string members;
             for (auto [source, id] : estimate.members)
@@ -299,7 +394,15 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             EV_INFO << "Estimate " << candidate << " " << estimate.ambiguous << members << endl;
             emit(registerSignal("used"), long(estimate.members.size()));
         }
-        if (risk && !warned) {
+        if (par("continuous")) {
+            hazards = std::move(active);
+            if (risk != warned || (risk && simTime() >= nextRefresh)) {
+                warned = risk;
+                nextRefresh = simTime() + par("refreshInterval");
+                emit(registerSignal("risk"), long(risk));
+            }
+        }
+        else if (risk && !warned) {
             warned = true;
             emit(registerSignal("risk"), 1L);
             if (par("applyBrake")) {
@@ -321,6 +424,8 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         }
         if (car) {
             receiver.expire(simTime(), maxAge);
+            if (par("continuous"))
+                evaluate();
             emit(registerSignal("usableSources"), long(receiver.size()));
             if (car->hasLiveSample())
                 emit(registerSignal("speed"), car->getCurrentVelocity().length());
@@ -329,13 +434,23 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
 
     void handleMessage(cMessage *msg) override
     {
-        if (msg == release) {
+        if (msg == verify) {
+            Bytes payload;
+            bool valid = trust->verify(verification.front(), simTime().inUnit(SIMTIME_MS), payload);
+            verification.pop_front();
+            emit(registerSignal("verified"), long(valid));
+            if (valid)
+                consume(payload);
+            if (!verification.empty())
+                scheduleAfter(par("verificationTime"), verify);
+        }
+        else if (msg == release) {
             car->releaseSpeedLimit(this);
             emit(registerSignal("brake"), 0L);
         }
         else if (msg == generate)
             submit();
-        else if (msg->arrivedOn("replay")) {
+        else if (msg->arrivedOn("replay") || msg->arrivedOn("sidelinkIn")) {
             std::unique_ptr<Packet> packet(check_and_cast<Packet *>(msg));
             receiveReport(packet.get());
         }
@@ -358,6 +473,7 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             steps->unsubscribe(SumoScenarioManager::stepCompletedSignal, this);
         if (release && release->isScheduled() && car)
             car->releaseSpeedLimit(this);
+        cancelAndDelete(verify);
         cancelAndDelete(generate);
         cancelAndDelete(release);
     }

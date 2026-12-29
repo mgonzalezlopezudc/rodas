@@ -1,0 +1,8 @@
+<routes>
+    <person id="walker" depart="0" departPos="51.4" speedFactor="1">
+        <walk edges="path" arrivalPos="93.4" speed="1.4"/>
+    </person>
+    <person id="walker2" depart="0" departPos="46.36" speedFactor="1">
+        <walk edges="path" arrivalPos="88.36" speed="1.4"/>
+    </person>
+</routes>

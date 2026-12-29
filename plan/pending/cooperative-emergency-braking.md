@@ -17,6 +17,9 @@ The [implemented study](../../examples/automotive/emergency/README.md)
 and [verification report](../../tests/reports/black-box/16/README.md)
 give the results and limits for the six stages below.
 
+[Phase 6](resilient-urban-intersection.md) extends the comparison to
+repeated hazards and interrupted verification at a signalized junction.
+
 ## 5.1 Establish the collision course and the near miss
 
 Use the [scene geometry and trajectories](../../examples/automotive/emergency/scene.md)

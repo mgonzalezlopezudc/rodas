@@ -27,6 +27,7 @@ class BrakeCanApp : public can::CanApp, public cListener
     opp_component_ptr<cModule> perception;
     opp_component_ptr<cModule> directSink;
     uint16_t lifetimeMs = 0;
+    bool renewable = false;
     opp_component_ptr<ItsPosition> position;
     std::map<its::DenmActionId, int64_t> deadlinesMs;
     bool multiEvent = false;
@@ -85,6 +86,9 @@ class BrakeCanApp : public can::CanApp, public cListener
             }
         }
         else if (stage == INITSTAGE_LAST) {
+            renewable = par("renewable");
+            if (renewable && par("perceptionModule").stdstringValue().empty())
+                throw cRuntimeError("Renewable brake commands require a local perception source");
             if (!par("processorModule").stdstringValue().empty()) {
                 if (!multiEvent)
                     throw cRuntimeError("Brake CPU requires multi-event snapshots");
@@ -93,11 +97,13 @@ class BrakeCanApp : public can::CanApp, public cListener
             if (!par("perceptionModule").stdstringValue().empty()) {
                 if (!security || !par("crossingDetectorModule").stdstringValue().empty())
                     throw cRuntimeError("Local risk requires authenticated snapshots and a single perception source");
-                simtime_t lifetime = par("commandLifetime");
-                auto ms = lifetime.inUnit(SIMTIME_MS);
-                if (ms < 1 || ms > UINT16_MAX || lifetime != SimTime(ms, SIMTIME_MS))
+                // Unit conversion passes through a double. At fs resolution
+                // an exact 3050 ms parameter can miss its tick by 1 fs.
+                double ms = par("commandLifetime").doubleValueInUnit("ms");
+                if (!std::isfinite(ms) || std::round(ms) < 1 || std::round(ms) > UINT16_MAX ||
+                    std::abs(ms - std::round(ms)) > 1e-9)
                     throw cRuntimeError("Local brake command lifetime must be 1..65535 whole milliseconds");
-                lifetimeMs = ms;
+                lifetimeMs = std::lround(ms);
                 if (!par("directSinkModule").stdstringValue().empty()) {
                     directSink = getModuleFromPar<cModule>(par("directSinkModule"), this);
                     if (!directSink->par("idealControl").boolValue() || !fault.empty())
@@ -195,14 +201,17 @@ class BrakeCanApp : public can::CanApp, public cListener
     {
         Enter_Method_Silent();
         if (perception && source == perception.get()) {
-            // Latch before CPU submission so a second risk during processing
-            // cannot restart the command or extend its original deadline.
-            if (value != 1 || !isUp() || serial != 0)
+            // In one-shot mode latch before CPU submission. In renewable mode
+            // each observation is a complete snapshot, even after a lost job.
+            if (!isUp() || (value != 0 && value != 1))
+                return;
+            if (!renewable && (value == 0 || serial != 0))
                 return;
             auto nowMs = simTime().inUnit(SIMTIME_MS);
             if (nowMs < 0 || nowMs > UINT32_MAX)
                 throw cRuntimeError("Brake command needs a 32-bit simulation time in ms");
-            command = {++serial, static_cast<uint32_t>(nowMs), lifetimeMs, decelerationTenths, false};
+            command = {++serial, static_cast<uint32_t>(nowMs),
+                       value ? lifetimeMs : uint16_t(0), value ? decelerationTenths : uint8_t(0), value == 0};
             emit(registerSignal("brakeCommandSerial"), long(command.serial));
             if (directSink)
                 sendDirect(new Packet("idealBrake", makeShared<BytesChunk>(command.encode())), directSink, "idealIn");

@@ -7,7 +7,7 @@
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/SimpleModule.h"
 #include "inet/common/packet/Packet.h"
-#include "rodas/mobility/sumo/SumoMobility.h"
+#include "inet/mobility/contract/IMobility.h"
 
 namespace inet::automotive {
 
@@ -31,7 +31,7 @@ class SidelinkPool : public SimpleModule
     };
     std::array<StationState, 3> state;
     std::array<opp_component_ptr<cModule>, 3> stations;
-    opp_component_ptr<SumoMobility> sourceMobility, destinationMobility;
+    opp_component_ptr<IMobility> sourceMobility, destinationMobility;
     std::map<int64_t, std::vector<Transmission>> grid;
     cMessage *endSlot = nullptr;
 
@@ -41,8 +41,8 @@ class SidelinkPool : public SimpleModule
         stations[SOURCE] = getModuleFromPar<cModule>(par("source"), this);
         stations[COMPETITOR] = getModuleFromPar<cModule>(par("competitor"), this);
         stations[DESTINATION] = getModuleFromPar<cModule>(par("destination"), this);
-        sourceMobility = getModuleFromPar<SumoMobility>(par("sourceMobility"), this);
-        destinationMobility = getModuleFromPar<SumoMobility>(par("destinationMobility"), this);
+        sourceMobility = getModuleFromPar<IMobility>(par("sourceMobility"), this);
+        destinationMobility = getModuleFromPar<IMobility>(par("destinationMobility"), this);
         if (par("decodeRange").doubleValue() <= 0 || par("preference").intValue() < 0 ||
                 par("preference").intValue() >= 8 || par("rivalPreference").intValue() < 0 ||
                 par("rivalPreference").intValue() >= 8)

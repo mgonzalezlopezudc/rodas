@@ -166,6 +166,10 @@ class BrakeControl
         else if (latest && !command.isNewerThan(*latest))
             disposition = "stale";
         else {
+            // A gap in validity breaks continuity even if the previous
+            // actuator timer has not fired. Start a fresh delay on renewal.
+            if (!active && timer->isScheduled() && latest && latest->expirationMs() <= nowMs)
+                owner->cancelEvent(timer);
             latest = command;
             if (command.decelerationTenths == 0) {
                 disposition = "cancel";

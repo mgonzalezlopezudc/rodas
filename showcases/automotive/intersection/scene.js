@@ -1,0 +1,292 @@
+"use strict";
+
+function lightState(state) {
+    switch (state?.toLowerCase()) {
+        case "g": return ["#4cfcad","green"];
+        case "y": return ["#ffcf55","yellow"];
+        case "r": return ["#ff7663","red"];
+        default: return ["#b2c5d0","unknown"];
+    }
+}
+
+// Orthographic projection in SUMO metres. The close camera includes the
+// eastbound car throughout its approach. The wide view fits all road users.
+function drawJunction(c, actors, lights, camera, braking, baseline) {
+    const w = c.canvas.clientWidth, h = c.canvas.clientHeight;
+    const wide = camera === "wide", top = camera === "top";
+    const yaw = top ? 0 : wide ? .08 : .29;
+    const pitch = top ? Math.PI/2 : wide ? .52 : .73;
+    const u = Math.cos(yaw), v = Math.sin(yaw), b = Math.sin(pitch), d = Math.cos(pitch);
+    const project = ([x,y,z=0]) => [x*u+y*v,(x*v-y*u)*b-z*d];
+    const front = actors.car?.[0] ?? 55;
+    const points = [[Math.min(front-6,43),58],[73,69],[55,52],[64,75]];
+    if (wide) {
+        for (const [x,y,heading] of Object.values(actors)) {
+            const angle=heading*Math.PI/180;
+            points.push([x,y],[x-5*Math.sin(angle),y-5*Math.cos(angle)]);
+        }
+    }
+    const xs = points.map(p => project(p)[0]), ys = points.map(p => project(p)[1]);
+    const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
+    const scale = Math.min(w/(Math.max(...xs)-Math.min(...xs)+9),(wide ? h-68 : h)/(Math.max(...ys)-Math.min(...ys)+6));
+    function at(p) {
+        const [x,y] = project(p);
+        return [w/2+(x-cx)*scale,h/2+(y-cy)*scale];
+    }
+    const ink = "#122e45", cream = "#fff6dd", shadow = "#152e4c40";
+    c.lineCap = c.lineJoin = "round";
+    function path(nodes,fill,stroke,width=.08) {
+        c.beginPath();
+        for (const p of nodes) c.lineTo(...at(p));
+        if (fill) {
+            c.closePath();
+            c.fillStyle = fill;
+            c.fill();
+        }
+        if (stroke) {
+            c.strokeStyle = stroke;
+            c.lineWidth = Math.max(.65,width*scale);
+            c.stroke();
+        }
+    }
+    function tile(x,y,a,l,color,z=0) {
+        path([[x,y,z],[x+a,y,z],[x+a,y+l,z],[x,y+l,z]],color);
+    }
+    function block(x,y,z,a,l,height,roof,wall,side) {
+        const X=x+a, Y=y+l, Z=z+height;
+        path([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],wall);
+        path([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],side);
+        tile(x,y,a,l,roof,Z);
+    }
+    function dot(point,r,color,ratio=1,angle=0) {
+        c.beginPath();
+        c.ellipse(...at(point),scale*r,scale*r*ratio,angle,0,Math.PI*2);
+        c.fillStyle = color;
+        c.fill();
+    }
+    function tree(x,y,r,flowering) {
+        const tones = flowering ? ["#5d568b","#8573bb","#ac8adb","#d4b8fa"] :
+            ["#21685e","#338372","#5bab72","#a0d773"];
+        dot([x+.66*r,y-.5*r],1.45*r,shadow,.57,.45);
+        block(x-.13,y-.13,0,.26,.26,r*1.6,"#d4ab88","#935c4c","#75493b");
+        for (const [a,l,z,size] of [[0,0,1.7,1],[.48,0,1.64,.6],[-.45,.12,1.55,.64],[0,.03,2.1,.75]]) {
+            const X=x+a*r, Y=y+l*r, Z=z*r, R=size*r;
+            dot([X,Y,Z],R,tones[0]);
+            dot([X-.11*R,Y,Z+.12*R],R*.9,tones[1]);
+            dot([X-.24*R,Y+.09*R,Z+.24*R],R*.7,tones[2]);
+            dot([X-.41*R,Y+.17*R,Z+.37*R],R*.4,tones[3]);
+        }
+    }
+    function shop(x,y,color) {
+        tile(x+2,y-2,9,8,shadow);
+        block(x,y,0,9,8,4.6,cream,"#f8deb4","#c69975");
+        block(x+.4,y+.4,4.6,8.2,7.2,.03,"#d2ba9b",cream,cream);
+        block(x+5,y+4,4.64,2,1.5,.65,"#eef1eb","#b9c9c6","#789491");
+        for (let i=0;i<4;i++) {
+            const a=x+.6+i*2;
+            path([[a,y,.28],[a+1.65,y,.28],[a+1.65,y,2.55],[a,y,2.55]],"#254561");
+            path([[a+.1,y,.38],[a+1.55,y,.38],[a+1.55,y,2.45]],"#37647c");
+        }
+        for (let i=0;i<15;i++) {
+            const a=x+.6*i;
+            path([[a,y,3.2],[a+.6,y,3.2],[a+.6,y-1.1,2.52],[a,y-1.1,2.52]],i%2 ? cream : color);
+        }
+    }
+
+    // Lane axes, stop lines, bay and path follow junction.net.xml.
+    c.fillStyle = "#99c681";
+    c.fillRect(0,0,w,h);
+    for (let x=-40;x<220;x+=10) tile(x,-100,5,320,"#d2ee9b40");
+    for (const y of [51.8,69.6]) {
+        tile(-40,y,280,2.5,"#f1dfbf");
+        for (let x=-40;x<220;x+=1.25) tile(x,y,.04,2.5,"#d0bea6");
+    }
+    for (const x of [54.2,59.8,68.2]) {
+        const width = x===54.2 ? 1.6 : 2;
+        tile(x,-50,width,240,"#f7e4c1");
+        for (let y=-10;y<150;y+=1.25) tile(x,y,width,.04,"#d0bea6");
+    }
+    for (const y of [56.8,66.4]) {
+        tile(-40,y-.17,280,3.54,cream);
+        tile(-40,y,280,3.2,"#485769");
+        tile(-40,y+.14,280,2.92,"#546374");
+        for (const edge of [.12,3]) tile(-40,y+edge,280,.08,"#fff9e8");
+        for (let i=0;i<6;i++) tile(54.2,y+.23+i*.48,1.6,.25,cream);
+        const dir=y===56.8 ? 1 : -1;
+        for (let x=2;x<195;x+=11) {
+            if (x>=50 && x<=74) continue;
+            const arrow = [[-1,-.12],[.2,-.12],[.2,-.44],[1,0],[.2,.44],[.2,.12],[-1,.12]];
+            path(arrow.map(([a,l]) => [x+dir*a,y+1.6+l]),"#d1dce0");
+        }
+    }
+    tile(44,54.8,10,2,"#73838f");
+    for (let i=0;i<12;i++) tile(44+i*.83,56.9,.45,.12,cream);
+    tile(61.8,-60,6.4,260,"#536273");
+    for (let y=-10;y<150;y+=4) tile(64.93,y,.14,2,cream);
+    const corner=[[3.2,10.4],[3.64,8.18],[4.2,7.4],[4.98,6.84],[5.98,6.51],[7.2,6.4]];
+    const boundary = [[1,1],[1,-1],[-1,-1],[-1,1]].flatMap(([a,l]) =>
+        (a*l>0 ? corner : [...corner].reverse()).map(([x,y]) => [65+a*x,63.2+l*y]));
+    path(boundary,"#536273");
+    for (const [x,y,a,l] of [[57.55,56.8,.25,3.2],[72.2,66.4,.25,3.2],[61.8,73.6,3.2,.25],[65,52.55,3.2,.25]])
+        tile(x,y,a,l,cream);
+    for (let x=0;x<195;x+=10) {
+        if (x<71 && x>43) continue;
+        shop(x,78,x%30 ? "#008b92" : "#e77052");
+    }
+    for (let x=0;x<200;x+=4) {
+        if (x<72 && x>50) continue;
+        tree(x,74+Math.sin(x)*.6,1.6+.27*Math.cos(x),x%12===0);
+        tree(x,47+Math.cos(x)*.7,1.4+.22*Math.sin(x),x%12===4);
+        if (x<52 || x>72) tree(x,63.4,1.04,x%12===8);
+    }
+
+    if (baseline) {
+        const [x,y] = baseline;
+        const outline = [[x,y-.9],[x,y+.9],[x-4.5,y+.9],[x-4.5,y-.9],[x,y-.9]];
+        path(outline,"#dcfdff35",ink,.15);
+        c.setLineDash([6,4]);
+        path(outline,null,"#d4fbff",.11);
+        c.setLineDash([]);
+    }
+
+    // Depth-sort the moving road users and roadside equipment.
+    const objects = [], labels = [];
+    function add(x,y,draw) {
+        objects.push([x*v-y*u,draw]);
+    }
+    function label(name,point,offsetX,offsetY,color=cream) {
+        labels.push({name,point,offsetX,offsetY,color});
+    }
+    const lamps = [[61.3,73.6],[72.2,70.1],[68.7,52.8],[57.8,56.3]];
+    lamps.forEach(([x,y],i) => add(x,y,() => {
+        block(x-.08,y-.08,0,.16,.16,3,ink,"#577083",ink);
+        const [color] = lightState(lights?.[i]);
+        block(x-.25,y-.18,2.22,.5,.36,1.25,ink,ink,ink);
+        if (top) dot([x,y,3.5],.24,color);
+        else for (const [j,key] of ["r","y","g"].entries())
+            dot([x,y-.19,3.25-j*.4],.15,lights?.[i]?.toLowerCase()===key ? color : "#3e5362");
+    }));
+    add(60,65,() => {
+        block(59.6,64.6,0,.8,.8,.25,cream,"#bad2d9","#88a7b9");
+        block(59.9,64.9,.25,.2,.2,2.5,cream,"#64889a",ink);
+        block(59.55,64.7,2.65,.9,.6,.7,cream,"#e1f1f3","#7399b2");
+        for (const dx of [-.32,.32]) block(60+dx,65,3.35,.07,.07,.6,ink,ink,ink);
+        dot([60,64.65,3],.115,"#009e8c");
+        label("Roadside 100",[60,65,3.4],-52,-33,"#9aefde");
+    });
+
+    function vehicle(id,x,y,angle) {
+        const van = id==="van", car = id==="car";
+        const len = van ? 6 : 4.5, r = van ? 1 : .9;
+        const sin = Math.sin(angle), cos = Math.cos(angle);
+        const p = (a,l,z=0) => [x+a*sin-l*cos,y+a*cos+l*sin,z];
+        const [paint,wall,shade] = van ? [cream,"#efdfc3","#bda98b"] :
+            car ? ["#57e5ff","#00a4d5","#046f9e"] :
+            id==="observer" ? ["#ff977d","#e35643","#ac4040"] : ["#e3d8ff","#ad8de6","#8169ad"];
+        const sign = -cos*v-sin*u>0 ? 1 : -1;
+        const edge = sign*r, nearFront = sin*v-cos*u>0;
+        const z=van ? 1.1 : .86;
+        const plate = (a,b,h,color) => path([p(a,-r,h),p(b,-r,h),p(b,r,h),p(a,r,h)],color);
+        const face = (a,b,h,k,color) => path([p(a,edge,h),p(b,edge,h),p(b,edge,k),p(a,edge,k)],color);
+        const end = (a,h,b,k,color) => path([p(a,-r,h),p(a,r,h),p(b,r,k),p(b,-r,k)],color);
+        plate(-len-.1,.08,0,"#1123379c");
+        face(-len,0,.2,z,wall);
+        end(nearFront ? 0 : -len,.2,nearFront ? 0 : -len,z,shade);
+        plate(-len,0,z,paint);
+        const rear=van ? -len : -len+.22, roofRear=van ? -len : -len+.86;
+        const front=van ? -.12 : -.76, roofFront=van ? -.66 : -1.5, height=van ? 2.45 : 1.52;
+        path([p(rear,edge,z),p(front,edge,z),p(roofFront,edge,height),p(roofRear,edge,height)],wall);
+        if (van) {
+            face(-1.6,-.83,1.25,2.25,ink);
+            for (let i=0;i<3;i++) {
+                const a=-5+i*.53;
+                path([p(a,edge,1),p(a+.4,edge,1),p(a+.8,edge,1.83),p(a+.4,edge,1.83)],i ? "#db714a" : "#047e87");
+            }
+        } else {
+            path([p(rear+.24,edge,z+.09),p(front-.25,edge,z+.09),p(roofFront-.08,edge,height-.08),p(roofRear+.08,edge,height-.08)],ink);
+            face(-2.6,-2.47,z,height,wall);
+        }
+        if (nearFront) end(front,z,roofFront,height,ink);
+        else end(rear,z,roofRear,height,van ? shade : ink);
+        plate(roofRear,roofFront,height,paint);
+        if (van) for (const l of [-.65,0,.65]) path([p(-5.65,l,height),p(-1.75,l,height)],null,"#deccb0");
+        for (const l of [-.63,.63]) {
+            dot(p(-.16,l,z),.16,"#fff8c5",.65);
+            dot(p(-len+.1,l,z),.14,"#fe5946");
+            if (car && braking) dot(p(-len,l,z),.41,"#ff433989");
+        }
+        if (!top) for (const a of [-len+.79,-.76])
+            for (const [radius,color] of [[.36,"#122137"],[.235,"#d9e3ec"],[.11,"#54718a"]])
+                dot(p(a,edge,.35),radius,color,.8,.2);
+        const text = {car:"Car 102",observer:"Observer 101",van:"Parked van",crossTraffic:"Traffic"};
+        label(text[id] ?? id,p(-len/2,0,height),van ? -43 : -22,van ? 55 : -36,car ? "#80eeff" : cream);
+    }
+    function person(id,x,y,angle) {
+        const cyclist = id.startsWith("cyclist");
+        const p = (a,l,z) => [x+a*Math.sin(angle)-l*Math.cos(angle),y+a*Math.cos(angle)+l*Math.sin(angle),z];
+        const color = cyclist ? "#cf5aff" : id==="walker2" ? "#ff568b" : "#ff9418";
+        const a = cyclist ? -.97 : 0;
+        dot(p(a,0,0),cyclist ? .92 : .49,shadow,.52,.45);
+        if (cyclist) {
+            for (const axle of [-1.46,-.34]) {
+                const rim = Array.from({length:17},(_,j) => p(axle+.34*Math.cos(j*Math.PI/8),0,.34+.34*Math.sin(j*Math.PI/8)));
+                path(rim,null,ink,.09);
+                path([p(axle,0,.34),p(-.97,0,.36),p(-1.14,0,.86),p(axle,0,.34)],null,"#ffbd42",.075);
+            }
+            path([p(-.34,0,.34),p(-.45,0,1.1)],null,ink);
+        }
+        const stride = .25*Math.sin(y*5);
+        for (const side of [-1,1]) {
+            path([p(a+stride*side,.13*side,cyclist ? .3 : .09),p(a,.12*side,.86)],null,ink,.18);
+            path([p(cyclist ? -.45 : -stride*side,.27*side,1),p(a,.18*side,1.3)],null,"#873833",.15);
+        }
+        path([p(a,0,.85),p(a,0,1.32)],null,color,.5);
+        dot(p(a,0,1.55),.235,"#66372c");
+        dot(p(a,0,1.68),.22,cyclist ? cream : color);
+        const name = cyclist ? "Cyclist" : id==="walker2" ? "Walker 2" : "Walker";
+        label(name,p(a,0,1.62),cyclist ? 46 : 54,id==="walker2" || (y<60 && !wide) ? 32 : -30,cyclist ? "#e1c4ff" : "#ffce86");
+    }
+    for (const [id,[x,y,heading]] of Object.entries(actors)) {
+        const draw = /^(walker|cyclist)/.test(id) ? person : vehicle;
+        add(x,y,() => draw(id,x,y,heading*Math.PI/180));
+    }
+    objects.sort(([a],[b]) => a-b).forEach(([,draw]) => draw());
+
+    // Reserve the controls and actor anchors before placing text. Omit
+    // low-priority labels when a small viewport cannot accommodate them.
+    const occupied = [[0,0,167,59],[w-155,0,w,59],[0,h-51,294,h]];
+    if (baseline) occupied.push(w<=550 ? [0,h-75,190,h] : [w-204,h-51,w,h]);
+    for (const [x,y] of lamps) {
+        const [X,Y] = at([x,y,2.85]);
+        occupied.push([X-8,Y-13,X+8,Y+13]);
+    }
+    for (const {point} of labels) {
+        const [x,y] = at(point);
+        occupied.push([x-9,y-9,x+9,y+10]);
+    }
+    c.font = "650 "+(w<550 ? 11 : 13)+"px system-ui";
+    c.textAlign = "center";
+    for (const {name,point,offsetX,offsetY,color} of labels) {
+        const [x,y] = at(point);
+        if (x<0 || x>w || y<0 || y>h) continue;
+        const r = c.measureText(name).width/2+8;
+        for (const [dx,dy] of [[offsetX,offsetY],[-offsetX,offsetY],[offsetX,-offsetY],[-offsetX,-offsetY],[0,-60],[0,60]]) {
+            const X = Math.max(r+6,Math.min(w-r-6,x+dx)), Y=y+dy;
+            if (Y<15 || Y>h-15 || occupied.some(([l,t,a,b]) => X+r>l && X-r<a && Y+13>t && Y-13<b)) continue;
+            occupied.push([X-r,Y-12,X+r,Y+12]);
+            c.beginPath();
+            c.moveTo(x,y);
+            c.lineTo(X,Y);
+            c.strokeStyle = ink;
+            c.lineWidth = 1.5;
+            c.stroke();
+            c.beginPath();
+            c.roundRect(X-r,Y-12,2*r,24,5);
+            c.fillStyle = ink;
+            c.fill();
+            c.fillStyle = color;
+            c.fillText(name,X,Y+4.5);
+            break;
+        }
+    }
+}

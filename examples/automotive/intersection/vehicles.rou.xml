@@ -1,0 +1,25 @@
+<routes>
+    <vType id="ego" vClass="passenger" length="4.5" width="1.8" maxSpeed="10" accel="2.6" decel="4.5" speedFactor="1" sigma="0"/>
+    <vType id="probe" vClass="passenger" length="4.5" width="1.8" maxSpeed="8" speedFactor="1" sigma="0"/>
+    <vType id="delivery" vClass="delivery" length="6" width="2" maxSpeed="10" speedFactor="1" sigma="0"/>
+    <vType id="cycle" vClass="bicycle" length="1.8" width="0.6" maxSpeed="5" speedFactor="1" sigma="0"/>
+    <vehicle id="car" type="ego" depart="0" departPos="5" departSpeed="10">
+        <route edges="westIn eastOut"/>
+    </vehicle>
+    <vehicle id="van" type="delivery" depart="0" departPos="9" departSpeed="0">
+        <route edges="bay"/>
+        <stop lane="bay_0" endPos="9" duration="60"/>
+    </vehicle>
+    <vehicle id="observer" type="probe" depart="0" departPos="35" departSpeed="8">
+        <route edges="eastIn westOut"/>
+    </vehicle>
+    <vehicle id="cyclistSouth" type="cycle" depart="0" departPos="15" departSpeed="5">
+        <route edges="southIn northOut"/>
+    </vehicle>
+    <vehicle id="cyclistNorth" type="cycle" depart="0" departPos="21" departSpeed="5">
+        <route edges="northIn southOut"/>
+    </vehicle>
+    <vehicle id="crossTraffic" type="probe" depart="0" departPos="5" departSpeed="6">
+        <route edges="northIn southOut"/>
+    </vehicle>
+</routes>
