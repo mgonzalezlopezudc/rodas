@@ -19,6 +19,9 @@ below describe proposed work and acceptance criteria.
 
 ## Implementation results
 
+[Phase 5](cooperative-emergency-braking.md) now connects these observations
+to an authenticated brake command and measures clearance at the crossing.
+
 The [opt-in comparison](../../examples/automotive/perception/multi.md)
 now exercises all six stages. The [review and measured results](../../tests/reports/black-box/15/README.md)
 cover 46 runs per mode. The following sections preserve the starting

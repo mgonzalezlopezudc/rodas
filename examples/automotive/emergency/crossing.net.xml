@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Independent paths deliberately cross without a SUMO junction. See scene.md. -->
+<net version="1.20">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,120.00,120.00" origBoundary="0.00,0.00,120.00,120.00" projParameter="!"/>
+
+    <edge id="road" from="west" to="east">
+        <lane id="road_0" index="0" allow="passenger" speed="10" length="120" width="3.2" shape="0,58.4 120,58.4"/>
+    </edge>
+    <edge id="return" from="returnEast" to="returnWest">
+        <lane id="return_0" index="0" allow="passenger" speed="8" length="120" width="3.2" shape="120,68 0,68"/>
+    </edge>
+    <edge id="bay" from="bayWest" to="bayEast">
+        <lane id="bay_0" index="0" allow="delivery" speed="10" length="10" width="2" shape="44,55.8 54,55.8"/>
+    </edge>
+    <edge id="path" from="south" to="north">
+        <lane id="path_0" index="0" allow="pedestrian" speed="2" length="120" width="1.6" shape="55,0 55,120"/>
+    </edge>
+
+    <junction id="west" type="dead_end" x="0" y="58.4" incLanes="" intLanes="" shape="0,56.8 0,60"/>
+    <junction id="east" type="dead_end" x="120" y="58.4" incLanes="road_0" intLanes="" shape="120,56.8 120,60"/>
+    <junction id="returnEast" type="dead_end" x="120" y="68" incLanes="" intLanes="" shape="120,66.4 120,69.6"/>
+    <junction id="returnWest" type="dead_end" x="0" y="68" incLanes="return_0" intLanes="" shape="0,66.4 0,69.6"/>
+    <junction id="bayWest" type="dead_end" x="44" y="55.8" incLanes="" intLanes="" shape="44,54.8 44,56.8"/>
+    <junction id="bayEast" type="dead_end" x="54" y="55.8" incLanes="bay_0" intLanes="" shape="54,54.8 54,56.8"/>
+    <junction id="south" type="dead_end" x="55" y="0" incLanes="" intLanes="" shape="54.2,0 55.8,0"/>
+    <junction id="north" type="dead_end" x="55" y="120" incLanes="path_0" intLanes="" shape="54.2,120 55.8,120"/>
+</net>

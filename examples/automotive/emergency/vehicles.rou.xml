@@ -1,0 +1,11 @@
+<routes>
+    <vType id="ego" vClass="passenger" length="4.5" width="1.8" maxSpeed="10" speedFactor="1" sigma="0"/>
+    <vType id="delivery" vClass="delivery" length="6" width="2" maxSpeed="10" speedFactor="1" sigma="0"/>
+    <vehicle id="car" type="ego" depart="0" departPos="5" departSpeed="10">
+        <route edges="road"/>
+    </vehicle>
+    <vehicle id="van" type="delivery" depart="0" departPos="9" departSpeed="0">
+        <route edges="bay"/>
+        <stop lane="bay_0" endPos="9" duration="60"/>
+    </vehicle>
+</routes>

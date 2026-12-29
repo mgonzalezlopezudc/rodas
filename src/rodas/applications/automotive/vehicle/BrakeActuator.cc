@@ -22,6 +22,7 @@ class BrakeControl
     opp_component_ptr<SumoMobility> mobility;
     cMessage *timer = nullptr;
     simtime_t interval;
+    simtime_t actuatorDelay;
     simtime_t start;
     double initialSpeed = 0;
     std::optional<BrakeCommand> latest;
@@ -37,6 +38,12 @@ class BrakeControl
             release("expiry");
             return;
         }
+        if (!active) {
+            active = true;
+            start = simTime();
+            initialSpeed = mobility->getCurrentVelocity().length();
+            owner->emit(cComponent::registerSignal("brakeApplied"), 1L);
+        }
         // A cap for the next controller tick, referenced to the initial speed.
         // SUMO still constrains the actual acceleration and the submission time.
         const auto next = std::min(expiry, simTime() + interval);
@@ -49,8 +56,11 @@ class BrakeControl
     explicit BrakeControl(cSimpleModule *owner) : owner(owner) {}
     ~BrakeControl() { owner->cancelAndDelete(timer); }
 
-    void initialize(SumoMobility *target)
+    void initialize(SumoMobility *target, simtime_t delay = SIMTIME_ZERO)
     {
+        if (delay < SIMTIME_ZERO)
+            throw cRuntimeError("Brake actuator delay must be nonnegative");
+        actuatorDelay = delay;
         mobility = target;
         if (owner->par("authenticated").boolValue()) {
             auto initial = owner->par("initialFreshness").intValue();
@@ -76,9 +86,10 @@ class BrakeControl
 
     void release(const char *reason)
     {
+        if (timer)
+            owner->cancelEvent(timer); // Also cancel a pending ramp on shutdown or withdrawal.
         if (active) {
             active = false;
-            owner->cancelEvent(timer);
             if (mobility)
                 mobility->releaseSpeedLimit(owner);
             owner->emit(cComponent::registerSignal("brakeReleased"), 1L);
@@ -166,13 +177,15 @@ class BrakeControl
             }
             else {
                 disposition = active ? "update" : "apply";
-                if (!active) {
-                    active = true;
-                    start = simTime();
-                    initialSpeed = mobility->getCurrentVelocity().length();
-                    owner->emit(cComponent::registerSignal("brakeApplied"), 1L);
+                if (!active && actuatorDelay > SIMTIME_ZERO) {
+                    // A newer target may replace the pending one without
+                    // restarting the actuator. Check expiry again at onset.
+                    disposition = "pending";
+                    if (!timer->isScheduled())
+                        owner->scheduleAfter(actuatorDelay, timer);
                 }
-                updateTarget();
+                else
+                    updateTarget();
             }
             if (command.decelerationTenths == 0 || command.expirationMs() > nowMs)
                 owner->emit(cComponent::registerSignal("brakeSerial"), static_cast<long>(command.serial), &packet);
@@ -195,7 +208,7 @@ class BrakeCommandSink : public ApplicationBase
     {
         ApplicationBase::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
-            control.initialize(getModuleFromPar<SumoMobility>(par("mobilityModule"), this));
+            control.initialize(getModuleFromPar<SumoMobility>(par("mobilityModule"), this), par("actuatorDelay"));
             if (par("protectedSnapshot")) {
                 auto id = par("dataId").intValue();
                 if (id < 0 || id > 65535)
@@ -221,6 +234,13 @@ class BrakeCommandSink : public ApplicationBase
     {
         if (!control.handleTimer(message)) {
             std::unique_ptr<Packet> packet(check_and_cast<Packet *>(message));
+            if (par("idealControl").boolValue()) {
+                if (!packet->arrivedOn("idealIn"))
+                    throw cRuntimeError("Ideal brake control requires direct delivery");
+                return control.receive(*packet, "ideal");
+            }
+            if (packet->arrivedOn("idealIn"))
+                throw cRuntimeError("Direct delivery disabled on this brake sink");
             int length = (receiver ? 12 : 8) + (par("authenticated").boolValue() ? 4 : 0);
             control.submit(*packet, receiver, par("transport").stringValue(), length);
         }

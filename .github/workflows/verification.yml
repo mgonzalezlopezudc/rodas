@@ -376,7 +376,7 @@ jobs:
           unset OMNETPP_NED_PACKAGE_EXCLUSIONS
           experiments=(acf policing management wakeup recovery readiness unlock reconnect import edge backbone)
           if [[ "$EXTENDED" == true ]]; then
-            experiments+=(perception authentication freshness vehicle sign sidelink cpm multi)
+            experiments+=(perception authentication freshness vehicle sign sidelink cpm multi emergency)
             /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/reference" pycryptodomex==3.24.2 pycrate==0.8.1
             export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
             mkdir "$RUNNER_TEMP/asn"

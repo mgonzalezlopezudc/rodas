@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Braking at a blind crossing · RODAS</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 18 11 2h10L11 18zm14 0L25 2h6L21 18z"/></svg> RODAS <span>/</span> Automotive</div>
+      <h1>Braking at a blind crossing</h1>
+    </div>
+    <label>Recorded run <select id="run"></select></label>
+  </header>
+  <p id="description"></p>
+  <noscript>Enable JavaScript to inspect the recorded runs.</noscript>
+  <div class="replay">
+    <section aria-label="Road replay">
+      <div class="scene">
+        <canvas id="street" role="img"></canvas>
+        <div class="speed"><span id="speed"></span> km/h</div>
+        <button id="view" aria-pressed="false">Top view</button>
+        <div id="route" hidden>
+          <div class="stops">
+            <span>CPU</span><span>CAN FD</span><span>Gateway</span><span>Ethernet</span>
+            <span>CAN 2</span><span>Verify</span><span>Sink</span>
+            <div class="line"><div id="packet"></div></div>
+          </div>
+          <div class="timing">
+            <span id="hold"></span>
+            <div class="meter"><div id="elapsed"></div><div id="deadline"></div></div>
+            <strong id="spent"></strong>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="play">Play</button>
+        <button id="reset" title="Return to start" aria-label="Return to start">↺</button>
+        <input type="range" id="time" aria-label="Simulation time" step="any">
+        <output id="clock"></output>
+      </div>
+      <div class="live">
+        <div>Local sighting <strong id="local"></strong></div>
+        <div>Accepted reports <strong id="reports"></strong></div>
+        <div>Uplink queue <strong id="depth"></strong></div>
+      </div>
+      <div class="caption"><strong id="stage"></strong> <span id="detail"></span></div>
+    </section>
+    <section class="log">
+      <h2>Event trace</h2>
+      <p>Choose an event to inspect it.</p>
+      <div id="events"></div>
+      <button id="closest">Closest approach <span></span></button>
+    </section>
+  </div>
+  <div class="results">
+    <section>
+      <h2>Car front relative to crossing <span>m</span></h2>
+      <div class="legend"><i></i><span id="current"></span> <i class="dashed"></i><label>Compare with <select id="compare" aria-label="Comparison run"></select></label></div>
+      <canvas id="chart" role="img" aria-label="Car front position over time relative to the crossing"></canvas>
+    </section>
+    <section class="outcome">
+      <h2>Run summary</h2>
+      <div class="pair"><span>Minimum clearance</span><strong id="clearance"></strong></div>
+      <div class="pair"><span id="budgetLabel">Command to acceptance</span><strong id="delay"></strong></div>
+      <div class="track"><div id="bar"></div><div id="limit"></div></div>
+      <div class="pair"><span>0 ms</span><span id="budget"></span></div>
+    </section>
+  </div>
+  <details id="history">
+    <summary>Roadside reports of the walker</summary>
+    <p>Each row follows an observation from station 100 to the car. Select a time to inspect that step in the replay.</p>
+    <table>
+      <thead><tr><th>Track ID</th><th>Measured</th><th>Submitted</th><th>Accepted</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+  <footer>
+    SUMO supplies the road samples and OMNeT++ records the network events. The illustration interpolates positions between samples.
+    Speed uses the last recorded sample. Playback pauses briefly at each event so you can follow the message.
+    The local sighting and the zone switch’s uplink queue show the latest recorded values at the selected time.
+    Clearance subtracts the walker’s 0.30 m radius from the distance to the car’s footprint. A negative value means overlap.
+    The moving packet shows the order of the onboard events. Positions along its path, signal lines and scenery are illustrative.
+  </footer>
+</main>
+</body>
+</html>

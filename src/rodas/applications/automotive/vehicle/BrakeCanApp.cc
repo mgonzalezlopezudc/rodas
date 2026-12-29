@@ -24,6 +24,9 @@ class BrakeCanApp : public can::CanApp, public cListener
   protected:
     opp_component_ptr<DenmService> denm;
     opp_component_ptr<cModule> crossingDetector;
+    opp_component_ptr<cModule> perception;
+    opp_component_ptr<cModule> directSink;
+    uint16_t lifetimeMs = 0;
     opp_component_ptr<ItsPosition> position;
     std::map<its::DenmActionId, int64_t> deadlinesMs;
     bool multiEvent = false;
@@ -87,6 +90,25 @@ class BrakeCanApp : public can::CanApp, public cListener
                     throw cRuntimeError("Brake CPU requires multi-event snapshots");
                 processor = getModuleFromPar<cModule>(par("processorModule"), this);
             }
+            if (!par("perceptionModule").stdstringValue().empty()) {
+                if (!security || !par("crossingDetectorModule").stdstringValue().empty())
+                    throw cRuntimeError("Local risk requires authenticated snapshots and a single perception source");
+                simtime_t lifetime = par("commandLifetime");
+                auto ms = lifetime.inUnit(SIMTIME_MS);
+                if (ms < 1 || ms > UINT16_MAX || lifetime != SimTime(ms, SIMTIME_MS))
+                    throw cRuntimeError("Local brake command lifetime must be 1..65535 whole milliseconds");
+                lifetimeMs = ms;
+                if (!par("directSinkModule").stdstringValue().empty()) {
+                    directSink = getModuleFromPar<cModule>(par("directSinkModule"), this);
+                    if (!directSink->par("idealControl").boolValue() || !fault.empty())
+                        throw cRuntimeError("Direct brake delivery requires ideal control and no security fault");
+                }
+                perception = getModuleFromPar<cModule>(par("perceptionModule"), this);
+                perception->subscribe("risk", this);
+                return;
+            }
+            if (!par("directSinkModule").stdstringValue().empty())
+                throw cRuntimeError("Direct brake delivery requires a local perception source");
             denm = getModuleFromPar<DenmService>(par("denmModule"), this);
             denm->subscribe("denmReceived", this);
             if (!par("crossingDetectorModule").stdstringValue().empty()) {
@@ -172,6 +194,22 @@ class BrakeCanApp : public can::CanApp, public cListener
     void receiveSignal(cComponent *source, simsignal_t, intval_t value, cObject *details) override
     {
         Enter_Method_Silent();
+        if (perception && source == perception.get()) {
+            // Latch before CPU submission so a second risk during processing
+            // cannot restart the command or extend its original deadline.
+            if (value != 1 || !isUp() || serial != 0)
+                return;
+            auto nowMs = simTime().inUnit(SIMTIME_MS);
+            if (nowMs < 0 || nowMs > UINT32_MAX)
+                throw cRuntimeError("Brake command needs a 32-bit simulation time in ms");
+            command = {++serial, static_cast<uint32_t>(nowMs), lifetimeMs, decelerationTenths, false};
+            emit(registerSignal("brakeCommandSerial"), long(command.serial));
+            if (directSink)
+                sendDirect(new Packet("idealBrake", makeShared<BytesChunk>(command.encode())), directSink, "idealIn");
+            else
+                submitCommand();
+            return;
+        }
         if (crossingDetector && source == crossingDetector.get()) {
             if (value && isUp() && numSent == 0)
                 submitCommand();
@@ -241,6 +279,8 @@ class BrakeCanApp : public can::CanApp, public cListener
   public:
     ~BrakeCanApp() override
     {
+        if (perception)
+            perception->unsubscribe("risk", this);
         if (crossingDetector)
             crossingDetector->unsubscribe("crossingRisk", this);
         if (denm) {

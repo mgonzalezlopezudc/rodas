@@ -15,6 +15,9 @@ simple BrakeCanApp extends CanApp
 {
     parameters:
         string denmModule = default("^.^.rear.denm");
+        string perceptionModule = default(""); // Use the first local risk instead of DENM in authenticated multi-event mode.
+        double commandLifetime @unit(s) = default(5s); // Local snapshot lifetime from generation, in whole milliseconds.
+        string directSinkModule = default(""); // Ideal comparison only. Send the local snapshot directly to an idealControl sink.
         string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.
         bool acceptCrossingRisk = default(false); // Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
@@ -39,7 +42,7 @@ simple BrakeCanApp extends CanApp
         @display("i=rodas/brake_actuator");
         @lifecycleSupport;
         @signal[brakeCommand](type=long);
-        @signal[brakeCommandSerial](type=long); // Snapshot serial. Details carry the DENM that triggered this snapshot.
+        @signal[brakeCommandSerial](type=long); // Snapshot serial. DENM-triggered snapshots carry the warning in details.
         @signal[brakeActionCount](type=long); // Number of active warning IDs in each outgoing snapshot.
         @statistic[brakeCommand](record=vector,count);
         @statistic[brakeCommandSerial](record=vector);
@@ -104,6 +107,8 @@ simple BrakeCommandSink extends SimpleModule
         @signal[receiverState](type=long);
         @statistic[profileResult](record=vector);
         @statistic[receiverState](record=vector);
+        bool idealControl = default(false); // Accept only direct snapshots, bypassing transport, processing and verification.
+        double actuatorDelay @unit(s) = default(0s); // Delay from acceptance to the start of the braking ramp.
         string transport = default("Ethernet"); // Transport name in event logs.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates.
         @class(::inet::automotive::BrakeCommandSink);
@@ -118,4 +123,5 @@ simple BrakeCommandSink extends SimpleModule
     gates:
         input in; // Eight or twelve bytes plus the optional four-byte security suffix.
         input completedJob @directIn;
+        input idealIn @directIn;
 }

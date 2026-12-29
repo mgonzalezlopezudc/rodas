@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Cooperative emergency braking, 29 December 2026](reports/black-box/16/README.md) | 47 runs passed per extended build. The CSV and replay data matched across modes. | One independently reviewed checker, four altered observations rejected and eight existing vehicle cases repeated in release. |
 | [Multi-object perception, 29 December 2026](reports/black-box/15/README.md) | 46 crossing runs and two native fixtures passed in each extended mode. | Debug and release summaries matched. Three altered release observations failed on replay. The full native suite was outside this review. |
 | [Clock recovery and J1939 transport, 26 December 2026](reports/black-box/14/README.md) | 11 cases passed on stock and extended release builds. Extended debug results matched on replay. | Three timing and eight CAN scenarios. Seven altered observations failed as expected per build. Linux supplied two independent 20-byte exchanges. |
 | [Automotive communications, 26 December 2026](reports/black-box/13/README.md) | 24 selected fixtures passed per build. Release comparisons passed in 76 extended and 49 stock runs. | The 49 wired runs are a subset repeated on stock INET. Five native negative controls failed as expected per build and five altered scenario observations failed on replay. |
@@ -54,16 +55,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**63 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**64 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 149 | 793 |
+| Regression | 150 | 796 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **270** | **1115** |
+| **Total** | **271** | **1118** |
 
 ## Open claims
 
@@ -123,6 +124,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/connected`](#examplesautomotiveconnected) | 2 | 0 | 1 | 1 | 0 | 0 |
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/edge`](#examplesautomotiveedge) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/emergency`](#examplesautomotiveemergency) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/freshness`](#examplesautomotivefreshness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/gateway`](#examplesautomotivegateway) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/import`](#examplesautomotiveimport) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -209,6 +211,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/edge/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | One matching receiver capture record per source per release window in each CAN FD and PLCA run |
+
+### `examples/automotive/emergency`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/emergency/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Sampled collision course and braking response |
 
 ### `examples/automotive/freshness`
 
