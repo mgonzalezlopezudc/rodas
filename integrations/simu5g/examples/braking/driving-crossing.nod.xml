@@ -1,0 +1,7 @@
+<nodes>
+    <node id="west" x="0" y="100"/>
+    <node id="junction" x="100" y="100" type="priority"/>
+    <node id="east" x="300" y="100"/>
+    <node id="north" x="100" y="200"/>
+    <node id="south" x="100" y="0"/>
+</nodes>

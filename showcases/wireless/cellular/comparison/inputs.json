@@ -1,0 +1,2179 @@
+{
+  "manifests": [
+    {
+      "args": {
+        "jobs": 3,
+        "periods": 4,
+        "sizes": [
+          10,
+          50,
+          100
+        ],
+        "roads": [
+          "highway",
+          "urban",
+          "rural",
+          "tunnel"
+        ],
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "paths": [
+          "PC5",
+          "G5",
+          "Uu",
+          "MEC"
+        ]
+      },
+      "cases": [
+        [
+          "highway",
+          100,
+          1
+        ],
+        [
+          "highway",
+          100,
+          2
+        ],
+        [
+          "highway",
+          100,
+          3
+        ],
+        [
+          "urban",
+          100,
+          1
+        ],
+        [
+          "urban",
+          100,
+          2
+        ],
+        [
+          "urban",
+          100,
+          3
+        ],
+        [
+          "rural",
+          100,
+          1
+        ],
+        [
+          "rural",
+          100,
+          2
+        ],
+        [
+          "rural",
+          100,
+          3
+        ],
+        [
+          "tunnel",
+          100,
+          1
+        ],
+        [
+          "tunnel",
+          100,
+          2
+        ],
+        [
+          "tunnel",
+          100,
+          3
+        ],
+        [
+          "highway",
+          50,
+          1
+        ],
+        [
+          "highway",
+          50,
+          2
+        ],
+        [
+          "highway",
+          50,
+          3
+        ],
+        [
+          "urban",
+          50,
+          1
+        ],
+        [
+          "urban",
+          50,
+          2
+        ],
+        [
+          "urban",
+          50,
+          3
+        ],
+        [
+          "rural",
+          50,
+          1
+        ],
+        [
+          "rural",
+          50,
+          2
+        ],
+        [
+          "rural",
+          50,
+          3
+        ],
+        [
+          "tunnel",
+          50,
+          1
+        ],
+        [
+          "tunnel",
+          50,
+          2
+        ],
+        [
+          "tunnel",
+          50,
+          3
+        ],
+        [
+          "highway",
+          10,
+          1
+        ],
+        [
+          "highway",
+          10,
+          2
+        ],
+        [
+          "highway",
+          10,
+          3
+        ],
+        [
+          "urban",
+          10,
+          1
+        ],
+        [
+          "urban",
+          10,
+          2
+        ],
+        [
+          "urban",
+          10,
+          3
+        ],
+        [
+          "rural",
+          10,
+          1
+        ],
+        [
+          "rural",
+          10,
+          2
+        ],
+        [
+          "rural",
+          10,
+          3
+        ],
+        [
+          "tunnel",
+          10,
+          1
+        ],
+        [
+          "tunnel",
+          10,
+          2
+        ],
+        [
+          "tunnel",
+          10,
+          3
+        ]
+      ],
+      "libraries": {
+        "libRODAS_ext.so": "01e00d3d4dbd1d1ac73e872d4684db30c67d0f246d861a9fad4db39024846c51",
+        "libRODAS_ext_5G.so": "23b7e148f037e680f61f77d0049bcd1cb209ea3d43002b09c8deb101f035e74b",
+        "libINET.so": "028b04da2f878fda52e2a01fcaddc8a7e264bbf7e472b65effb54490d315aa90",
+        "libsimu5g.so": "c13a65874846b65f8db44d49a19a8e872716d82c0c54f4c0aca4e45af763d86a"
+      },
+      "sumo": "Eclipse SUMO sumo 1.25.0"
+    },
+    {
+      "args": {
+        "jobs": 4,
+        "periods": 4,
+        "sizes": [
+          250,
+          500
+        ],
+        "roads": [
+          "highway",
+          "urban",
+          "rural",
+          "tunnel"
+        ],
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "paths": [
+          "PC5",
+          "G5",
+          "Uu",
+          "MEC"
+        ]
+      },
+      "cases": [
+        [
+          "highway",
+          500,
+          1
+        ],
+        [
+          "highway",
+          500,
+          2
+        ],
+        [
+          "highway",
+          500,
+          3
+        ],
+        [
+          "urban",
+          500,
+          1
+        ],
+        [
+          "urban",
+          500,
+          2
+        ],
+        [
+          "urban",
+          500,
+          3
+        ],
+        [
+          "rural",
+          500,
+          1
+        ],
+        [
+          "rural",
+          500,
+          2
+        ],
+        [
+          "rural",
+          500,
+          3
+        ],
+        [
+          "tunnel",
+          500,
+          1
+        ],
+        [
+          "tunnel",
+          500,
+          2
+        ],
+        [
+          "tunnel",
+          500,
+          3
+        ],
+        [
+          "highway",
+          250,
+          1
+        ],
+        [
+          "highway",
+          250,
+          2
+        ],
+        [
+          "highway",
+          250,
+          3
+        ],
+        [
+          "urban",
+          250,
+          1
+        ],
+        [
+          "urban",
+          250,
+          2
+        ],
+        [
+          "urban",
+          250,
+          3
+        ],
+        [
+          "rural",
+          250,
+          1
+        ],
+        [
+          "rural",
+          250,
+          2
+        ],
+        [
+          "rural",
+          250,
+          3
+        ],
+        [
+          "tunnel",
+          250,
+          1
+        ],
+        [
+          "tunnel",
+          250,
+          2
+        ],
+        [
+          "tunnel",
+          250,
+          3
+        ]
+      ],
+      "libraries": {
+        "libRODAS_ext.so": "01e00d3d4dbd1d1ac73e872d4684db30c67d0f246d861a9fad4db39024846c51",
+        "libRODAS_ext_5G.so": "23b7e148f037e680f61f77d0049bcd1cb209ea3d43002b09c8deb101f035e74b",
+        "libINET.so": "028b04da2f878fda52e2a01fcaddc8a7e264bbf7e472b65effb54490d315aa90",
+        "libsimu5g.so": "c13a65874846b65f8db44d49a19a8e872716d82c0c54f4c0aca4e45af763d86a"
+      },
+      "sumo": "Eclipse SUMO sumo 1.25.0"
+    }
+  ],
+  "trials": [
+    {
+      "scenario": "highway",
+      "cars": 100,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "3a3504ec7237e1ce4722a17dcf06992034019c69a801877c6e085db762deb760",
+        "mobility.csv": "9ba5f65071d1d6640ebe92a0946c9b232d2f379410022e62c55bcabce721291e",
+        "motion.txt": "b9cb642304f52d8e07c0e05c5f199e241f23b38465613846f73fa5ab7ef7fea7",
+        "collisions.xml": "d7babfee37c3d61858b829362326e8b1b23bbd3c281e28e66b744fdb9ee50adb"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:39:42-1796190",
+          "sha256": "d95b49ccd65d29cfb612d0de7789128b7cb00afad03abd5beaf404562c9066f0"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:39:48-1796384",
+          "sha256": "27f8652731bdec3e7aa2f1d4f470ca05b1c75d43e3190080e9f19b547f206a3b"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:40:06-1797336",
+          "sha256": "c4bb46151972ebe78af5715f0d348c0188ee47ad25548f9383d9774abc1ad978"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:40:35-1798988",
+          "sha256": "eff5ff53e9a87771f99cb758f6699d8279fb1ed51dcd78d00c58589e4054159c"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 100,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "840d3fa4471906427dbd3d242aa8b8b2be6fbdcc517da84a52d4be7a4f9903fe",
+        "mobility.csv": "2faa4a72d05a135cc1c9612bd870d28138245fe1cac00da7916b341f6e4b142a",
+        "motion.txt": "5b53cfb5396b95e014445be5451508ac74c7d29c1da6ebc98fe87cdc44a6d3d5",
+        "collisions.xml": "745d4c9297bb98bb0395d0cc5dd971c65dc97ba713b963bed0ca2a26bfaf7ad7"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:39:42-1796189",
+          "sha256": "623a0f8da719e20ab388d6c1f94cb4ea8df0ff580ad7a725df6757ef709421ce"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:39:49-1796370",
+          "sha256": "fb71fa0ea7ae3bcbeb2b9bd15bd6dd23e229ee42cae8794f0b1a4c739585aa36"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:40:11-1797447",
+          "sha256": "95728f83822a90c7317f95f033c6488fe7708869f1d3715d67c93fd79aefe37e"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:40:42-1799323",
+          "sha256": "f1280fdaa9007a642e6706b7c97f587ee9812512e54952585037b178b0553d6d"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 100,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "528ca16eff128a728a571dd60b1f72101d71928549b12ff273063b2ae949e146",
+        "mobility.csv": "320ec06b1b4d3c0f66b83e8759262f246b6de1bf1bc18ff84dbfac58c890500e",
+        "motion.txt": "dbee5c640829565e6251093d5367af82ab7da23450dba18f9653f8664d929311",
+        "collisions.xml": "1f479223b366c2d8f12ba9a0a84f8ea1200395a125f5587acc07d33afaaa525f"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:39:43-1796140",
+          "sha256": "1c33a63963218cb7dd5a3a9fc1ea78d155b26575be43a7cec4a4ba7811993eb4"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:39:48-1796340",
+          "sha256": "9c5cbcf7aa6d611ba5f5ce822544beb97ee56a95f82dcc332cde50bc20246e31"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:40:08-1797310",
+          "sha256": "ba9dc8f7e5690a81bd0c1fb8d95e4e818098b3f8adbb49d6a45531d4405b021a"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:40:41-1799369",
+          "sha256": "9394b105edfe964d89100d06d5ba31eb18d77251ad847d0fba8350c976ba7ac2"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 100,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "a0518470ced4083ab0614c6c57f464b14233efb06fd843f64252a1551b63072c",
+        "mobility.csv": "903410c49232fc72aa963fd46daf702075a474dbcf60fc9cfcd6419c7bc7b9ea",
+        "motion.txt": "8fa16b9bf8d18cc259db735fbf5dfa7ad453bb01b1a0a4e95fbe8c0b66bb0c98",
+        "collisions.xml": "0dc5940ec1e6d868b9540a98fed8a55d596975ef17ed283efb41ed71493d0d25"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:01-1800448",
+          "sha256": "ee3b47babc1177cef67dc7c446f9ecf5550c5f1370827e4bd076444abfeb234d"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:41:03-1800705",
+          "sha256": "c66d435c7ab2c11c9b4f3999f9c458d1538a53e3a66a808072ada20ff180ac45"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:41:16-1801271",
+          "sha256": "96a2c0c1391316a86585f333a59e9f66a6b3c34d6e8238bf7f9a47e6db1c75fa"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:41:41-1802664",
+          "sha256": "9caabc1f1a95416ebaf436b55f8097a76827dea936a52b5c85309bae242fd9c5"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 100,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "f6153008e541421184072c29228b69f2b52f166a999a443bfa3d28108dd25dff",
+        "mobility.csv": "001204ca3f72b27bb990cd528852491e5a3aaa0da463f5a3366edfb193a1108b",
+        "motion.txt": "f648a81648d95301331dcb77d2f726a8493dd92a48760e2a643d7da22965e15e",
+        "collisions.xml": "322ff873fbd779609bdd756182cc5ef6904fcd6064d5f0c5009355cb0d3ee353"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:07-1800888",
+          "sha256": "d324a8aef06a454bad998cbaa50bc0b8b81a902f79a089fc7960e3e34a100249"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:41:10-1801054",
+          "sha256": "32a688bdd58acb1dadfaf97ff8d62b19412469bb68e9ecfa44c4b9ad2bb916cc"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:41:23-1801504",
+          "sha256": "beca95c0426b26e83d0b1ec0889ef0dded6624e2e33fb246bca04851af755999"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:41:54-1803260",
+          "sha256": "1fd21f474b4d3efa5c8d26bb6de2f3cacd5454bdeae7fa93a7428c4021e3cd56"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 100,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "53eed93274cb88c5743c412f8c2188932ce3a804513593bb9747a15c3997a748",
+        "mobility.csv": "48822b5240cee3a1a653d22413265b10b6cbf3ccb2f7ae0ba2b2c87f7ba9cb25",
+        "motion.txt": "4009adf453b3fcfc4ef2da0607de6a49b1b54454861fe03fc0209e1a911306c8",
+        "collisions.xml": "c03c563dcc5c673d6b4aa4b453de744e19051a8ac500495cc32053ecac3c1f8a"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:07-1800914",
+          "sha256": "eb71faae7ee8d072c2bbf468cda827781d400cc04ee63c12634878c7cfe9973d"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:41:10-1801062",
+          "sha256": "62df521d0d817c7b73c876136c76c71b3d788ff17cbcfb8f7e19b1e37b95baf5"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:41:21-1801523",
+          "sha256": "9ec099acba22e7e7212084ee6d686aca9ece6dfd1bc5080c54d7eb574d2204a8"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:41:52-1803370",
+          "sha256": "fefc3527f6d8a185736166261dfb8883353201f9489c45a71cceac214e83e486"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 100,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "8409c407b382f4ef72e793fccce071413e91f7359f9ac9744b760908052fc4f5",
+        "mobility.csv": "4f3d138c8b0c062d69fe00d58ebe667f2b7224078d88ed0855090ea4fd6c0182",
+        "motion.txt": "fa117c14b5fa6fa800d469893033a690406bc46f182b03c0eb8037bfacb7e265",
+        "collisions.xml": "ed42e85e6953d4e34299863720c7fb20954f599a39d3b6855e9cdf9be72af0f0"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:42:17-1804451",
+          "sha256": "0821964c8012e5574563cdc16e26e371b1cb20bd1a1ee40c07a7009c334489da"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:42:20-1804592",
+          "sha256": "c38e56403cd0fb55381625186c1c0b2bec913895de1a46ef12224789f11d4582"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:42:45-1805594",
+          "sha256": "65deab8a2d74997baad020b72253bd30214e9660ecd6e4d9f23596440f7bd5c5"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:43:26-1813148",
+          "sha256": "e3cf535f556f5ca0ff75f1b6b7b16c2bfde7f0dfe686ab4e061f89e9ee8cdf9a"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 100,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "442306fd6298bb317b9464144e25837143f8fa8fb2a57482640c74635ce95d17",
+        "mobility.csv": "805657c9d35705471271a18e3172d3e8a5916e193239ba7d3215e22ee01cf318",
+        "motion.txt": "6947219d60f906556ba00c99f0488777dea15aa8cb1b1578b611a9b5f0cc4ebd",
+        "collisions.xml": "ec99cc7765025d6433b0f99205dbf00c04b341ea15eb152e8b646e25d30285ee"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:42:23-1804670",
+          "sha256": "7434ce8059b2891c9bea6fe9e9fc768a0c9bf5260a267542be8f8820ed7d51ff"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:42:25-1804770",
+          "sha256": "f7ed82580f0a0860231428ba592042bec0d5ea454d34ba4663771ffd4dd776ae"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:42:46-1805891",
+          "sha256": "f7666ab49808610da76f3cffdd3a7712a7def7f56005ec022e05038846e2cfca"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:43:31-1813686",
+          "sha256": "b8c0df2f4a33b62c636d34e56751011dd17bc6a5ef7b89a920816ebb3838db1f"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 100,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "419a9b7dc6e4a347acc7e6e42cf671caa9c4fed934e43726eb9ce6dfdd21fd09",
+        "mobility.csv": "e46aa775ebf2a6c3a2ac23181375661fb612e5455d6c6a1abf2590234b5903de",
+        "motion.txt": "adb6e6d6b5aaebf15c5739dc09d4af0d9246fda2f4186472d9e61a64d5a04fc8",
+        "collisions.xml": "ddf495e39ab40f55bd9c999b82ae474d5799d248c984f5a7945732d997d0fc2c"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:42:28-1804796",
+          "sha256": "7e00db5ecbc5f428a7f1a322177458e3d22910ff1ee20ed6ea53f6926685823e"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:42:34-1805013",
+          "sha256": "2c8aaa442df87c05ce14a09e6db0eec7a6c0c71b0939b7393113cc04332d51e5"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:42:57-1807609",
+          "sha256": "dc458bd8dc4372b0994abd2a6dd1f558dd5b9565ac545b6e47f16b82623d103e"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:43:36-1815054",
+          "sha256": "71c11053d38b824561863fd6f2fdfb078bd89d0dc618c03bbbf0e7a6a552725e"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 100,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "01d9c99f2d5fff14bb01df38f05431c2d4b261334149743b73376aad23da1961",
+        "mobility.csv": "6df4d8cf3dff4f6aed20978f73d6530aca24090f0aa77a05862876f9d8e60fb6",
+        "motion.txt": "a4779bdf47ef58025d0b233509f0b800f47e86434c1c9df643ba336e1a2882ed",
+        "collisions.xml": "bdaebebeddd43fdcc9d330e64dc82588076a0471621e3b519a515c2ece2c24d6"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:44:08-1820081",
+          "sha256": "0df4fec0cea9caabdfe523e2f954e16d024575417b8370f6c533c80bcc5a0b26"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:44:15-1820604",
+          "sha256": "a9b7930df79a2dae037ccd2b51402fab29977f3f3a50653ad6e110e587527ab5"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:44:35-1822828",
+          "sha256": "cf597711ef6ab127df983dec530209e6af1bffad5cfa097af71c8aac182a95b1"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:45:18-1826967",
+          "sha256": "a13828182cf2bef48d289696c9a8a1b14d1df1a3bc6456f79eaea7ce6b991a15"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 100,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "bd64db2187baa8f3047f1ef5768f0492a5191eed8d2ae88b4d1721f2ded980f2",
+        "mobility.csv": "12cf572963e28c742edba197153f08797d720f93227b998ecaa41b6340a5ea29",
+        "motion.txt": "648515e07fa9718f9c26f385571a65c6586c174ad4d1acb349b47984518943cb",
+        "collisions.xml": "bf2cf9bee01eed5631d439c52c84f3bc0795d56d1401ce9c6997801d8d4ff36d"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:44:11-1820192",
+          "sha256": "e7cbf601329f981dae0eba4b80550f1528615e32f1c3648ce7b9a085bff466c6"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:44:18-1821106",
+          "sha256": "eed64550c10c004cedce9bca57ae834b3e06faec637c61d283d2a98720712dfd"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:44:40-1823222",
+          "sha256": "ba4ff94b6226b87e86a61677e32ef10a1272c1e266f65a026569213f5346602a"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:45:17-1826975",
+          "sha256": "d1e7b6142beb81925cdfd1feba50590b6bd8f80f901480144dbebcafc96899cd"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 100,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "1a66ddc8288cafbe91cb4058102aad3da81608c28603bb08c0b06db89eb5296e",
+        "mobility.csv": "34a22a7b9d8f68cc84530708d5c26b1162591b124d8b4e7bffd2274cf9213b05",
+        "motion.txt": "2fa1d6700d38cf7c2b9eabc3eabe73ebbf78f83edf39daea033d0646de421d62",
+        "collisions.xml": "b2d937220ecb96e7fda8965bc302d6d2870777014f39539955eaffc26056c90b"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:44:17-1821178",
+          "sha256": "d809968224ac06994b7ed6f620bcd6ea816952e9665f2046c7f0d592cd70b461"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:44:22-1821661",
+          "sha256": "d9a6efefe51c700524c505c02d57bfb8bdc31a0dd460cd0c5b769df16f0231c7"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:44:46-1823728",
+          "sha256": "b1c2a5445f9ccf5cc7ef135d9135604029f10df8b82b6dc18a77f189a441b33f"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:45:31-1828452",
+          "sha256": "9d29246d4eff2b5e266a8b7fa201918f82a7c971ff4fffc5a52d6f43479fbfae"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 50,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "a4244f0c53eca3be89cc0c08d87020d1f7cc8888a9a4f04ad7740e9a95fac887",
+        "mobility.csv": "f9153a1278610bb9f1296fe3461f8593821d781bc42c967e58a6e9a3909e18e7",
+        "motion.txt": "0c6c919653703f6adffb5c1dd889eb3190939c6520bacb7c067dc3ed58cd4312",
+        "collisions.xml": "f59c39e7d95fc332d5686771154e3f0f2d56b41d3cda7f409db712055d718534"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:46:01-1832339",
+          "sha256": "4510918c5ef35730761293226dde1191342eca40015bf8605000592cb1975bd4"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:46:07-1832733",
+          "sha256": "eb3a7d2013404072b1e573e73fc8300103c37ca6511ebd0bf2bedd653ada5fd2"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:46:18-1834361",
+          "sha256": "c9c848b6990f62bd3aad282db76571122fa690b911f040c1282876f842c6e7cf"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:46:44-1836546",
+          "sha256": "85b2c4e0c1a4254c4fa5ff93c1b425b13841a4bbd41fb68eff0efc1d6354b025"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 50,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "c27bfc1828db171f32b090631973b517bfea6aba614f705223c6965f3fad66e1",
+        "mobility.csv": "db8e83215e86fc9f22c69572b37a92be3e964ec799cdd5ceb20e125d1f4059c6",
+        "motion.txt": "0afa1329c6ff8a4b512e52667de92c1eb3d21b649fd65839919f0a9bab673804",
+        "collisions.xml": "d0da90e111f8ca1addeae18e10dac72b5e9206defdee3c24b8dd7148b005e17e"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:46:06-1832690",
+          "sha256": "acd8282df71df7b7723f6e7012b4cb94e239f28374ce9487d4d4b4c4108422d4"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:46:13-1833478",
+          "sha256": "085188cfcaa4cce696ccd396c06b8619a02256feee5441468ba0f18b27a6c8b5"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:46:23-1834942",
+          "sha256": "2aac62b2b14d59e674b13ad1012be433c71949a6aee9c556edfa788013a0b119"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:46:50-1837186",
+          "sha256": "392d0c6f927e78a684d036a25cf34fb12456c527cfbda4bff0836e0cd69db892"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 50,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "1ed7bc266193d4b90cbe27565e1913f4cf6a2f1a6f8be71cd621fd6db727d7bc",
+        "mobility.csv": "ff462e4acbab5b418e7e44551c7217e1e77551c604e5a8050e9be2cbad364b97",
+        "motion.txt": "9c03b3a06f23a36e9281d6f42c67ea811257acda7a45d194a8ddab133013665e",
+        "collisions.xml": "4be57287087898b43ecfb7ee29687518de9cb488cfb055f4de2c840435b6919d"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:46:24-1834581",
+          "sha256": "4e269023c027d8538bf94552b4201a12ac5bb1bc7137e16bd9f07dfc018f5ab6"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:46:31-1835477",
+          "sha256": "a403711a17fc07f27c1258d9d5998fce9713928a34a84a63925a0b30236258e4"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:46:45-1836615",
+          "sha256": "d204eb5c5c92b156bcc125c500ff8b75f254b20eeec77ba8b438000491bc8c1c"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:47:15-1840342",
+          "sha256": "abebb856ae6dd77e2db529dcee3fed0a046ffc2052c0bff5b7dcc18cae0dec6a"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 50,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "81cc4b92d0038026ee6236c32292eccba42d92d95f453f5a4293f483c5c7e548",
+        "mobility.csv": "7ff957112712acdb4662cfe1e5b410e3796959832b610a02abd81c56c2e5c067",
+        "motion.txt": "5d31e980a728aaf4da1b2b9a9b2ac80d1247414cd2a0f4e5e97371e44843d0e3",
+        "collisions.xml": "def860cb5f5eab4308453cd91288c3fe55a7ef2053836eeb79b61b6fbc671ab0"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:47:10-1839834",
+          "sha256": "89562cdbe05fecdcaf8dbcccdc89982ad2ff910c5cc1f15da9b74888b419c480"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:47:18-1840609",
+          "sha256": "46a9e30da93fad762db80ca2ebb1ef32edc99ecd936ef51d4069b2e4ddc10023"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:47:27-1842149",
+          "sha256": "507a4fd5b63b466b4b373e777423ba2af435c6efedcfd848ec4a0d7edae789fe"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:47:50-1844499",
+          "sha256": "bbe426d92246be232211d09e277dfec96d14eaa451656652e0ea50055bae055f"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 50,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "ba14a931c96cdf9d89f292975af1820fa0d2ff997fdaf4ee72002c1b20bdf67a",
+        "mobility.csv": "deb1cb66701bcb9487ae2f041f728bbfa42ec4c785b1fcc74bbab38257c96405",
+        "motion.txt": "00bf9c2da6e4989fa0fe13297453d0062d8d7d5833add87cf25055aa10b74710",
+        "collisions.xml": "10cb332b59406e12a1b7e26da627126d71bf340892d244405c4af23ca8453d89"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:47:15-1840636",
+          "sha256": "2b8cb8bfc3c9fb81639555cc7a502fa3a123f489d8a0913fa6bd2781a97aba38"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:47:21-1841148",
+          "sha256": "d3a3b2f6dccf501235179ff9ff3092dd955ac83632bc0d5b7f468b6594569920"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:47:33-1842754",
+          "sha256": "35bfbf76f68967258100fdb900fb99978a74e3564e87f1bc6dc19df4f26f9880"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:47:54-1845152",
+          "sha256": "23cceb96d0043b735e54b1e55851e32b1baaac4a9f5ccad49b9519b21df58320"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 50,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "3891249cf4432c4096a44dcf9d12b8692456efd2347d604682d1465bb5f6af8f",
+        "mobility.csv": "f0b6386e84eca3f1f2894016e0f4fbee3ab99a1b628574ab0e2cc440dd39b22a",
+        "motion.txt": "6de75a599615a32c275b1f892707fa1de71bc115086239e73a7f16edf9065a51",
+        "collisions.xml": "2ca903c43518d2e6c9875d3b404d824dbc112107d8defbb8c6f506d3b9f324bf"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:47:40-1843441",
+          "sha256": "bb0bcbdf25fc8fade450560e36ec9565b8aab363ad91574e6256dbf3dff7aec8"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:47:46-1844056",
+          "sha256": "fab2c3b8f2b2658ef73d8c46126b74aedae8965f756b93ca5b09de2dfe780f2f"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:47:59-1845793",
+          "sha256": "721df824f49ef3b0511b8fb7beaa9bef6c05e1bd273f3cbf5d4ae1c3cc7e489e"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:48:20-1847956",
+          "sha256": "c1aa724fd88c463478caea6effd36205fc5b8cb7c0fe70f52b5a04d35f0c5eb7"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 50,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "344f85641e23b9741d45c38b9e8b162085f80f2f7d3f882190dbf8012a633c41",
+        "mobility.csv": "4a6f99ea5cd79c3ba1ea8795eabb909ec86c03869699e7badcf7e30152da3ef7",
+        "motion.txt": "30d6cda96429249e82d726d54be5f5e1dd3fdecb749daa795b80ede21962d424",
+        "collisions.xml": "49737fc9a56116e31071448389f43254b7a269766809a3b0c21a389d33303b44"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:48:09-1846925",
+          "sha256": "15140ee3ed01fee3d5031bebbaf730d2bdfbb7e858578df397764a009c2c895a"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:48:14-1847263",
+          "sha256": "4230148a69168c344cae9b2ced9144b121596d06bbb714f770167d88bef9de1b"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:48:25-1848423",
+          "sha256": "2b7739b4a89761dade6c317b6b77dd05c2e672e9ee524d9caa5f5e8b8ab0c006"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:48:48-1850855",
+          "sha256": "018ac64bf1bdd7dc99e2f78cc05cfad46b26459842440d2f05f0489124fabaa3"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 50,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "2d46073dea75a8fb18d1735ecea1001b2fccfbb207245898ab2bfe8d3fd20168",
+        "mobility.csv": "1318a8e18ef4e4315a9ab162d9cc0349bbd9c7eb0aeac0b7c0294c2cff169601",
+        "motion.txt": "41b4f0c980c5e8e0d721a6b905b714d76609f2de9cb685cea09ad31a718b84d3",
+        "collisions.xml": "304b9ac7972c43d52b8a153f116fc6f1f9d6deb5664c6eea0521affbb5235b47"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:48:19-1847828",
+          "sha256": "02b6bde304817a40408cc3e6c97046b759485749a66873dd4e8e8ec4773fced9"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:48:24-1848319",
+          "sha256": "9b38c49165072f76cb91f0880cf6b50861b29110ed558e1de26016e71e9cfc7d"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:48:37-1849717",
+          "sha256": "dc7e082cafefff54b93fb21985732691ed59e11274cf1545ec1b2dc6bcefeca3"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:48:58-1852174",
+          "sha256": "1ae5dae021a78d7a1b9915e18c0e2452a65f7066e1ffc45fdf17cd368516b573"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 50,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "ba858df30fbea4be02f2c05337ff19c41f1a280204de25135f8df7028b9b82d9",
+        "mobility.csv": "1bca50a99ee1f1e23462d1abe1ab1b62c6e2b8c5b2cd849d07762d3fd28f4ea5",
+        "motion.txt": "80d0b8762ad7c5dc4753a4a54d46c7880dd077d3df4f86c797bc7e2b4a676e91",
+        "collisions.xml": "d905249befb07f774ba65329b1807701c58590974e538ddecd23a6ed8bd0bd0d"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:48:41-1850336",
+          "sha256": "34062fac4701c7f7775ae47ad4e756180443dcea8965af1d9bf9999b1b8967bd"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:48:44-1850678",
+          "sha256": "1c0f4f7d094461a50bb42d96ed9fe59ecd5f3fd38063b5cd50fb95838763a61f"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:48:52-1851501",
+          "sha256": "c8f02a4b002e9340f817fcb111d20cd9bec93ca39388e8a25332f391ee1b7b9f"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:49:16-1854780",
+          "sha256": "a6678fc16e3f291938491deec61d51c8f09cd90d321f49eacf42aa1110ebd990"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 50,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "290d483d086a4ae5b7b93229b04e61bf50b6fc168a27a1e11818399e35b905f2",
+        "mobility.csv": "38e20aa68ccb550ce3eb9b251ca7d9a966d1dd90d15ddd76b2005bd263fdacdf",
+        "motion.txt": "a065b5e20056324dda1c62bdc98d42bcbc204ea7d499e336206347ad182dd016",
+        "collisions.xml": "81a778167f6962a4601e27508cecd65dcf9ffe0f247d46d37e411730831f23f4"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:49:18-1854882",
+          "sha256": "ce68d3bb86f7f0df5912ee8d64264cc64025cdb14b159a7dd23b29a3665711cd"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:49:23-1856110",
+          "sha256": "d99e6b40bfb751a6eadac699c01eb7886e394b1f8ad53046b703695ba32689fd"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:49:37-1857897",
+          "sha256": "45b7f9f88a89e2e630404934140bbf0e4ef6f66bc3f06e182fa1e4a061a570e6"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:50:00-1861004",
+          "sha256": "e5a11923982cf99ee0230b03328c8bd95a376ec50b68ffb3bf45f0efa010c875"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 50,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "009411fb54c3930e5c779b3ed22db9f3b772b1e046e33fa112b3c9dc007ccde4",
+        "mobility.csv": "7b70d51e06d6d2ed816d29793a4dc728dece7f41dba04886177f378060d187b0",
+        "motion.txt": "beb0be0d54d75e2c1600fd09566aee9be5553daaccf5743afade2f335b9d0399",
+        "collisions.xml": "0eb843513573ff4b8de2e54e6649508c0b7486f5c2d35184ce80b3073ab35bdf"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:49:26-1856446",
+          "sha256": "410497fa99118e2ecae4fe246d6dc3ccfc6de73f02bf9b0e8cfafaaf81748c79"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:49:30-1857402",
+          "sha256": "b099810e7e7bbbe4cd582526d2582a67f2dd06694ddc099c81fc045737faeabb"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:49:42-1858303",
+          "sha256": "de4557532783cf5b909d2c1226102607e22aab5cfd6f9c5258fc6325cf4bc387"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:50:06-1861741",
+          "sha256": "abd42a26f1bb2de2dba76dd33bf5a5f47f0e2c8bf9e59a76387b124f879cdd0e"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 50,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "2698208aaf8ab98756c7b8464b153cca3d886a633016fa57def448eabf206a84",
+        "mobility.csv": "0d016bbce354e77e4e9769b4cadda24582d89f1610e96683e838eaff0e3d0307",
+        "motion.txt": "b9e8ac18dd5abe190601e0e600d87002ada72dec914856d4648d600422775e9d",
+        "collisions.xml": "35f9c0915ae34e01633ea75a65e2af08690807269bb95a5ed3c740c373e43ee0"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:49:43-1858814",
+          "sha256": "c3d7209d459e5cfb45f96823df965c3728b52938c7e534455372856e51fa47b7"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:49:47-1859438",
+          "sha256": "986710cf5f012ec78785479e892fac1bab45d6010c82bbc275899408bb61b83b"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:49:57-1860708",
+          "sha256": "4e72cb42f357c9a7e93f7e9dbb2218217c355d1de175ca1afda8fc12086c786d"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:50:22-1863549",
+          "sha256": "54aa4c12c8267d62d594e77340ec91a720b674f69da3ba6b2efde35ba08f5f41"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 10,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "6ffc13aca419e99e0adb1b5e5ec56b30a164f46559c443862cec14109c9d9d39",
+        "mobility.csv": "f1fd224c4498c9b15cc474bea362a092144d5788b02d859ef45f8a9fe15ca662",
+        "motion.txt": "5caad631e09cfb4366d46d7bf8d44d8e9b885e5b4c1340c77c19a18a2a8704b3",
+        "collisions.xml": "42ee11bdc720de028d02d1b91e379e82584cc1280cdc3d1eaa820284a25ef7c9"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:50:22-1863326",
+          "sha256": "8446970a009320e812f6b5a7f2d4e998bb9d53af17c1d0ee22ca9e46469fac36"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:50:28-1863986",
+          "sha256": "d3e20fcc6774cb9209b6988aac68aa19f6160b05ab0f4656222557172c596bba"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:34-1864845",
+          "sha256": "a50560a3deb27933a3066e1cefdaa632f37771de118a5112c1ef084633ee3ece"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:50:41-1865865",
+          "sha256": "853f47521b3effe8b0be848a06c25f4b39337e28a1afe47b15dd8cef5e05c3e9"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 10,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "96893fae0cd9fb324ab8fba807b28cc1cbe530d119857ac52de99a8752864a4e",
+        "mobility.csv": "fe74c58822a31aaa78d7c1190c9ed95fd11211cba4af9d33a5ada057587e9754",
+        "motion.txt": "16ae3c911c05e237c384a06bdae5a3bba3a013695eb6d90e012cf763dc84b6ca",
+        "collisions.xml": "d4c548d5059d94a13cff950bbb697e8171bb5a86dbecc2b6893cfb284d1149a1"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:50:30-1864399",
+          "sha256": "d796ae78df0f4b4c4508bf5bb7801dacbaec8f59ef4117cbc4007a405386f41d"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:50:35-1864971",
+          "sha256": "44ce20ef55aba39cdc99f0856cbb6863b23107cbc074b5a29fb54fd536e6bd2f"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:41-1865652",
+          "sha256": "2c096dc0e684443049d7e925190ec0b339f39ae83ba71ff4b573a1da283d5382"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:50:50-1866702",
+          "sha256": "f9836032ebf3173e66e3e526f17947e2f85ac83fa3494c93e0bfe7bbeee79759"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 10,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "a3425e1e8ae90b6a03f96d2fed30894926531632dd865093a00e4b63dc0f0a70",
+        "mobility.csv": "e715baea26ba5518b5ba304fb56c0885ed1715d2866a22fb529340ee79aa165b",
+        "motion.txt": "8175b3c156baece39bb5ca41cd18c0dae0a5dac2b04be013bbdbbebb57110b1b",
+        "collisions.xml": "98658dd70cd4e91d702753d11fdb588ec873d7b7c3cab2ba7af585e2e55a90e5"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:50:46-1866410",
+          "sha256": "f1edf61f723bf1eb2b756989a304235197b2a6a408f0c6c7073a482ebba717fe"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:50:49-1866742",
+          "sha256": "4a1ed118c68da15ba65170d31439946aff4fbe12fadb4d9ad73cf605ad989b29"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:54-1867116",
+          "sha256": "665da48bd79276938cefd2d21eeffb6c1f711054ce2c1efb8caff023f23a9ee1"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:01-1867797",
+          "sha256": "5dce6987ab5a00aedd05190a19e6f0dd43b24395ed9b123854a02a034bec206c"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 10,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "f42175b4753e9f1b62371cb1c83c6b0a490d4037bee1e46c606ddcb7b8018792",
+        "mobility.csv": "6d48db9b8ff94caae7b29ab94f0fbf10f6f35ebe88bcbaeabf0dc3d3c22ab46a",
+        "motion.txt": "92f80c03f55df41197a0c966717fe7784bceae8389078b31125d56a2ed5ce5ac",
+        "collisions.xml": "863c56b7d61f99568a21d9f1cc0544f3b64584d7efb452840e05729d96238344"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:50:48-1866646",
+          "sha256": "3169caa1cc5de6a49f4eb6a2ca759c6fd11baa5e5e7fb5ffb64b65338fe2a3d7"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:50:52-1866856",
+          "sha256": "278197462f3225e89ec9c198be6e34393f5f9c200d442f3b90aad6eb2e64fbb5"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:57-1867291",
+          "sha256": "a9699fdc4bfed0dc78070c653ee962467225f724e6f73276d431723a82d779a5"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:05-1867977",
+          "sha256": "389bd50faa609c19486663479db2944645df78fe1dd0b8f2e6b178b75bc8d91a"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 10,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "f7a07d31938a688a01824cdca34bf6d8a392f7938ed351e79c2d812da7eb7f65",
+        "mobility.csv": "e50487079a188f8c9176e8a14627940e52341281f49f6b5fe2235068cda92fde",
+        "motion.txt": "9c75b74869b2786a21118f923f948a7126cd34914f112525d2f16dd92144392b",
+        "collisions.xml": "75523d81498b6a9ab31bba0eabe267cedbb274559088b83dd50d6cc341713e4d"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:50:58-1867554",
+          "sha256": "18e5691db05b702b8b58ba9447d179fca2a7fd96eb279f805e0d6d7bbcbc28f5"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:03-1867844",
+          "sha256": "c77c3e079fcb7d0fe4cb7ab9a4ae041f31255ebbb3be26c331776268ec27a99e"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:51:08-1868206",
+          "sha256": "4922eb3aac88c8113466aaf62f2f2feea27db7ae8edd882cd7a54a95f9c2acf0"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:19-1868871",
+          "sha256": "8c9ea16902353471c8ec451cf757d7dead981dff0cb33cd3f546128fa3f8ece6"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 10,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "426ea948a83059f3d6af5f6e5c22f1f2b7941ec921fa272f61ed1b21c6024896",
+        "mobility.csv": "1e19818f9964274f2a57526c817aad5f684d7f36684b3319ec1f97a9f928372e",
+        "motion.txt": "2dbf8ab7892030ef37cf62eb91cde73dfeb4f07ca1df23eec0e01505dcb389ca",
+        "collisions.xml": "bbdd3669376e9783cc82c999aa447d36c7aef68c93eacf19c436e8929819bd09"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:51:11-1868461",
+          "sha256": "b54b4ba124cdbaf15b2f97e48766726b4e2c5db50f176558626002445e3e518c"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:15-1868728",
+          "sha256": "3d7477f4d7b71f5beaf441103e431b626241ad4a437e4425ec7ac506f9c911ba"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:51:22-1869040",
+          "sha256": "2467bcf72291bd6ff36ed757470973100b09d389ab292f3f5e9fbc747aee6600"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:32-1869657",
+          "sha256": "41ac190b96256a64cd634221ef7c8a2a48a140d26ff0a052ef22f2fcbeb5e753"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 10,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "282c62960674b252b71e440810fe9c470e86eecb177645533fe9a515d077682f",
+        "mobility.csv": "0659b87c302cc32076b67307d9fc1a790a42f8ff27ed9c8fce57eed616ca2f88",
+        "motion.txt": "4310d08b18da2c9752270bee17144c758959900294869236cd9aa304a4307d65",
+        "collisions.xml": "a0c1ce6b575eed0fc8bd46dfc4356f5acf55830e7914916ab5955a4827550068"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:51:13-1868704",
+          "sha256": "c2b8817126ff1020db5ae9ede5a87e15b005460b9acb4ab0d771a3d946bc5847"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:18-1868793",
+          "sha256": "7cc9b7f10b070632040bc02e07121aa45cf66273425b8731e3864d5247937b0d"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:51:23-1869224",
+          "sha256": "7ad34f1b212a1c594f0885dfb4842e3719515b047c3fdec9417de26849ec4d22"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:31-1869676",
+          "sha256": "dfa953ba4a33c1aec5619c2cd60af0de1cb3a6192df8197428baa843ac60f430"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 10,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "a7fd731367719e62da462e81a767368f8df3b67ed69c813ef428175309b243f8",
+        "mobility.csv": "4ddcbfcf30fb4bfb7d8e8ef6268fa6116214783cd23e2cc48318f3b992c7adce",
+        "motion.txt": "6cd45587dc8ede85462109f48abb79decf88e24aec4ae9d8b69eb653374d982c",
+        "collisions.xml": "cce4a3bea2e7c4b78f50b642482cd3bcea54878ad9aaf7c32d6fb212bfafaf6e"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:51:30-1869568",
+          "sha256": "bb8292463e081639de2c221f428c0c26206e445eaf8ef148968dd7c05ce31cc0"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:33-1870073",
+          "sha256": "56dbbb1f8b46bb2c29ef88e5e605789772e4c17d24b27578f1c84a2559a50b0c"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:51:40-1870333",
+          "sha256": "7fe027323aecf4302da8438831e452ab177735f35f8a6add07f49254fedb2ef9"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:46-1871021",
+          "sha256": "115f5be594a04d1a45daf60801700dc4c5b17755bb8cae3a7a32a7f7253055fc"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 10,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "a13d882a67385f2360971d81cd44d3702fe9cf8f8c5a28c52c76917c596bb245",
+        "mobility.csv": "3e631ed086d8f597dd4b8d5a6aa44a191172a10e0d50e05bb881059d33ac73c9",
+        "motion.txt": "374cfcbc1e7423ddfe41d3435f2a5c5787785ec131f14854b3007ba54f8add62",
+        "collisions.xml": "81a2a42aff544f26347230b5227a1ed7419d4f90d23bdce6de7d1ab95e467f99"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:51:40-1870540",
+          "sha256": "914ed8517ffd8ca806794d2f006b7239c0295c78805f1cc6cdba51e3e51a0780"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:46-1870799",
+          "sha256": "2953038a610c88b9479cb3a8e3b14b853cb8be1dbb6863690de0401d7edf0d17"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:51:51-1871461",
+          "sha256": "7528e889dae69bc35c1a8550b319a3211c05126ef0e868691fe563926cf1490b"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:58-1871915",
+          "sha256": "abafc5c567cd1418b93c64df68326440206396b362b21f674e4a60f56ade00db"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 10,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "c8dc2f7bb1b6956636bf71dbc34de1233ec352ee1d0bf1b10e1e77ce9e6d731b",
+        "mobility.csv": "21c5a53d158462736c65b4ee0aaeb2165896f5703510669e890d0956dd1b54f2",
+        "motion.txt": "c7608bd5d4d343c507912314f01c0b417ce6235d8512b14ff47c763d7d0bfd45",
+        "collisions.xml": "16c1168de2a156b8fa7d8a96ef7098d44a470eed43df04e125f6cd80ac8421d9"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:51:41-1870615",
+          "sha256": "06b4237bf588fa68b0161307140c49fd3593f09add376218b6f706a36f8e7226"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:45-1870919",
+          "sha256": "c0391cdab403bbece5050e06e54ad63f37b046b714d43acaefdb67f5ca690c5f"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:51:49-1871354",
+          "sha256": "717aa872bb0842fc8ef771cd81cc6a784aeef489d5d55c81aa3aa5da81242f9f"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:51:56-1871836",
+          "sha256": "c21ccef04d610288d97a7be4e3dedd6331a59abaa067089842eb7220da2f7b88"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 10,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "5bbfb378990ed436f4ef65301cc847abf0ef95a2d03890c3007446e2d6cb9551",
+        "mobility.csv": "ae283260135069dfee1641b07fc874c7301e216d0e24930ca0ff6cfc3aa277a8",
+        "motion.txt": "155e53671ae7dbccda622b94f078c0135cd673b3d5d8c69f2431eda916b7cc41",
+        "collisions.xml": "023ae373dc5877ba23a82801c4b02ec900707a0e55f1f1f9e14e731fd47dc19a"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:51:54-1871589",
+          "sha256": "884d90131b3615f12e3d060dd514738c452eeca56898487bc219f432adc51281"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:51:59-1871980",
+          "sha256": "d8378e2cda6e386256e535fd663032809e838d45b0468bd5d5c3846817e657fe"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:52:06-1872354",
+          "sha256": "4fb89f92954314ca2634559e2cfaebc1a23ebe634e1803a2f044d9c1886b2940"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:52:14-1873298",
+          "sha256": "d19f9ae5cc7923b1fef269aaf05745781027e8aa88c0d8d6df3a9b820d8787e9"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 10,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "4aa55c7d5f39a7dec49766a33d74099ae89eca7fde3ffea8bca6453893fa1af1",
+        "mobility.csv": "c08d69a227412dba9b94af7e42db19a2fa339c0775dccd81059ba149c08af242",
+        "motion.txt": "df2649eeb659f56c56f01c4abb1058ba556f42461aa3aa26fd00eb3726ffc2dc",
+        "collisions.xml": "d143b6512e900ab89076ca644c36d9e0be07111231705e62702274ee6094e368"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:52:07-1872378",
+          "sha256": "66fdfad06bd07d9486d3a942e34aa552595e911a16bba673e8b83c2f208dac30"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:52:11-1872989",
+          "sha256": "f5b34cdfa22f1a48cd85db311f15a4b4978cfca1eeae801e682662cbe6dd7974"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:52:15-1873487",
+          "sha256": "678fe1c32f46d0435ddf4ac325b66d0d9dcedec71f10fb61b949690d29887754"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:52:23-1874039",
+          "sha256": "f98aa4bb075e9e0e9f60f9fb57f5a2a44db068b0bb3910ef3e6469dad0deac57"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 500,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "ed1d974d3c15a0637ca61dcb89f9edf8d88cc3ea74aa197dd39c083cc5f4f622",
+        "mobility.csv": "79316820079ad28481be848a685ddd8c30c1a0bb70fc82fcbd121c3f071b8c2f",
+        "motion.txt": "3c75c0b4ae9fea0823965d4aae0f4b6c44862b0b9df0cc74a05a84a015512d35",
+        "collisions.xml": "5cd7d5fa08eb5e21a9f7b6a54fa0667a66f898713ca38f1ef829af9ccf470dfb"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:47-1803114",
+          "sha256": "3cc68d8f544f8225ec208a561ad7d4165a3ac2709bbbadc5d8c0ab3f8530a78a"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:41:58-1803445",
+          "sha256": "ec21b7451d9f658bda4a8071e1e9322493336cd70c5ea8698ca499588ab49adf"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:25-1863879",
+          "sha256": "f8808fefcfbea038230cbc662eb3161d01ae951855bc6ae04247cc513e7b76f3"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:55:51-1900444",
+          "sha256": "6c8966fa8a58aac118c8457136acf7851b58f1ca367c84b91a848bbac67f1717"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 500,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "69b388605bb371d7a42a41640d24a99850fc7480b088ec5421895f73b224f159",
+        "mobility.csv": "34a72339f61db48b70aa32555e2833e87c5532517288a09fe5b150dd5508f9dd",
+        "motion.txt": "dfa269934d53ee5eadbc3d4e142080f13039824c898590d9bd9b8ce7f03e20c0",
+        "collisions.xml": "2a4e2f112f1eb75d7c63b387323873b7f9eb7a635150ca184a0d42f659d1da9a"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:48-1802975",
+          "sha256": "bb937013802253e61a5a62ee552e579647e0e10cc2ceb68d19534e1c9a592a8f"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:41:57-1803531",
+          "sha256": "4956206bec4ad547562487bb02d51a55e4986c1d55db8adb35825cf0803aa432"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:01-1861089",
+          "sha256": "a84f8c492935c694ccad788811696309b86f0466d4899498a9b6da3e15991507"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:55:36-1898247",
+          "sha256": "f2bcca354aa67dac74a72bdede338bb0847088563daa59f6d3efffe0dde25889"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 500,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "14fd9f1fd09c51956595a8fcea14ab3b6b2e17f21d724f6aea751914edeb5616",
+        "mobility.csv": "55efea3c52ff860b21a28a9c63253a8524614d445c5e2ce613e3ac34faa4b03d",
+        "motion.txt": "3f381f0b72da8d257d73cab442b0b90708be4c138567333e9b5d4119cdaa870e",
+        "collisions.xml": "bd2f314cad5b87689f31ac69f1f4fb227f91a4e78c98930cbb0b87ba49ffee11"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:49-1803040",
+          "sha256": "7d00095130ccd4e75027ce90ad05c5fbb4aa38575e7ea6145af85878d7eec8b7"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:42:02-1803629",
+          "sha256": "6256d876ce51f69d18755a2f97beb481e4f95f24a74f95280a232b9ce16b799c"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:24-1863560",
+          "sha256": "99c62811e3dba1629afd76d643992c32d582a6303364b44888c7a010c3a26a00"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:55:39-1898340",
+          "sha256": "3307dac617540e56e77232ebb5693a27bb60ef9d23efa0f6916646bba7335dd8"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 500,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "196acae91cc1760ede0cb72b66a75a650962ba684e0a068431430c42c5af67a5",
+        "mobility.csv": "36c6ee2a82963980dbe6fd097f68f0ad7838e83fc9cedf2b2fe5cb5fcedc81da",
+        "motion.txt": "18e4c5a28e6d13255739c5a51d107782c7f431ffdd825ad5a4c479204fbd05ef",
+        "collisions.xml": "36edbbaf9a9b45d0474e8f1ff00f2a77c4eba3cb3e334d85e94c2d4304f51365"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:41:49-1803156",
+          "sha256": "9ab9957fc5eb55f5510cfe9ceb0fd880da89ceebbeae924583adbe2f430881a3"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:41:59-1803499",
+          "sha256": "f416a637ee8f1d8c824b272dc590dbc4218f99a099fd79a8128e48f953ef625d"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-21:50:35-1865024",
+          "sha256": "1a79b5b8b2f690b7f44c0d4a54a9922aa7a8ee99e45187ad3b7267a5f2183f5d"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-21:56:02-1902336",
+          "sha256": "5220b8ce8a97b3686a49cc2bb577d543e7e75e0e6f55323b82ff279f92b05fb9"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 500,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "bf778450533f9bece34a89baf897720f2a547112769c344513ce10c7b1318670",
+        "mobility.csv": "a790071fb88b1f24e22f67c99278cdd252299a12b43e9b889b5d31d264f78a94",
+        "motion.txt": "a9db147bb5069b8caacf77dbfe2d76c59a981d712da6d6a0ee139f76895c8d4e",
+        "collisions.xml": "ff8e4dd7b9ad7d1f801264d67d2f18521a8bea92e1f8598f65daf3290e9d01b5"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-21:59:50-1915474",
+          "sha256": "dfff119165e5d358f3c038a502fe95ac582d02ebe642da9ea067b794ecb50cae"
+        },
+        "G5": {
+          "id": "G5-0-20261229-21:59:55-1915845",
+          "sha256": "32f727a42dabb14297b2ad70a32a7b95a09d0137811692bd7b65ff36e461b834"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:05:06-1935403",
+          "sha256": "a9a1ba28c4efcb1faa27eaf917b1efb5459e589a4a05df90d627e82a5da37ead"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:10:21-1948191",
+          "sha256": "9d6ec1fa13891ea790c6e86f71a858bad45ae7bfe193f666d8d0174ae828ce95"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 500,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "9fb30159610ddf2923245aa02203f899b8a236fb8d09a778816877455154902b",
+        "mobility.csv": "5f559cd539ea54ac6bb37d6d7ddcda004018d36260ff62eb02faac188cd9c1a8",
+        "motion.txt": "6181e04bb0393ee8a49998bb4196f661b74da5e260c94b7f4d60080910738c55",
+        "collisions.xml": "16b0bab5e7245e39862dd9d61c7baebb8362a43d87236f72192ac057e379eca9"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:00:03-1916286",
+          "sha256": "1ae624e74e9e78941438d4d37ff0a399baef4ba69d5d8b07267044cf2fa4c61a"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:00:09-1916604",
+          "sha256": "a803599dee733238113587469f0a81485e3826db9f9d1a1ed4f12a3da6d5cf08"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:05:16-1936280",
+          "sha256": "d7360e5895e11f971d43852f3fd91c1b4cf6b1121e5b0880ab835d4bb688d1b1"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:10:41-1948799",
+          "sha256": "0e272dce3bda21f9b1b54849c5e2747e92d7efb09ac9a26a0831774e2735a422"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 500,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "150b044a7a527aa312cad2d3f80aa7f0b2e2cf666e9b77fcb6e21a7fda48dd77",
+        "mobility.csv": "581c9f7bdc0b9b59092d9f2c1ec6970616d6f8cee36fa2aa8f078bc6f8b03284",
+        "motion.txt": "35755a264404ddc232fe00522ed3ef829a1681bbfeb04118556f1cc49941c8b1",
+        "collisions.xml": "d6ddac8e321b608faefe68ea359d69fd332506002b0202851c666d1c31c17ec8"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:00:12-1916755",
+          "sha256": "693518cdfecaf383653a47124e8f3564252c01f9c800a4f84ae7da249878fea3"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:00:20-1917148",
+          "sha256": "a240bcf9191842a636b43fdb91cf9ba3f6a2efc446d0c92757b991e30731d9ce"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:06:23-1939987",
+          "sha256": "8ac2ddca347a2c3296335f6f79ed51f005eb0e3aea0ec1c9733abf1996ad78a4"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:11:12-1949950",
+          "sha256": "a32ec7200617914eb1d6c5ec96f816130a26a8ad96e5f7e7f0a975ba79f275c6"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 500,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "c6c26055163f51a4d7f33376967d67a74f28e247e42de32db0e5d8d6f39305e3",
+        "mobility.csv": "87d9ccb89c5a9ba44b2df604a533fdab280590822a1bb965eb1a4d2ad7ed7404",
+        "motion.txt": "bc42600c3d4e2aa295cae732387945853b1deffc45c5385c893ea8b82ede2765",
+        "collisions.xml": "6413a6763c8a781f2e80c699ff809aa06ace4f09ff85844c3d308ad34d43c577"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:00:18-1917106",
+          "sha256": "dd51dd280ba8359a710b3fd482ac56c2071fb2b7b3a0a3ad6ecce6181dd927fa"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:00:24-1917385",
+          "sha256": "14e68441b759d8ec9f7d9775200419facf61ea9e297cb76659a876e2ec77c1ed"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:05:42-1937851",
+          "sha256": "38d3c18cf6ddb8628b5cbb5d1b45999d0f7a12b38028d4b77f7817df7bdecf9f"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:11:03-1949722",
+          "sha256": "ebeaa489ca3c2fd45fabf0cc0a7c2535ad277adaf8459bb46cd352215fe85bd2"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 500,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "2928e5f60f5f17615ae30872d2528a79c4b9d6a39a0a060c13140d50e809a912",
+        "mobility.csv": "4079b000ad912da61abbb253a568eeee0b9c765a90610ce1753f2d0ef2f1497e",
+        "motion.txt": "66f08c8aa7731e2b7aef9e54fd48bb2b12c924ea3abfff9949d80e48cd431e7e",
+        "collisions.xml": "de51c6796a8d53f154bb234664fd0e90122e22d131294f90252f3a9015941a2a"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:15:58-1963103",
+          "sha256": "7b25ade09f45608d8b22bea29be63ae0ecbd72db7d3eadde7210155ca1a8b455"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:16:07-1963602",
+          "sha256": "a7fc7cb327d9753bd49838686a13c0bfe637acef9ce105c346838fd09f60cd3d"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:23:43-1998949",
+          "sha256": "55d473b924d2aa5fe7fe2ecb681e9ca8e4ce05eb46274d893396d3a98c4a4d9e"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:28:41-2020546",
+          "sha256": "7d6f68e68c0667cb5a0a88a198c9ab7ad91ce3491fe836728d9b71eac0807e82"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 500,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "96ccd4f50daeda74ad8ae58f152946a711e62a72ff2e529953e279b47b6c522d",
+        "mobility.csv": "3e75e76b72ec560d72865e61085f619a447af33ac3caf17f2169a047efe887df",
+        "motion.txt": "540213b1e797ed922efc3767f8593a35ba0a43b4253598e1c888848f991aa3b2",
+        "collisions.xml": "c4016f480314df3baf1fcc65e6c29811bc36047641fc93c0eae64b04a0879338"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:16:03-1963202",
+          "sha256": "0d9fbaff592091d81b89f5a051c934b4ab4a023732c6d3a3ca74d918b137ff99"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:16:12-1963847",
+          "sha256": "6db7ba0c70d5284014e1ba803e93538441cc5cfe14f267085cd84ca8b01ee786"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:24:10-2001123",
+          "sha256": "c60d252725537933be39f84c489496cc26e1f9f9d6e20b10ee9db372e207fd70"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:29:19-2023700",
+          "sha256": "74106662836a2359926ee2d3deaad52278b578dfd8796ba33c2415b4506bee0c"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 500,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "a7685a80b27edbe48f5f99c1da8faf3eea1c78ba2e802aa2cae59267160ff443",
+        "mobility.csv": "dcb914fc26a23da51467432741570c4101a360c7288e9ccca80160ffccb852e2",
+        "motion.txt": "bbef5602b5f77b5ff50a4e97ce3755d85f6083863861ac6060234995c0bc0a03",
+        "collisions.xml": "c3cd8c34991770f154113e79a427158858369464e5f638f003c3c65e5cfe7b51"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:16:44-1965968",
+          "sha256": "73541a8becf95e63f99f98032e8f6d9f205646d0100104f2107b37520efecb4a"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:16:54-1966586",
+          "sha256": "d34977098766aac15d21622ead560a7e7daaae7a7ace58bb972f5c84bae94ebe"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:24:35-2003411",
+          "sha256": "9a9328e578961c7f986629b72425af9cb0f11fefa95e40a13dbeb16eea744fe4"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:29:57-2027358",
+          "sha256": "ff4239d97c76ea645c7108bc7d73fa6dd15899c4c1f106f121e83d30bd558f3f"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 500,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "8918b07c9dff6940b060df985a48cf40366cf191634af89c74e2b73aabf33a7f",
+        "mobility.csv": "655f8efbf9616c3b798b910179d5d3a3532cd6280ba9af088bd5904bdce4c796",
+        "motion.txt": "2c49b2aff2914b1e4adbd14b12108dec7be77b7ca0afc09c2c2f82d3ef4de6a6",
+        "collisions.xml": "a996b8a12ebb36ce136f92cbd98102f881b9480c86823d1b830d23cd275cf2a7"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:16:50-1966348",
+          "sha256": "e6a8cacd794e3bc76ce329f0f0b5c33d8559d4f29ea4869385739effee3f97e5"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:17:01-1966963",
+          "sha256": "6d3cbbc2977f2f8a7abaf60c9542f1da2f577879756bfa2ee574074342840c37"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:24:42-2004097",
+          "sha256": "5e09b703ebd3d08e092f664af46352261c3ca8c7526e66bf297a4e229923534f"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:30:23-2029466",
+          "sha256": "95f0204d7ef9b0fa772f4741b6f07ed0b2815acf94363551140a4c5717be3949"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 250,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "4b93f9faf8084e082c326ad28e41c3b3e20f90ca45e94a943833e0f1f46b73b4",
+        "mobility.csv": "4164ac68be5bb0f1067cde1120ebfe5562d3d433662ae1d7a5d16e163589de8f",
+        "motion.txt": "c424a5a3fa65b830726d1113f4829d944401ac1a9315f2315917caeb493d93bb",
+        "collisions.xml": "ca27bde80cbea0c486a19204a56641076f8ddbb12e1f5033e964f7ee07204b42"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:35:23-2057576",
+          "sha256": "eee342fcfa26c43dda59bffd25b095df450251a490dcd64e99f9631d101bc590"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:35:30-2058721",
+          "sha256": "b5e99bc3de9ac293f218369d630825f1d29fb72f137649365add3c4cfab963ce"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:37:03-2065637",
+          "sha256": "9aa6af7fb7e3c974c70d5a150d934f38c9952e3bfb2f213468fe7990e99f374a"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:38:33-2073834",
+          "sha256": "6b903e032706bf69c29a9e7fbc64c28d7ca49043162fc174c10d71f8d17a8636"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 250,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "d7562c2d88bdb53fa1c193b4e529c30c6841d3f5dbbb81a7ee44b76537e96fe1",
+        "mobility.csv": "75fda385b9b3e96637b30ba4aa8706cf47e070df08575a38d3cedf15898a7b75",
+        "motion.txt": "575ed1cfe53d9fa69742539a9ac2b33c1a853622faea2975c919662a2c8ec5c7",
+        "collisions.xml": "274e1936c492018937078f7c8dba99ecf278f360d61a719604bd0ac828dfbce2"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:35:57-2061248",
+          "sha256": "fa46f379c997b3bc944f3cc64f54b9e9c0a2dff67b761bc6fbd562da8a34ff49"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:36:03-2061717",
+          "sha256": "8c85777de06e65f6ba1063aa4b32ef441be2d82ea5dcac4eec78b71273766ebf"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:37:25-2067464",
+          "sha256": "418263ff0308e9292741985acf755cd51576ef029d4c47e507d447dda14603a8"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:38:54-2075462",
+          "sha256": "7cd0275335d4ee70115f0d879194d1c252bad515132bda36b8030173874e2677"
+        }
+      }
+    },
+    {
+      "scenario": "highway",
+      "cars": 250,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "2bfe837f72440b2010bceab790f7439bdd52d6d8779d371f5316fe3c2d4f6562",
+        "mobility.csv": "a543921368b903b7d49632ea5e5220877bf0b59d4f476771f7b9f5dc1c4b2b98",
+        "motion.txt": "81e92ab90c0d67e4f124497052ab7a30201b44388447834d6c09b601f6020150",
+        "collisions.xml": "395b7958d975800ca86679980a5f12ecee0492b61cf51ba8bbe42856581ebe7c"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:36:55-2064999",
+          "sha256": "11302bff6b2614aa1fceff7b556ebfe00fa2e9350659ab53e04060108deb984e"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:37:03-2065530",
+          "sha256": "d3d932b8c574827548b51b2a3f6ba98c0fea05c2cc2c009609b520f90c282fbe"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:38:21-2073163",
+          "sha256": "5644e54dddd4093a4f9897c14d40b702b04709e65fc0b269f361a99871b6ef20"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:39:33-2079704",
+          "sha256": "e914a8f85328ab3bfa2835435252aa0f0a9acc265382ae06d21d29367c6167c6"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 250,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "1d827b562b95b4c06eceef6ccc22e823db3148f86b4342aa2d878cd0e56b3761",
+        "mobility.csv": "d42e0868360ec0251619615d91fe1ffad65685f2fc272dd400c158a060f4625f",
+        "motion.txt": "4ca65fcf250be237a3326605fedc2433f4134989a90d4ef4809e974b2bbf9d99",
+        "collisions.xml": "ffa3933f37e36dd86f208e79de5fa42b1aa59b35f86e1d08eb7bf01067896e68"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:37:00-2065504",
+          "sha256": "fa2ddebbeef8c20fc235982163984e33e6be2107f6442251899694f2168a4482"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:37:07-2066002",
+          "sha256": "24a3c958464a66befa8c258bc23e4d7a84155b9c6b429e8d40abccdc1f657a77"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:38:27-2073494",
+          "sha256": "73b46b6317e9ac85eda7083cbdeacf6c89265a3bc4b8abd3cf7b4cc974e318b8"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:39:46-2081405",
+          "sha256": "5a2d1ba8b29b0bfd633b39333a7a3b4092c3bda6b1572f75f27287d2306bbd83"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 250,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "2a47a4fa7ef947bfa3c94601ac51fe76f9d3491d671a1732812b7ea38f81bdaa",
+        "mobility.csv": "bf4412849db2590d421e0460b5adcce05a0d7791d24528f2105475a92d746279",
+        "motion.txt": "400ed833aa2b83bb52c923eb8b8b63d0832f179629f3835cdb4b54de7ee0f546",
+        "collisions.xml": "cc0513b0dc03ab4a3c37242a83d57d5139a3d0fc6e27b4ed135a46e6b8c46b79"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:39:56-2082741",
+          "sha256": "45481d41d0210cc84586ba5bcda3be47699e4ed3f0ca187ea5163bf49037899b"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:40:02-2083502",
+          "sha256": "9485639449002f669c032844ffa0137b2caa27403d6344bb0a1ebb89965a4b69"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:41:02-2090685",
+          "sha256": "17c623dae9f2fbf7bd4592ef2deb110e83aa851de917b6246875c211a6350953"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:41:53-2094965",
+          "sha256": "37f2fe9201ffd6af2917b578d8c230b4892774110901dd6b3bee96d02fc33c6e"
+        }
+      }
+    },
+    {
+      "scenario": "urban",
+      "cars": 250,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "801cd17239da292ad25698a874d4d3b28d5a5c6c805fc743e7590de750bc61a0",
+        "mobility.csv": "178f762728ff1648b99699f4d9b29df9a19337091fabecd3a25bbfa64996c4cc",
+        "motion.txt": "47bec6984f829eeb52b1669cd389f7383d084314b64c08935723c795b6365d2f",
+        "collisions.xml": "192f3c50ae43ff47277db7edf9e39ccbacd3c4e5e4dac8265653f22dba7ece8b"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:40:16-2085448",
+          "sha256": "c8a83fa41f24caaea84433f4c28a009a61b5833dd60adf2f3dab76ff461bdbbc"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:40:20-2085896",
+          "sha256": "ef13ab7ee9bc0fa2a4bbb227134fd4a500ca0b91ed6e7a822828c19eb82ce8cf"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:41:17-2092054",
+          "sha256": "ab6f162582d14d2eb4ce0a5fcfe980bdbe03ad9b55b340a5ee836831e8178e89"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:42:10-2096365",
+          "sha256": "85383ab83e53507ca2d53efd5002cd070e40c4ea970e61c8791e70cd087329c8"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 250,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "1fc821c6eeb4c8420b952a261ad9ac1fae88420d3f4f10c4f795b0bfaac80eaa",
+        "mobility.csv": "bdbc20700ce56a172a952c81b356d7af02e0039ac7b60ae78dc17c06700c4166",
+        "motion.txt": "a0cf282134766e28c5fc4364d0926211cd90a3f82901d7445f1a5806ccf990db",
+        "collisions.xml": "8c54b1a2918b6bcc5960a855cae67be6f5b916bc1dc94a639da453595c4b5d9d"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:40:52-2089375",
+          "sha256": "7211b3446076f56854bd638c1a796663428ece7abe402312348fa881974e5097"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:40:55-2089873",
+          "sha256": "ca2e5a77a66021a066df46908f23d0d1ce09388f1a0ed6bcd22b79d1f22e4edf"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:41:40-2093871",
+          "sha256": "357cda330f23346c5d4557da6d5821d915b3f7781c7df3b2e59e060f62608a95"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:42:31-2097054",
+          "sha256": "5bf2ad6eed0341b06677b170346858390ff70086dda1f309d4dd2b93708e1fcf"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 250,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "47c27540870cd8f204b45c2d2ebb0c09de15c08edf5e0bba348c36986f6931dd",
+        "mobility.csv": "843623ea4178d6d47740c8217a4717720722d8c2ea4b7f1f267bac59f0059e59",
+        "motion.txt": "b73cae801240814f1b9fa34dcc54f5fd4b9e0447db7a03e7e3e7c7f5d6bfda0c",
+        "collisions.xml": "421ab06efd035394a8c52219a256368355892c674d0b60a56a97100b1f6b82b2"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:40:59-2090172",
+          "sha256": "ca04085e7be2cdd9b3a15cca04f785e80feb1289e934f5a2c72a696b484c9682"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:41:02-2090671",
+          "sha256": "df263161122d60a89ca2916afc074891859ba6da8f9e73cd1a6656a0b95680f1"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:41:48-2094490",
+          "sha256": "043b04a32481394912adc64c1e7ddd1b4c1904add82f39368ae33e0f0d71922d"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:42:31-2097110",
+          "sha256": "72cb13bc297ebf69feda90051b45cbacc68c69d4368a6557643fec283210b8f2"
+        }
+      }
+    },
+    {
+      "scenario": "rural",
+      "cars": 250,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "be7124c198c576f57666f20ca2466c34cc8f361f339b05d990b24be88555371d",
+        "mobility.csv": "e0b1630f26c0528d715e0a5486b520ec4a6c797d6c430e6396d5f2314a3eafe5",
+        "motion.txt": "eaa7ed444657415817071460b81515b45ccf77e91c2d87c8adde9ee869aa7603",
+        "collisions.xml": "69b1095fbc7c2132331d7ee7fe0b4b664d2cc2ca188425830aa15d10d5b191e2"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:42:41-2097363",
+          "sha256": "8bda3df098f598b2a975c86dc1613a573c1d39541a19fbfda8b81e5e49708e22"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:42:44-2097496",
+          "sha256": "40674f9b2e81813558249b648f40a89ad99a9219de3eda2a65eedb5e6b476eed"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:43:23-2099149",
+          "sha256": "4adaeb3d9f88d196296e42b00c7c03d3e7c6bb5eeead4fd75d91237fd4b0adc1"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:44:08-2100758",
+          "sha256": "a5f78a6b37479fe57878ce726690bc2dffe83298862a2b1c024b5e68e10d6c8d"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 250,
+      "seed": 1,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "152544da08a4640eeb68ec0f9a5532e828d4bf17534e56b0a537c6f7521fbe26",
+        "mobility.csv": "85985830317fcc2c7283dd91d1d668a87f1cfb0ccbfebd8178fa28b380274e0e",
+        "motion.txt": "9059a7cb80b57a3f192ab762d660c895639368433d3b7efe5500600d7c7d9333",
+        "collisions.xml": "da7bb4be63e834c15c1405ac0804cd9b709500b98c368a9618ce2c2da8604a44"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:42:58-2098039",
+          "sha256": "4943b03037c77d991bb22b309a1f6016b0640f91633f434b2105ad45fb6d8880"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:43:01-2098117",
+          "sha256": "571ad86f2b107ac3d06a2a077d92c44afa54bc5d0af9ec3055594330a7b837f2"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:43:41-2099855",
+          "sha256": "6ba6e73289c35d2ad9f0f70b050d42f7a6dc796dd848c719cd15d85bcc89f3ae"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:44:24-2101404",
+          "sha256": "76eedc81997e4eb763fc8290f47e4a2a574c9d59b8962e00d7479f6077c94fb2"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 250,
+      "seed": 2,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "c8f304b7fbb52becb81ae96de171f48a555835eb350a70ba1b5209e1bb950fd0",
+        "mobility.csv": "09157c2e398af96988e89f2d164b62281e45eaa539a4a9c78156cd480162b646",
+        "motion.txt": "72f4329781390cd736276fe99768e8e24294d9839d027b6892ca2d241c538c8a",
+        "collisions.xml": "6c6d30182ac9c9ef15181a2947862433abc2d6dd46782ec1ed0f116ff2c62120"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:43:16-2098743",
+          "sha256": "416fec560ad1417bd9402207af371fadd0c1abca1fb492cef259070a3c3593a3"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:43:19-2098896",
+          "sha256": "18587b39302ac2aaf80e1d1af886c025572680d40ae197f80d708b5c36b9d2c6"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:43:59-2100387",
+          "sha256": "e861e0f6d7e076813622d99ed25747f3e2b55ccdae05e9eae62d5ee6399ee063"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:44:41-2101942",
+          "sha256": "d6cf6565d5ea3c3e912a01023e7c3cc5cbbf7ab60aec65c09e2c4ac4c5aac041"
+        }
+      }
+    },
+    {
+      "scenario": "tunnel",
+      "cars": 250,
+      "seed": 3,
+      "periods": 4,
+      "inputs": {
+        "traffic.csv": "4e73f9751e1d2f753aec2d56ec7ea6abe540030bd443bddf819bb95d0abfa353",
+        "mobility.csv": "9b4d2745d4df26fdc7e7cf138a6bdbfed1fdd701f82680db6da2d300e37360ab",
+        "motion.txt": "1d07dd00a9aef7e2f12b15688734e63b310e4108449aa34ea1750973960d355a",
+        "collisions.xml": "676620eafea3938c755c1ea1dc418a99e9805690db0762244127e453fd2fc1c8"
+      },
+      "runs": {
+        "PC5": {
+          "id": "PC5-0-20261229-22:43:18-2098834",
+          "sha256": "8dc76009a11b869a0188f4ec2bdc082310ca2103754b6c31eb8e9e404ddf7f98"
+        },
+        "G5": {
+          "id": "G5-0-20261229-22:43:21-2098939",
+          "sha256": "1b3cc3bd012e7cca7df013c050f2b8f9e1e96c06298d8bbc408b29fc0d9a0b13"
+        },
+        "Uu": {
+          "id": "Uu-0-20261229-22:43:59-2100434",
+          "sha256": "ac326faa94557ccf713b1ea1012abea7d0147867d7248f3a1700850931d5f3a3"
+        },
+        "MEC": {
+          "id": "MEC-0-20261229-22:44:43-2101965",
+          "sha256": "7fd77e7b2c68bed6a3ac1cabfd187ca0d92e7d1776d89f3b625fce73348f21d3"
+        }
+      }
+    }
+  ]
+}

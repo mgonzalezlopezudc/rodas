@@ -7,6 +7,7 @@
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
 | [Transport and PC5 boundaries, 29 December 2026](reports/black-box/23/README.md) | Four independently reviewed files cover ten claims. PC5 passed in both modes on both INET builds. | Extended return addressing, Single Frame lengths, all five SOME/IP message type pairs and PC5 selection deadlines. |
+| [Cellular recovery, 29 December 2026](reports/black-box/22/README.md) | 34 scenarios passed in both modes on both INET variants. | Receipt timeouts, one-way fallback, ordered recovery after relay outages and bidirectional traffic after radio detachment. |
 | [Hybrid, PC5 and MEC cooperation, 29 December 2026](reports/black-box/21/README.md) | 26 scenarios passed in both modes on both INET variants. | Handover reception gaps, one-way radio failure, sidelink collisions and retries, crossing and platoon requests. |
 | [Cellular warning delivery, 29 December 2026](reports/black-box/20/README.md) | 12 release runs passed on each INET build. | Four independently reviewed claims covering serving cells, packet reception, relay timing and brake actuation. |
 | [Crossing prediction, 29 December 2026](reports/black-box/19/README.md) | 62 extended release runs passed. All 35 core rows matched debug. | Five independently reviewed claims and five altered traces rejected. The study retains the adverse near-miss result. |
@@ -66,11 +67,11 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 33 | 320 |
-| Regression | 156 | 824 |
+| Regression | 156 | 827 |
 | Mixed | 83 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **279** | **1151** |
+| **Total** | **279** | **1154** |
 
 ## Open claims
 
@@ -397,7 +398,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 10 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
+| [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 13 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
 | [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
 
 ### `tests/misc/featurestate`

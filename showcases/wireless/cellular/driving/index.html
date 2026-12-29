@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driving together · RODAS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="recordings.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 18 11 2h10L11 18zm14 0L25 2h6L21 18z"/></svg>RODAS</a>
+  <nav><a href="../index.html">Braking</a><a href="../fleet/">Fleet</a><a href="#compare">Compare runs</a></nav>
+</header>
+<main>
+<section id="replay">
+  <div class="heading">
+    <h1>Driving together</h1>
+    <p>Follow three cars as they share observations over 5G. Scrub the recording to see when a speed request changes the drive.</p>
+  </div>
+  <div id="families" role="group" aria-label="Experiment"></div>
+  <div class="console">
+    <div class="story">
+      <div><h2 id="title"></h2><p id="question"></p></div>
+      <label>Recorded run<select id="run"></select></label>
+    </div>
+    <div class="stage">
+      <div class="map"><canvas id="road" role="img"></canvas>
+        <span class="caption">SUMO positions · illustrated scenery</span>
+      </div>
+      <aside>
+        <div class="service"><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><circle cx="16" cy="12" r="2" fill="currentColor"/><path d="M9 29 16 13 23 29M12 24h8M11 7q-5 5 0 10M21 7q5 5 0 10M7 3q-9 9 0 18M25 3q9 9 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><h3 id="service"></h3><span id="detail"></span></div></div>
+        <div class="counters"><div>Sent<b id="sent"></b></div><div>Processed<b id="processed"></b></div><div>Dropped<b id="drops"></b></div></div>
+        <table class="live"><thead><tr><th>Vehicle</th><th>Speed</th><th>Request</th></tr></thead><tbody id="cars"></tbody></table>
+        <p class="unit">Speeds and active requests in m/s</p>
+        <div class="decision"><h3 id="decision"></h3><span id="notice"></span></div>
+      </aside>
+    </div>
+    <div class="transport">
+      <button id="play" aria-label="Play recording">▶</button>
+      <button id="reset" aria-label="Return to start">↺</button>
+      <input type="range" id="clock" min="0" step="0.001" aria-label="Replay time in seconds">
+      <output for="clock" id="time"></output>
+      <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+    </div>
+    <div id="marks" role="group" aria-label="Jump to an event"></div>
+    <div class="plot">
+      <div class="plothead"><h3 id="plotTitle"></h3><div><span class="solid">Selected run</span><span class="dashed" id="paired"></span></div></div>
+      <canvas id="speed" role="img"></canvas>
+      <p id="reading"></p>
+      <h3 class="traffic-title">Network and control events</h3>
+      <canvas id="traffic" role="img" aria-label="Recorded reports sent, processed at each host, service drops and vehicle speed requests"></canvas>
+      <p>Click either chart to move the replay clock. Each tick marks a recorded event. Simultaneous events can overlap. The host rows show completed reports.</p>
+    </div>
+  </div>
+  <details><summary>How the replay works</summary>
+    <p>The road view interpolates recorded front-bumper positions between SUMO steps. Cars and lane widths are enlarged for clarity. Scenery is decorative. The hatched disk in the sensing experiment shows the modeled obstruction. Dashed rays mark the latest blocked sight lines, and solid rays mark reported observations.</p>
+    <p>OMNeT++ records each report sent by a car, processed at a multi-access edge computing (MEC) host or dropped by the service. In-flight reports need not appear in the host totals. A vehicle can send its own motion and a sensor observation separately. The displayed host follows recorded service starts and migration. These events describe application traffic over NR. They do not measure radio coverage or individual packet paths.</p>
+    <p>The request column shows the driving application's most recent active target. SUMO also applies acceleration and road rules. A dash means no active target. Readouts hold the latest recorded value, and the drawing holds the first pose until the first sample. SUMO labels steps at their start. The replay clock and speed plot use publication time, 100 ms later. The table below reports the original SUMO times.</p>
+    <p id="source"></p>
+  </details>
+</section>
+<section id="compare">
+  <div class="heading"><h2>All 15 runs</h2><p>Choose a run to inspect its recording. The same clock position carries over when you switch within an experiment.</p></div>
+  <p>These are SUMO step start times. The replay shows each sample 0.1 s later, when the simulator publishes it. <span class="swipe">Scroll the table sideways to see every measurement.</span></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="All driving results"><table class="results">
+    <thead><tr><th>Experiment and run</th><th>Reports<br>processed</th><th>Rear first<br>slows (s)</th><th>Rear min.<br>speed (m/s)</th><th>Middle min.<br>speed (m/s)</th><th>Passage<br>gap (s)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p>First slowing is the first decrease between consecutive recorded speeds. Passage gap measures how long after the main-road car the side car reached the junction reference line. A dash means the event was absent or the metric does not apply. These individual simulations cannot establish a safety benefit.</p>
+  <a href="summary.csv" download>Download the measurements (CSV)</a>
+</section>
+</main>
+<footer>RODAS · Connected driving <a href="../index.html">Back to cellular braking</a></footer>
+</body>
+</html>

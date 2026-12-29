@@ -1,0 +1,5 @@
+<edges>
+    <edge id="main" from="west" to="junction" priority="3" speed="10" spreadType="center"/>
+    <edge id="side" from="ramp" to="junction" priority="2" speed="10" spreadType="center"/>
+    <edge id="exit" from="junction" to="east" priority="3" speed="10" spreadType="center"/>
+</edges>

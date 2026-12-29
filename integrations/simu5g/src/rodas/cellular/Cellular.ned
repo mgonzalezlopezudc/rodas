@@ -14,6 +14,12 @@ simple HazardApp like IApp
         string peerCamModule = default(""); // With a recent CAM from the recipient, suppress the extra NR copy.
         int peerStationId = default(-1);
         double maxPeerSilence @unit(s) = default(500ms);
+        string receiptPeer = default(""); // Peer UE for explicit delivery receipts over UDP.
+        double receiptTimeout @unit(s) = default(24ms);
+        @signal[receiptSent](type=long);
+        @statistic[receiptSent](record=vector);
+        @signal[receiptMatched](type=long);
+        @statistic[receiptMatched](record=vector);
         bool tracePayload = default(false);
         @signal[mirrorSelected](type=long);
         @statistic[mirrorSelected](record=vector);
@@ -43,6 +49,10 @@ simple HazardRelay like IApp
         string destAddress;
         int destPort = default(5000);
         double processingDelay @unit(s) = default(0s);
+        double outageStart @unit(s) = default(0s);
+        double outageEnd @unit(s) = default(0s);
+        @signal[outageDrop](type=long);
+        @statistic[outageDrop](record=vector);
         int epochMilliseconds = default(0); // Must match the originating ITS timestamp epoch.
         string recipientPositionModule = default(""); // Optional ItsPosition of the recipient.
         double relevanceRadius @unit(m) = default(0m);

@@ -15,6 +15,7 @@ METRICS = (
     "servingCell cbrRcvdPkt brakeEngaged hazardSent hazardAtRelay hazardRelayed "
     "hazardReceived denmReceived brakeCommand brakeApplied vehicleSpeed "
     "mirrorSelected peerSilence cellularAccepted attempts overlap transmissionSlot feedback retransmissions "
+    "receiptSent receiptMatched outageDrop offered accepted "
     "reportSent reportReceived speedCommand risk reportRelayed queueDropped queueWait"
 ).split()
 
@@ -69,11 +70,21 @@ def run(mode, directory, case, folder, *options):
 def radio(mode, case, folder):
     data = run(mode, "radio", case, folder)
     cells = data["ue[0].cellularNic.rrc.nrConnectionControl", "servingCell"]
-    expected = [1] if case == "Stationary" else [1, 2]
+    expected = {"Stationary": [1], "Handover": [1, 2], "CoverageGap": [1, 0, 2]}[case]
     require([cell for _, cell in cells] == expected, f"{case} serving cells {cells}")
     boundary = cells[-1][0] if case == "Handover" else 3
     for receiver in ("ue[0].app[0]", "server.app[1]"):
         packets = data[receiver, "cbrRcvdPkt"]
+        if case == "CoverageGap":
+            lost, restored = cells[1][0], cells[2][0]
+            before = [(t, seq) for t, seq in packets if t < lost]
+            after = [(t, seq) for t, seq in packets if t > restored]
+            require(.99 < restored - lost < 1.01 and before and len(after) >= 2
+                    and len(before) + len(after) == len(packets), f"{case} outage at {receiver}")
+            require(after[0][1] == before[-1][1] + 51 and after[0][0] - restored < .03
+                    and after[1][1] == after[0][1] + 1 and 0 < after[1][0] - after[0][0] < .025,
+                    f"{case} packet sequence after reattachment at {receiver}")
+            continue
         require(packets[0][0] < boundary < packets[-1][0], f"{case} missing traffic at {receiver}")
         before = max(i for i, (t, _) in enumerate(packets) if t < boundary)
         t0, frame = packets[before]
@@ -188,6 +199,51 @@ def cooperation(mode, case, folder):
     print(case, "reports", len(received), "speed requests", len(commands))
 
 
+def recovery(mode, case, folder):
+    data = run(mode, "braking", case, folder, "-f", "recovery.ini", "--sim-time-limit=2s")
+    arrivals = [t for t, _ in data["rear.denm", "denmReceived"]]
+    (command, _), = data["onboard.source.app[0]", "brakeCommand"]
+    (applied, _), = data["onboard.peer[1].host", "brakeApplied"]
+    require(arrivals and arrivals[0] == command < applied, f"{case} first warning and brake")
+    if case.startswith("Confirmed"):
+        sender, rear = "ue[0].app[0]", "ue[1].app[0]"
+        require(data["front.brake", "brakeEngaged"] == [(1.21, 1)], f"{case} brake onset")
+        received, = arrivals
+        direct = case in ("Confirmed", "ConfirmedLate")
+        require(1.21 < received <= 1.26 and data[rear, "cellularAccepted"] == [(received, int(not direct))],
+                f"{case} path or deadline")
+        require(data[rear, "receiptSent"] == ([(received, 1)] if direct else []), f"{case} receipt")
+        matched = data[sender, "receiptMatched"]
+        sent = data[sender, "hazardSent"]
+        incoming = data[rear, "hazardReceived"]
+        if case == "Confirmed":
+            (decision, value), = matched
+            require(received < decision < 1.234 and value == 1 and not (sent or incoming),
+                    "Expected suppression on timely receipt")
+        else:
+            decision = {"ConfirmedBlocked": 1.21, "ConfirmedLate": 1.211, "ConfirmedOneWay": 1.234}[case]
+            (arrival, _), = incoming
+            require(not matched and sent == [(decision, 1)] and decision < arrival and
+                    (received < decision if direct else received == arrival), f"{case} backup")
+        require(data[sender, "mirrorSelected"] == [(decision, int(case != "Confirmed"))], f"{case} decision")
+    else:
+        versions = [i / 100 for i in range(81, 172, 10)]
+        require(data["stream", "offered"] == [(v, v) for v in versions], f"{case} offers")
+        drops = data["server.app[0]", "outageDrop"]
+        begin, end = {"RelayRecovery": (1, 1.3), "InterruptedTransfer": (.8, .99),
+                      "TransferRecovery": (0, 0)}[case]
+        expected = [v for v in versions if not begin <= v < end]
+        require(len(drops) == len(versions) - len(expected) and all(begin <= t < end for t, _ in drops),
+                f"{case} relay drops")
+        require(data["stream", "accepted"] == list(zip(arrivals, expected, strict=True))
+                and all(v < t <= v + .12 for t, v in zip(arrivals, expected)), f"{case} recovery")
+        if case != "RelayRecovery":
+            cells = data["ue[0].cellularNic.rrc.nrConnectionControl", "servingCell"]
+            require([c for _, c in cells] == [1, 2] and .81 < cells[1][0] < .91 < arrivals[0],
+                    f"{case} handover order")
+    print(case, arrivals)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("debug", "release"), default="release")
@@ -196,7 +252,7 @@ def main():
         root = Path(work)
         # Each process has its own output files and embedded SUMO session.
         with ThreadPoolExecutor(max_workers=4) as pool:
-            jobs = {case: pool.submit(radio, mode, case, root / case) for case in ("Stationary", "Handover")}
+            jobs = {case: pool.submit(radio, mode, case, root / case) for case in ("Stationary", "Handover", "CoverageGap")}
             for case in ("Control", "ItsG5Only", "Hybrid", "NrMec", "NrEdge", "NrCloud", "NrHandover", "NrCongested",
                          "HybridNrOutage", "HybridOneWay", "Adaptive", "AdaptiveBlocked", "AdaptiveOneWay",
                          "Pc5", "Pc5Collision", "Pc5Orthogonal", "Pc5Harq"):
@@ -206,6 +262,9 @@ def main():
             for case in ("MecPerception", "MecPerceptionNoReports", "MecPerceptionOverload",
                          "MecPlatoon", "MecPlatoonStale"):
                 jobs[case] = pool.submit(cooperation, mode, case, root / case)
+            for case in ("Confirmed", "ConfirmedLate", "ConfirmedBlocked", "ConfirmedOneWay",
+                         "RelayRecovery", "TransferRecovery", "InterruptedTransfer"):
+                jobs[case] = pool.submit(recovery, mode, case, root / case)
             arrivals = {case: job.result() for case, job in jobs.items()}
         require(arrivals["NrCloud"] - arrivals["NrEdge"] >= 0.035, "Expected additional round-trip delay")
 

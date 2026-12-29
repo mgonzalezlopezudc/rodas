@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
 #include <cmath>
+#include <map>
 #include <memory>
 
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/networklayer/common/L3AddressResolver.h"
+#include "inet/networklayer/common/L3AddressTag_m.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/transportlayer/contract/udp/UdpSocket.h"
 #include "rodas/applications/its/DenmService.h"
 #include "rodas/networklayer/geonetworking/ItsPosition.h"
@@ -47,6 +50,26 @@ class HazardApp : public HazardUdpBase, public cListener
     opp_component_ptr<cModule> cam;
     simtime_t lastPeer = -1;
 
+    using Receipt = std::vector<uint8_t>;
+    std::map<Receipt, Packet *> pending;
+    std::string receiptPeer;
+
+    // Private application receipt, in network order. A previous version of
+    // the same action must never suppress a more recent warning.
+    static Receipt version(Packet *packet)
+    {
+        const auto report = its::Denm::decode(packet->peekDataAsBytes()->getBytes());
+        Receipt bytes;
+        auto append = [&](uint64_t value, int width) {
+            for (int i = width - 1; i >= 0; --i)
+                bytes.push_back(static_cast<uint8_t>(value >> (8 * i)));
+        };
+        append(report.actionId.stationId, 4);
+        append(report.actionId.sequenceNumber, 2);
+        append(report.referenceTime, 8);
+        return bytes;
+    }
+
     void trace(const Packet *packet) const
     {
         if (!par("tracePayload").boolValue())
@@ -66,6 +89,10 @@ class HazardApp : public HazardUdpBase, public cListener
     {
         HazardUdpBase::initialize(stage);
         if (stage == INITSTAGE_APPLICATION_LAYER) {
+            receiptPeer = par("receiptPeer").stdstringValue();
+            if (!receiptPeer.empty() && (par("receiptTimeout").doubleValue() <= 0 ||
+                    (par("sender").boolValue() && !par("subscribeSubmissions").boolValue())))
+                throw cRuntimeError("Receipt mode needs a positive timeout and a mirrored sender");
             auto service = getModuleFromPar<DenmService>(par("denmModule"), this);
             if (!par("peerCamModule").stdstringValue().empty()) {
                 auto peer = par("peerStationId").intValue();
@@ -88,7 +115,15 @@ class HazardApp : public HazardUdpBase, public cListener
     }
     void handleMessage(cMessage *message) override
     {
-        if (message->arrivedOn("in")) {
+        if (message->isSelfMessage()) {
+            auto backup = check_and_cast<Packet *>(message);
+            pending.erase(version(backup));
+            emit(registerSignal("mirrorSelected"), 1L);
+            trace(backup);
+            sendPayload(backup);
+            emit(registerSignal("hazardSent"), 1L);
+        }
+        else if (message->arrivedOn("in")) {
             if (!source || par("subscribeSubmissions").boolValue() || message->getSenderModule() != source)
                 throw cRuntimeError("Unexpected direct DENM source");
             auto packet = check_and_cast<Packet *>(message);
@@ -105,7 +140,13 @@ class HazardApp : public HazardUdpBase, public cListener
         auto packet = check_and_cast<Packet *>(value);
         if (origin == receiver) {
             // The local injection is a direct message. A BTP delivery has a different sender.
-            emit(registerSignal("cellularAccepted"), long(packet->getSenderModule() == this));
+            bool cellular = packet->getSenderModule() == this;
+            emit(registerSignal("cellularAccepted"), long(cellular));
+            if (!cellular && !receiptPeer.empty()) {
+                auto receipt = new Packet("denmReceipt", makeShared<BytesChunk>(version(packet)));
+                socket.sendTo(receipt, L3AddressResolver().resolve(receiptPeer.c_str()), par("destPort"));
+                emit(registerSignal("receiptSent"), 1L);
+            }
             return;
         }
         if (origin == cam) {
@@ -119,6 +160,14 @@ class HazardApp : public HazardUdpBase, public cListener
         bool mirror = !cam || lastPeer < SIMTIME_ZERO || simTime() - lastPeer > SimTime(par("maxPeerSilence"));
         if (lastPeer >= SIMTIME_ZERO)
             emit(registerSignal("peerSilence"), simTime() - lastPeer);
+        if (!mirror && !receiptPeer.empty()) {
+            auto [entry, inserted] = pending.emplace(version(packet), nullptr);
+            if (inserted) {
+                entry->second = new Packet("cellularDENM", packet->peekData());
+                scheduleAfter(par("receiptTimeout"), entry->second);
+            }
+            return;
+        }
         emit(registerSignal("mirrorSelected"), long(mirror));
         if (!mirror)
             return;
@@ -130,7 +179,17 @@ class HazardApp : public HazardUdpBase, public cListener
     void socketDataArrived(UdpSocket *, Packet *packet) override
     {
         std::unique_ptr<Packet> owned(packet);
-        if (receiver) {
+        if (source && !receiptPeer.empty() && packet->getDataLength() == B(14) &&
+                packet->getTag<L3AddressInd>()->getSrcAddress() == L3AddressResolver().resolve(receiptPeer.c_str())) {
+            auto entry = pending.find(packet->peekDataAsBytes()->getBytes());
+            if (entry != pending.end()) {
+                cancelAndDelete(entry->second);
+                pending.erase(entry);
+                emit(registerSignal("receiptMatched"), 1L);
+                emit(registerSignal("mirrorSelected"), 0L);
+            }
+        }
+        else if (receiver) {
             trace(packet);
             auto payload = new Packet("cellularDENM", packet->peekData());
             sendDirect(payload, receiver, "sidelinkIn");
@@ -140,6 +199,8 @@ class HazardApp : public HazardUdpBase, public cListener
   public:
     ~HazardApp() override
     {
+        for (auto& entry : pending)
+            cancelAndDelete(entry.second);
         if (cam)
             cam->unsubscribe("camReceived", this);
         if (receiver)
@@ -155,6 +216,10 @@ class HazardRelay : public HazardUdpBase
     opp_component_ptr<ItsPosition> recipientPosition;
     bool relevant(Packet *packet)
     {
+        if (simTime() >= par("outageStart") && simTime() < par("outageEnd")) {
+            emit(registerSignal("outageDrop"), 1L);
+            return false;
+        }
         try {
             const auto denm = its::Denm::decode(packet->peekDataAsBytes()->getBytes());
             const int64_t epoch = par("epochMilliseconds").intValue();
@@ -180,6 +245,8 @@ class HazardRelay : public HazardUdpBase
     {
         HazardUdpBase::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
+            if (par("outageStart").doubleValue() < 0 || par("outageEnd").doubleValue() < par("outageStart").doubleValue())
+                throw cRuntimeError("Invalid relay outage interval");
             if (par("processingDelay").doubleValue() < 0 || par("epochMilliseconds").intValue() < 0 || par("relevanceRadius").doubleValue() < 0)
                 throw cRuntimeError("Relay delay, epoch and relevance radius must be nonnegative");
             if (!par("recipientPositionModule").stdstringValue().empty())

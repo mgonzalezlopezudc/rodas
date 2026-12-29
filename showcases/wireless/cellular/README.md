@@ -31,3 +31,11 @@ python3 showcases/wireless/cellular/export_crossing.py out/cellular-crossing
 The [cooperation comparison](../../../integrations/simu5g/examples/braking/cooperation.md)
 also produces a compatible `MecPerception` directory. Pass it directly to
 `export_crossing.py` to reuse the same recording.
+
+## Explore the fleet
+
+[Radio resources](fleet/index.html) connects the moving cars to each transmission attempt.
+[Path comparison](comparison/index.html) summarizes matched offers across road types,
+loads and seeds. See the [experiment protocol](../../../integrations/simu5g/examples/fleet/)
+for the commands that regenerate its data. The [connected driving replay](driving/index.html)
+follows an edge decision back to the car and the resulting SUMO motion.

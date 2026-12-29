@@ -20,6 +20,7 @@ links each comparison to its implementation, measurements and remaining work.
 | How do scheduling and routing affect delivery? | [ECU scheduling](examples/automotive/ecu), [gateway](examples/automotive/gateway) and [SOME/IP](examples/automotive/someip) |
 | Which vehicles receive a warning? | [ITS-G5](showcases/wireless/itsg5), [GeoNetworking](src/rodas/networklayer/geonetworking) and [BTP](src/rodas/transportlayer/btp) |
 | How soon can a 5G warning reach the brake actuator? | [Simu5G, hybrid delivery and direct PC5](integrations/simu5g/) · [Interactive replay](showcases/wireless/cellular/) |
+| How do radio load and edge placement affect connected vehicles? | [5G and C-V2X guide](integrations/simu5g/guide.md) · [Fleet comparison](showcases/wireless/cellular/comparison/) · [Driving replay](showcases/wireless/cellular/driving/) |
 | How does traffic affect communication? | [Live SUMO](showcases/mobility/sumo/basic) and [connected braking](examples/automotive/connected) |
 | Can braking turn a near miss into contact? | [Predict the crossing](examples/automotive/prediction/) and [compare the two trajectories](showcases/automotive/prediction/index.html) |
 | Can a rider reach a turning car directly? | [Both had green](showcases/wireless/itsg5/salzburg) replays a Salzburg encounter and compares rider VAMs with roadside warnings through the car's braking network. |

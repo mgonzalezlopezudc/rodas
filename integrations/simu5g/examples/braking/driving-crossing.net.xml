@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-29T21:35:56.378359+01:00 by Eclipse SUMO netconvert 1.25.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="driving-crossing.nod.xml"/>
+        <edge-files value="driving-crossing.edg.xml"/>
+    </input>
+
+    <output>
+        <write-metadata value="false"/>
+        <output-file value="driving-crossing.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,300.00,200.00" origBoundary="0.00,0.00,300.00,200.00" projParameter="!"/>
+
+    <edge id=":junction_0" function="internal">
+        <lane id=":junction_0_0" index="0" speed="10.00" length="11.20" shape="100.00,105.60 100.00,94.40"/>
+    </edge>
+    <edge id=":junction_1" function="internal">
+        <lane id=":junction_1_0" index="0" speed="6.51" length="9.03" shape="100.00,105.60 100.35,103.15 101.40,101.40 103.15,100.35 105.60,100.00"/>
+    </edge>
+    <edge id=":junction_2" function="internal">
+        <lane id=":junction_2_0" index="0" speed="6.51" length="9.03" shape="94.40,100.00 96.85,99.65 98.60,98.60 99.65,96.85 100.00,94.40"/>
+    </edge>
+    <edge id=":junction_3" function="internal">
+        <lane id=":junction_3_0" index="0" speed="10.00" length="11.20" shape="94.40,100.00 105.60,100.00"/>
+    </edge>
+
+    <edge id="exit" from="junction" to="east" priority="3" spreadType="center">
+        <lane id="exit_0" index="0" speed="10.00" length="194.40" shape="105.60,100.00 300.00,100.00"/>
+    </edge>
+    <edge id="main" from="west" to="junction" priority="3" spreadType="center">
+        <lane id="main_0" index="0" speed="10.00" length="94.40" shape="0.00,100.00 94.40,100.00"/>
+    </edge>
+    <edge id="other" from="junction" to="south" priority="2" spreadType="center">
+        <lane id="other_0" index="0" speed="10.00" length="94.40" shape="100.00,94.40 100.00,0.00"/>
+    </edge>
+    <edge id="side" from="north" to="junction" priority="2" spreadType="center">
+        <lane id="side_0" index="0" speed="10.00" length="94.40" shape="100.00,200.00 100.00,105.60"/>
+    </edge>
+
+    <junction id="east" type="dead_end" x="300.00" y="100.00" incLanes="exit_0" intLanes="" shape="300.00,98.40 300.00,101.60"/>
+    <junction id="junction" type="priority" x="100.00" y="100.00" incLanes="side_0 main_0" intLanes=":junction_0_0 :junction_1_0 :junction_2_0 :junction_3_0" shape="98.40,105.60 101.60,105.60 102.04,103.38 102.60,102.60 103.38,102.04 104.38,101.71 105.60,101.60 105.60,98.40 103.38,97.96 102.60,97.40 102.04,96.62 101.71,95.62 101.60,94.40 98.40,94.40 97.96,96.62 97.40,97.40 96.62,97.96 95.62,98.29 94.40,98.40 94.40,101.60 96.62,102.04 97.40,102.60 97.96,103.38 98.29,104.38">
+        <request index="0" response="1100" foes="1100" cont="0"/>
+        <request index="1" response="1000" foes="1000" cont="0"/>
+        <request index="2" response="0000" foes="0001" cont="0"/>
+        <request index="3" response="0000" foes="0011" cont="0"/>
+    </junction>
+    <junction id="north" type="dead_end" x="100.00" y="200.00" incLanes="" intLanes="" shape="101.60,200.00 98.40,200.00"/>
+    <junction id="south" type="dead_end" x="100.00" y="0.00" incLanes="other_0" intLanes="" shape="98.40,0.00 101.60,0.00"/>
+    <junction id="west" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,101.60 0.00,98.40"/>
+
+    <connection from="main" to="other" fromLane="0" toLane="0" via=":junction_2_0" dir="r" state="M"/>
+    <connection from="main" to="exit" fromLane="0" toLane="0" via=":junction_3_0" dir="s" state="M"/>
+    <connection from="side" to="other" fromLane="0" toLane="0" via=":junction_0_0" dir="s" state="m"/>
+    <connection from="side" to="exit" fromLane="0" toLane="0" via=":junction_1_0" dir="l" state="m"/>
+
+    <connection from=":junction_0" to="other" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":junction_1" to="exit" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":junction_2" to="other" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":junction_3" to="exit" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

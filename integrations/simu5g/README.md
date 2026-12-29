@@ -6,6 +6,8 @@ The cellular path uses the 5G **Uu** interface between each vehicle and a base s
 
 Open the [interactive replay](../../showcases/wireless/cellular/index.html) in a browser to follow the recorded vehicles. Compare `AdaptiveOneWay` and `HybridOneWay` at 1.21 s. The lead car heard its follower 168 ms earlier, yet its own ITS-G5 transmitter cannot reach the follower. Suppressing the NR copy loses the warning. Keeping it delivers the warning in 14 ms. Switch to the junction to see how an observer's reports change a vehicle's requested speed.
 
+The [5G and C-V2X guide](guide.md) follows the same problem from a delivery receipt through a change of cell and a move between edge hosts. Explore the [radio resource grid](../../showcases/wireless/cellular/fleet/index.html), [fleet comparison](../../showcases/wireless/cellular/comparison/index.html) and [driving replay](../../showcases/wireless/cellular/driving/index.html) with the recorded examples.
+
 ## Build the optional modules
 
 Use the [RODAS build instructions](../../README.md#build-on-linux) to prepare OMNeT++ 6.5.0, SUMO and INET. The [extended framework](../../README.md#extended-framework) uses an INET 4.7.0 base and includes the full ITS-G5 model. [Simu5G v1.9.0](https://github.com/Unipisa/Simu5G/releases/tag/v1.9.0) lists INET 4.7.0 as its dependency. Keep separate Simu5G checkouts for different INET builds because the generated makefile and library depend on that choice.

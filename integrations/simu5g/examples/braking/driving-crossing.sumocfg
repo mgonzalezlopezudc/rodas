@@ -1,0 +1,7 @@
+<configuration>
+    <input>
+        <net-file value="driving-crossing.net.xml"/>
+        <route-files value="driving-crossing.rou.xml"/>
+    </input>
+    <time><step-length value="0.1"/></time>
+</configuration>

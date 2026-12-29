@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five paths through traffic · RODAS</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="chart.css">
+<script defer src="summary.js"></script><script defer src="chart.js"></script>
+</head>
+<body>
+<header><a href="../index.html">RODAS <span>/ Wireless</span></a><nav><a href="../fleet/index.html">Radio replay</a><a href="../driving/index.html">Driving replay</a></nav></header>
+<main>
+<section class="intro"><div><small>5G &amp; C-V2X &nbsp; / &nbsp; Fleet study</small>
+<h1>Five paths through traffic<span>.</span></h1></div>
+<p>Each vehicle sends four messages. A nearby car tries to receive them. Compare the same offers on each path as more drivers join the road.</p></section>
+<form>
+<label>Road<select id="road"><option value="highway">Highway</option><option value="urban">Urban junction</option><option value="rural">Rural road</option><option value="tunnel">Tunnel profile</option></select></label>
+<label>Traffic profile<select id="kind"><option value="All">Mixed traffic</option><option>CAM</option><option>DENM</option><option>CPM</option><option value="PLATOON">Platoon</option></select></label>
+<label>Measure<select id="metric"></select></label>
+</form>
+<article>
+<div class="caption"><div><small id="unit"></small><h2 id="title"></h2></div><div class="key"><b>━●━</b> Mean and 95% interval</div></div>
+<p id="note"></p>
+<div id="plot" aria-live="polite"></div>
+<p class="foot">Each dot averages three seed results. Whiskers show Student intervals, which can extend beyond physical bounds. Read the values as mean ± half-width. A missing value indicates an undefined measure in at least one seed.</p>
+</article>
+<section class="paired"><div><small>Paired effects</small><h2>What changed?</h2><p id="effect"></p></div><div id="contrasts"></div></section>
+<section class="methods"><div><h3>How the paths differ</h3><p>ITS-G5 broadcasts directly. The experimental PC5 pool schedules direct transmissions in slots. NR Uu sends through a server, while MEC relays through an edge host. Hybrid takes the first ITS-G5 or Uu arrival from separate runs, assuming independent radios.</p></div>
+<div><h3>How far the results travel</h3><p>These are short, open-loop SUMO replays with payload size profiles. Geometry, transmit power and propagation differ between models. Each source sends one message per class, so estimates describe these workloads and cannot establish a general technology ranking.</p></div></section>
+<footer><a href="summary.csv" download>Summary CSV ↓</a><a href="trials.csv" download>Individual trials ↓</a><a href="inputs.json" download>Run identifiers ↓</a><a href="../../../../integrations/simu5g/examples/fleet/README.md">Methods &amp; reproduction</a></footer>
+</main></body></html>

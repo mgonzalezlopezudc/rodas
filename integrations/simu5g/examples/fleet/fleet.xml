@@ -1,0 +1,5 @@
+<config>
+    <interface hosts="ue*" names="cellular*" address="172.24.x.x" netmask="255.255.252.0"/>
+    <interface among='eNB* eNodeB* enb* *Enb* gNB* gNodeB* gnb* *Gnb* upf* *Upf* mecHost* pgw*' address='10.x.x.x' netmask='255.255.255.0'/>
+    <interface hosts='**' address='192.168.x.x' netmask='255.255.255.0'/>
+</config>

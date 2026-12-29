@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharing the air · RODAS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 18 11 2h10L11 18zm14 0L25 2h6L21 18z"/></svg> RODAS <span>/ Wireless</span></a>
+  <nav><a href="../driving/">Driving</a><a href="../comparison/">Compare runs</a></nav>
+</header>
+<section class="intro">
+  <h1>Sharing the air<span>.</span></h1>
+  <p>One hundred cars approach an intersection. Follow a message across four networks and see who else transmits in the same half millisecond.</p>
+</section>
+<section class="player" aria-label="Fleet replay">
+  <div class="toolbar">
+    <label class="picker">Message <select id="packet"></select></label>
+    <div class="controls">
+      <button id="restart" title="Return to message offer" aria-label="Return to message offer">↺</button>
+      <button id="play" aria-label="Play trace">▶</button>
+      <input id="scrub" aria-label="Simulation time in milliseconds" type="range" min="500" max="1200" step="0.001">
+      <output id="clock" for="scrub"></output>
+      <select aria-label="Playback speed" id="speed">
+        <option value="5">0.005×</option><option value="10" selected>0.01×</option>
+        <option value="50">0.05×</option><option value="100">0.1×</option>
+        <option value="1000">1×</option>
+      </select>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="field">
+      <div class="maps">
+        <svg id="street" viewBox="0 0 540 240" role="img" aria-label="Rotated view of the selected cars on their approach">
+          <defs>
+            <g id="tree"><circle cx="4" cy="5" r="13" fill="#32655b" opacity=".24"/><circle r="13" fill="#488a73"/><circle cx="-2" cy="-2" r="11" fill="#649e79"/><circle cx="-4" cy="-4" r="7" fill="#86b683"/><path d="M-8 -3q1-6 7-6" fill="none" stroke="#abd296" stroke-width="2"/></g>
+            <pattern id="district" width="270" height="82" patternUnits="userSpaceOnUse">
+              <rect width="270" height="82" fill="#bad3b2"/>
+              <path d="M25 67V0H137V67Z" fill="#7eaa98"/><path d="M27 67V0h12v67M109 67V0h11v67" stroke="#e0dcc2" stroke-width="7"/>
+              <rect x="30" y="-22" width="96" height="67" fill="#628879" opacity=".4"/>
+              <rect x="24" y="-23" width="96" height="61" fill="#869e9b"/><rect x="24" y="-28" width="96" height="59" stroke="#eeeedd" stroke-width="4" fill="#c5d0c8"/>
+              <path d="M32 35H113" stroke="#365865" stroke-width="4" stroke-dasharray="7 4"/>
+              <g fill="#547d89" stroke="#869fa1"><rect x="30" y="2" width="22" height="11"/><rect x="30" y="13" width="22" height="11"/><rect x="52" y="2" width="22" height="11"/><rect x="52" y="13" width="22" height="11"/></g>
+              <rect x="91" y="8" width="20" height="11" fill="#eff3de"/><circle cx="96" cy="13" r="4" fill="#93a49c"/><circle cx="106" cy="13" r="4" fill="#93a49c"/>
+              <path d="M136 10Q207 54 277 16" stroke="#e7e2c7" stroke-width="8" fill="none"/>
+              <use href="#tree" x="152" y="11"/><use href="#tree" x="201" y="12"/><use href="#tree" x="233" y="3"/>
+              <path d="M0 62H270" stroke="#d7ddcb" stroke-width="16"/><path d="M0 62H270" stroke="#b9c9b8" stroke-dasharray="1 13" stroke-width="15"/>
+              <use href="#tree" x="12" y="44"/><use href="#tree" x="72" y="48"/><use href="#tree" x="140" y="41"/><use href="#tree" x="186" y="47"/><use href="#tree" x="250" y="43"/>
+            </pattern>
+            <g id="car">
+              <rect x="-11" y="-4" width="24" height="11" rx="4" fill="#142b34" opacity=".45"/>
+              <rect x="-12" y="-5.5" width="23" height="11" rx="3.5" fill="currentColor" stroke="#182e33" stroke-width=".7"/>
+              <path d="M-8-4H3L7-3V3L3 4H-8L-10 3V-3Z" fill="#214457"/>
+              <rect x="-6" y="-3.6" width="8" height="7.2" rx="1" fill="currentColor"/>
+              <path d="M10-4v2M10 2v2" stroke="#fff9cd" stroke-width="1.5"/><path d="M-11-4v2M-11 2v2" stroke="#f4886c" stroke-width="1.5"/>
+            </g>
+          </defs>
+          <rect width="540" height="240" fill="#476068"/>
+          <rect width="540" height="70" fill="url(#district)"/><rect width="540" height="70" fill="url(#district)" transform="rotate(180 270 120)"/>
+          <path d="M0 74H540M0 166H540" stroke="#e0e5d7" stroke-width="2"/>
+          <path d="M0 98H540M0 142H540" stroke="#d8e5e3" stroke-width="1.6" stroke-dasharray="20 18"/>
+          <path d="M0 118H540M0 122H540" stroke="#f4cf77" stroke-width="1.25"/>
+          <path d="M77 86H47l7-4m-7 4 7 4M459 154h30l-7-4m7 4-7 4" stroke="#d9e3df" stroke-width="2" fill="none"/>
+          <g id="traffic"></g>
+        </svg>
+        <div class="overview"><p><b>100 cars in view</b>The highlighted pair is on the map. <span>Coral rings</span> mark other cars transmitting in this slot.</p><svg id="map" viewBox="0 0 200 200" role="img" aria-label="All 100 recorded positions around the intersection, north up">
+          <rect width="200" height="200" fill="#22494b"/>
+          <path d="M0 100H200M100 0V200" stroke="#426566" stroke-width="13"/>
+          <path d="M0 100H200M100 0V200" stroke="#92b3a8" stroke-dasharray="3 4"/>
+          <g id="locations"></g>
+          <path d="M17 11l-5 15 5-4 5 4Z" fill="#d2e7dd"/><text x="17" y="39" text-anchor="middle" fill="#d2e7dd" font-size="12">N</text>
+        </svg></div>
+      </div>
+      <div class="caption"><span id="approach"></span><span id="separation"></span></div>
+      <div class="grid-head"><h2>PC5 resource pool</h2><div><button id="back" aria-label="Back one slot">‹</button><span id="slot"></span><button id="next" aria-label="Advance one slot">›</button></div></div>
+      <div id="grid" role="group" aria-label="Subchannels by slot. Navigate with arrow keys and press Enter to inspect a cell."></div>
+      <div class="key"><span>Other cars</span><span>Overlap</span><span>Selected message</span></div>
+      <div id="slotInfo"></div>
+    </div>
+    <aside>
+      <div class="summary"><h2 id="route"></h2><span id="size"></span></div>
+      <p class="fine" id="offer"></p>
+      <div id="paths"></div>
+      <div class="attempt-head"><h3>PC5 transmissions</h3><span>Blind HARQ</span></div>
+      <div id="attempts"></div>
+      <p id="context"></p>
+      <p class="fine" id="stats"></p>
+    </aside>
+  </div>
+</section>
+<section class="examples">
+  <h2>Explore the trace</h2>
+  <div id="stories"></div>
+</section>
+<section class="notes">
+  <h2>Reading the replay</h2>
+  <div>
+    <p>The four recorded runs share their traffic and SUMO positions. The clock starts with the first offer at 500 ms. Each arrival bar measures time from the selected offer to its observer’s first receipt. A missing receipt means no arrival was recorded by 1,200 ms. White ticks on the two cellular routes mark relay ingress and forwarding. NR edge uses the mobile edge computing (MEC) host and NR server uses the ordinary Uu server path.</p>
+    <p>The street rotates so the sender travels to the right. The dashed line joins the two selected cars and turns gold during the selected message’s PC5 slots. Coral rings locate other active transmitters. Car positions interpolate 100 ms samples. Vehicle shapes and scenery are illustrative. The overview keeps north up and enlarges the lane separation so you can see both queues on each approach.</p>
+    <p>In the PC5 grid each column lasts 0.5 ms and each row is one subchannel. Select an occupied cell to see the transmissions that share it. Overlap can reduce the signal-to-interference-plus-noise ratio (SINR). A receiver may still decode a sufficiently strong signal. The channel busy ratio (CBR) estimates how often this sender sensed a busy subchannel in the preceding 100 ms. The sender reserves a repeat without waiting for feedback. Hybrid automatic repeat request (HARQ) lets the receiver combine usable copies.</p>
+    <p id="source"></p>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -4,6 +4,8 @@ Use [test status and quality](../STATUS.md) to see what the current suite checks
 
 The [standards assessment](conformance/README.md) connects the protocol matrix to independent peer comparisons and the seven open standards questions. The [transport and PC5 review](black-box/23/README.md) records 213 native release results and the new ISO-TP, SOME/IP and PC5 checks.
 
+The [recovery review](black-box/22/README.md) distinguishes a missing receipt, a relay interruption and a radio coverage gap.
+
 The [hybrid and direct radio review](black-box/21/README.md) examines a one-way failure, PC5 overlap and feedback, and cooperative speed requests.
 
 The [cellular warning review](black-box/20/README.md) follows the same DENM through a nearby server, a MEC host and a hybrid receiver.

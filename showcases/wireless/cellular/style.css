@@ -652,3 +652,15 @@ footer span {
     grid-template-columns: 112px 1fr 76px;
   }
 }
+.studies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--dark);
+}
+.studies a {
+  color: white;
+  text-underline-offset: .3em;
+}
