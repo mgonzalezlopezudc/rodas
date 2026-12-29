@@ -12,8 +12,16 @@ The configured run receives the UDP response 18.34 µs after the request and
 CAN confirmation 3.492 ms after the LIN response. UDP logical participation
 ends at 50.583333333 ms at the gateway and 60.589143333 ms at the peer. These
 are independent timers and real UDP packets on an Ethernet connection. The
-payloads and timer transitions are scenario choices. The model omits the standard
+payloads and timer transitions are scenario choices. The two-byte demo omits the standard
 AUTOSAR UdpNm fields and callbacks. No UDP diagnostic service traverses CAN. Physical wake filtering,
 ECU power, transceiver readiness, and dynamic address/transport recovery are
 not modeled. See the [CanNm experiment](../management/README.md) for the CAN
 state and power limitations.
+
+## Optional UdpNm channel
+
+`UdpRepeat` uses the same LIN trigger to start an eight-byte unicast NM
+exchange. The gateway requests a new repeat phase at 42 ms. In `UdpCluster`
+the peer ignores that request because it belongs to a different cluster.
+The [profile comparison](../../../tests/reports/conformance/autosar.md)
+describes the timers and capture checks for this channel and its CAN counterpart.

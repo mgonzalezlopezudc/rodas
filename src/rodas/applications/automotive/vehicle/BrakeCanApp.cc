@@ -65,6 +65,7 @@ class BrakeCanApp : public can::CanApp, public cListener
                 if (initial < 0 || uint64_t(initial) > UINT32_MAX)
                     throw cRuntimeError("Initial brake freshness must be in the range 0..4294967295");
                 security.emplace(static_cast<uint32_t>(initial));
+                security->configureUpdate(*this);
             }
             fault = par("simulationFault").stdstringValue();
             if (!fault.empty()) {

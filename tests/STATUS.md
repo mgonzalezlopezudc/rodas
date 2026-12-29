@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**Five SOME/IP fixtures and three wheel-speed capture cases passed in extended debug and release.** A separate release run followed 65,538 complete notifications through Session ID rollover. The [standards assessment](reports/conformance/README.md) explains the seven open questions and distinguishes peer agreement from standards evidence. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**[Review 25](reports/black-box/25/README.md) covers NGV signal bits, PC5 scheduling, IVIM messages and AUTOSAR profiles.** The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Signal bits, PC5 and vehicle profiles, 29 December 2026](reports/black-box/25/README.md) | Four independently reviewed files passed in extended debug and release. | Serial CRC order, late resource checks, feedback timing, IVIM bytes and speed requests, selective network wake-up and brake authentication. |
 | [SOME/IP-TP sessions and receiver limits, 29 December 2026](reports/black-box/24/README.md) | Two independently reviewed files cover nine claims. | Session rollover, exact segment intervals, buffer limits, concurrent event IDs and configurable overlap handling. |
 | [Transport and PC5 boundaries, 29 December 2026](reports/black-box/23/README.md) | Four independently reviewed files cover ten claims. PC5 passed in both modes on both INET builds. | Extended return addressing, Single Frame lengths, all five SOME/IP message type pairs and PC5 selection deadlines. |
 | [Cellular recovery, 29 December 2026](reports/black-box/22/README.md) | 34 scenarios passed in both modes on both INET variants. | Receipt timeouts, one-way fallback, ordered recovery after relay outages and bidirectional traffic after radio detachment. |
@@ -63,16 +64,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**74 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**78 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 33 | 327 |
-| Regression | 156 | 829 |
+| Regression | 159 | 839 |
 | Mixed | 85 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **281** | **1163** |
+| **Total** | **284** | **1173** |
 
 ## Open claims
 
@@ -116,7 +117,7 @@ ACK subtraction gives 96−32−64=0 under §9.2.5.6. The 2 µs override names �
 
 Which coefficient order determines the four transmitted NGV-SIG CRC bits? · IEEE 802.11-2024 Table 32-10 and §27.3.11.7.3
 
-The fixture reads the inverted low nibble starting at the constant coefficient. This gives 0100 for the 42-bit example following Figure 27-24. The example prints 0111. Resolve polynomial and example discrepancy with an authoritative NGV vector.
+The test expects the four high coefficients first consistent with the HE worked example and u-blox. Polynomial labels put c0 through c3 at the high end but the text sends c7 through c4. Resolve polynomial and example discrepancy with an authoritative NGV vector.
 
 ## File inventory
 
@@ -158,7 +159,8 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/cellular`](#testsmisccellular) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`tests/misc/automotive`](#testsmiscautomotive) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`tests/misc/cellular`](#testsmisccellular) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
@@ -172,7 +174,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 21 | 0 | 9 | 12 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 22 | 0 | 10 | 12 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -396,11 +398,18 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [smoke](smoke) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Eleven configurations produce the expected delivery, scheduling and loss counters |
 
+### `tests/misc/automotive`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_profiles.py](misc/automotive/check_profiles.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Repeat request during normal operation |
+
 ### `tests/misc/cellular`
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 13 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
+| [check_sidelink.py](misc/cellular/check_sidelink.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Priority-dependent candidates and slot clocks |
 | [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
 
 ### `tests/misc/featurestate`
@@ -658,7 +667,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [ItsG5Profile1.test](protocol/wifi/itsg5/ItsG5Profile1.test) | Baseline | Mixed | 2 | 2 | 0 | Transmit a single 10 MHz PPDU at each mandatory profile 1 rate |
 | [ItsG5Profile2Congestion.test](protocol/wifi/itsg5/ItsG5Profile2Congestion.test) | Baseline | Mixed | 2 | 2 | 0 | Report profile 2 busy percentage and convert to ratio each 100 ms |
 | [ItsG5Profile2Formats.test](protocol/wifi/itsg5/ItsG5Profile2Formats.test) | Baseline | Unresolved | 4 | 4 | 1 | Must the NGV responder set ACK Duration/ID to 2 µs in run 10? |
-| [NgvPpdu.test](protocol/wifi/itsg5/NgvPpdu.test) | Baseline | Unresolved | 4 | 1 | 1 | Which coefficient order determines the four transmitted NGV-SIG CRC bits? |
+| [NgvPpdu.test](protocol/wifi/itsg5/NgvPpdu.test) | gpt-6.2-sol | Unresolved | 4 | 2 | 1 | Which coefficient order determines the four transmitted NGV-SIG CRC bits? |
 | [OcbDataExchange.test](protocol/wifi/itsg5/OcbDataExchange.test) | Baseline | Mixed | 2 | 2 | 0 | OCB group and individual direct addressing in runs 0 and 1 |
 | [OcbEdca.test](protocol/wifi/itsg5/OcbEdca.test) | Baseline | Mixed | 5 | 1 | 0 | Initial OCB contention window and access delay for one priority per category |
 | [OcbReceiveFiltering.test](protocol/wifi/itsg5/OcbReceiveFiltering.test) | Baseline | Mixed | 2 | 2 | 0 | Runs 0 and 1 reject foreign RA and non-wildcard broadcast BSSID |
@@ -693,6 +702,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [GeoNetworkingArea_1.test](unit/GeoNetworkingArea_1.test) | Baseline | Mixed | 3 | 1 | 0 | Include the rectangular corner and exclude its outer neighbor |
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
+| [IvimRoadwork_1.test](unit/IvimRoadwork_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | IVIM update and cancellation UPER vectors |
 | [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |
 | [SomeIpMessageTypes_1.test](unit/SomeIpMessageTypes_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Plain and segmented message type octets |
 | [SomeIpReassembly_1.test](unit/SomeIpReassembly_1.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Active session boundaries and rejection of zero |

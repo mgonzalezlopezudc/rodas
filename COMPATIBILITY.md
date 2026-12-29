@@ -29,12 +29,13 @@ it through INET's runner and adds the RODAS images and NED folders.
 
 The [extended build](README.md#extended-framework) uses INET base `413f502e0d` with 55 modified and eight new framework files selected from `9f3774cc43`. This predates INET 4.8.0. The [preparation script](_scripts/prepare-inet) leaves the automotive modules, visualizers and protocol tests in RODAS. The original framework changes conflict with the newer 4.8 MAC and radio implementation.
 
-After importing those files, the script applies the [wireless patch](_scripts/inet-wireless.patch). The expected staged tree is `a89dc9f21ee31a6dc6c08a23764506a74545fb8c`. Stock INET is unaffected.
+After importing those files, the script applies the [wireless patch](_scripts/inet-wireless.patch). The expected staged tree is `39544ff9c850f9cfde76c44488a152466a370540`. Stock INET is unaffected.
 
 ### Changes to the radio
 
 * OFDM receive-start delays are 20, 40 and 80 µs at 20, 10 and 5 MHz respectively. This changes automatic ACK, Block ACK and CTS deadlines when the response uses that mode.
 * NGV now includes complete padding octets in the physical layer service data unit (PSDU). The simulator tracks their count in packet metadata so the receiver can strip them. SIGNAL bytes alone recover the filled length but cannot distinguish those octets from payload. This packet-level convention does not implement aggregate framing.
+* NGV-SIG sends the high four bits of the complemented CRC register in descending order. This changes the packed value for 15,360 of the 16,384 possible inputs. See the [bit-order comparison](tests/reports/conformance/clarifications.md#ngv-sig-crc-order--radio-121) for the open IEEE question. Rebuild dependent libraries, including the optional Simu5G integration, against the new extended tree.
 * A packet-level NGV receiver reports a failed NGV-SIG CRC after a valid legacy rate and parity check via `ngvSignalCrcFormatViolation` at reception end. Generic mode mismatches alone do not trigger this indication.
 * Profile 1 selects the OCB station mode and the framework’s 10 MHz descriptors. The MAC filters received frames and applies OCB contention rules. The MAC’s hybrid coordination function (HCF) presents each proposed data exchange to decentralized congestion control (DCC) before transmission and honors deadlines.
 * Profile 2 selects the `bd` mode and ITS-G5 rate selection. The radio handles NGV headers and legacy transmissions, including a legacy request-to-send (RTS) frame when the protected data uses the legacy format.

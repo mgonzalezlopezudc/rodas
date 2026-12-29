@@ -1,10 +1,14 @@
 # RODAS standards assessment
 
-**All 36 SOME/IP-TP assessment rows now link to specific test observations.** [Review 24](../black-box/24/README.md) covers the six previously unlinked rows. It includes a release capture spanning Session ID rollover, receiver limits and optional conflict cancellation. The [Scapy comparison](someip-peer.md) shows where independent packet construction agrees and automatic fragmentation differs.
+**The [latest review](../black-box/25/README.md) covers NGV signal bits, PC5 scheduling, IVIM roadworks and AUTOSAR profiles.** The [vehicle assessment](vehicle.md) adds 93 rows for ISO-TP, CAN, J1939, FlexRay and automotive Ethernet including time-sensitive networking. Of those rows, eight have a verified result for the specified conditions. Each carries its own limits.
 
-[Seven standards questions](clarifications.md) remain open. The most consequential new finding is a disagreement over the four NGV-SIG checksum bits. The alternative order matches both published HT and HE examples. The RODAS fixture still expects a different NGV result.
+The [PC5 comparison](pc5-followup.md) found identical retained resource sets in four cases but different feedback slots in six of eight comparisons. The [IVIM comparison](ivim.md) uses independently encoded messages, while the [AUTOSAR experiments](autosar.md) compare network participation and authenticated commands under controlled changes to the receiver's local information.
 
-The 29 December 2026 follow-up builds on `6a308f8d`. [Review 23](../black-box/23/README.md) records the earlier work based on `c0bca707`.
+All 36 SOME/IP-TP assessment rows now link to specific test observations. [Review 24](../black-box/24/README.md) covers the six previously unlinked rows. It includes a release capture spanning Session ID rollover, receiver limits and optional conflict cancellation. The [Scapy comparison](someip-peer.md) shows where independent packet construction agrees and automatic fragmentation differs.
+
+[Seven standards questions](clarifications.md) remain open. RODAS now emits the four high NGV-SIG checksum bits first. The published HT and HE examples and the u-blox transmitter support this choice, while the polynomial labels still need clarification.
+
+Review 25 builds on `5ad1ce08`. Review 24 used `6a308f8d`. [Review 23](../black-box/23/README.md) records the earlier work based on `c0bca707`.
 
 ## What changed?
 
@@ -23,12 +27,16 @@ The [clause inventory](clauses.csv) starts from documents independently of exist
 
 The [SOME/IP transport assessment](someip.csv) goes one level deeper. It covers the 33 numbered specification items in AUTOSAR FO R22-11 §4.2.1.4 and two message-type definitions from the preceding text. Read `00726` as `PRS_SOMEIP_00726`. It has separate sender and receiver rows because the sender clears the reserved bits while the receiver ignores them. The 36 rows include optional behaviors, limits and uncovered cases. For instance, a single correct packet with session 7 cannot reveal whether an allocator reuses 7 for every subsequent message. Review 24 follows successive notifications on the wire, while the independent codec comparison checks their underlying format using a response.
 
-Run the following from the repository root with Python 3 to generate two local views. No external documents are required for this step.
+Run the following from the repository root with Python 3 to generate the local report. No external documents are required for this step.
 
 ```bash
 python3 _scripts/conformance-matrix.py
 ```
 
+Open `out/conformance/matrix/index.html` in a browser to filter by protocol, status or claim. The verification workflow attaches the same report as `conformance-evidence` and adds the counts to the job summary. The workflow validates registered evidence without running the underlying simulations.
+
+* `assessments.csv` combines 93 vehicle rows, 36 SOME/IP-TP rows and 17 additional profile assessments. The other 63 profile entries have no separate status. The [status definitions](vehicle.md) distinguish missing behavior, missing observations and unresolved applicability. The 19 unresolved assessments and the seven unresolved test claims count different things. Several roles can depend on one question, and some assessments have no test.
+* `summary.md` counts those 146 assessments. The generator rejects duplicate assessments, unknown statuses and verified rows without supported claims or matching fixture hashes from the [release inventory](../black-box/23/native.csv). Matching hashes identify the tested fixture, while changes to the simulation itself still require a new run.
 * `out/conformance/matrix/clauses.csv` retains all 18,110 locations and adds profile names, literal claim references and source hashes. The literal matcher recognizes explicit dotted numbers under selected edition prefixes. It does not expand ranges or transfer a citation to related clauses.
 * `out/conformance/matrix/evidence.csv` joins profile and requirement rows to file paths, observations, references and verdicts. The same claim may occur more than once. The snapshot links all 327 supported and seven unresolved claims, plus selected regression evidence. It leaves the remaining regression claims in the register. A literal citation helps locate a test and does not establish that the test covers an entire requirement.
 
@@ -55,4 +63,4 @@ The five standards-tools collections reported fresh indexes. The generator check
 
 The [independent exchanges](interop.md) cover particular messages with Vanetza and the resource-selection stage with 5G-LENA. The Linux ISO-TP checks used kernel sockets on a virtual bus. No result validates physical signaling, general radio performance or driving safety.
 
-A project-wide conformance percentage would require a decision on each applicable obligation for each claimed role and edition. The remaining work includes that classification outside SOME/IP-TP, licensed SAE and ISO references, interoperable IVIM encoding, full network management and freshness synchronization, and broader PC5 scheduling, coding and propagation comparisons. The [profile rows](profiles.csv) specify the next observation for each area. The [automotive extension results](../../../plan/pending/automotive-network-extensions.md#implementation-results) provide additional scenario limits.
+A project-wide conformance percentage would require a decision on each applicable obligation for each claimed role and edition. The remaining work includes that classification of the remaining obligations, licensed SAE and ISO references, IVIM exchanges with an independent station, coordinated network management and a freshness manager protocol, and broader PC5 scheduling, coding and propagation comparisons. The [profile rows](profiles.csv) specify the next observation for each area. The [automotive extension results](../../../plan/pending/automotive-network-extensions.md#implementation-results) provide additional scenario limits.

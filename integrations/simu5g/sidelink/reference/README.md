@@ -13,6 +13,8 @@ Both comparisons used 1 ms slots, two 10-resource-block subchannels, one subchan
 
 The comparison ends at candidate selection. RODAS simulated the transmissions that supplied the SCI and own-transmit entries. The reference driver injects those entries directly into the 5G-LENA MAC and observes the candidate trace. Evaluating packet delivery, collision and hidden-terminal effects, PSFCH feedback, or HARQ across the simulators would require a paired radio scenario. The comparison covers allocations one subchannel wide. [RODAS Mode 2 model](../model.md)
 
+The [extended comparison](../../../../tests/reports/conformance/pc5-followup.md) covers an uneven bitmap, three numerologies, asymmetric priority thresholds and a separate feedback timing probe.
+
 ## Executed evidence
 
 The RODAS runs used OMNeT++ 6.5.0, stock INET 4.8.0 at `d32fbda99f64004f9797f40da6626b1b390cf033`, and Simu5G at `524f22705028bb638ad1d5ccb3069b735354a4a8` with the [stock initialization patch](../../../../_scripts/simu5g.md). The braking configuration and PC5 pool came from RODAS commit `c0bca707774b644f4267d1d81f1f1dcda089ccf2`. The separate [RODAS replay](../replay.py) agreed with 16 transmissions and 30 selection passes in the received-SCI run and 6 transmissions and 6 selection passes in the own-transmit run. These [matched observations](observations.json) were also reproduced byte for byte with the locally extended INET build at `413f502e0db5d3bb6f1e8c37e8776fc2a9fea551`, whose working tree included mobility and radio changes.

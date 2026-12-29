@@ -1,0 +1,47 @@
+%description:
+Two independent UPER IVIM vectors from Pycrate 0.8.1 ITS_IS.IVIM_PDU_Descriptions
+
+%includes:
+#include "rodas/applications/its/IvimCodec.h"
+
+%activity:
+using namespace inet::its::ivim;
+auto check = [](bool ok, const char *what) {
+    ASSERT(ok);
+    if (!ok)
+        throw cRuntimeError("IVIM %s", what);
+};
+auto verify = [&](Advice a, std::string hex) {
+    std::vector<uint8_t> bytes;
+    for (size_t i = 0; i < hex.size(); i += 2)
+        bytes.push_back(std::stoul(hex.substr(i, 2), nullptr, 16));
+    auto wire = encode(a);
+    check(wire == bytes, "encoding differs from independent vector");
+    auto b = decode(bytes);
+    check(b.station == a.station && b.country == a.country && b.provider == a.provider && b.id == a.id &&
+          b.timestamp == a.timestamp && b.validTo == a.validTo && b.status == a.status &&
+          b.startLongitude == a.startLongitude && b.endLongitude == a.endLongitude && b.speedKph == a.speedKph,
+          "decoded advice differs");
+    auto reject = [&](std::vector<uint8_t> bad) {
+        bool rejected = false;
+        try { decode(bad); } catch (const cRuntimeError&) { rejected = true; }
+        check(rejected, "accepted invalid input");
+    };
+    auto badId = bytes;
+    badId[1] = 2;
+    reject(badId);
+    auto extra = bytes;
+    extra.push_back(0);
+    reject(extra);
+    bytes.pop_back();
+    reject(bytes);
+};
+verify({100, 724, 100, 1, 1500, 5000, 1, 0, 13475, 14},
+       "020600000064aad40190000000000005dc00000004e2088035a4e9006b49d200ffffffe11dbba1f0040000bfffeffffbffff1a51080600000100d1a0003800");
+// The second delta is 10000 from the first point, giving 10900 from the reference.
+verify({999, 250, 321, 17, 2222, 7777, 2, 900, 10900, 36},
+       "0206000003e7a8fa0504004000000008ae0000000798508035a4e9006b49d200ffffffe11dbba1f0040000bffff01c1bffff1387880600000100d1a0009000");
+EV << "IVIM vectors verified\n";
+
+%contains: stdout
+IVIM vectors verified

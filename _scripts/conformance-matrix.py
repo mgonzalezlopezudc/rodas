@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 import subprocess
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,6 +127,63 @@ def verify_tp(corpus, span, obligations):
             raise ValueError(f"Missing definition PRS_SOMEIP_{number}")
 
 
+STATUSES = ("verified", "partial", "untested", "missing", "optional", "unresolved")
+
+
+def assessments(vehicle, profiles, obligations, claims):
+    """Keep author-assigned scope separate from claim verdicts and clause counts."""
+    # The verified vehicle rows cite the release executions in review 23.
+    # A fixture edit needs new execution evidence before retaining this status.
+    executed = {r["fixture"]: r["sha256"] for r in records(REPORT.parent / "black-box/23/native.csv")
+                if r["extended_release_exit"] == "0"}
+    rows = list(vehicle)
+    for entry in obligations:
+        rows.append(dict(profile="SOME/IP-TP", edition="AUTOSAR FO R22-11",
+                         locator="PRS_SOMEIP_" + entry["requirement"], role=entry["role"],
+                         obligation=entry["condition"] + " · " + entry["expectation"],
+                         implementation=entry["implementation"], claims=entry["related_claims"],
+                         status=entry["status"], limit=entry["limit_or_control"]))
+    for entry in profiles:
+        if entry["status"]:
+            rows.append(dict(profile=entry["profile"], edition=entry["source"], locator=entry["locator"],
+                             role=entry["role"], obligation=entry["behavior"], implementation=entry["implementation"],
+                             claims=entry["claims"], status=entry["status"], limit=entry["remaining_check"]))
+    seen = set()
+    for row in rows:
+        key = tuple(row[field] for field in ("profile", "edition", "locator", "role", "obligation"))
+        if key in seen or row["status"] not in STATUSES or not all(v.strip() for v in key) or not row["limit"].strip():
+            raise ValueError(f"Invalid or duplicate assessment {key}")
+        seen.add(key)
+        if row["profile"] != "SOME/IP-TP" and not (ROOT / row["implementation"]).exists():
+            raise ValueError(f"Missing implementation for {key}")
+        evidence = [claims[name] for name in row["claims"].split()]
+        if row["status"] == "verified":
+            if not any(item["verdict"] == "supported" for item in evidence):
+                raise ValueError(f"Verified assessment lacks a supported claim: {key}")
+            for item in evidence:
+                path = item["file"]
+                if executed.get(path) != hashlib.sha256((ROOT / path).read_bytes()).hexdigest():
+                    raise ValueError(f"Missing or outdated execution evidence for {path}")
+    return rows
+
+
+def dashboard(out, rows, claims):
+    fields = list(rows[0])
+    write(out / "assessments.csv", fields, ([row[field] for field in fields] for row in rows))
+    counts = Counter(row["status"] for row in rows)
+    summary = ["## RODAS conformance evidence", "",
+               "Counts cover assessed roles and conditions. They do not measure protocol-wide compliance.", "",
+               "| Status | Assessments |", "| --- | ---: |"]
+    summary.extend(f"| {status.capitalize()} | {counts[status]} |" for status in STATUSES)
+    summary.append(f"| **Total** | **{len(rows)}** |")
+    (out / "summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    used = {name for row in rows for name in row["claims"].split()}
+    data = json.dumps(dict(rows=rows, claims={k: claims[k] for k in sorted(used)}, statuses=STATUSES),
+                      ensure_ascii=False).replace("<", r"\u003c")
+    template = Path(__file__).with_name("conformance.html").read_text(encoding="utf-8")
+    (out / "index.html").write_text(template.replace("/*DATA*/", data), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, help="verify against a standards-tools processed directory")
@@ -144,6 +201,8 @@ def main():
     for row in obligations:
         if not row["related_claims"].split():
             raise ValueError(f"Missing evidence for SOME/IP {row['requirement']} {row['role']}")
+    vehicle = list(records(REPORT / "vehicle.csv"))
+    rows = assessments(vehicle, profiles, obligations, claims)
     clauses = inventory()
     if args.corpus:
         verify_indexes(args.corpus, clauses, obligations)
@@ -168,6 +227,9 @@ def main():
     for row in obligations:
         evidence.append(((SOMEIP, "PRS_SOMEIP_" + row["requirement"]), row["role"], row["related_claims"]))
 
+    for row in vehicle:
+        evidence.append(((row["edition"], row["locator"]), row["role"], row["claims"]))
+
     for key, names in citations.items():
         evidence.append((key, "literal citation", " ".join(names)))
     resolved = []
@@ -181,6 +243,7 @@ def main():
     if missing:
         raise ValueError(f"Missing standards links: {missing}")
     args.out.mkdir(parents=True, exist_ok=True)
+    dashboard(args.out, rows, claims)
     write(args.out / "evidence.csv", ["source", "locator", "role", "id", "verdict", "file",
           "claim", "reference", "evidence", "next_check"], resolved)
     write(args.out / "clauses.csv", ["source", "clause", "pdf_page", "profile_links", "literal_claim_ids", "source_sha256"],

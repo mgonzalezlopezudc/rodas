@@ -15,17 +15,21 @@ simple Mode2Pool extends SimpleModule
         string competitorMobility = default("^.middle.mobility");
         string destinationMobility = default("^.rear.mobility");
 
+        int numerology = default(0); // 0, 1 or 2. Slot offsets use the selected clock.
         string poolBitmap = default("11101");
-        string unavailableSlots = default(""); // S-SSB and non-SL slot indices in a 10,240-slot cycle.
+        string unavailableSlots = default(""); // S-SSB and non-SL slot indices in a 10,240 ms cycle.
         int subchannels = default(2);
         int selectionStartSlots = default(2);
         int selectionEndSlots = default(12);
         // Zero filters by completion before sensing. Values 1, 5, 10 and 20
-        // apply the Release 16 minimum to the inclusive radio window first.
+        // scale by 2^numerology and apply the minimum to the inclusive radio window first.
         int selectionWindowMinSlots = default(0);
         double sensingWindow @unit(s) = default(100ms);
-        int sensingProcessingSlots = default(1);
+        int sensingProcessingSlots = default(numerology == 2 ? 2 : 1);
         double reservationPeriod @unit(s) = default(100ms);
+        double competitorReservationPeriod @unit(s) = default(0s); // Zero inherits reservationPeriod.
+        int lateCheckSlots = default(0); // Zero disables the additional check before first transmission.
+        bool preemptionEnabled = default(false); // Check previously advertised resources for higher priorities.
         double packetDelayBudget @unit(s) = default(50ms);
         int retainedPercent = default(20);
         int sourcePriority = default(3);

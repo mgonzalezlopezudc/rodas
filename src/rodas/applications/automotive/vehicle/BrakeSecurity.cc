@@ -32,18 +32,41 @@ static Crypto& crypto()
 }
 #endif
 
-BrakeSecurity::Bytes BrakeSecurity::calculate(const Bytes& data, uint32_t counter)
+void BrakeSecurity::configureUpdate(cModule& endpoint)
+{
+    updateAt = endpoint.par("trustedUpdateAt");
+    auto value = endpoint.par("trustedFreshness").intValue();
+    if (value < 0 || uint64_t(value) > UINT32_MAX)
+        throw cRuntimeError("Trusted brake freshness must be in the range 0..4294967295");
+    checkpoint = value;
+    rotate = endpoint.par("rotateKey");
+    if (updateAt < SIMTIME_ZERO && (rotate || checkpoint))
+        throw cRuntimeError("A trusted update requires a nonnegative trustedUpdateAt");
+}
+
+void BrakeSecurity::applyTrustedUpdate()
+{
+    if (updateAt >= SIMTIME_ZERO && simTime() >= updateAt) {
+        // Even a delayed manager update must never roll a counter back.
+        freshness = std::max(freshness, checkpoint);
+        secondKey = rotate;
+        updateAt = -1;
+    }
+}
+
+BrakeSecurity::Bytes BrakeSecurity::calculate(const Bytes& data, uint32_t counter) const
 {
 #if defined(OPENSSL_VERSION_MAJOR) && OPENSSL_VERSION_MAJOR >= 3
     // Public synthetic key and SecOC Data ID 0x3210 for this experiment.
     static constexpr uint8_t key[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+    static constexpr uint8_t replacement[] = {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31};
     Bytes input{0x32, 0x10};
     input.insert(input.end(), data.begin(), data.end());
     for (int shift = 24; shift >= 0; shift -= 8)
         input.push_back(counter >> shift);
     Bytes tag(16);
     size_t produced = 0;
-    if (!crypto().mac(nullptr, "CMAC", nullptr, "AES-128-CBC", nullptr, key, sizeof(key),
+    if (!crypto().mac(nullptr, "CMAC", nullptr, "AES-128-CBC", nullptr, secondKey ? replacement : key, sizeof(key),
                       input.data(), input.size(), tag.data(), tag.size(), &produced) || produced != tag.size())
         throw cRuntimeError("Cannot calculate brake AES-CMAC");
     tag.resize(3);
@@ -55,15 +78,18 @@ BrakeSecurity::Bytes BrakeSecurity::calculate(const Bytes& data, uint32_t counte
 
 void BrakeSecurity::protect(Bytes& data)
 {
+    applyTrustedUpdate();
     if (freshness == UINT32_MAX)
         throw cRuntimeError("Brake freshness exhausted");
-    auto tag = calculate(data, ++freshness);
+    auto tag = calculate(data, freshness + 1);
+    ++freshness;
     data.push_back(freshness);
     data.insert(data.end(), tag.begin(), tag.end());
 }
 
 BrakeSecurity::Result BrakeSecurity::verify(Bytes& data, size_t authenticSize)
 {
+    applyTrustedUpdate();
     if (data.size() != authenticSize + 4)
         return BAD_LENGTH;
     uint8_t step = data[authenticSize] - uint8_t(freshness);

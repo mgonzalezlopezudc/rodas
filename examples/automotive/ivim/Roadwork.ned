@@ -13,11 +13,15 @@ module RoadworkStation extends ItsStation
         bool publisher = default(false);
         bool brakeEnabled = default(false);
         string vehicleId = default("");
-        btp.localPorts = [2001, 2002, 60003];
+        bool standardIvim = default(false);
+        int advicePort = default(standardIvim ? 2006 : 60003);
+        btp.localPorts = [2001, 2002, advicePort];
         mobility.typename = publisher ? "StationaryMobility" : "SumoMobility";
     submodules:
         advice: RoadworkAdvice {
             publisher = parent.publisher;
+            standardIvim = parent.standardIvim;
+            port = parent.advicePort;
         }
         brake: EmergencyBrakeApp if brakeEnabled {
             broadcast = false;

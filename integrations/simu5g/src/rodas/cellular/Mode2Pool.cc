@@ -21,7 +21,7 @@ namespace inet {
 class Mode2Pool : public SimpleModule
 {
     using Slot = int64_t;
-    static constexpr int CYCLE_SLOTS = 10240; // DFN cycle at 15 kHz, one millisecond per slot.
+    static constexpr int CYCLE_MS = 10240;
     static constexpr int SUBCHANNEL_SUBCARRIERS = 120;
     enum Station { SOURCE, COMPETITOR, DESTINATION, STATION_COUNT };
     enum FeedbackResult { DTX = -1, NACK = 0, ACK = 1 };
@@ -39,11 +39,13 @@ class Mode2Pool : public SimpleModule
         Slot physical;
         Resource resource;
         int priority;
+        int period;
         double rsrpDbm;
     };
     struct Grant {
         Resource next;
         int remaining;
+        bool advertised = false;
     };
     struct StationState {
         opp_component_ptr<cModule> denm;
@@ -73,6 +75,7 @@ class Mode2Pool : public SimpleModule
         FeedbackResult response;
     };
     struct SlotWork {
+        std::vector<int> reviews;
         std::vector<Attempt> data;
         std::vector<Feedback> feedback;
     };
@@ -80,15 +83,18 @@ class Mode2Pool : public SimpleModule
         Resource resource;
         bool missed;
         double thresholdExcess;
+        double higherPriorityExcess;
     };
 
     std::array<StationState, STATION_COUNT> stations;
-    std::array<int, CYCLE_SLOTS> logicalIndices;
+    std::vector<int> logicalIndices;
     std::vector<int> physicalIndices;
     std::array<double, 64> thresholdsDbm;
     std::map<Slot, SlotWork> work;
     cMessage *slotEnd = nullptr;
-    int reservationMs, reservationSlots, sensingSlots, sensingProcessingSlots;
+    int reservationMs, reservationSlots, competitorMs, competitorSlots, sensingSlots, sensingProcessingSlots;
+    int cycleSlots, slotsPerMs, lateCheckSlots;
+    bool preemptionEnabled;
     int subchannels, selectionStart, selectionEnd, selectionWindowMin, retainedPercent, counterOverride;
     int feedbackPeriod, feedbackMinGap, maxRetransmissions, maxPayloadBytes;
     double frequency, txPowerDbm, noisePower, controlThreshold, secondStageThreshold, dataThreshold;
@@ -111,13 +117,15 @@ class Mode2Pool : public SimpleModule
     void resolveFeedback(Slot physical, const SlotWork& slot,
                          const std::array<bool, STATION_COUNT>& busy,
                          const std::array<bool, STATION_COUNT>& dataTransmitters);
+    void review(int sender, Slot now);
+    int period(int sender) const { return sender == COMPETITOR ? competitorSlots : reservationSlots; }
     void scheduleNextSlot();
     void scheduleAttempt(const std::shared_ptr<Transport>& transport, Resource resource, int number);
     void deliver(Transport& transport, int receiver, Slot physical);
     void finishTransport(const Transport& transport);
     void pruneSensing(StationState& station, Slot now);
     std::vector<Resource> candidates(int sender, Slot now, simtime_t deadline,
-                                     int repetitions, bool evaluateGrant);
+                                     int repetitions, bool evaluateGrant, bool *preempt = nullptr);
     std::optional<Resource> select(int sender, Slot now, simtime_t deadline, bool initial);
     double range(int sender, int receiver) const;
     double receivedPowerDbm(int sender, int receiver, double distance) const;
@@ -129,7 +137,8 @@ class Mode2Pool : public SimpleModule
 
     static double linear(double decibels) { return std::pow(10.0, decibels / 10); }
     static double decibels(double ratio) { return 10 * std::log10(ratio); }
-    static simtime_t timeOf(Slot slot) { return SimTime(slot, SIMTIME_MS); }
+    simtime_t timeOf(Slot slot) const { return SimTime(slot * (1000 / slotsPerMs), SIMTIME_US); }
+    Slot slotOf(simtime_t time) const { return time.inUnit(SIMTIME_US) / (1000 / slotsPerMs); }
     static const char *role(int station);
 
   public:
@@ -163,7 +172,18 @@ void Mode2Pool::initialize()
 
     auto sensingWindow = SimTime(par("sensingWindow").doubleValue());
     auto reservationPeriod = SimTime(par("reservationPeriod").doubleValue());
-    sensingSlots = sensingWindow.inUnit(SIMTIME_MS);
+    const int numerology = par("numerology");
+    if (numerology < 0 || numerology > 2)
+        throw cRuntimeError("Expected Mode 2 numerology 0, 1 or 2");
+    slotsPerMs = 1 << numerology;
+    cycleSlots = CYCLE_MS * slotsPerMs;
+    sensingSlots = slotOf(sensingWindow);
+    lateCheckSlots = par("lateCheckSlots");
+    preemptionEnabled = par("preemptionEnabled");
+    auto competitorPeriod = SimTime(par("competitorReservationPeriod").doubleValue());
+    if (competitorPeriod == SIMTIME_ZERO)
+        competitorPeriod = reservationPeriod;
+    competitorMs = competitorPeriod.inUnit(SIMTIME_MS);
     reservationMs = reservationPeriod.inUnit(SIMTIME_MS);
     packetDelayBudget = par("packetDelayBudget").doubleValue();
     sensingProcessingSlots = par("sensingProcessingSlots");
@@ -171,10 +191,11 @@ void Mode2Pool::initialize()
     selectionStart = par("selectionStartSlots");
     selectionEnd = par("selectionEndSlots");
     selectionWindowMin = par("selectionWindowMinSlots");
-    // TS 38.331 SL-SelectionWindowConfig-r16, one priority-independent value at 15 kHz.
+    // TS 38.331 SL-SelectionWindowConfig-r16 uses a base value scaled by 2^mu.
     if (selectionWindowMin != 0 && selectionWindowMin != 1 && selectionWindowMin != 5 &&
         selectionWindowMin != 10 && selectionWindowMin != 20)
         throw cRuntimeError("Expected selectionWindowMinSlots of 0, 1, 5, 10 or 20");
+    selectionWindowMin *= slotsPerMs;
     retainedPercent = par("retainedPercent");
     counterOverride = par("reselectionCounter");
     keepProbability = par("keepProbability");
@@ -194,12 +215,16 @@ void Mode2Pool::initialize()
     const int overhead = par("bearerOverheadBytes");
     maxPayloadBytes = block - overhead;
 
-    if (sensingWindow != timeOf(sensingSlots) || (sensingSlots != 100 && sensingSlots != 1100)
-        || reservationPeriod != timeOf(reservationMs) || reservationMs < 100 || reservationMs > 1000
+    if (sensingWindow != timeOf(sensingSlots) || (sensingSlots != 100 * slotsPerMs && sensingSlots != 1100 * slotsPerMs)
+        || reservationPeriod != SimTime(reservationMs, SIMTIME_MS) || reservationMs < 100 || reservationMs > 1000
+        || competitorPeriod != SimTime(competitorMs, SIMTIME_MS) || competitorMs < 100 || competitorMs > 1000
+        || competitorMs % 100 != 0 || packetDelayBudget >= competitorPeriod
+        || (lateCheckSlots != 0 && (lateCheckSlots < selectionStart || lateCheckSlots > selectionEnd))
+        || (preemptionEnabled && lateCheckSlots == 0)
         || reservationMs % 100 != 0 || sensingProcessingSlots < 1 || sensingProcessingSlots >= sensingSlots
-        || selectionStart < 1 || selectionStart > 3 || selectionEnd < selectionStart
+        || selectionStart < 1 || selectionStart > 2 * slotsPerMs + 1 || selectionEnd < selectionStart
         || packetDelayBudget <= timeOf(selectionStart) || packetDelayBudget >= reservationPeriod
-        || selectionEnd >= reservationMs || subchannels < 1 || subchannels > 2
+        || selectionEnd >= std::min(reservationMs, competitorMs) * slotsPerMs || subchannels < 1 || subchannels > 2
         || (retainedPercent != 20 && retainedPercent != 35 && retainedPercent != 50)
         || (counterOverride != 0 && (counterOverride < 5 || counterOverride > 15))
         || !std::isfinite(keepProbability) || keepProbability < 0 || keepProbability > 0.8
@@ -229,7 +254,7 @@ void Mode2Pool::initialize()
     slotEnd = new cMessage("mode2SlotEnd");
     slotEnd->setSchedulingPriority(-100);
 
-    EV_INFO << "mode2 pool logicalSlots=" << physicalIndices.size() << " cycleSlots=" << CYCLE_SLOTS
+    EV_INFO << "mode2 pool logicalSlots=" << physicalIndices.size() << " cycleSlots=" << cycleSlots
             << " reservationSlots=" << reservationSlots << " subchannels=" << subchannels << endl;
 }
 
@@ -239,11 +264,11 @@ void Mode2Pool::configurePool()
     if (bitmap.empty() || bitmap.size() > 160 || bitmap.find_first_not_of("01") != std::string::npos
         || bitmap.find('1') == std::string::npos)
         throw cRuntimeError("Mode 2 pool bitmap must contain 1 to 160 binary digits and at least one set bit");
-    std::array<bool, CYCLE_SLOTS> unavailable{};
+    std::vector<bool> unavailable(cycleSlots);
     std::istringstream configured(par("unavailableSlots").stdstringValue());
     int index;
     while (configured >> index) {
-        if (index < 0 || index >= CYCLE_SLOTS || unavailable[index])
+        if (index < 0 || index >= cycleSlots || unavailable[index])
             throw cRuntimeError("Mode 2 unavailable slot indices must be distinct and within the cycle");
         unavailable[index] = true;
     }
@@ -252,8 +277,8 @@ void Mode2Pool::configurePool()
     const int usable = std::count(unavailable.begin(), unavailable.end(), false);
     const int reserved = usable % bitmap.size();
     int usableIndex = 0, bitmapIndex = 0, reservedIndex = 0;
-    logicalIndices.fill(-1);
-    for (int slot = 0; slot < CYCLE_SLOTS; ++slot) {
+    logicalIndices.assign(cycleSlots, -1);
+    for (int slot = 0; slot < cycleSlots; ++slot) {
         if (unavailable[slot])
             continue;
         const int index = usableIndex++;
@@ -267,8 +292,9 @@ void Mode2Pool::configurePool()
             physicalIndices.push_back(slot);
         }
     }
-    reservationSlots = physicalIndices.size() * reservationMs / CYCLE_SLOTS;
-    if (reservationSlots < 1)
+    reservationSlots = physicalIndices.size() * reservationMs / CYCLE_MS;
+    competitorSlots = physicalIndices.size() * competitorMs / CYCLE_MS;
+    if (reservationSlots < 1 || competitorSlots < 1)
         throw cRuntimeError("Mode 2 pool has no usable logical reservation period");
 }
 
@@ -292,14 +318,14 @@ void Mode2Pool::configureThresholds()
 
 Mode2Pool::Slot Mode2Pool::logical(Slot physical) const
 {
-    const int offset = logicalIndices[physical % CYCLE_SLOTS];
-    return offset < 0 ? -1 : (physical / CYCLE_SLOTS) * physicalIndices.size() + offset;
+    const int offset = logicalIndices[physical % cycleSlots];
+    return offset < 0 ? -1 : (physical / cycleSlots) * physicalIndices.size() + offset;
 }
 
 Mode2Pool::Slot Mode2Pool::physical(Slot logical) const
 {
     const auto count = static_cast<Slot>(physicalIndices.size());
-    return (logical / count) * CYCLE_SLOTS + physicalIndices[logical % count];
+    return (logical / count) * cycleSlots + physicalIndices[logical % count];
 }
 
 Mode2Pool::Slot Mode2Pool::feedbackSlot(Slot dataLogical) const
@@ -344,13 +370,13 @@ void Mode2Pool::pruneSensing(StationState& station, Slot now)
 }
 
 std::vector<Mode2Pool::Resource> Mode2Pool::candidates(int sender, Slot now, simtime_t deadline,
-                                                       int repetitions, bool evaluateGrant)
+                                                       int repetitions, bool evaluateGrant, bool *preempt)
 {
     auto& station = stations[sender];
     pruneSensing(station, now);
     // TS 38.214 8.1.4 step 1 caps the inclusive window end at the remaining
     // budget. The original profile first removes slots that finish too late.
-    const Slot deadlineSlot = deadline.inUnit(SIMTIME_MS);
+    const Slot deadlineSlot = slotOf(deadline);
     const Slot last = selectionWindowMin == 0 ? std::min(now + selectionEnd, deadlineSlot - 1) :
                       std::min(now + std::max(selectionEnd, selectionWindowMin), deadlineSlot);
     const auto sensingEnd = now - sensingProcessingSlots; // Exclusive.
@@ -363,21 +389,26 @@ std::vector<Mode2Pool::Resource> Mode2Pool::candidates(int sender, Slot now, sim
         // reservations in the station's own previous transmit slots apply to
         // fresh selections only in this profile.
         const bool missed = !evaluateGrant && std::any_of(station.missed.begin(), station.missed.end(), [&](Slot previous) {
-            return previous < sensingEnd && logical(previous) + reservationSlots == poolSlot;
+            return previous < sensingEnd && (logical(previous) + reservationSlots == poolSlot ||
+                                            logical(previous) + competitorSlots == poolSlot);
         });
         for (int subchannel = 0; subchannel < subchannels; ++subchannel) {
             double excess = -std::numeric_limits<double>::infinity();
+            double higherPriorityExcess = excess;
             for (const auto& observed : station.observations) {
                 if (observed.physical >= sensingEnd || observed.resource.subchannel != subchannel)
                     continue;
-                // With one allowed reservation interval larger than T2, Q is one.
-                const auto distance = observed.resource.logical + reservationSlots - poolSlot;
-                if (distance < 0 || distance % reservationSlots || distance / reservationSlots >= repetitions)
+                // Both reservation intervals exceed T2, so each decoded SCI projects once.
+                const auto distance = observed.resource.logical + observed.period - poolSlot;
+                if (distance < 0 || distance % period(sender) || distance / period(sender) >= repetitions)
                     continue;
                 const auto index = (station.priority - 1) * 8 + observed.priority - 1;
-                excess = std::max(excess, observed.rsrpDbm - thresholdsDbm[index]);
+                const double margin = observed.rsrpDbm - thresholdsDbm[index];
+                excess = std::max(excess, margin);
+                if (observed.priority < station.priority)
+                    higherPriorityExcess = std::max(higherPriorityExcess, margin);
             }
-            grid.push_back({{poolSlot, subchannel}, missed, excess});
+            grid.push_back({{poolSlot, subchannel}, missed, excess, higherPriorityExcess});
         }
     }
     if (grid.empty())
@@ -402,8 +433,14 @@ std::vector<Mode2Pool::Resource> Mode2Pool::candidates(int sender, Slot now, sim
         for (const auto& resource : remaining)
             EV_INFO << " " << physical(resource.logical) << ":" << resource.subchannel;
         EV_INFO << endl;
-        if (remaining.size() >= minimum)
+        if (remaining.size() >= minimum) {
+            // TS 38.214 8.1.4 applies the final relaxed threshold to the higher-priority SCI itself.
+            if (preempt)
+                *preempt = std::any_of(grid.begin(), grid.end(), [&](const Candidate& candidate) {
+                    return candidate.resource == station.grant->next && candidate.higherPriorityExcess > increase;
+                });
             return remaining;
+        }
     }
 }
 
@@ -418,8 +455,8 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
     auto& grant = station.grant;
     // Keep the receiver's completion deadline separate from the radio report.
     // In particular, trimming before sensing could trigger a different step 5a reset.
-    auto eligibleResources = [&](int repetitions, bool reevaluate) {
-        auto resources = candidates(sender, now, deadline, repetitions, reevaluate);
+    auto eligibleResources = [&](int repetitions, bool reevaluate, bool *preempt = nullptr) {
+        auto resources = candidates(sender, now, deadline, repetitions, reevaluate, preempt);
         if (selectionWindowMin != 0)
             resources.erase(std::remove_if(resources.begin(), resources.end(), [&](const Resource& resource) {
                 return timeOf(physical(resource.logical) + 1) > deadline;
@@ -428,8 +465,14 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
     };
     if (initial && grant && (grant->remaining > 0 || (keepProbability > 0 && uniform(0, 1) < keepProbability))) {
         const int remaining = grant->remaining > 0 ? grant->remaining : newCounter();
-        const auto eligible = eligibleResources(remaining, true);
-        if (std::find(eligible.begin(), eligible.end(), grant->next) != eligible.end()) {
+        bool preempt = false;
+        const auto eligible = eligibleResources(remaining, true, &preempt);
+        const Slot next = physical(grant->next.logical);
+        const bool inWindow = next >= now + selectionStart && next <= now + std::max(selectionEnd, selectionWindowMin)
+                              && timeOf(next + 1) <= deadline;
+        const bool keep = preemptionEnabled && grant->advertised ? inWindow && !preempt :
+                          std::find(eligible.begin(), eligible.end(), grant->next) != eligible.end();
+        if (keep) {
             grant->remaining = remaining;
             EV_INFO << "mode2 grant tx=" << role(sender) << " action=keep remaining=" << grant->remaining << endl;
             return grant->next;
@@ -466,7 +509,7 @@ void Mode2Pool::submit(Packet *packet)
         return;
     }
     const auto deadline = simTime() + packetDelayBudget;
-    auto resource = select(sender, simTime().inUnit(SIMTIME_MS), deadline, true);
+    auto resource = select(sender, slotOf(simTime()), deadline, true);
     if (!resource) {
         emit(droppedSignal, 1L);
         EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << packet->getTreeId() << " reason=noCandidate" << endl;
@@ -475,6 +518,45 @@ void Mode2Pool::submit(Packet *packet)
     station.pending = true;
     auto transport = std::make_shared<Transport>(Transport{std::move(owned), sender, deadline});
     scheduleAttempt(transport, *resource, 0);
+    // Slot work runs at the end of the indicated slot. Never schedule a check in the past.
+    const Slot reviewSlot = physical(resource->logical) - lateCheckSlots;
+    if (lateCheckSlots && timeOf(reviewSlot) > simTime() && (!station.grant->advertised || preemptionEnabled))
+        work[reviewSlot - 1].reviews.push_back(sender);
+}
+
+void Mode2Pool::review(int sender, Slot now)
+{
+    auto& station = stations[sender];
+    auto& grant = *station.grant;
+    auto& pending = work.at(physical(grant.next.logical)).data;
+    auto attempt = std::find_if(pending.begin(), pending.end(), [sender](const Attempt& item) {
+        return item.transport->sender == sender;
+    });
+    if (attempt == pending.end())
+        throw cRuntimeError("Missing Mode 2 transmission at late check");
+    auto transport = attempt->transport;
+    bool preempt = false;
+    auto eligible = candidates(sender, now, transport->deadline, grant.remaining, grant.advertised, &preempt);
+    bool replace = grant.advertised ? preempt : std::find(eligible.begin(), eligible.end(), grant.next) == eligible.end();
+    EV_INFO << "mode2 review tx=" << role(sender) << " now=" << now << " advertised=" << grant.advertised
+            << " replace=" << replace << endl;
+    if (!replace)
+        return;
+
+    pending.erase(attempt);
+    eligible.erase(std::remove_if(eligible.begin(), eligible.end(), [&](const Resource& resource) {
+        return timeOf(physical(resource.logical) + 1) > transport->deadline;
+    }), eligible.end());
+    if (eligible.empty()) {
+        station.grant.reset();
+        finishTransport(*transport);
+        return;
+    }
+    const auto index = station.preference < 0 ? intuniform(0, eligible.size() - 1) :
+                       station.preference % eligible.size();
+    grant.next = eligible[index];
+    grant.advertised = false;
+    scheduleAttempt(transport, grant.next, 0);
 }
 
 void Mode2Pool::scheduleAttempt(const std::shared_ptr<Transport>& transport, Resource resource, int number)
@@ -520,6 +602,8 @@ void Mode2Pool::resolve(Slot physical, const SlotWork& slot)
     }
     resolveData(physical, slot, busy);
     resolveFeedback(physical, slot, busy, dataTransmitters);
+    for (int sender : slot.reviews)
+        review(sender, physical + 1);
 }
 
 void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
@@ -534,7 +618,8 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
         const bool reserve = attempt.number == 0;
         if (reserve) {
             --station.grant->remaining;
-            station.grant->next.logical += reservationSlots;
+            station.grant->next.logical += period(sender);
+            station.grant->advertised = true;
         }
         emit(attemptsSignal, 1L);
         emit(transmissionSlotSignal, static_cast<long>(physical));
@@ -566,7 +651,7 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
             const auto rsrp = receivedDbm - decibels(SUBCHANNEL_SUBCARRIERS);
             if (control && reserve)
                 stations[receiver].observations.push_back({physical, {logicalSlot, attempt.subchannel},
-                                                          station.priority, rsrp});
+                                                          station.priority, period(sender), rsrp});
             if (secondStage && feedbackEnabled && addressed)
                 transport.combinedSinr += sinr;
             const double decoderSinr = feedbackEnabled && addressed ? transport.combinedSinr : sinr;

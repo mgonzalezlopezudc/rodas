@@ -16,6 +16,7 @@ simsignal_t CanNmDemo::serviceConfirmationSignal = registerSignal("serviceConfir
 
 CanNmDemo::~CanNmDemo()
 {
+    cancelAndDelete(repeatRequest);
     cancelAndDelete(requestEvent); cancelAndDelete(releaseEvent);
     cancelAndDelete(repeatEvent); cancelAndDelete(secondRequestEvent); cancelAndDelete(serviceEvent); cancelAndDelete(cycleEvent);
     cancelAndDelete(timeoutEvent); cancelAndDelete(sleepEvent);
@@ -24,6 +25,8 @@ void CanNmDemo::initialize(int stage)
 {
     CanApp::initialize(stage);
     if (stage == INITSTAGE_LOCAL) {
+        nm.configure(*this);
+        repeatRequest = new cMessage("repeatRequest");
         repeatTime = par("repeatTime"); cycleTime = par("cycleTime");
         timeoutTime = par("nmTimeout"); waitTime = par("waitSleepTime");
         nmBase = par("nmBase").intValue();
@@ -51,6 +54,8 @@ void CanNmDemo::handleStartOperation(LifecycleOperation *operation)
         refreshTimeout();
         scheduleAt(simTime(), cycleEvent);
     }
+    simtime_t repeatAt = par("repeatRequestAt");
+    if (repeatAt >= simTime()) scheduleAt(repeatAt, repeatRequest);
     simtime_t requestAt = par("requestAt");
     simtime_t releaseAt = par("releaseAt");
     if (requestAt >= simTime()) scheduleAt(requestAt, requestEvent);
@@ -61,6 +66,7 @@ void CanNmDemo::handleStartOperation(LifecycleOperation *operation)
 void CanNmDemo::cancelEvents()
 {
     awaitingConfirmation = pendingService = peerReady = false;
+    cancelEvent(repeatRequest);
     cancelEvent(requestEvent); cancelEvent(releaseEvent); cancelEvent(repeatEvent);
     cancelEvent(cycleEvent); cancelEvent(timeoutEvent); cancelEvent(sleepEvent); cancelEvent(secondRequestEvent); cancelEvent(serviceEvent);
 }
@@ -81,6 +87,10 @@ void CanNmDemo::changeState(State next)
         else if (state == BUS_SLEEP)
             controller->requestWake();
     }
+    if (next != REPEAT)
+        nm.repeatRequest = false;
+    if (next == PREPARE_SLEEP || next == BUS_SLEEP)
+        nm.activeWakeup = false;
     state = next;
     emit(stateSignal, static_cast<long>(state));
     EV_INFO << "NM state " << static_cast<int>(state) << endl;
@@ -92,6 +102,8 @@ void CanNmDemo::refreshTimeout()
 void CanNmDemo::enterRepeat()
 {
     cancelEvent(sleepEvent); cancelEvent(repeatEvent); cancelEvent(cycleEvent);
+    if (state == BUS_SLEEP || state == PREPARE_SLEEP)
+        nm.activeWakeup = requested;
     changeState(REPEAT);
     refreshTimeout();
     scheduleAt(simTime() + repeatTime, repeatEvent);
@@ -103,6 +115,11 @@ std::vector<uint8_t> CanNmDemo::buildPayloadBytes(uint16_t len, CanFrameFormat f
         std::vector<uint8_t> bytes(len, 0);
         if (!bytes.empty()) bytes[0] = requestNumber; // request number for this single-request experiment
         return bytes;
+    }
+    if (nm.enabled()) {
+        if (len != 8)
+            throw cRuntimeError("The fixed CanNm profile requires eight bytes");
+        return nm.encode();
     }
     return CanApp::buildPayloadBytes(len, fmt, dlc);
 }
@@ -140,6 +157,12 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
         }
         if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
         else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
+    }
+    else if (msg == repeatRequest) {
+        if (state == NORMAL || state == READY_SLEEP) {
+            nm.repeatRequest = true;
+            enterRepeat();
+        }
     }
     else if (msg == serviceEvent) {
         if (startupPolicy == "immediate" || peerReady)
@@ -187,18 +210,27 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
                 emit(unlockDelaySignal, simTime() - requestTime);
             }
         }
+        const bool management = ind && ind->getFrameFormat() == CAN_CBFF &&
+                ind->getCanId() >= nmBase && ind->getCanId() <= nmBase + 15;
+        if (management && nm.enabled() && !nm.relevant(packet->peekDataAsBytes()->getBytes())) {
+            delete packet;
+            return;
+        }
         if (ind && role == "body" && awaitingConfirmation && ind->getFrameFormat() == CAN_CBFF &&
                 ind->getCanId() == static_cast<uint32_t>(par("servicePeerNmId").intValue()) && packet->getDataLength() == B(8)) {
             peerReady = true;
             if (pendingService) { pendingService = false; sendService(0x500); }
         }
-        if (ind && ind->getFrameFormat() == CAN_CBFF && ind->getCanId() >= nmBase && ind->getCanId() <= nmBase + 15) {
+        if (management) {
             if (state == BUS_SLEEP) {
                 // The upper layer is notified; passive startup is a separate choice.
                 emit(wakeIndicationSignal, 1L);
                 if (par("passiveStartup").boolValue()) enterRepeat();
             }
             else if (state == PREPARE_SLEEP) enterRepeat();
+            else if (nm.detectNodes && (state == NORMAL || state == READY_SLEEP) &&
+                     (packet->peekDataAsBytes()->getBytes()[1] & 1))
+                enterRepeat();
             else refreshTimeout();
         }
         CanApp::handleMessageWhenUp(packet);

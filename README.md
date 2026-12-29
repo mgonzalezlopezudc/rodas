@@ -10,6 +10,10 @@ You can follow the same kind of delay through a whole car. When the vehicle ahea
 
 The [automotive extension plan](plan/pending/automotive-network-extensions.md)
 links each comparison to its implementation, measurements and remaining work.
+The [standards assessment](tests/reports/conformance/README.md) connects
+specific requirements to the tests that observe them. Run
+`python3 _scripts/conformance-matrix.py` and open
+`out/conformance/matrix/index.html` to explore that evidence offline.
 
 | Question | Start here |
 | --- | --- |
@@ -68,7 +72,7 @@ source setenv
 make -j4 MODE=release
 ```
 
-If you prepared INET with an earlier script, choose a fresh destination and rebuild both INET and RODAS. The generated PHY header has changed. The current [wireless corrections](_scripts/inet-wireless.patch) cover OFDM response timing, NGV padding and CRC error reporting.
+If you prepared INET with an earlier script, choose a fresh destination and rebuild both INET and RODAS. The generated PHY header has changed. The current [wireless corrections](_scripts/inet-wireless.patch) cover OFDM response timing, NGV padding, high-first NGV-SIG CRC order and CRC error reporting.
 
 The script takes an optional second argument pointing to a local repository containing the original automotive branch. It leaves the framework changes staged on a detached base and enables `VisualizationOsg`. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects `libRODAS` for stock INET and `libRODAS_ext` for the extended framework. Check the path with `rodas --release --print-library`. See [compatibility](COMPATIBILITY.md) for the revisions and behavior.
 

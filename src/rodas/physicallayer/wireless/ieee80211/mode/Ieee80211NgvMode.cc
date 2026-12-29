@@ -157,8 +157,8 @@ uint32_t Ieee80211NgvMode::packSignal(const Ieee80211NgvPhyHeader& header)
 
 uint8_t Ieee80211NgvMode::computeSignalCrc(uint32_t signal)
 {
-    // IEEE Std 802.11-2024, Table 32-10 and 27.3.11.7.3. The four low bits of
-    // the complemented CRC-8 are sent least significant bit first.
+    // Table 32-10 covers B0 through B13. Follow the published HT and HE
+    // examples and the u-blox transmitter for the serial output order.
     uint8_t crc = 0xFF;
     for (int bit = 0; bit <= 13; ++bit) {
         bool feedback = ((crc >> 7) ^ (signal >> bit)) & 1;
@@ -166,7 +166,11 @@ uint8_t Ieee80211NgvMode::computeSignalCrc(uint32_t signal)
         if (feedback)
             crc ^= 0x07;
     }
-    return (~crc) & 0xF;
+    // The first transmitted bit occupies the low bit of the packed field.
+    uint8_t packed = 0;
+    for (int bit = 0; bit < 4; ++bit)
+        packed |= ((~crc & (0x80 >> bit)) != 0) << bit;
+    return packed;
 }
 
 void Ieee80211NgvMode::setSignalFields(Ieee80211NgvPhyHeader& header) const

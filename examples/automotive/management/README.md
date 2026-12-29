@@ -2,7 +2,7 @@
 
 Run `python3 examples/automotive/management/check.py` from the repository root
 after activating `setenv` and building release. It also checks the companion
-[trailer experiments](../trailer/README.md). The six management configurations
+[trailer experiments](../trailer/README.md). The original management configurations
 use the same three CAN controllers and a listen-only monitor. Every controller
 has one CAN receiver, and management and service messages are distinguished by
 identifier. The monitor records the actual bus frames.
@@ -40,9 +40,17 @@ A held request keeps the network active. The initial always-active condition is
 an experimental control, not an AUTOSAR startup transition.
 
 The timeout is refreshed on transmission *submission*, not MAC confirmation.
-Node detection, immediate transmission options, failures, boundary ordering,
+With the default payload, node detection is disabled. Immediate transmission options, failures, boundary ordering,
 communication control, real transceiver readiness, and full NM callbacks are
 not modeled. This fixed request isolates CAN service latency. Follow the
 [LIN trigger](../wakeup/) to supply the request number from a door or the
 [UDP comparison](../recovery/) to start a second logical cluster. There
 is no queue of concurrent requests or lock execution delay.
+
+## Repeat requests and partial networking
+
+`RepeatDetection` selects an eight-byte NM payload. At 24 ms the body
+requests another repeat phase, which brings the lock back from Ready Sleep.
+In `ClusterWake` the lock listens for a different cluster and stays asleep.
+The [profile comparison](../../../tests/reports/conformance/autosar.md)
+explains the bit layout and the matching and unmarked controls.

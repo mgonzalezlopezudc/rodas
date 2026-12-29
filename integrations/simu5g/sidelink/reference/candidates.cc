@@ -25,15 +25,23 @@ constexpr uint16_t RESERVATION_MS = 100;
 constexpr uint16_t SENSING_WINDOW_SLOTS = 100;
 constexpr uint8_t NO_RETRANSMISSION = std::numeric_limits<uint8_t>::max();
 
-// The reference fixture runs at numerology 0, with one slot per subframe.
-SfnSf
-Slot(uint64_t physicalSlot)
+struct Profile
 {
-    return SfnSf(physicalSlot / 10, physicalSlot % 10, 0, 0);
+    unsigned mu = 0;
+    unsigned retained = 20;
+    unsigned feedbackPeriod = 0;
+    unsigned gap = 2;
+    std::vector<int> thresholds;
+};
+SfnSf
+Slot(uint64_t physicalSlot, unsigned mu)
+{
+    const unsigned scale = 1u << mu;
+    return SfnSf(physicalSlot / scale / 10, physicalSlot / scale % 10, physicalSlot % scale, mu);
 }
 
 Ptr<NrSlCommResourcePool>
-MakePool(const std::string& bitmap, int thresholdDbm)
+MakePool(const std::string& bitmap, int thresholdDbm, const Profile& profile)
 {
     auto factory = CreateObject<NrSlPreconfigurationFactory>();
     // Repeat the same pattern over a multiple of the ten-slot, all-UL TDD cycle.
@@ -42,13 +50,19 @@ MakePool(const std::string& bitmap, int thresholdDbm)
     {
         timeResource += bitmap;
     } while (timeResource.size() % 10 != 0);
-    factory->SetAttribute("Numerology", UintegerValue(0));
+    factory->SetAttribute("Numerology", UintegerValue(profile.mu));
     factory->SetAttribute("TimeResource", StringValue(timeResource));
     factory->SetAttribute("ThresRsrp", IntegerValue(thresholdDbm));
+    if (!profile.thresholds.empty())
+    {
+        factory->SetThresRsrpList(profile.thresholds);
+    }
+    factory->SetAttribute("PsfchPeriod", UintegerValue(profile.feedbackPeriod));
+    factory->SetAttribute("MinTimeGapPsfch", UintegerValue(profile.gap));
     factory->SetAttribute("ResourceReservePeriodList", StringValue("100"));
     constexpr double CENTER_FREQUENCY_HZ = 5.9e9;
     constexpr double BANDWIDTH_HZ = 4e6;
-    const auto preconfig = factory->Create(CENTER_FREQUENCY_HZ, BANDWIDTH_HZ);
+    const auto preconfig = factory->Create(CENTER_FREQUENCY_HZ, BANDWIDTH_HZ * (1u << profile.mu));
     const auto& bwp = preconfig.slPreconfigFreqInfoList[0].slBwpList[0];
     const auto& config = bwp.slBwpPoolConfigCommonNr.slTxPoolSelectedNormal[0].slResourcePool;
     const std::vector<LteNrTddSlotType> tdd(10, LteNrTddSlotType::UL);
@@ -106,14 +120,14 @@ class NrSlSensingTestCase
         unsigned priority;
         if (!(input >> bitmap >> now >> t1 >> t2 >> packetDelayBudgetMs >> repetitions >>
               thresholdDbm >> priority) ||
-            (bitmap != "1" && bitmap != "1000") || priority < 1 || priority > 8)
+            (bitmap != "1" && bitmap != "1000" && bitmap != "11001" && bitmap != "11101") || priority < 1 || priority > 8)
         {
             throw std::runtime_error("Expected a supported pool, selection window and priority");
         }
         auto mac = CreateObject<NrSlUeMac>();
         mac->SetAttribute("T1", UintegerValue(t1));
         mac->SetAttribute("T2", UintegerValue(t2));
-        mac->SetAttribute("ResourcePercentage", UintegerValue(20));
+        Profile profile;
         if (!mac->TraceConnectWithoutContext("SensingAlgorithm", MakeCallback(&PrintReport)))
         {
             throw std::runtime_error("Could not connect to SensingAlgorithm");
@@ -124,6 +138,24 @@ class NrSlSensingTestCase
         std::string kind;
         while (input >> kind)
         {
+            if (kind == "profile")
+            {
+                if (!history.empty() || !sensing.empty() ||
+                    !(input >> profile.mu >> profile.retained >> profile.feedbackPeriod >> profile.gap)
+                    || profile.mu > 2)
+                {
+                    throw std::runtime_error("Expected profile before history");
+                }
+                profile.thresholds.resize(64);
+                for (auto& threshold : profile.thresholds)
+                {
+                    if (!(input >> threshold))
+                    {
+                        throw std::runtime_error("Expected 64 priority thresholds");
+                    }
+                }
+                continue;
+            }
             uint64_t slot;
             if (!(input >> slot))
             {
@@ -131,7 +163,7 @@ class NrSlSensingTestCase
             }
             if (kind == "tx")
             {
-                history.push_back(Slot(slot));
+                history.push_back(Slot(slot, profile.mu));
                 continue;
             }
             unsigned start;
@@ -142,7 +174,7 @@ class NrSlSensingTestCase
             {
                 throw std::runtime_error("Expected a transmit-history or sensed-SCI record");
             }
-            sensing.emplace_back(Slot(slot),
+            sensing.emplace_back(Slot(slot, profile.mu),
                                  RESERVATION_MS,
                                  1,
                                  start,
@@ -162,17 +194,31 @@ class NrSlSensingTestCase
                                                    1,
                                                    MilliSeconds(RESERVATION_MS),
                                                    repetitions};
-        const auto currentSlot = Slot(now);
+        auto pool = MakePool(bitmap, thresholdDbm, profile);
+        if (profile.feedbackPeriod)
+        {
+            // NrSlUeMac::GetPsfchOccasionSlot starts at a physical offset.
+            auto occasion = now + pool->GetMinTimeGapPsfch(0, 0);
+            while (!pool->SlotHasPsfch(occasion, 0, 0))
+            {
+                ++occasion;
+            }
+            std::cout << "feedback " << occasion << '\n';
+            return;
+        }
+        mac->SetAttribute("ResourcePercentage", UintegerValue(profile.retained));
+        const auto currentSlot = Slot(now, profile.mu);
+        const auto scale = 1u << profile.mu;
         // The normal MAC expires old entries as slots advance. This driver calls
         // the same expiry routines before invoking the selector at one slot.
-        mac->RemoveOldSensingData(currentSlot, SENSING_WINDOW_SLOTS, sensing, 0);
-        mac->RemoveOldTransmitHistory(currentSlot, SENSING_WINDOW_SLOTS, history, 0);
+        mac->RemoveOldSensingData(currentSlot, SENSING_WINDOW_SLOTS * scale, sensing, 0);
+        mac->RemoveOldTransmitHistory(currentSlot, SENSING_WINDOW_SLOTS * scale, history, 0);
         NrSlUeMac::NrSlSelectionParams selectionParams{};
         static_cast<void>(mac->GetCandidateResourcesPrivate(currentSlot,
                                                             txParams,
                                                             selectionParams,
-                                                            MakePool(bitmap, thresholdDbm),
-                                                            MilliSeconds(1),
+                                                            pool,
+                                                            MicroSeconds(1000 / scale),
                                                             0,
                                                             0,
                                                             0,

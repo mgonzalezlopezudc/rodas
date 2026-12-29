@@ -75,6 +75,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: make check-python
+      - name: Validate conformance evidence
+        run: |
+          python3 _scripts/conformance-matrix.py
+          cat out/conformance/matrix/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: conformance-evidence
+          path: out/conformance/matrix/
+          if-no-files-found: error
       - name: Measure connected vehicle replay
         run: |
           python3 tests/benchmark-replay.py > "$RUNNER_TEMP/replay.json"
@@ -337,6 +346,14 @@ jobs:
           ccache --zero-stats
           export CCACHE_STATSLOG="$RUNNER_TEMP/build-compiler.log"
           python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
+      - name: Compare network management, brake authentication and IVIM
+        if: matrix.mode == 'release' && matrix.extended
+        working-directory: rodas
+        run: |
+          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
+          source ./setenv
+          /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/profiles" pycryptodomex==3.24.2
+          PYTHONPATH="$RUNNER_TEMP/profiles:$PYTHONPATH" python3 tests/misc/automotive/check_profiles.py --mode release
       - name: Prepare pinned Simu5G source
         run: |
           variant=stock
@@ -363,6 +380,10 @@ jobs:
           fi
           make simu5g -j"$(nproc)" MODE="$MODE"
           python3 tests/misc/cellular/check.py --mode "$MODE"
+          if [[ "$MODE" == release ]]; then
+            python3 tests/misc/cellular/check_window.py --mode "$MODE"
+            python3 tests/misc/cellular/check_sidelink.py --mode "$MODE"
+          fi
       - name: Save Simu5G library
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.simu5g.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5

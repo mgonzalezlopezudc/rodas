@@ -1,81 +1,81 @@
-profile,source,locator,role,behavior,implementation,claims,remaining_check
-CAN,iso-11898-1-2024,6.6.14,receiver,Acceptance filtering and ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-013,Contrast listen-only mode with rejection by the filter
-CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit,src/rodas/linklayer/can/mac/CanMac.cc,can-016 can-N01,Trace the same losing bid through retry under mixed identifier widths
-CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-018,Inject a third node with a single damaged reception
-ISO-TP,ISO 15765-2:2024,9.6.2,sender,FD Single Frame length escape,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-011,Exercise both sides of each data length transition
-ISO-TP,ISO 15765-2:2024,9.6.2.2,receiver,Reject an SF declaring more bytes than available,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-short isotp-short-profile isotp-fd-ranges,Check mixed addressing and further interior lengths
-ISO-TP,ISO 15765-2:2024,9.6.4.3,receiver,Sequence progression and wrap,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-035 isotp-wrong-sn,Observe the upper error primitive separately from the signal
-ISO-TP,ISO 15765-2:2024,10.3.4,endpoint,Extended address position,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-012,Obtain full mapping on printed page 39
-ISO-TP,ISO 15765-2:2024,11.3.2,sender,Permitted filler values,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-038,Obtain padding rules on printed page 41
-CanTp,autosar-cantp-r24-11,7.3.6,FC sender,Target in return direction SWS_CanTp_00283,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-return,Observe WAIT and overflow in addition to CTS
-FlexRay,flexray-protocol-3.0.1,7.2.4.14,integrator,Startup pairs and timing on both channels,src/rodas/linklayer/flexray/FlexRayControllerStartup.cc,flexray-040,Compare mirrored channel faults and startup limits
-LIN,LIN 2.2A,2.4.3,master,Switch schedule on slot boundary,src/rodas/linklayer/lin,mixed-054,Request at boundary and between two pending transitions
-LIN,LIN 2.2A,2.6.3,master,Go-to-sleep request bytes,src/rodas/linklayer/lin,python-049,Separate logical wake from bus pulse duration
-J1939,SAE J1939-21,edition pending,transport peer,Broadcast and directed transport,examples/automotive,j1939-linux,Pin licensed edition and verify abort and recovery against a peer
-J1939,SAE J1939-81,edition pending,controller,Competing address claims,examples/automotive/reconnect,,Exercise NAME arbitration and reassignment with an external peer
-SOME/IP,autosar-someip-r22-11,4.2.1.4,TP endpoint,Message type flag and reassembly,src/rodas/applications/someip/SomeIpTransport.cc,someip-types someip-type-match,See individual requirements in someip.csv
-SOME/IP-SD,AUTOSAR FO R24-11,00351,client,Find service and version selectors,src/rodas/applications/someip/SomeIpMessage.h,mixed-061,Check multicast discovery and wildcard combinations
-SOME/IP-SD,AUTOSAR FO R24-11,00356,client,Availability follows offer TTL,src/rodas/applications/someip/SomeIpApp.cc,mixed-066,Check refresh at expiry and provider reboot
-DoIP,autosar-doip-r24-11,profile,router,Routing activation,src/rodas/applications/automotive/diagnostics,doip-router,Challenge concurrent connections and routing denial
-UDS,autosar-dcm-r24-11,profile,server,Session lifetime and pending replies,src/rodas/applications/automotive/diagnostics,uds-session uds-pending,Pin applicable service and session requirements
-E2E,autosar-e2e-r24-11,Tables 6.6 6.21 6.27,protector,Published first-counter vectors,src/rodas/applications/automotive/e2e,e2e-wire,Compare receiver status across counter wrap using independent vectors
-SecOC,AUTOSAR SecOC,edition pending,receiver,Freshness and authenticity,examples/automotive/authentication,brakeauth-001,Validate synchronization and key change with an independent implementation
-CanNm,AUTOSAR CanNm,edition pending,controller,Restart and passive startup,src/rodas/applications/automotive/management/CanNmDemo.cc,management-001,Exercise repeat requests and partial networking
-UdpNm,AUTOSAR UdpNm,edition pending,controller,Peer recovery,src/rodas/applications/automotive/management/UdpNmDemo.cc,recovery-001,Measure timeout and restart at state transitions
-ACF,IEEE 1722,edition pending,gateway,CAN and CAN FD records,src/rodas/applications/automotive/gateway/AcfCan.cc,acf-peer,Add independent malformed and mixed-record peer exchanges
-TSN,ieee8021dg-2025,profile,bridge,Ingress policing,examples/automotive/policing,policing-admission,Map station requirements and check three-colour metering
-TSN,ieee8021as-2020,10.7.3.1,clock,Missing updates,examples/automotive,sync-receipt,Compare autonomous master selection during loss
-ITS-G5,etsi-en-303797-v2.1.1,4.6.2,transmitter,Minimum off time during retry,src/rodas/linklayer/ieee80211/itsg5,radio-094,Compare busy periods and other access categories
-NGV,ieee80211-2024,31.2.1,responder,ACK duration substitution,src/rodas/linklayer/ieee80211/itsg5,radio-112,Confirm triggering subtype and obtain clarified cross-reference
-NGV,ieee80211-2024,27.3.11.7.3,PHY,NGV-SIG CRC order via Table 32-10,_scripts/inet-wireless.patch,radio-121,Compare independent NGV serial bit vector
-GeoNetworking,ETSI TS 103 836-4-1 V2.2.1,Table 36,source,Preserve two request dimensions,src/rodas/networklayer/geonetworking,radio-057,Confirm mapping against corrected text
-GeoNetworking,etsi-ts-103836-4-2-v2.1.1,6.3.3,source,DCC-MCO field offset,src/rodas/networklayer/geonetworking,radio-090,Reconcile SHB field with Part 4-1 Table 13
-BTP,ETSI TS 103 836-5-1 V2.1.1,7.2 and 7.3,source,A and B header order,src/rodas/transportlayer/btp,radio-005,Check additional transport ports and malformed lengths
-CAM,ETSI TS 103 900 V2.3.1,6.1.4.2,vehicle,Sampling timestamp,src/rodas/applications/its/CamService.cc,radio-010,Exercise wrap during delayed generation
-DENM,ETSI TS 103 831 V2.3.1,8.4.2,receiver,Refresh validity,src/rodas/applications/its/DenmService.cc,radio-022,Exercise simultaneous replacement and expiry
-VAM,etsi-ts-103300-3-v2.4.1,7.2,originator,Cyclist encoding,src/rodas/applications/its/VamCodec.cc,vam-wire,Test remaining cluster geometries independently
-CPM,etsi-ts-103324-v2.1.1,6.1.2,originator,Inclusion thresholds,src/rodas/applications/its/CpmService.cc,cpm-trigger,Compare threshold equality for multiple object classes
-MAPEM,etsi-ts-103301-v2.3.1,6.4.2,originator,Rebroadcast and termination,src/rodas/applications/its/MapemService.cc,radio-077,Exercise multiple revisions in a single period
-SPATEM,etsi-ts-103301-v2.3.1,Table A.6,originator,TimeMark one-hour boundary,src/rodas/applications/its/SpatemService.cc,radio-NV01,Clarify equality in DSRC module
-SREM/SSEM,etsi-ts-103301-v2.3.1,ASN.1,endpoint,Request and grant vectors,src/rodas/applications/its/SignalPriority.cc,priority-uper,Verify denial and cancellation against a peer
-IVIM,CEN ISO/TS 19321,edition pending,originator,In-vehicle sign encoding,src/rodas/applications/its/RoadworkAdvice.cc,extension-111,Replace private roadwork advice and verify encoded message
-NR Uu,Simu5G 1.9.0,model,terminal,Serving cells and interarrival gaps,integrations/simu5g/examples/radio,cellular-5,Identify modeled RAN procedures before assigning standard requirements
-PC5,TS 38.211 V16.9.0,4.2 and 4.3,radio,Slot clock,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-8,Compare additional numerologies
-PC5,TS 38.212 V16.14.0,8.3 and 8.4,decoder,SCI decoding,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,,Threshold abstraction lacks bit-level channel coding
-PC5,TS 38.213 V16.11.0,16.3,receiver,Feedback timing,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-9,Verify resource mapping and missed feedback independently
-PC5,TS 38.214 V16.11.0,8.1.4,selector,Sensing exclusions,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-8 pc5-window pc5-completion,Test irregular pool periods and additional priority configurations
-PC5,TS 38.321 V16.13.0,5.22.1,MAC,Grant retention and retry,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-9,Exercise late re-evaluation and priority pre-emption
-PC5,TS 38.331 V16.21.0,SL-ResourcePool,RRC,Resource pool configuration,integrations/simu5g/src/rodas/cellular/Mode2Pool.ned,,Static pool parameters omit signaling
-PC5,TS 23.287 V16.5.0,5.2.1 and 5.4.1,UE,Service establishment,integrations/simu5g/sidelink/model.md,,Map QoS and peer establishment explicitly
-PC5,TR 37.885,edition pending,channel,Propagation evaluation,integrations/simu5g/sidelink/model.md,,Compare path loss and fading distributions under matched geometry
-CAN,LINKTYPE_CAN_SOCKETCAN,lines 116-164,capture,Classical CAN capture metadata,examples/automotive/signals,python-085,Compare truncated padding records
-CAN,iso-11898-1-2024,Tables 4-5,codec,DLC mapping,src/rodas/linklayer/can/common/CanBitTiming.cc,can-178,Compare unsupported format and length combinations
-FlexRay,flexray-protocol-3.0.1,4.5.1 and 4.5.2,exporter,Offline header CRC,python/rodas/automotive/fibex.py,python-112,Compare imported peer schedules beyond the five selected slots
-FlexRay,flexray-protocol-3.0.1,Appendix B,controller,Passive recovery parameter,src/rodas/linklayer/flexray,flexray-019,Map parameter acceptance to observed state transitions
-FlexRay,flexray-protocol-3.0.1,Figures 3-21 and 5-22,transmitter,Dynamic trailing sequence cutoff,src/rodas/linklayer/flexray/FlexRayControllerDynamic.cc,flexray-072,Exercise exact cutoff from both channels
-ISO-TP,ISO 15765-2:2024,9.6.2,sender,Classical Single Frame,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-029,Compare unpadded transfers
-ISO-TP,ISO 15765-2:2024,9.6.3,sender,Short and escaped First Frame lengths,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-030 mixed-031,Check immediately below and above 4095 bytes
-ISO-TP,ISO 15765-2:2024,9.6.3.2,receiver,Buffer overflow,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-014,Check exact fit and reverse address
-ISO-TP,ISO 15765-2:2024,9.6.4.1 and 9.6.4.2,sender,Consecutive Frame slices,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-036,Check changing receive lengths with a partial tail
-ISO-TP,ISO 15765-2:2024,9.6.5.1,receiver,First Frame triggers grant,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-034,Inject duplicate First Frame before confirmation
-ISO-TP,ISO 15765-2:2024,Table 19,sender,Flow Control wait,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-016,Compare repeated WAIT at counter limit
-ISO-TP,ISO 15765-2:2024,9.6.5.3,sender,Block size and renewed grant,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-018 mixed-021 mixed-033,Compare grant changes at a block boundary
-ISO-TP,ISO 15765-2:2024,9.6.5.4,sender,Minimum separation,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-019,Exercise microsecond encodings
-ISO-TP,ISO 15765-2:2024,9.8,receiver,Segmented delivery,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-039,Observe completion under concurrent queue pressure
-ISO-TP,ISO 15765-2:2024,9.8.1,endpoint,Confirmation and transfer timers,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-041 mixed-042 mixed-044,Test arrivals exactly at timeout
-CAM,etsi-ts-102894-2-v2.4.1,GenerationDeltaTime,receiver,Time of CAM sampling,src/rodas/applications/its/CamCodec.cc,sumo-019,Verify epoch boundary with a peer
-BTP,etsi-ts-103248-v2.5.1,4,endpoint,Assigned ports for four facilities,src/rodas/transportlayer/btp,sumo-021 radio-014 radio-020 radio-075 radio-080,Check wrong-port delivery independently
-GeoNetworking,etsi-ts-103836-4-2-v2.1.1,8,transmitter,Traffic class mapping,src/rodas/networklayer/geonetworking,radio-070,Exercise remaining class values
-SPATEM,etsi-ts-103301-v2.3.1,DSRC TimeMark,receiver,Movement time across an hour,src/rodas/applications/its/SpatemService.cc,radio-081,Distinguish equality from strictly later events
-SOME/IP-SD,AUTOSAR FO R24-11,00825,provider,Find matches wildcard and rejects another instance,src/rodas/applications/someip/SomeIpApp.cc,mixed-063 someip-any-instance,Compare wildcard versions with multiple providers
-SOME/IP-SD,AUTOSAR FO R24-11,5.1.2.4.3 and 5.1.2.5.2,provider,IPv4 UDP endpoint option,src/rodas/applications/someip/SomeIpMessage.h,mixed-065,Compare multi-option runs and IPv6 endpoints
-SOME/IP,autosar-someip-r22-11,4.1.2,provider,Response preserves request ID PRS_SOMEIP_00704,src/rodas/applications/someip/SomeIpApp.cc,mixed-067 someip-provider-id,Interleave clients that share a session ID
-SOME/IP-SD,AUTOSAR FO R24-11,00407-00409,client,Multicast group addressing,src/rodas/applications/someip/SomeIpApp.cc,mixed-N01,Check interface selection on multihomed clients
-SOME/IP-SD,AUTOSAR FO R24-11,00160 and 00417 and 00422,provider,Direct and multicast offer timing,src/rodas/applications/someip/SomeIpApp.cc,mixed-NV02,Exercise delay distribution across request phases
-ITS-G5,etsi-en-303797-v2.1.1,Table 6,transmitter,Profile 2 broadcast format,src/rodas/linklayer/ieee80211/itsg5,radio-N03,Test alternate bandwidth and unicast settings
-OCB,IEEE 802.11-2020,9.3.2.1.2,transmitter,Group and individual addresses,src/rodas/linklayer/ieee80211/itsg5,radio-122,Compare other frame subtypes
-OCB,IEEE 802.11-2020,10.3.2.11,endpoint,ACK behavior across retries and final failure,src/rodas/linklayer/ieee80211/itsg5,radio-124 radio-129 radio-130 radio-N04 radio-134,Compare corrupted ACK with missing ACK
-OCB,IEEE 802.11-2020,Table 9-156,contender,Initial window and access delay,src/rodas/linklayer/ieee80211/itsg5,radio-126,Exercise all four traffic categories
-OCB,IEEE 802.11-2020,10.23.2.2,transmitter,Retry identity and fragment,src/rodas/linklayer/ieee80211/itsg5,radio-128,Correlate retries among multiple sources
-OCB,IEEE 802.11-2020,10.2.7,receiver,Address filtering,src/rodas/linklayer/ieee80211/itsg5,radio-131,Compare wildcard combinations
-CPM,etsi-ts-103324-v2.1.1,Annex A,codec,Two object encodings,src/rodas/applications/its/CpmCodec.cc,cpm-wire,Decode all optional fields with independent vectors
+profile,source,locator,role,behavior,implementation,claims,remaining_check,status
+CAN,iso-11898-1-2024,6.6.14,receiver,Acceptance filtering and ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-013,Contrast listen-only mode with rejection by the filter,
+CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit,src/rodas/linklayer/can/mac/CanMac.cc,can-016 can-N01,Trace the same losing bid through retry under mixed identifier widths,
+CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-018,Inject a third node with a single damaged reception,
+ISO-TP,ISO 15765-2:2024,9.6.2,sender,FD Single Frame length escape,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-011,Exercise both sides of each data length transition,
+ISO-TP,ISO 15765-2:2024,9.6.2.2,receiver,Reject an SF declaring more bytes than available,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-short isotp-short-profile isotp-fd-ranges,Check mixed addressing and further interior lengths,
+ISO-TP,ISO 15765-2:2024,9.6.4.3,receiver,Sequence progression and wrap,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-035 isotp-wrong-sn,Observe the upper error primitive separately from the signal,
+ISO-TP,ISO 15765-2:2024,10.3.4,endpoint,Extended address position,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-012,Obtain full mapping on printed page 39,
+ISO-TP,ISO 15765-2:2024,11.3.2,sender,Permitted filler values,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-038,Obtain padding rules on printed page 41,
+CanTp,autosar-cantp-r24-11,7.3.6,FC sender,Target in return direction SWS_CanTp_00283,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-return,Observe WAIT and overflow in addition to CTS,
+FlexRay,flexray-protocol-3.0.1,7.2.4.14,integrator,Startup pairs and timing on both channels,src/rodas/linklayer/flexray/FlexRayControllerStartup.cc,flexray-040,Compare mirrored channel faults and startup limits,
+LIN,LIN 2.2A,2.4.3,master,Switch schedule on slot boundary,src/rodas/linklayer/lin,mixed-054,Request at boundary and between two pending transitions,
+LIN,LIN 2.2A,2.6.3,master,Go-to-sleep request bytes,src/rodas/linklayer/lin,python-049,Separate logical wake from bus pulse duration,
+J1939,SAE J1939-21,edition pending,transport peer,Broadcast and directed transport,examples/automotive,j1939-linux,Pin licensed edition and verify abort and recovery against a peer,
+J1939,SAE J1939-81,edition pending,controller,Competing address claims,examples/automotive/reconnect,,Exercise NAME arbitration and reassignment with an external peer,
+SOME/IP,autosar-someip-r22-11,4.2.1.4,TP endpoint,Message type flag and reassembly,src/rodas/applications/someip/SomeIpTransport.cc,someip-types someip-type-match,See individual requirements in someip.csv,
+SOME/IP-SD,AUTOSAR FO R24-11,00351,client,Find service and version selectors,src/rodas/applications/someip/SomeIpMessage.h,mixed-061,Check multicast discovery and wildcard combinations,
+SOME/IP-SD,AUTOSAR FO R24-11,00356,client,Availability follows offer TTL,src/rodas/applications/someip/SomeIpApp.cc,mixed-066,Check refresh at expiry and provider reboot,
+DoIP,autosar-doip-r24-11,profile,router,Routing activation,src/rodas/applications/automotive/diagnostics,doip-router,Challenge concurrent connections and routing denial,
+UDS,autosar-dcm-r24-11,profile,server,Session lifetime and pending replies,src/rodas/applications/automotive/diagnostics,uds-session uds-pending,Pin applicable service and session requirements,
+E2E,autosar-e2e-r24-11,Tables 6.6 6.21 6.27,protector,Published first-counter vectors,src/rodas/applications/automotive/e2e,e2e-wire,Compare receiver status across counter wrap using independent vectors,
+SecOC,AUTOSAR CP R24-11 SecOC,7.10.3,receiver,Freshness and authenticity,examples/automotive/authentication,brakeauth-001 secoc-sync,Test an external freshness manager and independent key provisioning,partial
+CanNm,AUTOSAR CP R24-11 CanNm,7.2.1,controller,Restart and passive startup,src/rodas/applications/automotive/management/CanNmDemo.cc,management-001 nm-repeat nm-partial,Observe transmit confirmation and coordinated shutdown,partial
+UdpNm,AUTOSAR CP R24-11 UdpNm,7.9,controller,Repeat request and partial network filter,src/rodas/applications/automotive/management/UdpNmDemo.cc,recovery-001 nm-repeat nm-partial,Exercise multicast and configurable user data placement,partial
+ACF,IEEE 1722,edition pending,gateway,CAN and CAN FD records,src/rodas/applications/automotive/gateway/AcfCan.cc,acf-peer,Add independent malformed and mixed-record peer exchanges,
+TSN,ieee8021dg-2025,profile,bridge,Ingress policing,examples/automotive/policing,policing-admission,Map station requirements and check three-colour metering,
+TSN,ieee8021as-2020,10.7.3.1,clock,Missing updates,examples/automotive,sync-receipt,Compare autonomous master selection during loss,
+ITS-G5,etsi-en-303797-v2.1.1,4.6.2,transmitter,Minimum off time during retry,src/rodas/linklayer/ieee80211/itsg5,radio-094,Compare busy periods and other access categories,
+NGV,ieee80211-2024,31.2.1,responder,ACK duration substitution,src/rodas/linklayer/ieee80211/itsg5,radio-112,Confirm triggering subtype and obtain clarified cross-reference,unresolved
+NGV,ieee80211-2024,27.3.11.7.3,PHY,NGV-SIG CRC order via Table 32-10,_scripts/inet-wireless.patch,radio-121 ngv-crc-order,Compare independent NGV serial bit vector,unresolved
+GeoNetworking,ETSI TS 103 836-4-1 V2.2.1,Table 36,source,Preserve two request dimensions,src/rodas/networklayer/geonetworking,radio-057,Confirm mapping against corrected text,unresolved
+GeoNetworking,etsi-ts-103836-4-2-v2.1.1,6.3.3,source,DCC-MCO field offset,src/rodas/networklayer/geonetworking,radio-090,Reconcile SHB field with Part 4-1 Table 13,unresolved
+BTP,ETSI TS 103 836-5-1 V2.1.1,7.2 and 7.3,source,A and B header order,src/rodas/transportlayer/btp,radio-005,Check additional transport ports and malformed lengths,
+CAM,ETSI TS 103 900 V2.3.1,6.1.4.2,vehicle,Sampling timestamp,src/rodas/applications/its/CamService.cc,radio-010,Exercise wrap during delayed generation,
+DENM,ETSI TS 103 831 V2.3.1,8.4.2,receiver,Refresh validity,src/rodas/applications/its/DenmService.cc,radio-022,Exercise simultaneous replacement and expiry,
+VAM,etsi-ts-103300-3-v2.4.1,7.2,originator,Cyclist encoding,src/rodas/applications/its/VamCodec.cc,vam-wire,Test remaining cluster geometries independently,
+CPM,etsi-ts-103324-v2.1.1,6.1.2,originator,Inclusion thresholds,src/rodas/applications/its/CpmService.cc,cpm-trigger,Compare threshold equality for multiple object classes,
+MAPEM,etsi-ts-103301-v2.3.1,6.4.2,originator,Rebroadcast and termination,src/rodas/applications/its/MapemService.cc,radio-077,Exercise multiple revisions in a single period,
+SPATEM,etsi-ts-103301-v2.3.1,Table A.6,originator,TimeMark one-hour boundary,src/rodas/applications/its/SpatemService.cc,radio-NV01,Clarify equality in DSRC module,unresolved
+SREM/SSEM,etsi-ts-103301-v2.3.1,ASN.1,endpoint,Request and grant vectors,src/rodas/applications/its/SignalPriority.cc,priority-uper,Verify denial and cancellation against a peer,
+IVIM,ISO/TS 19321:2020,IviStructure,originator,In-vehicle sign encoding,src/rodas/applications/its/IvimCodec.h,ivim-vectors ivim-envelope ivim-service,Exchange non-equatorial areas and additional container shapes with an independent station,partial
+NR Uu,Simu5G 1.9.0,model,terminal,Serving cells and interarrival gaps,integrations/simu5g/examples/radio,cellular-5,Identify modeled RAN procedures before assigning standard requirements,
+PC5,TS 38.211 V16.9.0,4.2 and 4.3,radio,Slot clock,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-8 pc5-irregular,Verify slot boundaries across the system frame number wrap,partial
+PC5,TS 38.212 V16.14.0,8.3 and 8.4,decoder,SCI decoding,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,,Threshold abstraction lacks bit-level channel coding,missing
+PC5,TS 38.213 V16.11.0,16.3,receiver,Feedback timing,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-9 pc5-feedback-slots,Resolve six differing feedback occasions and verify frequency resource mapping,partial
+PC5,TS 38.214 V16.11.0,8.1.4,selector,Sensing exclusions,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-8 pc5-window pc5-completion pc5-irregular,Compare multi-subchannel requests with independently injected sensing history,partial
+PC5,TS 38.321 V16.13.0,5.22.1,MAC,Grant retention and retry,integrations/simu5g/src/rodas/cellular/Mode2Pool.cc,cellular-9 pc5-late,Compare the retained grant decision against an independent MAC,partial
+PC5,TS 38.331 V16.21.0,SL-ResourcePool,RRC,Resource pool configuration,integrations/simu5g/src/rodas/cellular/Mode2Pool.ned,,Static pool parameters omit signaling,missing
+PC5,TS 23.287 V16.5.0,5.2.1 and 5.4.1,UE,Service establishment,integrations/simu5g/sidelink/model.md,,Map QoS and peer establishment explicitly,missing
+PC5,TR 37.885,edition pending,channel,Propagation evaluation,integrations/simu5g/sidelink/model.md,,Compare path loss and fading distributions under matched geometry,unresolved
+CAN,LINKTYPE_CAN_SOCKETCAN,lines 116-164,capture,Classical CAN capture metadata,examples/automotive/signals,python-085,Compare truncated padding records,
+CAN,iso-11898-1-2024,Tables 4-5,codec,DLC mapping,src/rodas/linklayer/can/common/CanBitTiming.cc,can-178,Compare unsupported format and length combinations,
+FlexRay,flexray-protocol-3.0.1,4.5.1 and 4.5.2,exporter,Offline header CRC,python/rodas/automotive/fibex.py,python-112,Compare imported peer schedules beyond the five selected slots,
+FlexRay,flexray-protocol-3.0.1,Appendix B,controller,Passive recovery parameter,src/rodas/linklayer/flexray,flexray-019,Map parameter acceptance to observed state transitions,
+FlexRay,flexray-protocol-3.0.1,Figures 3-21 and 5-22,transmitter,Dynamic trailing sequence cutoff,src/rodas/linklayer/flexray/FlexRayControllerDynamic.cc,flexray-072,Exercise exact cutoff from both channels,
+ISO-TP,ISO 15765-2:2024,9.6.2,sender,Classical Single Frame,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-029,Compare unpadded transfers,
+ISO-TP,ISO 15765-2:2024,9.6.3,sender,Short and escaped First Frame lengths,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-030 mixed-031,Check immediately below and above 4095 bytes,
+ISO-TP,ISO 15765-2:2024,9.6.3.2,receiver,Buffer overflow,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-014,Check exact fit and reverse address,
+ISO-TP,ISO 15765-2:2024,9.6.4.1 and 9.6.4.2,sender,Consecutive Frame slices,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-036,Check changing receive lengths with a partial tail,
+ISO-TP,ISO 15765-2:2024,9.6.5.1,receiver,First Frame triggers grant,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-034,Inject duplicate First Frame before confirmation,
+ISO-TP,ISO 15765-2:2024,Table 19,sender,Flow Control wait,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-016,Compare repeated WAIT at counter limit,
+ISO-TP,ISO 15765-2:2024,9.6.5.3,sender,Block size and renewed grant,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-018 mixed-021 mixed-033,Compare grant changes at a block boundary,
+ISO-TP,ISO 15765-2:2024,9.6.5.4,sender,Minimum separation,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-019,Exercise microsecond encodings,
+ISO-TP,ISO 15765-2:2024,9.8,receiver,Segmented delivery,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-039,Observe completion under concurrent queue pressure,
+ISO-TP,ISO 15765-2:2024,9.8.1,endpoint,Confirmation and transfer timers,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-041 mixed-042 mixed-044,Test arrivals exactly at timeout,
+CAM,etsi-ts-102894-2-v2.4.1,GenerationDeltaTime,receiver,Time of CAM sampling,src/rodas/applications/its/CamCodec.cc,sumo-019,Verify epoch boundary with a peer,
+BTP,etsi-ts-103248-v2.5.1,4,endpoint,Assigned ports for four facilities,src/rodas/transportlayer/btp,sumo-021 radio-014 radio-020 radio-075 radio-080,Check wrong-port delivery independently,
+GeoNetworking,etsi-ts-103836-4-2-v2.1.1,8,transmitter,Traffic class mapping,src/rodas/networklayer/geonetworking,radio-070,Exercise remaining class values,
+SPATEM,etsi-ts-103301-v2.3.1,DSRC TimeMark,receiver,Movement time across an hour,src/rodas/applications/its/SpatemService.cc,radio-081,Distinguish equality from strictly later events,
+SOME/IP-SD,AUTOSAR FO R24-11,00825,provider,Find matches wildcard and rejects another instance,src/rodas/applications/someip/SomeIpApp.cc,mixed-063 someip-any-instance,Compare wildcard versions with multiple providers,
+SOME/IP-SD,AUTOSAR FO R24-11,5.1.2.4.3 and 5.1.2.5.2,provider,IPv4 UDP endpoint option,src/rodas/applications/someip/SomeIpMessage.h,mixed-065,Compare multi-option runs and IPv6 endpoints,
+SOME/IP,autosar-someip-r22-11,4.1.2,provider,Response preserves request ID PRS_SOMEIP_00704,src/rodas/applications/someip/SomeIpApp.cc,mixed-067 someip-provider-id,Interleave clients that share a session ID,
+SOME/IP-SD,AUTOSAR FO R24-11,00407-00409,client,Multicast group addressing,src/rodas/applications/someip/SomeIpApp.cc,mixed-N01,Check interface selection on multihomed clients,
+SOME/IP-SD,AUTOSAR FO R24-11,00160 and 00417 and 00422,provider,Direct and multicast offer timing,src/rodas/applications/someip/SomeIpApp.cc,mixed-NV02,Exercise delay distribution across request phases,
+ITS-G5,etsi-en-303797-v2.1.1,Table 6,transmitter,Profile 2 broadcast format,src/rodas/linklayer/ieee80211/itsg5,radio-N03,Test alternate bandwidth and unicast settings,
+OCB,IEEE 802.11-2020,9.3.2.1.2,transmitter,Group and individual addresses,src/rodas/linklayer/ieee80211/itsg5,radio-122,Compare other frame subtypes,
+OCB,IEEE 802.11-2020,10.3.2.11,endpoint,ACK behavior across retries and final failure,src/rodas/linklayer/ieee80211/itsg5,radio-124 radio-129 radio-130 radio-N04 radio-134,Compare corrupted ACK with missing ACK,
+OCB,IEEE 802.11-2020,Table 9-156,contender,Initial window and access delay,src/rodas/linklayer/ieee80211/itsg5,radio-126,Exercise all four traffic categories,
+OCB,IEEE 802.11-2020,10.23.2.2,transmitter,Retry identity and fragment,src/rodas/linklayer/ieee80211/itsg5,radio-128,Correlate retries among multiple sources,
+OCB,IEEE 802.11-2020,10.2.7,receiver,Address filtering,src/rodas/linklayer/ieee80211/itsg5,radio-131,Compare wildcard combinations,
+CPM,etsi-ts-103324-v2.1.1,Annex A,codec,Two object encodings,src/rodas/applications/its/CpmCodec.cc,cpm-wire,Decode all optional fields with independent vectors,

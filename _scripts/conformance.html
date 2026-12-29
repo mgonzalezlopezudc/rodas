@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RODAS • Conformance evidence</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163242;background:#f3f6f7;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1220px;margin:auto;padding:30px 4vw}
+header{background:#102e42;color:white;border-top:5px solid #44c7b1}
+header b,small{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase}
+header b{color:#7ee1d0}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:6px 0}
+p{margin:.5rem 0}header p{color:#d2e3eb}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+button,input,select{background:white;border:1px solid #c8d6dd;color:inherit;font:inherit;border-radius:7px;padding:10px 14px;min-width:0}
+button,summary,select{cursor:pointer}
+button{border-top:4px solid var(--tone);text-align:left;font-size:.86rem}
+button strong{display:block;font:600 1.65rem system-ui;letter-spacing:-.04em}
+button[aria-pressed=true]{background:#153d55;color:white}
+button:hover,summary:hover{box-shadow:inset 0 0 0 2px #6293a6}
+:focus-visible{outline:3px solid #1476b0;outline-offset:3px}
+#filters{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 10px}
+input{flex:1 1 270px}select{max-width:100%}
+#count{color:#465f70;margin-bottom:16px}
+details{margin:10px 0;background:white;border-radius:8px;border:1px solid #d5e0e5;overflow-wrap:anywhere}
+summary{display:grid;grid-template-columns:19% 1fr 115px 1em;align-items:center;padding:18px;gap:18px;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.35rem}
+details[open] summary::after{content:"−"}
+small{color:#527083;display:block;margin-bottom:4px}
+em{display:inline-block;font:600 .85rem system-ui;color:var(--tone)}
+em::before{content:"●";margin-right:7px}
+section{padding:10px 18px 18px;border-top:1px solid #e4ecf1}
+article{border-left:3px solid #53a897;padding-left:14px;margin-top:18px}
+code{font-size:.91rem;color:#315568}
+aside{font-size:.92rem;margin:14px 0;color:#415969}
+@media(max-width:850px){nav{grid-template-columns:repeat(4,1fr)}summary{grid-template-columns:1fr auto 1em;gap:8px}summary span{grid-row:2;grid-column:1/4}}
+@media(max-width:550px){nav{grid-template-columns:repeat(2,1fr)}button{display:flex;align-items:center;justify-content:space-between}button strong{font-size:1.2rem}select{width:100%}summary{padding:12px}}
+</style>
+<header><div><b>RODAS &nbsp; / &nbsp; Standards</b>
+<h1>Conformance evidence</h1>
+<p>Explore assessed roles and conditions. Counts describe the scope of the review. Each row states its limits.</p>
+</div></header>
+<main>
+<nav aria-label="Filter by assessment status"></nav>
+<aside id="meaning"></aside>
+<div id="filters">
+<select aria-label="Protocol"><option value="">All protocols</option></select>
+<input type="search" aria-label="Search evidence" placeholder="Search requirements, claims or test files">
+<button id="reset">Reset</button></div>
+<p id="count" aria-live="polite"></p>
+<div id="results"></div>
+</main>
+<script>
+const {rows,claims,statuses}=/*DATA*/;
+const meanings={
+ all:"Expand a row to inspect the cited edition, evidence and limits. Each assessment covers one role and condition.",
+ verified:"Verified for the stated inputs and observation boundary. Other configurations require their own evidence.",
+ partial:"Evidence covers part of the behavior or a subset of the required conditions.",
+ untested:"Implementation identified, with no dedicated assertion located for this condition.",
+ missing:"The model does not provide the stated capability or interface.",
+ optional:"An optional feature or a separately scoped profile. Check the row for implementation details.",
+ unresolved:"The reference, applicability or interpretation remains open. Several rows can share one open question."
+};
+const tones=["#24708a","#047556","#225f9c","#855909","#af3938","#60469c","#8f4b22"];
+const query=s=>document.querySelector(s);
+const field=query("input"),protocol=query("select"),results=query("#results");
+let status="all";
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function title(s){return s[0].toUpperCase()+s.slice(1)}
+const buttons=["all",...statuses].map((s,i)=>{
+ const b=node("button",title(s));b.style.setProperty("--tone",tones[i]);
+ b.prepend(node("strong",""));b.onclick=()=>{status=s;render()};query("nav").append(b);return b
+});
+for(const p of [...new Set(rows.map(r=>r.profile))].sort())protocol.add(new Option(p,p));
+function line(parent,label,value){
+ const p=node("p","");p.append(node("b",label+"  "),document.createTextNode(value));parent.append(p)
+}
+function item(r){
+ const row=node("details",""),h=node("summary",""),name=node("b",r.profile);
+ const body=node("span",r.obligation);body.prepend(node("small",r.role));
+ const badge=node("em",title(r.status));badge.style.setProperty("--tone",tones[1+statuses.indexOf(r.status)]);
+ h.append(name,body,badge);row.append(h);
+ const d=node("section","");line(d,"Reference",r.edition+" · "+r.locator);
+ line(d,"Scope and next check",r.limit);d.append(node("code",r.implementation));
+ if(!r.claims)line(d,"Evidence","No linked test claim.");
+ for(const id of r.claims.split(" ").filter(Boolean)){
+  const c=claims[id],a=node("article","");
+  a.append(node("small",id+" · "+c.verdict+" claim"),node("b",c.claim),node("p",c.evidence),node("code",c.file));
+  if(c.next_check)line(a,"Follow-up",c.next_check);d.append(a)
+ }
+ row.append(d);return row
+}
+const indexed=rows.map(r=>({r,content:[...Object.values(r),...r.claims.split(" ").flatMap(id=>Object.values(claims[id]||{}))].join(" ").toLowerCase()}));
+function render(){
+ const term=field.value.trim().toLowerCase();
+ const found=indexed.filter(({r,content})=>(!protocol.value||r.profile===protocol.value)&&content.includes(term)).map(x=>x.r);
+ buttons.forEach((b,i)=>{
+  const key=i?statuses[i-1]:"all";b.setAttribute("aria-pressed",key===status);
+  b.firstChild.textContent=i?found.filter(r=>r.status===key).length:found.length
+ });
+ const matches=found.filter(r=>status==="all"||status===r.status);
+ query("#meaning").textContent=meanings[status];
+ query("#count").textContent=matches.length?"Showing "+matches.length+" of "+rows.length+" assessments":"No matches. Change a filter or reset the search.";
+ results.replaceChildren(...matches.map(item))
+}
+field.oninput=protocol.onchange=render;
+query("#reset").onclick=()=>{field.value=protocol.value="";status="all";render()};
+render();
+</script>
+</html>

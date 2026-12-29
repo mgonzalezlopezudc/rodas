@@ -4,7 +4,13 @@ import inet.applications.contract.IApp;
 simple UdpNmDemo like IApp
 {
     parameters:
+        int nmNodeId = default(-1); // 0..255 enables the eight-byte NM profile
+        int nmClusters = default(0); // Local partial network mask, zero disables filtering
+        bool nodeDetection = default(false);
+        double repeatRequestAt @unit(s) = default(-1s);
         @class(::inet::can::UdpNmDemo);
+        double repeatTime @unit(s) = default(20ms);
+        double waitSleepTime @unit(s) = default(10ms);
         bool client = default(false);
         string peer;
         int port = default(30490);

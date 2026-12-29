@@ -98,3 +98,12 @@ one femtosecond early, applies and immediately releases at expiry.
 direct-route transit time of this fixture. A bad cancellation leaves
 the original release at 1.110 s. With two active causes, cancelling
 one leaves the second in force until 2.210 s.
+
+## Counter and key updates
+
+Compare `LaggingReceiver` with `TrustedSync` to see why the counter byte
+alone cannot identify the full freshness value after a wrap. `KeyChange`
+and `KeyMismatch` apply the replacement key at both endpoints or only
+at the sender. These are scheduled, trusted inputs. The
+[profile comparison](../../../tests/reports/conformance/autosar.md)
+describes the wire checks and the limits of the simulated update.

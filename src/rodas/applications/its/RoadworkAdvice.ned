@@ -2,7 +2,7 @@
 package rodas.applications.its;
 import inet.common.SimpleModule;
 
-// A deliberately private, unsigned application experiment, not an ETSI IVIM.
+// Unsigned roadwork experiment; standardIvim selects a restricted IVIM profile.
 // Publisher sends an initial advice, update, cancellation and old replay.
 // Receiver retains cancellation precedence until the original validity ends.
 simple RoadworkAdvice extends SimpleModule
@@ -10,6 +10,8 @@ simple RoadworkAdvice extends SimpleModule
     parameters:
         bool publisher = default(false);
         int port = default(60003);
+        bool standardIvim = default(false); // Restricted equatorial IVIM roadwork profile.
+        int ivimEpochMilliseconds = default(710000000000); // Milliseconds since 2004-01-01 UTC.
         int providerId = default(100);
         int messageId = default(1);
         double firstAt @unit(s) = default(500ms);

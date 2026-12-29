@@ -12,10 +12,10 @@ CYCLE_SLOTS = 10_240
 STATIONS = ("source", "competitor", "destination")
 
 
-def pool_grid(bitmap, unavailable):
+def pool_grid(bitmap, unavailable, numerology=0):
     # Remove synchronization/TDD slots, then enough evenly spaced entries that
     # the remaining set is an integer number of bitmap repetitions.
-    eligible = [slot for slot in range(CYCLE_SLOTS) if slot not in unavailable]
+    eligible = [slot for slot in range(CYCLE_SLOTS << numerology) if slot not in unavailable]
     remainder = len(eligible) % len(bitmap)
     reserved = {index * len(eligible) // remainder for index in range(remainder)}
     usable = [slot for index, slot in enumerate(eligible) if index not in reserved]
@@ -54,18 +54,23 @@ def require(condition, message):
 
 
 def verify_pool(events, args, offsets):
+    cycle_slots = CYCLE_SLOTS << args.numerology
     offset_indices = {offset: index for index, offset in enumerate(offsets)}
 
     def logical(physical_slot):
-        cycle, offset = divmod(physical_slot, CYCLE_SLOTS)
+        cycle, offset = divmod(physical_slot, cycle_slots)
         return cycle * len(offsets) + offset_indices[offset]
 
     def physical(logical_slot):
         cycle, index = divmod(logical_slot, len(offsets))
-        return cycle * CYCLE_SLOTS + offsets[index]
+        return cycle * cycle_slots + offsets[index]
 
     reservations = len(offsets) * args.reservation_ms // CYCLE_SLOTS
+    periods = dict.fromkeys(STATIONS, reservations)
+    if args.competitor_reservation_ms:
+        periods["competitor"] = len(offsets) * args.competitor_reservation_ms // CYCLE_SLOTS
     pool, _ = events["pool"][0]
+    require(integer(pool, "cycleSlots") == cycle_slots, "cycle size differs")
     require(integer(pool, "logicalSlots") == len(offsets), "logical pool size differs")
     require(integer(pool, "reservationSlots") == reservations, "logical reservation period differs")
     attempts = {key(attempt): attempt for attempt, _ in events["attempt"]}
@@ -98,12 +103,13 @@ def verify_pool(events, args, offsets):
         initial = tuple(
             Resource(slot, subchannel)
             for slot in horizon
-            if slot % CYCLE_SLOTS in offset_indices
+            if slot % cycle_slots in offset_indices
             for subchannel in range(integer(pool, "subchannels"))
         )
         sensing = range(integer(result, "senseStart"), integer(result, "senseEnd"))
         own_misses = {
-            physical(logical(slot) + reservations)
+            physical(logical(slot) + period)
+            for period in set(periods.values())
             for slot in missed[result["tx"]]
             if slot in sensing and not integer(result, "reevaluation")
         }
@@ -113,7 +119,7 @@ def verify_pool(events, args, offsets):
             if seen_slot not in sensing:
                 continue
             for repeat in range(integer(result, "repetitions")):
-                first_slot = logical(seen_slot) + (1 - repeat) * reservations
+                first_slot = logical(seen_slot) + periods[observed["tx"]] - repeat * periods[result["tx"]]
                 if first_slot >= 0:
                     overlap.append(
                         SensedReservation(
@@ -245,6 +251,8 @@ def main():
     parser.add_argument("log", type=Path)
     parser.add_argument("--bitmap", default="11101")
     parser.add_argument("--unavailable-slots", nargs="*", type=int, default=[])
+    parser.add_argument("--numerology", type=int, choices=(0, 1, 2), default=0)
+    parser.add_argument("--competitor-reservation-ms", type=int)
     parser.add_argument("--reservation-ms", type=int, default=100)
     parser.add_argument("--retained-percent", choices=(20, 35, 50), type=int, default=20)
     thresholds = parser.add_mutually_exclusive_group()
@@ -275,7 +283,7 @@ def main():
     events = collect(args.log)
     if len(events["pool"]) != 1 or not events["attempt"]:
         parser.error("supply one detailed Mode 2 simulation log with at least one transmission")
-    offsets = pool_grid(args.bitmap, set(args.unavailable_slots))
+    offsets = pool_grid(args.bitmap, set(args.unavailable_slots), args.numerology)
     attempts = verify_pool(events, args, offsets)
     verify_links(events, attempts, args)
     print(

@@ -3,9 +3,17 @@
 #define __RODAS_UDPNMDEMO_H
 #include "inet/applications/base/ApplicationBase.h"
 #include "inet/transportlayer/contract/udp/UdpSocket.h"
+#include "rodas/applications/automotive/management/NmPdu.h"
 namespace inet::can {
 class INET_API UdpNmDemo : public ApplicationBase, public UdpSocket::ICallback
 {
+    NmPdu nm;
+    enum State { BUS_SLEEP, REPEAT, NORMAL, READY_SLEEP, PREPARE_SLEEP };
+    State state = BUS_SLEEP;
+    cMessage *repeatEnd = nullptr, *sleep = nullptr, *repeatRequest = nullptr;
+    void changeState(State next);
+    void enterRepeat();
+    void handleNmTimer(cMessage *msg);
     UdpSocket socket;
     L3Address peer;
     cMessage *cycle = nullptr, *release = nullptr, *timeout = nullptr;

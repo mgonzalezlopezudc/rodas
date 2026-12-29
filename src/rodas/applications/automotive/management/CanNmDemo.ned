@@ -7,6 +7,10 @@ import rodas.applications.canapp.CanApp;
 simple CanNmDemo extends CanApp
 {
     parameters:
+        int nmNodeId = default(-1); // 0..255 enables the eight-byte NM profile
+        int nmClusters = default(0); // Local partial network mask, zero disables filtering
+        bool nodeDetection = default(false);
+        double repeatRequestAt @unit(s) = default(-1s);
         @class(::inet::can::CanNmDemo);
         int nmBase = default(0x600);
         double requestAt @unit(s) = default(-1s);

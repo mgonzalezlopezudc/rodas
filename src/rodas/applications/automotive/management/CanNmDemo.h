@@ -4,6 +4,7 @@
 
 #include "rodas/applications/canapp/CanApp.h"
 
+#include "rodas/applications/automotive/management/NmPdu.h"
 namespace inet { namespace can {
 
 // A deliberately bounded network-management experiment; see the example README.
@@ -12,6 +13,8 @@ class INET_API CanNmDemo : public CanApp
   protected:
     enum State { BUS_SLEEP, REPEAT, NORMAL, READY_SLEEP, PREPARE_SLEEP };
     State state = BUS_SLEEP;
+    NmPdu nm;
+    cMessage *repeatRequest = nullptr;
     bool requested = false;
     cMessage *requestEvent = nullptr, *releaseEvent = nullptr, *repeatEvent = nullptr, *secondRequestEvent = nullptr, *serviceEvent = nullptr;
     cMessage *cycleEvent = nullptr, *timeoutEvent = nullptr, *sleepEvent = nullptr;

@@ -9,8 +9,7 @@ omits the cancellation. The eastbound request expires at 5 s instead. SUMO
 applies speed changes at subsequent traffic steps, respecting its vehicle
 acceleration and deceleration limits.
 
-This is an **unsigned private application experiment, not an IVIM**. It uses
-BTP-B port 60003, not the IVIM port. The fixed-width payload carries a version,
+The default experiment uses an unsigned private message on BTP-B port 60003. The fixed-width payload carries a version,
 provider and message identifiers, information timestamp, absolute expiry,
 status, an east-coordinate interval and a speed. The direction is eastbound.
 It is not a general geographic-zone encoding. The source sends one cancellation
@@ -40,7 +39,7 @@ With the repository environment and SUMO installed, run the experiment and
 its controls from the repository root.
 
 ```sh
-export INET_ROOT="$HOME/workspace/inet-rodas-ten"
+export INET_ROOT="$HOME/workspace/inet-rodas"
 source setenv
 python3 examples/automotive/perception/check.py
 ```
@@ -52,7 +51,22 @@ update at 1.500192 s and cancellation at 3.000192 s. The lost-cancellation
 case withdrew at 5 s. These results are one deterministic configuration, not
 a delivery-probability estimate.
 
-An actual IVIM implementation still needs the applicable ISO/TS 19321 ASN.1
-payload, the ETSI profile, independent encoding verification, validity and
-geographic semantics, recognition-point controls, and security processing.
+A general IVIM implementation still needs broader geographic semantics,
+recognition-point controls, a complete service lifecycle and security processing.
 See [ETSI TS 103 301 V2.3.1 §7](https://www.etsi.org/deliver/etsi_ts/103300_103399/103301/02.03.01_60/ts_103301v020301p.pdf).
+
+## Standard IVIM subset
+
+The `StandardIvim` configuration exchanges a restricted, unsigned IVIM on
+BTP-B port 2006. It maps the simulated road to a synthetic equatorial WGS84
+segment and rounds speed limits to whole km/h. See the [profile and independent
+encoding evidence](../../../tests/reports/conformance/ivim.md) for its exact
+scope and limitations. The existing controls retain the private profile.
+
+
+The transmitted limits are 22 and 14 km/h. Converting back to metres per
+second at the receiver gives 6.11 and 3.89 m/s. The eastbound car clears its
+limit on cancellation, while the westbound car accepts the messages without
+requesting a limit. Run `python3 tests/misc/automotive/check_profiles.py`
+with the [review dependencies](../../../tests/reports/black-box/25/README.md)
+to compare both configurations.

@@ -1,6 +1,6 @@
 %description:
 IEEE Std 802.11-2024, 32.3.8, 32.3.9.9, 32.3.14, 32.4.3 and Table 32-21.
-Observe NGV PPDUs at each mandatory MCS across a midamble boundary. A legacy
+Observe NGV PPDUs at MCS 0, 1 and 3 across a midamble boundary. A legacy
 listener defers its queued transmission throughout the NGV signal and does
 not decode its payload. The same listener decodes the legacy control.
 Corrupt the first NGV-SIG CRC only at the NGV receiver. Check its busy
@@ -58,6 +58,23 @@ class NgvPpduRateSelection : public RateSelection
 
 Define_Module(NgvPpduRateSelection);
 
+// Independent polynomial long division. B0 is the coefficient of D^13.
+// The u-blox NGV transmitter sends the four high coefficients first,
+// starting at B14 (bit zero of the packed CRC field).
+static uint32_t referenceCrc(uint32_t signal)
+{
+    uint32_t dividend = 0;
+    for (int bit = 0; bit <= 13; ++bit)
+        dividend = (dividend << 1) | ((signal >> bit) & 1);
+    dividend = (dividend ^ (0xffu << 6)) << 8;
+    for (int power = 21; power >= 8; --power)
+        if (dividend & (1u << power))
+            dividend ^= 0x107u << (power - 8);
+    const auto value = ~dividend;
+    return ((value & 0x80) >> 7) | ((value & 0x40) >> 5) |
+           ((value & 0x20) >> 3) | ((value & 0x10) >> 1);
+}
+
 class NgvPpduAudit : public cSimpleModule, public cListener
 {
     const NgvPpduCase *input = nullptr;
@@ -87,6 +104,13 @@ class NgvPpduAudit : public cSimpleModule, public cListener
     void initialize() override
     {
         input = &cases[getEnvir()->getConfigEx()->getActiveRunNumber()];
+        if (input == cases) {
+            if (referenceCrc(0x2000) != 1 || referenceCrc(0x2108) != 12 || referenceCrc(0x2a18) != 9)
+                throw cRuntimeError("Reference CRC differs from u-blox vectors");
+            for (uint32_t word = 0; word < 16384; ++word)
+                if (Ieee80211NgvMode::computeSignalCrc(word) != referenceCrc(word))
+                    throw cRuntimeError("NGV CRC mismatch for input 0x%x", word);
+        }
         senderRadio = getModuleByPath("^.sender.wlan.radio");
         peerRadio = getModuleByPath("^.peer.wlan.radio");
         receiverRadio = getModuleByPath("^.receiver.wlan.radio");
@@ -154,18 +178,7 @@ class NgvPpduAudit : public cSimpleModule, public cListener
                         return uint32_t(bytes[offset]) | (uint32_t(bytes[offset + 1]) << 8) |
                             (uint32_t(bytes[offset + 2]) << 16);
                     };
-                    // Table 32-10 and 27.3.11.7.3, polynomial interpretation.
-                    // B0 is the coefficient of D^13. Complement the leading
-                    // eight coefficients, append eight zeros and divide by
-                    // D^8 + D^2 + D + 1. c7 is the constant coefficient.
-                    uint32_t dividend = 0;
-                    for (int bit = 0; bit <= 13; ++bit)
-                        dividend = (dividend << 1) | ((ngvBits >> bit) & 1);
-                    dividend = (dividend ^ (0xffu << 6)) << 8;
-                    for (int power = 21; power >= 8; --power)
-                        if (dividend & (1u << power))
-                            dividend ^= 0x107u << (power - 8);
-                    ngvBits |= ((~dividend) & 15u) << 14;
+                    ngvBits |= referenceCrc(ngvBits) << 14;
                     if (packed(0) != legacy || packed(6) != ngvBits)
                         throw cRuntimeError("Serialized SIGNAL fields differ from independently packed bit vectors");
                     const bool repeats = std::equal(bytes.begin(), bytes.begin() + 3, bytes.begin() + 3) &&
@@ -265,7 +278,7 @@ Define_ProtocolTest(ngv_ppdu)
             auto header = packet->removeAtFront<Ieee80211NgvPhyHeader>();
             if (input.validCrcMismatch) {
                 header->setShortLtf(true);
-                header->setCrc(Ieee80211NgvMode::computeSignalCrc(Ieee80211NgvMode::packSignal(*header)));
+                header->setCrc(referenceCrc(0x2400)); // MCS 0, period 4, short LTF, reserved B13
             }
             else
                 header->setCrc(header->getCrc() ^ 1);
