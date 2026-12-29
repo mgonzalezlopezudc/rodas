@@ -64,6 +64,7 @@ class CanReq extends CanTag
 //
 class CanInd extends CanTag
 {
+    simtime_t receptionTime = -1; // MAC reception in simulation time, before buffering
     bool acked = true; // true if the received or looped-back frame was acknowledged on the bus
     bps rxBitrate = bps(0); // effective data-phase bit rate of the received frame
 }

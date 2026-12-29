@@ -1,0 +1,135 @@
+%description:
+First Frame length transition at 4096 bytes, STmin encodings and a sender timeout race.
+
+%extraargs: -r 0..8
+
+%includes:
+#include "ProtocolTest.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::isotp;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const int lengths[] = {4095, 4096, 16, 16, 16, 16, 16, 16, 16};
+    const int codes[] = {0, 0, 0xf1, 0xf9, 0x80, 0xfa, 0, 0, 0};
+    const int gaps[] = {0, 0, 100, 900, 127000, 127000, 0, 0, 0};
+    const int length = lengths[run], code = codes[run], gap = gaps[run];
+    const bool late = run >= 7;
+    const auto sent = on("ecuA.isotp").signal("packetSentToLower");
+    const auto grant = on("ecuA.isotp").signal("packetReceivedFromLower");
+    const auto confirmed = on("ecuA.can[0].mac").signal("canTransmissionConfirmed");
+    const auto error = on("ecuA.isotp").signal("isotpError");
+    const auto up = on("ecuB.isotp").signal("packetSentToUpper");
+    ProtocolTest test("pci_and_timing");
+    test.meanwhile(exactlyTimes(late ? 1 : run < 2 ? 66 : 3, EventPattern(sent).within(0.19)))
+        .meanwhile(exactlyTimes(late, EventPattern(error).within(0.19)))
+        .meanwhile(exactlyTimes(!late, EventPattern(up).within(0.19)))
+        .meanwhile(exactlyTimes(run >= 6 ? 2 : 1, EventPattern(grant).within(0.19)))
+        .once(EventPattern(sent).assertEvent([run](const MatchContext& c) {
+            std::vector<uint8_t> expected = run == 0 ? std::vector<uint8_t>{0x1f, 0xff} :
+                run == 1 ? std::vector<uint8_t>{0x10, 0, 0, 0, 0x10, 0} : std::vector<uint8_t>{0x10, 16};
+            expected.resize(run < 2 ? 64 : 8, 0xaa);
+            return c.event.packet->peekDataAsBytes()->getBytes() == expected;
+        }).within(0.003));
+    if (run >= 6) {
+        test.once(EventPattern(grant).assertEvent([](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes().at(0) == 0x31;
+        }).capture("wait", [](const PacketEvent& e) { return e.time.raw(); }).within(0.005));
+        if (late)
+            test.once(EventPattern(error).assertValue(ISOTP_N_TIMEOUT_BS).assertEvent([](const MatchContext& c) {
+                return c.event.time - SimTime::fromRaw(c.get("wait").intValue()) == SimTime(10, SIMTIME_MS);
+            }).within(0.011));
+    }
+    test.once(EventPattern(grant).assertEvent([code, run](const MatchContext& c) {
+        auto bytes = c.event.packet->peekDataAsBytes()->getBytes();
+        if (run >= 6) {
+            const auto dt = c.event.time - SimTime::fromRaw(c.get("wait").intValue());
+            if (dt != SimTime(10, SIMTIME_MS) + SimTime(run - 7, SIMTIME_PS)) return false;
+        }
+        return bytes.at(0) == 0x30 && bytes.at(1) == 0 && bytes.at(2) == code;
+    }).within(0.012));
+    if (late)
+        return test;
+    if (run >= 2) {
+        test.once(EventPattern(sent).assertEvent([](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes().at(0) == 0x21;
+        }).capture("cf", [](const PacketEvent& e) { return e.treeId; }).within(0.001))
+        .once(EventPattern(confirmed).assertEvent([](const MatchContext& c) {
+            return c.event.value == c.get("cf").intValue();
+        }).capture("done", [](const PacketEvent& e) { return e.time.raw(); }).within(0.001))
+        .once(EventPattern(sent).assertEvent([gap](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes().at(0) == 0x22 &&
+                c.event.time - SimTime::fromRaw(c.get("done").intValue()) == SimTime(gap, SIMTIME_US);
+        }).within(0.13));
+    }
+    return test.once(EventPattern(up).assertEvent([length](const MatchContext& c) {
+        return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(length, 0xaa);
+    }).within(0.15));
+}
+
+%activity:
+EV << "pci_and_timing compiled\n";
+
+%file: test.ned
+
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+
+network PciTimingNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        bus: CanBus { @display("p=300,200"); }
+        ecuA: CanNode { @display("p=150,100"); }
+        ecuB: CanNode { @display("p=450,100"); }
+    connections:
+        ecuA.cang[0] <--> bus.port++;
+        ecuB.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = PciTimingNet
+sim-time-limit = 0.2s
+seed-set = 0
+
+*.bus.nominalBitrate = 500kbps
+*.ecu*.can[0].bitrate = 500kbps
+
+*.ecu*.isotp.typename = "IsoTp"
+*.ecuA.isotp.txCanId = 0x7E0
+*.ecuA.isotp.rxCanId = 0x7E8
+*.ecuB.isotp.txCanId = 0x7E8
+*.ecuB.isotp.rxCanId = 0x7E0
+*.ecuA.app[0].payloadLength = ${size=4095B,4096B,16B,16B,16B,16B,16B,16B,16B}
+*.ecu*.isotp.frameFormat = ${"fbff","fbff","cbff","cbff","cbff","cbff","cbff","cbff","cbff" ! size}
+*.ecu*.isotp.txDl = ${64B,64B,8B,8B,8B,8B,8B,8B,8B ! size}
+*.ecuB.isotp.stMin = ${0,0,241,249,128,250,0,0,0 ! size}
+*.ecuB.isotp.rxFcWaitCount = ${0,0,0,0,0,0,1,1,1 ! size}
+# The CTS reaches the sender 6 us faster than WAIT. Assert the resulting ingress times above.
+*.ecuB.isotp.rxFcWaitInterval = ${1ms,1ms,1ms,1ms,1ms,1ms,10005999999ps,10006000000ps,10006000001ps ! size}
+*.ecuA.isotp.nBsTimeout = 10ms
+*.ecuA.isotp.confirmEveryFrame = true
+*.ecuA.numApps = 1
+*.ecuA.app[0].useIsoTp = true
+*.ecuA.app[0].canId = 0x7E0
+*.ecuA.app[0].isotpRxCanId = 0x7E8
+*.ecuA.app[0].startTime = 1ms
+*.ecuA.app[0].sendCount = 1
+*.ecuA.app[0].receiveEnabled = false
+*.ecuB.numApps = 1
+*.ecuB.app[0].useIsoTp = true
+*.ecuB.app[0].receiveEnabled = true
+
+%contains: stdout
+PROTOCOLTEST pci_and_timing: PASS
+
+%not-contains: stdout
+PROTOCOLTEST pci_and_timing: FAIL

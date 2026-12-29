@@ -2,7 +2,7 @@
 package rodas.applications.its;
 import inet.common.SimpleModule;
 
-// Unsigned roadwork experiment; standardIvim selects a restricted IVIM profile.
+// Roadwork experiment with an optional simulation signature; standardIvim selects a restricted IVIM profile.
 // Publisher sends an initial advice, update, cancellation and old replay.
 // Receiver retains cancellation precedence until the original validity ends.
 simple RoadworkAdvice extends SimpleModule
@@ -18,6 +18,8 @@ simple RoadworkAdvice extends SimpleModule
         string ivimTrustRoot = default(""); // Empty disables the simulation envelope.
         string ivimCredential = default("");
         int ivimAllowedStation = default(100); // Local allowlist of one signed station.
+        string ivimPeerFile = default(""); // Publisher input: one complete BTP payload in hex per scheduled emission.
+        double ivimHalfWidth @unit(m) = default(0m); // Positive selects a finite local east/north segment corridor.
         string ivimTraceFile = default(""); // Publisher payloads, before the envelope.
         int ivimEpochMilliseconds = default(710000000000); // Milliseconds since 2004-01-01 UTC.
         int providerId = default(100);
@@ -36,6 +38,8 @@ simple RoadworkAdvice extends SimpleModule
         string mobilityModule = default("^.mobility");
         string managerModule = default("^.^.sumoManager");
         @class(RoadworkAdvice);
+        @signal[ivimTrustRejected](type=long); // 1 invalid envelope, 2 station outside allowlist
+        @statistic[ivimTrustRejected](record=vector);
         @signal[submitted](type=long);
         @signal[accepted](type=long);
         @signal[activeLimit](type=double);

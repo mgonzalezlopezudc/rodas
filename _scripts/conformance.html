@@ -90,7 +90,7 @@ function item(r){
   const c=claims[id],a=node("article","");
   a.append(node("small",id+" · "+c.verdict+" claim"),node("b",c.claim),node("p",c.evidence),node("code",c.file));
   if(c.history.length){
-   line(a,"Fixture runs",c.history.map(h=>h.source+" · "+h.mode+" "+h.result+" · "+(h.snapshot==="match"?"same fixture":"fixture changed")).join(" / "))
+   line(a,"Fixture runs",c.history.map(h=>h.source+" · "+h.mode+" "+h.result+" · "+(h.snapshot==="match"?"same fixture":"fixture changed")+" · "+h.dependencies).join(" / "))
   }else line(a,"Fixture runs","No linked execution in this inventory.");
   if(c.next_check)line(a,"Follow-up",c.next_check);d.append(a)
  }

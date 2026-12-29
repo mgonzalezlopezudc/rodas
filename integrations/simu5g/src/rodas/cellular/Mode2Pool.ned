@@ -53,6 +53,12 @@ simple Mode2Pool extends SimpleModule
         double hiddenAttenuationDb = default(80); // Additional loss in both directions between source and competitor.
         int transportBlockBytes = default(96);
         int bearerOverheadBytes = default(8);
+        // Bounded 10-PRB, one-subchannel profile; legacy fixed block remains the default.
+        bool resourceCapacityEnabled = default(false);
+        int dataMcs = default(5); // MCS table 1 index, 0 to 28.
+        bool mcsDecoderEnabled = default(false);
+        double mcsDecoderMarginDb = default(4); // Shannon threshold margin, an experiment parameter.
+
 
         bool feedbackEnabled = default(false); // Source and competitor unicast to destination, destination to source.
         int feedbackPeriodSlots = default(2); // Logical pool slots, 1, 2 or 4.

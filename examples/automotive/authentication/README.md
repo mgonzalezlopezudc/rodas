@@ -109,3 +109,12 @@ at the sender. These are scheduled, trusted inputs. The
 describes the wire checks and the limits of the simulated update.
 
 `ReservedFreshnessRestart` enables a simulated persistent sender fence with a reservation size of four. Before transmitting, the sender reserves a range; after its configured crash, it resumes beyond the reserved range so that a potentially transmitted freshness value is not reused. `python3 check_reservation.py` checks the captured values and receiver decisions. The fence survives an ECU crash only within the running simulation; it is not durable storage, and its public synthetic keys and configured trusted update are not a production key-management service. A larger gap caused by further crashes or losses may require trusted resynchronization.
+
+`FileReservation` adds an opt-in single-writer reservation file. The sender
+reads its previous upper fence at process startup and replaces it before using
+a newly reserved range. An invalid file or failed write stops the simulation.
+The file supports the separate-process experiment in
+[`check_autosar27.py`](check_autosar27.py); it is not a storage service and
+has no modeled power-loss durability, transactional recovery, concurrent
+writers, or key persistence. The second process needs a configured trusted
+receiver checkpoint when its resumed counter exceeds the receiver window.

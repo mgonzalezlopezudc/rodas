@@ -130,19 +130,49 @@ def verify_tp(corpus, span, obligations):
 STATUSES = ("verified", "partial", "untested", "missing", "optional", "unresolved")
 
 
-def execution_history(claims, native, mode):
+def dependency_changes(out, archive, inet_tree):
+    """Compare the recorded scenario inputs without treating file dates as evidence."""
+    if inet_tree is not None and not re.fullmatch("[0-9a-f]{40}", inet_tree):
+        raise ValueError("Expected the full INET tree ID")
+    changed = {}
+    seen = set()
+    checks = []
+    for row in records(archive / "dependencies.csv"):
+        name, path = row["group"], row["path"]
+        if (name, path) in seen:
+            raise ValueError(f"Duplicate dependency {name}: {path}")
+        seen.add((name, path))
+        pattern = "[0-9a-f]{40}" if path == "@inet-tree" else "[0-9a-f]{64}"
+        if (not name or not path or Path(path).is_absolute() or ".." in Path(path).parts
+                or not re.fullmatch(pattern, row["digest"])):
+            raise ValueError(f"Invalid dependency {name}: {path}")
+        changed.setdefault(name, [])
+        if path == "@inet-tree":
+            current = inet_tree
+        else:
+            source = ROOT / path
+            current = hashlib.sha256(source.read_bytes()).hexdigest() if source.is_file() else "missing"
+        state = "not checked" if current is None else "match" if current == row["digest"] else "changed"
+        if state == "changed":
+            changed[name].append(path)
+        checks.append((name, path, row["digest"], current, state))
+    write(out / "dependencies.csv", ["group", "path", "recorded", "current", "state"], checks)
+    return changed
+
+
+def execution_history(claims, native, mode, out, inet_tree):
     """Keep archived results immutable and identify edits to their fixture bytes."""
     fixtures = {c["file"] for c in claims.values()}
     digests = {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in fixtures}
     history = defaultdict(list)
 
-    def add(source, build, path, digest, code):
+    def add(source, build, path, digest, code, dependencies="untracked"):
         if build not in ("release", "debug") or not re.fullmatch("[0-9a-f]{64}", digest):
             raise ValueError(f"Invalid execution record for {path}")
         if any(r["source"] == source and r["mode"] == build for r in history[path]):
             raise ValueError(f"Duplicate execution record for {path}")
         history[path].append(dict(source=source, mode=build, fixture=path, sha256=digest,
-                                  result="failed" if int(code) else "passed",
+                                  result="failed" if int(code) else "passed", dependencies=dependencies,
                                   snapshot="match" if digest == digests.get(path) else "changed"))
 
     archive = REPORT.parent / "black-box"
@@ -150,6 +180,16 @@ def execution_history(claims, native, mode):
         add("review 23", "release", r["fixture"], r["sha256"], r["extended_release_exit"])
     for r in records(archive / "26/executions.csv"):
         add("review 26", r["mode"], r["fixture"], r["sha256"], r["exit"])
+    changes = dependency_changes(out, archive / "27", inet_tree)
+    for r in records(archive / "27/executions.csv"):
+        groups = r["groups"].split()
+        if not groups or any(name not in changes for name in groups):
+            raise ValueError(f"Unknown input group for {r['fixture']}")
+        drift = sorted({path for name in groups for path in changes[name]})
+        state = "changed inputs " + ", ".join(drift) if drift else "recorded files match"
+        if "inet" in groups and inet_tree is None:
+            state += " (INET unchecked)"
+        add("review 27", r["mode"], r["fixture"], r["sha256"], r["exit"], state)
     if native:
         seen = set()
         for line in native.read_text(encoding="utf-8").splitlines():
@@ -157,7 +197,9 @@ def execution_history(claims, native, mode):
             path = row["fixture"]
             if path not in fixtures or not path.endswith(".test") or type(row["exit"]) is not int:
                 raise ValueError(f"Invalid native run for {path}")
-            add("current run", mode, path, digests[path], row["exit"])
+            if "sha256" in row and row["sha256"] != digests[path]:
+                raise ValueError(f"Outdated native run for {path}")
+            add("current run", mode, path, digests[path], row["exit"], "current checkout")
             seen.add(path)
         # This option consumes the complete extended job, including failed fixtures.
         missing = {p for p in fixtures if p.endswith(".test")} - seen
@@ -196,7 +238,7 @@ def assessments(vehicle, profiles, obligations, claims):
 
 def link_runs(out, rows, claims, history):
     fields = ["profile", "edition", "locator", "role", "obligation", "claim", "source",
-              "mode", "fixture", "sha256", "result", "snapshot"]
+              "mode", "fixture", "sha256", "result", "snapshot", "dependencies"]
     links = []
     issues = set()
     for row in rows:
@@ -208,12 +250,15 @@ def link_runs(out, rows, claims, history):
                 links.append([row[k] for k in fields[:5]] + [name] + [run[k] for k in fields[6:]])
             if row["status"] == "verified":
                 releases = [r for r in runs if r["mode"] == "release"]
-                if not releases or releases[-1]["snapshot"] != "match" or releases[-1]["result"] != "passed":
+                if (not releases or releases[-1]["snapshot"] != "match" or releases[-1]["result"] != "passed"
+                        or releases[-1]["dependencies"].startswith("changed inputs")):
                     issues.add(f"Missing, failed or outdated release evidence for {path}")
             for run in runs:
                 label = f"{run['source']} {run['mode']} {run['result']}"
                 if run["snapshot"] == "changed":
                     label += " (fixture changed)"
+                if run["dependencies"].startswith("changed inputs"):
+                    label += " · " + run["dependencies"]
                 if label not in descriptions:
                     descriptions.append(label)
         row["execution"] = " · ".join(descriptions) or "No linked execution in this inventory"
@@ -247,6 +292,9 @@ def dashboard(out, rows, claims, history):
             group[run["snapshot"]] += 1
     for (source, mode), count in sorted(totals.items()):
         summary.append(f"| {source} | {mode} | {count['passed']} | {count['failed']} | {count['changed']} |")
+    outdated = sorted({path for path, runs in history.items()
+                       if any(r["dependencies"].startswith("changed inputs") for r in runs)})
+    summary.extend(["", f"Archived fixtures with changed tracked inputs: {len(outdated)}. See dependencies.csv."])
     (out / "summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     used = {name for row in rows for name in row["claims"].split()}
     data = json.dumps(dict(rows=rows, claims={k: claims[k] for k in sorted(used)}, statuses=STATUSES),
@@ -260,6 +308,7 @@ def main():
     parser.add_argument("--corpus", type=Path, help="verify against a standards-tools processed directory")
     parser.add_argument("--pdf-dir", action="append", type=Path, help="verify supplemental PDFs in these folders")
     parser.add_argument("--out", type=Path, default=ROOT / "out/conformance/matrix")
+    parser.add_argument("--inet-tree", help="INET Git tree used by this build, for dependency comparison")
     parser.add_argument("--native-results", type=Path, help="complete extended job durations JSONL")
     parser.add_argument("--mode", choices=("release", "debug"))
     args = parser.parse_args()
@@ -318,7 +367,7 @@ def main():
     if missing:
         raise ValueError(f"Missing standards links: {missing}")
     args.out.mkdir(parents=True, exist_ok=True)
-    history = execution_history(claims, args.native_results, args.mode)
+    history = execution_history(claims, args.native_results, args.mode, args.out, args.inet_tree)
     issues = link_runs(args.out, rows, claims, history)
     for claim in claims.values():
         claim["history"] = history.get(claim["file"], [])

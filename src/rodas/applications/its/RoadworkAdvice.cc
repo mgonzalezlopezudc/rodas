@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 #include <algorithm>
 #include <cmath>
+#include <charconv>
 #include <memory>
 #include <fstream>
 #include <iomanip>
@@ -19,7 +20,7 @@
 
 namespace inet {
 
-// Private profile and an opt-in, restricted unsigned IVIM profile.
+// Private profile and a restricted IVIM profile with optional simulation credentials.
 // Neither authenticates the provider ID.
 class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public cListener
 {
@@ -29,6 +30,9 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
     BtpSocket socket;
     std::unique_ptr<its::cpm::CpmTrust> trust;
     std::ofstream trace;
+    std::ifstream peer;
+    double halfWidth = 0;
+    Coord segmentStart, segmentEnd;
     bool standardIvim = false;
     cMessage *timer = nullptr, *expiry = nullptr;
     opp_component_ptr<SumoMobility> mobility;
@@ -67,7 +71,17 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
             initialLimit * 3.6 < 0.5 || limit * 3.6 < 0.5 ||
             par("ivimEpochMilliseconds").intValue() < 0 || par("ivimEpochMilliseconds").intValue() > 4398046511103LL - UINT32_MAX))
             throw cRuntimeError("Invalid IVIM roadwork profile configuration");
-        if (!par("ivimTrustRoot").stdstringValue().empty()) {
+        halfWidth = par("ivimHalfWidth");
+        if (!std::isfinite(halfWidth) || halfWidth < 0 || (halfWidth > 0 && !standardIvim))
+            throw cRuntimeError("A finite corridor requires standard IVIM");
+        if (!par("ivimPeerFile").stdstringValue().empty()) {
+            if (!standardIvim || !par("publisher").boolValue() || !par("ivimCredential").stdstringValue().empty() ||
+                !par("ivimTraceFile").stdstringValue().empty())
+                throw cRuntimeError("External IVIM publishing replaces local signing and payload tracing");
+            peer.open(par("ivimPeerFile").stringValue());
+            if (!peer) throw cRuntimeError("Cannot open IVIM peer input");
+        }
+        if (!peer.is_open() && !par("ivimTrustRoot").stdstringValue().empty()) {
             if (!standardIvim || (par("publisher").boolValue() && par("ivimCredential").stdstringValue().empty()))
                 throw cRuntimeError("Signed IVIM requires the standard profile and a publisher credential");
             trust = std::make_unique<its::cpm::CpmTrust>(par("ivimTrustRoot").stdstringValue(), par("ivimCredential").stdstringValue(), true);
@@ -96,10 +110,23 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
     }
     void apply()
     {
-        bool should = known && !cancelled && simTime() < SimTime(deadline, SIMTIME_MS) && mobility->hasLiveSample() &&
-            mobility->getCurrentPosition().x >= start && mobility->getCurrentPosition().x <= end &&
-            (direction == 2 || (direction == 0 ? mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).x > 0 :
-                mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).x < 0));
+        bool should = known && !cancelled && simTime() < SimTime(deadline, SIMTIME_MS) && mobility->hasLiveSample();
+        if (should) {
+            const Coord position = mobility->getCurrentPosition();
+            const Coord heading = mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS);
+            double forward = heading.x;
+            if (halfWidth > 0) {
+                const Coord axis = segmentEnd - segmentStart;
+                const Coord offset = position - segmentStart;
+                const double along = offset.x * axis.x + offset.y * axis.y;
+                const double across = offset.x * axis.y - offset.y * axis.x;
+                should = along >= 0 && along <= axis.squareLength() && std::abs(across) <= halfWidth * axis.length();
+                forward = heading.x * axis.x + heading.y * axis.y;
+            }
+            else
+                should = position.x >= start && position.x <= end;
+            should = should && (direction == 2 || (direction == 0 ? forward > 0 : forward < 0));
+        }
         if (should != active) {
             active = should;
             if (active) mobility->requestSpeedLimit(this, limit);
@@ -118,7 +145,20 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
         simtime_t until = withdraw && par("cancellationValidUntil").doubleValue() >= 0 ?
             SimTime(par("cancellationValidUntil")) : SimTime(par("validUntil"));
         std::vector<uint8_t> bytes;
-        if (standardIvim) {
+        if (peer.is_open()) {
+            std::string hex;
+            if (!(peer >> hex) || hex.size() % 2 || hex.size() > 2 * 65535)
+                throw cRuntimeError("Missing or invalid IVIM peer record");
+            for (size_t i = 0; i < hex.size(); i += 2) {
+                uint8_t byte;
+                const char *begin = hex.data() + i;
+                auto result = std::from_chars(begin, begin + 2, byte, 16);
+                if (result.ec != std::errc() || result.ptr != begin + 2)
+                    throw cRuntimeError("Invalid IVIM peer hex");
+                bytes.push_back(byte);
+            }
+        }
+        else if (standardIvim) {
             its::ivim::Advice advice;
             advice.station = par("providerId").intValue(); advice.country = 724;
             advice.provider = par("providerId").intValue(); advice.id = par("messageId").intValue();
@@ -176,24 +216,33 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
         if (par("publisher") || btp.getInteractive() || btp.getDestinationPort() != port || !geo || geo->getGeoBroadcast()) return;
         uint32_t stamp, until;
         int status, lo, hi, speed, receivedDirection = 0;
+        Coord first, last;
         if (standardIvim) {
             try {
                 auto payload = packet->peekDataAsBytes()->getBytes();
                 if (trust) {
                     std::vector<uint8_t> verified;
-                    if (!trust->verify(payload, simTime().inUnit(SIMTIME_MS), verified)) return;
+                    if (!trust->verify(payload, simTime().inUnit(SIMTIME_MS), verified)) {
+                        emit(registerSignal("ivimTrustRejected"), 1L);
+                        return;
+                    }
                     payload = std::move(verified);
                 }
                 auto advice = its::ivim::decode(payload);
-                if (trust && advice.station != par("ivimAllowedStation").intValue()) return;
+                if (trust && advice.station != par("ivimAllowedStation").intValue()) {
+                    emit(registerSignal("ivimTrustRejected"), 2L);
+                    return;
+                }
                 const int64_t epoch = par("ivimEpochMilliseconds").intValue();
                 if (advice.country != 724 || advice.provider != par("providerId").intValue() ||
                     advice.id != par("messageId").intValue() ||
                     advice.referenceLatitude != par("ivimReferenceLatitude").intValue() ||
                     advice.referenceLongitude != par("ivimReferenceLongitude").intValue() ||
-                    advice.startLatitude != 0 || advice.endLatitude != 0 || advice.startLongitude < 0 ||
-                    advice.startLongitude >= advice.endLongitude || advice.timestamp < epoch || advice.validTo < epoch ||
+                    (halfWidth == 0 && (advice.startLatitude != 0 || advice.endLatitude != 0 || advice.startLongitude < 0 ||
+                        advice.startLongitude >= advice.endLongitude)) || advice.timestamp < epoch || advice.validTo < epoch ||
                     advice.timestamp - epoch > UINT32_MAX || advice.validTo - epoch > UINT32_MAX) return;
+                first = Coord(advice.startLongitude / longitudeUnitsPerMetre, advice.startLatitude / EQUATORIAL_UNITS_PER_METRE, 0);
+                last = Coord(advice.endLongitude / longitudeUnitsPerMetre, advice.endLatitude / EQUATORIAL_UNITS_PER_METRE, 0);
                 stamp = advice.timestamp - epoch; until = advice.validTo - epoch;
                 status = advice.status == 2; lo = std::lround(advice.startLongitude / longitudeUnitsPerMetre * 100);
                 hi = std::lround(advice.endLongitude / longitudeUnitsPerMetre * 100);
@@ -211,7 +260,7 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
             stamp = in.readUint32Be(); until = in.readUint32Be(); status = in.readUint8();
             lo = in.readUint16Be(); hi = in.readUint16Be(); speed = in.readUint16Be();
         }
-        if (status > 1 || stamp > simTime().inUnit(SIMTIME_MS) || until <= simTime().inUnit(SIMTIME_MS) || stamp >= until || lo >= hi || speed == 0 ||
+        if (status > 1 || stamp > simTime().inUnit(SIMTIME_MS) || until <= simTime().inUnit(SIMTIME_MS) || stamp >= until || (halfWidth == 0 && lo >= hi) || speed == 0 ||
             (known && (stamp < timestamp || (stamp == timestamp && (cancelled || !status))))) return;
         // An equal-time cancellation must remain authoritative for at least
         // the validity already accepted with that update.
@@ -220,6 +269,8 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
         const bool wasActive = active;
         known = true; cancelled = status; timestamp = stamp; deadline = retainedDeadline;
         direction = receivedDirection;
+        segmentStart = first;
+        segmentEnd = last;
         start = lo / 100.; end = hi / 100.; limit = speed / 100.;
         rescheduleAt(SimTime(deadline, SIMTIME_MS), expiry);
         emit(registerSignal("accepted"), cancelled ? 1L : 0L);

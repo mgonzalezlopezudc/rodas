@@ -2,6 +2,11 @@
 #include "rodas/applications/automotive/vehicle/BrakeSecurity.h"
 
 #include <omnetpp.h>
+#include <charconv>
+#include <filesystem>
+#include <fstream>
+#include <cstdio>
+#include <limits>
 #include "inet/common/SimpleModule.h"
 #include "inet/common/packet/Packet.h"
 
@@ -39,6 +44,27 @@ void BrakeSecurity::configureUpdate(cModule& endpoint)
         throw cRuntimeError("Freshness reservation must be 0..8");
     reservationSize = reservation;
     reservedThrough = freshness;
+    reservationFile = endpoint.par("freshnessReservationFile").stdstringValue();
+    if (!reservationFile.empty()) {
+        if (!reservationSize) throw cRuntimeError("A reservation file requires a nonzero reservation size");
+        std::error_code error;
+        bool exists = std::filesystem::exists(reservationFile, error);
+        if (error) throw cRuntimeError("Cannot inspect freshness reservation file");
+        if (exists) {
+            std::ifstream input(reservationFile);
+            std::string token;
+            if (!(input >> token))
+                throw cRuntimeError("Invalid freshness reservation file");
+            uint32_t value;
+            const auto end = token.data() + token.size();
+            const auto parsed = std::from_chars(token.data(), end, value);
+            input >> std::ws;
+            if (parsed.ec != std::errc{} || parsed.ptr != end || !input.eof() || input.bad())
+                throw cRuntimeError("Invalid freshness reservation file");
+            freshness = std::max(freshness, value);
+            reservedThrough = freshness;
+        }
+    }
     updateAt = endpoint.par("trustedUpdateAt");
     auto value = endpoint.par("trustedFreshness").intValue();
     if (value < 0 || uint64_t(value) > UINT32_MAX)
@@ -86,6 +112,23 @@ void BrakeSecurity::recoverAfterCrash()
     if (reservationSize) freshness = std::max(freshness, reservedThrough);
 }
 
+void BrakeSecurity::saveReservation(uint32_t value)
+{
+    if (reservationFile.empty()) return;
+    // This model assumes one writer. Rename prevents a partial decimal value
+    // from replacing the previous fence, but does not model power-loss durability.
+    std::string temporary = reservationFile + ".tmp";
+    {
+        std::ofstream output(temporary, std::ios::trunc);
+        if (!(output << value << "\n") || !output.flush())
+            throw cRuntimeError("Cannot write freshness reservation");
+        output.close();
+        if (!output) throw cRuntimeError("Cannot close freshness reservation");
+    }
+    if (std::rename(temporary.c_str(), reservationFile.c_str()) != 0)
+        throw cRuntimeError("Cannot replace freshness reservation");
+}
+
 void BrakeSecurity::protect(Bytes& data)
 {
     applyTrustedUpdate();
@@ -93,7 +136,9 @@ void BrakeSecurity::protect(Bytes& data)
         throw cRuntimeError("Brake freshness exhausted");
     if (reservationSize && freshness >= reservedThrough) {
         // Reserve before use: after a crash, never reuse a possibly sent value.
-        reservedThrough = freshness + std::min(reservationSize, UINT32_MAX - freshness);
+        auto nextFence = freshness + std::min(reservationSize, UINT32_MAX - freshness);
+        saveReservation(nextFence);
+        reservedThrough = nextFence;
     }
     auto tag = calculate(data, freshness + 1);
     ++freshness;

@@ -21,6 +21,7 @@ simple BrakeCanApp extends CanApp
         string directSinkModule = default(""); // Ideal comparison only. Send the local snapshot directly to an idealControl sink.
         string crossingDetectorModule = default(""); // Optional local crossingRisk source sharing the single-command latch with DENM.
         bool acceptCrossingRisk = default(false); // Also brake for crossingCollisionRisk (97/2) in a dedicated approach scenario.
+        string freshnessReservationFile = default(""); // Optional single-writer simulated reservation file.
         int freshnessReservationSize = default(0); // Optional simulated durable transmit counter fence, 1..8.
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
         double trustedUpdateAt @unit(s) = default(-1s); // Applied at the next security operation
@@ -65,6 +66,7 @@ simple BrakeActuator extends FlexRayDemoApp
     parameters:
         string mobilityModule = default("^.^.^.rear.mobility");
         double holdTime @unit(s) = default(1s); // Used only in single-command mode.
+        string freshnessReservationFile = default(""); // Optional single-writer simulated reservation file.
         int freshnessReservationSize = default(0); // Optional simulated durable transmit counter fence, 1..8.
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
         double trustedUpdateAt @unit(s) = default(-1s); // Applied at the next security operation
@@ -114,6 +116,7 @@ simple BrakeCommandSink extends SimpleModule
 {
     parameters:
         string mobilityModule = default("^.rear.mobility");
+        string freshnessReservationFile = default(""); // Optional single-writer simulated reservation file.
         int freshnessReservationSize = default(0); // Optional simulated durable transmit counter fence, 1..8.
         bool authenticated = default(false); // SecOC experiment with a retained freshness counter
         double trustedUpdateAt @unit(s) = default(-1s); // Applied at the next security operation

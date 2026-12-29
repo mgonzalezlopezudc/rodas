@@ -98,3 +98,7 @@ rg 'mode2 filter tx=source now=810' sensing.log history.log
 [5g-lena-source]: https://gitlab.com/cttc-lena/nr
 [lena-sensing-tests]: https://gitlab.com/cttc-lena/nr/-/blob/d69b728da75e9be36a2f25f9e141106fef78ecf6/test/sidelink/nr-sl-sensing-test.cc#L316
 [lena-history-test]: https://gitlab.com/cttc-lena/nr/-/blob/d69b728da75e9be36a2f25f9e141106fef78ecf6/test/sidelink/nr-sl-sensing-test.cc#L467
+
+## Optional capacity and decoding profile
+
+With `resourceCapacityEnabled`, the scheduler checks the candidate slot's feedback reservation and `dataMcs` against a ten-PRB transport block table. A 62-byte request at MCS 5 skips a 60-byte feedback slot but fits the next 92-byte slot. At MCS 6 it fits the earlier slot. Independently, `mcsDecoderEnabled` selects an MCS-dependent threshold for the accumulated linear SINR. Both options default to false. The [capacity comparison](../../../tests/reports/conformance/pc5-27.md) gives the 5G-LENA query, assumptions and observed retry behavior. Other allocations and a calibrated error model remain open.

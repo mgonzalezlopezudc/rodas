@@ -1,0 +1,94 @@
+%description:
+Classical data frame requests for eight bytes with DLC 8..15 in each identifier format.
+The receive timestamp precedes the buffered indication by the configured host delay.
+
+%includes:
+#include "ProtocolTest.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const auto tx = on("peer.can[0].mac").signal("packetSentToLower");
+    const auto done = on("peer.can[0].mac").signal("canTransmissionConfirmed");
+    const auto rx = on("receiver.can[0].mac").signal("packetReceivedFromLower");
+    const auto up = on("receiver.can[0].mac").signal("packetSentToUpper");
+    ProtocolTest test("dlc_service");
+    for (auto event : {tx, done, rx, up})
+        test.meanwhile(exactlyTimes(16, EventPattern(event).within(0.035)));
+    for (int i = 0; i < 16; ++i) {
+        const auto format = i < 8 ? CAN_CBFF : CAN_CEFF;
+        const int dlc = 8 + i % 8;
+        const uint32_t id = (i < 8 ? 0x300 : 0x10000) + i;
+        auto frame = [=](const MatchContext& c) {
+            auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+            return h->getCanId() == id && h->getFrameFormat() == format && !h->getRtr() &&
+                h->getDlc() == dlc && h->getPayloadLength() == 8;
+        };
+        test.once(EventPattern(tx).assertEvent(frame).capture("tree", [](const PacketEvent& e) { return e.treeId; }).within(0.003))
+            .unordered({EventPattern(rx).assertEvent(frame)
+                .capture("arrival", [](const PacketEvent& e) { return e.time.raw(); }).within(0.001),
+                EventPattern(done).assertEvent([](const MatchContext& c) {
+                    return c.event.value == c.get("tree").intValue();
+                }).within(0.001)})
+            .once(EventPattern(up).assertEvent([=](const MatchContext& c) {
+                auto ind = c.event.packet->findTag<CanInd>();
+                return ind && ind->getCanId() == id && ind->getFrameFormat() == format && ind->getDlc() == dlc &&
+                    !ind->getRtr() && ind->getReceptionTime().raw() == c.get("arrival").intValue() &&
+                    c.event.time - ind->getReceptionTime() == SimTime(250, SIMTIME_US) &&
+                    c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(8, i + 1);
+            }).within(0.001));
+    }
+    return test;
+}
+
+%activity:
+EV << "dlc_service compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.physicallayer.wired.can.CanBus;
+
+network DlcService
+{
+    submodules:
+        tester: RodasProtocolTester;
+        bus: CanBus;
+        peer: CanNode;
+        receiver: CanNode;
+    connections:
+        peer.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = DlcService
+sim-time-limit = 36ms
+*.bus.nominalBitrate = 500kbps
+*.*.can[0].bitrate = 500kbps
+*.peer.numApps = 16
+*.peer.app[*].receiveEnabled = false
+*.peer.app[*].startTime = (1 + 2 * this.index) * 1ms
+*.peer.app[*].sendCount = 1
+*.peer.app[*].frameFormat = this.index < 8 ? "cbff" : "ceff"
+*.peer.app[*].canId = (this.index < 8 ? 0x300 : 0x10000) + this.index
+*.peer.app[*].dlc = 8 + this.index % 8
+*.peer.app[*].fillByte = 1 + this.index
+*.peer.app[*].payloadLength = 8B
+*.receiver.numApps = 1
+*.receiver.app[0].receiveEnabled = true
+*.receiver.can[0].mac.rxBufferCapacity = 1
+*.receiver.can[0].mac.rxDrainInterval = 250us
+
+%contains: stdout
+PROTOCOLTEST dlc_service: PASS
+
+%not-contains: stdout
+PROTOCOLTEST dlc_service: FAIL

@@ -263,7 +263,16 @@ void CanMac::encapsulate(Packet *packet)
     header->setAf(isXl && req ? req->getAf() : 0);
     uint16_t rtrLen = (isRtr && req && req->getDlc() > 0) ? CanBitTiming::dlcToLength(fmt, req->getDlc()) : payloadLen;
     header->setPayloadLength(rtrLen);
-    header->setDlc(isRtr && req && req->getDlc() > 0 ? req->getDlc() : CanBitTiming::lengthToDlc(fmt, payloadLen));
+    // A Classical data frame can retain a DLC of 9..15 for eight data bytes.
+    uint16_t dlc = CanBitTiming::lengthToDlc(fmt, payloadLen);
+    if (isRtr && req && req->getDlc() > 0)
+        dlc = req->getDlc();
+    else if (!isFd && !isXl && req && req->getDlc() > 8) {
+        if (payloadLen != 8 || req->getDlc() > 15)
+            throw cRuntimeError("Classical CAN DLC above eight requires eight data bytes and DLC <= 15");
+        dlc = req->getDlc();
+    }
+    header->setDlc(dlc);
 
     packet->insertAtFront(header);
     packet->addTagIfAbsent<PacketProtocolTag>()->setProtocol(&can::protocol);
@@ -610,6 +619,7 @@ void CanMac::handleReceivedFrame(Packet *frame, bps rxBitrate, bool isLoopback)
     ind->setVcid(popped->getVcid());
     ind->setAf(popped->getAf());
     ind->setDlc(popped->getDlc());
+    ind->setReceptionTime(simTime());
     ind->setAcked(true);
     ind->setRxBitrate(rxBitrate);
 

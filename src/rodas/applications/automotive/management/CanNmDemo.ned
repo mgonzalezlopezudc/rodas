@@ -7,6 +7,8 @@ import rodas.applications.canapp.CanApp;
 simple CanNmDemo extends CanApp
 {
     parameters:
+        int coordinatorPeerNmId = default(-1); // Required peer CAN identifier when gating sleep.
+        bool waitForCoordinatorReady = default(false); // Gate ready-sleep timeout on one peer indication.
         double coordinatorSetAt @unit(s) = default(-1s);
         double coordinatorClearAt @unit(s) = default(-1s);
         @signal[nmCoordinatorReady](type=long);
@@ -18,6 +20,9 @@ simple CanNmDemo extends CanApp
         @statistic[nmTxConfirmed](record=count,vector);
         @statistic[nmTxTimeout](record=count,vector);
         int nmNodeId = default(-1); // 0..255 enables the eight-byte NM profile
+        double pnClusterTimeout @unit(s) = default(0s); // Opt-in expiry of received partial-network requests.
+        @signal[nmActiveClusters](type=long);
+        @statistic[nmActiveClusters](record=vector);
         int nmClusters = default(0); // Local partial network mask, zero disables filtering
         bool nodeDetection = default(false);
         double repeatRequestAt @unit(s) = default(-1s);

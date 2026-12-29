@@ -56,3 +56,19 @@ The [profile comparison](../../../tests/reports/conformance/autosar.md)
 explains the bit layout and the matching and unmarked controls.
 
 The `ConfirmedNm` and `UnconfirmedNm` configurations enable monitoring of CAN MAC acknowledgments using packet tree IDs. In the latter, all other controllers are listen-only, so the sender reports a timeout. `CoordinatorReady` sends and clears the coordinator sleep-ready bit; the peer records its indication and cancellation. Run `python3 check_autosar_next.py` from this directory to check these cases and the recovery example's UDP multicast capture. These experiments do not implement a full Nm coordinator or CanSM recovery.
+
+## Timed cluster requests and a bounded coordinator gate
+
+`ClusterExpiry` enables `pnClusterTimeout` for the lock. Received relevant
+cluster bits acquire separate expiry times and each matching reception moves
+its own deadline forward. In this example bits 1 and 2 expire separately;
+this is a local request observation and does not implement a full AUTOSAR PNC
+manager, routing, or the complete wake/sleep behavior of a cluster.
+
+`CoordinatorWait`, `CoordinatorAbsent` and `CoordinatorCancel` enable a
+single named peer's sleep-ready gate. The lock waits when its network timeout
+expires until that peer reports ready; a subsequent local request cancels
+sleep preparation. This deliberately small single-channel model does not
+implement a multi-channel distributed coordinator or coordinated PNC shutdown.
+The paired examples and their bounds are checked by
+[`check_autosar27.py`](../authentication/check_autosar27.py).

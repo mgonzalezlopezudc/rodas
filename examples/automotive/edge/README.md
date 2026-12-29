@@ -65,3 +65,7 @@ selected Ethernet link. INET's `EthernetPlca.ned` lists model limitations.
 This packet model does not qualify voltage or cabling. The [backbone comparison](../backbone/) covers scheduling, preemption
 and scripted clock selection separately. Direct CAN bit accounting and
 a broader range of loads remain open.
+
+## Observing PLCA status
+
+Run `rodas --release -u Cmdenv -c ObservedPlca -r 0` here to add a passive status observer to each host in the four-opportunity configuration. In the 10.5 ms release run, the three node vectors first became true at 7.5, 12.5 and 17.5 ns, and the controller followed at 2 µs. Each remained true for the rest of the run. These events identify entry into INET's SYNCING state. The [separate loss and recovery test](../../../tests/reports/conformance/wired-27.md#plca-status) drives control notifications directly so the hold interval and cancellation can be observed independently.
