@@ -20,6 +20,9 @@ simple AcfCanGateway extends SimpleModule
         double maxWait @unit(s) = default(0s); // Oldest record's maximum wait
         int urgentId = default(-1); // Optional shorter budget on this CAN ID
         double urgentWait @unit(s) = default(0s);
+        // Per-route remaining time at CAN ingress, including downstream service.
+        // Entries have the form {id: 0x100, budget: 1ms, reserve: 250us}.
+        object ingressBudgets = default([]);
         double presentationDelay @unit(s) = default(0s); // Relative to batch closure
         int presentationCapacity = default(64); // Batches awaiting presentation
         @class(::inet::automotive::AcfCanGateway);

@@ -14,12 +14,16 @@ python3 examples/automotive/policing/check.py
 python3 examples/automotive/policing/check.py --mode debug
 ```
 
-The checker writes 35 runs beneath the printed directory in `out/`.
+The checker writes 43 runs beneath the printed directory in `out/`.
 `results.csv` includes delivered extra camera payload bytes per second
-averaged over the whole 150 ms run. Each filtered run's `drops.csv` attributes
-rejections from arrival length, gate phase and token balance. Those labels
-are reconstructed. The checker compares their timestamps to the actual
-drops at the admission filter and the filter after the meter.
+averaged over the whole 150 ms run. For each filtered run, the checker compares
+the recorded rejection times and reasons with an independent calculation
+from arrival length, gate phase and token balance. It writes the observed
+decisions to `drops.csv`. The admission filter distinguishes oversize frames
+from downstream back pressure, which the periodic gate causes here. The
+label filter records the meter's rejected colour. These interpretations
+depend on the configured filter chain, and the arrival times distinguish
+frames within this single stream.
 
 ## Follow one packet
 
@@ -84,6 +88,45 @@ The passing waits below are discrete observations, with no interpolation.
 
 A 4,000 µs wait missed all ten in every case. The unpoliced burst missed
 all ten even at zero wait. The wheel deadline is measured separately.
+
+## How much time should the gateway reserve?
+
+Suppose a CAN update can spend 750 µs between the first gateway's CAN
+ingress and the destination application. If we reserve 500 µs for the
+remaining path, the gateway can wait 250 µs to fill the batch. In
+`MixedTight`, the update actually takes 762.71 µs. It meets the gateway's
+local batching limit but misses the application deadline because transmission,
+queueing and CAN arbitration after closure take another 512.71 µs.
+
+The five mixed runs use the same policed camera burst. Two updates with ID
+`0x100` surround one with ID `0x101`, released at 60.4 ms. The outer updates
+each have 1,500 µs from ingress and reserve 500 µs in the budgeted cases.
+The middle update has 750 µs. These clocks start at **gateway ingress**,
+so the results exclude the first CAN transmission. The earlier ten-update
+comparison starts at application generation.
+
+| Policy | Middle update reserve | Records per batch | Middle update latency | Late updates |
+| --- | ---: | --- | ---: | ---: |
+| `MixedImmediate` | — | 1, 1, 1 | 284.87 µs | 0 |
+| `MixedFixed` | — | 3 | 1,410.55 µs | 1 |
+| `MixedTight` | 500 µs | 2, 1 | 762.71 µs | 1 |
+| `MixedBudget` | 650 µs | 2, 1 | 661.43 µs | 0 |
+| `MixedExhausted` | 800 µs | 2, 1 | 532.71 µs | 0 |
+
+In the fixed 1 ms batch both `0x100` frames reach the destination before
+`0x101` because the second bus gives the lower CAN identifier priority.
+The checker therefore uses the captured frame contents and destination
+capture order to associate application receipt times with ingress times.
+With a 650 µs reserve, the middle arrival brings the batch deadline forward
+to 100 µs after its own ingress. A reserve larger than the budget closes
+the batch immediately. These are sensitivity choices for one release
+pattern, not bounds on future traffic.
+
+The camera controls also vary the load independently. Shortening the burst
+to 10 ms admitted 34 of 91 frames. Keeping 20 ms but increasing the spacing
+to 200 µs admitted 66 of 100. At the higher gate-control rate, advancing
+the gate phase by 250 µs changed admissions from 91 to 90 of 182. All wheel
+commands met their deadline in these three extended release runs.
 
 ## Standards boundary
 

@@ -62,6 +62,30 @@ measures submission to the destination controller until it wins bus
 access, including queueing behind earlier records. A zero here still
 leaves the CAN transmission itself.
 
+### Give different CAN identifiers different budgets
+
+Each gateway instance represents one route. Set `ingressBudgets` on its
+talker to limit how long individual identifiers can wait on that route.
+For example, the [mixed traffic comparison](../policing/#how-much-time-should-the-gateway-reserve)
+uses the following settings.
+
+```ini
+*.talker.gateway.maxWait = 2ms
+*.talker.gateway.ingressBudgets = [{id: 0x100, budget: 1500us, reserve: 500us}, {id: 0x101, budget: 750us, reserve: 650us}]
+```
+
+The gateway subtracts the downstream reserve from the time remaining at
+ingress. This gives `0x100` up to 1 ms and `0x101` up to 100 µs. An exhausted
+budget closes the batch immediately. The earliest expiry of any buffered
+record governs the whole batch. The existing `maxWait` and any applicable
+`urgentWait` still cap the wait, so leaving `maxWait` at zero always forwards
+immediately. The default empty list preserves the original timer policy.
+
+Budgets are configured per numeric ID, with each ID allowed once. They do
+not depend on source timestamps or on the experiment's scoring code.
+Include time for presentation and downstream bus access in the reserve
+when those delays matter.
+
 ### Follow update 0
 
 | Event | Timer | Competing | Switched |

@@ -365,6 +365,44 @@ jobs:
             python3 -u examples/automotive/check_communications.py --phase "$phase" 2>&1 | tee -a "$RUNNER_TEMP/communications.log"
           done
           python3 -u examples/automotive/check_timing_transport.py 2>&1 | tee -a "$RUNNER_TEMP/communications.log"
+      - name: Compare automotive extensions
+        if: matrix.mode == 'release'
+        working-directory: rodas
+        shell: bash
+        run: |
+          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
+          source ./setenv
+          # Edge and backbone instantiate networks from INET examples and showcases.
+          unset OMNETPP_NED_PACKAGE_EXCLUSIONS
+          experiments=(acf policing management wakeup recovery readiness unlock reconnect import edge backbone)
+          if [[ "$EXTENDED" == true ]]; then
+            experiments+=(perception authentication freshness vehicle sign sidelink cpm)
+            /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/reference" pycryptodomex==3.24.2 pycrate==0.8.1
+            export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
+            mkdir "$RUNNER_TEMP/asn"
+            while read -r hash file; do
+              path=cpm_ts103324/-/raw/v2.1.1/asn
+              if [[ "$file" == ETSI-* ]]; then path=cdd_ts102894_2/-/raw/v2.1.1; fi
+              curl -fsSL --retry 3 "https://forge.etsi.org/rep/ITS/asn1/$path/${file%-v2.1.1.asn}.asn" -o "$RUNNER_TEMP/asn/$file"
+            done < _scripts/extension-asn.sha256
+            (cd "$RUNNER_TEMP/asn" && sha256sum -c "$GITHUB_WORKSPACE/rodas/_scripts/extension-asn.sha256")
+          fi
+          summary="$RUNNER_TEMP/extensions.md"
+          echo "### Release comparisons with INET tree \`$(git -C "$INET_ROOT" write-tree)\`" > "$summary"
+          status=0
+          for experiment in "${experiments[@]}"; do
+            args=("examples/automotive/$experiment/check.py")
+            if [[ "$experiment" == cpm ]]; then args=(examples/automotive/perception/check_cpm.py "$RUNNER_TEMP/asn"); fi
+            echo "Running $experiment" | tee -a "$RUNNER_TEMP/extensions.log"
+            if python3 -u "${args[@]}" 2>&1 | tee -a "$RUNNER_TEMP/extensions.log"; then
+              echo "- $experiment passed" >> "$summary"
+            else
+              echo "- $experiment failed" >> "$summary"
+              status=1
+            fi
+          done
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Collect native compiler records
         if: always()
         run: |
@@ -420,10 +458,20 @@ jobs:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.probes.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v7
+        if: always() && matrix.mode == 'release'
+        with:
+          name: policing-results
+          path: |
+            rodas/out/policing-*/results.csv
+            rodas/out/policing-*/*/drops.csv
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
         if: failure() && matrix.mode == 'release'
         with:
           name: communication-run-logs
-          path: rodas/out/communications-*/**/run.log
+          path: |
+            rodas/out/**/run.log
+            rodas/out/*-*/*/*.pcap
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         if: always()
@@ -433,6 +481,8 @@ jobs:
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log
             ${{ runner.temp }}/communications.log
+            ${{ runner.temp }}/extensions.log
+            ${{ runner.temp }}/extensions.md
             ${{ runner.temp }}/durations.jsonl
             ${{ runner.temp }}/setup.json
             ${{ runner.temp }}/build.json

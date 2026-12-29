@@ -58,11 +58,11 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 147 | 784 |
+| Regression | 147 | 786 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **268** | **1106** |
+| **Total** | **268** | **1108** |
 
 ## Open claims
 
@@ -267,7 +267,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [check.py](../examples/automotive/policing/check.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Check additional camera admission by ingress frame size, periodic gate and two-colour meter |
+| [check.py](../examples/automotive/policing/check.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Check additional camera admission by ingress frame size, periodic gate and two-colour meter |
 
 ### `examples/automotive/readiness`
 

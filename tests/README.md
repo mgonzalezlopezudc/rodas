@@ -31,6 +31,22 @@ The command skips documentation under `doc/`, Markdown and claim or review recor
 
 After the native checks, release CI runs the [automotive comparisons](../examples/automotive/communications.md). Stock INET covers SOME/IP, Ethernet and diagnostics (phases 4 and 5). Extended INET also covers perception, protected braking and signal priority (phases 1–3). Both release jobs run [synchronization and J1939 transport](../examples/automotive/timing-transport.md) with `python3 examples/automotive/check_timing_transport.py`. Download `communications.log` in the release artifact to see the observations. A failed release job also uploads available scenario logs in `communication-run-logs`. To reproduce one phase locally after a release build, run `python3 examples/automotive/check_communications.py --phase 5` from the repository root.
 
+Release CI also runs the [automotive extension comparisons](../plan/pending/automotive-network-extensions.md#reproduce-the-comparisons).
+Stock and extended INET cover the wired gateways, policing, network management,
+wake and recovery, trailer reconnection, import, Ethernet edge and backbone.
+The extended job adds perception, authentication, freshness, the integrated
+vehicle, dynamic signs, sidelink and independent CPM decoding. The decoder
+uses six [pinned ETSI inputs](../_scripts/extension-asn.sha256). Keep the
+full NED path for the edge and backbone examples, which use networks from
+INET's examples and showcases.
+
+Read `extensions.md` in the release artifact for each comparison's result
+and the INET tree used. The checker output is in `extensions.log`, and the
+`policing-results` artifact contains the summary and per-run rejection
+tables. Failed jobs also retain available run logs and packet captures.
+Some comparison scripts use temporary directories, so their console
+output may be the only retained evidence.
+
 Stock CI runs two smoke workers alongside two focused fixture workers. Extended CI gives all four workers to smoke and then to the full fixture suite. To run smoke locally, use `MODE=debug tests/smoke --jobs 2` or `MODE=release tests/smoke --jobs 4`. Omitting `--jobs` keeps serial execution. Each scenario writes to its own directory. Parallel runs include profile 2 in the queue and print logs in scenario order after the workers finish. On Bash 5.1 and later a free worker can take the next scenario as soon as any run finishes. Older versions wait for a specific process. See the [runner and simulation measurements](runner-scaling.md) and [CAN and FlexRay comparison](model-performance.md).
 
 Every Monday at 03:17 UTC, the scheduled run checks every tracked native fixture on the default branch. To start the same suite manually, choose **Run workflow** and enable **Use extended INET** or run `gh workflow run verification.yml --ref main -f extended=true`. Both modes use the staged automotive framework in place of stock INET. They run the smoke checks and all tracked native fixtures, with four workers per mode. The extended native step skips INET examples, showcases and tutorials. It limits the network definitions loaded for wired protocols, unit tests and selected module and SUMO fixtures. One invocation of `opp_test gen` extracts the fixtures into separate directories. Simple probes reuse generated Makefile rules within each batch. Each fixture still compiles and links its own probe when needed. See [native performance](native-performance.md) for the command, measurements and how to diagnose a missing dependency. A failing fixture leaves the job failed and lets the remaining fixtures run. The `native.log` artifact groups diagnostics by fixture.

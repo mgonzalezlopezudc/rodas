@@ -25,6 +25,7 @@ namespace inet::automotive {
 class AcfCanGateway : public ApplicationBase
 {
     acf::Buffer buffer;
+    std::map<int, simtime_t> waitLimits;
     std::multimap<simtime_t, acf::Batch> waiting;
     cMessage *flushTimer = nullptr, *presentationTimer = nullptr;
     bool talker = false, listener = false;
@@ -66,6 +67,18 @@ class AcfCanGateway : public ApplicationBase
                     maxWait < SIMTIME_ZERO || urgentWait < SIMTIME_ZERO || presentationDelay < SIMTIME_ZERO ||
                     presentationDelay >= SimTime(2147483648LL, SIMTIME_NS))
                 throw cRuntimeError("Expected nonnegative stream IDs and waits, presentation delay below half the timestamp period");
+            auto budgets = check_and_cast<cValueArray *>(par("ingressBudgets").objectValue());
+            for (int i = 0; i < budgets->size(); ++i) {
+                auto entry = check_and_cast<cValueMap *>(budgets->get(i).objectValue());
+                auto id = entry->get("id").intValue();
+                simtime_t budget = entry->get("budget").doubleValueInUnit("s");
+                simtime_t reserve = entry->get("reserve").doubleValueInUnit("s");
+                if (entry->size() != 3 || id < 0 || id > 0x1fffffff || budget < SIMTIME_ZERO || reserve < SIMTIME_ZERO)
+                    throw cRuntimeError("Invalid ACF ingress budget at index %d", i);
+                // An exhausted budget requires immediate forwarding, even if the deadline is infeasible.
+                if (!waitLimits.emplace(id, std::max(SIMTIME_ZERO, budget - reserve)).second)
+                    throw cRuntimeError("Duplicate ACF ingress budget at index %d", i);
+            }
             if (talker && listener && (txId < 0 || rxId < 0 || txId == rxId || txStream == rxStream))
                 throw cRuntimeError("Duplex routing requires distinct explicit CAN IDs and distinct stream IDs");
             flushTimer = new cMessage("closeAcfBatch");
@@ -153,6 +166,9 @@ class AcfCanGateway : public ApplicationBase
         if (buffer.empty())
             openedAt = simTime();
         auto wait = urgentId == int(record.id) ? std::min(maxWait, urgentWait) : maxWait;
+        auto limit = waitLimits.find(record.id);
+        if (limit != waitLimits.end())
+            wait = std::min(wait, limit->second);
         buffer.append(std::move(record), simTime() + wait);
         if (buffer.due(simTime()))
             flush();

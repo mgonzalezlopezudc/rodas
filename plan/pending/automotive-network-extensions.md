@@ -30,8 +30,8 @@ covers the starting models.
 
 | Phase and experiment | Observed outcome | Remaining scope |
 | --- | --- | --- |
-| [1. CAN over Ethernet](../../examples/automotive/acf/) | A 1 ms wait packed ten records into four frames within the 2 ms budget. | Validate further profiles and peers beyond the selected ACF subset. |
-| [2. Stream policing](../../examples/automotive/policing/) | The unpoliced burst delayed all ten tunnel records past 2 ms. With policing, waits of 0, 250, 500 and 1,000 µs all passed. | Full 802.1DG station checks, colour metering and independently observed per-frame drop reasons. |
+| [1. CAN over Ethernet](../../examples/automotive/acf/) | A 1 ms wait packed ten records into four frames within the 2 ms budget. | The [mixed traffic comparison](../../examples/automotive/policing/#how-much-time-should-the-gateway-reserve) now exercises per-ID ingress budgets. Validate further profiles and peers beyond the selected ACF subset. |
+| [2. Stream policing](../../examples/automotive/policing/) | The unpoliced burst delayed all ten tunnel records past 2 ms. With policing, waits of 0, 250, 500 and 1,000 µs all passed. | The checker now compares recorded rejection reasons with calculated decisions. Full 802.1DG station checks and three-colour metering remain open. |
 | [3. Pedestrian CPM](../../examples/automotive/perception/) | Pycrate reproduced 120 logged CPMs, including vehicle reports generated 103 ms after measurement. The blocked control gave no warning. | Multiple objects, ambiguous associations, ID reuse, noisy sensors, segmented delivery under load, clearance and signed reports. |
 | [4. Network management](../../examples/automotive/management/) | [LIN request 42](../../examples/automotive/wakeup/) led to confirmation after 3.492 ms. A [parallel UDP exchange](../../examples/automotive/recovery/) took 18.34 µs. | The [controller](../../examples/automotive/readiness/) and [queued unlock](../../examples/automotive/unlock/) comparisons use ideal wake filtering. Hardware decoding, full CanNm and UdpNm procedures and measured power remain open. |
 | [5. Onboard authentication](../../examples/automotive/authentication/) | Three paths carried all four protection choices. A valid command verified at expiry never applied. | The [freshness comparison](../../examples/automotive/freshness/) tests low-byte wrap, cold initial conditions and full-counter exhaustion. Exchanging synchronization messages, changing keys and measuring hardware costs remain open. |
@@ -81,7 +81,23 @@ The two other integrated showcases and the Ethernet edge extension remain open.
 
 ### Verification record
 
-The [test register](../../tests/quality/reviews.csv) contains separate
+On 29 December 2026, the 11 stock and 18 extended release comparisons
+listed in the [CI workflow](../../.github/workflows/verification.yml) passed
+locally, including the independent CPM decode. The edge and backbone
+comparisons initially failed with the shortened native-test NED path.
+Both passed with the full path, which the extension step now uses. These
+runs exercised the comparison scripts locally. Hosted execution and
+artifact delivery still need verification.
+
+The [policing checker](../../examples/automotive/policing/check.py) printed
+identical summaries for all 43 cases with stock release, extended release
+and extended debug. In separate replays of extended release observations,
+it rejected a 1 ps shift in batch closure, an oversize rejection relabelled
+as back pressure and a 1 ps shift in a meter rejection. Initialization
+also rejected duplicate IDs, an out-of-range ID, a negative budget and a
+reserve expressed in bytes.
+
+The original [test register](../../tests/quality/reviews.csv) contained separate
 black-box reviews for 19 new test files covering 76 regression claims.
 The release smoke run and Python checks passed. The CPM, brake command
 and ACF unit fixtures passed in extended debug and release and in stock
