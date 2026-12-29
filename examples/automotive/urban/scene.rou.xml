@@ -1,0 +1,13 @@
+<routes>
+ <vType id="ego" vClass="passenger" length="4.5" width="1.8" maxSpeed="10" accel="2.6" decel="4.5" speedFactor="1" sigma="0"/>
+ <vType id="probe" vClass="passenger" length="4.5" width="1.8" maxSpeed="8" speedFactor="1" sigma="0"/>
+ <vType id="ordinary" vClass="passenger" length="4.5" maxSpeed="12" speedFactor="1" sigma="0"/>
+ <vType id="delivery" vClass="delivery" length="6" width="2" maxSpeed="8" speedFactor="1" sigma="0"/>
+ <vType id="cycle" vClass="bicycle" length="1.8" width="0.6" maxSpeed="5" speedFactor="1" sigma="0"/>
+ <vehicle id="car" type="ego" depart="0" departPos="5" departSpeed="10"><route edges="wa ab bc ce"/></vehicle>
+ <vehicle id="observer" type="probe" depart="0" departPos="10" departSpeed="8"><route edges="ec cb ba aw"/></vehicle>
+ <vehicle id="occluder" type="delivery" depart="0" departPos="18" departSpeed="0"><route edges="ab bc ce"/><stop lane="ab_0" endPos="18" duration="22"/></vehicle>
+ <vehicle id="cyclistSouth" type="cycle" depart="0" departPos="12" departSpeed="5"><route edges="asa ab bc ccn"/></vehicle>
+ <person id="walker" depart="0" departPos="51.4" speedFactor="1"><walk edges="path" arrivalPos="93.4" speed="1.4"/></person>
+ <vehicle id="turner" type="ordinary" depart="1"><route edges="bnb ba aas"/></vehicle>
+</routes>

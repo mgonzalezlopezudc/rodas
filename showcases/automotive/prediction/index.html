@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Before paths cross · RODAS</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="scene.js"></script>
+    <script defer src="replay.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../resilience/">◈ &nbsp; RODAS <span>/ AUTOMOTIVE</span></a
+        ><span>INTERACTIVE STUDY / 08</span>
+      </header>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">
+            CONNECTED PERCEPTION &nbsp; / &nbsp; PREDICTION
+          </div>
+          <h1>Before paths<br /><em>cross.</em></h1>
+          <p>
+            A crossing is a meeting in space and time. Explore how the car
+            responds as people move through its path.
+          </p>
+        </div>
+        <aside>
+          <span>THE QUESTION</span>
+          <p>
+            When do predicted paths overlap, and is there still room to stop?
+          </p>
+          <small>Explore recorded simulation runs ↓</small>
+        </aside>
+      </section>
+      <section class="workspace">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">01 / THE REPLAY</div>
+            <h2>One clock, different decisions.</h2>
+            <p>
+              Compare the Kalman hold and swept-path controllers on matched
+              runs, including two seeds on the near-miss route.
+            </p>
+          </div>
+          <label
+            >Scenario
+            <select id="group"></select
+          ></label>
+        </div>
+        <div class="views" id="views"></div>
+        <div class="transport">
+          <button id="play" class="primary">▶ &nbsp; Play</button
+          ><button id="reset" aria-label="Return to start">↺</button
+          ><input
+            id="time"
+            type="range"
+            min="0"
+            step="any"
+            aria-label="Simulation time"
+          /><output id="clock">0.00 s</output
+          ><select id="rate" aria-label="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <p class="note">
+          The junction is an illustration of recorded SUMO positions,
+          interpolated between samples. Rings show the controller’s estimated
+          position uncertainty, not a collision probability. Run contact and
+          minimum clearance describe sampled geometric overlap over the complete
+          run; “near-miss route” is a route name, not a guarantee of safety.
+        </p>
+      </section>
+      <section class="analysis">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">02 / INSIDE THE PREDICTION</div>
+            <h2>Where time and distance meet.</h2>
+            <p>
+              At the selected instant, inspect the most recently recorded
+              swept-path predictions for each run.
+            </p>
+          </div>
+        </div>
+        <div class="panels" id="panels"></div>
+        <p class="note">
+          Intervals are seconds ahead of the logged prediction, sampled at 5 ms
+          and clipped to the model horizon. Each bar spans the first and last
+          qualifying sample; a dash means none was found. The display holds the
+          last logged prediction, which may be older than the current simulation
+          time. The stopping distance is the model’s estimate, not the eventual
+          stopping position. The margin is the longitudinal distance to the
+          pedestrian, less its radius and the estimated stopping distance. Other
+          policies do not emit these quantities.
+        </p>
+      </section>
+      <section class="outro">
+        <div class="eyebrow">READING THE RUN</div>
+        <h2>Prediction has limits.</h2>
+        <p>
+          The envelopes describe the controller’s model, while the moving
+          figures show the simulated outcome. The model checks the two paths
+          together, including the vehicle’s rounded corners; its conflict
+          decision is not a calibrated probability of collision. Compare the
+          estimate with the recorded braking state as the scene evolves.
+        </p>
+        <a href="../resilience/">Explore perception resilience ↗</a>
+      </section>
+      <footer>RODAS &nbsp; / &nbsp; AUTOMOTIVE SYSTEMS</footer>
+    </main>
+  </body>
+</html>

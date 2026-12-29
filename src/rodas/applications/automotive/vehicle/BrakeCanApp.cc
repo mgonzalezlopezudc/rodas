@@ -27,6 +27,7 @@ class BrakeCanApp : public can::CanApp, public cListener
     opp_component_ptr<cModule> perception;
     opp_component_ptr<cModule> directSink;
     uint16_t lifetimeMs = 0;
+    int64_t timestampOffsetMs = 0;
     bool renewable = false;
     opp_component_ptr<ItsPosition> position;
     std::map<its::DenmActionId, int64_t> deadlinesMs;
@@ -53,6 +54,10 @@ class BrakeCanApp : public can::CanApp, public cListener
         CanApp::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
             multiEvent = par("multiEvent");
+            double offset = par("timestampOffset").doubleValueInUnit("ms");
+            if (!std::isfinite(offset) || std::abs(offset - std::round(offset)) > 1e-9 || std::abs(offset) > UINT32_MAX)
+                throw cRuntimeError("Timestamp offset must be a whole number of milliseconds within the 32-bit range");
+            timestampOffsetMs = std::llround(offset);
             if (par("authenticated")) {
                 if (!multiEvent || frameFormat != can::CAN_FBFF)
                     throw cRuntimeError("Brake authentication requires multi-event CAN FD base frames");
@@ -64,7 +69,7 @@ class BrakeCanApp : public can::CanApp, public cListener
             fault = par("simulationFault").stdstringValue();
             if (!fault.empty()) {
                 auto selected = par("faultSerial").intValue();
-                if (!security || selected < 1 || selected > 255 || (fault == "badChecksum" && !par("protectedSnapshot").boolValue()))
+                if (!security || selected < 1 || selected > 255 || ((fault == "badChecksum" || fault == "repeatCounter") && !par("protectedSnapshot").boolValue()))
                     throw cRuntimeError("Invalid security fault configuration");
                 faultSerial = selected;
             }
@@ -138,7 +143,13 @@ class BrakeCanApp : public can::CanApp, public cListener
         bool inject = !fault.empty() && command.serial == faultSerial;
         if (protection) {
             bytes.push_back(0);
-            bytes = protection->protect(bytes, counter++);
+            auto sequence = counter++;
+            if (inject && fault == "repeatCounter") {
+                if (sequence == 0)
+                    throw cRuntimeError("No previous E2E counter for repeatCounter");
+                --sequence;
+            }
+            bytes = protection->protect(bytes, sequence);
             if (inject && fault == "badChecksum")
                 bytes[0] ^= 1;
         }
@@ -207,7 +218,7 @@ class BrakeCanApp : public can::CanApp, public cListener
                 return;
             if (!renewable && (value == 0 || serial != 0))
                 return;
-            auto nowMs = simTime().inUnit(SIMTIME_MS);
+            auto nowMs = simTime().inUnit(SIMTIME_MS) + timestampOffsetMs;
             if (nowMs < 0 || nowMs > UINT32_MAX)
                 throw cRuntimeError("Brake command needs a 32-bit simulation time in ms");
             command = {++serial, static_cast<uint32_t>(nowMs),

@@ -28,7 +28,7 @@ network CooperativeBraking
         int density = default(0);
         @display("bgb=920,740,#f4f7fa,#b8c5d0,1");
         **.authenticated = true;
-        **.protectedSnapshot = false;
+        **.protectedSnapshot = default(false);
     submodules:
         coordinateSystem: Wgs84AnchoredGeographicCoordinateSystem {
             sceneLatitude = 0deg; sceneLongitude = 0deg; sceneHeading = 90deg; sceneBank = 180deg;
@@ -62,7 +62,7 @@ network CooperativeBraking
         monitor: CanNode { @display("p=685,565"); }
         receiver: BrakeCanReceiver { @display("p=810,460"); }
         strip: VehicleCommandAdapter {
-            commandBytes = 12B;
+            commandBytes = default(12B);
             @display("p=810,370");
         }
         verify: BrakeProcessor { @display("p=685,285"); }

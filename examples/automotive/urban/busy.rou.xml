@@ -1,0 +1,6 @@
+<routes>
+ <flow id="eastbound" type="ordinary" begin="0" end="28" period="2.5" departSpeed="max"><route edges="wa ab bc ce"/></flow>
+ <flow id="westbound" type="ordinary" begin="0" end="28" period="3" departSpeed="max"><route edges="ec cb ba aw"/></flow>
+ <flow id="southbound" type="ordinary" begin="0" end="28" period="3.5" departSpeed="max"><route edges="bnb bbs"/></flow>
+ <flow id="turning" type="ordinary" begin="0" end="28" period="4" departSpeed="max"><route edges="csc cb ba aw"/></flow>
+</routes>

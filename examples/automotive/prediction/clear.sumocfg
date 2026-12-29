@@ -1,0 +1,1 @@
+<configuration><input><net-file value="angled.net.xml"/><route-files value="../intersection/vehicles.rou.xml,clear.rou.xml"/></input><time><step-length value="0.02"/></time><processing><pedestrian.model value="nonInteracting"/></processing></configuration>

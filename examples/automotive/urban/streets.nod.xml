@@ -1,0 +1,8 @@
+<nodes>
+ <node id="west" x="0" y="60"/><node id="a" x="65" y="60" type="priority"/>
+ <node id="b" x="165" y="60" type="priority"/><node id="c" x="265" y="60" type="priority"/><node id="east" x="365" y="60"/>
+ <node id="an" x="65" y="120"/><node id="as" x="65" y="0"/>
+ <node id="bn" x="165" y="120"/><node id="bs" x="165" y="0"/>
+ <node id="cn" x="265" y="120"/><node id="cs" x="265" y="0"/>
+ <node id="ps" x="55" y="0"/><node id="pn" x="55" y="120"/>
+</nodes>

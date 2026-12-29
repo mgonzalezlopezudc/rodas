@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       docs_only: ${{ steps.diff.outputs.docs_only }}
+      crossing: ${{ steps.diff.outputs.crossing }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -57,6 +58,16 @@ jobs:
             fi
           fi
           echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+          # Preserve the stock jobs. Add an extended release build for changes
+          # that can alter the crossing or the command path.
+          crossing=false
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]] &&
+             ! git diff --no-ext-diff --no-renames --quiet "$BEFORE" "$AFTER" -- \
+                examples/automotive/{prediction,resilience,emergency,intersection,urban,brakefaults,check_prediction.py} \
+                src/rodas/{applications/its,applications/automotive,mobility/sumo,linklayer/can}; then
+            crossing=true
+          fi
+          echo "crossing=$crossing" >> "$GITHUB_OUTPUT"
 
   python:
     runs-on: ubuntu-26.04
@@ -84,12 +95,13 @@ jobs:
     # documentation-only result may skip the simulation matrix.
     if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.extended) && 240 || 120 }}
+    timeout-minutes: ${{ (matrix.prediction || github.event_name == 'schedule' || inputs.extended) && 240 || 120 }}
     strategy:
       fail-fast: false
       matrix:
-        mode: [release, debug]
+        include: ${{ fromJSON(needs.changes.outputs.crossing == 'true' && '[{"mode":"release"},{"mode":"debug"},{"mode":"release","prediction":true}]' || '[{"mode":"release"},{"mode":"debug"}]') }}
     env:
+      EXTENDED: ${{ matrix.prediction || github.event_name == 'schedule' || inputs.extended || false }}
       OMNET_REVISION: ccd51e11a4abcb2052cdccfb9e3ae8e02c6a389f # OMNeT++ 6.5.0
       MODE: ${{ matrix.mode }}
       CCACHE_DIR: /home/runner/work/rodas-ccache
@@ -318,6 +330,7 @@ jobs:
           export CCACHE_STATSLOG="$RUNNER_TEMP/build-compiler.log"
           python3 tests/performance.py measure "$RUNNER_TEMP/build.json" make -j"$(nproc)" MODE="$MODE"
       - name: Check feature migration, smoke scenarios and native fixtures
+        if: matrix.prediction != true
         working-directory: rodas
         shell: bash
         run: |
@@ -351,7 +364,7 @@ jobs:
           if [[ -n $smoke_pid ]]; then wait "$smoke_pid" || status=$?; fi
           exit "$status"
       - name: Compare automotive communications
-        if: matrix.mode == 'release'
+        if: matrix.mode == 'release' && matrix.prediction != true
         working-directory: rodas
         shell: bash
         run: |
@@ -366,7 +379,7 @@ jobs:
           done
           python3 -u examples/automotive/check_timing_transport.py 2>&1 | tee -a "$RUNNER_TEMP/communications.log"
       - name: Compare automotive extensions
-        if: matrix.mode == 'release'
+        if: matrix.mode == 'release' && matrix.prediction != true
         working-directory: rodas
         shell: bash
         run: |
@@ -405,15 +418,31 @@ jobs:
           done
           cat "$summary" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Compare predicted crossings and gateway failures
+        if: matrix.mode == 'release' && env.EXTENDED == 'true'
+        working-directory: rodas
+        shell: bash
+        run: |
+          export OMNETPP_ROOT="$GITHUB_WORKSPACE/omnetpp" INET_ROOT="$GITHUB_WORKSPACE/inet"
+          source ./setenv
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/reference" pycryptodomex==3.24.2
+          fi
+          export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
+          root=$(mktemp -d "$PWD/out/prediction-XXXXXXXX")
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--full); fi
+          python3 examples/automotive/prediction/study.py --jobs 3 --resume "$root" "${args[@]}"
+          python3 examples/automotive/check_prediction.py "$root"
       - name: Identify the crossing workload
         id: crossing
-        if: matrix.mode == 'release' && env.EXTENDED == 'true'
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.prediction != true
         working-directory: rodas
         run: |
           inputs=$(git ls-files -s examples/automotive/{resilience,intersection,emergency,acf} | sha256sum | cut -d' ' -f1)
           echo "prefix=resilience-v1-${{ steps.sources.outputs.inet }}-$inputs" >> "$GITHUB_OUTPUT"
       - name: Restore crossing performance reference
-        if: matrix.mode == 'release' && env.EXTENDED == 'true'
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.prediction != true
         uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/resilience-time.json
@@ -421,7 +450,7 @@ jobs:
           restore-keys: |
             ${{ steps.crossing.outputs.prefix }}-
       - name: Measure the short resilience suite
-        if: matrix.mode == 'release' && env.EXTENDED == 'true'
+        if: matrix.mode == 'release' && env.EXTENDED == 'true' && matrix.prediction != true
         working-directory: rodas
         shell: bash
         run: |
@@ -517,6 +546,9 @@ jobs:
         with:
           name: crossing-results
           path: |
+            rodas/out/prediction-*/comparison.csv
+            rodas/out/prediction-*/manifest.json
+            rodas/out/prediction-*/analysis.sha256
             rodas/out/crossing-*/comparison.csv
             rodas/out/resilience-*/comparison.csv
             rodas/out/resilience-*/paired.csv
@@ -524,7 +556,7 @@ jobs:
             ${{ runner.temp }}/resilience-time.json
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
-        if: always() && matrix.mode == 'release'
+        if: always() && matrix.mode == 'release' && matrix.prediction != true
         with:
           name: policing-results
           path: |
@@ -534,7 +566,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure() && matrix.mode == 'release'
         with:
-          name: communication-run-logs
+          name: ${{ matrix.prediction && 'prediction-run-logs' || 'communication-run-logs' }}
           path: |
             rodas/out/**/run.log
             rodas/out/*-*/*/*.pcap
@@ -542,7 +574,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: verification-${{ matrix.mode }}
+          name: verification-${{ matrix.prediction && 'prediction' || matrix.mode }}
           path: |
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log

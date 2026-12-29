@@ -32,7 +32,8 @@ simple BrakeCanApp extends CanApp
         frameFormat = default("cbff");
         dlc = -1;
         payloadLength = (this.protectedSnapshot ? 12B : 8B) + (this.authenticated ? 4B : 0B);
-        string simulationFault = default("") @enum("",badTag,badChecksum,repeat,drop);
+        string simulationFault = default("") @enum("",badTag,badChecksum,repeat,repeatCounter,drop);
+        double timestampOffset @unit(s) = default(0s); // Fixed local-perception source-clock error, in whole milliseconds; expiry uses this timestamp.
         int faultSerial = default(4);
         payloadPattern = "constant";
         fillByte = 170;

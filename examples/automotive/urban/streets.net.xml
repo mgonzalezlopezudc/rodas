@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-29T18:07:23.602790+01:00 by Eclipse SUMO netconvert 1.25.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="examples/automotive/urban/streets.nod.xml"/>
+        <edge-files value="examples/automotive/urban/streets.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="examples/automotive/urban/streets.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,365.00,120.00" origBoundary="0.00,0.00,365.00,120.00" projParameter="!"/>
+
+    <edge id=":a_0" function="internal">
+        <lane id=":a_0_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="63.40,67.20 63.05,64.75 62.00,63.00 60.25,61.95 57.80,61.60"/>
+    </edge>
+    <edge id=":a_1" function="internal">
+        <lane id=":a_1_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="14.40" shape="63.40,67.20 63.40,52.80"/>
+    </edge>
+    <edge id=":a_2" function="internal">
+        <lane id=":a_2_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="14.19" shape="63.40,67.20 63.95,63.35 65.60,60.60 68.35,58.95 72.20,58.40"/>
+    </edge>
+    <edge id=":a_3" function="internal">
+        <lane id=":a_3_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="72.20,61.60 69.75,61.95 68.00,63.00 66.95,64.75 66.60,67.20"/>
+    </edge>
+    <edge id=":a_4" function="internal">
+        <lane id=":a_4_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="14.40" shape="72.20,61.60 57.80,61.60"/>
+    </edge>
+    <edge id=":a_5" function="internal">
+        <lane id=":a_5_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="4.07" shape="72.20,61.60 68.35,61.05 68.20,60.96"/>
+    </edge>
+    <edge id=":a_12" function="internal">
+        <lane id=":a_12_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="10.13" shape="68.20,60.96 65.60,59.40 63.95,56.65 63.40,52.80"/>
+    </edge>
+    <edge id=":a_6" function="internal">
+        <lane id=":a_6_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="66.60,52.80 66.95,55.25 68.00,57.00 69.75,58.05 72.20,58.40"/>
+    </edge>
+    <edge id=":a_7" function="internal">
+        <lane id=":a_7_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="14.40" shape="66.60,52.80 66.60,67.20"/>
+    </edge>
+    <edge id=":a_8" function="internal">
+        <lane id=":a_8_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="14.19" shape="66.60,52.80 66.05,56.65 64.40,59.40 61.65,61.05 57.80,61.60"/>
+    </edge>
+    <edge id=":a_9" function="internal">
+        <lane id=":a_9_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="57.80,58.40 60.25,58.05 62.00,57.00 63.05,55.25 63.40,52.80"/>
+    </edge>
+    <edge id=":a_10" function="internal">
+        <lane id=":a_10_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="14.40" shape="57.80,58.40 72.20,58.40"/>
+    </edge>
+    <edge id=":a_11" function="internal">
+        <lane id=":a_11_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="4.07" shape="57.80,58.40 61.65,58.95 61.80,59.04"/>
+    </edge>
+    <edge id=":a_13" function="internal">
+        <lane id=":a_13_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="10.13" shape="61.80,59.04 64.40,60.60 66.05,63.35 66.60,67.20"/>
+    </edge>
+    <edge id=":b_0" function="internal">
+        <lane id=":b_0_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="163.40,67.20 163.05,64.75 162.00,63.00 160.25,61.95 157.80,61.60"/>
+    </edge>
+    <edge id=":b_1" function="internal">
+        <lane id=":b_1_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="14.40" shape="163.40,67.20 163.40,52.80"/>
+    </edge>
+    <edge id=":b_2" function="internal">
+        <lane id=":b_2_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="14.19" shape="163.40,67.20 163.95,63.35 165.60,60.60 168.35,58.95 172.20,58.40"/>
+    </edge>
+    <edge id=":b_3" function="internal">
+        <lane id=":b_3_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="172.20,61.60 169.75,61.95 168.00,63.00 166.95,64.75 166.60,67.20"/>
+    </edge>
+    <edge id=":b_4" function="internal">
+        <lane id=":b_4_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="14.40" shape="172.20,61.60 157.80,61.60"/>
+    </edge>
+    <edge id=":b_5" function="internal">
+        <lane id=":b_5_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="4.07" shape="172.20,61.60 168.35,61.05 168.20,60.96"/>
+    </edge>
+    <edge id=":b_12" function="internal">
+        <lane id=":b_12_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="10.13" shape="168.20,60.96 165.60,59.40 163.95,56.65 163.40,52.80"/>
+    </edge>
+    <edge id=":b_6" function="internal">
+        <lane id=":b_6_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="166.60,52.80 166.95,55.25 168.00,57.00 169.75,58.05 172.20,58.40"/>
+    </edge>
+    <edge id=":b_7" function="internal">
+        <lane id=":b_7_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="14.40" shape="166.60,52.80 166.60,67.20"/>
+    </edge>
+    <edge id=":b_8" function="internal">
+        <lane id=":b_8_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="14.19" shape="166.60,52.80 166.05,56.65 164.40,59.40 161.65,61.05 157.80,61.60"/>
+    </edge>
+    <edge id=":b_9" function="internal">
+        <lane id=":b_9_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="157.80,58.40 160.25,58.05 162.00,57.00 163.05,55.25 163.40,52.80"/>
+    </edge>
+    <edge id=":b_10" function="internal">
+        <lane id=":b_10_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="14.40" shape="157.80,58.40 172.20,58.40"/>
+    </edge>
+    <edge id=":b_11" function="internal">
+        <lane id=":b_11_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="4.07" shape="157.80,58.40 161.65,58.95 161.80,59.04"/>
+    </edge>
+    <edge id=":b_13" function="internal">
+        <lane id=":b_13_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="10.13" shape="161.80,59.04 164.40,60.60 166.05,63.35 166.60,67.20"/>
+    </edge>
+    <edge id=":c_0" function="internal">
+        <lane id=":c_0_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="263.40,67.20 263.05,64.75 262.00,63.00 260.25,61.95 257.80,61.60"/>
+    </edge>
+    <edge id=":c_1" function="internal">
+        <lane id=":c_1_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="14.40" shape="263.40,67.20 263.40,52.80"/>
+    </edge>
+    <edge id=":c_2" function="internal">
+        <lane id=":c_2_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="14.19" shape="263.40,67.20 263.95,63.35 265.60,60.60 268.35,58.95 272.20,58.40"/>
+    </edge>
+    <edge id=":c_3" function="internal">
+        <lane id=":c_3_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="272.20,61.60 269.75,61.95 268.00,63.00 266.95,64.75 266.60,67.20"/>
+    </edge>
+    <edge id=":c_4" function="internal">
+        <lane id=":c_4_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="14.40" shape="272.20,61.60 257.80,61.60"/>
+    </edge>
+    <edge id=":c_5" function="internal">
+        <lane id=":c_5_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="4.07" shape="272.20,61.60 268.35,61.05 268.20,60.96"/>
+    </edge>
+    <edge id=":c_12" function="internal">
+        <lane id=":c_12_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="10.13" shape="268.20,60.96 265.60,59.40 263.95,56.65 263.40,52.80"/>
+    </edge>
+    <edge id=":c_6" function="internal">
+        <lane id=":c_6_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="266.60,52.80 266.95,55.25 268.00,57.00 269.75,58.05 272.20,58.40"/>
+    </edge>
+    <edge id=":c_7" function="internal">
+        <lane id=":c_7_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="14.40" shape="266.60,52.80 266.60,67.20"/>
+    </edge>
+    <edge id=":c_8" function="internal">
+        <lane id=":c_8_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="14.19" shape="266.60,52.80 266.05,56.65 264.40,59.40 261.65,61.05 257.80,61.60"/>
+    </edge>
+    <edge id=":c_9" function="internal">
+        <lane id=":c_9_0" index="0" allow="passenger delivery bicycle" speed="6.51" length="9.03" shape="257.80,58.40 260.25,58.05 262.00,57.00 263.05,55.25 263.40,52.80"/>
+    </edge>
+    <edge id=":c_10" function="internal">
+        <lane id=":c_10_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="14.40" shape="257.80,58.40 272.20,58.40"/>
+    </edge>
+    <edge id=":c_11" function="internal">
+        <lane id=":c_11_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="4.07" shape="257.80,58.40 261.65,58.95 261.80,59.04"/>
+    </edge>
+    <edge id=":c_13" function="internal">
+        <lane id=":c_13_0" index="0" allow="passenger delivery bicycle" speed="8.00" length="10.13" shape="261.80,59.04 264.40,60.60 266.05,63.35 266.60,67.20"/>
+    </edge>
+
+    <edge id="aan" from="a" to="an" priority="2">
+        <lane id="aan_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="66.60,67.20 66.60,120.00"/>
+    </edge>
+    <edge id="aas" from="a" to="as" priority="2">
+        <lane id="aas_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="63.40,52.80 63.40,0.00"/>
+    </edge>
+    <edge id="ab" from="a" to="b" priority="3">
+        <lane id="ab_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="85.60" shape="72.20,58.40 157.80,58.40"/>
+    </edge>
+    <edge id="ana" from="an" to="a" priority="2">
+        <lane id="ana_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="63.40,120.00 63.40,67.20"/>
+    </edge>
+    <edge id="asa" from="as" to="a" priority="2">
+        <lane id="asa_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="66.60,0.00 66.60,52.80"/>
+    </edge>
+    <edge id="aw" from="a" to="west" priority="3">
+        <lane id="aw_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="57.80" shape="57.80,61.60 0.00,61.60"/>
+    </edge>
+    <edge id="ba" from="b" to="a" priority="3">
+        <lane id="ba_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="85.60" shape="157.80,61.60 72.20,61.60"/>
+    </edge>
+    <edge id="bbn" from="b" to="bn" priority="2">
+        <lane id="bbn_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="166.60,67.20 166.60,120.00"/>
+    </edge>
+    <edge id="bbs" from="b" to="bs" priority="2">
+        <lane id="bbs_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="163.40,52.80 163.40,0.00"/>
+    </edge>
+    <edge id="bc" from="b" to="c" priority="3">
+        <lane id="bc_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="85.60" shape="172.20,58.40 257.80,58.40"/>
+    </edge>
+    <edge id="bnb" from="bn" to="b" priority="2">
+        <lane id="bnb_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="163.40,120.00 163.40,67.20"/>
+    </edge>
+    <edge id="bsb" from="bs" to="b" priority="2">
+        <lane id="bsb_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="166.60,0.00 166.60,52.80"/>
+    </edge>
+    <edge id="cb" from="c" to="b" priority="3">
+        <lane id="cb_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="85.60" shape="257.80,61.60 172.20,61.60"/>
+    </edge>
+    <edge id="ccn" from="c" to="cn" priority="2">
+        <lane id="ccn_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="266.60,67.20 266.60,120.00"/>
+    </edge>
+    <edge id="ccs" from="c" to="cs" priority="2">
+        <lane id="ccs_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="263.40,52.80 263.40,0.00"/>
+    </edge>
+    <edge id="ce" from="c" to="east" priority="3">
+        <lane id="ce_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="92.80" shape="272.20,58.40 365.00,58.40"/>
+    </edge>
+    <edge id="cnc" from="cn" to="c" priority="2">
+        <lane id="cnc_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="263.40,120.00 263.40,67.20"/>
+    </edge>
+    <edge id="csc" from="cs" to="c" priority="2">
+        <lane id="csc_0" index="0" allow="passenger delivery bicycle" speed="12.00" length="52.80" shape="266.60,0.00 266.60,52.80"/>
+    </edge>
+    <edge id="ec" from="east" to="c" priority="3">
+        <lane id="ec_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="92.80" shape="365.00,61.60 272.20,61.60"/>
+    </edge>
+    <edge id="path" from="ps" to="pn" priority="-1" spreadType="center">
+        <lane id="path_0" index="0" allow="pedestrian" speed="3.00" length="120.00" width="1.60" shape="55.00,0.00 55.00,120.00"/>
+    </edge>
+    <edge id="wa" from="west" to="a" priority="3">
+        <lane id="wa_0" index="0" allow="passenger delivery bicycle" speed="15.00" length="57.80" shape="0.00,58.40 57.80,58.40"/>
+    </edge>
+
+    <junction id="a" type="priority" x="65.00" y="60.00" incLanes="ana_0 ba_0 asa_0 wa_0" intLanes=":a_0_0 :a_1_0 :a_2_0 :a_3_0 :a_4_0 :a_12_0 :a_6_0 :a_7_0 :a_8_0 :a_9_0 :a_10_0 :a_13_0" shape="61.80,67.20 68.20,67.20 68.64,64.98 69.20,64.20 69.98,63.64 70.98,63.31 72.20,63.20 72.20,56.80 69.98,56.36 69.20,55.80 68.64,55.02 68.31,54.02 68.20,52.80 61.80,52.80 61.36,55.02 60.80,55.80 60.02,56.36 59.02,56.69 57.80,56.80 57.80,63.20 60.02,63.64 60.80,64.20 61.36,64.98 61.69,65.98">
+        <request index="0"  response="000000010000" foes="000100010000" cont="0"/>
+        <request index="1"  response="111000110000" foes="111100110000" cont="0"/>
+        <request index="2"  response="110111110000" foes="110111110000" cont="0"/>
+        <request index="3"  response="000000000000" foes="100010000000" cont="0"/>
+        <request index="4"  response="000000000000" foes="100110000111" cont="0"/>
+        <request index="5"  response="111000000000" foes="111110000110" cont="1"/>
+        <request index="6"  response="010000000000" foes="010000000100" cont="0"/>
+        <request index="7"  response="110000111000" foes="110000111100" cont="0"/>
+        <request index="8"  response="110000110011" foes="110000110111" cont="0"/>
+        <request index="9"  response="000000000000" foes="000000100010" cont="0"/>
+        <request index="10" response="000000000000" foes="000111100110" cont="0"/>
+        <request index="11" response="000000011000" foes="000110111110" cont="1"/>
+    </junction>
+    <junction id="an" type="dead_end" x="65.00" y="120.00" incLanes="aan_0" intLanes="" shape="65.00,120.00 68.20,120.00 65.00,120.00"/>
+    <junction id="as" type="dead_end" x="65.00" y="0.00" incLanes="aas_0" intLanes="" shape="65.00,0.00 61.80,0.00 65.00,0.00"/>
+    <junction id="b" type="priority" x="165.00" y="60.00" incLanes="bnb_0 cb_0 bsb_0 ab_0" intLanes=":b_0_0 :b_1_0 :b_2_0 :b_3_0 :b_4_0 :b_12_0 :b_6_0 :b_7_0 :b_8_0 :b_9_0 :b_10_0 :b_13_0" shape="161.80,67.20 168.20,67.20 168.64,64.98 169.20,64.20 169.98,63.64 170.98,63.31 172.20,63.20 172.20,56.80 169.98,56.36 169.20,55.80 168.64,55.02 168.31,54.02 168.20,52.80 161.80,52.80 161.36,55.02 160.80,55.80 160.02,56.36 159.02,56.69 157.80,56.80 157.80,63.20 160.02,63.64 160.80,64.20 161.36,64.98 161.69,65.98">
+        <request index="0"  response="000000010000" foes="000100010000" cont="0"/>
+        <request index="1"  response="111000110000" foes="111100110000" cont="0"/>
+        <request index="2"  response="110111110000" foes="110111110000" cont="0"/>
+        <request index="3"  response="000000000000" foes="100010000000" cont="0"/>
+        <request index="4"  response="000000000000" foes="100110000111" cont="0"/>
+        <request index="5"  response="011000000000" foes="111110000110" cont="1"/>
+        <request index="6"  response="010000000000" foes="010000000100" cont="0"/>
+        <request index="7"  response="110000111000" foes="110000111100" cont="0"/>
+        <request index="8"  response="110000110011" foes="110000110111" cont="0"/>
+        <request index="9"  response="000000000000" foes="000000100010" cont="0"/>
+        <request index="10" response="000000000000" foes="000111100110" cont="0"/>
+        <request index="11" response="000000111000" foes="000110111110" cont="1"/>
+    </junction>
+    <junction id="bn" type="dead_end" x="165.00" y="120.00" incLanes="bbn_0" intLanes="" shape="165.00,120.00 168.20,120.00 165.00,120.00"/>
+    <junction id="bs" type="dead_end" x="165.00" y="0.00" incLanes="bbs_0" intLanes="" shape="165.00,0.00 161.80,0.00 165.00,0.00"/>
+    <junction id="c" type="priority" x="265.00" y="60.00" incLanes="cnc_0 ec_0 csc_0 bc_0" intLanes=":c_0_0 :c_1_0 :c_2_0 :c_3_0 :c_4_0 :c_12_0 :c_6_0 :c_7_0 :c_8_0 :c_9_0 :c_10_0 :c_13_0" shape="261.80,67.20 268.20,67.20 268.64,64.98 269.20,64.20 269.98,63.64 270.98,63.31 272.20,63.20 272.20,56.80 269.98,56.36 269.20,55.80 268.64,55.02 268.31,54.02 268.20,52.80 261.80,52.80 261.36,55.02 260.80,55.80 260.02,56.36 259.02,56.69 257.80,56.80 257.80,63.20 260.02,63.64 260.80,64.20 261.36,64.98 261.69,65.98">
+        <request index="0"  response="000000010000" foes="000100010000" cont="0"/>
+        <request index="1"  response="111000110000" foes="111100110000" cont="0"/>
+        <request index="2"  response="110111110000" foes="110111110000" cont="0"/>
+        <request index="3"  response="000000000000" foes="100010000000" cont="0"/>
+        <request index="4"  response="000000000000" foes="100110000111" cont="0"/>
+        <request index="5"  response="011000000000" foes="111110000110" cont="1"/>
+        <request index="6"  response="010000000000" foes="010000000100" cont="0"/>
+        <request index="7"  response="110000111000" foes="110000111100" cont="0"/>
+        <request index="8"  response="110000110011" foes="110000110111" cont="0"/>
+        <request index="9"  response="000000000000" foes="000000100010" cont="0"/>
+        <request index="10" response="000000000000" foes="000111100110" cont="0"/>
+        <request index="11" response="000000111000" foes="000110111110" cont="1"/>
+    </junction>
+    <junction id="cn" type="dead_end" x="265.00" y="120.00" incLanes="ccn_0" intLanes="" shape="265.00,120.00 268.20,120.00 265.00,120.00"/>
+    <junction id="cs" type="dead_end" x="265.00" y="0.00" incLanes="ccs_0" intLanes="" shape="265.00,0.00 261.80,0.00 265.00,0.00"/>
+    <junction id="east" type="dead_end" x="365.00" y="60.00" incLanes="ce_0" intLanes="" shape="365.00,60.00 365.00,56.80 365.00,60.00"/>
+    <junction id="pn" type="dead_end" x="55.00" y="120.00" incLanes="path_0" intLanes="" shape="55.80,120.00 54.20,120.00"/>
+    <junction id="ps" type="dead_end" x="55.00" y="0.00" incLanes="" intLanes="" shape="54.20,0.00 55.80,0.00"/>
+    <junction id="west" type="dead_end" x="0.00" y="60.00" incLanes="aw_0" intLanes="" shape="0.00,60.00 0.00,63.20 0.00,60.00"/>
+
+    <junction id=":a_12_0" type="internal" x="68.20" y="60.96" incLanes=":a_5_0 wa_0" intLanes=":a_1_0 :a_2_0 :a_7_0 :a_8_0 :a_9_0 :a_10_0"/>
+    <junction id=":a_13_0" type="internal" x="61.80" y="59.04" incLanes=":a_11_0 ba_0" intLanes=":a_1_0 :a_2_0 :a_3_0 :a_4_0 :a_7_0 :a_8_0"/>
+    <junction id=":b_12_0" type="internal" x="168.20" y="60.96" incLanes=":b_5_0 ab_0" intLanes=":b_1_0 :b_2_0 :b_7_0 :b_8_0 :b_9_0 :b_10_0"/>
+    <junction id=":b_13_0" type="internal" x="161.80" y="59.04" incLanes=":b_11_0 cb_0" intLanes=":b_1_0 :b_2_0 :b_3_0 :b_4_0 :b_7_0 :b_8_0"/>
+    <junction id=":c_12_0" type="internal" x="268.20" y="60.96" incLanes=":c_5_0 bc_0" intLanes=":c_1_0 :c_2_0 :c_7_0 :c_8_0 :c_9_0 :c_10_0"/>
+    <junction id=":c_13_0" type="internal" x="261.80" y="59.04" incLanes=":c_11_0 ec_0" intLanes=":c_1_0 :c_2_0 :c_3_0 :c_4_0 :c_7_0 :c_8_0"/>
+
+    <connection from="ab" to="bbs" fromLane="0" toLane="0" via=":b_9_0" dir="r" state="M"/>
+    <connection from="ab" to="bc" fromLane="0" toLane="0" via=":b_10_0" dir="s" state="M"/>
+    <connection from="ab" to="bbn" fromLane="0" toLane="0" via=":b_11_0" dir="l" state="m"/>
+    <connection from="ana" to="aw" fromLane="0" toLane="0" via=":a_0_0" dir="r" state="m"/>
+    <connection from="ana" to="aas" fromLane="0" toLane="0" via=":a_1_0" dir="s" state="m"/>
+    <connection from="ana" to="ab" fromLane="0" toLane="0" via=":a_2_0" dir="l" state="m"/>
+    <connection from="asa" to="ab" fromLane="0" toLane="0" via=":a_6_0" dir="r" state="m"/>
+    <connection from="asa" to="aan" fromLane="0" toLane="0" via=":a_7_0" dir="s" state="m"/>
+    <connection from="asa" to="aw" fromLane="0" toLane="0" via=":a_8_0" dir="l" state="m"/>
+    <connection from="ba" to="aan" fromLane="0" toLane="0" via=":a_3_0" dir="r" state="M"/>
+    <connection from="ba" to="aw" fromLane="0" toLane="0" via=":a_4_0" dir="s" state="M"/>
+    <connection from="ba" to="aas" fromLane="0" toLane="0" via=":a_5_0" dir="l" state="m"/>
+    <connection from="bc" to="ccs" fromLane="0" toLane="0" via=":c_9_0" dir="r" state="M"/>
+    <connection from="bc" to="ce" fromLane="0" toLane="0" via=":c_10_0" dir="s" state="M"/>
+    <connection from="bc" to="ccn" fromLane="0" toLane="0" via=":c_11_0" dir="l" state="m"/>
+    <connection from="bnb" to="ba" fromLane="0" toLane="0" via=":b_0_0" dir="r" state="m"/>
+    <connection from="bnb" to="bbs" fromLane="0" toLane="0" via=":b_1_0" dir="s" state="m"/>
+    <connection from="bnb" to="bc" fromLane="0" toLane="0" via=":b_2_0" dir="l" state="m"/>
+    <connection from="bsb" to="bc" fromLane="0" toLane="0" via=":b_6_0" dir="r" state="m"/>
+    <connection from="bsb" to="bbn" fromLane="0" toLane="0" via=":b_7_0" dir="s" state="m"/>
+    <connection from="bsb" to="ba" fromLane="0" toLane="0" via=":b_8_0" dir="l" state="m"/>
+    <connection from="cb" to="bbn" fromLane="0" toLane="0" via=":b_3_0" dir="r" state="M"/>
+    <connection from="cb" to="ba" fromLane="0" toLane="0" via=":b_4_0" dir="s" state="M"/>
+    <connection from="cb" to="bbs" fromLane="0" toLane="0" via=":b_5_0" dir="l" state="m"/>
+    <connection from="cnc" to="cb" fromLane="0" toLane="0" via=":c_0_0" dir="r" state="m"/>
+    <connection from="cnc" to="ccs" fromLane="0" toLane="0" via=":c_1_0" dir="s" state="m"/>
+    <connection from="cnc" to="ce" fromLane="0" toLane="0" via=":c_2_0" dir="l" state="m"/>
+    <connection from="csc" to="ce" fromLane="0" toLane="0" via=":c_6_0" dir="r" state="m"/>
+    <connection from="csc" to="ccn" fromLane="0" toLane="0" via=":c_7_0" dir="s" state="m"/>
+    <connection from="csc" to="cb" fromLane="0" toLane="0" via=":c_8_0" dir="l" state="m"/>
+    <connection from="ec" to="ccn" fromLane="0" toLane="0" via=":c_3_0" dir="r" state="M"/>
+    <connection from="ec" to="cb" fromLane="0" toLane="0" via=":c_4_0" dir="s" state="M"/>
+    <connection from="ec" to="ccs" fromLane="0" toLane="0" via=":c_5_0" dir="l" state="m"/>
+    <connection from="wa" to="aas" fromLane="0" toLane="0" via=":a_9_0" dir="r" state="M"/>
+    <connection from="wa" to="ab" fromLane="0" toLane="0" via=":a_10_0" dir="s" state="M"/>
+    <connection from="wa" to="aan" fromLane="0" toLane="0" via=":a_11_0" dir="l" state="m"/>
+
+    <connection from=":a_0" to="aw" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":a_1" to="aas" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":a_2" to="ab" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":a_3" to="aan" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":a_4" to="aw" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":a_5" to="aas" fromLane="0" toLane="0" via=":a_12_0" dir="l" state="m"/>
+    <connection from=":a_12" to="aas" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":a_6" to="ab" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":a_7" to="aan" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":a_8" to="aw" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":a_9" to="aas" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":a_10" to="ab" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":a_11" to="aan" fromLane="0" toLane="0" via=":a_13_0" dir="l" state="m"/>
+    <connection from=":a_13" to="aan" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":b_0" to="ba" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":b_1" to="bbs" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":b_2" to="bc" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":b_3" to="bbn" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":b_4" to="ba" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":b_5" to="bbs" fromLane="0" toLane="0" via=":b_12_0" dir="l" state="m"/>
+    <connection from=":b_12" to="bbs" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":b_6" to="bc" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":b_7" to="bbn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":b_8" to="ba" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":b_9" to="bbs" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":b_10" to="bc" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":b_11" to="bbn" fromLane="0" toLane="0" via=":b_13_0" dir="l" state="m"/>
+    <connection from=":b_13" to="bbn" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":c_0" to="cb" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":c_1" to="ccs" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_2" to="ce" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":c_3" to="ccn" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":c_4" to="cb" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_5" to="ccs" fromLane="0" toLane="0" via=":c_12_0" dir="l" state="m"/>
+    <connection from=":c_12" to="ccs" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":c_6" to="ce" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":c_7" to="ccn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_8" to="cb" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":c_9" to="ccs" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":c_10" to="ce" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_11" to="ccn" fromLane="0" toLane="0" via=":c_13_0" dir="l" state="m"/>
+    <connection from=":c_13" to="ccn" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>

@@ -61,6 +61,10 @@ reuse the original seeds. Before adopting this setting, test a wider set
 of near misses and compare the times during which each road user occupies
 the crossing.
 
+The [follow-up study](../prediction/) compares physical overlap on
+angled paths and six new seeds. It preserves the second encounter and
+shows why a late intervention can also worsen a near miss.
+
 ## What the paired trials establish
 
 Each of 12 seeds supplies one approach per policy on each of two routes.

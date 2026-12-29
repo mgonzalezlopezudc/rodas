@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [crossing prediction review](black-box/19/README.md) follows the second pedestrian, late interventions, radio scheduling and gateway failures.
+
 The [degraded perception review](black-box/18/README.md) compares bounded braking policies and explains why delaying release can create a second conflict.
 
 The [signalized junction review](black-box/17/README.md) follows two separate braking interventions and compares signed observations, interrupted commands and competing traffic.
@@ -37,6 +39,8 @@ Reviewers first read each test, its inputs and its helpers to determine what wou
 | [15](black-box/15/README.md) | 2 | 7 | Multi-object crossing and track lifetime. The [paired summaries](black-box/15/comparison.csv) cover 46 configurations and repetitions per mode. |
 | [16](black-box/16/README.md) | 1 | 3 | Cooperative emergency braking. The [comparison](black-box/16/comparison.csv) records sampled clearance, command latency and the paired sensor controls. |
 | [17](black-box/17/README.md) | 1 | 4 | Repeated braking and verification overload. The [comparison](black-box/17/comparison.csv) includes six paired seeds on each of two routes. |
+| [18](black-box/18/README.md) | 1 | 4 | Retention and filtered clearance over [148 recorded runs](black-box/18/comparison.csv). |
+| [19](black-box/19/README.md) | 1 | 5 | Footprint prediction, report scheduling, urban observers and protected brake commands in [62 release runs](black-box/19/comparison.csv). |
 
 The [corrections plan](../../plan/pending/automotive-test-corrections.md#first-review-decisions-and-evidence-limits) preserves the first four reviews. The [open questions](../STATUS.md#open-claims) track the current status of disputed or unavailable requirements.
 

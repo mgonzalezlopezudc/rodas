@@ -1,0 +1,1 @@
+<configuration><input><net-file value="streets.net.xml"/><route-files value="scene.rou.xml,busy.rou.xml"/></input><time><step-length value="0.02"/></time><processing><pedestrian.model value="nonInteracting"/></processing></configuration>

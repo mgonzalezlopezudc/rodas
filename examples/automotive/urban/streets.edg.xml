@@ -1,0 +1,23 @@
+<edges>
+ <edge id="wa" from="west" to="a" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="aw" from="a" to="west" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="ab" from="a" to="b" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="ba" from="b" to="a" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="bc" from="b" to="c" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="cb" from="c" to="b" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="ce" from="c" to="east" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="ec" from="east" to="c" priority="3" allow="passenger delivery bicycle" speed="15"/>
+ <edge id="ana" from="an" to="a" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="aan" from="a" to="an" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="asa" from="as" to="a" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="aas" from="a" to="as" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="bnb" from="bn" to="b" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="bbn" from="b" to="bn" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="bsb" from="bs" to="b" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="bbs" from="b" to="bs" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="cnc" from="cn" to="c" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="ccn" from="c" to="cn" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="csc" from="cs" to="c" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="ccs" from="c" to="cs" priority="2" allow="passenger delivery bicycle" speed="12"/>
+ <edge id="path" from="ps" to="pn" allow="pedestrian" speed="3" width="1.6" spreadType="center"/>
+</edges>

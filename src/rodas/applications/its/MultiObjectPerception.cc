@@ -7,6 +7,7 @@
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/SimpleModule.h"
 #include "inet/mobility/contract/IMobility.h"
+#include "rodas/applications/its/CrossingPrediction.h"
 #include "rodas/applications/its/CrossingTracks.h"
 #include "rodas/applications/its/CpmTrust.h"
 #include "rodas/mobility/sumo/SumoMobility.h"
@@ -113,13 +114,27 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         }
         auto controller = par("policyMode").stdstringValue();
         if ((controller != "legacy" && controller != "fixed" && controller != "predictive" &&
-             controller != "occupancy" && controller != "kalman") ||
+             controller != "occupancy" && controller != "kalman" && controller != "swept") ||
             (controller != "legacy" && !par("continuous")) ||
             par("holdTime").doubleValue() < 0 || par("clearTime").doubleValue() < 0 ||
             par("processNoise").doubleValue() < 0 || par("measurementSigma").doubleValue() <= 0 ||
             par("gateSigma").doubleValue() <= 0 || par("localReliability").doubleValue() <= 0 || par("localReliability").doubleValue() > 1 ||
             par("remoteReliability").doubleValue() <= 0 || par("remoteReliability").doubleValue() > 1)
             throw cRuntimeError("Invalid experimental crossing policy");
+        auto priority = par("reportPriority").stdstringValue();
+        if (priority != "none" && ((priority != "risk" && priority != "deadline") ||
+            !par("transmit") || par("periodicObjects") || par("adaptiveCpm") || par("fixedDelivery")))
+            throw cRuntimeError("Use prioritized reporting on an event-driven radio sender");
+        if (controller == "swept" || priority != "none") {
+            for (auto name : {"vehicleLength", "vehicleWidth", "objectRadius", "brakingLimit", "friction", "horizon"})
+                if (!std::isfinite(par(name).doubleValue()) || par(name).doubleValue() <= 0)
+                    throw cRuntimeError("Invalid prediction parameter %s", name);
+            for (auto name : {"reactionTime", "rampJerk", "predictionSigma", "reportDeadline"})
+                if (!std::isfinite(par(name).doubleValue()) || par(name).doubleValue() < 0)
+                    throw cRuntimeError("Invalid prediction parameter %s", name);
+            if (par("horizon").doubleValue() > 60)
+                throw cRuntimeError("Crossing prediction horizon exceeds 60 seconds");
+        }
         auto mode = par("association").stdstringValue();
         if (mode != "separate" && mode != "freshest" && mode != "average")
             throw cRuntimeError("Invalid association policy");
@@ -212,6 +227,14 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             evaluate();
     }
 
+    CrossingModel predictionModel() const
+    {
+        return {par("vehicleLength"), par("vehicleWidth"), par("objectRadius"),
+                par("approachAcceleration"), par("approachLimit"), par("horizon"),
+                par("reactionTime"), std::min(par("brakingLimit").doubleValue(), 9.80665 * par("friction").doubleValue()),
+                par("rampJerk"), par("predictionSigma"), par("processNoise")};
+    }
+
     void submit()
     {
         if (!par("fixAvailable")) {
@@ -241,6 +264,32 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                 urgent = true;
                 if (now - track.sentMs >= intervalMs && std::find(selected.begin(), selected.end(), &track) == selected.end())
                     selected.push_back(&track);
+            }
+        }
+        auto priority = par("reportPriority").stdstringValue();
+        if (priority != "none") {
+            const auto& vehicles = manager->getSnapshot().vehicles;
+            auto ego = vehicles.find(par("targetVehicle").stdstringValue());
+            if (ego != vehicles.end()) {
+                const auto& target = ego->second;
+                double heading = target.heading * M_PI / 180;
+                Coord forward(sin(heading), cos(heading), 0);
+                auto model = predictionModel();
+                for (auto& entry : tracks) {
+                    auto& track = entry.second;
+                    auto& o = track.current;
+                    double angle = o.directionDecideg * M_PI / 1800;
+                    Coord velocity = Coord(cos(angle), sin(angle), 0) * (o.speedCms * 0.01);
+                    auto prediction = model.predict(target.position, forward, target.speed, centres.at(o.id),
+                                                    velocity, std::pow(par("measurementSigma").doubleValue(), 2));
+                    if (!prediction.conflict || (priority == "deadline" &&
+                        prediction.margin > target.speed * par("reportDeadline").doubleValue()))
+                        continue;
+                    urgent = true;
+                    EV_INFO << "Priority " << priority << " " << o.id << " " << prediction.margin << endl;
+                    if (std::find(selected.begin(), selected.end(), &track) == selected.end())
+                        selected.push_back(&track);
+                }
             }
         }
         if (par("periodicObjects")) {
@@ -426,9 +475,21 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                std::abs(eta - carEta) <= par("separation").doubleValue() + par("uncertainty").doubleValue() / speed;
     }
 
+    bool overlap(const Detection& state, double variance) const
+    {
+        auto forward = car->getCurrentAngularPosition().rotate(Coord::X_AXIS);
+        auto p = predictionModel().predict(car->getCurrentPosition(), forward, car->getCurrentVelocity().length(),
+                                           state.centre, state.velocity, variance);
+        EV_INFO << "Envelope " << state.centre.x << " " << state.centre.y << " "
+                << p.vehicle.enter << " " << p.vehicle.exit << " " << p.walker.enter << " " << p.walker.exit << " "
+                << p.stoppingDistance << " " << p.margin << " " << int(p.conflict) << endl;
+        return p.conflict;
+    }
+
     void evaluatePolicy(const std::vector<Estimate>& estimates)
     {
         const auto mode = par("policyMode").stdstringValue();
+        bool filtered = mode == "kalman" || mode == "swept";
         const double q = std::pow(par("processNoise").doubleValue(), 2);
         // Advance once to the decision time; measurements are projected to the
         // same time by CrossingTracks. Do not repeatedly assimilate one report.
@@ -473,7 +534,8 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                     best = policyTracks.size();
             }
             if (best == policyTracks.size()) {
-                if (!conflict(estimate.state) || (par("requireAgreement") &&
+                bool candidate = mode == "swept" ? overlap(estimate.state, r) : conflict(estimate.state);
+                if (!candidate || (par("requireAgreement") &&
                     (estimate.ambiguous || estimate.members.size() < 2)))
                     continue;
                 PolicyTrack track;
@@ -491,10 +553,10 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                 Coord residual = estimate.state.centre - track.state.centre;
                 // Reject conflicting measurements rather than silently pulling a
                 // maintained hazard across the lane. The bound is two-dimensional.
-                if (mode == "kalman" && residual.x * residual.x + residual.y * residual.y >
+                if (filtered && residual.x * residual.x + residual.y * residual.y >
                     std::pow(par("gateSigma").doubleValue(), 2) * (track.p00 + r))
                     continue;
-                if (mode == "kalman") {
+                if (filtered) {
                     double k0 = track.p00 / (track.p00 + r), k1 = track.p01 / (track.p00 + r);
                     track.state.centre += residual * k0;
                     track.state.velocity += residual * k1;
@@ -522,9 +584,22 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             double sigma = std::sqrt(std::max(0., track.p00));
             double direction = track.state.velocity.y > 0 ? 1 : track.state.velocity.y < 0 ? -1 : 0;
             double beyond = direction * (track.state.centre.y - par("conflictY").doubleValue());
-            if (mode == "occupancy" || mode == "kalman")
+            if (mode == "swept") {
+                // Use the same road frame as the admission test, even when
+                // the car stops and its velocity no longer gives a heading.
+                auto f = car->getCurrentAngularPosition().rotate(Coord::X_AXIS);
+                auto offset = track.state.centre - car->getCurrentPosition();
+                auto v = track.state.velocity;
+                double lateralSpeed = f.x * v.y - f.y * v.x;
+                direction = (lateralSpeed > 0) - (lateralSpeed < 0);
+                beyond = direction * (f.x * offset.y - f.y * offset.x);
+            }
+            if (mode == "occupancy" || filtered)
                 beyond -= par("gateSigma").doubleValue() * sigma;
-            bool cleared = direction != 0 && beyond > par("clearanceMargin").doubleValue();
+            double margin = par("clearanceMargin").doubleValue();
+            if (mode == "swept")
+                margin = std::max(margin, par("vehicleWidth").doubleValue() / 2 + par("objectRadius").doubleValue());
+            bool cleared = direction != 0 && beyond > margin;
             if (!live && mode == "fixed")
                 cleared = false;
             if (cleared) {

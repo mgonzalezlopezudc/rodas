@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Crossing prediction, 29 December 2026](reports/black-box/19/README.md) | 62 extended release runs passed. All 35 core rows matched debug. | Five independently reviewed claims and five altered traces rejected. The study retains the adverse near-miss result. |
 | [Degraded perception, 29 December 2026](reports/black-box/18/README.md) | 148 extended release runs passed. All 16 core cases matched in debug. | Four independently reviewed claims, six altered traces rejected and a separate two-walker follow-up in both builds. |
 | [Signalized junction, 29 December 2026](reports/black-box/17/README.md) | 55 runs passed per extended build. The CSV and replay data matched across modes. | Four independently reviewed claims, five altered observations rejected and 17 replay selections checked in Chromium. |
 | [Cooperative emergency braking, 29 December 2026](reports/black-box/16/README.md) | 47 runs passed per extended build. The CSV and replay data matched across modes. | One independently reviewed checker, four altered observations rejected and eight existing vehicle cases repeated in release. |
@@ -57,16 +58,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**66 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**67 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 152 | 804 |
+| Regression | 153 | 809 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **273** | **1126** |
+| **Total** | **274** | **1131** |
 
 ## Open claims
 
@@ -118,7 +119,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Directory | Files | Supported | Regression | Mixed | Weak | Unresolved |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [`examples/automotive`](#examplesautomotive) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`examples/automotive`](#examplesautomotive) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`examples/automotive/acf`](#examplesautomotiveacf) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/authentication`](#examplesautomotiveauthentication) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/awareness`](#examplesautomotiveawareness) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -171,6 +172,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check_communications.py](../examples/automotive/check_communications.py) | gpt-6.2-sol | Regression | 0 | 15 | 0 | Salzburg reception and braking controls |
+| [check_prediction.py](../examples/automotive/check_prediction.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Repeated and angled crossings |
 | [check_timing_transport.py](../examples/automotive/check_timing_transport.py) | gpt-6.2-sol | Regression | 0 | 7 | 0 | Distinguish a missing update from a drifting clock |
 
 ### `examples/automotive/acf`
