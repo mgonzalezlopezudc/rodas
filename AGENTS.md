@@ -32,3 +32,7 @@ Follow [the review workflow](tests/quality/README.md#review-a-change).
   for generated runs. Published reports must work without either directory
   for navigation. Keep runnable regression tests in the active suite and
   follow the review workflow above when changing them.
+
+## Documentation builds
+
+Run doc/build.py with the documentation environment's interpreter. The wrapper selects HTML output and passes -W to Sphinx internally. It accepts --manual-only to omit API generation or --preview for a separate incremental build. Passing Sphinx output flags or invented builder options to this wrapper fails argument parsing.
