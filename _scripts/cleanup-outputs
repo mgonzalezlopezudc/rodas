@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""Compact explicitly selected, idle RODAS outputs into verified local archives."""
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import stat
+import subprocess
+import tempfile
+
+
+def snapshot(path):
+    # Tar compares archived entries. Also detect additions during compression.
+    entries = {}
+    for directory, dirs, files in os.walk(path, onerror=fail):
+        for name in [".", *dirs, *files]:
+            item = Path(directory) / name
+            info = item.lstat()
+            if (item.name == ".git" or (stat.S_ISDIR(info.st_mode) and item.is_mount())
+                    or not (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)
+                            or stat.S_ISLNK(info.st_mode))):
+                raise ValueError(f"Cannot archive {item}")
+            entries[item] = (info.st_ino, info.st_ctime_ns, info.st_size)
+    return entries
+
+
+def fail(error):
+    raise error
+
+
+def check_path(path):
+    if (not (Path("out") in path.parents or Path("doc/_build") in path.parents)
+            or path.resolve() != Path.cwd() / path or not path.is_dir()
+            or ".." in path.parts):
+        raise ValueError(f"Expected a local directory below out/ or doc/_build/ at {path}")
+    if subprocess.check_output(["git", "--literal-pathspecs", "ls-files", "--", str(path)]):
+        raise ValueError(f"Tracked files under {path}")
+    archive = path.with_name(path.name + ".tar.zst")
+    if os.path.lexists(archive):
+        raise ValueError(f"Archive already exists at {archive}")
+    return archive
+
+
+def compact(path, archive, apply):
+    before = snapshot(path)
+    size = int(subprocess.check_output(["du", "-sB1", path]).split()[0])
+    print(f"{size / 2**20:8.1f} MiB  {path} -> {archive}", flush=True)
+    if not apply:
+        return
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        target = Path(tmp) / "backup.tar.zst"
+        subprocess.run(["tar", "--zstd", "-cf", target, path], check=True)
+        subprocess.run(["tar", "--zstd", "--compare", "-f", target], check=True)
+        if before != snapshot(path):
+            raise ValueError(f"Directory changed during archiving at {path}")
+        # Publish without overwriting an existing archive, even on concurrent runs.
+        target.chmod(0o600)
+        os.link(target, archive)
+    shutil.rmtree(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true", help="replace directories with verified archives")
+    mode.add_argument("--dry-run", action="store_true", help="show selected directories and sizes (default)")
+    parser.add_argument("paths", type=Path, nargs="+", help="idle directories relative to the repository root")
+    args = parser.parse_args()
+    if Path.cwd() != Path(__file__).resolve().parents[1]:
+        parser.error("Run from the RODAS root")
+    try:
+        targets = {p: check_path(p) for p in args.paths}
+        if any(parent in targets for p in targets for parent in p.parents):
+            parser.error("Select non-overlapping directories")
+        if not args.apply:
+            print("Dry run. Use --apply to replace these directories with archives.")
+        for path, archive in targets.items():
+            compact(path, archive, args.apply)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()

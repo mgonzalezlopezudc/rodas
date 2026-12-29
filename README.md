@@ -99,6 +99,33 @@ The [other four configurations](examples/can/) use the same network to carry lar
 
 Run `make check` for the Python tests and a selection of complete simulations. See [testing](tests/README.md) for individual fixtures.
 
+## Keeping local outputs manageable
+
+Keep the latest successful debug and release runs for each scenario set, along
+with any baselines, inputs or captures needed by a review. Once a replacement
+passes, compact superseded runs, temporary source copies and old documentation
+previews. Leave active builds, dependency environments and paths used by
+published reports in place. Check for running writers and links from other
+directories before selecting a folder.
+
+From the repository root, select idle directories under `out/` or
+`doc/_build/`. For example, if you have a finished run in `out/older-run`,
+preview its size before applying the change.
+
+```bash
+_scripts/cleanup-outputs --dry-run out/older-run
+_scripts/cleanup-outputs --apply out/older-run
+```
+
+The [cleanup command](_scripts/cleanup-outputs) defaults to a dry run. With
+`--apply`, it uses GNU tar and zstd to create a sibling archive and compares
+its contents with the originals before removing each directory. It refuses
+tracked files, nested Git repositories and existing archive names. Allow
+space for one compressed directory at a time. To restore the example when
+the original path is vacant, run `tar -xf out/older-run.tar.zst` from the
+repository root. These local archives remain ignored by Git. Keep evidence
+needed by other readers in [test reports](tests/reports/README.md).
+
 ## Documentation and history
 
 Read the [RODAS documentation](https://mgonzalezlopezudc.github.io/rodas/) or [build it locally](doc/README.md).
