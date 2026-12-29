@@ -1,0 +1,4 @@
+PASS bitmap=1 budget=3ms minimum=None candidates=['812:0', '812:1'] decision=selected
+PASS bitmap=1 budget=3ms minimum=5 candidates=['813:0', '813:1'] decision=drop
+PASS bitmap=1 budget=6ms minimum=5 candidates=['813:0', '813:1', '814:0', '814:1', '815:0', '815:1'] decision=selected
+PASS bitmap=1000 budget=6ms minimum=5 candidates=['812:0', '812:1'] decision=selected

@@ -6,14 +6,17 @@ namespace inet::someip {
 
 using namespace automotive::wire;
 
-static bool supportedType(uint8_t type)
+// AUTOSAR FO R22-11 Table 4.4 and PRS_SOMEIP_00367.
+static constexpr uint8_t TP_FLAG = 0x20;
+
+static bool supportedBaseType(uint8_t type)
 {
-    return type == 0 || type == 0x80 || type == 2 || type == 0x22;
+    return type == 0 || type == 1 || type == 2 || type == 0x80 || type == 0x81;
 }
 
 Bytes Frame::encode() const
 {
-    if (payload.size() > 65528 || !supportedType(type))
+    if (payload.size() > 65528 || !supportedBaseType(type & ~TP_FLAG))
         throw std::invalid_argument("Unsupported SOME/IP frame");
     Bytes data(16);
     put(data, 0, 2, service);
@@ -31,7 +34,7 @@ Bytes Frame::encode() const
 Frame Frame::decode(const Bytes& data)
 {
     if (data.size() < 16 || data.size() > 65544 || read(data, 4, 4) != data.size() - 8 ||
-        data[12] != 1 || data[13] != 1 || !supportedType(data[14]))
+        data[12] != 1 || data[13] != 1 || !supportedBaseType(data[14] & ~TP_FLAG))
         throw std::invalid_argument("Invalid SOME/IP frame");
     Frame f;
     f.service = read(data, 0, 2);
@@ -140,12 +143,12 @@ Subscription Subscription::decode(const Frame& f)
 
 std::vector<Frame> Frame::segment(size_t size) const
 {
-    if (!size || size > 1392 || size % 16 || type != 2 || payload.empty() || payload.size() > 65528)
+    if (!size || size > 1392 || size % 16 || !supportedBaseType(type) || payload.empty() || payload.size() > 65528)
         throw std::invalid_argument("Invalid TP segmentation");
     std::vector<Frame> result;
     for (size_t pos = 0; pos < payload.size(); pos += size) {
         auto end = std::min(pos + size, payload.size());
-        Frame f{service, method, client, session, 0x22, code, Bytes(4)};
+        Frame f{service, method, client, session, static_cast<uint8_t>(type | TP_FLAG), code, Bytes(4)};
         put(f.payload, 0, 4, pos | (end < payload.size()));
         f.payload.insert(f.payload.end(), payload.begin() + pos, payload.begin() + end);
         result.push_back(std::move(f));
@@ -153,9 +156,16 @@ std::vector<Frame> Frame::segment(size_t size) const
     return result;
 }
 
+Assembler::Assembler(uint16_t service, uint16_t method, uint8_t messageType) :
+    service(service), method(method), messageType(messageType)
+{
+    if (!supportedBaseType(messageType))
+        throw std::invalid_argument("Expected unsegmented SOME/IP message type");
+}
+
 std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f, int64_t nowMs)
 {
-    if (f.type != 0x22 || f.service != service || f.method != event)
+    if (f.type != (messageType | TP_FLAG) || f.service != service || f.method != method)
         return {};
     auto key = std::make_tuple(address, port, f.client);
     auto malformed = [&]() -> std::optional<Frame> {
@@ -200,7 +210,7 @@ std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f,
     if (!b.final || b.begin)
         return {};
     b.delivered = true;
-    f.type = 2;
+    f.type = messageType;
     f.payload = b.data;
     return f;
 }

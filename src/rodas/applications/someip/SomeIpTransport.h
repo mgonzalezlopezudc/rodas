@@ -29,8 +29,8 @@ struct Subscription {
     static Subscription decode(const Frame& frame);
 };
 
-// One configured event per assembler. The tuple separates peers sharing
-// an event ID and allows only one live session per peer.
+// One configured message ID and base type per assembler. The tuple separates
+// peers and allows only one live session per peer.
 class Assembler {
     struct Buffer {
         uint16_t session;
@@ -40,10 +40,11 @@ class Assembler {
         Bytes data;
     };
     std::map<std::tuple<uint32_t, uint16_t, uint16_t>, Buffer> buffers;
-    uint16_t service, event;
+    uint16_t service, method;
+    uint8_t messageType;
 
   public:
-    Assembler(uint16_t service, uint16_t event) : service(service), event(event) {}
+    Assembler(uint16_t service, uint16_t method, uint8_t messageType = 2);
     std::optional<Frame> accept(uint32_t address, uint16_t port, Frame segment, int64_t nowMs);
 };
 

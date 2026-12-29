@@ -68,6 +68,10 @@ void IsoTp::initialize(int stage)
             throw cRuntimeError("Invalid IsoTp txDl %d for CAN XL (max 2048)", txDl);
         extendedAddressing = par("extendedAddressing");
         targetAddress = static_cast<uint8_t>(par("targetAddress").intValue());
+        auto replyAddress = par("flowControlTargetAddress").intValue();
+        if (replyAddress < 0 || replyAddress > 255)
+            throw cRuntimeError("Invalid ISO-TP flowControlTargetAddress (expected 0..255)");
+        flowControlTargetAddress = static_cast<uint8_t>(replyAddress);
         paddingEnabled = par("paddingEnabled");
         paddingByte = static_cast<uint8_t>(par("paddingByte").intValue());
         blockSize = static_cast<uint8_t>(par("blockSize").intValue());
@@ -122,11 +126,11 @@ simtime_t IsoTp::decodeStMin(uint8_t stMinByte)
     return SimTime(127, SIMTIME_MS); // ISO 15765-2 reserved values -> max STmin (127 ms)
 }
 
-int IsoTp::roundToValidCanLength(int rawLen) const
+int IsoTp::roundToValidCanLength(int rawLen, CanFrameFormat format) const
 {
-    if (frameFormat == CAN_CBFF || frameFormat == CAN_CEFF)
+    if (format == CAN_CBFF || format == CAN_CEFF)
         return paddingEnabled ? 8 : std::min(rawLen, 8);
-    if (frameFormat == CAN_FBFF || frameFormat == CAN_FEFF) {
+    if (format == CAN_FBFF || format == CAN_FEFF) {
         if (rawLen <= 8)
             return paddingEnabled ? 8 : rawLen;
         static constexpr int fdLens[] = { 12, 16, 20, 24, 32, 48, 64 };
@@ -146,7 +150,7 @@ long IsoTp::sendCanPdu(uint32_t canId, const Ptr<IsoTpHeader>& hdr, const std::v
 
     int hdrBytes = static_cast<int>(hdr->getChunkLength().get<B>());
     int rawTotal = hdrBytes + static_cast<int>(data.size());
-    int paddedTotal = roundToValidCanLength(rawTotal);
+    int paddedTotal = roundToValidCanLength(rawTotal, frameFormat);
     std::vector<uint8_t> body = data;
     if (paddedTotal > rawTotal)
         body.resize(paddedTotal - hdrBytes, paddingByte);
@@ -350,7 +354,7 @@ long IsoTp::sendFlowControl(uint32_t canId, IsoTpFlowStatus fs)
     auto hdr = makeShared<IsoTpHeader>();
     hdr->setPciType(ISOTP_FC);
     hdr->setExtendedAddressing(extendedAddressing);
-    hdr->setTargetAddress(targetAddress);
+    hdr->setTargetAddress(flowControlTargetAddress);
     hdr->setFlowStatus(fs);
     hdr->setBlockSize(blockSize);
     hdr->setStMin(stMin);
@@ -362,6 +366,8 @@ void IsoTp::handleLowerPacket(Packet *packet)
 {
     auto canInd = packet->findTag<CanInd>();
     uint32_t canId = canInd ? canInd->getCanId() : 0;
+
+    const auto receivedFormat = canInd ? canInd->getFrameFormat() : frameFormat;
 
     // Pass through non-ISO-TP CAN frames directly to upperLayerOut (CanApp)
     bool matchesChannel = (canId == defaultRxCanId) || (txState != TxState::IDLE && canId == activeRxCanId);
@@ -394,6 +400,7 @@ void IsoTp::handleLowerPacket(Packet *packet)
         if (pci == 0) {
             parsed->setPciType(ISOTP_SF);
             parsed->setDataLength(low != 0 ? low : (pos < bytes.size() ? bytes[pos++] : 0));
+            parsed->setChunkLength(B(pos));
         }
         else if (pci == 1 && pos < bytes.size()) {
             parsed->setPciType(ISOTP_FF);
@@ -424,7 +431,7 @@ void IsoTp::handleLowerPacket(Packet *packet)
             return;
         std::vector<uint8_t> payload(bytes.begin() + pos, bytes.end());
         switch (parsed->getPciType()) {
-            case ISOTP_SF: handleIncomingSf(parsed, payload, canId); break;
+            case ISOTP_SF: handleIncomingSf(parsed, payload, canId, receivedFormat); break;
             case ISOTP_FF: handleIncomingFf(parsed, payload, canId); break;
             case ISOTP_CF: handleIncomingCf(parsed, payload, canId); break;
             case ISOTP_FC: handleIncomingFc(parsed, canId); break;
@@ -439,7 +446,7 @@ void IsoTp::handleLowerPacket(Packet *packet)
         return;
 
     switch (hdr->getPciType()) {
-        case ISOTP_SF: handleIncomingSf(hdr, payload, canId); break;
+        case ISOTP_SF: handleIncomingSf(hdr, payload, canId, receivedFormat); break;
         case ISOTP_FF: handleIncomingFf(hdr, payload, canId); break;
         case ISOTP_CF: handleIncomingCf(hdr, payload, canId); break;
         case ISOTP_FC:
@@ -448,11 +455,25 @@ void IsoTp::handleLowerPacket(Packet *packet)
     }
 }
 
-void IsoTp::handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId)
+void IsoTp::handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId, CanFrameFormat receivedFormat)
 {
+    // ISO 15765-2:2024 9.6.2.2. Validate before resetting a live transfer.
+    const auto len = hdr->getDataLength();
+    if (len == 0 || len > payload.size())
+        return;
+    if (receivedFormat != CAN_XL) {
+        const int addressBytes = hdr->getExtendedAddressing() ? 1 : 0;
+        const int headerBytes = hdr->getChunkLength().get<B>();
+        const int canLength = headerBytes + payload.size();
+        // Tables 13 and 14 allocate each length to the smallest legal DLC.
+        // Only a short padded frame can use more space than that.
+        const int pciBytes = len <= 7u - addressBytes ? 1 : 2;
+        if (headerBytes != addressBytes + pciBytes ||
+            canLength != roundToValidCanLength(headerBytes + len, receivedFormat))
+            return;
+    }
     if (rxState != RxState::IDLE)
         resetRx();
-    uint32_t len = std::min<uint32_t>(hdr->getDataLength(), static_cast<uint32_t>(payload.size()));
     std::vector<uint8_t> sdu(payload.begin(), payload.begin() + len);
     if (confirmEveryFrame) {
         notifyTransport("receiving", canId);

@@ -1,0 +1,37 @@
+requirement,role,condition,expectation,implementation,related_claims,limit_or_control
+00055,codec,Plain or TP frame,Use assigned Table 4.4 octet,Frame::encode and Frame::decode,someip-types,Exercise reserved values separately
+00367,sender,Segmentation,Set bit 5 without changing other type bits,Frame::segment,someip-types,Check recursive segmentation rejection
+00720,originator,TP enabled,Assign distinct session to original message,caller,,Session allocation is outside the segmenter
+00721,sender,Multiple segments,Keep original session,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00722,sender,Every segment,Set TP flag,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00723,sender,Segment header,Place four-byte TP header immediately after base header,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00931,codec,TP header,Use network byte order,Frame::segment and Assembler::accept,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00724,sender,Offset field,Encode upper 28 bits of byte position,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00725,sender,Payload position,Use offset from original payload start,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00726,sender,Reserved flags,Write zero,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00726,receiver,Reserved flags nonzero,Ignore them,Assembler::accept,someip-overlap,Check all combinations on a middle piece
+00727,sender,Finality,Set more flag except on final piece,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00728,sender,Length field,Include TP header in segment length,Frame::encode,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00729,sender,Nonfinal piece,Align payload to 16 bytes,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00730,sender,Maximum aligned UDP piece,Bound data to 1392 bytes,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00731,sender,Header identity,Retain original IDs versions and code,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently
+00732,originator,Segmentation enabled,Only segment configured messages,WheelSpeed.cc,,Check transport choice when segmentation disabled
+00733,sender,Multiple pieces,Send in ascending order,Frame::segment,someip-tp,Check actual UDP egress order
+00734,sender,More flag set,Keep nonfinal sizes equal,Frame::segment,someip-tp,Exercise additional configured sizes
+00735,sender,Within allowed limits,Attempt maximum size,Frame::segment,someip-tp,Default size only
+00736,sender,Transmit sequence,Avoid overlap and duplication,Frame::segment,,Trace UDP intervals including repeats
+00738,receiver,Incoming piece,Match configured message ID versions and base type,Assembler::accept and Frame::decode,someip-type-match,Only type varied in the new check
+00740,receiver,Concurrent clients,Keep separate reassembly contexts,Assembler::accept,someip-parallel,Vary port and client separately from address
+00741,receiver,Subsequent original,Distinguish by session,Assembler::accept,someip-parallel,Check rollover
+00742,receiver,Session differs,Start new assembly with optional discard of old,Assembler::accept,someip-parallel someip-overlap,Discard is the chosen policy
+00743,receiver,Buffer limit,Respect configured capacity,Assembler::accept,,Probe byte and peer limits separately
+00744,receiver,Delivery,Require complete data within size limit,Assembler::accept,someip-type-match someip-tp,Exercise gaps at limit
+00745,receiver,Completion,Take code from last piece used,Assembler::accept,someip-code-order,Only the deliberately inconsistent error response distinguishes code sources
+00746,receiver,Completed message,Remove TP flag,Assembler::accept,someip-type-match,Five types with two ascending pieces
+00747,receiver,Ordered arrivals,Accept ascending and descending,Assembler::accept,someip-tp,Descending tested on notifications
+00749,receiver,Gap detected,Cancel affected assembly,Assembler::accept,someip-tp,Verify parallel valid stream survives
+00750,receiver,Same buffer,Interleaving different originals unsupported,Assembler::accept,someip-parallel,Do not require concurrent sessions on one key
+00751,receiver,Different message IDs,Use separate buffers,one Assembler per configured ID,,Exercise concurrent IDs on one socket
+00752,receiver,Overlap or repeat,Last write wins,Assembler::accept,someip-overlap someip-parallel,Exercise changed bytes at both ends
+00753,receiver,Conflicting duplicate,Optional configurable cancellation,Assembler::accept,,Optional behavior omitted in overwrite profile
+00754,receiver,Malformed segment,Handle obvious errors safely,Assembler::accept,someip-parallel,Check empty data and out-of-range offsets

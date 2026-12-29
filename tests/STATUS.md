@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**All 24 native fixtures in the automotive comparison review passed in debug and release. Seven standards questions remain open.** Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**All 213 native fixtures passed in extended release. The four new checks also passed in extended debug.** The [standards assessment](reports/conformance/README.md) explains the seven open questions and distinguishes peer agreement from standards evidence. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Transport and PC5 boundaries, 29 December 2026](reports/black-box/23/README.md) | Four independently reviewed files cover ten claims. PC5 passed in both modes on both INET builds. | Extended return addressing, Single Frame lengths, all five SOME/IP message type pairs and PC5 selection deadlines. |
 | [Hybrid, PC5 and MEC cooperation, 29 December 2026](reports/black-box/21/README.md) | 26 scenarios passed in both modes on both INET variants. | Handover reception gaps, one-way radio failure, sidelink collisions and retries, crossing and platoon requests. |
 | [Cellular warning delivery, 29 December 2026](reports/black-box/20/README.md) | 12 release runs passed on each INET build. | Four independently reviewed claims covering serving cells, packet reception, relay timing and brake actuation. |
 | [Crossing prediction, 29 December 2026](reports/black-box/19/README.md) | 62 extended release runs passed. All 35 core rows matched debug. | Five independently reviewed claims and five altered traces rejected. The study retains the adverse near-miss result. |
@@ -60,16 +61,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**68 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**72 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 32 | 315 |
-| Regression | 154 | 819 |
-| Mixed | 82 | — |
+| Supported | 33 | 320 |
+| Regression | 156 | 824 |
+| Mixed | 83 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **275** | **1141** |
+| **Total** | **279** | **1151** |
 
 ## Open claims
 
@@ -155,20 +156,20 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/cellular`](#testsmisccellular) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`tests/misc/cellular`](#testsmisccellular) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
 | [`tests/module`](#testsmodule) | 20 | 0 | 19 | 1 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 39 | 4 | 8 | 27 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 69 | 28 | 28 | 13 | 0 | 0 |
-| [`tests/protocol/isotp`](#testsprotocolisotp) | 7 | 0 | 3 | 2 | 0 | 2 |
+| [`tests/protocol/isotp`](#testsprotocolisotp) | 9 | 1 | 4 | 2 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 14 | 0 | 3 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/protocol/lin`](#testsprotocollin) | 3 | 0 | 0 | 3 | 0 | 0 |
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 19 | 0 | 9 | 10 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 20 | 0 | 9 | 11 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -397,6 +398,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 10 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
+| [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
 
 ### `tests/misc/featurestate`
 
@@ -589,8 +591,10 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [DiagnosticConfirmations.test](protocol/isotp/DiagnosticConfirmations.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | One unconfirmed data frame and terminal indication for a scripted diagnostic route |
 | [Iso15765CanFdAndAddressing.test](protocol/isotp/Iso15765CanFdAndAddressing.test) | Baseline | Unresolved | 1 | 1 | 1 | Does extended addressing require the target in the first CAN data byte? |
+| [Iso15765ExtendedReply.test](protocol/isotp/Iso15765ExtendedReply.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Extended addressing sends CTS to the configured return target |
 | [Iso15765FlowControlAndTimers.test](protocol/isotp/Iso15765FlowControlAndTimers.test) | Baseline | Mixed | 5 | 3 | 0 | Exceeding the receiver buffer by one byte produces overflow and stops further segmented transmission |
 | [Iso15765InternalLoopback.test](protocol/isotp/Iso15765InternalLoopback.test) | Baseline | Regression | 0 | 4 | 0 | Internal loopback leaves the bus silent and a normal sender activates the observers |
+| [Iso15765SfLengths.test](protocol/isotp/Iso15765SfLengths.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Classical Single Frame lengths with padding or optimization |
 | [Iso15765SingleAndMultiFrame.test](protocol/isotp/Iso15765SingleAndMultiFrame.test) | gpt-6.2-sol | Unresolved | 8 | 6 | 1 | Which filler values does the applicable padding profile permit? |
 | [Iso15765Timeouts.test](protocol/isotp/Iso15765Timeouts.test) | Baseline | Mixed | 3 | 3 | 0 | The sender flow-control timer starts at FF confirmation and reaches its configured one-second lower bound without a grant |
 | [Iso15765WrongSequence.test](protocol/isotp/Iso15765WrongSequence.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Reject a skipped or repeated consecutive frame and accept a fresh segmented message |
@@ -681,6 +685,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
 | [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |
+| [SomeIpMessageTypes_1.test](unit/SomeIpMessageTypes_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Plain and segmented message type octets |
 | [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

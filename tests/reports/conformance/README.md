@@ -1,0 +1,54 @@
+# RODAS standards assessment
+
+**Three transport changes and one optional radio setting now have independent regression evidence. Seven questions about the cited standards remain open.** The 29 December 2026 assessment covers a working tree based on `c0bca707`. For the execution record, see [black-box review 23](../black-box/23/README.md).
+
+## What changed?
+
+| Question | Finding and action |
+| --- | --- |
+| Can an ISO-TP receiver reply to a different address? | A destination byte identifies the receiver, so it cannot tell the receiver where to send a grant. A [configurable return address](isotp.md#changes-after-the-baseline) now handles asymmetric peers. |
+| Can an invalid Single Frame interrupt a valid transfer? | RODAS now validates the length before resetting reassembly. The [boundary checks](../black-box/23/README.md) include all seven long CAN FD sizes. |
+| Which SOME/IP messages can be segmented? | The [transport codec](../../../src/rodas/applications/someip/SomeIpTransport.cc) now handles requests, requests without replies, notifications, responses and errors. The receiver matches the configured base type and restores it on delivery. Existing two-argument assemblers still receive notifications. Application-specific RPC behavior remains unchanged. |
+| Can the radio report a slot too late for an application? | Yes. A [3 ms budget](interop.md#when-the-two-pc5-selectors-disagree) exposed a difference from 5G-LENA despite equal candidate counts. An optional Release 16 minimum now allows the radio to report the slot before the sender checks the completion deadline. |
+
+## How to read the matrix
+
+Begin with [profiles.csv](profiles.csv). The 80 rows identify an endpoint role, behavior, source, implementation or scenario, related claim IDs and a discriminating follow-up. Some rows identify an edition that still needs to be selected or a profile that has no direct test. A linked scenario may exercise a private message, a configured policy or a simplified physical model. Use the [claim register](../../quality/claims.csv) for the actual verdict and its scope.
+
+The [clause inventory](clauses.csv) starts from documents independently of existing tests. It records 15,722 clause locations from [29 structured indexes](sources.csv) and 2,388 numbered PDF bookmarks from [14 additional documents](supplement.csv). PDF pages count from the cover. This is a navigation index. A heading can introduce multiple requirements, an optional feature or an informative example. An empty evidence cell means the mapping has not established a link. It says nothing about whether the implementation meets that clause. The inventory also omits headings that the extractor or publisher bookmarks missed. For example, the IEEE 802.11-2024 index omits §27.3.11.7.3, which the [wireless review](wireless.md#radio-121--ngv-sig-crc-order) addresses directly.
+
+The [SOME/IP transport assessment](someip.csv) goes one level deeper. It covers the 33 numbered specification items in AUTOSAR FO R22-11 §4.2.1.4 and two message-type definitions from the preceding text. Read `00726` as `PRS_SOMEIP_00726`. It has separate sender and receiver rows because the sender clears the reserved bits while the receiver ignores them. The 36 rows include optional behaviors, limits and uncovered cases. For instance, one peer can send a valid sequence using session 7 even if its allocator reuses 7 for every message. The wire vector alone cannot verify allocation across messages.
+
+Run the following from the repository root with Python 3 to generate two local views. No external documents are required for this step.
+
+```bash
+python3 _scripts/conformance-matrix.py
+```
+
+* `out/conformance/matrix/clauses.csv` retains all 18,110 locations and adds profile names, literal claim references and source hashes. The literal matcher recognizes explicit dotted numbers under selected edition prefixes. It does not expand ranges or transfer a citation to related clauses.
+* `out/conformance/matrix/evidence.csv` joins profile and requirement rows to file paths, observations, references and verdicts. The same claim may occur more than once. The snapshot links all 320 supported and seven unresolved claims, plus selected regression evidence. It leaves the remaining regression claims in the register. A literal citation helps locate a test and does not establish that the test covers an entire requirement.
+
+To check provenance, supply the matching standards-tools output and folders containing the supplemental PDFs named in the manifest. The local run used the shared automotive archive and the [pinned Release 16 sources](../../../integrations/simu5g/sidelink/model.md). The optional PDF check requires Poppler's `pdftohtml`.
+
+```bash
+python3 _scripts/conformance-matrix.py --corpus ../inet-standards/processed \
+    --pdf-dir ../inet-standards --pdf-dir out/conformance/standards
+```
+
+The five standards-tools collections reported fresh indexes. The generator checked the node-file hashes, source identities and page references, the SOME/IP section text hash and requirement set, and the supplemental PDF hashes and numbered bookmarks. The offline and source-verified exports matched byte for byte. In separate checks, removing requirement `00931` and replacing a recorded index hash each caused verification to fail as expected.
+
+## Which questions remain open?
+
+| Claims | Evidence obtained | Missing evidence |
+| --- | --- | --- |
+| [mixed-012 and mixed-038](isotp.md) | Linux SocketCAN reproduced both target bytes, two filler values and reverse Flow Control. AUTOSAR CanTp describes the destination byte. | The complete ISO 15765-2:2024 §§10.3.4 and 11.3.2 are needed to settle the mapping and filler permissions in that edition. |
+| [radio-057 and radio-090](wireless.md) | Separate geographic axes agree with the area definition. Vanetza agrees with offsets 36–39 for the congestion field. | ETSI tables disagree about the second dimension and field position. |
+| [radio-NV01](wireless.md) | The reported time is indefinite at exactly one hour to avoid wrapping to the current tick. | Clarification of the equality case in the DSRC TimeMark definition. |
+| [radio-112](wireless.md) | The original amendment names the control-response rule, supporting the conditional 2 µs substitution. | Corrected 2024 cross-reference and an explicit triggering subtype check. |
+| [radio-121](wireless.md) | Reading the HE example in the figure's input order reproduces the printed four bits. | A serial NGV vector identifying how the field indices map to polynomial input order. |
+
+## Limits of the assessment
+
+The [independent exchanges](interop.md) cover particular messages with Vanetza and the resource-selection stage with 5G-LENA. The Linux ISO-TP checks used kernel sockets on a virtual bus. No result validates physical signaling, general radio performance or driving safety.
+
+A project-wide conformance percentage would require a decision on each applicable obligation for each claimed role and edition. The remaining work includes that classification outside SOME/IP-TP, licensed SAE and ISO references, interoperable IVIM encoding, full network management and freshness synchronization, and broader PC5 scheduling, coding and propagation comparisons. The [profile rows](profiles.csv) specify the next observation for each area. The [automotive extension results](../../../plan/pending/automotive-network-extensions.md#implementation-results) provide additional scenario limits.

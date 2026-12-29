@@ -58,6 +58,7 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
     uint32_t defaultRxCanId = 0x7E8;                 ///< Default CAN ID monitored for incoming ISO-TP frames.
     int txDl = 8;                                    ///< Maximum CAN payload length (`TX_DL`) in bytes.
     bool extendedAddressing = false;                 ///< Use ISO 15765-2 extended addressing (1-byte target address).
+    uint8_t flowControlTargetAddress = 0;            ///< Peer address for FC replies.
     uint8_t targetAddress = 0;                       ///< Local/default extended addressing byte (`N_TA`).
     bool paddingEnabled = true;                      ///< Pad short frames up to valid CAN/CAN FD DLC lengths.
     uint8_t paddingByte = 0xCC;                      ///< Byte value used for padding unused frame bytes.
@@ -263,8 +264,9 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
      * @param hdr Parsed ISO-TP SF header.
      * @param payload Payload bytes following the header.
      * @param canId Source CAN identifier.
+     * @param receivedFormat Frame format observed on the incoming CAN interface.
      */
-    void handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId);
+    void handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId, can::CanFrameFormat receivedFormat);
 
     /**
      * Processes a received First Frame (FF), validates buffer capacity, and
@@ -331,12 +333,13 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
 
     /**
      * Rounds a raw CAN PDU byte length up to a valid DLC length for the
-     * configured `frameFormat` (applying `paddingEnabled` when <= 8 bytes).
+     * given frame format (applying `paddingEnabled` when <= 8 bytes).
      *
      * @param rawLen Unpadded PDU length in bytes (header + payload).
+     * @param format Incoming or outgoing CAN frame format.
      * @return Valid CAN/CAN FD/CAN XL frame payload length in bytes.
      */
-    int roundToValidCanLength(int rawLen) const;
+    int roundToValidCanLength(int rawLen, can::CanFrameFormat format) const;
 
     /**
      * Decodes an ISO 15765-2 `STmin` byte into a simulation time duration.

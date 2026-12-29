@@ -20,6 +20,9 @@ simple Mode2Pool extends SimpleModule
         int subchannels = default(2);
         int selectionStartSlots = default(2);
         int selectionEndSlots = default(12);
+        // Zero filters by completion before sensing. Values 1, 5, 10 and 20
+        // apply the Release 16 minimum to the inclusive radio window first.
+        int selectionWindowMinSlots = default(0);
         double sensingWindow @unit(s) = default(100ms);
         int sensingProcessingSlots = default(1);
         double reservationPeriod @unit(s) = default(100ms);

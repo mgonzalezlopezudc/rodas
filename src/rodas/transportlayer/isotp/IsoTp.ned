@@ -26,7 +26,9 @@ import rodas.transportlayer.isotp.contract.IIsoTp;
 // CAN FD up to 64, including transport headers. The experimental CAN XL
 // extension supports up to 2048. Options include CAN FD rate switching (`brs`),
 // length escape fields, padding and extended addressing (`extendedAddressing`,
-// `targetAddress`).
+// `targetAddress`). When addresses differ by direction, set `targetAddress`
+// to the local receive address and `flowControlTargetAddress` to the peer.
+// A First Frame carries only the destination, so it cannot supply the return address.
 //
 // Ordinary CAN traffic tagged with ~CanReq or ~CanInd passes through without
 // segmentation.
@@ -47,7 +49,8 @@ simple IsoTp extends SimpleModule like IIsoTp
         int txDl @unit(B) = default(8B); // maximum CAN payload length (TX_DL): 8 B for Classical CAN, up to 64 B for CAN FD, or up to 2048 B for CAN XL
         bool extendedAddressing = default(false); // enable ISO 15765-2 extended addressing (1-byte N_TA prefix before N_PCI)
         int targetAddress = default(0); // default Network Target Address (N_TA) byte when extendedAddressing is true
-        bool paddingEnabled = default(true); // pad short ISO-TP CAN frames to valid Classical CAN (8 B) or CAN FD DLC sizes
+        int flowControlTargetAddress = default(targetAddress); // peer N_TA for extended FC replies, defaults to symmetric addressing
+        bool paddingEnabled = default(true); // pad short frames to 8 B and require this on SF reception. Longer FD frames always round up to a legal DLC
         int paddingByte = default(0xCC); // byte value written into padding bytes when paddingEnabled is true
         int blockSize = default(0); // advertised Flow Control Block Size (BS); 0 requests unlimited CFs per block
         int stMin = default(0); // advertised Flow Control Separation Time Minimum (STmin: 0x00..0x7F ms, or 0xF1..0xF9 for 100..900 us)

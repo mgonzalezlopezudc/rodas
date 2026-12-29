@@ -1,0 +1,124 @@
+%description:
+ISO 15765-2:2024 section 9.6.2.2, Tables 13 and 14.
+Exercise both sides of each CAN FD Single Frame length range, plus
+Classical CAN padding and optimization, with normal or extended addressing.
+
+%extraargs: -r 0..3
+
+%includes:
+#include "ProtocolTest.h"
+#include "inet/common/ProtocolTag_m.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::isotp;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const bool extended = run >= 2;
+    const bool padded = run % 2 == 0;
+    const auto incoming = on("receiver.isotp").signal("packetReceivedFromLower");
+    const auto delivered = on("receiver.isotp").signal("packetSentToUpper");
+    ProtocolTest test("iso15765_sf_lengths");
+    test.meanwhile(exactlyTimes(33, EventPattern(incoming).within(0.099)))
+        .meanwhile(exactlyTimes(16, EventPattern(delivered).within(0.099)));
+
+    int index = 0;
+    auto send = [&](int dlc, int size, int length, bool escape, bool accept) {
+        const uint8_t marker = ++index;
+        std::vector<uint8_t> bytes;
+        if (extended)
+            bytes.push_back(0x55);
+        if (escape)
+            bytes.push_back(0);
+        bytes.push_back(length);
+        // Keep the second PCI byte valid if a decoder overlooks the
+        // nonzero low nibble on a long frame.
+        if (dlc > 8 && !escape)
+            bytes.push_back(8);
+        bytes.resize(size, marker);
+        test.act(action().at(index * 0.002).run<cSimpleModule>("peer.app[0]", [bytes, dlc](cSimpleModule& app) {
+            cContextSwitcher context(&app);
+            auto packet = new Packet("scripted-frame", makeShared<BytesChunk>(bytes));
+            auto req = packet->addTag<can::CanReq>();
+            req->setFrameFormat(dlc > 8 ? can::CAN_FBFF : can::CAN_CBFF);
+            req->setCanId(0x7e0);
+            req->setDlc(dlc);
+            packet->addTag<DispatchProtocolReq>()->setProtocol(&can::protocol);
+            app.send(packet, "socketOut");
+        })).once(EventPattern(incoming).assertEvent([bytes](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes() == bytes;
+        }).within(0.0015));
+        if (accept)
+            test.once(EventPattern(delivered).assertEvent([=](const MatchContext& c) {
+                return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(length, marker);
+            }).within(0.0002));
+    };
+    send(8, 8, 7 - extended, false, true);
+    send(8, 8, 2, false, padded);
+    send(3 + extended, 3 + extended, 2, false, !padded);
+    send(8, 8, 2, true, false);
+    send(9, 12, 4, false, false);
+    struct Range { int dlc, bytes, minimum, maximum; };
+    for (Range row : {Range{9,12,8,10}, Range{10,16,11,14}, Range{11,20,15,18},
+                      Range{12,24,19,22}, Range{13,32,23,30}, Range{14,48,31,46}, Range{15,64,47,62}}) {
+        int low = row.minimum - extended, high = row.maximum - extended;
+        send(row.dlc, row.bytes, low - 1, true, false);
+        send(row.dlc, row.bytes, low, true, true);
+        send(row.dlc, row.bytes, high, true, true);
+        send(row.dlc, row.bytes, high + 1, true, false);
+    }
+    return test;
+}
+
+%activity:
+EV << "iso15765_sf_lengths compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.physicallayer.wired.can.CanBus;
+
+network IsoTpSfLengthsNet
+{
+    submodules:
+        tester: RodasProtocolTester;
+        bus: CanBus;
+        peer: CanNode;
+        receiver: CanNode;
+    connections:
+        peer.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = IsoTpSfLengthsNet
+sim-time-limit = 100ms
+*.receiver.isotp.extendedAddressing = ${false,true}
+*.receiver.isotp.paddingEnabled = ${true,false}
+*.receiver.isotp.targetAddress = 0x55
+seed-set = 0
+*.bus.nominalBitrate = 500kbps
+*.*.can[0].bitrate = 500kbps
+*.peer.numApps = 1
+*.peer.app[0].receiveEnabled = true
+*.receiver.isotp.typename = "IsoTp"
+*.receiver.isotp.txCanId = 0x7e8
+*.receiver.isotp.rxCanId = 0x7e0
+*.receiver.numApps = 1
+*.receiver.app[0].useIsoTp = true
+*.receiver.app[0].receiveEnabled = true
+
+%contains: stdout
+PROTOCOLTEST iso15765_sf_lengths: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso15765_sf_lengths: FAIL

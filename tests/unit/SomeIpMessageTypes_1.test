@@ -1,0 +1,57 @@
+%description:
+SOME/IP message types and configured TP reassembly (AUTOSAR FO R22-11)
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+struct Types { uint8_t plain, segmented; };
+// Table 4.4. Use literal wire values independently of the sender.
+for (Types t : {Types{0x00, 0x20}, Types{0x01, 0x21}, Types{0x02, 0x22},
+                Types{0x80, 0xa0}, Types{0x81, 0xa1}}) {
+    const uint16_t method = t.plain == 2 ? 0x8001 : 1;
+    const uint8_t code = t.plain == 0x81 ? 1 : 0;
+    Bytes data(1393, 0x55);
+    data.back() = 0xfe;
+    Frame original{0x1234, method, 0, 7, t.plain, code, data};
+    auto wire = original.encode();
+    require(wire.at(14) == t.plain && Frame::decode(wire).type == t.plain, "plain type");
+    auto segments = original.segment();
+    require(segments.size() == 2, "two pieces");
+
+    // Feed the receiver independent datagrams, with a foreign final segment
+    // between the two matching segments from the same client and session.
+    Bytes first{0x12,0x34,uint8_t(method >> 8),1, 0,0,5,0x7c, 0,0,0,7, 1,1,t.segmented,code, 0,0,0,1};
+    first.resize(1412, 0x55);
+    Bytes last{0x12,0x34,uint8_t(method >> 8),1, 0,0,0,13, 0,0,0,7, 1,1,t.segmented,code, 0,0,5,0x70,0xfe};
+    require(segments[0].encode() == first && segments[1].encode() == last, "complete wire vectors");
+    Assembler receiver(0x1234, method, t.plain);
+    auto result = receiver.accept(1, 30502, Frame::decode(first), 0);
+    require(!result, "incomplete");
+    auto foreign = last;
+    foreign[14] = t.segmented == 0x20 ? 0xa0 : 0x20;
+    result = receiver.accept(1, 30502, Frame::decode(foreign), 1);
+    require(!result, "different type");
+    result = receiver.accept(1, 30502, Frame::decode(last), 2);
+    require(result && result->type == t.plain && result->code == code && result->payload == data, "restored message");
+    // A changed return code distinguishes the last arrival from the piece
+    // carrying the final offset. This deliberately violates sender consistency.
+    if (t.plain == 0x81) {
+        Assembler reverse(0x1234, method, t.plain);
+        result = reverse.accept(1, 30502, Frame::decode(last), 0);
+        require(!result, "tail alone");
+        first[15] = 2;
+        result = reverse.accept(1, 30502, Frame::decode(first), 1);
+        require(result && result->code == 2 && result->payload == data, "last arrival code");
+    }
+}
+EV << "Verified SomeIpMessageTypes\n";
+
+%contains: stdout
+Verified SomeIpMessageTypes

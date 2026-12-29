@@ -89,7 +89,7 @@ class Mode2Pool : public SimpleModule
     std::map<Slot, SlotWork> work;
     cMessage *slotEnd = nullptr;
     int reservationMs, reservationSlots, sensingSlots, sensingProcessingSlots;
-    int subchannels, selectionStart, selectionEnd, retainedPercent, counterOverride;
+    int subchannels, selectionStart, selectionEnd, selectionWindowMin, retainedPercent, counterOverride;
     int feedbackPeriod, feedbackMinGap, maxRetransmissions, maxPayloadBytes;
     double frequency, txPowerDbm, noisePower, controlThreshold, secondStageThreshold, dataThreshold;
     double feedbackThreshold, keepProbability, sourceCompetitorLoss;
@@ -170,6 +170,11 @@ void Mode2Pool::initialize()
     subchannels = par("subchannels");
     selectionStart = par("selectionStartSlots");
     selectionEnd = par("selectionEndSlots");
+    selectionWindowMin = par("selectionWindowMinSlots");
+    // TS 38.331 SL-SelectionWindowConfig-r16, one priority-independent value at 15 kHz.
+    if (selectionWindowMin != 0 && selectionWindowMin != 1 && selectionWindowMin != 5 &&
+        selectionWindowMin != 10 && selectionWindowMin != 20)
+        throw cRuntimeError("Expected selectionWindowMinSlots of 0, 1, 5, 10 or 20");
     retainedPercent = par("retainedPercent");
     counterOverride = par("reselectionCounter");
     keepProbability = par("keepProbability");
@@ -343,7 +348,11 @@ std::vector<Mode2Pool::Resource> Mode2Pool::candidates(int sender, Slot now, sim
 {
     auto& station = stations[sender];
     pruneSensing(station, now);
-    const auto last = std::min(now + selectionEnd, deadline.inUnit(SIMTIME_MS) - 1);
+    // TS 38.214 8.1.4 step 1 caps the inclusive window end at the remaining
+    // budget. The original profile first removes slots that finish too late.
+    const Slot deadlineSlot = deadline.inUnit(SIMTIME_MS);
+    const Slot last = selectionWindowMin == 0 ? std::min(now + selectionEnd, deadlineSlot - 1) :
+                      std::min(now + std::max(selectionEnd, selectionWindowMin), deadlineSlot);
     const auto sensingEnd = now - sensingProcessingSlots; // Exclusive.
     std::vector<Candidate> grid;
     for (Slot slot = now + selectionStart; slot <= last; ++slot) {
@@ -407,9 +416,19 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
 {
     auto& station = stations[sender];
     auto& grant = station.grant;
+    // Keep the receiver's completion deadline separate from the radio report.
+    // In particular, trimming before sensing could trigger a different step 5a reset.
+    auto eligibleResources = [&](int repetitions, bool reevaluate) {
+        auto resources = candidates(sender, now, deadline, repetitions, reevaluate);
+        if (selectionWindowMin != 0)
+            resources.erase(std::remove_if(resources.begin(), resources.end(), [&](const Resource& resource) {
+                return timeOf(physical(resource.logical) + 1) > deadline;
+            }), resources.end());
+        return resources;
+    };
     if (initial && grant && (grant->remaining > 0 || (keepProbability > 0 && uniform(0, 1) < keepProbability))) {
         const int remaining = grant->remaining > 0 ? grant->remaining : newCounter();
-        const auto eligible = candidates(sender, now, deadline, remaining, true);
+        const auto eligible = eligibleResources(remaining, true);
         if (std::find(eligible.begin(), eligible.end(), grant->next) != eligible.end()) {
             grant->remaining = remaining;
             EV_INFO << "mode2 grant tx=" << role(sender) << " action=keep remaining=" << grant->remaining << endl;
@@ -417,7 +436,7 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
         }
     }
     const int repetitions = initial ? newCounter() : 1;
-    const auto eligible = candidates(sender, now, deadline, repetitions, false);
+    const auto eligible = eligibleResources(repetitions, false);
     if (eligible.empty())
         return {};
     const auto index = station.preference < 0 ? intuniform(0, eligible.size() - 1) :
