@@ -16,17 +16,29 @@ simsignal_t CanNmDemo::serviceConfirmationSignal = registerSignal("serviceConfir
 
 CanNmDemo::~CanNmDemo()
 {
-    cancelAndDelete(repeatRequest);
+    cancelAndDelete(repeatRequest); cancelAndDelete(coordinatorSet); cancelAndDelete(coordinatorClear);
     cancelAndDelete(requestEvent); cancelAndDelete(releaseEvent);
     cancelAndDelete(repeatEvent); cancelAndDelete(secondRequestEvent); cancelAndDelete(serviceEvent); cancelAndDelete(cycleEvent);
-    cancelAndDelete(timeoutEvent); cancelAndDelete(sleepEvent);
+    cancelAndDelete(timeoutEvent); cancelAndDelete(sleepEvent); cancelAndDelete(txTimeoutEvent);
+    if (trackConfirmation) { unsubscribe(packetSentSignal, this); getParentModule()->unsubscribe(registerSignal("canTransmissionConfirmed"), this); }
 }
 void CanNmDemo::initialize(int stage)
 {
     CanApp::initialize(stage);
     if (stage == INITSTAGE_LOCAL) {
         nm.configure(*this);
+        trackConfirmation = par("trackTxConfirmation");
+        if (trackConfirmation) {
+            if (!nm.enabled() || simtime_t(par("txConfirmationTimeout")) <= SIMTIME_ZERO)
+                throw cRuntimeError("Confirmation tracking requires the NM profile and a positive timeout");
+            txTimeoutEvent = new cMessage("nmTxTimeout");
+            subscribe(packetSentSignal, this);
+            getParentModule()->subscribe(registerSignal("canTransmissionConfirmed"), this);
+        }
         repeatRequest = new cMessage("repeatRequest");
+        coordinatorSet = new cMessage("coordinatorSet"); coordinatorClear = new cMessage("coordinatorClear");
+        if (!nm.enabled() && (par("coordinatorSetAt").doubleValue() >= 0 || par("coordinatorClearAt").doubleValue() >= 0))
+            throw cRuntimeError("Coordinator signaling requires the NM profile");
         repeatTime = par("repeatTime"); cycleTime = par("cycleTime");
         timeoutTime = par("nmTimeout"); waitTime = par("waitSleepTime");
         nmBase = par("nmBase").intValue();
@@ -54,6 +66,9 @@ void CanNmDemo::handleStartOperation(LifecycleOperation *operation)
         refreshTimeout();
         scheduleAt(simTime(), cycleEvent);
     }
+    simtime_t setAt = par("coordinatorSetAt"), clearAt = par("coordinatorClearAt");
+    if (setAt >= simTime()) scheduleAt(setAt, coordinatorSet);
+    if (clearAt >= simTime()) scheduleAt(clearAt, coordinatorClear);
     simtime_t repeatAt = par("repeatRequestAt");
     if (repeatAt >= simTime()) scheduleAt(repeatAt, repeatRequest);
     simtime_t requestAt = par("requestAt");
@@ -66,7 +81,10 @@ void CanNmDemo::handleStartOperation(LifecycleOperation *operation)
 void CanNmDemo::cancelEvents()
 {
     awaitingConfirmation = pendingService = peerReady = false;
-    cancelEvent(repeatRequest);
+    pendingNmFrames.clear();
+    if (txTimeoutEvent) cancelEvent(txTimeoutEvent);
+    cancelEvent(repeatRequest); cancelEvent(coordinatorSet); cancelEvent(coordinatorClear);
+    coordinatorIndicated = false; nm.coordinatorReady = false;
     cancelEvent(requestEvent); cancelEvent(releaseEvent); cancelEvent(repeatEvent);
     cancelEvent(cycleEvent); cancelEvent(timeoutEvent); cancelEvent(sleepEvent); cancelEvent(secondRequestEvent); cancelEvent(serviceEvent);
 }
@@ -92,8 +110,35 @@ void CanNmDemo::changeState(State next)
     if (next == PREPARE_SLEEP || next == BUS_SLEEP)
         nm.activeWakeup = false;
     state = next;
+    if (next == PREPARE_SLEEP || next == BUS_SLEEP) coordinatorIndicated = false;
     emit(stateSignal, static_cast<long>(state));
     EV_INFO << "NM state " << static_cast<int>(state) << endl;
+}
+void CanNmDemo::scheduleTxTimeout()
+{
+    cancelEvent(txTimeoutEvent);
+    if (!pendingNmFrames.empty()) {
+        simtime_t earliest = pendingNmFrames.begin()->second;
+        for (const auto& entry : pendingNmFrames) earliest = std::min(earliest, entry.second);
+        scheduleAt(earliest, txTimeoutEvent);
+    }
+}
+void CanNmDemo::receiveSignal(cComponent *, simsignal_t signal, cObject *object, cObject *)
+{
+    if (sendingNm && signal == packetSentSignal) {
+        auto packet = check_and_cast<Packet *>(object);
+        pendingNmFrames[packet->getTreeId()] = simTime() + simtime_t(par("txConfirmationTimeout"));
+        scheduleTxTimeout();
+    }
+}
+void CanNmDemo::receiveSignal(cComponent *, simsignal_t signal, intval_t tree, cObject *)
+{
+    if (signal == registerSignal("canTransmissionConfirmed") && pendingNmFrames.erase(tree)) {
+        Enter_Method_Silent();
+        emit(registerSignal("nmTxConfirmed"), tree);
+        scheduleTxTimeout();
+        if (state == REPEAT || state == NORMAL) refreshTimeout();
+    }
 }
 void CanNmDemo::refreshTimeout()
 {
@@ -145,6 +190,13 @@ void CanNmDemo::requestFromDoor(uint8_t number)
     else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
     scheduleAt(simTime() + simtime_t(par("serviceDelay")), serviceEvent);
 }
+void CanNmDemo::sendNm()
+{
+    sendingNm = trackConfirmation;
+    sendCanFrame(false, false);
+    sendingNm = false;
+    if (!trackConfirmation) refreshTimeout();
+}
 void CanNmDemo::handleMessageWhenUp(cMessage *msg)
 {
     if (msg == requestEvent || msg == secondRequestEvent) {
@@ -157,6 +209,10 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
         }
         if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
         else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
+    }
+    else if (msg == coordinatorSet || msg == coordinatorClear) {
+        nm.coordinatorReady = msg == coordinatorSet;
+        if (state == REPEAT || state == NORMAL || state == READY_SLEEP) sendNm();
     }
     else if (msg == repeatRequest) {
         if (state == NORMAL || state == READY_SLEEP) {
@@ -184,11 +240,18 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
         else { cancelEvent(cycleEvent); changeState(READY_SLEEP); }
     }
     else if (msg == cycleEvent) {
-        sendCanFrame(false, false);
-        // This demonstrator has no TX-confirmation callback. The timeout is
-        // refreshed on submission, not proof of an acknowledged transmission.
-        refreshTimeout();
+        sendNm();
         scheduleAt(simTime() + cycleTime, cycleEvent);
+    }
+    else if (msg == txTimeoutEvent) {
+        for (auto it = pendingNmFrames.begin(); it != pendingNmFrames.end();) {
+            if (it->second <= simTime()) {
+                emit(registerSignal("nmTxTimeout"), it->first);
+                it = pendingNmFrames.erase(it);
+            }
+            else ++it;
+        }
+        scheduleTxTimeout();
     }
     else if (msg == timeoutEvent) {
         if (state == READY_SLEEP) { changeState(PREPARE_SLEEP); scheduleAt(simTime() + waitTime, sleepEvent); }
@@ -222,6 +285,13 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
             if (pendingService) { pendingService = false; sendService(0x500); }
         }
         if (management) {
+            if (nm.enabled() && (state == REPEAT || state == NORMAL || state == READY_SLEEP)) {
+                bool ready = packet->peekDataAsBytes()->getBytes()[1] & 0x08;
+                if (ready != coordinatorIndicated) {
+                    coordinatorIndicated = ready;
+                    emit(registerSignal("nmCoordinatorReady"), long(ready));
+                }
+            }
             if (state == BUS_SLEEP) {
                 // The upper layer is notified; passive startup is a separate choice.
                 emit(wakeIndicationSignal, 1L);

@@ -70,3 +70,11 @@ limit on cancellation, while the westbound car accepts the messages without
 requesting a limit. Run `python3 tests/misc/automotive/check_profiles.py`
 with the [review dependencies](../../../tests/reports/black-box/25/README.md)
 to compare both configurations.
+
+`StandardIvimNonEquatorial` places the synthetic reference at 40.4° N,
+3.7° W, extends the zone to x = 200 m, adds a 10 km/h sign and applies advice in the
+opposite direction.
+The receiver uses the lower of the two limits and clears it on cancellation.
+The mapping is a local eastward approximation, not a general geographic
+coordinate conversion. See the [extended profile](../../../tests/reports/conformance/ivim-next.md)
+for the supported fields and the limits of the encoding evidence.

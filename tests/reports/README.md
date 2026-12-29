@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [receiver and timing review](black-box/26/README.md) explains where Linux ISO-TP and 5G-LENA differ from RODAS, then traces station authorization, network management and wired timing to focused execution records.
+
 The [signal and vehicle profile review](black-box/25/README.md) connects NGV bit order, PC5 selection and feedback, two IVIM vectors and AUTOSAR receiver behavior to the [standards assessment](conformance/README.md).
 
 The [SOME/IP-TP review](black-box/24/README.md) follows 65,538 wheel events through Session ID rollover and explains why reducing receiver capacity by one byte prevents delivery. The [standards follow-up](conformance/clarifications.md) compares competing interpretations of the NGV checksum.

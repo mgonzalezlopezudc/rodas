@@ -1,0 +1,76 @@
+%description:
+A short low pulse interrupts a prospective coldstart. Its idle recognition
+falls one microtick before or after the initial quiet deadline. Before the
+boundary, the full restarted quiet interval expires first. After it, the
+unchanged noise timer expires first. Each run checks the stimulus and the sole
+outgoing CAS through the PHY.
+
+%extraargs: -r 0..1
+
+%includes:
+#include "FlexRayTestSupport.h"
+
+%global:
+using namespace inet;
+using namespace inet::flexray;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const bool afterDeadline = getEnvir()->getConfigEx()->getActiveRunNumber() == 1;
+    const auto runTime = SimTime(3, SIMTIME_US);
+    // PS10 3.0.1 Constraint 37: 2 * (200000 + 121) microticks.
+    const auto listen = SimTime(400242 * 25, SIMTIME_NS);
+    const auto firstDeadline = runTime + listen;
+    const auto tick = SimTime(25, SIMTIME_NS);
+    const auto idle = afterDeadline ? firstDeadline + tick : firstDeadline - tick;
+    const auto propagation = SimTime(125, SIMTIME_NS);
+    const auto noiseDuration = SimTime(1, SIMTIME_US);
+    // PS10 §3.2 and Appendix A.1: 11 idle bits at 10 Mbit/s.
+    const auto idleDelimiter = SimTime(1100, SIMTIME_NS);
+    const auto pulseArrival = idle - idleDelimiter - noiseDuration;
+    const auto pulseSend = pulseArrival - propagation;
+    // Figure 7-14: undecodable activity cancels tStartup, but leaves tStartupNoise running.
+    const auto expectedCas = afterDeadline ? firstDeadline + listen : idle + listen;
+    const auto casDuration = SimTime((11 + 30) * 100, SIMTIME_NS);
+    const int collisionResolution = 9;
+    return ProtocolTest("flexray_ttd_coldstart_quiet_restart_boundary")
+        .meanwhile(exactlyTimes(1, on("node[0].flexray.controller").signal("controllerState")
+            .filterValue(collisionResolution).within(0.021)
+            .assertEvent([expectedCas](const MatchContext& c) { return c.event.time == expectedCas; })))
+        .meanwhile(exactlyTimes(1, on("node[0].flexray.controller").signal("casSent")
+            .within(0.021).assertValue(0)
+            .assertEvent([expectedCas](const MatchContext& c) { return c.event.time == expectedCas; })))
+        .act(FlexRayTestSupport::command("node[0].host", SimTime(1, SIMTIME_US), FLEXRAY_CONFIG_COMPLETE))
+        .act(FlexRayTestSupport::command("node[0].host", SimTime(2, SIMTIME_US), FLEXRAY_ALLOW_COLDSTART))
+        .act(FlexRayTestSupport::command("node[0].host", runTime, FLEXRAY_RUN))
+        .act(action().at(pulseSend.dbl()).run<FlexRayPhy>("node[1].flexray.phyA", [noiseDuration](FlexRayPhy& phy) {
+            FlexRayTestSupport::sendLow(phy, noiseDuration);
+        }))
+        .once(on("node[0].flexray.phyA").signal("channelIdle").within(3e-6)
+            .assertEvent([idle](const MatchContext& c) { return c.event.time == idle; }))
+        .act(action().at(0.0211).run<FlexRayTestHost>("node[0].host", [=](FlexRayTestHost& host) {
+            if (host.receivedStarts[0] != std::vector<simtime_t>{pulseArrival} ||
+                host.receivedDurations[0] != std::vector<simtime_t>{noiseDuration})
+                throw cRuntimeError("Expected one incoming one-microsecond noise pulse at the specified time");
+            if (host.lowStarts[0] != std::vector<simtime_t>{expectedCas} ||
+                host.lowDurations[0] != std::vector<simtime_t>{casDuration})
+                throw cRuntimeError("Expected one outgoing 4.1-microsecond CAS at the specified deadline");
+        }));
+}
+
+%activity:
+EV << "flexray_ttd_coldstart_quiet_restart_boundary compiled\n";
+
+%inifile: omnetpp.ini
+[General]
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
+simtime-resolution = fs
+sim-time-limit = 22ms
+seed-set = ${0,1}
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
+*.delayA = 125ns
+*.configuration.schedule = xml("<cluster gListenNoise='2' gdTSSTransmitter='11'><node name='node[0]' channels='A' pKeySlotID='1' pdListenTimeout='400242' pRateCorrectionOut='121'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/></node><node name='node[1]' channels='A'/></cluster>")
+
+%contains: stdout
+PROTOCOLTEST flexray_ttd_coldstart_quiet_restart_boundary: PASS

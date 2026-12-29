@@ -57,6 +57,7 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
     uint32_t defaultTxCanId = 0x7E0;                 ///< Default CAN ID for outgoing ISO-TP frames.
     uint32_t defaultRxCanId = 0x7E8;                 ///< Default CAN ID monitored for incoming ISO-TP frames.
     int txDl = 8;                                    ///< Maximum CAN payload length (`TX_DL`) in bytes.
+    bool mixedAddressing = false;                   ///< Fixed N_AE in both directions.
     bool extendedAddressing = false;                 ///< Use ISO 15765-2 extended addressing (1-byte target address).
     uint8_t flowControlTargetAddress = 0;            ///< Peer address for FC replies.
     uint8_t targetAddress = 0;                       ///< Local/default extended addressing byte (`N_TA`).
@@ -104,6 +105,8 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
     /// @{
     RxState rxState = RxState::IDLE;                 ///< Current receiver state.
     std::vector<uint8_t> rxBuf;                      ///< Reassembly buffer for incoming multi-frame SDU.
+    int rxDl = 0;                                   ///< Link length established by the accepted First Frame.
+    can::CanFrameFormat rxFormat = can::CAN_CBFF;
     uint32_t rxExpectedLen = 0;                      ///< Total expected SDU length announced by First Frame.
     uint8_t rxExpectedSn = 1;                        ///< Expected sequence number for the next CF (0..15).
     int rxCfInBlock = 0;                             ///< Consecutive Frames received in the current block.
@@ -276,7 +279,7 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
      * @param payload Initial SDU bytes carried in the FF.
      * @param canId Source CAN identifier.
      */
-    void handleIncomingFf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId);
+    void handleIncomingFf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId, can::CanFrameFormat receivedFormat);
 
     /**
      * Processes a received Consecutive Frame (CF), checks sequence numbers,
@@ -286,7 +289,7 @@ class INET_API IsoTp : public LayeredProtocolBase, public cListener
      * @param payload Payload bytes carried in the CF.
      * @param canId Source CAN identifier.
      */
-    void handleIncomingCf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId);
+    void handleIncomingCf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId, can::CanFrameFormat receivedFormat);
 
     /**
      * Processes a received Flow Control (FC) frame during segmented transmission.

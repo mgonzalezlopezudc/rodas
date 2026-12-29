@@ -49,6 +49,12 @@ class BrakeCanApp : public can::CanApp, public cListener
         CanApp::handleStartOperation(operation);
     }
 
+    void handleCrashOperation(LifecycleOperation *operation) override
+    {
+        if (security) security->recoverAfterCrash();
+        CanApp::handleCrashOperation(operation);
+    }
+
     void initialize(int stage) override
     {
         CanApp::initialize(stage);

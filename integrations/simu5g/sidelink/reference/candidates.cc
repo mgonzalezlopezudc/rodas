@@ -41,7 +41,7 @@ Slot(uint64_t physicalSlot, unsigned mu)
 }
 
 Ptr<NrSlCommResourcePool>
-MakePool(const std::string& bitmap, int thresholdDbm, const Profile& profile)
+MakePool(const std::string& bitmap, int thresholdDbm, const Profile& profile, uint8_t bwpId)
 {
     auto factory = CreateObject<NrSlPreconfigurationFactory>();
     // Repeat the same pattern over a multiple of the ten-slot, all-UL TDD cycle.
@@ -68,8 +68,8 @@ MakePool(const std::string& bitmap, int thresholdDbm, const Profile& profile)
     const std::vector<LteNrTddSlotType> tdd(10, LteNrTddSlotType::UL);
     auto physicalPool = NrSlUeRrc::GetPhysicalSlPool(config.slTimeResource, tdd);
     auto pool = CreateObject<NrSlCommResourcePool>();
-    pool->SetNrSlBwpConfigMap({{0, bwp}});
-    pool->SetNrSlPhysicalPoolMap({{0, {{0, physicalPool}}}});
+    pool->SetNrSlBwpConfigMap({{bwpId, bwp}});
+    pool->SetNrSlPhysicalPoolMap({{bwpId, {{0, physicalPool}}}});
     pool->SetNrSlSchedulingType(NrSlCommResourcePool::UE_SELECTED);
     pool->SetTddPattern(tdd);
     return pool;
@@ -194,18 +194,17 @@ class NrSlSensingTestCase
                                                    1,
                                                    MilliSeconds(RESERVATION_MS),
                                                    repetitions};
-        auto pool = MakePool(bitmap, thresholdDbm, profile);
         if (profile.feedbackPeriod)
         {
-            // NrSlUeMac::GetPsfchOccasionSlot starts at a physical offset.
-            auto occasion = now + pool->GetMinTimeGapPsfch(0, 0);
-            while (!pool->SlotHasPsfch(occasion, 0, 0))
-            {
-                ++occasion;
-            }
+            // A standalone MAC has no PHY provider. Register its pool under
+            // the BWP key the MAC reports in this setup.
+            mac->m_slTxPool = MakePool(bitmap, thresholdDbm, profile, mac->GetBwpId());
+            mac->m_poolId = 0;
+            const auto occasion = mac->GetPsfchOccasionSlot(Slot(now, profile.mu));
             std::cout << "feedback " << occasion << '\n';
             return;
         }
+        auto pool = MakePool(bitmap, thresholdDbm, profile, 0);
         mac->SetAttribute("ResourcePercentage", UintegerValue(profile.retained));
         const auto currentSlot = Slot(now, profile.mu);
         const auto scale = 1u << profile.mu;

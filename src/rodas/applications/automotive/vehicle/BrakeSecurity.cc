@@ -34,6 +34,11 @@ static Crypto& crypto()
 
 void BrakeSecurity::configureUpdate(cModule& endpoint)
 {
+    auto reservation = endpoint.par("freshnessReservationSize").intValue();
+    if (reservation < 0 || reservation > 8)
+        throw cRuntimeError("Freshness reservation must be 0..8");
+    reservationSize = reservation;
+    reservedThrough = freshness;
     updateAt = endpoint.par("trustedUpdateAt");
     auto value = endpoint.par("trustedFreshness").intValue();
     if (value < 0 || uint64_t(value) > UINT32_MAX)
@@ -76,11 +81,20 @@ BrakeSecurity::Bytes BrakeSecurity::calculate(const Bytes& data, uint32_t counte
 #endif
 }
 
+void BrakeSecurity::recoverAfterCrash()
+{
+    if (reservationSize) freshness = std::max(freshness, reservedThrough);
+}
+
 void BrakeSecurity::protect(Bytes& data)
 {
     applyTrustedUpdate();
     if (freshness == UINT32_MAX)
         throw cRuntimeError("Brake freshness exhausted");
+    if (reservationSize && freshness >= reservedThrough) {
+        // Reserve before use: after a crash, never reuse a possibly sent value.
+        reservedThrough = freshness + std::min(reservationSize, UINT32_MAX - freshness);
+    }
     auto tag = calculate(data, freshness + 1);
     ++freshness;
     data.push_back(freshness);

@@ -53,6 +53,8 @@ class CpmTrust
     static constexpr size_t bodySize = 56, signatureSize = 64;
     static constexpr size_t certificateSize = bodySize + signatureSize;
     Bytes root, credential;
+    std::string domain;
+    uint8_t messageId;
 
     static Bytes readHex(const std::string& path, size_t size)
     {
@@ -78,8 +80,8 @@ class CpmTrust
   public:
     static constexpr size_t overhead = certificateSize + signatureSize;
 
-    explicit CpmTrust(const std::string& rootFile, const std::string& credentialFile = "")
-        : root(readHex(rootFile, 32))
+    explicit CpmTrust(const std::string& rootFile, const std::string& credentialFile = "", bool ivim = false)
+        : root(readHex(rootFile, 32)), domain(ivim ? "RIV1" : "RCP1"), messageId(ivim ? 6 : 14)
     {
         sodium();
         if (!credentialFile.empty())
@@ -106,13 +108,13 @@ class CpmTrust
         const auto *cert = wire.data();
         const auto *payload = cert + certificateSize;
         const auto length = wire.size() - signatureSize;
-        if (!std::equal(cert, cert + 4, "RCP1") ||
+        if (!std::equal(cert, cert + 4, domain.begin()) ||
             sodium().verify(cert + bodySize, cert, bodySize, root.data()) != 0 ||
             uint64_t(nowMs) < readUnsigned(cert + 8, 8) || uint64_t(nowMs) >= readUnsigned(cert + 16, 8) ||
             sodium().verify(cert + length, cert, length, cert + 24) != 0)
             return false;
-        // The aligned ITS PDU header is version 2, message 14, then a 32-bit station ID.
-        if (payload[0] != 2 || payload[1] != 14 || !std::equal(cert + 4, cert + 8, payload + 2))
+        // The aligned ITS PDU header contains version, profile message ID and station ID.
+        if (payload[0] != 2 || payload[1] != messageId || !std::equal(cert + 4, cert + 8, payload + 2))
             return false;
         cpm = Bytes(payload, cert + length);
         return true;

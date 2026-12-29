@@ -15,6 +15,7 @@ struct NmPdu {
     bool detectNodes = false;
     bool activeWakeup = false;
     bool repeatRequest = false;
+    bool coordinatorReady = false;
 
     void configure(omnetpp::cModule& module)
     {
@@ -33,7 +34,7 @@ struct NmPdu {
 
     std::vector<uint8_t> encode() const
     {
-        uint8_t control = (clusters ? 0x40 : 0) | (activeWakeup ? 0x10 : 0) | (repeatRequest ? 1 : 0);
+        uint8_t control = (clusters ? 0x40 : 0) | (activeWakeup ? 0x10 : 0) | (repeatRequest ? 1 : 0) | (coordinatorReady ? 0x08 : 0);
         return {uint8_t(nodeId), control, clusters, 0, 0, 0, 0, 0};
     }
 

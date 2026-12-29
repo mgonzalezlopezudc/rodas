@@ -12,7 +12,8 @@ simple UdpNmDemo like IApp
         double repeatTime @unit(s) = default(20ms);
         double waitSleepTime @unit(s) = default(10ms);
         bool client = default(false);
-        string peer;
+        string peer; // Unicast peer or multicast group address.
+        string multicastInterface = default("eth0");
         int port = default(30490);
         double cycleTime @unit(s) = default(5ms);
         double holdTime @unit(s) = default(30ms);

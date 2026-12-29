@@ -3,21 +3,29 @@
 #define __RODAS_CANNMDEMO_H
 
 #include "rodas/applications/canapp/CanApp.h"
+#include <map>
 
 #include "rodas/applications/automotive/management/NmPdu.h"
 namespace inet { namespace can {
 
 // A deliberately bounded network-management experiment; see the example README.
-class INET_API CanNmDemo : public CanApp
+class INET_API CanNmDemo : public CanApp, public cListener
 {
   protected:
     enum State { BUS_SLEEP, REPEAT, NORMAL, READY_SLEEP, PREPARE_SLEEP };
     State state = BUS_SLEEP;
     NmPdu nm;
-    cMessage *repeatRequest = nullptr;
+    cMessage *repeatRequest = nullptr, *coordinatorSet = nullptr, *coordinatorClear = nullptr;
+    bool coordinatorIndicated = false;
+    void sendNm();
     bool requested = false;
     cMessage *requestEvent = nullptr, *releaseEvent = nullptr, *repeatEvent = nullptr, *secondRequestEvent = nullptr, *serviceEvent = nullptr;
-    cMessage *cycleEvent = nullptr, *timeoutEvent = nullptr, *sleepEvent = nullptr;
+    cMessage *cycleEvent = nullptr, *timeoutEvent = nullptr, *sleepEvent = nullptr, *txTimeoutEvent = nullptr;
+    std::map<long, simtime_t> pendingNmFrames;
+    bool trackConfirmation = false, sendingNm = false;
+    void scheduleTxTimeout();
+    void receiveSignal(cComponent *, simsignal_t, cObject *, cObject *) override;
+    void receiveSignal(cComponent *, simsignal_t, intval_t, cObject *) override;
     simtime_t repeatTime, cycleTime, timeoutTime, waitTime;
     uint32_t nmBase = 0;
     std::string role;

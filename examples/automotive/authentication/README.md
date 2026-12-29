@@ -107,3 +107,5 @@ and `KeyMismatch` apply the replacement key at both endpoints or only
 at the sender. These are scheduled, trusted inputs. The
 [profile comparison](../../../tests/reports/conformance/autosar.md)
 describes the wire checks and the limits of the simulated update.
+
+`ReservedFreshnessRestart` enables a simulated persistent sender fence with a reservation size of four. Before transmitting, the sender reserves a range; after its configured crash, it resumes beyond the reserved range so that a potentially transmitted freshness value is not reused. `python3 check_reservation.py` checks the captured values and receiver decisions. The fence survives an ECU crash only within the running simulation; it is not durable storage, and its public synthetic keys and configured trusted update are not a production key-management service. A larger gap caused by further crashes or losses may require trusted resynchronization.

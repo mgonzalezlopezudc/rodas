@@ -1,5 +1,7 @@
 # Network management and authenticated brake commands
 
+This report describes the earlier profile. See the [review 26 follow-up](autosar-next.md) for subsequent changes and observations.
+
 The optional profiles let a receiver decide whether to join a network or accept a brake command. In both experiments the receiver needs local information that the transmitted bytes alone cannot supply. A network node needs a cluster mask, while the brake receiver needs a full counter and the currently trusted key. [Review 25](../black-box/25/README.md) records the runs and reproduction commands.
 
 ## Which nodes wake up?

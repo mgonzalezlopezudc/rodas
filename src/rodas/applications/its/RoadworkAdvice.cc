@@ -2,6 +2,9 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+#include <fstream>
+#include <iomanip>
+#include "rodas/applications/its/CpmTrust.h"
 #include "inet/common/MemoryInputStream.h"
 #include "inet/common/MemoryOutputStream.h"
 #include "inet/common/ModuleAccess.h"
@@ -20,8 +23,12 @@ namespace inet {
 // Neither authenticates the provider ID.
 class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public cListener
 {
-    static constexpr double LONGITUDE_UNITS_PER_METRE = 89.8315; // Equatorial road at (0,0).
+    static constexpr double EQUATORIAL_UNITS_PER_METRE = 89.8315;
+    double longitudeUnitsPerMetre = EQUATORIAL_UNITS_PER_METRE;
+    int direction = 0;
     BtpSocket socket;
+    std::unique_ptr<its::cpm::CpmTrust> trust;
+    std::ofstream trace;
     bool standardIvim = false;
     cMessage *timer = nullptr, *expiry = nullptr;
     opp_component_ptr<SumoMobility> mobility;
@@ -38,6 +45,13 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
         if (stage != INITSTAGE_LAST) return;
         port = par("port");
         standardIvim = par("standardIvim");
+        const int64_t latitude = par("ivimReferenceLatitude").intValue();
+        const int64_t longitude = par("ivimReferenceLongitude").intValue();
+        direction = par("ivimDirection").intValue();
+        if (standardIvim && (latitude < -800000000 || latitude > 800000000 ||
+            longitude < -1800000000 || longitude > 1800000000 || direction < 0 || direction > 2))
+            throw cRuntimeError("Invalid IVIM reference or direction");
+        longitudeUnitsPerMetre = EQUATORIAL_UNITS_PER_METRE / std::cos(latitude * 1e-7 * M_PI / 180.0);
         const auto provider = par("providerId").intValue(), id = par("messageId").intValue();
         start = par("zoneStart"); end = par("zoneEnd"); limit = par("speedLimit");
         const double initialLimit = par("initialSpeedLimit");
@@ -46,10 +60,22 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
             end > 655.35 || limit <= 0 || limit > 655.35 || !std::isfinite(initialLimit) || initialLimit <= 0 || initialLimit > 655.35)
             throw cRuntimeError("Invalid roadwork advice configuration");
         if (standardIvim && (port != 2006 || provider > 16383 || id < 1 || id > 32767 ||
-            std::lround(start * LONGITUDE_UNITS_PER_METRE) == std::lround(end * LONGITUDE_UNITS_PER_METRE) ||
+            std::lround(start * longitudeUnitsPerMetre) == std::lround(end * longitudeUnitsPerMetre) ||
+            std::lround(end * longitudeUnitsPerMetre) > 131071 ||
+            longitude + std::lround(end * longitudeUnitsPerMetre) > 1800000000 ||
+            par("ivimAdditionalSpeedKph").intValue() < 0 || par("ivimAdditionalSpeedKph").intValue() > 65535 ||
             initialLimit * 3.6 < 0.5 || limit * 3.6 < 0.5 ||
             par("ivimEpochMilliseconds").intValue() < 0 || par("ivimEpochMilliseconds").intValue() > 4398046511103LL - UINT32_MAX))
             throw cRuntimeError("Invalid IVIM roadwork profile configuration");
+        if (!par("ivimTrustRoot").stdstringValue().empty()) {
+            if (!standardIvim || (par("publisher").boolValue() && par("ivimCredential").stdstringValue().empty()))
+                throw cRuntimeError("Signed IVIM requires the standard profile and a publisher credential");
+            trust = std::make_unique<its::cpm::CpmTrust>(par("ivimTrustRoot").stdstringValue(), par("ivimCredential").stdstringValue(), true);
+        }
+        if (par("publisher").boolValue() && !par("ivimTraceFile").stdstringValue().empty()) {
+            trace.open(par("ivimTraceFile").stdstringValue());
+            if (!trace) throw cRuntimeError("Cannot open IVIM trace");
+        }
         socket.setOutputGate(gate("lowerLayerOut")); socket.setCallback(this); socket.bind(port);
         if (par("publisher")) {
             simtime_t a = par("firstAt"), b = par("updateAt"), c = par("cancelAt"), d = par("replayAt"), e = par("validUntil");
@@ -72,7 +98,8 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
     {
         bool should = known && !cancelled && simTime() < SimTime(deadline, SIMTIME_MS) && mobility->hasLiveSample() &&
             mobility->getCurrentPosition().x >= start && mobility->getCurrentPosition().x <= end &&
-            mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).x > 0;
+            (direction == 2 || (direction == 0 ? mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).x > 0 :
+                mobility->getCurrentAngularPosition().rotate(Coord::X_AXIS).x < 0));
         if (should != active) {
             active = should;
             if (active) mobility->requestSpeedLimit(this, limit);
@@ -98,11 +125,21 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
             const int64_t epoch = par("ivimEpochMilliseconds").intValue();
             advice.timestamp = epoch + stamp; advice.validTo = epoch + until.inUnit(SIMTIME_MS);
             advice.status = withdraw ? 2 : (phase == 0 ? 0 : 1);
-            // Scenario-only equatorial projection: x in metres east of (0,0).
-            advice.startLongitude = std::lround(start * LONGITUDE_UNITS_PER_METRE);
-            advice.endLongitude = std::lround(end * LONGITUDE_UNITS_PER_METRE);
+            // Local eastward approximation, with longitude scale adjusted for latitude.
+            advice.referenceLatitude = par("ivimReferenceLatitude").intValue();
+            advice.referenceLongitude = par("ivimReferenceLongitude").intValue();
+            advice.direction = direction;
+            if (par("ivimAdditionalSpeedKph").intValue() > 0)
+                advice.additionalSpeedsKph.push_back(par("ivimAdditionalSpeedKph").intValue());
+            advice.startLongitude = std::lround(start * longitudeUnitsPerMetre);
+            advice.endLongitude = std::lround(end * longitudeUnitsPerMetre);
             advice.speedKph = std::lround(speed * 3.6);
             bytes = its::ivim::encode(advice);
+            if (trace) {
+                for (auto byte : bytes) trace << std::hex << std::setfill('0') << std::setw(2) << int(byte);
+                trace << std::endl;
+            }
+            if (trust) bytes = trust->sign(bytes);
         }
         else {
             MemoryOutputStream out;
@@ -138,18 +175,32 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
         const auto geo = packet->findTag<GeoNetworkingInd>();
         if (par("publisher") || btp.getInteractive() || btp.getDestinationPort() != port || !geo || geo->getGeoBroadcast()) return;
         uint32_t stamp, until;
-        int status, lo, hi, speed;
+        int status, lo, hi, speed, receivedDirection = 0;
         if (standardIvim) {
             try {
-                auto advice = its::ivim::decode(packet->peekDataAsBytes()->getBytes());
+                auto payload = packet->peekDataAsBytes()->getBytes();
+                if (trust) {
+                    std::vector<uint8_t> verified;
+                    if (!trust->verify(payload, simTime().inUnit(SIMTIME_MS), verified)) return;
+                    payload = std::move(verified);
+                }
+                auto advice = its::ivim::decode(payload);
+                if (trust && advice.station != par("ivimAllowedStation").intValue()) return;
                 const int64_t epoch = par("ivimEpochMilliseconds").intValue();
                 if (advice.country != 724 || advice.provider != par("providerId").intValue() ||
-                    advice.id != par("messageId").intValue() || advice.timestamp < epoch || advice.validTo < epoch ||
+                    advice.id != par("messageId").intValue() ||
+                    advice.referenceLatitude != par("ivimReferenceLatitude").intValue() ||
+                    advice.referenceLongitude != par("ivimReferenceLongitude").intValue() ||
+                    advice.startLatitude != 0 || advice.endLatitude != 0 || advice.startLongitude < 0 ||
+                    advice.startLongitude >= advice.endLongitude || advice.timestamp < epoch || advice.validTo < epoch ||
                     advice.timestamp - epoch > UINT32_MAX || advice.validTo - epoch > UINT32_MAX) return;
                 stamp = advice.timestamp - epoch; until = advice.validTo - epoch;
-                status = advice.status == 2; lo = std::lround(advice.startLongitude / LONGITUDE_UNITS_PER_METRE * 100);
-                hi = std::lround(advice.endLongitude / LONGITUDE_UNITS_PER_METRE * 100);
-                speed = std::lround(advice.speedKph / 3.6 * 100);
+                status = advice.status == 2; lo = std::lround(advice.startLongitude / longitudeUnitsPerMetre * 100);
+                hi = std::lround(advice.endLongitude / longitudeUnitsPerMetre * 100);
+                int speedKph = advice.speedKph;
+                for (int extra : advice.additionalSpeedsKph) speedKph = std::min(speedKph, extra);
+                speed = std::lround(speedKph / 3.6 * 100);
+                receivedDirection = advice.direction;
             }
             catch (const cRuntimeError&) { return; }
         }
@@ -168,6 +219,7 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
         const double oldLimit = limit;
         const bool wasActive = active;
         known = true; cancelled = status; timestamp = stamp; deadline = retainedDeadline;
+        direction = receivedDirection;
         start = lo / 100.; end = hi / 100.; limit = speed / 100.;
         rescheduleAt(SimTime(deadline, SIMTIME_MS), expiry);
         emit(registerSignal("accepted"), cancelled ? 1L : 0L);

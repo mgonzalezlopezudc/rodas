@@ -1,5 +1,9 @@
 # IVIM roadwork profile: encoding evidence
 
+This page records the original profile and its two vectors. The codec and
+scenario have since been extended; see the [current subset and further
+evidence](ivim-next.md).
+
 The optional `StandardIvim` roadwork configuration exchanges an ETSI IVIM
 using BTP-B port 2006. The encoder and decoder implement a restricted UPER
 profile of ETSI TS 103 301 V2.1.1 and ISO/TS 19321:2020; they do not accept

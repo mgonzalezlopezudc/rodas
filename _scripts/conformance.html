@@ -89,11 +89,14 @@ function item(r){
  for(const id of r.claims.split(" ").filter(Boolean)){
   const c=claims[id],a=node("article","");
   a.append(node("small",id+" · "+c.verdict+" claim"),node("b",c.claim),node("p",c.evidence),node("code",c.file));
+  if(c.history.length){
+   line(a,"Fixture runs",c.history.map(h=>h.source+" · "+h.mode+" "+h.result+" · "+(h.snapshot==="match"?"same fixture":"fixture changed")).join(" / "))
+  }else line(a,"Fixture runs","No linked execution in this inventory.");
   if(c.next_check)line(a,"Follow-up",c.next_check);d.append(a)
  }
  row.append(d);return row
 }
-const indexed=rows.map(r=>({r,content:[...Object.values(r),...r.claims.split(" ").flatMap(id=>Object.values(claims[id]||{}))].join(" ").toLowerCase()}));
+const indexed=rows.map(r=>({r,content:[...Object.values(r),...r.claims.split(" ").flatMap(id=>Object.values(claims[id]||{}).filter(x=>typeof x==="string"))].join(" ").toLowerCase()}));
 function render(){
  const term=field.value.trim().toLowerCase();
  const found=indexed.filter(({r,content})=>(!protocol.value||r.profile===protocol.value)&&content.includes(term)).map(x=>x.r);

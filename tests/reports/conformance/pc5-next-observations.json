@@ -1,0 +1,704 @@
+{
+  "timing": [
+    {
+      "bitmap": "1",
+      "period": 1,
+      "data_slot": 812,
+      "ts_slot": 814,
+      "rodas_slot": 814,
+      "lena_slot": 814
+    },
+    {
+      "bitmap": "1",
+      "period": 1,
+      "data_slot": 817,
+      "ts_slot": 819,
+      "rodas_slot": 819,
+      "lena_slot": 819
+    },
+    {
+      "bitmap": "1",
+      "period": 2,
+      "data_slot": 812,
+      "ts_slot": 814,
+      "rodas_slot": 814,
+      "lena_slot": 815
+    },
+    {
+      "bitmap": "1",
+      "period": 2,
+      "data_slot": 817,
+      "ts_slot": 820,
+      "rodas_slot": 820,
+      "lena_slot": 819
+    },
+    {
+      "bitmap": "1000",
+      "period": 1,
+      "data_slot": 812,
+      "ts_slot": 820,
+      "rodas_slot": 820,
+      "lena_slot": 816
+    },
+    {
+      "bitmap": "1000",
+      "period": 1,
+      "data_slot": 824,
+      "ts_slot": 832,
+      "rodas_slot": 832,
+      "lena_slot": 828
+    },
+    {
+      "bitmap": "11101",
+      "period": 4,
+      "data_slot": 812,
+      "ts_slot": 815,
+      "rodas_slot": 815,
+      "lena_slot": 814
+    },
+    {
+      "bitmap": "11101",
+      "period": 4,
+      "data_slot": 819,
+      "ts_slot": 825,
+      "rodas_slot": 825,
+      "lena_slot": 824
+    }
+  ],
+  "power": [
+    {
+      "distance_m": 50.0,
+      "ns3_dbm": -61.84422354,
+      "rodas_dbm": -61.8442
+    },
+    {
+      "distance_m": 100.0,
+      "ns3_dbm": -67.86482345,
+      "rodas_dbm": -67.8648
+    },
+    {
+      "distance_m": 200.0,
+      "ns3_dbm": -73.88542337,
+      "rodas_dbm": null
+    },
+    {
+      "distance_m": 400.0,
+      "ns3_dbm": -79.90602328,
+      "rodas_dbm": null
+    }
+  ],
+  "transport_blocks": [
+    {
+      "psfch": false,
+      "mcs": 0,
+      "subchannels": 1,
+      "bytes": 23
+    },
+    {
+      "psfch": false,
+      "mcs": 0,
+      "subchannels": 2,
+      "bytes": 63
+    },
+    {
+      "psfch": false,
+      "mcs": 4,
+      "subchannels": 1,
+      "bytes": 72
+    },
+    {
+      "psfch": false,
+      "mcs": 4,
+      "subchannels": 2,
+      "bytes": 177
+    },
+    {
+      "psfch": false,
+      "mcs": 5,
+      "subchannels": 1,
+      "bytes": 92
+    },
+    {
+      "psfch": false,
+      "mcs": 5,
+      "subchannels": 2,
+      "bytes": 217
+    },
+    {
+      "psfch": false,
+      "mcs": 6,
+      "subchannels": 1,
+      "bytes": 111
+    },
+    {
+      "psfch": false,
+      "mcs": 6,
+      "subchannels": 2,
+      "bytes": 261
+    },
+    {
+      "psfch": false,
+      "mcs": 14,
+      "subchannels": 1,
+      "bytes": 277
+    },
+    {
+      "psfch": false,
+      "mcs": 14,
+      "subchannels": 2,
+      "bytes": 624
+    },
+    {
+      "psfch": true,
+      "mcs": 0,
+      "subchannels": 1,
+      "bytes": 12
+    },
+    {
+      "psfch": true,
+      "mcs": 0,
+      "subchannels": 2,
+      "bytes": 40
+    },
+    {
+      "psfch": true,
+      "mcs": 4,
+      "subchannels": 1,
+      "bytes": 46
+    },
+    {
+      "psfch": true,
+      "mcs": 4,
+      "subchannels": 2,
+      "bytes": 123
+    },
+    {
+      "psfch": true,
+      "mcs": 5,
+      "subchannels": 1,
+      "bytes": 60
+    },
+    {
+      "psfch": true,
+      "mcs": 5,
+      "subchannels": 2,
+      "bytes": 149
+    },
+    {
+      "psfch": true,
+      "mcs": 6,
+      "subchannels": 1,
+      "bytes": 72
+    },
+    {
+      "psfch": true,
+      "mcs": 6,
+      "subchannels": 2,
+      "bytes": 177
+    },
+    {
+      "psfch": true,
+      "mcs": 14,
+      "subchannels": 1,
+      "bytes": 177
+    },
+    {
+      "psfch": true,
+      "mcs": 14,
+      "subchannels": 2,
+      "bytes": 437
+    }
+  ],
+  "decode": [
+    {
+      "sinr_db": -4.0,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        1.0,
+        1.0
+      ],
+      "rodas_failure": [
+        1,
+        1
+      ]
+    },
+    {
+      "sinr_db": 0.0,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        1.0,
+        1.0
+      ],
+      "rodas_failure": [
+        1,
+        0
+      ]
+    },
+    {
+      "sinr_db": 2.0,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        1.0,
+        0.9999732903
+      ],
+      "rodas_failure": [
+        0,
+        0
+      ]
+    },
+    {
+      "sinr_db": 6.0,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        0.9999733067,
+        0.0
+      ],
+      "rodas_failure": [
+        0,
+        0
+      ]
+    },
+    {
+      "sinr_db": 6.85088,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        0.9997302554,
+        0.0
+      ],
+      "rodas_failure": [
+        0,
+        0
+      ]
+    },
+    {
+      "sinr_db": 10.0,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        0.0,
+        0.0
+      ],
+      "rodas_failure": [
+        0,
+        0
+      ]
+    },
+    {
+      "sinr_db": 14.0,
+      "sci1": 0.0,
+      "sci2": 0.0,
+      "lena_failure": [
+        0.0,
+        0.0
+      ],
+      "rodas_failure": [
+        0,
+        0
+      ]
+    }
+  ],
+  "rodas": [
+    {
+      "case": "rodas-ack",
+      "data_threshold_db": 2,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": 20,
+      "block_bytes": 96,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812
+      ],
+      "data_decoded": [
+        1
+      ],
+      "combined_sinr_db": [
+        37.1352
+      ],
+      "feedback_slots": [
+        814
+      ],
+      "feedback_sent": [
+        1
+      ],
+      "feedback_received": [
+        1
+      ],
+      "dropped": [],
+      "accepted_seconds": [
+        0.813
+      ],
+      "brake": {
+        "brakeCommand": [
+          0.813
+        ],
+        "brakeApplied": [
+          0.817146075
+        ]
+      }
+    },
+    {
+      "case": "rodas-recovered",
+      "data_threshold_db": 39,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": 20,
+      "block_bytes": 96,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812,
+        817
+      ],
+      "data_decoded": [
+        0,
+        1
+      ],
+      "combined_sinr_db": [
+        37.1352,
+        40.1455
+      ],
+      "feedback_slots": [
+        814,
+        820
+      ],
+      "feedback_sent": [
+        0,
+        1
+      ],
+      "feedback_received": [
+        0,
+        1
+      ],
+      "dropped": [],
+      "accepted_seconds": [
+        0.818
+      ],
+      "brake": {
+        "brakeCommand": [
+          0.818
+        ],
+        "brakeApplied": [
+          0.822146075
+        ]
+      }
+    },
+    {
+      "case": "rodas-nack",
+      "data_threshold_db": 100,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": 20,
+      "block_bytes": 96,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812,
+        817
+      ],
+      "data_decoded": [
+        0,
+        0
+      ],
+      "combined_sinr_db": [
+        37.1352,
+        40.1455
+      ],
+      "feedback_slots": [
+        814,
+        820
+      ],
+      "feedback_sent": [
+        0,
+        0
+      ],
+      "feedback_received": [
+        0,
+        0
+      ],
+      "dropped": [
+        "noDelivery"
+      ],
+      "accepted_seconds": [],
+      "brake": {
+        "brakeCommand": [],
+        "brakeApplied": []
+      }
+    },
+    {
+      "case": "rodas-missed-ack",
+      "data_threshold_db": 2,
+      "feedback_threshold_db": 100,
+      "tx_power_dbm": 20,
+      "block_bytes": 96,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812,
+        817
+      ],
+      "data_decoded": [
+        1,
+        1
+      ],
+      "combined_sinr_db": [
+        37.1352,
+        40.1455
+      ],
+      "feedback_slots": [
+        814,
+        820
+      ],
+      "feedback_sent": [
+        1,
+        1
+      ],
+      "feedback_received": [
+        -1,
+        -1
+      ],
+      "dropped": [],
+      "accepted_seconds": [
+        0.813
+      ],
+      "brake": {
+        "brakeCommand": [
+          0.813
+        ],
+        "brakeApplied": [
+          0.817146075
+        ]
+      }
+    },
+    {
+      "case": "rodas-block61",
+      "data_threshold_db": 2,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": 20,
+      "block_bytes": 61,
+      "submitted_bytes": 54,
+      "data_slots": [],
+      "data_decoded": [],
+      "combined_sinr_db": [],
+      "feedback_slots": [],
+      "feedback_sent": [],
+      "feedback_received": [],
+      "dropped": [
+        "transportBlockSize"
+      ],
+      "accepted_seconds": [],
+      "brake": {
+        "brakeCommand": [],
+        "brakeApplied": []
+      }
+    },
+    {
+      "case": "rodas-block62",
+      "data_threshold_db": 2,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": 20,
+      "block_bytes": 62,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812
+      ],
+      "data_decoded": [
+        1
+      ],
+      "combined_sinr_db": [
+        37.1352
+      ],
+      "feedback_slots": [
+        814
+      ],
+      "feedback_sent": [
+        1
+      ],
+      "feedback_received": [
+        1
+      ],
+      "dropped": [],
+      "accepted_seconds": [
+        0.813
+      ],
+      "brake": {
+        "brakeCommand": [
+          0.813
+        ],
+        "brakeApplied": [
+          0.817146075
+        ]
+      }
+    },
+    {
+      "case": "rodas-sinr-6.85088",
+      "data_threshold_db": 2,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": -10.284296549999997,
+      "block_bytes": 96,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812
+      ],
+      "data_decoded": [
+        1
+      ],
+      "combined_sinr_db": [
+        6.85088
+      ],
+      "feedback_slots": [
+        814
+      ],
+      "feedback_sent": [
+        1
+      ],
+      "feedback_received": [
+        1
+      ],
+      "dropped": [],
+      "accepted_seconds": [
+        0.813
+      ],
+      "brake": {
+        "brakeCommand": [
+          0.813
+        ],
+        "brakeApplied": [
+          0.817146075
+        ]
+      }
+    },
+    {
+      "case": "rodas-sinr-1.82368",
+      "data_threshold_db": 2,
+      "feedback_threshold_db": -4,
+      "tx_power_dbm": -15.311496549999998,
+      "block_bytes": 96,
+      "submitted_bytes": 54,
+      "data_slots": [
+        812,
+        817
+      ],
+      "data_decoded": [
+        0,
+        1
+      ],
+      "combined_sinr_db": [
+        1.82368,
+        4.83398
+      ],
+      "feedback_slots": [
+        814,
+        820
+      ],
+      "feedback_sent": [
+        0,
+        1
+      ],
+      "feedback_received": [
+        0,
+        1
+      ],
+      "dropped": [],
+      "accepted_seconds": [
+        0.818
+      ],
+      "brake": {
+        "brakeCommand": [
+          0.818
+        ],
+        "brakeApplied": [
+          0.822146075
+        ]
+      }
+    }
+  ],
+  "lena": [
+    {
+      "distance_m": 100,
+      "application_tx": 3,
+      "application_rx": 3,
+      "feedback": [
+        "Positive",
+        "Positive",
+        "Positive"
+      ],
+      "data_rv": [
+        0,
+        0,
+        0
+      ],
+      "tbler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sinr_db": [
+        40.2509
+      ]
+    },
+    {
+      "distance_m": 10000,
+      "application_tx": 3,
+      "application_rx": 3,
+      "feedback": [
+        "Negative",
+        "Positive",
+        "Negative",
+        "Positive",
+        "Negative",
+        "Positive"
+      ],
+      "data_rv": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "tbler": [
+        0.99973,
+        0.0,
+        0.99973,
+        0.0,
+        0.99973,
+        0.0
+      ],
+      "sinr_db": [
+        6.85088
+      ]
+    },
+    {
+      "distance_m": 20000,
+      "application_tx": 3,
+      "application_rx": 0,
+      "feedback": [
+        "Negative",
+        "Negative",
+        "Negative",
+        "Negative",
+        "Negative",
+        "Negative"
+      ],
+      "data_rv": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "tbler": [
+        1.0,
+        0.999984,
+        1.0,
+        0.999984,
+        1.0,
+        0.999984
+      ],
+      "sinr_db": [
+        1.82368
+      ]
+    }
+  ]
+}

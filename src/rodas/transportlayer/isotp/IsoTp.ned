@@ -47,10 +47,12 @@ simple IsoTp extends SimpleModule like IIsoTp
         int txCanId = default(0x7E0); // default CAN ID for outgoing ISO-TP frames when not overridden by IsoTpReq
         int rxCanId = default(0x7E8); // default CAN ID monitored for incoming ISO-TP frames and Flow Control replies
         int txDl @unit(B) = default(8B); // maximum CAN payload length (TX_DL): 8 B for Classical CAN, up to 64 B for CAN FD, or up to 2048 B for CAN XL
+        int addressExtension = default(-1); // 0..255 selects mixed addressing with a fixed N_AE for both directions
         bool extendedAddressing = default(false); // enable ISO 15765-2 extended addressing (1-byte N_TA prefix before N_PCI)
         int targetAddress = default(0); // default Network Target Address (N_TA) byte when extendedAddressing is true
         int flowControlTargetAddress = default(targetAddress); // peer N_TA for extended FC replies, defaults to symmetric addressing
-        bool paddingEnabled = default(true); // pad short frames to 8 B and require this on SF reception. Longer FD frames always round up to a legal DLC
+        bool paddingEnabled = default(true); // pad short frames to 8 B and require this on SF and terminal CF reception. Longer FD frames always round up to a legal DLC
+        bool canTpRxPadding = default(false); // Report short SF and abort on short final CF for padded eight-byte links (SWS_CanTp_00345/346)
         int paddingByte = default(0xCC); // byte value written into padding bytes when paddingEnabled is true
         int blockSize = default(0); // advertised Flow Control Block Size (BS); 0 requests unlimited CFs per block
         int stMin = default(0); // advertised Flow Control Separation Time Minimum (STmin: 0x00..0x7F ms, or 0xF1..0xF9 for 100..900 us)

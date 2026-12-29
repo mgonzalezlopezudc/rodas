@@ -1,0 +1,155 @@
+%description:
+
+A lower-priority Classical contender withdraws at the first differing
+identifier bit and receives the winning CAN XL frame. Measure the digital
+sampling boundaries in that frame. On an isolated bus corrupt both
+recessive DH bits to remove the required high interval after ADH.
+
+%includes:
+#include "../../CanObservedPhy.h"
+#include "../../CanPhaseObserver.h"
+#include "../../CanTestChecks.h"
+#include "ProtocolTest.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class CanXlSwitchReferenceBus : public CanPhaseObserver
+{
+    void handleMessage(cMessage *message) override
+    {
+        auto *bid = dynamic_cast<CanSignal *>(message);
+        if (par("corruptDh").boolValue() && bid && bid->getSignalType() == CAN_SIG_ARB_BID) {
+            CAN_CHECK(bid->getFrameFormat() == CAN_XL && bid->getCanId() == 0x555);
+            CAN_CHECK(bid->getWireBits(17) == 1 && bid->getWireBits(18) == 1 &&
+                      bid->getWireBits(19) == 1 && bid->getWireBits(20) == 0);
+            bid->setWireBits(18, 0);
+            bid->setWireBits(19, 0);
+            emit(registerSignal("corruptedDh"), 1L);
+        }
+        CanPhaseObserver::handleMessage(message);
+    }
+};
+Define_Module(CanXlSwitchReferenceBus);
+
+Define_ProtocolTestProgram()
+{
+    auto at = [](int64_t ns) {
+        return [ns](const MatchContext& c) { return c.event.time == SimTime(ns, SIMTIME_NS); };
+    };
+    auto received = [](const char *mac) { return on(mac).signal("packetReceivedFromLower"); };
+    auto xlFrame = [](const MatchContext& c) {
+        const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+        return header->getFrameFormat() == CAN_XL && header->getCanId() == 0x555;
+    };
+    auto classicFrame = [](const MatchContext& c) {
+        const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+        return header->getFrameFormat() == CAN_CBFF && header->getCanId() == 0x556;
+    };
+    auto xlSamples = on("valid.bus").signal("canReceiverSampleTime").filterEvent(at(1000000));
+    // No dynamic stuff bits before ADH for priority 0x555. The 1-byte
+    // XL vector has 2 DH bits, 117 bits from DL1 through FCRC, 11 fixed
+    // stuff bits and 4 FCP bits. Each sample is at 75% of its bit period.
+    auto sampleMatches = [index = 0](const MatchContext& c) mutable {
+        const int i = index++;
+        if (i < 18)
+            return SimTime(c.event.value) == SimTime(2000 * i + 1500, SIMTIME_NS);
+        if (i < 152)
+            return SimTime(c.event.value) == SimTime(36000 + 100 * (i - 18) + 75, SIMTIME_NS);
+        if (i < 156)
+            return SimTime(c.event.value) == SimTime(49400 + 2000 * (i - 152) + 1500, SIMTIME_NS);
+        return false;
+    };
+
+    return ProtocolTest("iso11898_xl_switch_arbitration")
+        .meanwhile(exactlyTimes(1, on("valid.bus").signal("firstDifference").filterValue(10).filterEvent(at(1000000)).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("valid.bus").signal("frameStarter").filterValue(0).filterEvent(at(1000000)).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("valid.classic.can[0].mac").signal("canArbitrationLost").filterEvent(at(1020000)).within(0.004)))
+        .meanwhile(never(on("valid.xl.can[0].mac").signal("canArbitrationLost").within(0.004)))
+        .meanwhile(exactlyTimes(156, xlSamples.within(0.004)))
+        .meanwhile(exactlyTimes(156, xlSamples.filterEvent(sampleMatches).within(0.004)))
+        .meanwhile(exactlyTimes(2, received("valid.receiver.can[0].mac").within(0.004)))
+        .meanwhile(exactlyTimes(1, received("valid.classic.can[0].mac").filterEvent(xlFrame).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("fault.bus").signal("corruptedDh").filterValue(1).filterEvent(at(3000000)).within(0.004)))
+        .meanwhile(never(received("fault.receiver.can[0].mac").within(0.004)))
+        .meanwhile(never(on("fault.xl.can[0].mac").signal("canTransmissionConfirmed").within(0.004)))
+        .once(received("valid.receiver.can[0].mac").assertEvent(xlFrame).within(0.002))
+        .once(received("valid.receiver.can[0].mac").assertEvent(classicFrame).within(0.001))
+        .once(on("fault.receiver.can[0].phy").signal("observedDetectorErrorType").assertValue(CAN_ERR_FORM).within(0.002));
+}
+
+%activity:
+EV << "iso11898_xl_switch_arbitration compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple CanXlSwitchReferenceBus extends CanPhaseObserver
+{
+    parameters:
+        bool corruptDh = default(false);
+        @class(CanXlSwitchReferenceBus);
+        @signal[corruptedDh](type=long);
+}
+
+module CanXlSwitchReferenceLink
+{
+    submodules:
+        bus: CanXlSwitchReferenceBus;
+        xl: CanNode;
+        classic: CanNode;
+        receiver: CanNode;
+    connections:
+        xl.cang[0] <--> bus.port++;
+        classic.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+network CanXlSwitchArbitrationNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        valid: CanXlSwitchReferenceLink;
+        fault: CanXlSwitchReferenceLink;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = CanXlSwitchArbitrationNet
+sim-time-limit = 5ms
+simtime-resolution = ps
+*.*.bus.enableNominalSampling = true
+*.*.bus.nominalBitrate = 500kbps
+*.valid.bus.reportArbitrationLossAtBitTime = true
+*.*.*.can[0].phy.xlDataBitrate = 10Mbps
+*.*.receiver.can[0].phy.enableBitTimingCheck = true
+*.*.receiver.can[0].phy.typename = "CanObservedPhy"
+*.*.receiver.numApps = 1
+*.*.receiver.app[0].sendCount = 0
+*.*.xl.can[0].mac.oneShotMode = true
+*.*.xl.numApps = 1
+*.*.xl.app[0].frameFormat = "xl"
+*.*.xl.app[0].canId = 0x555
+*.*.xl.app[0].payloadLength = 1B
+*.*.xl.app[0].fillByte = 0x55
+*.*.xl.app[0].sendCount = 1
+*.valid.xl.app[0].startTime = 1ms
+*.fault.xl.app[0].startTime = 3ms
+*.fault.bus.corruptDh = true
+*.valid.classic.numApps = 1
+*.valid.classic.app[0].frameFormat = "cbff"
+*.valid.classic.app[0].canId = 0x556
+*.valid.classic.app[0].payloadLength = 1B
+*.valid.classic.app[0].sendCount = 1
+*.valid.classic.app[0].startTime = 1ms
+
+%contains: stdout
+PROTOCOLTEST iso11898_xl_switch_arbitration: PASS

@@ -54,3 +54,5 @@ requests another repeat phase, which brings the lock back from Ready Sleep.
 In `ClusterWake` the lock listens for a different cluster and stays asleep.
 The [profile comparison](../../../tests/reports/conformance/autosar.md)
 explains the bit layout and the matching and unmarked controls.
+
+The `ConfirmedNm` and `UnconfirmedNm` configurations enable monitoring of CAN MAC acknowledgments using packet tree IDs. In the latter, all other controllers are listen-only, so the sender reports a timeout. `CoordinatorReady` sends and clears the coordinator sleep-ready bit; the peer records its indication and cancellation. Run `python3 check_autosar_next.py` from this directory to check these cases and the recovery example's UDP multicast capture. These experiments do not implement a full Nm coordinator or CanSM recovery.

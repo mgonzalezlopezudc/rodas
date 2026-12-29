@@ -18,6 +18,8 @@ class BrakeSecurity
     bool secondKey = false;
     bool rotate = false;
     uint32_t checkpoint = 0;
+    uint32_t reservedThrough = 0;
+    uint32_t reservationSize = 0;
     omnetpp::simtime_t updateAt = -1;
     Bytes calculate(const Bytes& data, uint32_t counter) const;
     void applyTrustedUpdate();
@@ -28,6 +30,8 @@ class BrakeSecurity
     // A trusted freshness manager is represented by a one-shot configuration
     // event. The received PDU never supplies the checkpoint or key selection.
     void configureUpdate(omnetpp::cModule& endpoint);
+    // Simulated durable upper fence survives an ECU crash within this run.
+    void recoverAfterCrash();
     void protect(Bytes& data);
     Result verify(Bytes& data, size_t authenticSize);
 };

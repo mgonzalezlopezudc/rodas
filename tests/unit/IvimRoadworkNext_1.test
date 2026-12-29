@@ -1,0 +1,30 @@
+%description:
+Independent Pycrate UPER vector for a non-equatorial, two-sign IVIM segment
+
+%includes:
+#include "rodas/applications/its/IvimCodec.h"
+
+%activity:
+using namespace inet::its::ivim;
+auto check = [](bool ok) { ASSERT(ok); if (!ok) throw cRuntimeError("IVIM next vector failed"); };
+std::string hex = "020600000064aad40190000000000005dc00000004e208804db9760069153ec0ffffffe11dbba1f0040000c03e6fda7c018f128d880600000920d1a0003801a340005000";
+std::vector<uint8_t> bytes;
+for (size_t i = 0; i < hex.size(); i += 2) bytes.push_back(std::stoul(hex.substr(i, 2), nullptr, 16));
+Advice a{100,724,100,1,1500,5000,1,-1200,8300,14};
+a.referenceLatitude=404000000; a.referenceLongitude=-37000000;
+a.startLatitude=500; a.endLatitude=700; a.direction=1; a.additionalSpeedsKph={10};
+check(encode(a) == bytes);
+auto b=decode(bytes);
+check(b.station==100 && b.country==724 && b.provider==100 && b.id==1 && b.timestamp==1500 && b.validTo==5000 && b.status==1);
+check(b.referenceLatitude==404000000 && b.referenceLongitude==-37000000 && b.startLatitude==500 && b.endLatitude==700 && b.startLongitude==-1200 && b.endLongitude==8300);
+check(b.direction==1 && b.speedKph==14 && b.additionalSpeedsKph==std::vector<int>{10});
+a.direction=2; a.additionalSpeedsKph={10,20,30};
+b=decode(encode(a)); check(b.direction==2 && b.speedKph==14 && b.additionalSpeedsKph==a.additionalSpeedsKph);
+a.additionalSpeedsKph.push_back(40);
+bool rejected=false; try { encode(a); } catch (const cRuntimeError&) { rejected=true; } check(rejected);
+a.additionalSpeedsKph.clear(); a.referenceLatitude=899999400; a.endLatitude=700;
+rejected=false; try { encode(a); } catch (const cRuntimeError&) { rejected=true; } check(rejected);
+EV << "IVIM next vector verified\n";
+
+%contains: stdout
+IVIM next vector verified

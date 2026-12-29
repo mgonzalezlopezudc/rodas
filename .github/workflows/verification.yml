@@ -424,6 +424,11 @@ jobs:
           python3 tests/performance.py measure "$RUNNER_TEMP/native.json" "${native[@]}" 2>&1 | tee "$RUNNER_TEMP/native.log" || status=$?
           if [[ -n $smoke_pid ]]; then wait "$smoke_pid" || status=$?; fi
           exit "$status"
+      - name: Join extended fixture results to standards evidence
+        if: always() && matrix.extended && matrix.cellular_only != true
+        working-directory: rodas
+        run: |
+          python3 _scripts/conformance-matrix.py --native-results "$RUNNER_TEMP/durations.jsonl" --mode "$MODE" --out "$RUNNER_TEMP/conformance"
       - name: Compare automotive communications
         if: matrix.mode == 'release' && matrix.cellular_only != true
         working-directory: rodas
@@ -453,6 +458,9 @@ jobs:
             experiments+=(perception authentication freshness vehicle sign sidelink cpm multi emergency intersection)
             /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/reference" pycryptodomex==3.24.2 pycrate==0.8.1
             export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
+            for check in examples/automotive/{management/check_autosar_next,authentication/check_reservation,ivim/check_signed}.py tests/misc/automotive/check_tsn_boundaries.py; do
+              python3 -u "$check" 2>&1 | tee -a "$RUNNER_TEMP/extensions.log"
+            done
             mkdir "$RUNNER_TEMP/asn"
             while read -r hash file; do
               path=cpm_ts103324/-/raw/v2.1.1/asn
@@ -639,6 +647,7 @@ jobs:
           path: |
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/native.log
+            ${{ runner.temp }}/conformance/
             ${{ runner.temp }}/communications.log
             ${{ runner.temp }}/extensions.log
             ${{ runner.temp }}/extensions.md

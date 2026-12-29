@@ -43,6 +43,8 @@ mac_header = sidelink + 'nr-sl-ue-mac.h'
 #include "ns3/object.h"
 #include "ns3/traced-callback.h"
 
+class NrSlSensingTestCase;
+
 namespace ns3 {
 class NrSlUeMac : public Object
 {
@@ -50,6 +52,7 @@ public:
     static TypeId GetTypeId();
 ''' + lines(mac_header, 98, 170) + lines(mac_header, 217, 222) + lines(mac_header, 846, 930) + '''
 private:
+    friend class ::NrSlSensingTestCase;
     static constexpr uint8_t TPROC0_FROM_TABLE = 255;
     bool m_enableSensing{true};
     bool m_slotIndicationStarted{false};
@@ -60,6 +63,10 @@ private:
     uint8_t m_minTimeGapProcessing{2};
     TracedCallback<const SensingTraceReport&> m_tracedSensingAlgorithm;
     uint64_t GetImsi() const { return 0; } // Label used only in debug logging.
+    uint16_t GetBwpId() const { return UINT16_MAX; } // No PHY attached, as in the native driver.
+    uint16_t m_poolId{UINT16_MAX};
+    Ptr<const NrSlCommResourcePool> m_slTxPool;
+    uint64_t GetPsfchOccasionSlot(const SfnSf& sfn) const;
     void EnableSensing(bool enabled);
     uint8_t GetTproc0() const;
     void SetTproc0(uint8_t tproc0);
@@ -94,7 +101,7 @@ TypeId NrSlUeMac::GetTypeId()
     ;
     return type;
 }
-''' + ''.join(lines(mac, first, last) for first, last in ((462, 1063), (1978, 1998), (2057, 2096), (2127, 2139), (2177, 2198))) + '\n} // namespace ns3\n')
+''' + ''.join(lines(mac, first, last) for first, last in ((343, 357), (462, 1063), (1978, 1998), (2057, 2096), (2127, 2139), (2177, 2198))) + '\n} // namespace ns3\n')
 (build / 'pool-setup.cc').write_text('''#include "ns3/nr-phy.h"
 #include "ns3/nr-sl-ue-rrc.h"
 #include "ns3/log.h"

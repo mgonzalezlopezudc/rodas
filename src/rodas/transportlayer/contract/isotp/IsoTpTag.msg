@@ -23,6 +23,7 @@ enum IsoTpResult
     ISOTP_N_WRONG_SN     = 4;  // Received Consecutive Frame with an unexpected sequence number.
     ISOTP_N_INVALID_FS   = 5;  // Received Flow Control frame with an invalid FlowStatus value.
     ISOTP_N_WFT_OVRN     = 6;  // Exceeded maximum number of consecutive Flow Control WAIT frames (N_WFTmax).
+    ISOTP_CANTP_PADDING  = 8;  // Local indication for AUTOSAR CANTP_E_PADDING.
     ISOTP_N_BUFFER_OVFLW = 7;  // Receiver reported buffer overflow (FS = OVFLW) or SDU exceeded rxMaxBufferSize.
 };
 

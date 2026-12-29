@@ -10,7 +10,15 @@ simple RoadworkAdvice extends SimpleModule
     parameters:
         bool publisher = default(false);
         int port = default(60003);
-        bool standardIvim = default(false); // Restricted equatorial IVIM roadwork profile.
+        bool standardIvim = default(false); // Restricted IVIM roadwork profile.
+        int ivimReferenceLatitude = default(0); // 1e-7 degrees; local eastward road.
+        int ivimReferenceLongitude = default(0); // 1e-7 degrees.
+        int ivimDirection = default(0); // 0 same, 1 opposite, 2 both.
+        int ivimAdditionalSpeedKph = default(0); // 0 omits a second sign.
+        string ivimTrustRoot = default(""); // Empty disables the simulation envelope.
+        string ivimCredential = default("");
+        int ivimAllowedStation = default(100); // Local allowlist of one signed station.
+        string ivimTraceFile = default(""); // Publisher payloads, before the envelope.
         int ivimEpochMilliseconds = default(710000000000); // Milliseconds since 2004-01-01 UTC.
         int providerId = default(100);
         int messageId = default(1);

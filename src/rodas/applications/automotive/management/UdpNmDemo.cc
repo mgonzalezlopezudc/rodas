@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 #include "rodas/applications/automotive/management/UdpNmDemo.h"
 #include "inet/common/packet/Packet.h"
+#include "inet/common/ModuleAccess.h"
+#include "inet/networklayer/common/NetworkInterface.h"
+#include "inet/networklayer/contract/IInterfaceTable.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/networklayer/common/L3AddressResolver.h"
 #include "inet/networklayer/common/L3AddressTag_m.h"
@@ -36,6 +39,15 @@ void UdpNmDemo::handleStartOperation(LifecycleOperation *) {
     }
     peer = L3AddressResolver().resolve(par("peer"));
     socket.setOutputGate(gate("socketOut")); socket.setCallback(this); socket.bind(par("port"));
+    if (peer.isMulticast()) {
+        if (!nm.enabled()) throw cRuntimeError("Multicast requires the eight-byte NM profile");
+        auto name = par("multicastInterface").stringValue();
+        auto interface = L3AddressResolver().interfaceTableOf(getContainingNode(this))->findInterfaceByName(name);
+        if (!interface) throw cRuntimeError("Unknown multicast interface %s", name);
+        socket.setMulticastOutputInterface(interface->getInterfaceId());
+        socket.setMulticastLoop(false);
+        socket.joinMulticastGroup(peer, interface->getInterfaceId());
+    }
 }
 void UdpNmDemo::stop()
 {
@@ -100,8 +112,8 @@ void UdpNmDemo::handleNmTimer(cMessage *msg)
     else if (msg == sleep)
         changeState(BUS_SLEEP);
 }
-void UdpNmDemo::handleStopOperation(LifecycleOperation *) { stop(); socket.close(); }
-void UdpNmDemo::handleCrashOperation(LifecycleOperation *) { stop(); socket.destroy(); }
+void UdpNmDemo::handleStopOperation(LifecycleOperation *) { stop(); if (peer.isMulticast()) socket.leaveMulticastGroup(peer); socket.close(); }
+void UdpNmDemo::handleCrashOperation(LifecycleOperation *) { stop(); if (peer.isMulticast()) socket.leaveMulticastGroup(peer); socket.destroy(); }
 void UdpNmDemo::transmit(uint8_t kind) {
     auto packet = new Packet("udpNm", makeShared<BytesChunk>(std::vector<uint8_t>{kind, 42}));
     socket.sendTo(packet, peer, par("port"));
@@ -137,7 +149,8 @@ void UdpNmDemo::handleMessageWhenUp(cMessage *msg) {
 void UdpNmDemo::socketDataArrived(UdpSocket *, Packet *packet) {
     auto data = packet->peekDataAsBytes()->getBytes();
     if (nm.enabled()) {
-        if (packet->getTag<L3AddressInd>()->getSrcAddress() == peer &&
+        if ((peer.isMulticast() ? packet->getTag<L3AddressInd>()->getDestAddress() == peer :
+             packet->getTag<L3AddressInd>()->getSrcAddress() == peer) &&
             packet->getTag<L4PortInd>()->getSrcPort() == par("port").intValue() && nm.relevant(data)) {
             if (state == BUS_SLEEP || state == PREPARE_SLEEP ||
                 (nm.detectNodes && (state == NORMAL || state == READY_SLEEP) && (data[1] & 1)))

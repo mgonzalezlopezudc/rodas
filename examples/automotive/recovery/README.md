@@ -25,3 +25,5 @@ exchange. The gateway requests a new repeat phase at 42 ms. In `UdpCluster`
 the peer ignores that request because it belongs to a different cluster.
 The [profile comparison](../../../tests/reports/conformance/autosar.md)
 describes the timers and capture checks for this channel and its CAN counterpart.
+
+`UdpMulticast` sends the eight-byte NM profile to 224.0.0.100 on the Ethernet link, with both endpoints joining that group. The peer's Ethernet capture records the destination and payload; the management example's `check_autosar_next.py` checks the capture and the peer's transition to Repeat Message State. This scenario uses a single link and interface.

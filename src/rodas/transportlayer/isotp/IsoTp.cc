@@ -62,8 +62,8 @@ void IsoTp::initialize(int stage)
             throw cRuntimeError("Invalid IsoTp txDl %d (must be >= 8)", txDl);
         if ((frameFormat == CAN_CBFF || frameFormat == CAN_CEFF) && txDl > 8)
             throw cRuntimeError("Invalid IsoTp txDl %d for Classical CAN (max 8)", txDl);
-        if ((frameFormat == CAN_FBFF || frameFormat == CAN_FEFF) && txDl > 64)
-            throw cRuntimeError("Invalid IsoTp txDl %d for CAN FD (max 64)", txDl);
+        if ((frameFormat == CAN_FBFF || frameFormat == CAN_FEFF) && (txDl > 64 || roundToValidCanLength(txDl, frameFormat) != txDl))
+            throw cRuntimeError("Invalid IsoTp txDl %d for CAN FD (expected legal length 8..64)", txDl);
         if (frameFormat == CAN_XL && txDl > 2048)
             throw cRuntimeError("Invalid IsoTp txDl %d for CAN XL (max 2048)", txDl);
         extendedAddressing = par("extendedAddressing");
@@ -72,7 +72,18 @@ void IsoTp::initialize(int stage)
         if (replyAddress < 0 || replyAddress > 255)
             throw cRuntimeError("Invalid ISO-TP flowControlTargetAddress (expected 0..255)");
         flowControlTargetAddress = static_cast<uint8_t>(replyAddress);
+        auto extension = par("addressExtension").intValue();
+        if (extension < -1 || extension > 255 || (extension >= 0 && extendedAddressing))
+            throw cRuntimeError("Expected one addressing mode and addressExtension in -1..255");
+        mixedAddressing = extension >= 0;
+        if (mixedAddressing) {
+            // The one-byte wire prefix carries N_AE instead of a directional N_TA.
+            extendedAddressing = true;
+            flowControlTargetAddress = targetAddress = extension;
+        }
         paddingEnabled = par("paddingEnabled");
+        if (par("canTpRxPadding").boolValue() && !paddingEnabled)
+            throw cRuntimeError("canTpRxPadding requires paddingEnabled");
         paddingByte = static_cast<uint8_t>(par("paddingByte").intValue());
         blockSize = static_cast<uint8_t>(par("blockSize").intValue());
         stMin = static_cast<uint8_t>(par("stMin").intValue());
@@ -195,8 +206,8 @@ void IsoTp::startNextTx(Packet *packet)
     auto req = packet->removeTagIfPresent<IsoTpReq>();
     activeTxCanId = (req && req->getTxCanId() != 0) ? req->getTxCanId() : defaultTxCanId;
     activeRxCanId = (req && req->getRxCanId() != 0) ? req->getRxCanId() : defaultRxCanId;
-    activeTxExtAddr = req ? req->getExtendedAddressing() : extendedAddressing;
-    activeTxTargetAddr = (req && req->getExtendedAddressing()) ? req->getTargetAddress() : targetAddress;
+    activeTxExtAddr = mixedAddressing || (req ? req->getExtendedAddressing() : extendedAddressing);
+    activeTxTargetAddr = (!mixedAddressing && req && req->getExtendedAddressing()) ? req->getTargetAddress() : targetAddress;
 
     txBuf = packet->getByteLength() > 0 ? packet->peekDataAsBytes()->getBytes() : std::vector<uint8_t>();
     if (txBuf.empty()) {
@@ -377,8 +388,9 @@ void IsoTp::handleLowerPacket(Packet *packet)
     }
 
     // LayeredProtocolBase already reported this reception before dispatch.
+    std::vector<uint8_t> payload;
     Ptr<const IsoTpHeader> hdr = nullptr;
-    if (!extendedAddressing || (packet->getDataLength() > b(0) && dynamicPtrCast<const IsoTpHeader>(packet->peekAtFront<Chunk>()) != nullptr))
+    if (packet->getDataLength() > b(0) && dynamicPtrCast<const IsoTpHeader>(packet->peekAtFront<Chunk>()) != nullptr)
         hdr = packet->popAtFront<IsoTpHeader>(b(-1), Chunk::PF_ALLOW_NULLPTR);
     if (hdr == nullptr) {
         // Deserialize from raw bytes if needed
@@ -400,7 +412,6 @@ void IsoTp::handleLowerPacket(Packet *packet)
         if (pci == 0) {
             parsed->setPciType(ISOTP_SF);
             parsed->setDataLength(low != 0 ? low : (pos < bytes.size() ? bytes[pos++] : 0));
-            parsed->setChunkLength(B(pos));
         }
         else if (pci == 1 && pos < bytes.size()) {
             parsed->setPciType(ISOTP_FF);
@@ -413,6 +424,8 @@ void IsoTp::handleLowerPacket(Packet *packet)
                 pos += 4;
                 parsed->setDataLength(len32);
             }
+            else
+                return;
         }
         else if (pci == 2) {
             parsed->setPciType(ISOTP_CF);
@@ -427,28 +440,23 @@ void IsoTp::handleLowerPacket(Packet *packet)
         else {
             return;
         }
-        if (extendedAddressing && parsed->getTargetAddress() != targetAddress)
-            return;
-        std::vector<uint8_t> payload(bytes.begin() + pos, bytes.end());
-        switch (parsed->getPciType()) {
-            case ISOTP_SF: handleIncomingSf(parsed, payload, canId, receivedFormat); break;
-            case ISOTP_FF: handleIncomingFf(parsed, payload, canId); break;
-            case ISOTP_CF: handleIncomingCf(parsed, payload, canId); break;
-            case ISOTP_FC: handleIncomingFc(parsed, canId); break;
-        }
-        return;
+        parsed->setChunkLength(B(pos));
+        hdr = parsed;
+        payload.assign(bytes.begin() + pos, bytes.end());
+    }
+    else {
+        if (packet->getByteLength() > 0)
+            payload = packet->peekDataAsBytes()->getBytes();
+        delete packet;
     }
 
-    std::vector<uint8_t> payload = packet->getByteLength() > 0 ? packet->peekDataAsBytes()->getBytes() : std::vector<uint8_t>();
-    delete packet;
-
-    if (extendedAddressing && (!hdr->getExtendedAddressing() || hdr->getTargetAddress() != targetAddress))
+    if (hdr->getExtendedAddressing() != extendedAddressing || (extendedAddressing && hdr->getTargetAddress() != targetAddress))
         return;
 
     switch (hdr->getPciType()) {
         case ISOTP_SF: handleIncomingSf(hdr, payload, canId, receivedFormat); break;
-        case ISOTP_FF: handleIncomingFf(hdr, payload, canId); break;
-        case ISOTP_CF: handleIncomingCf(hdr, payload, canId); break;
+        case ISOTP_FF: handleIncomingFf(hdr, payload, canId, receivedFormat); break;
+        case ISOTP_CF: handleIncomingCf(hdr, payload, canId, receivedFormat); break;
         case ISOTP_FC:
             handleIncomingFc(hdr, canId);
             break;
@@ -459,6 +467,11 @@ void IsoTp::handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
 {
     // ISO 15765-2:2024 9.6.2.2. Validate before resetting a live transfer.
     const auto len = hdr->getDataLength();
+    if (receivedFormat != CAN_XL && par("canTpRxPadding").boolValue() &&
+        payload.size() + hdr->getChunkLength().get<B>() < 8) {
+        reportError(ISOTP_CANTP_PADDING, canId);
+        return;
+    }
     if (len == 0 || len > payload.size())
         return;
     if (receivedFormat != CAN_XL) {
@@ -482,9 +495,24 @@ void IsoTp::handleIncomingSf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
     deliverSdu(sdu, canId, hdr->getExtendedAddressing(), hdr->getTargetAddress());
 }
 
-void IsoTp::handleIncomingFf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId)
+void IsoTp::handleIncomingFf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId, CanFrameFormat receivedFormat)
 {
+    // A malformed FF must not cancel the current receive deadline or grant.
+    const int prefix = extendedAddressing ? 1 : 0;
+    const int header = hdr->getChunkLength().get<B>();
+    const int length = header + payload.size();
+    const auto declared = hdr->getDataLength();
+    if (header != prefix + (declared > 4095 ? 6 : 2) || payload.empty())
+        return;
+    if (receivedFormat != CAN_XL) {
+        const int singleCapacity = length - prefix - (length > 8 ? 2 : 1);
+        if (length < 8 || length != roundToValidCanLength(length, receivedFormat) ||
+            declared <= static_cast<uint32_t>(singleCapacity))
+            return;
+    }
     resetRx();
+    rxFormat = receivedFormat;
+    rxDl = length;
     rxActiveCanId = canId;
     rxReplyCanId = defaultTxCanId;
     rxExpectedLen = hdr->getDataLength();
@@ -519,10 +547,26 @@ void IsoTp::handleIncomingFf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
     }
 }
 
-void IsoTp::handleIncomingCf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId)
+void IsoTp::handleIncomingCf(const Ptr<const IsoTpHeader>& hdr, const std::vector<uint8_t>& payload, uint32_t canId, CanFrameFormat receivedFormat)
 {
     if (rxState != RxState::WAIT_CF || rxWaitTimer->isScheduled() || canId != rxActiveCanId)
         return;
+    size_t remaining = rxExpectedLen - rxBuf.size();
+    if (receivedFormat != rxFormat)
+        return;
+    if (rxFormat != CAN_XL) {
+        // Only the last CF may be shorter. Its padding follows the local DLC profile.
+        const int header = 1 + extendedAddressing;
+        if (rxDl == 8 && remaining <= static_cast<size_t>(8 - header) &&
+            header + payload.size() < 8 && par("canTpRxPadding").boolValue()) {
+            reportError(ISOTP_CANTP_PADDING, canId);
+            resetRx();
+            return;
+        }
+        const int expected = header + std::min<size_t>(remaining, rxDl - header);
+        if (payload.size() + header != static_cast<size_t>(roundToValidCanLength(expected, rxFormat)))
+            return;
+    }
     cancelEvent(nCrTimer);
     rxConfirmationTreeId = -1;
 
@@ -532,7 +576,6 @@ void IsoTp::handleIncomingCf(const Ptr<const IsoTpHeader>& hdr, const std::vecto
         return;
     }
 
-    size_t remaining = rxExpectedLen - rxBuf.size();
     size_t copyLen = std::min(payload.size(), remaining);
     rxBuf.insert(rxBuf.end(), payload.begin(), payload.begin() + copyLen);
     rxExpectedSn = static_cast<uint8_t>((rxExpectedSn + 1) & 0x0FU);

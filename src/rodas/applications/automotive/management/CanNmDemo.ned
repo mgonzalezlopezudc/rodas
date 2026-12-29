@@ -7,6 +7,16 @@ import rodas.applications.canapp.CanApp;
 simple CanNmDemo extends CanApp
 {
     parameters:
+        double coordinatorSetAt @unit(s) = default(-1s);
+        double coordinatorClearAt @unit(s) = default(-1s);
+        @signal[nmCoordinatorReady](type=long);
+        @statistic[nmCoordinatorReady](record=vector);
+        bool trackTxConfirmation = default(false); // Observe the CAN MAC confirmation by packet tree ID.
+        double txConfirmationTimeout @unit(s) = default(10ms);
+        @signal[nmTxConfirmed](type=long);
+        @signal[nmTxTimeout](type=long);
+        @statistic[nmTxConfirmed](record=count,vector);
+        @statistic[nmTxTimeout](record=count,vector);
         int nmNodeId = default(-1); // 0..255 enables the eight-byte NM profile
         int nmClusters = default(0); // Local partial network mask, zero disables filtering
         bool nodeDetection = default(false);

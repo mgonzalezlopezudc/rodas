@@ -15,6 +15,8 @@ The comparison ends at candidate selection. RODAS simulated the transmissions th
 
 The [extended comparison](../../../../tests/reports/conformance/pc5-followup.md) covers an uneven bitmap, three numerologies, asymmetric priority thresholds and a separate feedback timing probe.
 
+The [link and delivery comparison](../../../../tests/reports/conformance/pc5-next.md) calls the native MAC for feedback timing, compares free-space received power and exercises live unicast delivery and retransmission in both simulators.
+
 ## Executed evidence
 
 The RODAS runs used OMNeT++ 6.5.0, stock INET 4.8.0 at `d32fbda99f64004f9797f40da6626b1b390cf033`, and Simu5G at `524f22705028bb638ad1d5ccb3069b735354a4a8` with the [stock initialization patch](../../../../_scripts/simu5g.md). The braking configuration and PC5 pool came from RODAS commit `c0bca707774b644f4267d1d81f1f1dcda089ccf2`. The separate [RODAS replay](../replay.py) agreed with 16 transmissions and 30 selection passes in the received-SCI run and 6 transmissions and 6 selection passes in the own-transmit run. These [matched observations](observations.json) were also reproduced byte for byte with the locally extended INET build at `413f502e0db5d3bb6f1e8c37e8776fc2a9fea551`, whose working tree included mobility and radio changes.

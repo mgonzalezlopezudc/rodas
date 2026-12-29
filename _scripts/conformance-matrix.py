@@ -130,12 +130,44 @@ def verify_tp(corpus, span, obligations):
 STATUSES = ("verified", "partial", "untested", "missing", "optional", "unresolved")
 
 
+def execution_history(claims, native, mode):
+    """Keep archived results immutable and identify edits to their fixture bytes."""
+    fixtures = {c["file"] for c in claims.values()}
+    digests = {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in fixtures}
+    history = defaultdict(list)
+
+    def add(source, build, path, digest, code):
+        if build not in ("release", "debug") or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError(f"Invalid execution record for {path}")
+        if any(r["source"] == source and r["mode"] == build for r in history[path]):
+            raise ValueError(f"Duplicate execution record for {path}")
+        history[path].append(dict(source=source, mode=build, fixture=path, sha256=digest,
+                                  result="failed" if int(code) else "passed",
+                                  snapshot="match" if digest == digests.get(path) else "changed"))
+
+    archive = REPORT.parent / "black-box"
+    for r in records(archive / "23/native.csv"):
+        add("review 23", "release", r["fixture"], r["sha256"], r["extended_release_exit"])
+    for r in records(archive / "26/executions.csv"):
+        add("review 26", r["mode"], r["fixture"], r["sha256"], r["exit"])
+    if native:
+        seen = set()
+        for line in native.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            path = row["fixture"]
+            if path not in fixtures or not path.endswith(".test") or type(row["exit"]) is not int:
+                raise ValueError(f"Invalid native run for {path}")
+            add("current run", mode, path, digests[path], row["exit"])
+            seen.add(path)
+        # This option consumes the complete extended job, including failed fixtures.
+        missing = {p for p in fixtures if p.endswith(".test")} - seen
+        if missing:
+            raise ValueError(f"Incomplete native job, missing {sorted(missing)}")
+    return history
+
+
 def assessments(vehicle, profiles, obligations, claims):
     """Keep author-assigned scope separate from claim verdicts and clause counts."""
-    # The verified vehicle rows cite the release executions in review 23.
-    # A fixture edit needs new execution evidence before retaining this status.
-    executed = {r["fixture"]: r["sha256"] for r in records(REPORT.parent / "black-box/23/native.csv")
-                if r["extended_release_exit"] == "0"}
     rows = list(vehicle)
     for entry in obligations:
         rows.append(dict(profile="SOME/IP-TP", edition="AUTOSAR FO R22-11",
@@ -144,10 +176,9 @@ def assessments(vehicle, profiles, obligations, claims):
                          implementation=entry["implementation"], claims=entry["related_claims"],
                          status=entry["status"], limit=entry["limit_or_control"]))
     for entry in profiles:
-        if entry["status"]:
-            rows.append(dict(profile=entry["profile"], edition=entry["source"], locator=entry["locator"],
-                             role=entry["role"], obligation=entry["behavior"], implementation=entry["implementation"],
-                             claims=entry["claims"], status=entry["status"], limit=entry["remaining_check"]))
+        rows.append(dict(profile=entry["profile"], edition=entry["source"], locator=entry["locator"],
+                         role=entry["role"], obligation=entry["behavior"], implementation=entry["implementation"],
+                         claims=entry["claims"], status=entry["status"], limit=entry["remaining_check"]))
     seen = set()
     for row in rows:
         key = tuple(row[field] for field in ("profile", "edition", "locator", "role", "obligation"))
@@ -160,14 +191,44 @@ def assessments(vehicle, profiles, obligations, claims):
         if row["status"] == "verified":
             if not any(item["verdict"] == "supported" for item in evidence):
                 raise ValueError(f"Verified assessment lacks a supported claim: {key}")
-            for item in evidence:
-                path = item["file"]
-                if executed.get(path) != hashlib.sha256((ROOT / path).read_bytes()).hexdigest():
-                    raise ValueError(f"Missing or outdated execution evidence for {path}")
     return rows
 
 
-def dashboard(out, rows, claims):
+def link_runs(out, rows, claims, history):
+    fields = ["profile", "edition", "locator", "role", "obligation", "claim", "source",
+              "mode", "fixture", "sha256", "result", "snapshot"]
+    links = []
+    issues = set()
+    for row in rows:
+        descriptions = []
+        for name in row["claims"].split():
+            path = claims[name]["file"]
+            runs = history.get(path, [])
+            for run in runs:
+                links.append([row[k] for k in fields[:5]] + [name] + [run[k] for k in fields[6:]])
+            if row["status"] == "verified":
+                releases = [r for r in runs if r["mode"] == "release"]
+                if not releases or releases[-1]["snapshot"] != "match" or releases[-1]["result"] != "passed":
+                    issues.add(f"Missing, failed or outdated release evidence for {path}")
+            for run in runs:
+                label = f"{run['source']} {run['mode']} {run['result']}"
+                if run["snapshot"] == "changed":
+                    label += " (fixture changed)"
+                if label not in descriptions:
+                    descriptions.append(label)
+        row["execution"] = " · ".join(descriptions) or "No linked execution in this inventory"
+    for path, runs in history.items():
+        for run in runs:
+            if run["source"] == "current run" and run["result"] == "failed":
+                issues.add(f"Failed {run['mode']} fixture {path}")
+    run_fields = fields[6:]
+    write(out / "runs.csv", run_fields, ([run[k] for k in run_fields]
+          for path in sorted(history) for run in history[path]))
+    write(out / "history.csv", fields, links)
+    return issues
+
+
+def dashboard(out, rows, claims, history):
     fields = list(rows[0])
     write(out / "assessments.csv", fields, ([row[field] for field in fields] for row in rows))
     counts = Counter(row["status"] for row in rows)
@@ -176,6 +237,16 @@ def dashboard(out, rows, claims):
                "| Status | Assessments |", "| --- | ---: |"]
     summary.extend(f"| {status.capitalize()} | {counts[status]} |" for status in STATUSES)
     summary.append(f"| **Total** | **{len(rows)}** |")
+    summary.extend(["", "Each fixture is counted once per source and build. A changed fixture can also have a recorded pass.", "",
+                    "| Source | Build | Passed | Failed | Fixture changed |", "| --- | --- | ---: | ---: | ---: |"])
+    totals = defaultdict(Counter)
+    for runs in history.values():
+        for run in runs:
+            group = totals[run["source"], run["mode"]]
+            group[run["result"]] += 1
+            group[run["snapshot"]] += 1
+    for (source, mode), count in sorted(totals.items()):
+        summary.append(f"| {source} | {mode} | {count['passed']} | {count['failed']} | {count['changed']} |")
     (out / "summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     used = {name for row in rows for name in row["claims"].split()}
     data = json.dumps(dict(rows=rows, claims={k: claims[k] for k in sorted(used)}, statuses=STATUSES),
@@ -189,7 +260,11 @@ def main():
     parser.add_argument("--corpus", type=Path, help="verify against a standards-tools processed directory")
     parser.add_argument("--pdf-dir", action="append", type=Path, help="verify supplemental PDFs in these folders")
     parser.add_argument("--out", type=Path, default=ROOT / "out/conformance/matrix")
+    parser.add_argument("--native-results", type=Path, help="complete extended job durations JSONL")
+    parser.add_argument("--mode", choices=("release", "debug"))
     args = parser.parse_args()
+    if bool(args.native_results) != bool(args.mode):
+        parser.error("--native-results and --mode must be used together")
     claims = {r["id"]: r for r in records(ROOT / "tests/quality/claims.csv")}
     profiles = list(records(REPORT / "profiles.csv"))
     obligations = list(records(REPORT / "someip.csv"))
@@ -243,12 +318,18 @@ def main():
     if missing:
         raise ValueError(f"Missing standards links: {missing}")
     args.out.mkdir(parents=True, exist_ok=True)
-    dashboard(args.out, rows, claims)
+    history = execution_history(claims, args.native_results, args.mode)
+    issues = link_runs(args.out, rows, claims, history)
+    for claim in claims.values():
+        claim["history"] = history.get(claim["file"], [])
+    dashboard(args.out, rows, claims, history)
     write(args.out / "evidence.csv", ["source", "locator", "role", "id", "verdict", "file",
           "claim", "reference", "evidence", "next_check"], resolved)
     write(args.out / "clauses.csv", ["source", "clause", "pdf_page", "profile_links", "literal_claim_ids", "source_sha256"],
           ((*key, page, " ".join(links.get(key, [])), " ".join(citations.get(key, [])), digest)
            for key, (page, digest) in clauses.items()))
+    if issues:
+        raise SystemExit("\n".join(sorted(issues)))
     print(f"{len(clauses)} indexed clauses in {len({key[0] for key in clauses})} documents, "
           f"{len(citations)} clauses with literal citations, {len(profiles)} profile rows, {len(obligations)} SOME/IP rows, {len(resolved)} evidence rows")
 
