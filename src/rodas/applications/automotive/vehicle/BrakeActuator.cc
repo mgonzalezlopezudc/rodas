@@ -25,6 +25,37 @@ class BrakeControl
     simtime_t actuatorDelay;
     simtime_t start;
     double initialSpeed = 0;
+    bool physicalBraking = false;
+    double friction = 1, maxDeceleration = 0, jerk = 0;
+    double rampSpeed = 0, rampDeceleration = 0, pendingSpeed = 0;
+    simtime_t rampTime;
+
+    double targetDeceleration() const {
+        return std::min({latest->decelerationTenths / 10.0, maxDeceleration, friction * 9.80665});
+    }
+
+    // Integrate the jerk-limited approach to a new command in either direction.
+    void advanceRamp(double dt, double target, double& speed, double& deceleration) const {
+        double delta = target - deceleration;
+        double ramp = std::min(dt, std::abs(delta) / jerk);
+        double slope = delta >= 0 ? jerk : -jerk;
+        double reduction = deceleration * ramp + 0.5 * slope * ramp * ramp + target * (dt - ramp);
+        speed = std::max(0.0, speed - reduction);
+        deceleration += slope * ramp;
+    }
+
+    double stoppingDistance(double speed, double deceleration) const {
+        // Delay distance plus a jerk ramp and, if needed, constant deceleration.
+        double result = speed * actuatorDelay.dbl();
+        double rampTime = deceleration / jerk;
+        double rampStop = std::sqrt(2 * speed / jerk);
+        double t = std::min(rampTime, rampStop);
+        result += speed * t - jerk * t * t * t / 6;
+        speed -= 0.5 * jerk * t * t;
+        if (speed > 0)
+            result += speed * speed / (2 * deceleration);
+        return result;
+    }
     std::optional<BrakeCommand> latest;
     bool active = false;
     long session = 0;
@@ -42,13 +73,30 @@ class BrakeControl
             active = true;
             start = simTime();
             initialSpeed = mobility->getCurrentVelocity().length();
+            if (physicalBraking) {
+                rampSpeed = initialSpeed;
+                rampDeceleration = 0;
+                rampTime = simTime();
+                owner->emit(cComponent::registerSignal("estimatedStoppingDistance"), stoppingDistance(pendingSpeed, targetDeceleration()));
+            }
             owner->emit(cComponent::registerSignal("brakeApplied"), 1L);
         }
         // A cap for the next controller tick, referenced to the initial speed.
         // SUMO still constrains the actual acceleration and the submission time.
         const auto next = std::min(expiry, simTime() + interval);
-        double reduction = (next - start).dbl() * latest->decelerationTenths / 10.0;
-        mobility->requestSpeedLimit(owner, std::max(0.0, initialSpeed - reduction));
+        if (physicalBraking) {
+            double target = targetDeceleration();
+            advanceRamp((simTime() - rampTime).dbl(), target, rampSpeed, rampDeceleration);
+            rampTime = simTime();
+            double nextSpeed = rampSpeed, nextDeceleration = rampDeceleration;
+            advanceRamp((next - simTime()).dbl(), target, nextSpeed, nextDeceleration);
+            mobility->requestSpeedLimit(owner, nextSpeed);
+            owner->emit(cComponent::registerSignal("brakeSaturated"), target + 1e-9 < latest->decelerationTenths / 10.0 ? 1L : 0L);
+        }
+        else {
+            double reduction = (next - start).dbl() * latest->decelerationTenths / 10.0;
+            mobility->requestSpeedLimit(owner, std::max(0.0, initialSpeed - reduction));
+        }
         owner->rescheduleAt(next, timer);
     }
 
@@ -61,6 +109,12 @@ class BrakeControl
         if (delay < SIMTIME_ZERO)
             throw cRuntimeError("Brake actuator delay must be nonnegative");
         actuatorDelay = delay;
+        physicalBraking = owner->par("physicalBraking").boolValue();
+        friction = owner->par("roadFriction").doubleValue();
+        maxDeceleration = owner->par("maxBrakeDeceleration").doubleValue();
+        jerk = owner->par("brakeJerk").doubleValue();
+        if (physicalBraking && (!std::isfinite(friction) || friction <= 0 || !std::isfinite(maxDeceleration) || maxDeceleration <= 0 || !std::isfinite(jerk) || jerk <= 0))
+            throw cRuntimeError("Physical braking requires positive finite friction, maximum deceleration and jerk");
         mobility = target;
         if (owner->par("authenticated").boolValue()) {
             auto initial = owner->par("initialFreshness").intValue();
@@ -170,6 +224,13 @@ class BrakeControl
             // actuator timer has not fired. Start a fresh delay on renewal.
             if (!active && timer->isScheduled() && latest && latest->expirationMs() <= nowMs)
                 owner->cancelEvent(timer);
+            // Account for elapsed time under the previous command before replacing it.
+            if (active && physicalBraking) {
+                advanceRamp((simTime() - rampTime).dbl(), targetDeceleration(), rampSpeed, rampDeceleration);
+                rampTime = simTime();
+            }
+            if (physicalBraking && mobility && mobility->hasLiveSample() && !active && (!timer->isScheduled() || !latest || latest->expirationMs() <= nowMs))
+                pendingSpeed = mobility->getCurrentVelocity().length();
             latest = command;
             if (command.decelerationTenths == 0) {
                 disposition = "cancel";
@@ -298,7 +359,7 @@ class BrakeActuator : public flexray::FlexRayDemoApp
             if (brakeSlot < 1 || brakeSlot > 2047 || brakeChannel < -1 || brakeChannel > 1)
                 throw cRuntimeError("Invalid brake slot or channel");
             if (multiEvent)
-                control.initialize(mobility);
+                control.initialize(mobility, par("actuatorDelay"));
             if (par("holdTime").doubleValue() <= 0)
                 throw cRuntimeError("Brake hold time must be positive");
         }

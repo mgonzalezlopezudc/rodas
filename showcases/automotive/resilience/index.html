@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When perception goes quiet · RODAS</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="scene.js"></script>
+    <script defer src="replay.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="../intersection/"
+          >◈ &nbsp;RODAS <span>/ AUTOMOTIVE</span></a
+        ><span class="edition">INTERACTIVE STUDY &nbsp; / &nbsp; 07</span>
+      </header>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">
+            CONNECTED PERCEPTION &nbsp; / &nbsp; RESILIENCE
+          </div>
+          <h1>When perception<br /><em>goes quiet.</em></h1>
+          <p>
+            A pedestrian is hidden at the junction. Compare how two controllers
+            respond as information about the crossing changes.
+          </p>
+        </div>
+        <div class="intro-note">
+          <span>THE QUESTION</span>
+          <p>What should a car do when an observation is no longer fresh?</p>
+          <small>Explore recorded simulation runs ↓</small>
+        </div>
+      </section>
+      <section class="workspace" aria-label="Synchronized run comparison">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">01 / THE REPLAY</span>
+            <h2>One junction. Two decisions.</h2>
+            <p>
+              Both views follow the same simulation clock. Choose a scenario and
+              compare policies.
+            </p>
+          </div>
+          <label
+            >Scenario
+            <select id="group"></select
+          ></label>
+        </div>
+        <p id="scenario-description" class="scenario-description" hidden></p>
+        <label class="coverage-toggle"
+          ><input type="checkbox" id="coverage" /> Show illustrative local
+          camera range and occluder</label
+        >
+        <div class="views" id="views"></div>
+        <div class="transport">
+          <button id="play" class="primary">▶ <span>Play</span></button
+          ><button id="reset" aria-label="Return to start">↺</button
+          ><input
+            id="time"
+            type="range"
+            step="any"
+            aria-label="Simulation time"
+          /><output id="clock">0.00 s</output
+          ><select id="rate" aria-label="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <div class="legend">
+          <span><i class="cyan"></i> recorded observation</span
+          ><span><i class="amber"></i> degraded estimate</span
+          ><span><i class="ring"></i> uncertainty indicator</span
+          ><span class="legend-note"
+            >Positions are interpolated. Local sight reports recorded walker
+            visibility; the scene is illustrative.</span
+          >
+        </div>
+      </section>
+      <section class="analysis">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">02 / TRACE THE DECISION</span>
+            <h2>From observation to braking</h2>
+            <p>
+              Select an event to inspect its timestamp and move both views to
+              the same instant.
+            </p>
+          </div>
+          <label
+            >Inspect
+            <select id="inspect"></select
+          ></label>
+        </div>
+        <div class="analysis-grid">
+          <div class="stream">
+            <div class="stream-head">
+              <span>EVENT STREAM</span
+              ><select id="filter" aria-label="Filter events">
+                <option value="all">All events</option>
+                <option value="radio">Radio</option>
+                <option value="vehicle">In-vehicle network</option>
+                <option value="control">Control</option>
+              </select>
+            </div>
+            <div id="events"></div>
+          </div>
+          <aside class="detail">
+            <div class="eyebrow">EVENT INSPECTOR</div>
+            <div id="event-detail">
+              <h3>Follow the signal</h3>
+              <p>
+                Choose an event from the stream to see its recorded time and
+                available packet details.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="outcomes">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">03 / THE COMPLETE RUNS</span>
+            <h2>Compare the outcomes.</h2>
+            <p>
+              Choose a row to load its scenario and policy in the replay.
+            </p>
+          </div>
+        </div>
+        <div class="summary-head">
+          <div>
+            <h3>Policy summary</h3>
+            <p>
+              Counts and mean clearance across the selected scenario’s recorded
+              runs. Select a policy to open a related trace.
+            </p>
+          </div>
+          <label
+            >Scenario
+            <select id="summary-group"></select
+          ></label>
+        </div>
+        <div id="policy-summary" class="policy-summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario / seed</th>
+                <th>Policy</th>
+                <th>Contact</th>
+                <th>Clearance</th>
+                <th>Impact speed</th>
+                <th>Braking</th>
+                <th>Jerk</th>
+                <th>Median age</th>
+                <th>Max delivery</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        <strong>Reading this replay</strong>
+        <p>
+          Contact, clearance and other outcomes describe the complete run; the
+          replay shows sampled positions and timestamped events. An uncertainty
+          indicator is shown only when an estimate and its uncertainty are
+          recorded; its radius is at least 0.25 m for legibility and is not a
+          confidence contour. Multiple retained estimates may overlap in the
+          scene. Packet entries represent recorded events, not continuous radio
+          links. The 3D junction, sensor cues and animation are a visual
+          interpretation of the simulation, not camera imagery.
+        </p>
+        <a href="../intersection/">← Explore the junction showcase</a>
+      </footer>
+    </main>
+  </body>
+</html>

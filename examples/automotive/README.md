@@ -29,6 +29,7 @@ earlier. A faster record transfer can delay more brake frames.
 | Does another observer help? | [Pedestrian perception](perception/) | Local detection, roadside and moving CPMs, occlusion and braking |
 | Can the car stop before the crossing? | [Cooperative emergency braking](emergency/) | Follow a roadside observation through CAN FD and Ethernet to a measured stop in the [interactive replay](../../showcases/automotive/emergency/index.html) |
 | Can the car brake again after pulling away? | [Signalized intersection](intersection/) | Inspect two encounters, signed reports, verification overload and radio contention in the [junction replay](../../showcases/automotive/intersection/index.html) |
+| Should the vehicle keep braking when reports stop? | [Degraded perception](resilience/) | Compare four policies and inspect each packet in the [synchronized replay](../../showcases/automotive/resilience/index.html) |
 | Which controllers wake up? | [CAN management](management/), [door wake-up](wakeup/) and [UDP service](recovery/) | Logical active time and confirmation latency |
 | Which port acknowledges after startup? | [Receiver readiness](readiness/) and [door unlock](unlock/) | Wake filtering, retries, service confirmation and controller energy |
 | What survives a restart? | [Freshness](freshness/) | Wrap, acceptance window, replay, interrupted processor jobs and counter exhaustion |

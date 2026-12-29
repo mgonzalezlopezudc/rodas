@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [degraded perception review](black-box/18/README.md) compares bounded braking policies and explains why delaying release can create a second conflict.
+
 The [signalized junction review](black-box/17/README.md) follows two separate braking interventions and compares signed observations, interrupted commands and competing traffic.
 
 The [emergency braking review](black-box/16/README.md) follows the first crossing warning through the vehicle network to the measured stopping position.

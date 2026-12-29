@@ -1,0 +1,13 @@
+<nodes>
+    <node id="west" x="0" y="63.2"/>
+    <node id="east" x="200" y="63.2"/>
+    <node id="north" x="65" y="120"/>
+    <node id="south" x="65" y="0"/>
+    <node id="centre" x="65" y="63.2" type="traffic_light"/>
+    <node id="bayWest" x="44" y="55.8"/>
+    <node id="bayEast" x="54" y="55.8"/>
+    <node id="pathSouth" x="55" y="0"/>
+    <node id="pathNorth" x="55" y="120"/>
+    <node id="adjWest" x="0" y="61.6"/><node id="adjEast" x="200" y="61.6"/>
+    <node id="path2South" x="56.5" y="0"/><node id="path2North" x="56.5" y="120"/>
+</nodes>

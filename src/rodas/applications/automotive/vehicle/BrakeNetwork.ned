@@ -75,6 +75,15 @@ simple BrakeActuator extends FlexRayDemoApp
         @statistic[receiverState](record=vector);
         int brakeSlot = default(3); // FlexRay slot containing brake commands.
         int brakeChannel = default(0); // A (0), B (1), or either (-1) with duplicate suppression.
+        double actuatorDelay @unit(s) = default(0s); // Acceptance to braking onset in multi-event mode.
+        bool physicalBraking = default(false); // Enable the friction-limited jerk ramp.
+        double roadFriction = default(1); // Dimensionless tire-road friction coefficient.
+        double maxBrakeDeceleration @unit(mps2) = default(12.7mps2); // Actuator saturation.
+        double brakeJerk = default(10); // Positive deceleration ramp rate, in m/s³.
+        @signal[estimatedStoppingDistance](type=double);
+        @statistic[estimatedStoppingDistance](unit=m; record=vector);
+        @signal[brakeSaturated](type=long);
+        @statistic[brakeSaturated](record=vector);
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates in multi-event mode.
         @class(::inet::automotive::BrakeActuator);
         @display("i=rodas/brake_actuator");
@@ -110,6 +119,14 @@ simple BrakeCommandSink extends SimpleModule
         @statistic[receiverState](record=vector);
         bool idealControl = default(false); // Accept only direct snapshots, bypassing transport, processing and verification.
         double actuatorDelay @unit(s) = default(0s); // Delay from acceptance to the start of the braking ramp.
+        bool physicalBraking = default(false); // Enable the friction-limited jerk ramp.
+        double roadFriction = default(1); // Dimensionless tire-road friction coefficient.
+        double maxBrakeDeceleration @unit(mps2) = default(12.7mps2); // Actuator saturation.
+        double brakeJerk = default(10); // Positive deceleration ramp rate, in m/s³.
+        @signal[estimatedStoppingDistance](type=double);
+        @statistic[estimatedStoppingDistance](unit=m; record=vector);
+        @signal[brakeSaturated](type=long);
+        @statistic[brakeSaturated](record=vector);
         string transport = default("Ethernet"); // Transport name in event logs.
         double controlInterval @unit(s) = default(10ms); // Time between speed cap updates.
         @class(::inet::automotive::BrakeCommandSink);

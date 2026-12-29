@@ -43,10 +43,21 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
     bool warned = false;
     simtime_t nextRefresh;
     std::set<TrackKey> hazards;
+    struct PolicyTrack {
+        std::set<TrackKey> members;
+        Detection state;
+        simtime_t updated, evidence, clearSince = SIMTIME_ZERO;
+        bool clearing = false;
+        // Independent, identical position/velocity covariance for the two axes.
+        double p00 = 1, p01 = 0, p11 = 1;
+    };
+    std::vector<PolicyTrack> policyTracks;
     opp_component_ptr<cModule> sidelink;
     std::unique_ptr<CpmTrust> trust;
     std::deque<Bytes> verification;
     cMessage *verify = nullptr;
+    opp_component_ptr<cModule> busySource;
+    double busyFraction = 0;
 
     int numInitStages() const override { return NUM_INIT_STAGES; }
     void initialize(int stage) override
@@ -78,6 +89,17 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             par("uncertainty").doubleValue() < 0 || par("clearanceMargin").doubleValue() < 0 ||
             par("verificationTime").doubleValue() < 0 || par("verificationCapacity").intValue() < 1)
             throw cRuntimeError("Invalid crossing controller or verification queue");
+        if (par("receptionLoss").doubleValue() < 0 || par("receptionLoss").doubleValue() > 1 ||
+            par("busyThreshold").doubleValue() < 0 || par("busyThreshold").doubleValue() > 1)
+            throw cRuntimeError("Invalid packet loss probability or busy fraction");
+        if (par("adaptiveCpm")) {
+            if (!par("transmit") || par("periodicObjects") || par("fixedDelivery"))
+                throw cRuntimeError("Adaptive reporting requires an ITS-G5 sender with event selection");
+            busySource = getModuleByPath("^.wlan.localBusyRatio");
+            if (!busySource)
+                throw cRuntimeError("Missing channel busy ratio source");
+            busySource->subscribe("localChannelBusyRatio", this);
+        }
         if (!par("sidelinkModule").stdstringValue().empty()) {
             if (par("fixedDelivery") || !par("periodicObjects"))
                 throw cRuntimeError("Sidelink requires periodic objects and no fixed delivery");
@@ -89,6 +111,15 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             trust = std::make_unique<CpmTrust>(par("trustRoot").stdstringValue(), par("credential").stdstringValue());
             verify = new cMessage("completeCpmVerification");
         }
+        auto controller = par("policyMode").stdstringValue();
+        if ((controller != "legacy" && controller != "fixed" && controller != "predictive" &&
+             controller != "occupancy" && controller != "kalman") ||
+            (controller != "legacy" && !par("continuous")) ||
+            par("holdTime").doubleValue() < 0 || par("clearTime").doubleValue() < 0 ||
+            par("processNoise").doubleValue() < 0 || par("measurementSigma").doubleValue() <= 0 ||
+            par("gateSigma").doubleValue() <= 0 || par("localReliability").doubleValue() <= 0 || par("localReliability").doubleValue() > 1 ||
+            par("remoteReliability").doubleValue() <= 0 || par("remoteReliability").doubleValue() > 1)
+            throw cRuntimeError("Invalid experimental crossing policy");
         auto mode = par("association").stdstringValue();
         if (mode != "separate" && mode != "freshest" && mode != "average")
             throw cRuntimeError("Invalid association policy");
@@ -162,6 +193,10 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         };
         for (const auto& [name, s] : manager->getSnapshot().pedestrians.samples)
             detect(name, Kind::PEDESTRIAN, s.position, s.speed, s.heading);
+        if (par("observeCycles"))
+            for (const auto& [name, s] : manager->getSnapshot().vehicles)
+                if (name.rfind("cyclist", 0) == 0)
+                    detect(name, Kind::CYCLIST, s.position, s.speed, s.heading);
         if (par("scriptedTargets")) {
             detect("bike", Kind::CYCLIST, Coord(32 + 2 * simTime().dbl(), 72, 0), 2, 90);
             detect("parked", Kind::CAR, Coord(40, 76, 0), 0, 90);
@@ -193,6 +228,21 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
         }
         auto now = fix.timestamp;
         auto selected = selectTracks(tracks, now);
+        // Refresh tracks close to the crossing before the receiver's age limit.
+        // Leave extra airtime for competing services when the channel is busy.
+        bool urgent = false;
+        if (busySource) {
+            int intervalMs = busyFraction >= par("busyThreshold").doubleValue() ? 300 : 100;
+            emit(registerSignal("adaptiveInterval"), long(intervalMs));
+            Coord point(par("conflictX"), par("conflictY"), 0);
+            for (auto& [name, track] : tracks) {
+                if ((centres.at(track.current.id) - point).length() > 4)
+                    continue;
+                urgent = true;
+                if (now - track.sentMs >= intervalMs && std::find(selected.begin(), selected.end(), &track) == selected.end())
+                    selected.push_back(&track);
+            }
+        }
         if (par("periodicObjects")) {
             selected.clear();
             for (auto& entry : tracks)
@@ -269,7 +319,7 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
             else {
                 auto req = packet->addTag<GeoNetworkingReq>();
                 req->setLifetime(SimTime(1));
-                req->setTrafficClass(2);
+                req->setTrafficClass(urgent ? 1 : 2);
                 socket.prepareDatagram(packet, 2009);
                 socket.send(packet);
             }
@@ -290,14 +340,26 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
     {
         if (!car || !par("acceptRadio"))
             return;
+        double loss = par("receptionLoss");
+        if (loss > 0 && uniform(0, 1, 4) < loss) {
+            emit(registerSignal("receptionLost"), 1L);
+            return;
+        }
         auto bytes = packet->peekDataAsBytes()->getBytes();
         if (!trust)
             return consume(bytes);
         if (verification.size() >= size_t(par("verificationCapacity").intValue())) {
             emit(registerSignal("verificationDropped"), 1L);
-            return;
+            if (!par("newestWaitingFirst") || verification.size() == 1)
+                return;
+            verification.pop_back();
         }
-        verification.push_back(std::move(bytes));
+        // Arrival order is available before verification. Do not rely on an
+        // unauthenticated timestamp or disturb the running service timer.
+        if (par("newestWaitingFirst") && !verification.empty())
+            verification.insert(verification.begin() + 1, std::move(bytes));
+        else
+            verification.push_back(std::move(bytes));
         if (verification.size() == 1)
             scheduleAfter(par("verificationTime"), verify);
     }
@@ -364,12 +426,145 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                std::abs(eta - carEta) <= par("separation").doubleValue() + par("uncertainty").doubleValue() / speed;
     }
 
+    void evaluatePolicy(const std::vector<Estimate>& estimates)
+    {
+        const auto mode = par("policyMode").stdstringValue();
+        const double q = std::pow(par("processNoise").doubleValue(), 2);
+        // Advance once to the decision time; measurements are projected to the
+        // same time by CrossingTracks. Do not repeatedly assimilate one report.
+        for (auto& track : policyTracks) {
+            double dt = (simTime() - track.updated).dbl();
+            track.state.centre += track.state.velocity * dt;
+            double p00 = track.p00 + 2 * dt * track.p01 + dt * dt * track.p11 + q * dt * dt * dt / 3;
+            track.p01 += dt * track.p11 + q * dt * dt / 2;
+            track.p11 += q * dt;
+            track.p00 = p00;
+            track.updated = simTime();
+        }
+        std::set<size_t> seen;
+        for (const auto& estimate : estimates) {
+            if (!isTypeA(estimate.state.kind))
+                continue;
+            double reliability = 0;
+            for (auto key : estimate.members)
+                reliability += par(key.first == station ? "localReliability" : "remoteReliability").doubleValue();
+            reliability /= estimate.members.size();
+            double r = std::pow(par("measurementSigma").doubleValue(), 2) / reliability;
+            size_t best = policyTracks.size();
+            for (size_t i = 0; i < policyTracks.size(); ++i) {
+                bool shared = false;
+                for (auto key : estimate.members)
+                    shared |= policyTracks[i].members.count(key) != 0;
+                if (shared && policyTracks[i].state.kind == estimate.state.kind && !seen.count(i)) { best = i; break; }
+            }
+            // A new reporter can take over only an unambiguous nearby track.
+            if (best == policyTracks.size() && !estimate.ambiguous) {
+                size_t matches = 0;
+                for (size_t i = 0; i < policyTracks.size(); ++i) {
+                    double d = (policyTracks[i].state.centre - estimate.state.centre).length();
+                    if (!seen.count(i) && policyTracks[i].state.kind == estimate.state.kind &&
+                        d <= par("matchDistance").doubleValue() &&
+                        (policyTracks[i].state.velocity - estimate.state.velocity).length() <= par("matchSpeed").doubleValue()) {
+                        best = i;
+                        ++matches;
+                    }
+                }
+                if (matches != 1)
+                    best = policyTracks.size();
+            }
+            if (best == policyTracks.size()) {
+                if (!conflict(estimate.state) || (par("requireAgreement") &&
+                    (estimate.ambiguous || estimate.members.size() < 2)))
+                    continue;
+                PolicyTrack track;
+                track.state = estimate.state;
+                track.updated = simTime();
+                track.evidence = estimate.state.measured;
+                track.p00 = r;
+                track.members.insert(estimate.members.begin(), estimate.members.end());
+                policyTracks.push_back(track);
+                seen.insert(policyTracks.size() - 1);
+                continue;
+            }
+            auto& track = policyTracks[best];
+            if (estimate.state.measured > track.evidence) {
+                Coord residual = estimate.state.centre - track.state.centre;
+                // Reject conflicting measurements rather than silently pulling a
+                // maintained hazard across the lane. The bound is two-dimensional.
+                if (mode == "kalman" && residual.x * residual.x + residual.y * residual.y >
+                    std::pow(par("gateSigma").doubleValue(), 2) * (track.p00 + r))
+                    continue;
+                if (mode == "kalman") {
+                    double k0 = track.p00 / (track.p00 + r), k1 = track.p01 / (track.p00 + r);
+                    track.state.centre += residual * k0;
+                    track.state.velocity += residual * k1;
+                    double old00 = track.p00, old01 = track.p01;
+                    track.p00 -= k0 * old00;
+                    track.p01 -= k0 * old01;
+                    track.p11 -= k1 * old01;
+                }
+                else {
+                    track.state = estimate.state;
+                    track.p00 = r;
+                    track.p01 = 0;
+                    track.p11 = 1;
+                }
+                track.evidence = estimate.state.measured;
+            }
+            track.members.insert(estimate.members.begin(), estimate.members.end());
+            seen.insert(best);
+        }
+        bool risk = false, observed = false;
+        for (size_t i = 0; i < policyTracks.size(); ) {
+            auto& track = policyTracks[i];
+            bool live = seen.count(i) && simTime() - track.evidence <= maxAge;
+            bool expired = simTime() - track.evidence > maxAge + SimTime(par("holdTime").doubleValue());
+            double sigma = std::sqrt(std::max(0., track.p00));
+            double direction = track.state.velocity.y > 0 ? 1 : track.state.velocity.y < 0 ? -1 : 0;
+            double beyond = direction * (track.state.centre.y - par("conflictY").doubleValue());
+            if (mode == "occupancy" || mode == "kalman")
+                beyond -= par("gateSigma").doubleValue() * sigma;
+            bool cleared = direction != 0 && beyond > par("clearanceMargin").doubleValue();
+            if (!live && mode == "fixed")
+                cleared = false;
+            if (cleared) {
+                if (!track.clearing) { track.clearing = true; track.clearSince = simTime(); }
+            }
+            else
+                track.clearing = false;
+            if (expired || (track.clearing && simTime() - track.clearSince >= SimTime(par("clearTime").doubleValue()))) {
+                policyTracks.erase(policyTracks.begin() + i);
+                // Keep the index set aligned after erasing an earlier track.
+                std::set<size_t> shifted;
+                for (auto n : seen) if (n != i) shifted.insert(n > i ? n - 1 : n);
+                seen.swap(shifted);
+                continue;
+            }
+            risk = true;
+            observed |= live;
+            emit(registerSignal("predictedX"), track.state.centre.x);
+            emit(registerSignal("predictedY"), track.state.centre.y);
+            emit(registerSignal("predictedSigma"), sigma);
+            ++i;
+        }
+        emit(registerSignal("policyState"), long(risk ? (observed ? 1 : 2) : 0));
+        if (risk != warned || (risk && simTime() >= nextRefresh)) {
+            warned = risk;
+            nextRefresh = simTime() + par("refreshInterval");
+            emit(registerSignal("risk"), long(risk));
+        }
+    }
+
     void evaluate()
     {
         if (!car->hasLiveSample())
             return;
         receiver.expire(simTime(), maxAge);
         auto estimates = receiver.predict(simTime(), policy, par("matchDistance"), par("matchSpeed"));
+        if (par("policyMode").stdstringValue() != "legacy") {
+            evaluatePolicy(estimates);
+            return;
+        }
         bool risk = false;
         std::set<TrackKey> active;
         for (const auto& estimate : estimates) {
@@ -411,6 +606,12 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
                 scheduleAfter(SimTime(2), release);
             }
         }
+    }
+
+    void receiveSignal(cComponent *source, simsignal_t, double value, cObject *) override
+    {
+        if (source == busySource.get() && std::isfinite(value))
+            busyFraction = value;
     }
 
     void receiveSignal(cComponent *, simsignal_t, const SimTime&, cObject *) override
@@ -469,6 +670,8 @@ class MultiObjectPerception : public SimpleModule, public BtpSocket::ICallback, 
   public:
     ~MultiObjectPerception() override
     {
+        if (busySource)
+            busySource->unsubscribe("localChannelBusyRatio", this);
         if (steps)
             steps->unsubscribe(SumoScenarioManager::stepCompletedSignal, this);
         if (release && release->isScheduled() && car)

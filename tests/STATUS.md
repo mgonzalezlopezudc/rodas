@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Degraded perception, 29 December 2026](reports/black-box/18/README.md) | 148 extended release runs passed. All 16 core cases matched in debug. | Four independently reviewed claims, six altered traces rejected and a separate two-walker follow-up in both builds. |
 | [Signalized junction, 29 December 2026](reports/black-box/17/README.md) | 55 runs passed per extended build. The CSV and replay data matched across modes. | Four independently reviewed claims, five altered observations rejected and 17 replay selections checked in Chromium. |
 | [Cooperative emergency braking, 29 December 2026](reports/black-box/16/README.md) | 47 runs passed per extended build. The CSV and replay data matched across modes. | One independently reviewed checker, four altered observations rejected and eight existing vehicle cases repeated in release. |
 | [Multi-object perception, 29 December 2026](reports/black-box/15/README.md) | 46 crossing runs and two native fixtures passed in each extended mode. | Debug and release summaries matched. Three altered release observations failed on replay. The full native suite was outside this review. |
@@ -56,16 +57,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**65 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**66 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 151 | 800 |
+| Regression | 152 | 804 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **272** | **1122** |
+| **Total** | **273** | **1126** |
 
 ## Open claims
 
@@ -139,6 +140,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/readiness`](#examplesautomotivereadiness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/reconnect`](#examplesautomotivereconnect) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/recovery`](#examplesautomotiverecovery) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`examples/automotive/resilience`](#examplesautomotiveresilience) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/sidelink`](#examplesautomotivesidelink) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/sign`](#examplesautomotivesign) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/signals`](#examplesautomotivesignals) | 2 | 0 | 0 | 2 | 0 | 0 |
@@ -304,6 +306,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/recovery/check.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Door records both UDP and CAN service delays and separate gateway and peer state intervals |
+
+### `examples/automotive/resilience`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](../examples/automotive/resilience/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Bounded braking with missing observations |
 
 ### `examples/automotive/sidelink`
 

@@ -1,0 +1,7 @@
+<connections>
+    <connection from="westIn" to="eastOut"/>
+    <connection from="eastIn" to="westOut"/>
+    <connection from="northIn" to="southOut"/>
+    <connection from="southIn" to="northOut"/>
+    <connection from="eastIn" to="southOut"/>
+</connections>
