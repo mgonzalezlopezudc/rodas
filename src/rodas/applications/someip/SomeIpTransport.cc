@@ -143,7 +143,7 @@ Subscription Subscription::decode(const Frame& f)
 
 std::vector<Frame> Frame::segment(size_t size) const
 {
-    if (!size || size > 1392 || size % 16 || !supportedBaseType(type) || payload.empty() || payload.size() > 65528)
+    if (!session || !size || size > 1392 || size % 16 || !supportedBaseType(type) || payload.empty() || payload.size() > 65528)
         throw std::invalid_argument("Invalid TP segmentation");
     std::vector<Frame> result;
     for (size_t pos = 0; pos < payload.size(); pos += size) {
@@ -156,9 +156,11 @@ std::vector<Frame> Frame::segment(size_t size) const
     return result;
 }
 
-Assembler::Assembler(uint16_t service, uint16_t method, uint8_t messageType) :
-    service(service), method(method), messageType(messageType)
+Assembler::Assembler(uint16_t service, uint16_t method, uint8_t messageType, ReassemblyConfig config) :
+    service(service), method(method), messageType(messageType), config(config)
 {
+    if (!config.maxPayloadBytes || config.maxPayloadBytes > 65528 || !config.maxPeers)
+        throw std::invalid_argument("Invalid SOME/IP-TP reassembly limits");
     if (!supportedBaseType(messageType))
         throw std::invalid_argument("Expected unsegmented SOME/IP message type");
 }
@@ -171,7 +173,7 @@ std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f,
     auto malformed = [&]() -> std::optional<Frame> {
         // PRS_SOMEIP_00754. Invalidate only the in-progress message.
         auto it = buffers.find(key);
-        if (it != buffers.end() && it->second.session == f.session && !it->second.delivered)
+        if (it != buffers.end() && it->second.session == f.session && !it->second.closed)
             buffers.erase(it);
         return {};
     };
@@ -189,18 +191,33 @@ std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f,
             it = buffers.erase(it);
         else
             ++it;
-    if (!buffers.count(key) && buffers.size() == 32)
+    if (!buffers.count(key) && buffers.size() >= config.maxPeers)
         return {};
     auto& b = buffers[key];
-    if (b.data.empty() || b.session != f.session)
-        b = {f.session, nowMs + 100, pos, end, false, false, Bytes(end)};
-    if (b.delivered)
+    if (b.session != f.session || (!b.closed && b.data.empty()))
+        b = {f.session, nowMs + 100, pos, pos, false, false, {}};
+    if (b.closed)
         return {};
+    // Keep a closed session until timeout or replacement. Repeated pieces
+    // must not restart a message rejected for size or conflicting data.
+    auto cancel = [&]() -> std::optional<Frame> {
+        b.closed = true;
+        b.data.clear();
+        return {};
+    };
+    if (end > config.maxPayloadBytes)
+        return cancel();
     // The accepted intervals must form one contiguous span in either
     // direction. A gap cancels the entire session's current assembly.
     if (pos > b.end || end < b.begin || (last && end < b.end) || (b.final && end > b.end)) {
         buffers.erase(key);
         return {};
+    }
+    if (config.cancelOnConflict) {
+        const size_t first = std::max(pos, b.begin), limit = std::min(end, b.end);
+        if (first < limit && !std::equal(b.data.begin() + first, b.data.begin() + limit,
+                                        f.payload.begin() + 4 + (first - pos)))
+            return cancel();
     }
     b.begin = std::min(pos, b.begin);
     b.end = std::max(end, b.end);
@@ -209,9 +226,9 @@ std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f,
     b.final |= last;
     if (!b.final || b.begin)
         return {};
-    b.delivered = true;
+    b.closed = true;
     f.type = messageType;
-    f.payload = b.data;
+    f.payload = std::move(b.data);
     return f;
 }
 

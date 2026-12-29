@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**All 213 native fixtures passed in extended release. The four new checks also passed in extended debug.** The [standards assessment](reports/conformance/README.md) explains the seven open questions and distinguishes peer agreement from standards evidence. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**Five SOME/IP fixtures and three wheel-speed capture cases passed in extended debug and release.** A separate release run followed 65,538 complete notifications through Session ID rollover. The [standards assessment](reports/conformance/README.md) explains the seven open questions and distinguishes peer agreement from standards evidence. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [SOME/IP-TP sessions and receiver limits, 29 December 2026](reports/black-box/24/README.md) | Two independently reviewed files cover nine claims. | Session rollover, exact segment intervals, buffer limits, concurrent event IDs and configurable overlap handling. |
 | [Transport and PC5 boundaries, 29 December 2026](reports/black-box/23/README.md) | Four independently reviewed files cover ten claims. PC5 passed in both modes on both INET builds. | Extended return addressing, Single Frame lengths, all five SOME/IP message type pairs and PC5 selection deadlines. |
 | [Cellular recovery, 29 December 2026](reports/black-box/22/README.md) | 34 scenarios passed in both modes on both INET variants. | Receipt timeouts, one-way fallback, ordered recovery after relay outages and bidirectional traffic after radio detachment. |
 | [Hybrid, PC5 and MEC cooperation, 29 December 2026](reports/black-box/21/README.md) | 26 scenarios passed in both modes on both INET variants. | Handover reception gaps, one-way radio failure, sidelink collisions and retries, crossing and platoon requests. |
@@ -62,16 +63,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**72 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**74 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 33 | 320 |
-| Regression | 156 | 827 |
-| Mixed | 83 | — |
+| Supported | 33 | 327 |
+| Regression | 156 | 829 |
+| Mixed | 85 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **279** | **1154** |
+| **Total** | **281** | **1163** |
 
 ## Open claims
 
@@ -159,6 +160,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/cellular`](#testsmisccellular) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`tests/misc/someip`](#testsmiscsomeip) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
 | [`tests/module`](#testsmodule) | 20 | 0 | 19 | 1 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 39 | 4 | 8 | 27 | 0 | 0 |
@@ -170,7 +172,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 20 | 0 | 9 | 11 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 21 | 0 | 9 | 12 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -406,6 +408,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [test_itsg5_upgrade.py](misc/featurestate/test_itsg5_upgrade.py) | Baseline | Regression | 0 | 3 | 0 | Missing automotive prerequisites |
+
+### `tests/misc/someip`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_tp.py](misc/someip/check_tp.py) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Distinct sessions per segmented wheel event |
 
 ### `tests/misc/sumo`
 
@@ -687,6 +695,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
 | [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |
 | [SomeIpMessageTypes_1.test](unit/SomeIpMessageTypes_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Plain and segmented message type octets |
+| [SomeIpReassembly_1.test](unit/SomeIpReassembly_1.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Active session boundaries and rejection of zero |
 | [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

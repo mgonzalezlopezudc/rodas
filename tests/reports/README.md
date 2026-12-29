@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [SOME/IP-TP review](black-box/24/README.md) follows 65,538 wheel events through Session ID rollover and explains why reducing receiver capacity by one byte prevents delivery. The [standards follow-up](conformance/clarifications.md) compares competing interpretations of the NGV checksum.
+
 The [standards assessment](conformance/README.md) connects the protocol matrix to independent peer comparisons and the seven open standards questions. The [transport and PC5 review](black-box/23/README.md) records 213 native release results and the new ISO-TP, SOME/IP and PC5 checks.
 
 The [recovery review](black-box/22/README.md) distinguishes a missing receipt, a relay interruption and a radio coverage gap.

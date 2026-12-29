@@ -11,6 +11,9 @@ simple WheelSpeed extends SimpleModule like IApp
         bool provider = default(false);
         string peer = default("server");
         string transport = default("udp") @enum(udp,tp,tcp);
+        // Receiver policy for protected telemetry, including the E2E header.
+        int tpMaxPayloadBytes = default(65528);
+        bool tpCancelOnConflict = default(false);
         string actuator = default("");
         bool multicast = default(false);
         bool reject = default(false);

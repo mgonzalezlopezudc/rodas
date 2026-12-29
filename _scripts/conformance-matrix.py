@@ -136,6 +136,14 @@ def main():
     claims = {r["id"]: r for r in records(ROOT / "tests/quality/claims.csv")}
     profiles = list(records(REPORT / "profiles.csv"))
     obligations = list(records(REPORT / "someip.csv"))
+    # PRS_SOMEIP_00726 has separate obligations for senders and receivers.
+    # A set of requirement numbers alone cannot detect a missing role.
+    roles = {(r["requirement"], r["role"]) for r in obligations}
+    if len(roles) != len(obligations) or {role for number, role in roles if number == "00726"} != {"sender", "receiver"}:
+        raise ValueError("Check SOME/IP requirement roles and duplicate rows")
+    for row in obligations:
+        if not row["related_claims"].split():
+            raise ValueError(f"Missing evidence for SOME/IP {row['requirement']} {row['role']}")
     clauses = inventory()
     if args.corpus:
         verify_indexes(args.corpus, clauses, obligations)

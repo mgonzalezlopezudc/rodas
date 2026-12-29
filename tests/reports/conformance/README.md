@@ -1,6 +1,10 @@
 # RODAS standards assessment
 
-**Three transport changes and one optional radio setting now have independent regression evidence. Seven questions about the cited standards remain open.** The 29 December 2026 assessment covers a working tree based on `c0bca707`. For the execution record, see [black-box review 23](../black-box/23/README.md).
+**All 36 SOME/IP-TP assessment rows now link to specific test observations.** [Review 24](../black-box/24/README.md) covers the six previously unlinked rows. It includes a release capture spanning Session ID rollover, receiver limits and optional conflict cancellation. The [Scapy comparison](someip-peer.md) shows where independent packet construction agrees and automatic fragmentation differs.
+
+[Seven standards questions](clarifications.md) remain open. The most consequential new finding is a disagreement over the four NGV-SIG checksum bits. The alternative order matches both published HT and HE examples. The RODAS fixture still expects a different NGV result.
+
+The 29 December 2026 follow-up builds on `6a308f8d`. [Review 23](../black-box/23/README.md) records the earlier work based on `c0bca707`.
 
 ## What changed?
 
@@ -17,7 +21,7 @@ Begin with [profiles.csv](profiles.csv). The 80 rows identify an endpoint role, 
 
 The [clause inventory](clauses.csv) starts from documents independently of existing tests. It records 15,722 clause locations from [29 structured indexes](sources.csv) and 2,388 numbered PDF bookmarks from [14 additional documents](supplement.csv). PDF pages count from the cover. This is a navigation index. A heading can introduce multiple requirements, an optional feature or an informative example. An empty evidence cell means the mapping has not established a link. It says nothing about whether the implementation meets that clause. The inventory also omits headings that the extractor or publisher bookmarks missed. For example, the IEEE 802.11-2024 index omits §27.3.11.7.3, which the [wireless review](wireless.md#radio-121--ngv-sig-crc-order) addresses directly.
 
-The [SOME/IP transport assessment](someip.csv) goes one level deeper. It covers the 33 numbered specification items in AUTOSAR FO R22-11 §4.2.1.4 and two message-type definitions from the preceding text. Read `00726` as `PRS_SOMEIP_00726`. It has separate sender and receiver rows because the sender clears the reserved bits while the receiver ignores them. The 36 rows include optional behaviors, limits and uncovered cases. For instance, one peer can send a valid sequence using session 7 even if its allocator reuses 7 for every message. The wire vector alone cannot verify allocation across messages.
+The [SOME/IP transport assessment](someip.csv) goes one level deeper. It covers the 33 numbered specification items in AUTOSAR FO R22-11 §4.2.1.4 and two message-type definitions from the preceding text. Read `00726` as `PRS_SOMEIP_00726`. It has separate sender and receiver rows because the sender clears the reserved bits while the receiver ignores them. The 36 rows include optional behaviors, limits and uncovered cases. For instance, a single correct packet with session 7 cannot reveal whether an allocator reuses 7 for every subsequent message. Review 24 follows successive notifications on the wire, while the independent codec comparison checks their underlying format using a response.
 
 Run the following from the repository root with Python 3 to generate two local views. No external documents are required for this step.
 
@@ -26,7 +30,7 @@ python3 _scripts/conformance-matrix.py
 ```
 
 * `out/conformance/matrix/clauses.csv` retains all 18,110 locations and adds profile names, literal claim references and source hashes. The literal matcher recognizes explicit dotted numbers under selected edition prefixes. It does not expand ranges or transfer a citation to related clauses.
-* `out/conformance/matrix/evidence.csv` joins profile and requirement rows to file paths, observations, references and verdicts. The same claim may occur more than once. The snapshot links all 320 supported and seven unresolved claims, plus selected regression evidence. It leaves the remaining regression claims in the register. A literal citation helps locate a test and does not establish that the test covers an entire requirement.
+* `out/conformance/matrix/evidence.csv` joins profile and requirement rows to file paths, observations, references and verdicts. The same claim may occur more than once. The snapshot links all 327 supported and seven unresolved claims, plus selected regression evidence. It leaves the remaining regression claims in the register. A literal citation helps locate a test and does not establish that the test covers an entire requirement.
 
 To check provenance, supply the matching standards-tools output and folders containing the supplemental PDFs named in the manifest. The local run used the shared automotive archive and the [pinned Release 16 sources](../../../integrations/simu5g/sidelink/model.md). The optional PDF check requires Poppler's `pdftohtml`.
 
@@ -35,17 +39,17 @@ python3 _scripts/conformance-matrix.py --corpus ../inet-standards/processed \
     --pdf-dir ../inet-standards --pdf-dir out/conformance/standards
 ```
 
-The five standards-tools collections reported fresh indexes. The generator checked the node-file hashes, source identities and page references, the SOME/IP section text hash and requirement set, and the supplemental PDF hashes and numbered bookmarks. The offline and source-verified exports matched byte for byte. In separate checks, removing requirement `00931` and replacing a recorded index hash each caused verification to fail as expected.
+The five standards-tools collections reported fresh indexes. The generator checked the node-file hashes, source identities and page references, the SOME/IP section text hash and requirement set, and the supplemental PDF hashes and numbered bookmarks. The offline and source-verified exports matched byte for byte. The follow-up also verified that a duplicate role, a missing receiver row for 00726 and a blank evidence field each fail the check. In separate checks, removing requirement `00931` and replacing a recorded index hash each caused verification to fail as expected.
 
 ## Which questions remain open?
 
 | Claims | Evidence obtained | Missing evidence |
 | --- | --- | --- |
-| [mixed-012 and mixed-038](isotp.md) | Linux SocketCAN reproduced both target bytes, two filler values and reverse Flow Control. AUTOSAR CanTp describes the destination byte. | The complete ISO 15765-2:2024 §§10.3.4 and 11.3.2 are needed to settle the mapping and filler permissions in that edition. |
+| [mixed-012 and mixed-038](isotp.md) | Linux SocketCAN reproduced both target bytes, two filler values and reverse Flow Control. AUTOSAR CanTp describes the destination byte. | The complete ISO 15765-2:2024 §§10.3.4, 11.3.2 and 11.3.3 are needed to settle the mapping and filler permissions in that edition. |
 | [radio-057 and radio-090](wireless.md) | Separate geographic axes agree with the area definition. Vanetza agrees with offsets 36–39 for the congestion field. | ETSI tables disagree about the second dimension and field position. |
 | [radio-NV01](wireless.md) | The reported time is indefinite at exactly one hour to avoid wrapping to the current tick. | Clarification of the equality case in the DSRC TimeMark definition. |
 | [radio-112](wireless.md) | The original amendment names the control-response rule, supporting the conditional 2 µs substitution. | Corrected 2024 cross-reference and an explicit triggering subtype check. |
-| [radio-121](wireless.md) | Reading the HE example in the figure's input order reproduces the printed four bits. | A serial NGV vector identifying how the field indices map to polynomial input order. |
+| [radio-121](wireless.md) | Two orders reproduce the HE result. Only the high-first interpretation also matches the HT example. | A serial NGV vector identifying how the field indices map to polynomial input order. |
 
 ## Limits of the assessment
 

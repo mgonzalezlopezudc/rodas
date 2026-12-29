@@ -1,0 +1,85 @@
+%description:
+SOME/IP-TP receiver limits, independent message IDs, overlap policy and session rollover
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool condition, const char *description) {
+    ASSERT(condition);
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+require(nextSessionId(0) == 1 && nextSessionId(1) == 2 && nextSessionId(65534) == 65535 &&
+        nextSessionId(65535) == 1, "active session boundaries");
+Frame invalid{0x1234, 0x8001, 0, 0, 2, 0, Bytes(1400)};
+bool rejected = false;
+try { invalid.segment(); } catch (const std::invalid_argument&) { rejected = true; }
+require(rejected, "inactive session");
+invalid.session = 1;
+auto valid = invalid.segment();
+require(valid.size() == 2, "same payload with active session");
+
+auto send = [](Assembler& receiver, uint16_t method, uint16_t session, uint8_t header, Bytes data,
+               uint32_t peer = 1, int time = 0) {
+    Frame f{0x1234, method, 0, session, 0x22, 0, {0, 0, 0, header}};
+    f.payload.insert(f.payload.end(), data.begin(), data.end());
+    return receiver.accept(peer, 30502, f, time);
+};
+constexpr uint16_t a = 0x8001, b = 0x8002;
+Bytes prefix(16, 0x11), suffix(16, 0x22), full = prefix;
+full.insert(full.end(), suffix.begin(), suffix.end());
+Assembler left(0x1234, a, 2, {32, 1}), right(0x1234, b, 2, {32, 1});
+require(!send(left, a, 1, 1, prefix), "A starts");
+require(!send(right, b, 1, 16, prefix), "B starts in reverse");
+require(!send(left, b, 1, 16, prefix), "foreign ID on A");
+require(!send(right, a, 1, 1, prefix), "foreign ID on B");
+auto result = send(left, a, 1, 16, suffix);
+require(result && result->method == a && result->payload == full, "A complete at capacity");
+Bytes reversed = suffix;
+reversed.insert(reversed.end(), prefix.begin(), prefix.end());
+result = send(right, b, 1, 1, suffix);
+require(result && result->method == b && result->payload == reversed, "B isolated");
+
+Assembler limited(0x1234, a, 2, {32, 1});
+require(!send(limited, a, 2, 1, prefix), "at capacity start");
+require(!send(limited, a, 2, 16, Bytes(17)), "one byte over");
+require(!send(limited, a, 2, 1, prefix) && !send(limited, a, 2, 16, suffix), "skip rejected session");
+require(!send(limited, a, 3, 1, prefix), "next session");
+require(!send(limited, a, 3, 0, full, 2), "second peer excluded");
+result = send(limited, a, 3, 16, suffix);
+require(result && result->payload == full, "first peer survives");
+require(!send(limited, a, 3, 0, full, 2, 99), "slot retained before expiry");
+result = send(limited, a, 3, 0, full, 2, 100);
+require(result && result->payload == full, "peer slot reusable at expiry");
+
+for (bool cancel : {false, true}) {
+    Assembler receiver(0x1234, a, 2, {48, 1, cancel});
+    require(!send(receiver, a, 4, 1, full), "initial span");
+    require(!send(receiver, a, 4, 1, full), "identical duplicate");
+    Bytes tail = suffix;
+    tail.push_back(0x44);
+    result = send(receiver, a, 4, 16, tail);
+    Bytes expected = full;
+    expected.push_back(0x44);
+    require(result && result->payload == expected, "matching partial overlap");
+
+    require(!send(receiver, a, 5, 1, full), "new span");
+    tail[15] = expected[31] = 0x55;
+    result = send(receiver, a, 5, 16, tail);
+    if (cancel) {
+        require(!result, "reject changed partial overlap");
+        require(!send(receiver, a, 5, 0, full), "conflict stays cancelled");
+    }
+    else
+        require(result && result->payload == expected, "last write wins");
+    require(!send(receiver, a, 6, 1, prefix), "next span");
+    require(!send(receiver, a, 6, 1, suffix), "changed duplicate");
+    result = send(receiver, a, 6, 16, suffix);
+    require(cancel ? !result : result && result->payload == Bytes(32, 0x22), "duplicate policy");
+}
+EV << "Verified SomeIpReassembly\n";
+
+%contains: stdout
+Verified SomeIpReassembly

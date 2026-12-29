@@ -8,6 +8,12 @@
 namespace inet::someip {
 
 using automotive::wire::Bytes;
+// Active session handling reserves zero (PRS_SOMEIP_00933 and 00521).
+inline uint16_t nextSessionId(uint16_t previous)
+{
+    return previous == 0xffff ? 1 : previous + 1;
+}
+
 struct Frame {
     uint16_t service = 0, method = 0, client = 0, session = 0;
     uint8_t type = 2, code = 0;
@@ -29,6 +35,12 @@ struct Subscription {
     static Subscription decode(const Frame& frame);
 };
 
+struct ReassemblyConfig {
+    size_t maxPayloadBytes = 65528;
+    size_t maxPeers = 32;
+    bool cancelOnConflict = false;
+};
+
 // One configured message ID and base type per assembler. The tuple separates
 // peers and allows only one live session per peer.
 class Assembler {
@@ -36,15 +48,16 @@ class Assembler {
         uint16_t session;
         int64_t expiry;
         size_t begin, end;
-        bool final = false, delivered = false;
+        bool final = false, closed = false;
         Bytes data;
     };
     std::map<std::tuple<uint32_t, uint16_t, uint16_t>, Buffer> buffers;
     uint16_t service, method;
     uint8_t messageType;
+    ReassemblyConfig config;
 
   public:
-    Assembler(uint16_t service, uint16_t method, uint8_t messageType = 2);
+    Assembler(uint16_t service, uint16_t method, uint8_t messageType = 2, ReassemblyConfig config = {});
     std::optional<Frame> accept(uint32_t address, uint16_t port, Frame segment, int64_t nowMs);
 };
 

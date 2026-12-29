@@ -37,6 +37,7 @@ class WheelSpeed : public automotive::TcpEndpoint, public UdpSocket::ICallback
     int retries = 0;
     cMessage *offer = nullptr, *publish = nullptr, *retry = nullptr, *stop = nullptr;
     uint32_t sample = 0, latest = 0;
+    uint16_t telemetrySession = 0;
     Assembler assembler{service, event};
     e2e::Stream profile{e2e::Profile::P04, 0x0a0b0c0d, 3020, 8};
     e2e::Receiver receiver{profile};
@@ -45,6 +46,15 @@ class WheelSpeed : public automotive::TcpEndpoint, public UdpSocket::ICallback
     {
         provider = par("provider");
         transport = par("transport").stdstringValue();
+        if (transport == "tp" && !provider) {
+            const auto capacity = par("tpMaxPayloadBytes").intValue();
+            if (capacity < 1 || capacity > 65528)
+                throw cRuntimeError("Expected tpMaxPayloadBytes in 1..65528");
+            ReassemblyConfig config;
+            config.maxPayloadBytes = capacity;
+            config.cancelOnConflict = par("tpCancelOnConflict");
+            assembler = Assembler(service, event, 2, config);
+        }
         auto node = getContainingNode(this);
         auto interface = L3AddressResolver().interfaceTableOf(node)->findInterfaceByName("eth0");
         if (!interface || par("samplePeriod").doubleValue() <= 0 || par("offerInterval").doubleValue() <= 0)
@@ -188,6 +198,8 @@ class WheelSpeed : public automotive::TcpEndpoint, public UdpSocket::ICallback
         }
         std::vector<Frame> packets;
         if (transport == "tp") {
+            telemetrySession = nextSessionId(telemetrySession);
+            f.session = telemetrySession;
             f.payload.resize(3000);
             auto original = f.encode();
             auto unit = profile.protect(Bytes(original.begin() + 8, original.end()), uint16_t(sample - 1));
