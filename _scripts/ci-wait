@@ -1,32 +1,47 @@
 #!/usr/bin/env python3
 """Wait for one or more GitHub Actions runs, printing only state changes."""
 import argparse
-from collections import deque
 import json
 import subprocess
 import time
 
 
-def wait(numbers, interval):
-    # Bound the total request rate even when watching several experiments.
-    pending = deque(dict.fromkeys(numbers))
+def fetch(path):
+    return json.loads(subprocess.check_output([
+        "gh", "api", f"repos/{{owner}}/{{repo}}/actions/runs{path}",
+    ]))
+
+
+def wait(numbers, interval, recent=False):
+    # Dict order gives single-run lookups a round-robin queue.
+    pending = dict.fromkeys(numbers)
     previous = {}
     failed = False
     while pending:
-        number = pending.popleft()
         start = time.monotonic()
-        run = json.loads(subprocess.check_output([
-            "gh", "api", f"repos/{{owner}}/{{repo}}/actions/runs/{number}",
-        ]))
-        state = (run["run_attempt"], run["status"], run["conclusion"])
-        if previous.get(number) != state:
-            attempt, status, conclusion = state
-            print(f"Run {number} attempt {attempt}: {status} {conclusion or ''}".rstrip(), flush=True)
-            previous[number] = state
-        if run["status"] == "completed":
-            failed |= run["conclusion"] != "success"
+        if recent and len(pending) > 1:
+            runs = {run["id"]: run for run in fetch("?per_page=30")["workflow_runs"]}
+            batch = [number for number in pending if number in runs]
+            # Older runs may never appear on page one. Switch permanently
+            # to individual requests so every missing ID gets checked.
+            if len(batch) != len(pending):
+                recent = False
         else:
-            pending.append(number)
+            number = next(iter(pending))
+            batch = [number]
+            runs = {number: fetch(f"/{number}")}
+        for number in batch:
+            run = runs[number]
+            del pending[number]
+            state = (run["run_attempt"], run["status"], run["conclusion"])
+            if previous.get(number) != state:
+                attempt, status, conclusion = state
+                print(f"Run {number} attempt {attempt}: {status} {conclusion or ''}".rstrip(), flush=True)
+                previous[number] = state
+            if run["status"] == "completed":
+                failed |= run["conclusion"] != "success"
+            else:
+                pending[number] = None
         if pending:
             time.sleep(max(0, interval - (time.monotonic() - start)))
     return int(failed)
@@ -36,11 +51,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=int, nargs="+", help="workflow run IDs")
     parser.add_argument("--interval", type=int, default=2, help="seconds between requests (minimum 2)")
+    parser.add_argument("--recent", action="store_true", help="check recent runs together in one request")
     args = parser.parse_args()
     if args.interval < 2:
         parser.error("--interval must be at least 2 seconds")
     try:
-        return wait(args.runs, args.interval)
+        return wait(args.runs, args.interval, args.recent)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
         parser.error(f"could not read workflow status: {error}")
 

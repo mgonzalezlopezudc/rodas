@@ -61,6 +61,13 @@ The command prints status changes and stops checking each completed run. It wait
 
 The default interval is two seconds **between requests**. Two active runs are each checked about every four seconds. This keeps the total to about 30 requests per minute per invocation. Use `--interval 15` for long builds or a shared API budget. This shortens the delay in noticing completion without changing the jobs.
 
+For a batch of recent runs, use `_scripts/ci-wait --recent ID ID …`. Each
+poll checks all pending IDs against the latest 30 repository runs in one
+request, so four active runs can all update every two seconds. If any ID
+is missing, subsequent polls use individual lookups for the rest of the
+session. A single remaining run always uses a direct lookup. The same
+request interval applies throughout.
+
 ### Reading the performance summary
 
 If a run took longer, first find the phase that grew on a comparable run. Use
