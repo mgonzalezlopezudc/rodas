@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Cellular warning delivery, 29 December 2026](reports/black-box/20/README.md) | 12 release runs passed on each INET build. | Four independently reviewed claims covering serving cells, packet reception, relay timing and brake actuation. |
 | [Crossing prediction, 29 December 2026](reports/black-box/19/README.md) | 62 extended release runs passed. All 35 core rows matched debug. | Five independently reviewed claims and five altered traces rejected. The study retains the adverse near-miss result. |
 | [Degraded perception, 29 December 2026](reports/black-box/18/README.md) | 148 extended release runs passed. All 16 core cases matched in debug. | Four independently reviewed claims, six altered traces rejected and a separate two-walker follow-up in both builds. |
 | [Signalized junction, 29 December 2026](reports/black-box/17/README.md) | 55 runs passed per extended build. The CSV and replay data matched across modes. | Four independently reviewed claims, five altered observations rejected and 17 replay selections checked in Chromium. |
@@ -58,16 +59,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**67 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
+**68 files** have a [recorded review](quality/reviews.csv). The remaining **207** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 32 | 315 |
-| Regression | 153 | 809 |
+| Regression | 154 | 813 |
 | Mixed | 82 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **274** | **1131** |
+| **Total** | **275** | **1135** |
 
 ## Open claims
 
@@ -153,6 +154,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
+| [`tests/misc/cellular`](#testsmisccellular) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
 | [`tests/module`](#testsmodule) | 20 | 0 | 19 | 1 | 0 | 0 |
@@ -388,6 +390,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [smoke](smoke) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Eleven configurations produce the expected delivery, scheduling and loss counters |
+
+### `tests/misc/cellular`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
 
 ### `tests/misc/featurestate`
 

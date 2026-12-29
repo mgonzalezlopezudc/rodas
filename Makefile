@@ -64,3 +64,12 @@ docs:
 preview-assets:
 	@test -f doc/_build/preview/html/index.html || { echo "Run python doc/build.py --preview first"; exit 1; }
 	cp doc/_static/rodas-*.css doc/_static/rodas-*.js doc/_build/preview/html/_static/
+
+# The UDP adapters depend only on RODAS and INET. Simu5G supplies the
+# cellular modules at run time, so the normal build has no Simu5G dependency.
+.PHONY: simu5g
+simu5g: all
+	cd integrations/simu5g/src && opp_makemake -f --deep --make-so -O out -o $(LIBRARY)_5G \
+	    -DINET_IMPORT -I"$(INET_ROOT)/src" -I"$(CURDIR)/src" \
+	    -L"$(INET_ROOT)/src" '-lINET$$(D)' -L"$(CURDIR)/src" '-l$(LIBRARY)$$(D)'
+	$(MAKE) -C integrations/simu5g/src MODE=$(MODE)

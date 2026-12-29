@@ -26,10 +26,34 @@ while read -r dir; do folders+=("$root/$dir"); done < "$root/.nedfolders"
 export OMNETPP_IMAGE_PATH="$root/images:$INET_ROOT/images:${OMNETPP_IMAGE_PATH:-}"
 # Resolve libRODAS's INET dependency to the same checkout loaded by bin/inet.
 export LD_LIBRARY_PATH="$INET_ROOT/src${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+extra=()
+if [[ ${1:-} == --simu5g ]]; then
+    shift
+    simu=${SIMU5G_ROOT:-"$root/../Simu5G"}
+    integration="$root/integrations/simu5g"
+    suffix=
+    if [[ $mode == debug ]]; then suffix=_dbg; fi
+    if [[ ! -f "$simu/src/libsimu5g$suffix.so" || ! -f "$integration/src/lib${library}_5G$suffix.so" ]]; then
+        echo "Build Simu5G at SIMU5G_ROOT and run make simu5g MODE=$mode with the same INET_ROOT" >&2
+        exit 1
+    fi
+    # Simu5G's generated makefile records the INET checkout selected at build time.
+    if [[ -f "$simu/src/Makefile" ]]; then
+        linked_inet=$(sed -n 's/^INET_PROJ=//p' "$simu/src/Makefile")
+        if [[ $linked_inet == /* && ! $linked_inet -ef $INET_ROOT ]]; then
+            echo "Simu5G selects $linked_inet but RODAS selects $INET_ROOT. Rebuild with the same INET_ROOT." >&2
+            exit 1
+        fi
+    fi
+    folders+=("$simu/src" "$simu/simulations" "$integration/src/rodas/cellular" "$integration/examples")
+    extra=(-l "$simu/src/simu5g" -l "$integration/src/${library}_5G"
+           -x "simu5g.simulations.lte.cars;simu5g.simulations.nr.cars")
+    export OMNETPP_IMAGE_PATH="$simu/images:$OMNETPP_IMAGE_PATH"
+fi
 IFS=:
 # OMNeT++ adds the mode suffix to each -l base name, including test probes.
 command=("$INET_ROOT/bin/inet" "--$mode")
 if [[ -n ${RODAS_INET_ARGV:-} ]]; then
     mapfile -d '' -t command < "$RODAS_INET_ARGV"
 fi
-exec "${command[@]}" -l "$root/src/$library" -n "${folders[*]}" "$@"
+exec "${command[@]}" -l "$root/src/$library" "${extra[@]}" -n "${folders[*]}" "$@"

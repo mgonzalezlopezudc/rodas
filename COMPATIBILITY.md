@@ -16,6 +16,7 @@ it through INET's runner and adds the RODAS images and NED folders.
 | --- | --- |
 | In-vehicle message timing, the first CAN example or SUMO traffic | Start with stock INET 4.8.0. For a live traffic simulation, check the mobility caveat below. |
 | [CAN over Ethernet](examples/automotive/acf/) | Stock INET 4.8.0 and extended INET give identical captures for the 25 example configurations. Open1722 is optional for offline byte comparisons. |
+| [5G Uu, MEC and hybrid warning delivery](integrations/simu5g/) | Use Simu5G 1.9.0 unchanged with extended INET or apply the [initialization patch](integrations/simu5g/inet-4.8.patch) to Simu5G for stock INET 4.8.0. Use the same INET checkout for both libraries. |
 | Basic ITS-G5 position reports or warnings on profile 1 | Either build can run profile 1. Use the extended build to compare radio timing with the reference figures. |
 | Operation outside a Wi-Fi basic service set (OCB), airtime limits or mixed radio profiles | Use the extended build. Profile 2 adds the next-generation vehicular (NGV) radio format. |
 | [Policing](examples/automotive/policing/), [edge](examples/automotive/edge/), [backbone](examples/automotive/backbone/), [management](examples/automotive/management/) and [trailer](examples/automotive/trailer/) | Wired release comparisons ran with both builds. Backbone clock selection is scripted. |

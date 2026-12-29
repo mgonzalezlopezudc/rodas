@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package rodas.cellular;
+
+import inet.applications.contract.IApp;
+
+// A sender forwards each local DENM submission; a receiver feeds its local service.
+simple HazardApp like IApp
+{
+    parameters:
+        @class(HazardApp);
+        bool sender = default(false);
+        bool subscribeSubmissions = default(false); // Enable when ITS-G5 also carries submissions.
+        string denmModule;
+        int localPort = default(5000);
+        string destAddress = default("");
+        int destPort = default(5000);
+        @signal[hazardSent](type=long);
+        @statistic[hazardSent](record=count,vector);
+        @signal[hazardReceived](type=long);
+        @statistic[hazardReceived](record=count,vector);
+    gates:
+        input socketIn;
+        output socketOut;
+        input in @directIn;
+}
+
+// Forwards to one configured IP recipient after the processing delay.
+simple HazardRelay like IApp
+{
+    parameters:
+        @class(HazardRelay);
+        int localPort = default(5000);
+        string destAddress;
+        int destPort = default(5000);
+        double processingDelay @unit(s) = default(0s);
+        int epochMilliseconds = default(0); // Must match the originating ITS timestamp epoch.
+        string recipientPositionModule = default(""); // Optional ItsPosition of the recipient.
+        double relevanceRadius @unit(m) = default(0m);
+        @signal[hazardAtRelay](type=long);
+        @statistic[hazardAtRelay](record=count,vector);
+        @signal[hazardRelayed](type=long);
+        @statistic[hazardRelayed](record=count,vector);
+    gates:
+        input socketIn;
+        output socketOut;
+}
