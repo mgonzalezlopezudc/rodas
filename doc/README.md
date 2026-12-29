@@ -45,6 +45,12 @@ run `python doc/build.py --preview` after each edit. Open
 Later runs let Sphinx reuse unchanged pages and figures. The preview
 has no API references and leaves `doc/_build/html` untouched.
 
+When only the contents of the existing RODAS stylesheets or scripts in
+`doc/_static/` change, run `make preview-assets` and hard-refresh the
+preview in your browser. This copies the CSS and JavaScript into the
+existing preview. It leaves the HTML and its asset version strings
+unchanged. Run the normal preview build for other edits.
+
 Use the preview for local edits only. Sphinx updates it in place, so a
 failed build can leave partial output. After changing shared navigation,
 templates or configuration, remove `doc/_build/preview` for a fresh preview.

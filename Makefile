@@ -59,3 +59,8 @@ check-focused:
 .PHONY: docs
 docs:
 	INET_ROOT="$(INET_ROOT)" python3 doc/build.py
+
+.PHONY: preview-assets
+preview-assets:
+	@test -f doc/_build/preview/html/index.html || { echo "Run python doc/build.py --preview first"; exit 1; }
+	cp doc/_static/rodas-*.css doc/_static/rodas-*.js doc/_build/preview/html/_static/
