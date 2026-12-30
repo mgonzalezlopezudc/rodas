@@ -76,6 +76,25 @@ If you prepared INET with an earlier script, choose a fresh destination and rebu
 
 The script takes an optional second argument pointing to a local repository containing the original automotive branch. It leaves the framework changes staged on a detached base and enables `VisualizationOsg`. Run it once per new checkout. To switch frameworks, source the selected INET environment and rebuild RODAS for each mode you use. The launcher selects `libRODAS` for stock INET and `libRODAS_ext` for the extended framework. Check the path with `rodas --release --print-library`. See [compatibility](COMPATIBILITY.md) for the revisions and behavior.
 
+### Faster local builds
+
+If you build several worktrees against the same OMNeT++ and INET installations,
+use `make -j4 MODE=release RODAS_BUILD=portable` in each one. When the
+compiler runs through ccache, the first build populates the cache and other
+worktrees sharing it can reuse unchanged objects. Append `simu5g` to that
+command to include the adapters. The compiler records debug paths relative
+to the project root, so start your debugger there.
+
+For a fresh Clang build without a warm cache, use
+`make -j4 MODE=release RODAS_BUILD=pch`. Clang parses the common OMNeT++
+headers once and shares the precompiled header across the core library.
+This option bypasses ccache for the core, so it won't populate the cache
+for another worktree.
+
+Keep the same option on subsequent builds. Switching options or omitting
+`RODAS_BUILD` to return to the default changes the compiler flags and
+rebuilds the affected objects.
+
 ## Run the first example
 
 From the RODAS root, run three CAN nodes with simultaneous transmission requests.

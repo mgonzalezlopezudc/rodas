@@ -18,13 +18,27 @@ OPTIONS += -X rodas/linklayer/common -X rodas/linklayer/ieee80211/mac/contract \
            -X rodas/physicallayer/wireless/ieee80211/mode
 endif
 
+# opp_makemake inserts -K settings before it records the compiler options.
+# Changing the build style therefore invalidates the affected objects.
+ifeq ($(RODAS_BUILD),portable)
+RODAS_CACHE_OPTIONS = -K 'export CCACHE_BASEDIR := $(CURDIR)' \
+                      -K 'override CFLAGS_EXTRA += -fdebug-prefix-map=$(CURDIR)/=./'
+else ifeq ($(RODAS_BUILD),pch)
+# Defer $O until OMNeT++ has selected the mode, even for CFLAGS_EXTRA:=...
+OPTIONS += -K 'RODAS_EXTRA := $$(CFLAGS_EXTRA)' \
+           -K 'override CFLAGS_EXTRA = $$(RODAS_EXTRA) -include-pch $$O/omnetpp.pch' \
+           -K 'PCH_HEADER := $(INET_ROOT)/src/inet/common/precompiled.h' -i pch.mk
+else ifneq ($(RODAS_BUILD),)
+$(error RODAS_BUILD must be portable, pch or empty)
+endif
+
 .PHONY: all makefiles clean check check-python check-focused
 all: makefiles
 	$(MAKE) -C src MODE=$(MODE)
 
 makefiles:
 	@test -f "$(INET_ROOT)/src/inet/features.h" || { echo "Set INET_ROOT to a built INET checkout"; exit 1; }
-	cd src && opp_makemake -f $(OPTIONS)
+	cd src && opp_makemake -f $(OPTIONS) $(RODAS_CACHE_OPTIONS)
 
 clean:
 	$(MAKE) -C src MODE=$(MODE) clean
@@ -69,7 +83,7 @@ preview-assets:
 # cellular modules at run time, so the normal build has no Simu5G dependency.
 .PHONY: simu5g
 simu5g: all
-	cd integrations/simu5g/src && opp_makemake -f --deep --make-so -O out -o $(LIBRARY)_5G \
+	cd integrations/simu5g/src && opp_makemake -f --deep --make-so -O out -o $(LIBRARY)_5G $(RODAS_CACHE_OPTIONS) \
 	    -DINET_IMPORT -I"$(INET_ROOT)/src" -I"$(CURDIR)/src" \
 	    -L"$(INET_ROOT)/src" '-lINET$$(D)' -L"$(CURDIR)/src" '-l$(LIBRARY)$$(D)'
 	$(MAKE) -C integrations/simu5g/src MODE=$(MODE)
