@@ -1,5 +1,7 @@
 # Independent test reviews
 
+[Review 30](black-box/30/README.md) verifies the extended Flow Control target and two bounded PC5 encodings. It also examines bridge scale, clock handover, diagnostic broadcasts, distributed shutdown, trust updates and an offline waveform replay.
+
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
 [Review 29](black-box/29/README.md) compares directed transport with Linux, checks multicast lookups and two-way TSN traffic, and follows clock selection, cellular admission, shutdown and key changes through to the receiver.

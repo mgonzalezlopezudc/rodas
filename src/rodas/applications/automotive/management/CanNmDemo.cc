@@ -62,6 +62,8 @@ void CanNmDemo::initialize(int stage)
         }
         else if (peerMask)
             throw cRuntimeError("Coordinator peer mask requires sleep gating");
+        if (par("distributedReady").boolValue() && (!coordinatorPeers || *par("shutdownPartner").stringValue()))
+            throw cRuntimeError("Distributed readiness requires peer gating and no local partner");
         if (*par("shutdownPartner").stringValue()) {
             shutdownPartner = getModuleFromPar<CanNmDemo>(par("shutdownPartner"), this);
             if (!coordinatorPeers || shutdownPartner == this ||
@@ -140,6 +142,19 @@ void CanNmDemo::changeState(State next)
     if (next == PREPARE_SLEEP || next == BUS_SLEEP)
         nm.activeWakeup = false;
     state = next;
+    if (par("distributedReady").boolValue()) {
+        if (next == READY_SLEEP) {
+            // Advertise readiness until the local timeout and every peer's bit agree.
+            nm.coordinatorReady = true;
+            cancelEvent(cycleEvent);
+            scheduleAt(simTime(), cycleEvent);
+            refreshTimeout();
+        }
+        else {
+            nm.coordinatorReady = false;
+            if (next == PREPARE_SLEEP || next == BUS_SLEEP) cancelEvent(cycleEvent);
+        }
+    }
     if (next != READY_SLEEP) waitingForCoordinator = false;
     if (next == PREPARE_SLEEP || next == BUS_SLEEP) { coordinatorIndicated = false; readyPeers = 0; }
     emit(stateSignal, static_cast<long>(state));
@@ -245,7 +260,7 @@ void CanNmDemo::requestFromDoor(uint8_t number)
     requested = true;
     if (par("waitForCoordinatorReady").boolValue()) { coordinatorIndicated = false; readyPeers = 0; }
     if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
-    else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
+    else if (state == READY_SLEEP) { cancelEvent(cycleEvent); changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
     scheduleAt(simTime() + simtime_t(par("serviceDelay")), serviceEvent);
 }
 void CanNmDemo::sendNm()
@@ -253,7 +268,7 @@ void CanNmDemo::sendNm()
     sendingNm = trackConfirmation;
     sendCanFrame(false, false);
     sendingNm = false;
-    if (!trackConfirmation) refreshTimeout();
+    if (!trackConfirmation && !(par("distributedReady").boolValue() && state == READY_SLEEP)) refreshTimeout();
 }
 void CanNmDemo::prepareSleep()
 {
@@ -291,7 +306,7 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
             scheduleAt(simTime() + simtime_t(par("serviceDelay")), serviceEvent);
         }
         if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
-        else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
+        else if (state == READY_SLEEP) { cancelEvent(cycleEvent); changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
     }
     else if (msg == coordinatorSet || msg == coordinatorClear) {
         nm.coordinatorReady = msg == coordinatorSet;
@@ -405,6 +420,15 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
                     }
                 }
             }
+            // A ready announcement is not a wake request. Continue listening for
+            // revocation while peers finish their independent timeout.
+            bool readyAnnouncement = par("distributedReady").boolValue() && nm.enabled() &&
+                    (coordinatorPeers & peerBit) && (packet->peekDataAsBytes()->getBytes()[1] & 0x08) &&
+                    !(packet->peekDataAsBytes()->getBytes()[1] & 1);
+            if (readyAnnouncement && (state == PREPARE_SLEEP || state == BUS_SLEEP)) {
+                CanApp::handleMessageWhenUp(packet);
+                return;
+            }
             if (state == BUS_SLEEP) {
                 // The upper layer is notified; passive startup is a separate choice.
                 emit(wakeIndicationSignal, 1L);
@@ -414,7 +438,7 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
             else if (nm.detectNodes && (state == NORMAL || state == READY_SLEEP) &&
                      (packet->peekDataAsBytes()->getBytes()[1] & 1))
                 enterRepeat();
-            else refreshTimeout();
+            else if (!(par("distributedReady").boolValue() && state == READY_SLEEP && readyAnnouncement)) refreshTimeout();
         }
         CanApp::handleMessageWhenUp(packet);
     }

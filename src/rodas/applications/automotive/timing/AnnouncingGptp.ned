@@ -12,6 +12,7 @@ module AnnouncingGptp extends Gptp
         int announcePriority1 = default(100);
         bool announcePathTrace = default(false);
         string announcePathTraceClockPath = default(""); // Test loop: hash this module path as INET does
+        string announcePathTraceIdentities = default(""); // Comma-separated numeric identities, in path order
         int announceStepsRemoved = default(0);
         int announceIdentity = default(1);
         @class(::rodas::AnnouncingGptp);

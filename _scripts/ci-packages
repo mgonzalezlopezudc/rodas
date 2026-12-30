@@ -10,7 +10,7 @@ apt=(sudo apt-get)
 if [[ ${RUNNER_ENVIRONMENT:-} == github-hosted ]]; then
     apt=(sudo env NEEDRESTART_SUSPEND=1 apt-get -o Dpkg::Options::=--force-unsafe-io)
 fi
-install=(install -y --no-install-recommends "${dependencies[@]}" sumo sumo-tools libssl-dev libsodium-dev python3-pip)
+install=(install -y --no-install-recommends "${dependencies[@]}" sumo sumo-tools libssl-dev ngspice libsodium-dev python3-pip)
 options=(-o "Dir::State::Lists=$snapshot/lists" -o "Dir::Cache::Archives=$snapshot/archives")
 if [[ ${1:-} == hit ]]; then
     if "${apt[@]}" "${options[@]}" --no-download "${install[@]}"; then

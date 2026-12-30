@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <fstream>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -53,6 +54,7 @@ class CpmTrust
     static constexpr size_t bodySize = 56, signatureSize = 64;
     static constexpr size_t certificateSize = bodySize + signatureSize;
     Bytes root, credential, revokedKey;
+    std::set<Bytes> revokedSubjects;
     std::string domain;
     uint8_t messageId;
 
@@ -90,11 +92,27 @@ class CpmTrust
 
     void configureRevokedKey(const std::string& path) { revokedKey = readHex(path, 32); }
 
-    // Only inspect the subject key of a successfully verified envelope.
-    bool isRevoked(const Bytes& wire) const
+    // Simulation-only, additive revocation. A later notice cannot undo an
+    // earlier one, even if notices arrive out of order or more than once.
+    enum class Notice { INVALID, ADDED, DUPLICATE };
+    Notice receiveRevocation(const Bytes& wire)
     {
-        return !revokedKey.empty() && wire.size() >= overhead &&
-               std::equal(revokedKey.begin(), revokedKey.end(), wire.begin() + 24);
+        constexpr size_t signedSize = 4 + 32;
+        if (domain != "RIV1" || wire.size() != signedSize + signatureSize ||
+            !std::equal(wire.begin(), wire.begin() + 4, "RVR1") ||
+            sodium().verify(wire.data() + signedSize, wire.data(), signedSize, root.data()) != 0)
+            return Notice::INVALID;
+        return revokedSubjects.emplace(wire.begin() + 4, wire.begin() + signedSize).second ?
+            Notice::ADDED : Notice::DUPLICATE;
+    }
+
+    // Only inspect the subject key of a successfully verified envelope.
+    bool isRevoked(const Bytes& wire, bool localActive) const
+    {
+        if (wire.size() < overhead)
+            return false;
+        return (localActive && !revokedKey.empty() && std::equal(revokedKey.begin(), revokedKey.end(), wire.begin() + 24)) ||
+               (!revokedSubjects.empty() && revokedSubjects.count(Bytes(wire.begin() + 24, wire.begin() + 56)));
     }
 
     Bytes sign(const Bytes& cpm) const

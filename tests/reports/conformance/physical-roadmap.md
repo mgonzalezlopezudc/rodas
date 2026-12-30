@@ -1,5 +1,7 @@
 # Physical-layer implementation and validation roadmap
 
+[Review 30](physical-30.md) implements the first exploratory 10BASE-T1S data replay and compares three voltage traces against an ideal circuit. The next step is to pin final-edition limits and obtain measured reference traces.
+
 Three [vehicle assessments](vehicle.csv) need electrical evidence. The current packet simulations can establish when a station transmitted, which frame arrived and how a protocol reacted. To decide whether a receiver could recover the symbols on a particular cable, the model also needs the transmitter waveform, channel response, receiver characteristics and a time reference. Keep each of these assessments **missing** until executable evidence reaches that boundary.
 
 ## 1. Establish the electrical reference

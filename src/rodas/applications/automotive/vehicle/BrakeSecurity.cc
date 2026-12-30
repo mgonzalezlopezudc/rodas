@@ -110,6 +110,29 @@ void BrakeSecurity::configureUpdate(cModule& endpoint)
     }
 }
 
+BrakeSecurity::Result BrakeSecurity::synchronize(const Bytes& record)
+{
+    if (record.size() != 20) return BAD_LENGTH;
+#if defined(OPENSSL_VERSION_MAJOR) && OPENSSL_VERSION_MAJOR >= 3
+    static constexpr uint8_t managerKey[] = {32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47};
+    Bytes message{0x32, 0x10};
+    message.insert(message.end(), record.begin(), record.begin() + 4);
+    uint8_t tag[16]; size_t size = 0;
+    if (!crypto().mac(nullptr, "CMAC", nullptr, "AES-128-CBC", nullptr, managerKey, sizeof(managerKey),
+                      message.data(), message.size(), tag, sizeof(tag), &size) || size != sizeof(tag))
+        throw cRuntimeError("Cannot calculate manager AES-CMAC");
+    if (crypto().compare(tag, record.data() + 4, sizeof(tag))) return BAD_TAG;
+    uint32_t counter = 0;
+    for (int i = 0; i < 4; ++i) counter = (counter << 8) | record[i];
+    if (counter <= freshness) return STALE;
+    saveCounter(verifiedFile, counter);
+    freshness = counter;
+    return ACCEPTED;
+#else
+    throw cRuntimeError("Manager checkpoint requires OpenSSL 3");
+#endif
+}
+
 void BrakeSecurity::applyTrustedUpdate()
 {
     if (updateAt >= SIMTIME_ZERO && simTime() >= updateAt) {

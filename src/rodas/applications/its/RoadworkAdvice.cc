@@ -86,6 +86,8 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
                 throw cRuntimeError("Signed IVIM requires the standard profile and a publisher credential");
             trust = std::make_unique<its::cpm::CpmTrust>(par("ivimTrustRoot").stdstringValue(), par("ivimCredential").stdstringValue(), true);
         }
+        if (par("receiveRevocations").boolValue() && (!trust || par("publisher").boolValue()))
+            throw cRuntimeError("Revocation distribution requires a trusted IVIM receiver");
         auto revoked = par("ivimRevokedKey").stdstringValue();
         simtime_t revokeAt = par("ivimRevokeAt");
         if (!revoked.empty() || revokeAt >= SIMTIME_ZERO) {
@@ -228,12 +230,17 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
             try {
                 auto payload = packet->peekDataAsBytes()->getBytes();
                 if (trust) {
+                    if (par("receiveRevocations").boolValue() && payload.size() >= 4 &&
+                        std::equal(payload.begin(), payload.begin() + 4, "RVR1")) {
+                        emit(registerSignal("revocationResult"), static_cast<long>(trust->receiveRevocation(payload)));
+                        return;
+                    }
                     std::vector<uint8_t> verified;
                     if (!trust->verify(payload, simTime().inUnit(SIMTIME_MS), verified)) {
                         emit(registerSignal("ivimTrustRejected"), 1L);
                         return;
                     }
-                    if (trust->isRevoked(payload) && simTime() >= simtime_t(par("ivimRevokeAt"))) {
+                    if (trust->isRevoked(payload, simTime() >= simtime_t(par("ivimRevokeAt")))) {
                         emit(registerSignal("ivimTrustRejected"), 3L);
                         return;
                     }

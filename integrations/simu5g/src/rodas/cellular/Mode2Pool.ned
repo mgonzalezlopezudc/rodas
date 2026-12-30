@@ -38,11 +38,20 @@ simple Mode2Pool extends SimpleModule
         int destinationPriority = default(3);
         // Parallel peer decisions. At or beyond the packet deadline the pending request expires.
         double serviceResponseDelay @unit(s) = default(0s);
+        bool serializedPc5 = default(false); // Fixed test profile: local IDs and security disabled.
+        bool serviceResponseLoss = default(false); // Suppress all responses until the packet deadline.
         // Zero disables submissions. Accepted-service lists control reception.
         // Empty accepted-service lists retain the station's single service.
         string sourceAcceptedServices = default("");
         string competitorAcceptedServices = default("");
         string destinationAcceptedServices = default("");
+        // One local QoS flow (PFI 1); zero accepts any requested PQI.
+        int sourcePqi = default(1);
+        int competitorPqi = default(1);
+        int destinationPqi = default(1);
+        int sourceAcceptedPqi = default(0);
+        int competitorAcceptedPqi = default(0);
+        int destinationAcceptedPqi = default(0);
         int sourceService = default(1);
         int competitorService = default(1);
         int destinationService = default(1);

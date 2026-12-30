@@ -13,6 +13,8 @@
 
 #include "Pc5Sci.h"
 #include "Pc5SciBits.h"
+#include "Pc5Signaling.h"
+#include "Pc5Messages.h"
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/SimpleModule.h"
 #include "inet/common/packet/Packet.h"
@@ -55,12 +57,17 @@ class Mode2Pool : public SimpleModule
         int priority;
         int preference;
         int service;
+        int pqi;
+        int acceptedPqi;
         std::vector<int> acceptedServices;
         std::deque<Slot> missed;
         std::deque<Observation> observations;
         std::optional<Grant> grant;
         bool pending = false;
         std::array<bool, STATION_COUNT> peers{};
+        std::array<std::optional<Pc5Signaling>, STATION_COUNT> responses;
+        unsigned transaction = 0;
+        uint8_t pc5Sequence = 0;
         cMessage *serviceTimer = nullptr;
         std::unique_ptr<Packet> awaitingResponse;
         simtime_t serviceDeadline;
@@ -103,11 +110,12 @@ class Mode2Pool : public SimpleModule
     int reservationMs, reservationSlots, competitorMs, competitorSlots, sensingSlots, sensingProcessingSlots;
     int cycleSlots, slotsPerMs, lateCheckSlots;
     bool preemptionEnabled;
+    int poolStartRb = 0;
     int subchannels, selectionStart, selectionEnd, selectionWindowMin, retainedPercent, counterOverride;
     int feedbackPeriod, feedbackMinGap, maxRetransmissions, maxPayloadBytes;
     double frequency, txPowerDbm, noisePower, controlThreshold, secondStageThreshold, dataThreshold;
     double feedbackThreshold, keepProbability, sourceCompetitorLoss;
-    bool feedbackEnabled, resourceCapacityEnabled, mcsDecoderEnabled;
+    bool feedbackEnabled, resourceCapacityEnabled, mcsDecoderEnabled, serviceResponseLoss, serializedPc5;
     int dataMcs, bearerOverheadBytes;
     simtime_t packetDelayBudget, serviceResponseDelay;
     simsignal_t attemptsSignal, transmissionSlotSignal, controlSignal, secondStageSignal, dataSignal;
@@ -120,6 +128,9 @@ class Mode2Pool : public SimpleModule
     void configurePool();
     void configureThresholds();
     void submit(Packet *packet);
+    void traceSignaling(const Pc5Signaling& message);
+    Pc5Signaling wireSignaling(Pc5Signaling message);
+    Pc5Signaling receiveRequest(const Pc5Signaling& request);
     void admit(int sender, std::unique_ptr<Packet> owned, simtime_t deadline);
     void resolve(Slot physical, const SlotWork& slot);
     void resolveData(Slot physical, const SlotWork& slot,
@@ -180,6 +191,10 @@ void Mode2Pool::initialize()
         station.priority = par((name + "Priority").c_str());
         station.preference = par((name + "Preference").c_str());
         station.service = par((name + "Service").c_str());
+        station.pqi = par((name + "Pqi").c_str());
+        station.acceptedPqi = par((name + "AcceptedPqi").c_str());
+        if (station.pqi < 1 || station.pqi > 255 || station.acceptedPqi < 0 || station.acceptedPqi > 255)
+            throw cRuntimeError("Invalid Mode 2 PQI");
         if (station.service < 0 || station.service > 255)
             throw cRuntimeError("Mode 2 service must be in 0..255");
         std::istringstream offered(par((name + "AcceptedServices").c_str()).stdstringValue());
@@ -216,6 +231,8 @@ void Mode2Pool::initialize()
     reservationMs = reservationPeriod.inUnit(SIMTIME_MS);
     packetDelayBudget = par("packetDelayBudget").doubleValue();
     serviceResponseDelay = par("serviceResponseDelay");
+    serviceResponseLoss = par("serviceResponseLoss");
+    serializedPc5 = par("serializedPc5");
     if (serviceResponseDelay < SIMTIME_ZERO)
         throw cRuntimeError("Negative Mode 2 service response delay");
     sensingProcessingSlots = par("sensingProcessingSlots");
@@ -244,6 +261,7 @@ void Mode2Pool::initialize()
             if (startRb > 265 || count > 2)
                 throw cRuntimeError("Unsupported or invalid SL-ResourcePool-r16 UPER profile");
             subchannels = count;
+            poolStartRb = startRb;
         }
         EV_INFO << "mode2 rrc encoding=uper subchannels=" << subchannels << " sizePrb=10 startRb=" << startRb << endl;
     }
@@ -427,10 +445,14 @@ void Mode2Pool::handleMessage(cMessage *message)
         auto& station = stations.at(sender);
         station.pending = false;
         if (simTime() >= station.serviceDeadline) {
+            for (int receiver = 0; receiver < STATION_COUNT; ++receiver)
+                if (receiver != sender && !station.peers[receiver])
+                    traceSignaling({Pc5Signaling::Type::Timeout, sender, receiver, station.service, 1, station.pqi, station.transaction});
             EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << station.awaitingResponse->getTreeId()
                     << " reason=serviceTimeout" << endl;
             emit(droppedSignal, 1L);
             station.awaitingResponse.reset();
+            for (auto& response : station.responses) response.reset();
         }
         else
             admit(sender, std::move(station.awaitingResponse), station.serviceDeadline);
@@ -601,6 +623,45 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
     return selected;
 }
 
+void Mode2Pool::traceSignaling(const Pc5Signaling& message)
+{
+    const char *name = message.type == Pc5Signaling::Type::Request ? "request" :
+                       message.type == Pc5Signaling::Type::Accept ? "accept" :
+                       message.type == Pc5Signaling::Type::Reject ? "reject" : "timeout";
+    EV_INFO << "mode2 pc5s tx=" << role(message.source) << " rx=" << role(message.destination)
+            << " message=" << name << " service=" << message.service << " pfi=" << message.pfi
+            << " pqi=" << message.pqi << " transaction=" << message.transaction << endl;
+}
+
+Pc5Signaling Mode2Pool::wireSignaling(Pc5Signaling message)
+{
+    if (!serializedPc5 || message.type == Pc5Signaling::Type::Timeout) return message;
+    const uint8_t type = message.type == Pc5Signaling::Type::Request ? 1 : message.type == Pc5Signaling::Type::Accept ? 2 : 3;
+    Pc5Messages::Fields fields{type, stations[message.source].pc5Sequence++, uint8_t(message.service),
+                              uint8_t(message.source + 1), uint8_t(message.pqi), uint8_t(type == 3 ? 111 : 0)};
+    const auto bytes = Pc5Messages::encode(fields);
+    const auto decoded = Pc5Messages::decode(bytes);
+    if (decoded.sequence != fields.sequence || (type != 3 && decoded.service != message.service) ||
+        (type == 2 && decoded.pqi != message.pqi))
+        throw cRuntimeError("PC5-S message mismatch");
+    EV_INFO << "mode2 pc5wire tx=" << role(message.source) << " rx=" << role(message.destination) << " bytes=";
+    static const char digits[] = "0123456789abcdef";
+    for (auto byte : bytes) EV_INFO << digits[byte >> 4] << digits[byte & 15];
+    EV_INFO << endl;
+    if (type != 3) message.service = decoded.service;
+    if (type == 2) message.pqi = decoded.pqi;
+    return message;
+}
+
+Pc5Signaling Mode2Pool::receiveRequest(const Pc5Signaling& request)
+{
+    const auto& receiver = stations.at(request.destination);
+    const bool accepted = std::find(receiver.acceptedServices.begin(), receiver.acceptedServices.end(), request.service) != receiver.acceptedServices.end() &&
+                          (receiver.acceptedPqi == 0 || receiver.acceptedPqi == request.pqi);
+    return {accepted ? Pc5Signaling::Type::Accept : Pc5Signaling::Type::Reject,
+            request.destination, request.source, request.service, request.pfi, request.pqi, request.transaction};
+}
+
 void Mode2Pool::submit(Packet *packet)
 {
     std::unique_ptr<Packet> owned(packet);
@@ -615,6 +676,8 @@ void Mode2Pool::submit(Packet *packet)
         EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << packet->getTreeId() << " reason=noService" << endl;
         return;
     }
+    if (serializedPc5 && !Pc5Messages::validPqi(station.pqi))
+        throw cRuntimeError("Unsupported PC5-S PQI for serialized profile");
     if (station.pending || (!resourceCapacityEnabled && packet->getDataLength() > B(maxPayloadBytes))) {
         emit(droppedSignal, 1L);
         EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << packet->getTreeId()
@@ -625,19 +688,24 @@ void Mode2Pool::submit(Packet *packet)
     // consumes the original packet budget, including when a peer never replies.
     const auto deadline = simTime() + packetDelayBudget;
     bool requested = false;
+    ++station.transaction;
     for (int receiver = 0; receiver < STATION_COUNT; ++receiver) {
         if (receiver == sender || station.peers[receiver]) continue;
+        Pc5Signaling request{Pc5Signaling::Type::Request, sender, receiver, station.service, 1, station.pqi, station.transaction};
+        traceSignaling(request);
+        request = wireSignaling(request);
+        station.responses[receiver] = receiveRequest(request);
         EV_INFO << "mode2 negotiation tx=" << role(sender) << " rx=" << role(receiver)
                 << " service=" << station.service << " message=request" << endl;
         requested = true;
     }
-    if (requested && serviceResponseDelay > SIMTIME_ZERO) {
+    if (requested && (serviceResponseDelay > SIMTIME_ZERO || serviceResponseLoss)) {
         if (!station.serviceTimer)
             station.serviceTimer = new cMessage("serviceResponse", sender);
         station.pending = true;
         station.awaitingResponse = std::move(owned);
         station.serviceDeadline = deadline;
-        scheduleAfter(std::min(serviceResponseDelay, packetDelayBudget), station.serviceTimer);
+        scheduleAfter(serviceResponseLoss ? packetDelayBudget : std::min(serviceResponseDelay, packetDelayBudget), station.serviceTimer);
         return;
     }
     admit(sender, std::move(owned), deadline);
@@ -649,8 +717,16 @@ void Mode2Pool::admit(int sender, std::unique_ptr<Packet> owned, simtime_t deadl
     auto packet = owned.get();
     for (int receiver = 0; receiver < STATION_COUNT; ++receiver) {
         if (receiver == sender || station.peers[receiver]) continue;
-        const auto& acceptedServices = stations[receiver].acceptedServices;
-        const bool accepted = std::find(acceptedServices.begin(), acceptedServices.end(), station.service) != acceptedServices.end();
+        if (!station.responses[receiver])
+            throw cRuntimeError("Missing Mode 2 signaling response");
+        auto response = *station.responses[receiver];
+        station.responses[receiver].reset();
+        response = wireSignaling(response);
+        if (response.transaction != station.transaction || response.source != receiver || response.destination != sender ||
+            response.service != station.service || response.pfi != 1 || response.pqi != station.pqi)
+            throw cRuntimeError("Mismatched Mode 2 signaling response");
+        const bool accepted = response.type == Pc5Signaling::Type::Accept;
+        traceSignaling(response);
         EV_INFO << "mode2 negotiation tx=" << role(receiver) << " rx=" << role(sender)
                 << " service=" << station.service << " message=" << (accepted ? "accept" : "reject") << endl;
         EV_INFO << "mode2 service tx=" << role(sender) << " rx=" << role(receiver)
@@ -718,7 +794,7 @@ void Mode2Pool::scheduleAttempt(const std::shared_ptr<Transport>& transport, Res
     work[slot].data.push_back({transport, resource.subchannel, number});
     EV_INFO << "mode2 selected tx=" << role(transport->sender) << " tree=" << transport->packet->getTreeId()
             << " attempt=" << number << " physical=" << slot << " logical=" << resource.logical
-            << " subchannel=" << resource.subchannel;
+            << " subchannel=" << resource.subchannel << " startRb=" << poolStartRb + 10 * resource.subchannel;
     if (resourceCapacityEnabled)
         EV_INFO << " capacityBytes=" << capacity(resource.logical) << " mcs=" << dataMcs;
     EV_INFO << endl;
@@ -799,7 +875,7 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
         const auto firstBytes = sci1.encode();
         const auto secondBytes = sci2.encode();
         const bool psfchBit = feedbackEnabled && feedbackPeriod != 1;
-        const auto firstWire = Pc5SciBits::encodeFirst({sci1.priority, sci1.periodMs, sci1.mcs}, subchannels, psfchBit, logicalSlot % physicalIndices.size() % feedbackPeriod == 0);
+        const auto firstWire = Pc5SciBits::encodeFirst({sci1.priority, sci1.periodMs, sci1.mcs, sci1.start}, subchannels, psfchBit, logicalSlot % physicalIndices.size() % feedbackPeriod == 0);
         const auto secondWire = Pc5SciBits::encodeSecond({sci2.harq, sci2.ndi, sci2.rv, sci2.source, sci2.destination, sci2.feedback, sci2.cast, sci2.csi});
         EV_INFO << "mode2 scibits tx=" << role(sender) << " first=";
         static const char digits[] = "0123456789abcdef";
@@ -827,14 +903,13 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
             const double sinr = linear(receivedDbm) / interference;
             const bool control = !busy[receiver] && sinr >= controlThreshold;
             const bool secondStage = control && sinr >= secondStageThreshold;
-            const auto decoded1 = Pc5Sci1::decode(firstBytes);
-            const auto wire1 = Pc5SciBits::decodeFirst(firstWire, subchannels, feedbackEnabled && feedbackPeriod != 1);
+            const auto wire1 = Pc5SciBits::decodeFirst(firstWire, subchannels, feedbackEnabled && feedbackPeriod != 1, attempt.subchannel);
             const auto wire2 = Pc5SciBits::decodeSecond(secondWire);
             const bool addressed = (wire2.destination == 65535 || receiver == wire2.destination) &&
                                    station.peers[receiver];
             const auto rsrp = receivedDbm - decibels(SUBCHANNEL_SUBCARRIERS);
             if (control && wire1.period != 0)
-                stations[receiver].observations.push_back({physical, {logicalSlot, decoded1.start},
+                stations[receiver].observations.push_back({physical, {logicalSlot, int(wire1.start)},
                                                           int(wire1.priority), int(physicalIndices.size() * wire1.period / CYCLE_MS), rsrp});
             if (secondStage && feedbackEnabled && addressed)
                 transport.combinedSinr += sinr;

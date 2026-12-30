@@ -49,15 +49,42 @@ class SelectedGptp : public AnnounceAwareGptp
     std::vector<Injection> injections;
     size_t next = 0;
     cMessage *timer = nullptr;
+    cMessage *syncExpiry = nullptr;
+    simtime_t syncTimeout;
     bool wireAnnounce = false;
     bool measurePeerDelay = false;
     int requiredAnnounces = 1;
     simtime_t announceLifetime;
     int selected = -1;
+    bool selectionPending = false;
+    bool dropFirstFollowUp = false;
     simsignal_t selectedSignal = registerSignal("selectedPort");
     simsignal_t syncSignal = registerSignal("observedFollowUpPort");
     simsignal_t announceSignal = registerSignal("receivedAnnouncePort");
+    simsignal_t delayPortSignal = registerSignal("peerDelayPort");
+    simsignal_t deferredSignal = registerSignal("selectionDeferred");
 
+    virtual void computePropTime() override {
+        Gptp::computePropTime();
+        emit(delayPortSignal, (long)(selected + 1));
+    }
+
+    void clearSync() {
+        delete syncReceiverProcess.sync;
+        delete syncReceiverProcess.followUp;
+        syncReceiverProcess.sync = nullptr;
+        syncReceiverProcess.followUp = nullptr;
+        syncReceiverProcess = SyncReceiverProcess();
+        if (syncExpiry->isScheduled()) cancelEvent(syncExpiry);
+    }
+    void clearRequester(int port) {
+        auto it = pdelayMeasurementRequesterProcesses.find(port);
+        if (it == pdelayMeasurementRequesterProcesses.end()) return;
+        auto& p = it->second;
+        delete p.pdelayReq; delete p.pdelayResp; delete p.pdelayRespFollowUp;
+        p.pdelayReq = nullptr; p.pdelayResp = nullptr; p.pdelayRespFollowUp = nullptr;
+        p = PdelayMeasurementRequesterProcess();
+    }
     void subscribePort(int id, bool subscribe) {
         auto nic = interfaceTable->getInterfaceById(id);
         for (auto signal : {transmissionStartedSignal, transmissionEndedSignal, receptionStartedSignal, receptionEndedSignal}) {
@@ -73,11 +100,28 @@ class SelectedGptp : public AnnounceAwareGptp
             if (c.valid && c.expires <= simTime()) c.valid = false;
             if (c.valid && (best < 0 || c.vector < candidates[best].vector)) best = i;
         }
-        if (best == selected) return;
-        if (slavePortId != -1) subscribePort(slavePortId, false);
-        // Selection changes are restricted to quiescent instants in this profile.
-        if (syncReceiverProcess.state != SyncReceiverProcess::State::INITIALIZED)
-            throw cRuntimeError("selection changed during a gPTP exchange");
+        if (best == selected) { selectionPending = false; return; }
+        // Finish a received Sync/Follow_Up pair on its original port. The next
+        // decision re-evaluates the candidates rather than caching a stale winner.
+        if (syncReceiverProcess.state != SyncReceiverProcess::State::INITIALIZED) {
+            selectionPending = true;
+            emit(deferredSignal, (long)(best + 1));
+            return;
+        }
+        selectionPending = false;
+        if (slavePortId != -1) {
+            subscribePort(slavePortId, false);
+            clearRequester(slavePortId);
+            receptionStartTimestamps.erase(slavePortId);
+            transmissionStartTimestamps.erase(slavePortId);
+        }
+        if (best >= 0) {
+            int port = candidates[best].interfaceId;
+            clearRequester(port);
+            receptionStartTimestamps.erase(port);
+            transmissionStartTimestamps.erase(port);
+        }
+        neighborRateRatio = ClockTimeScale::fromPpm(0);
         selected = best;
         slavePortId = best < 0 ? -1 : candidates[best].interfaceId;
         if (slavePortId != -1) subscribePort(slavePortId, true);
@@ -95,10 +139,65 @@ class SelectedGptp : public AnnounceAwareGptp
         if (when != SIMTIME_MAX) scheduleAt(when, timer);
     }
   protected:
+    virtual void receiveSignal(cComponent *source, simsignal_t signal, cObject *object, cObject *details) override {
+        if (signal == receptionEndedSignal || signal == transmissionEndedSignal) {
+            auto frame = dynamic_cast<cPacket *>(object);
+            auto packet = frame ? dynamic_cast<Packet *>(frame->getEncapsulatedPacket()) : nullptr;
+            auto message = packet ? extractGptpMessage(packet) : nullptr;
+            if (message && message->getDomainNumber() == domainNumber) {
+                int port = getContainingNicModule(check_and_cast<cModule *>(source))->getInterfaceId();
+                auto type = message->getMessageType();
+                auto& requester = pdelayMeasurementRequesterProcesses[port];
+                using Phase = PdelayMeasurementRequesterProcess::State;
+                // Switching away and back can leave an end signal for an abandoned exchange.
+                if (signal == transmissionEndedSignal) {
+                    if (type == GPTPTYPE_PDELAY_REQ &&
+                        (!transmissionStartTimestamps.count(port) || port != slavePortId ||
+                         requester.state != Phase::INITIALIZED || !requester.pdelayReq ||
+                         message->getSequenceId() != requester.pdelayReq->getSequenceId())) {
+                        transmissionStartTimestamps.erase(port);
+                        return;
+                    }
+                }
+                else {
+                    if (!receptionStartTimestamps.count(port)) return;
+                    bool ignore = false;
+                    if (type == GPTPTYPE_PDELAY_RESP || type == GPTPTYPE_PDELAY_RESP_FOLLOW_UP) {
+                        bool first = type == GPTPTYPE_PDELAY_RESP;
+                        auto identity = first ? check_and_cast<const GptpPdelayResp *>(message)->getRequestingPortIdentity()
+                                              : check_and_cast<const GptpPdelayRespFollowUp *>(message)->getRequestingPortIdentity();
+                        ignore = port != slavePortId || !requester.pdelayReq ||
+                            message->getSequenceId() != requester.pdelayReq->getSequenceId() ||
+                            identity.clockIdentity != clockIdentity || identity.portNumber != port ||
+                            (first ? requester.state != Phase::PDELAY_REQ_TRANSMISSION_ENDED :
+                                     requester.state != Phase::PDELAY_RESP_RECEPTION_ENDED || !requester.pdelayResp);
+                    }
+                    else if (type == GPTPTYPE_SYNC && syncReceiverProcess.state != SyncReceiverProcess::State::INITIALIZED) {
+                        Enter_Method_Silent();
+                        clearSync();
+                    }
+                    else if (type == GPTPTYPE_FOLLOW_UP) {
+                        ignore = dropFirstFollowUp || syncReceiverProcess.state != SyncReceiverProcess::State::SYNC_RECEPTION_ENDED ||
+                            !syncReceiverProcess.sync || message->getSequenceId() != syncReceiverProcess.sync->getSequenceId();
+                        dropFirstFollowUp = false;
+                    }
+                    if (ignore) {
+                        receptionStartTimestamps.erase(port);
+                        return;
+                    }
+                }
+            }
+        }
+        AnnounceAwareGptp::receiveSignal(source, signal, object, details);
+    }
     virtual void initialize(int stage) override {
         Gptp::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
             timer = new cMessage("announceExpiry");
+            syncExpiry = new cMessage("syncExpiry");
+            syncTimeout = par("syncPairTimeout");
+            dropFirstFollowUp = par("dropFirstFollowUp");
+            if (syncTimeout <= SIMTIME_ZERO) throw cRuntimeError("syncPairTimeout must be positive");
             wireAnnounce = par("wireAnnounce");
             measurePeerDelay = par("measurePeerDelay");
             requiredAnnounces = par("requiredAnnounces");
@@ -135,7 +234,11 @@ class SelectedGptp : public AnnounceAwareGptp
         }
     }
     virtual void handleMessage(cMessage *msg) override {
-        if (msg == timer) {
+        if (msg == syncExpiry) {
+            clearSync();
+            if (selectionPending) { choose(); reschedule(); }
+        }
+        else if (msg == timer) {
             while (next < injections.size() && injections[next].at == simTime()) {
                 auto& v = injections[next++]; auto& c = candidates[v.port];
                 c.valid = true; c.vector = v.vector; c.expires = simTime() + v.lifetime;
@@ -143,7 +246,7 @@ class SelectedGptp : public AnnounceAwareGptp
             choose(); reschedule();
         }
         else if (msg == pdelayTimer) {
-            if (measurePeerDelay && slavePortId != -1) Gptp::handleMessage(msg);
+            if (measurePeerDelay && slavePortId != -1) { clearRequester(slavePortId); Gptp::handleMessage(msg); }
             else scheduleClockEventAfter(pdelayInterval, pdelayTimer);
         }
         else {
@@ -159,7 +262,7 @@ class SelectedGptp : public AnnounceAwareGptp
                         if (length < 4 || packet->getDataLength() < B(64 + length)) pathOkay = false;
                         else {
                             const auto& bytes = packet->peekDataAt<BytesChunk>(B(64), B(length))->getBytes();
-                            if (bytes[0] != 0 || bytes[1] != 8 || bytes[2] != 0 || bytes[3] != length - 4 || (length - 4) % 8 != 0)
+                            if (bytes[0] != 0 || bytes[1] != 8 || ((unsigned(bytes[2]) << 8) | bytes[3]) != length - 4 || (length - 4) % 8 != 0)
                                 pathOkay = false;
                             else for (size_t i = 4; i < bytes.size(); i += 8) {
                                 uint64_t id = 0;
@@ -189,17 +292,54 @@ class SelectedGptp : public AnnounceAwareGptp
                     delete packet; return;
                 }
             }
+            bool receivedSync = false;
             if (msg != pdelayTimer && msg != syncTimer) {
                 auto packet = check_and_cast<Packet *>(msg);
-                if (packet->getTag<InterfaceInd>()->getInterfaceId() == slavePortId &&
-                    packet->peekAtFront<GptpBase>()->getMessageType() == GPTPTYPE_FOLLOW_UP)
+                auto header = packet->peekAtFront<GptpBase>();
+                auto type = header->getMessageType();
+                int port = packet->getTag<InterfaceInd>()->getInterfaceId();
+                bool active = port == slavePortId && header->getDomainNumber() == domainNumber;
+                receivedSync = active && type == GPTPTYPE_SYNC;
+                // An ignored physical reception must not advance the packet-side state.
+                if (receivedSync && (syncReceiverProcess.state != SyncReceiverProcess::State::SYNC_RECEPTION_ENDED || syncReceiverProcess.sync)) {
+                    delete packet;
+                    return;
+                }
+                if (active && (type == GPTPTYPE_PDELAY_RESP || type == GPTPTYPE_PDELAY_RESP_FOLLOW_UP)) {
+                    auto& requester = pdelayMeasurementRequesterProcesses[port];
+                    using Phase = PdelayMeasurementRequesterProcess::State;
+                    bool first = type == GPTPTYPE_PDELAY_RESP;
+                    if (!requester.pdelayReq || requester.pdelayReq->getSequenceId() != header->getSequenceId() ||
+                        (first ? requester.state != Phase::PDELAY_RESP_RECEPTION_ENDED || requester.pdelayResp :
+                                 requester.state != Phase::PDELAY_RESP_FOLLOW_UP_RECEPTION_ENDED || !requester.pdelayResp)) {
+                        delete packet;
+                        return;
+                    }
+                }
+                if (active && type == GPTPTYPE_FOLLOW_UP) {
+                    if (syncReceiverProcess.state != SyncReceiverProcess::State::FOLLOW_UP_RECEPTION_ENDED || !syncReceiverProcess.sync ||
+                        packet->peekAtFront<GptpFollowUp>()->getSequenceId() != syncReceiverProcess.sync->getSequenceId()) {
+                        delete packet;
+                        return;
+                    }
                     emit(syncSignal, (long)(selected + 1));
+                }
             }
             Gptp::handleMessage(msg);
+            if (receivedSync) {
+                if (syncExpiry->isScheduled()) cancelEvent(syncExpiry);
+                scheduleAt(simTime() + syncTimeout, syncExpiry);
+            }
+            else if (syncReceiverProcess.state == SyncReceiverProcess::State::INITIALIZED && syncExpiry->isScheduled())
+                cancelEvent(syncExpiry);
+            if (selectionPending && syncReceiverProcess.state == SyncReceiverProcess::State::INITIALIZED) {
+                choose();
+                reschedule();
+            }
         }
     }
   public:
-    virtual ~SelectedGptp() { cancelAndDelete(timer); }
+    virtual ~SelectedGptp() { cancelAndDelete(timer); cancelAndDelete(syncExpiry); }
 };
 Define_Module(SelectedGptp);
 
@@ -239,11 +379,31 @@ class AnnouncingGptp : public AnnounceAwareGptp
         auto packet = new Packet("GptpAnnounce");
         if (par("announcePathTrace").boolValue()) {
             auto path = par("announcePathTraceClockPath").stdstringValue();
-            uint64_t id = path.empty() ? par("announceIdentity").intValue() : std::hash<std::string>()(path);
-            std::vector<uint8_t> bytes = {0, 8, 0, 8};
-            for (int i = 7; i >= 0; --i) bytes.push_back((id >> (i * 8)) & 255);
+            auto identities = par("announcePathTraceIdentities").stdstringValue();
+            std::vector<uint64_t> ids;
+            if (!identities.empty()) {
+                std::stringstream in(identities); std::string item;
+                while (std::getline(in, item, ',')) {
+                    size_t consumed = 0;
+                    uint64_t id;
+                    try { id = std::stoull(item, &consumed, 0); }
+                    catch (const std::exception&) { throw cRuntimeError("invalid Path Trace identity"); }
+                    if (consumed != item.size() || item.empty() || item[0] == '-')
+                        throw cRuntimeError("invalid Path Trace identity");
+                    ids.push_back(id);
+                }
+                if (identities.back() == ',' || ids.empty() || ids.size() > 8183)
+                    throw cRuntimeError("invalid Path Trace identity list");
+            }
+            else if (path.empty()) ids.push_back(par("announceIdentity").intValue());
+            if (!path.empty()) ids.push_back(std::hash<std::string>()(path));
+            if (ids.size() > 8183) throw cRuntimeError("Path Trace too long");
+            size_t length = ids.size() * 8;
+            std::vector<uint8_t> bytes = {0, 8, uint8_t(length >> 8), uint8_t(length)};
+            for (auto id : ids)
+                for (int i = 7; i >= 0; --i) bytes.push_back((id >> (i * 8)) & 255);
             packet->insertAtBack(makeShared<BytesChunk>(bytes));
-            a->setMessageLengthField(76);
+            a->setMessageLengthField(68 + length);
         }
         packet->addTag<MacAddressReq>()->setDestAddress(GPTP_MULTICAST_ADDRESS);
         packet->insertAtFront(a);

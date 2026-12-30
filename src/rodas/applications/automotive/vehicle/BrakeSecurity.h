@@ -35,6 +35,8 @@ class BrakeSecurity
     void configureUpdate(omnetpp::cModule& endpoint);
     // Simulated durable upper fence survives an ECU crash within this run.
     void recoverAfterCrash();
+    // Verify a complete manager record received from the network.
+    Result synchronize(const Bytes& record);
     void protect(Bytes& data);
     Result verify(Bytes& data, size_t authenticSize);
 };

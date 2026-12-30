@@ -164,3 +164,22 @@ simple BrakeCommandSink extends SimpleModule
         input completedJob @directIn;
         input idealIn @directIn;
 }
+
+// Independent CAN FD freshness synchronization experiment.
+simple FreshnessCanApp extends CanApp
+{
+    parameters:
+        @class(::inet::automotive::FreshnessCanApp);
+        int initialFreshness = default(0);
+        string managerRecord = default("");
+        string verifiedFreshnessFile = default("");
+        string freshnessReservationFile = default("");
+        int freshnessReservationSize = default(0);
+        double trustedUpdateAt @unit(s) = default(-1s);
+        int trustedFreshness = default(0);
+        bool rotateKey = default(false);
+        @signal[managerResult](type=long);
+        @signal[brakeResult](type=long);
+        @statistic[managerResult](record=vector);
+        @statistic[brakeResult](record=vector);
+}
