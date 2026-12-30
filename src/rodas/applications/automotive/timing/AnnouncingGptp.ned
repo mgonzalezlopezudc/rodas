@@ -10,6 +10,9 @@ module AnnouncingGptp extends Gptp
         double announceStart @unit(s) = default(10ms);
         double announceInterval @unit(s) = default(100ms);
         int announcePriority1 = default(100);
+        bool announcePathTrace = default(false);
+        string announcePathTraceClockPath = default(""); // Test loop: hash this module path as INET does
+        int announceStepsRemoved = default(0);
         int announceIdentity = default(1);
         @class(::rodas::AnnouncingGptp);
 }

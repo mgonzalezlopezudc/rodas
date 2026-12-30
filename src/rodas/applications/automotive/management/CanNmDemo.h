@@ -16,6 +16,9 @@ class INET_API CanNmDemo : public CanApp, public cListener
     State state = BUS_SLEEP;
     NmPdu nm;
     cMessage *repeatRequest = nullptr, *coordinatorSet = nullptr, *coordinatorClear = nullptr;
+    opp_component_ptr<CanNmDemo> shutdownPartner;
+    void tryPrepareSleep();
+    void prepareSleep();
     bool coordinatorIndicated = false, waitingForCoordinator = false;
     uint16_t coordinatorPeers = 0, readyPeers = 0;
     cMessage *clusterExpiry = nullptr;

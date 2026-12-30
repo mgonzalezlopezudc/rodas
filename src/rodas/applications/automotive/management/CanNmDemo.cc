@@ -62,6 +62,13 @@ void CanNmDemo::initialize(int stage)
         }
         else if (peerMask)
             throw cRuntimeError("Coordinator peer mask requires sleep gating");
+        if (*par("shutdownPartner").stringValue()) {
+            shutdownPartner = getModuleFromPar<CanNmDemo>(par("shutdownPartner"), this);
+            if (!coordinatorPeers || shutdownPartner == this ||
+                !*shutdownPartner->par("shutdownPartner").stringValue() ||
+                shutdownPartner->getModuleByPath(shutdownPartner->par("shutdownPartner").stringValue()) != this)
+                throw cRuntimeError("Coordinated sleep requires reciprocal partners with peer readiness gating");
+        }
         role = par("serviceRole").stdstringValue();
         startupPolicy = par("startupPolicy").stdstringValue();
         if (repeatTime <= SIMTIME_ZERO || cycleTime <= SIMTIME_ZERO || timeoutTime <= SIMTIME_ZERO || waitTime <= SIMTIME_ZERO || nmBase > 0x7f0 || canId < nmBase || canId > nmBase + 15 || frameFormat != CAN_CBFF || useIsoTp || !receiveEnabled || sendCount != 0 || (role != "none" && role != "body" && role != "lock") || par("serviceDelay").doubleValue() < 0)
@@ -248,6 +255,30 @@ void CanNmDemo::sendNm()
     sendingNm = false;
     if (!trackConfirmation) refreshTimeout();
 }
+void CanNmDemo::prepareSleep()
+{
+    Enter_Method_Silent();
+    cancelEvent(timeoutEvent);
+    changeState(PREPARE_SLEEP);
+    scheduleAfter(waitTime, sleepEvent);
+}
+
+void CanNmDemo::tryPrepareSleep()
+{
+    if (state != READY_SLEEP || !waitingForCoordinator ||
+        (par("waitForCoordinatorReady").boolValue() && !coordinatorIndicated))
+        return;
+    // Two co-located channel controllers share a barrier. Each obtains its own
+    // remote readiness bits over CAN and must finish its own inactivity timer.
+    if (shutdownPartner) {
+        if (shutdownPartner->state != READY_SLEEP || !shutdownPartner->waitingForCoordinator ||
+            !shutdownPartner->coordinatorIndicated)
+            return;
+        shutdownPartner->prepareSleep();
+    }
+    prepareSleep();
+}
+
 void CanNmDemo::handleMessageWhenUp(cMessage *msg)
 {
     if (msg == requestEvent || msg == secondRequestEvent) {
@@ -314,9 +345,8 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
     }
     else if (msg == timeoutEvent) {
         if (state == READY_SLEEP) {
-            if (par("waitForCoordinatorReady").boolValue() && !coordinatorIndicated)
-                waitingForCoordinator = true;
-            else { changeState(PREPARE_SLEEP); scheduleAt(simTime() + waitTime, sleepEvent); }
+            waitingForCoordinator = true;
+            tryPrepareSleep();
         }
         else if (state == REPEAT || state == NORMAL) refreshTimeout();
     }
@@ -368,10 +398,11 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
                 }
                 // A simultaneous repeat request takes priority over coordinated sleep.
                 if (ready && waitingForCoordinator && state == READY_SLEEP && !(nm.detectNodes && (control & 1))) {
-                    changeState(PREPARE_SLEEP);
-                    scheduleAt(simTime() + waitTime, sleepEvent);
-                    CanApp::handleMessageWhenUp(packet);
-                    return;
+                    tryPrepareSleep();
+                    if (state == PREPARE_SLEEP) {
+                        CanApp::handleMessageWhenUp(packet);
+                        return;
+                    }
                 }
             }
             if (state == BUS_SLEEP) {

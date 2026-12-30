@@ -8,7 +8,9 @@ module SelectedGptp extends Gptp
 {
     parameters:
         string candidatePorts; // Comma-separated interface names, in local-port order
+        int requiredAnnounces = default(1); // Identical consecutive priority vectors before selection
         bool wireAnnounce = default(false);
+        bool measurePeerDelay = default(false); // Enable INET peer-delay measurement on the selected port
         double announceLifetime @unit(s) = default(300ms);
         string injections = default(""); // Semicolon-separated time,port,priority1,class,accuracy,variance,priority2,gm,steps,source,sourcePort,lifetime
         @class(::rodas::SelectedGptp);

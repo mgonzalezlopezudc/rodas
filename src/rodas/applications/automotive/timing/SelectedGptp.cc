@@ -5,6 +5,7 @@
 #include <tuple>
 #include <vector>
 #include "inet/linklayer/ieee8021as/Gptp.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
 #include "inet/linklayer/common/InterfaceTag_m.h"
 #include "inet/linklayer/common/MacAddressTag_m.h"
 #include "inet/networklayer/common/NetworkInterface.h"
@@ -39,6 +40,7 @@ class SelectedGptp : public AnnounceAwareGptp
     struct Candidate {
         int interfaceId = -1;
         bool valid = false;
+        int consecutive = 0;
         simtime_t expires;
         std::array<unsigned long long, 9> vector{};
     };
@@ -48,6 +50,8 @@ class SelectedGptp : public AnnounceAwareGptp
     size_t next = 0;
     cMessage *timer = nullptr;
     bool wireAnnounce = false;
+    bool measurePeerDelay = false;
+    int requiredAnnounces = 1;
     simtime_t announceLifetime;
     int selected = -1;
     simsignal_t selectedSignal = registerSignal("selectedPort");
@@ -79,7 +83,7 @@ class SelectedGptp : public AnnounceAwareGptp
         if (slavePortId != -1) subscribePort(slavePortId, true);
         previousSourceTime = previousLocalTime = -1;
         previousCorrectedResponderEventTimestamp = previousPdelayRespEventIngressTimestamp = -1;
-        // No peer-delay requests run here. The servo requires a nonnegative estimate.
+        // The servo requires a nonnegative estimate before the first measurement.
         pdelay = CLOCKTIME_ZERO;
         emit(selectedSignal, (long)(best + 1));
     }
@@ -96,6 +100,9 @@ class SelectedGptp : public AnnounceAwareGptp
         if (stage == INITSTAGE_LOCAL) {
             timer = new cMessage("announceExpiry");
             wireAnnounce = par("wireAnnounce");
+            measurePeerDelay = par("measurePeerDelay");
+            requiredAnnounces = par("requiredAnnounces");
+            if (requiredAnnounces < 1) throw cRuntimeError("requiredAnnounces must be positive");
             announceLifetime = par("announceLifetime");
             if (wireAnnounce && announceLifetime <= SIMTIME_ZERO) throw cRuntimeError("announceLifetime must be positive");
             std::stringstream rows(par("injections").stdstringValue()); std::string row;
@@ -135,8 +142,10 @@ class SelectedGptp : public AnnounceAwareGptp
             }
             choose(); reschedule();
         }
-        // This profile deliberately disables peer delay; no request can straddle a switch.
-        else if (msg == pdelayTimer) scheduleClockEventAfter(pdelayInterval, pdelayTimer);
+        else if (msg == pdelayTimer) {
+            if (measurePeerDelay && slavePortId != -1) Gptp::handleMessage(msg);
+            else scheduleClockEventAfter(pdelayInterval, pdelayTimer);
+        }
         else {
             if (wireAnnounce && msg != syncTimer) {
                 auto packet = check_and_cast<Packet *>(msg);
@@ -144,14 +153,35 @@ class SelectedGptp : public AnnounceAwareGptp
                 if (base->getMessageType() == GPTPTYPE_ANNOUNCE) {
                     auto announce = packet->peekAtFront<GptpAnnounce>();
                     int port = packet->getTag<InterfaceInd>()->getInterfaceId();
-                    if (announce->getDomainNumber() == domainNumber && announce->getVersionPTP() == 2) {
+                    bool pathOkay = announce->getMessageLengthField() >= 64;
+                    if (announce->getMessageLengthField() > 64) {
+                        auto length = announce->getMessageLengthField() - 64;
+                        if (length < 4 || packet->getDataLength() < B(64 + length)) pathOkay = false;
+                        else {
+                            const auto& bytes = packet->peekDataAt<BytesChunk>(B(64), B(length))->getBytes();
+                            if (bytes[0] != 0 || bytes[1] != 8 || bytes[2] != 0 || bytes[3] != length - 4 || (length - 4) % 8 != 0)
+                                pathOkay = false;
+                            else for (size_t i = 4; i < bytes.size(); i += 8) {
+                                uint64_t id = 0;
+                                for (int j = 0; j < 8; ++j) id = (id << 8) | bytes[i + j];
+                                if (id == clockIdentity) pathOkay = false;
+                            }
+                        }
+                    }
+                    if (pathOkay && announce->getDomainNumber() == domainNumber && announce->getVersionPTP() == 2 &&
+                        announce->getStepsRemoved() < 255 &&
+                        announce->getSourcePortIdentity().clockIdentity != clockIdentity) {
                         for (auto& c : candidates) if (c.interfaceId == port) {
                             auto quality = announce->getGrandmasterClockQuality();
                             auto source = announce->getSourcePortIdentity();
-                            c.vector = {announce->getGrandmasterPriority1(), quality >> 24, (quality >> 16) & 255,
+                            std::array<unsigned long long, 9> incoming = {announce->getGrandmasterPriority1(), quality >> 24, (quality >> 16) & 255,
                                         quality & 65535, announce->getGrandmasterPriority2(), announce->getGrandmasterIdentity(),
                                         announce->getStepsRemoved(), source.clockIdentity, source.portNumber};
-                            c.valid = true; c.expires = simTime() + announceLifetime;
+                            if (c.expires <= simTime() || incoming != c.vector) c.consecutive = 0;
+                            c.vector = incoming;
+                            if (c.consecutive < requiredAnnounces) ++c.consecutive;
+                            c.valid = c.consecutive >= requiredAnnounces;
+                            c.expires = simTime() + announceLifetime;
                             emit(announceSignal, (long)(&c - candidates.data() + 1));
                             choose(); reschedule(); break;
                         }
@@ -190,6 +220,8 @@ class AnnouncingGptp : public AnnounceAwareGptp
             const auto priority = par("announcePriority1").intValue();
             if (priority < 0 || priority > 255)
                 throw cRuntimeError("announcePriority1 must be in [0,255]");
+            if (par("announceStepsRemoved").intValue() < 0 || par("announceStepsRemoved").intValue() > 65535)
+                throw cRuntimeError("announceStepsRemoved must be in [0,65535]");
             scheduleAt(simTime() + par("announceStart").doubleValue(), announceTimer);
         }
     }
@@ -198,12 +230,21 @@ class AnnouncingGptp : public AnnounceAwareGptp
         auto a = makeShared<GptpAnnounce>();
         a->setDomainNumber(domainNumber);
         a->setGrandmasterPriority1(par("announcePriority1").intValue());
+        a->setStepsRemoved(par("announceStepsRemoved").intValue());
         a->setGrandmasterClockQuality((248u << 24) | (254u << 16) | 65535u);
         a->setGrandmasterPriority2(128);
         a->setGrandmasterIdentity(par("announceIdentity").intValue());
         PortIdentity source; source.clockIdentity = par("announceIdentity").intValue(); source.portNumber = 1;
         a->setSourcePortIdentity(source);
         auto packet = new Packet("GptpAnnounce");
+        if (par("announcePathTrace").boolValue()) {
+            auto path = par("announcePathTraceClockPath").stdstringValue();
+            uint64_t id = path.empty() ? par("announceIdentity").intValue() : std::hash<std::string>()(path);
+            std::vector<uint8_t> bytes = {0, 8, 0, 8};
+            for (int i = 7; i >= 0; --i) bytes.push_back((id >> (i * 8)) & 255);
+            packet->insertAtBack(makeShared<BytesChunk>(bytes));
+            a->setMessageLengthField(76);
+        }
         packet->addTag<MacAddressReq>()->setDestAddress(GPTP_MULTICAST_ADDRESS);
         packet->insertAtFront(a);
         sendPacketToNic(packet, *masterPortIds.begin());

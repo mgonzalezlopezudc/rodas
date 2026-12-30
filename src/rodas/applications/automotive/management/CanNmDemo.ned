@@ -7,6 +7,7 @@ import rodas.applications.canapp.CanApp;
 simple CanNmDemo extends CanApp
 {
     parameters:
+        string shutdownPartner = default(""); // Optional reciprocal CanNmDemo on a second bus.
         int coordinatorPeerMask = default(0); // Bit n selects CAN NM identifier nmBase+n.
         int coordinatorPeerNmId = default(-1); // Required peer CAN identifier when gating sleep.
         bool waitForCoordinatorReady = default(false); // Gate ready-sleep timeout on one peer indication.

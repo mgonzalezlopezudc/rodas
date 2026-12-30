@@ -52,7 +52,7 @@ class CpmTrust
 
     static constexpr size_t bodySize = 56, signatureSize = 64;
     static constexpr size_t certificateSize = bodySize + signatureSize;
-    Bytes root, credential;
+    Bytes root, credential, revokedKey;
     std::string domain;
     uint8_t messageId;
 
@@ -86,6 +86,15 @@ class CpmTrust
         sodium();
         if (!credentialFile.empty())
             credential = readHex(credentialFile, certificateSize + 64);
+    }
+
+    void configureRevokedKey(const std::string& path) { revokedKey = readHex(path, 32); }
+
+    // Only inspect the subject key of a successfully verified envelope.
+    bool isRevoked(const Bytes& wire) const
+    {
+        return !revokedKey.empty() && wire.size() >= overhead &&
+               std::equal(revokedKey.begin(), revokedKey.end(), wire.begin() + 24);
     }
 
     Bytes sign(const Bytes& cpm) const

@@ -78,6 +78,36 @@ void BrakeSecurity::configureUpdate(cModule& endpoint)
     rotate = endpoint.par("rotateKey");
     if (updateAt < SIMTIME_ZERO && (rotate || checkpoint))
         throw cRuntimeError("A trusted update requires a nonnegative trustedUpdateAt");
+    if (endpoint.hasPar("managerCheckpoint")) {
+        const auto token = endpoint.par("managerCheckpoint").stdstringValue();
+        if (!token.empty()) {
+            if (updateAt >= SIMTIME_ZERO || !reservationFile.empty() || token.size() != 40 ||
+                token.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
+                throw cRuntimeError("Invalid manager checkpoint configuration");
+#if defined(OPENSSL_VERSION_MAJOR) && OPENSSL_VERSION_MAJOR >= 3
+            // A distinct public simulation key binds this update to the brake Data ID.
+            static constexpr uint8_t managerKey[] = {32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47};
+            Bytes message{0x32, 0x10};
+            for (size_t i = 0; i < token.size(); i += 2)
+                message.push_back(std::stoul(token.substr(i, 2), nullptr, 16));
+            uint8_t tag[16];
+            size_t size = 0;
+            if (!crypto().mac(nullptr, "CMAC", nullptr, "AES-128-CBC", nullptr, managerKey, sizeof(managerKey),
+                              message.data(), 6, tag, sizeof(tag), &size) || size != sizeof(tag) ||
+                crypto().compare(tag, message.data() + 6, sizeof(tag)))
+                throw cRuntimeError("Unauthenticated manager checkpoint");
+            uint32_t counter = 0;
+            for (int i = 2; i < 6; ++i)
+                counter = (counter << 8) | message[i];
+            if (counter <= freshness)
+                throw cRuntimeError("Stale manager checkpoint");
+            saveCounter(verifiedFile, counter);
+            freshness = counter;
+#else
+            throw cRuntimeError("Manager checkpoint requires OpenSSL 3");
+#endif
+        }
+    }
 }
 
 void BrakeSecurity::applyTrustedUpdate()

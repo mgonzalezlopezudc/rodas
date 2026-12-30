@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "Pc5Sci.h"
+#include "Pc5SciBits.h"
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/SimpleModule.h"
 #include "inet/common/packet/Packet.h"
@@ -54,11 +55,15 @@ class Mode2Pool : public SimpleModule
         int priority;
         int preference;
         int service;
+        std::vector<int> acceptedServices;
         std::deque<Slot> missed;
         std::deque<Observation> observations;
         std::optional<Grant> grant;
         bool pending = false;
         std::array<bool, STATION_COUNT> peers{};
+        cMessage *serviceTimer = nullptr;
+        std::unique_ptr<Packet> awaitingResponse;
+        simtime_t serviceDeadline;
     };
     struct Transport {
         std::unique_ptr<Packet> packet;
@@ -104,7 +109,7 @@ class Mode2Pool : public SimpleModule
     double feedbackThreshold, keepProbability, sourceCompetitorLoss;
     bool feedbackEnabled, resourceCapacityEnabled, mcsDecoderEnabled;
     int dataMcs, bearerOverheadBytes;
-    simtime_t packetDelayBudget;
+    simtime_t packetDelayBudget, serviceResponseDelay;
     simsignal_t attemptsSignal, transmissionSlotSignal, controlSignal, secondStageSignal, dataSignal;
     simsignal_t deliveredSignal, retransmissionsSignal, droppedSignal, feedbackSignal;
     simsignal_t overlapSignal, sinrSignal;
@@ -115,6 +120,7 @@ class Mode2Pool : public SimpleModule
     void configurePool();
     void configureThresholds();
     void submit(Packet *packet);
+    void admit(int sender, std::unique_ptr<Packet> owned, simtime_t deadline);
     void resolve(Slot physical, const SlotWork& slot);
     void resolveData(Slot physical, const SlotWork& slot,
                      const std::array<bool, STATION_COUNT>& busy);
@@ -147,7 +153,12 @@ class Mode2Pool : public SimpleModule
     static const char *role(int station);
 
   public:
-    ~Mode2Pool() override { cancelAndDelete(slotEnd); }
+    ~Mode2Pool() override
+    {
+        cancelAndDelete(slotEnd);
+        for (auto& station : stations)
+            cancelAndDelete(station.serviceTimer);
+    }
 };
 
 Define_Module(Mode2Pool);
@@ -171,6 +182,16 @@ void Mode2Pool::initialize()
         station.service = par((name + "Service").c_str());
         if (station.service < 0 || station.service > 255)
             throw cRuntimeError("Mode 2 service must be in 0..255");
+        std::istringstream offered(par((name + "AcceptedServices").c_str()).stdstringValue());
+        std::string token;
+        while (offered >> token) {
+            int offeredService;
+            std::istringstream number(token);
+            if (!(number >> offeredService) || !number.eof() || offeredService < 1 || offeredService > 255)
+                throw cRuntimeError("Invalid accepted Mode 2 service");
+            station.acceptedServices.push_back(offeredService);
+        }
+        if (station.acceptedServices.empty() && station.service) station.acceptedServices.push_back(station.service);
         if (station.priority < 1 || station.priority > 8 || station.preference < -1)
             throw cRuntimeError("Invalid Mode 2 priority or preference for %s", name.c_str());
         for (int previous = 0; previous < i; ++previous)
@@ -194,20 +215,37 @@ void Mode2Pool::initialize()
     competitorMs = competitorPeriod.inUnit(SIMTIME_MS);
     reservationMs = reservationPeriod.inUnit(SIMTIME_MS);
     packetDelayBudget = par("packetDelayBudget").doubleValue();
+    serviceResponseDelay = par("serviceResponseDelay");
+    if (serviceResponseDelay < SIMTIME_ZERO)
+        throw cRuntimeError("Negative Mode 2 service response delay");
     sensingProcessingSlots = par("sensingProcessingSlots");
     subchannels = par("subchannels");
     // Restricted UPER profile of SL-ResourcePool-r16: only n10 subchannel size
     // and number of subchannels are present. Reject all other fields/extensions.
     const std::string rrc = par("rrcPoolUper").stdstringValue();
     if (!rrc.empty()) {
-        // The extension flag, 25 optional-field bits and n10 enum occupy the
-        // prefix. The remaining five-bit (count - 1) field ends at bit 34;
-        // reject nonzero padding and values outside this model's range.
-        if (rrc.size() != 10 || rrc.compare(0, 8, "04800000") != 0 ||
-            (rrc.substr(8) != "00" && rrc.substr(8) != "40"))
+        // Two UPER shapes: size/count, optionally with start RB. Start RB is
+        // retained as pool metadata; all stations share the same pool here.
+        uint64_t value = 0;
+        if ((rrc.size() != 10 && rrc.size() != 12) || rrc.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
             throw cRuntimeError("Unsupported or invalid SL-ResourcePool-r16 UPER profile");
-        subchannels = 1 + (rrc[8] - '0') / 4;
-        EV_INFO << "mode2 rrc encoding=uper subchannels=" << subchannels << " sizePrb=10" << endl;
+        value = std::stoull(rrc, nullptr, 16);
+        int startRb = 0;
+        if (rrc.size() == 10) {
+            if ((value & ~uint64_t(0x40)) != 0x0480000000ULL)
+                throw cRuntimeError("Unsupported or invalid SL-ResourcePool-r16 UPER profile");
+            subchannels = 1 + ((value >> 6) & 1);
+        }
+        else {
+            if ((value & ~uint64_t(0x7ffe0)) != 0x058000000000ULL)
+                throw cRuntimeError("Unsupported or invalid SL-ResourcePool-r16 UPER profile");
+            startRb = (value >> 10) & 511;
+            const int count = ((value >> 5) & 31) + 1;
+            if (startRb > 265 || count > 2)
+                throw cRuntimeError("Unsupported or invalid SL-ResourcePool-r16 UPER profile");
+            subchannels = count;
+        }
+        EV_INFO << "mode2 rrc encoding=uper subchannels=" << subchannels << " sizePrb=10 startRb=" << startRb << endl;
     }
     selectionStart = par("selectionStartSlots");
     selectionEnd = par("selectionEndSlots");
@@ -383,6 +421,19 @@ void Mode2Pool::handleMessage(cMessage *message)
         auto slot = std::move(first->second);
         work.erase(first);
         resolve(physical, slot);
+    }
+    else if (message->isSelfMessage()) {
+        const int sender = message->getKind();
+        auto& station = stations.at(sender);
+        station.pending = false;
+        if (simTime() >= station.serviceDeadline) {
+            EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << station.awaitingResponse->getTreeId()
+                    << " reason=serviceTimeout" << endl;
+            emit(droppedSignal, 1L);
+            station.awaitingResponse.reset();
+        }
+        else
+            admit(sender, std::move(station.awaitingResponse), station.serviceDeadline);
     }
     else
         submit(check_and_cast<Packet *>(message));
@@ -570,15 +621,42 @@ void Mode2Pool::submit(Packet *packet)
                 << " reason=" << (station.pending ? "busyHarqProcess" : "transportBlockSize") << endl;
         return;
     }
-    // Provisioning is static; this local transition models admission, not PC5-S signaling.
+    // Requests to the other two stations run concurrently. Their round trip
+    // consumes the original packet budget, including when a peer never replies.
+    const auto deadline = simTime() + packetDelayBudget;
+    bool requested = false;
     for (int receiver = 0; receiver < STATION_COUNT; ++receiver) {
         if (receiver == sender || station.peers[receiver]) continue;
-        const bool accepted = station.service == stations[receiver].service;
+        EV_INFO << "mode2 negotiation tx=" << role(sender) << " rx=" << role(receiver)
+                << " service=" << station.service << " message=request" << endl;
+        requested = true;
+    }
+    if (requested && serviceResponseDelay > SIMTIME_ZERO) {
+        if (!station.serviceTimer)
+            station.serviceTimer = new cMessage("serviceResponse", sender);
+        station.pending = true;
+        station.awaitingResponse = std::move(owned);
+        station.serviceDeadline = deadline;
+        scheduleAfter(std::min(serviceResponseDelay, packetDelayBudget), station.serviceTimer);
+        return;
+    }
+    admit(sender, std::move(owned), deadline);
+}
+
+void Mode2Pool::admit(int sender, std::unique_ptr<Packet> owned, simtime_t deadline)
+{
+    auto& station = stations[sender];
+    auto packet = owned.get();
+    for (int receiver = 0; receiver < STATION_COUNT; ++receiver) {
+        if (receiver == sender || station.peers[receiver]) continue;
+        const auto& acceptedServices = stations[receiver].acceptedServices;
+        const bool accepted = std::find(acceptedServices.begin(), acceptedServices.end(), station.service) != acceptedServices.end();
+        EV_INFO << "mode2 negotiation tx=" << role(receiver) << " rx=" << role(sender)
+                << " service=" << station.service << " message=" << (accepted ? "accept" : "reject") << endl;
         EV_INFO << "mode2 service tx=" << role(sender) << " rx=" << role(receiver)
                 << " service=" << station.service << " action=" << (accepted ? "established" : "rejected") << endl;
         station.peers[receiver] = accepted;
     }
-    const auto deadline = simTime() + packetDelayBudget;
     auto resource = select(sender, slotOf(simTime()), deadline, true, B(packet->getDataLength()).get());
     if (!resource) {
         emit(droppedSignal, 1L);
@@ -720,6 +798,15 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
                            uint8_t(feedbackEnabled), uint8_t(feedbackEnabled ? 2 : 0), 0};
         const auto firstBytes = sci1.encode();
         const auto secondBytes = sci2.encode();
+        const bool psfchBit = feedbackEnabled && feedbackPeriod != 1;
+        const auto firstWire = Pc5SciBits::encodeFirst({sci1.priority, sci1.periodMs, sci1.mcs}, subchannels, psfchBit, logicalSlot % physicalIndices.size() % feedbackPeriod == 0);
+        const auto secondWire = Pc5SciBits::encodeSecond({sci2.harq, sci2.ndi, sci2.rv, sci2.source, sci2.destination, sci2.feedback, sci2.cast, sci2.csi});
+        EV_INFO << "mode2 scibits tx=" << role(sender) << " first=";
+        static const char digits[] = "0123456789abcdef";
+        for (unsigned i = 0; i < (firstWire.pos + 7) / 8; ++i) EV_INFO << digits[firstWire.bytes[i] >> 4] << digits[firstWire.bytes[i] & 15];
+        EV_INFO << " firstBits=" << firstWire.pos << " second=";
+        for (unsigned i = 0; i < (secondWire.pos + 7) / 8; ++i) EV_INFO << digits[secondWire.bytes[i] >> 4] << digits[secondWire.bytes[i] & 15];
+        EV_INFO << " secondBits=" << secondWire.pos << endl;
         EV_INFO << "mode2 sci tx=" << role(sender) << " first=";
         static const char hex[] = "0123456789abcdef";
         for (auto byte : firstBytes) EV_INFO << hex[byte >> 4] << hex[byte & 15];
@@ -741,13 +828,14 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
             const bool control = !busy[receiver] && sinr >= controlThreshold;
             const bool secondStage = control && sinr >= secondStageThreshold;
             const auto decoded1 = Pc5Sci1::decode(firstBytes);
-            const auto decoded2 = Pc5Sci2::decode(secondBytes);
-            const bool addressed = (decoded2.destination == 65535 || receiver == decoded2.destination) &&
+            const auto wire1 = Pc5SciBits::decodeFirst(firstWire, subchannels, feedbackEnabled && feedbackPeriod != 1);
+            const auto wire2 = Pc5SciBits::decodeSecond(secondWire);
+            const bool addressed = (wire2.destination == 65535 || receiver == wire2.destination) &&
                                    station.peers[receiver];
             const auto rsrp = receivedDbm - decibels(SUBCHANNEL_SUBCARRIERS);
-            if (control && decoded1.periodMs != 0)
+            if (control && wire1.period != 0)
                 stations[receiver].observations.push_back({physical, {logicalSlot, decoded1.start},
-                                                          decoded1.priority, int(physicalIndices.size() * decoded1.periodMs / CYCLE_MS), rsrp});
+                                                          int(wire1.priority), int(physicalIndices.size() * wire1.period / CYCLE_MS), rsrp});
             if (secondStage && feedbackEnabled && addressed)
                 transport.combinedSinr += sinr;
             const double decoderSinr = feedbackEnabled && addressed ? transport.combinedSinr : sinr;

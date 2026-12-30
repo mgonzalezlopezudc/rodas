@@ -67,6 +67,7 @@ simple BrakeActuator extends FlexRayDemoApp
     parameters:
         string mobilityModule = default("^.^.^.rear.mobility");
         double holdTime @unit(s) = default(1s); // Used only in single-command mode.
+        string managerCheckpoint = default(""); // Hex counter and full CMAC from the external simulation manager.
         string verifiedFreshnessFile = default(""); // Optional single-writer receiver checkpoint.
         string freshnessReservationFile = default(""); // Optional single-writer simulated reservation file.
         int freshnessReservationSize = default(0); // Optional simulated durable transmit counter fence, 1..8.
@@ -118,6 +119,7 @@ simple BrakeCommandSink extends SimpleModule
 {
     parameters:
         string mobilityModule = default("^.rear.mobility");
+        string managerCheckpoint = default(""); // Hex counter and full CMAC from the external simulation manager.
         string verifiedFreshnessFile = default(""); // Optional single-writer receiver checkpoint.
         string freshnessReservationFile = default(""); // Optional single-writer simulated reservation file.
         int freshnessReservationSize = default(0); // Optional simulated durable transmit counter fence, 1..8.

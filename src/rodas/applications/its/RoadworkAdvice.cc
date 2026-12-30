@@ -86,6 +86,13 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
                 throw cRuntimeError("Signed IVIM requires the standard profile and a publisher credential");
             trust = std::make_unique<its::cpm::CpmTrust>(par("ivimTrustRoot").stdstringValue(), par("ivimCredential").stdstringValue(), true);
         }
+        auto revoked = par("ivimRevokedKey").stdstringValue();
+        simtime_t revokeAt = par("ivimRevokeAt");
+        if (!revoked.empty() || revokeAt >= SIMTIME_ZERO) {
+            if (!trust || par("publisher").boolValue() || revoked.empty() || revokeAt < SIMTIME_ZERO)
+                throw cRuntimeError("IVIM revocation requires a trusted receiver, subject key and activation time");
+            trust->configureRevokedKey(revoked);
+        }
         if (par("publisher").boolValue() && !par("ivimTraceFile").stdstringValue().empty()) {
             trace.open(par("ivimTraceFile").stdstringValue());
             if (!trace) throw cRuntimeError("Cannot open IVIM trace");
@@ -224,6 +231,10 @@ class RoadworkAdvice : public SimpleModule, public BtpSocket::ICallback, public 
                     std::vector<uint8_t> verified;
                     if (!trust->verify(payload, simTime().inUnit(SIMTIME_MS), verified)) {
                         emit(registerSignal("ivimTrustRejected"), 1L);
+                        return;
+                    }
+                    if (trust->isRevoked(payload) && simTime() >= simtime_t(par("ivimRevokeAt"))) {
+                        emit(registerSignal("ivimTrustRejected"), 3L);
                         return;
                     }
                     payload = std::move(verified);

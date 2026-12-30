@@ -644,7 +644,7 @@ void CanMac::handleReceivedFrame(Packet *frame, bps rxBitrate, bool isLoopback)
     frame->addTagIfAbsent<InterfaceInd>()->setInterfaceId(networkInterface->getInterfaceId());
 
     if (rxBufferCapacity <= 0) {
-        sendUp(frame);
+        deliverIndication(frame);
         return;
     }
 
@@ -671,6 +671,14 @@ void CanMac::handleReceivedFrame(Packet *frame, bps rxBitrate, bool isLoopback)
     rxBuffer.push_back(frame);
     if (!rxDrainTimer->isScheduled())
         scheduleAfter(rxDrainInterval > SIMTIME_ZERO ? rxDrainInterval : SIMTIME_ZERO, rxDrainTimer);
+}
+
+void CanMac::deliverIndication(Packet *frame)
+{
+    // Clock corrections may occur during buffering. Measure residence in simulation time.
+    emit(registerSignal("canIndicationTimestamp"), timestamp(), frame);
+    emit(registerSignal("canReceiveResidenceTime"), simTime() - frame->getTag<CanInd>()->getReceptionTime(), frame);
+    sendUp(frame);
 }
 
 void CanMac::finishFailedTransmission(const CanSignal& signal)
@@ -824,7 +832,7 @@ void CanMac::handleSelfMessage(cMessage *message)
         if (!rxBuffer.empty()) {
             Packet *pkt = rxBuffer.front();
             rxBuffer.pop_front();
-            sendUp(pkt);
+            deliverIndication(pkt);
             if (!rxBuffer.empty())
                 scheduleAfter(rxDrainInterval > SIMTIME_ZERO ? rxDrainInterval : SIMTIME_ZERO, rxDrainTimer);
         }

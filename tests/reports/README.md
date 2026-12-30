@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+[Review 29](black-box/29/README.md) compares directed transport with Linux, checks multicast lookups and two-way TSN traffic, and follows clock selection, cellular admission, shutdown and key changes through to the receiver.
+
 The [end-station and receiver review](black-box/28/README.md) assesses each TSN endpoint separately and follows three competing queues, beacon loss, clock failover, CAN aborts, PC5 admission, network shutdown and station credentials through to observable results.
 
 The [vehicle network and facilities review](black-box/27/README.md) traces 64 stream paths, clock selection, CAN service metadata, ISO-TP deadlines, PC5 capacity, AUTOSAR restart and independently generated messages to recorded inputs and results.

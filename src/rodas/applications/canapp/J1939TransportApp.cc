@@ -284,7 +284,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
                 return;
             if (size < 9 || size > 1785 || data[3] != (size + 6) / 7 ||
                 (broadcast() ? data[4] != 255 : data[4] == 0))
-                return fail("invalid announcement");
+                return abortSession(5, "invalid announcement");
             if (!broadcast() && size > par("receiveLimit").intValue())
                 return abortSession(2, "record exceeds receive limit");
             length = size;

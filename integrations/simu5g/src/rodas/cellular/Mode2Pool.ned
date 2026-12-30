@@ -36,7 +36,13 @@ simple Mode2Pool extends SimpleModule
         int sourcePriority = default(3);
         int competitorPriority = default(3);
         int destinationPriority = default(3);
-        // Static service provisioning: zero disables a station; matching IDs receive.
+        // Parallel peer decisions. At or beyond the packet deadline the pending request expires.
+        double serviceResponseDelay @unit(s) = default(0s);
+        // Zero disables submissions. Accepted-service lists control reception.
+        // Empty accepted-service lists retain the station's single service.
+        string sourceAcceptedServices = default("");
+        string competitorAcceptedServices = default("");
+        string destinationAcceptedServices = default("");
         int sourceService = default(1);
         int competitorService = default(1);
         int destinationService = default(1);

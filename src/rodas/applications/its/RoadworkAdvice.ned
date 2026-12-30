@@ -15,6 +15,8 @@ simple RoadworkAdvice extends SimpleModule
         int ivimReferenceLongitude = default(0); // 1e-7 degrees.
         int ivimDirection = default(0); // 0 same, 1 opposite, 2 both.
         int ivimAdditionalSpeedKph = default(0); // 0 omits a second sign.
+        string ivimRevokedKey = default(""); // Hex Ed25519 public key file for one simulation subject.
+        double ivimRevokeAt @unit(s) = default(-1s); // Reject this key at or after this simulation time.
         string ivimTrustRoot = default(""); // Empty disables the simulation envelope.
         string ivimCredential = default("");
         int ivimAllowedStation = default(100); // Local allowlist of one signed station.
@@ -38,7 +40,7 @@ simple RoadworkAdvice extends SimpleModule
         string mobilityModule = default("^.mobility");
         string managerModule = default("^.^.sumoManager");
         @class(RoadworkAdvice);
-        @signal[ivimTrustRejected](type=long); // 1 invalid envelope, 2 station outside allowlist
+        @signal[ivimTrustRejected](type=long); // 1 invalid envelope, 2 station outside allowlist, 3 revoked subject key
         @statistic[ivimTrustRejected](record=vector);
         @signal[submitted](type=long);
         @signal[accepted](type=long);

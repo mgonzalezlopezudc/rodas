@@ -1,0 +1,68 @@
+%description:
+Read back 1024 multicast forwarding entries after populating a two-port
+switch, then check isolation from a second VLAN for the same group.
+This exercises the table API without a registration protocol.
+
+%file: RegistrationStimulus.cc
+#include <omnetpp.h>
+#include "inet/linklayer/ethernet/contract/IMacForwardingTable.h"
+#include "inet/networklayer/contract/IInterfaceTable.h"
+#include "inet/networklayer/common/NetworkInterface.h"
+
+using namespace omnetpp;
+
+class RegistrationStimulus : public cSimpleModule
+{
+  protected:
+    void initialize() override { scheduleAt(SimTime(1, SIMTIME_MS), new cMessage("populate")); }
+
+    void handleMessage(cMessage *message) override
+    {
+        delete message;
+        auto bridge = getParentModule()->getSubmodule("switch");
+        auto table = check_and_cast<inet::IMacForwardingTable *>(bridge->getSubmodule("macTable"));
+        auto interfaces = check_and_cast<inet::IInterfaceTable *>(bridge->getSubmodule("interfaceTable"));
+        int ports[] = {interfaces->findInterfaceByName("eth0")->getInterfaceId(),
+                       interfaces->findInterfaceByName("eth1")->getInterfaceId()};
+        if (ports[0] == ports[1])
+            throw cRuntimeError("Expected distinct ports");
+        auto group = [](int i) { return inet::MacAddress(0x01005e000001ULL + i); };
+        for (int i = 0; i < 1024; ++i)
+            table->addMulticastAddressForwardingInterface(ports[i % 2], group(i), 10);
+        if (!table->getMulticastAddressForwardingInterfaces(group(0), 11).empty())
+            throw cRuntimeError("Unexpected entry on VLAN 11");
+        table->addMulticastAddressForwardingInterface(ports[1], group(0), 11);
+        auto verify = [&](int i, unsigned vid, int port) {
+            auto actual = table->getMulticastAddressForwardingInterfaces(group(i), vid);
+            if (actual != std::vector<int>{port})
+                throw cRuntimeError("Incorrect port map at group %d VLAN %u", i, vid);
+        };
+        for (int i = 0; i < 1024; ++i)
+            verify(i, 10, ports[i % 2]);
+        verify(0, 11, ports[1]);
+        EV << "Multicast port maps verified\n";
+    }
+};
+Define_Module(RegistrationStimulus);
+
+%file: test.ned
+import inet.networks.tsn.TsnLinearNetwork;
+
+simple RegistrationStimulus
+{
+    @class(::RegistrationStimulus);
+}
+
+network RegistrationNetwork extends TsnLinearNetwork
+{
+    submodules:
+        stimulus: RegistrationStimulus;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = RegistrationNetwork
+sim-time-limit = 2ms
+
+%contains: stdout
+Multicast port maps verified

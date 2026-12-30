@@ -43,6 +43,10 @@ simple CanMac extends MacProtocolBase like ICanMac
         @class(CanMac);
         string timestampClockModule = default(""); // Optional INET clock for successful TX and accepted RX
         @signal[canTxTimestamp](type=simtime_t);
+        @signal[canIndicationTimestamp](type=simtime_t);
+        @statistic[canIndicationTimestamp](record=vector?; unit=s; interpolationmode=none);
+        @signal[canReceiveResidenceTime](type=simtime_t);
+        @statistic[canReceiveResidenceTime](record=vector?; unit=s; interpolationmode=none);
         @signal[canRxTimestamp](type=simtime_t);
         @statistic[canTxTimestamp](record=vector?; unit=s; interpolationmode=none);
         @statistic[canRxTimestamp](record=vector?; unit=s; interpolationmode=none);
