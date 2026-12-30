@@ -32,6 +32,8 @@ Stock INET 4.8.0 initializes the physical environment before single-node mobilit
 
 The optional target builds RODAS, the UDP applications and the direct bearer. The launcher loads Simu5G and these adapters only with `--simu5g`. It includes upstream simulation networks but excludes the two Veins car packages. RODAS already controls the traffic simulation. In a new shell, select the same `INET_ROOT`, source `setenv` and set `SIMU5G_ROOT` again if it differs from the sibling directory `../Simu5G`.
 
+For local fleet development, [select a pilot from your edits](examples/fleet/README.md#select-radios-from-local-edits) with `integrations/simu5g/examples/fleet/run-changed --list`. Omit `--list` to run the selected radios with the extended release build.
+
 ## Follow one warning
 
 [CellularBraking](examples/braking/CellularBraking.ned) extends Simu5G's standalone two-cell network. Each car has a single SUMO mobility binding. The lead and rear cellular terminals, called user equipment (UE), follow the corresponding vehicle through INET's `AttachedMobility`. The middle car supplies intervening traffic. The cellular and ITS-G5 radios have independent media, so the two technologies do not interfere with each other in this experiment.

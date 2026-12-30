@@ -62,12 +62,63 @@ population levels. Regenerate its files by copying the contents of
 ### Repeat only the work that changed
 
 For a new analysis of the same experiment, rerun `analysis.py` on the saved
-campaign directories. A PC5 investigation can use `--paths PC5 --roads
-highway --sizes 500 --seeds 1` for one diagnostic run. A paired comparison
-still requires all four paths in each trial.
+campaign directories. When the model changes, start with a pilot on the
+affected radios. A paired comparison still requires all four paths in each
+trial.
+
+#### Select radios from local edits
+
+From the repository root, preview the pilot with [run-changed](run-changed).
+After editing compiled code, rebuild the extended release libraries before
+launching. The selector uses the current build and has no effect on CI.
+
+```bash
+fleet=integrations/simu5g/examples/fleet
+"$fleet/run-changed" --list
+make simu5g MODE=release -j4 && "$fleet/run-changed"
+```
+
+For example, editing only `FleetRadio.cc` selects `highway-10-1 PC5`.
+The [direct network](Fleet.ned) instantiates that radio, while the other
+three configurations use `FleetTrace`. The selector combines the paths
+for staged, unstaged and non-ignored untracked changes relative to `HEAD`.
+Use `--base origin/main` to include work committed on a branch.
+
+| Changed input | Pilot paths |
+|---|---|
+| `FleetRadio.cc`, `.h` or `.ned` | PC5 |
+| `FleetTraffic.cc` or `.ned` | G5, Uu, MEC |
+| RODAS IEEE 802.11 link or physical layer | G5 |
+| `cellular.ini`, `cells.ini` or either address map | Uu, MEC |
+| Markdown, `doc/`, `tests/` or the selector itself | None |
+| Shared inputs such as `traffic.py`, or any unrecognized file | All four |
+
+The default pilot uses ten cars on the highway with seed 1. Above 253 cars,
+the cellular configurations switch from `radio/ipv4.xml` to `fleet.xml`.
+Editing `fleet.xml` selects 500 cars, and editing both maps selects both
+sizes. An explicit size selection must exercise each changed map.
+
+In a checkout with unrelated edits, `--files` limits the comparison to
+the named repository-relative files or directories. For example, the
+following command runs three seeds if the named radio source changed.
+Use `--list` first to see the cases without launching any simulations.
+
+```bash
+"$fleet/run-changed" --files integrations/simu5g/src/rodas/cellular/FleetRadio.cc \
+    --sizes 500 --roads highway --seeds 1 2 3
+```
+
+An empty selection launches nothing. To request a path independently
+of Git, run `python3 "$fleet/campaign.py" --paths PC5 --roads highway --sizes 500 --seeds 1`.
+Pilots produce fresh campaign directories. Inspect the selected paths'
+event logs there. Keep results from different builds separate, and run
+the full experiment when changing dependencies between radios.
+
+#### Isolate and resume a campaign
 
 If another build may replace RODAS during a long run, add `--isolate` to
-each campaign. The following Bash example starts a short pilot and records
+either `run-changed` or `campaign.py`. From the fleet directory, the
+following Bash example starts a short pilot and records
 its directory on the first line of `pilot.log`. The process exits as soon
 as the work finishes. During a long case, `--progress 60` reports the number
 of outstanding cases on stderr after a minute without a case completion.

@@ -67,16 +67,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**105 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**106 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 34 | 332 |
-| Regression | 183 | 899 |
+| Regression | 184 | 903 |
 | Mixed | 87 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **311** | **1238** |
+| **Total** | **312** | **1242** |
 
 ## Open claims
 
@@ -178,7 +178,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/lin`](#testsprotocollin) | 3 | 0 | 0 | 3 | 0 | 0 |
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
-| [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
+| [`tests/runner`](#testsrunner) | 7 | 0 | 7 | 0 | 0 | 0 |
 | [`tests/unit`](#testsunit) | 24 | 0 | 12 | 12 | 0 | 0 |
 
 ### `examples/automotive`
@@ -717,6 +717,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [test_changed.py](runner/test_changed.py) | gpt-6.1-terra | Regression | 0 | 3 | 0 | Select local fixture edits relative to a Git revision |
+| [test_fleet_changed.py](runner/test_fleet_changed.py) | gpt-6.1-terra | Regression | 0 | 4 | 0 | Select fleet paths for local edits and a scoped Git base |
 | [test_native_runner.py](runner/test_native_runner.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Native dispatch, selection, isolation, failure and profiling |
 | [test_performance.py](runner/test_performance.py) | gpt-6.1-terra | Regression | 0 | 6 | 0 | Gate replay and per-mode timing comparisons and suppress new timing files on failure |
 | [test_quality.py](runner/test_quality.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Test classification catches missing files, incomplete records and stale reports |

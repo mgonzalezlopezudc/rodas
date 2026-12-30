@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""Run a local fleet pilot for the radio paths affected by a Git change."""
+
+import argparse
+from itertools import product
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from campaign import PATHS, ROADS, SIZES
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+MODELS = "integrations/simu5g/src/rodas/cellular/"
+EXAMPLES = "integrations/simu5g/examples/"
+LARGE_MAP = EXAMPLES + "fleet/fleet.xml"
+SMALL_MAP = EXAMPLES + "radio/ipv4.xml"
+
+
+def changes(base, files):
+    def git(*args):
+        return subprocess.check_output(["git", "--literal-pathspecs", *args], cwd=ROOT)
+
+    tree = git("rev-parse", "--verify", "--end-of-options", base + "^{tree}").strip().decode()
+    # Treat a move as a removal and an addition so both paths contribute.
+    tracked = git("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", tree, "--", *files)
+    new = git("ls-files", "-z", "--others", "--exclude-standard", "--", *files)
+    return {os.fsdecode(name) for name in (tracked + new).split(b"\0") if name}
+
+
+def affected(path):
+    if path.startswith(("doc/", "tests/")) or path.endswith(".md") or path == EXAMPLES + "fleet/run-changed":
+        return ()
+    # RoadDirect uses FleetRadio. The three other networks share FleetTrace.
+    if path in {MODELS + "FleetRadio" + ext for ext in (".cc", ".h", ".ned")}:
+        return ("PC5",)
+    if path in (MODELS + "FleetTraffic.cc", MODELS + "FleetTraffic.ned"):
+        return ("G5", "Uu", "MEC")
+    if path.startswith(("src/rodas/linklayer/ieee80211/", "src/rodas/physicallayer/wireless/ieee80211/")):
+        return ("G5",)
+    if path in (EXAMPLES + "fleet/cellular.ini", EXAMPLES + "cells.ini", SMALL_MAP, LARGE_MAP):
+        return ("Uu", "MEC")
+    return PATHS
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default="HEAD", help="compare the working tree with this revision")
+    parser.add_argument("--files", nargs="+", default=[], help="limit changes to repository-relative files or directories")
+    parser.add_argument("--list", action="store_true", help="print the selected cases and radios without launching")
+    parser.add_argument("--sizes", type=int, choices=SIZES, nargs="+")
+    parser.add_argument("--roads", choices=ROADS, nargs="+", default=["highway"])
+    parser.add_argument("--seeds", type=int, nargs="+", default=[1])
+    parser.add_argument("--isolate", action="store_true", help="snapshot and checkpoint with campaign.py")
+    args = parser.parse_args()
+    if min(args.seeds) < 0 or any(len(set(xs)) != len(xs) for xs in (args.sizes or [], args.roads, args.seeds)):
+        parser.error("Choose nonnegative seeds and specify each factor level once")
+    try:
+        changed = changes(args.base, args.files)
+    except subprocess.CalledProcessError as error:
+        parser.exit(error.returncode, "Cannot determine fleet changes. Check the revision and working tree.\n")
+
+    selected = {radio for path in changed for radio in affected(path)}
+    radios = [radio for radio in PATHS if radio in selected]
+    if not radios:
+        print("No fleet runs selected.", file=sys.stderr)
+        return
+    # Cellular runs switch from radio/ipv4.xml to fleet.xml above 253 cars.
+    sizes = args.sizes or [10]
+    if not args.sizes and LARGE_MAP in changed:
+        sizes = [500, 10] if SMALL_MAP in changed else [500]
+    if LARGE_MAP in changed and max(sizes) <= 253:
+        parser.error("Include size 500 to exercise fleet.xml")
+    if SMALL_MAP in changed and min(sizes) > 253:
+        parser.error("Include a size below 254 to exercise radio/ipv4.xml")
+    if args.list:
+        for n, road, seed, radio in product(sorted(sizes, reverse=True), args.roads, args.seeds, radios):
+            print(f"{road}-{n}-{seed}", radio)
+        return
+
+    print("Running a release pilot for", *radios, "with fleet sizes", *sizes, file=sys.stderr)
+    command = [sys.executable, str(HERE / "campaign.py"), "--paths", *radios,
+               "--sizes", *map(str, sizes), "--roads", *args.roads, "--seeds", *map(str, args.seeds),
+               "--progress", "60"]
+    if args.isolate:
+        command.append("--isolate")
+    os.execv(sys.executable, command)
+
+
+if __name__ == "__main__":
+    main()
