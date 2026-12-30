@@ -1,0 +1,4 @@
+interface:
+  display_name: "RODAS Native Builds"
+  short_description: "Choose a RODAS build and reuse compiled objects"
+  default_prompt: "Use $rodas-build to build RODAS with the selected INET framework and verify which library the launcher will use."

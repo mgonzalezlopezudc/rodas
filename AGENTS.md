@@ -33,6 +33,13 @@ Follow [the review workflow](tests/quality/README.md#review-a-change).
   for navigation. Keep runnable regression tests in the active suite and
   follow the review workflow above when changing them.
 
+## Native builds
+
+Use the [RODAS build skill](.agents/skills/rodas-build/SKILL.md) when
+compiling the core or Simu5G adapters, including before native test runs.
+It covers incremental builds, cache reuse across worktrees and Clang
+precompiled headers.
+
 ## Documentation builds
 
 Run doc/build.py with the documentation environment's interpreter. The wrapper selects HTML output and passes -W to Sphinx internally. It accepts --manual-only to omit API generation or --preview for a separate incremental build. Passing Sphinx output flags or invented builder options to this wrapper fails argument parsing.
